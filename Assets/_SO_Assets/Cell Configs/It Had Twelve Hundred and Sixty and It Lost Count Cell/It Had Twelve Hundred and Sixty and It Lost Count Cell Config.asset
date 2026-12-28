@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Twelve Hundred and Sixty and It Lost Count Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Twelve Hundred and Sixty and It Lost Count
+  Description: You have got forty six. A goldfish has got a hundred. And there is a small green thing in the wet grass, it has got a leaf round it like a hand round a match, and it sticks up one tongue. And there was a professor who had squashed a bit of it and she had put it under the glass. And she had started to count. And there was her tea, and that went cold. And she had got to a thousand, and there was somebody had come in with a bill. And she had said a word. And she had started again. And it was one thousand two hundred and sixty. And she had looked at it, and it was about as big as a spoon. And she had gone out to where it lived and she had got down in the wet. And she had said, what is it all for. And there was an adder there, he had only come for the name. And he was listening. And it had said, I do not know. It had said, they came with it. It had said, there is instructions in here for a whale, I think, I have never liked to look. And there is a great deal about feathers. And she had said, do you want me to go through it with you. And it had thought about it. And it had said, I do like it being only the one leaf. Fly in round the leaf, along the tongue, past the whale, round the core, and count again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cef110b6175347d8638d44e947914d65, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 543308a6d70f94fe7fe941f15eb74707, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1936bf444f06a9e88d1013b09fab0b15, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 38303200
+    RestlessExitVolume: 38300000
+    FrenzyEnterVolume: 38351600
+    FrenzyExitVolume: 38342000

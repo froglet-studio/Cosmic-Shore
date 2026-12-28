@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Went Off at Three in the Morning and They Said Sorry Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Went Off at Three in the Morning and They Said Sorry
+  Description: It was so cold that the birds had come down and were sat on the ground. And it was three in the morning and there was not one thing moving. And there was a maple and it had been stood there for a hundred years and it had never said anything about itself. And it went off like a gun. And you could hear it over the river. And there was a wolf underneath, and he had put both of his feet up. And there were lights come on. And there was a man in his long underwear, he had said, all right, all right, I am sorry, and he did not know what for. And there was a woman in the next house, and she had sat up and she had said, I did like it, I did like the hat. And it had gone all down the valley, they had all been saying it. And the wolf had looked, and there was a crack in it from the bottom to the top. And you could see right in. And he had looked away. He had been nicely brought up. And he had gone home and he had come back with a hot water bottle and he had stood there and held it on. And that was years. And it has healed over, there is a great ridge up the front, it is like a mouth that is shut. And it is a bit warm there. They all sit on that side. Fly in at the bottom, up the crack, over the lip, round the core, and say sorry.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1977655252302819d2b5992e059bf4a0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8f80327148f2f5e96f47ee437b0b3b60, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 447a97f6d82a3bae604f289526b04ccb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 41887200
+    RestlessExitVolume: 41884000
+    FrenzyEnterVolume: 41935600
+    FrenzyExitVolume: 41926000

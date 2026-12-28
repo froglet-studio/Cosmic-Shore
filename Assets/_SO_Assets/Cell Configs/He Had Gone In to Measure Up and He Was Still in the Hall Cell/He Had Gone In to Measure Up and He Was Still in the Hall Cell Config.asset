@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Gone In to Measure Up and He Was Still in the Hall Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Gone In to Measure Up and He Was Still in the Hall
+  Description: It is under the oaks. There are forty one doors to it, and there is a heap of straw outside each of them, because they change the beds. And there was a ferret and he had got a tape. And he had said, I will only be ten minutes. And it was a hall. And there was a room off that and it had got nothing in but turnips. And there was a room for having colds in. And there was one where there was a birthday. And they had said, come in, come in. And he had written down, spacious. And he had gone along a bit and there was an old badger asleep in a passage, and he had been laid down there in the coin times, there was a bit of a Roman on him. And they had all just gone round. And he had got to number twelve and the tape had run out. And he had gone back to go and get another. And that was the Monday. And he had been to two weddings. And he had been given a job, he does the bedding for the west side. And his office had sent somebody in after him. And there was a noise of singing. And on the Friday there was a bit of paper came up out of a hole, a long way off, by the river. It said, not for sale. It said, send my other shirt. Fly in at a door, along the road, through the turnips, round the core, and say that you will only be ten minutes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5787eec3638bae911b310ff18d71a603, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b39c798dad9741773c8f164677de4ac4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 15900
+    FrenzyExit: 15300
+    RestlessEnterVolume: 27057200
+    RestlessExitVolume: 27054000
+    FrenzyEnterVolume: 27107600
+    FrenzyExitVolume: 27098000

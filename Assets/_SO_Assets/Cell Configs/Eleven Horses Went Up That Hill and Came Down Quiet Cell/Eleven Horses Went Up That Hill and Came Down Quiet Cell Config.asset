@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Eleven Horses Went Up That Hill and Came Down Quiet Cell Config
+  m_EditorClassIdentifier:
+  CellName: Eleven Horses Went Up That Hill and Came Down Quiet
+  Description: It has got moons on it. It has got them up both sides, they start off nearly full and they go to a new one at the top. And they say that if a horse treads on it then his shoes come off. And there was a hill and there was a lord and he had eleven horses go over the top of that. And they had come down the other side and there was no noise. And he had looked. And there were forty four shoes up there in the grass, and the nails were in a pile, it was very tidy. And there was a horse went back up that night by himself. And he had said, I only want to know who. And there was nobody. And there was a thing by his foot, it was three inches, it was trying to look like a clover. And he had got down on his knees, it was cold. And he had said, did you do that. And it had said, you looked so tired. It had said, all of that going up and down on iron, I can feel it in here. It had said, is it better. And he had stood up. And he had put one down, and he had put the next one down. And there was a bit of dew. And he had felt all of it. And he had not known that it was soft. And he goes up there with no moon, in his bare feet, and there are ten more behind him. Fly in under a moon, up the stalk, past the thin one, round the core, and take your shoes off.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2c5fd0375a4acf0cc10292c1fe34374e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c4bcf3c4881c9feaf3388bb3e7a8386e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4663b9a6a35d805159cc4bf4375ccdb8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 18227200
+    RestlessExitVolume: 18224000
+    FrenzyEnterVolume: 18273600
+    FrenzyExitVolume: 18264000

@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: You Could Read the Paper Through Him and They Did Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: b134b0142dc4acce6838c656073a3f84, type: 2}
+  - {fileID: 11400000, guid: 9152b222a117a7c6c8ec7981ff63570d, type: 2}
+  - {fileID: 11400000, guid: f055acabb03b0f1d06a52ae996b8ca01, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 5167fbbaa04b0ad79efde677288e5b0f, type: 2}
+  - {fileID: 11400000, guid: 3fd64ddda8e4d0f9830ec4c648b47788, type: 2}
+  - {fileID: 11400000, guid: 7083cbd070129e278fc868b1a36b4369, type: 2}
+  - {fileID: 11400000, guid: c763324b799c7ec6b919ae6f55ea353f, type: 2}
+  - {fileID: 11400000, guid: 00efa9a380b64dd96834aa578df255c9, type: 2}
+  - {fileID: 11400000, guid: 115acd0c9d8205a3ab4b917535d66d26, type: 2}

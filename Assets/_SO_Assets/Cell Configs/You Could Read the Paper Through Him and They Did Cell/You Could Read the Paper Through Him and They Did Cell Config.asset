@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Could Read the Paper Through Him and They Did Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Could Read the Paper Through Him and They Did
+  Description: He is one cell thick. He has not got a skin, he never got round to it. And if you held him up you could see your hand. And he lived in behind where the water comes down, it was always a bit of a mist in there. And there was a wren had a place next door to that. And the wren was going a bit in the eyes. And he had been holding up the paper, it was at the end of his arm, and it was no good. And he had got it in behind the fern to keep it out of the wet. And he had stopped. And it was as clear as anything. There was a drop on him, just there, and it had made it come up big. And he had said, it says there is a circus. And the fern had been in there for four thousand years. And nobody had ever asked him to do anything. And he had said, turn over. And they do it every day. He has to hold very still. And there was the one day, and the wren had been going along with his finger, and he had stopped, and he had not said it out loud. And there was a bit about a wren that had been missed since the spring. And the fern had seen it, it had gone right through him. And there was another drop. Fly in behind the water, through a frond, past the big print, round the core, and turn over.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d12a4f08a14b1fe859303c28ce7a0008, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0151a548872c8e79d3e239f167c83a95, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 12400
+    FrenzyExit: 11800
+    RestlessEnterVolume: 15648200
+    RestlessExitVolume: 15645000
+    FrenzyEnterVolume: 15701600
+    FrenzyExitVolume: 15692000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Raining Under One Tree and Sunny Everywhere Else Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Raining Under One Tree and Sunny Everywhere Else
+  Description: There is no rain there in the summer. There is not a drop. But the fog comes in at night off the sea, it comes up the valley with its shoes off. And there is a tree there and it is as tall as a town hall. And it puts its hair in it. And it gets a bit on every needle. And it lets it go. And if you stand there under it, it is pouring, and there is a blue sky all round, and there are people over there in the sun with their hats on. And there was a slug and he was yellow, and he had been told that he should go somewhere dry, for his chest. And he had tried it. And he had gone all tight. And he had come home by the road, and it took him nine days. And there was this one bit of road and it was wet. And he had stopped, he had thought that somebody was crying. And he had looked up. And it had said, is that better. And he had not got any words for it. And he had put his umbrella up, and he had listened to it on there. And then he had shut it again. And there were ferns came to it, and there was a newt. And you can see it from the sea, they say, there is one green place. And he has got a chair. And he says to people, come in out of the sun. Fly in with the fog, through the needles, down with a drop, round the core, and stand under it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 31e64ef62f035f46cf84104a51594e47, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9da8d52a5ddd32505ce7803ed6c0d4f3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 24653bf612f98393fc7b852e8288b582, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 14900
+    FrenzyExit: 14300
+    RestlessEnterVolume: 54764200
+    RestlessExitVolume: 54761000
+    FrenzyEnterVolume: 54813600
+    FrenzyExitVolume: 54804000

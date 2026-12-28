@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Lifted Up a Whole Road by One Inch and Put It Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Lifted Up a Whole Road by One Inch and Put It Back
+  Description: It is wet, that bit of the path, it never dries. And there comes a night and there is not a cloud. And there is a small noise. And it comes up out of the mud, it is as thin as hair, and it is ice. And there are thousands of it, and they stand up all together. And each lot has got a bit of the path on its head. And there was a mole and he had heard them go past the bed. And he had said, who is it. And they had said, it is only us. And he had come up in his dressing gown. And the moon was out. And there it was, there was the whole road, and it was up in the air. It was only an inch. But there were stones that had never been off the ground, and they were looking about. And there was a snail shell and there was half a button. And there was one very old fat stone, and he was at the front. And he had said, oh, I can see the church. And nobody had moved. And they had stood there holding it, all of those thin little legs, till it got to be light. And you could hear them start to go. And they had put it all down, they had put every one back where it had been. And there was a man on a bicycle and he had said, this road is soft. And the fat stone has never got over it. He tells them about the church. Fly in between the needles, up to the top, under a stone, round the core, and see the church.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cc309ed19d4824aa0db5132eb46d1c5d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 77bef8944eb294efbeba31de3fc5a3d3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 11000
+    FrenzyExit: 10400
+    RestlessEnterVolume: 59964200
+    RestlessExitVolume: 59961000
+    FrenzyEnterVolume: 60013600
+    FrenzyExitVolume: 60004000

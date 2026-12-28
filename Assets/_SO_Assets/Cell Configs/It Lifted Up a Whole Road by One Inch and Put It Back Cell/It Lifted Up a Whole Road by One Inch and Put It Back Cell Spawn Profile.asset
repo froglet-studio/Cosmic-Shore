@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: It Lifted Up a Whole Road by One Inch and Put It Back Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: cbdead2e2cc30a014f16799dcbd77fd2, type: 2}
+  - {fileID: 11400000, guid: 09c41b3e3479785b327a5fc5d5ab6d57, type: 2}
+  - {fileID: 11400000, guid: 5fa1d0a2e9edfc8f08b97e32b9bd044f, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 029e9caefe3ad9c516f27ca0b2ed69f7, type: 2}
+  - {fileID: 11400000, guid: 32953a6c58a269fe7d5235bda52be305, type: 2}
+  - {fileID: 11400000, guid: b2000e286308a799c7bcce17eee5fa7d, type: 2}
+  - {fileID: 11400000, guid: 0fe19da367228463c0ca907f8ceff409, type: 2}
+  - {fileID: 11400000, guid: 283c01670d0ef6b7bafa6bdea798f830, type: 2}
+  - {fileID: 11400000, guid: abdcda0ae53ebf01da0e932276000207, type: 2}

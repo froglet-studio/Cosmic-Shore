@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Never Met Her but She Was on His Back for Years Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Never Met Her but She Was on His Back for Years
+  Description: He was brown and he liked a banana. And he had got these two great eyes on the back of him, they were yellow with a black middle and there was a bit of white in, as if there was a window. And he had never seen them. How would you. And he had only noticed that he got a lot of room. He would come down and there would be lizards, and they would say, no, no, after you. And he had thought that it was his manner. And there was one night and there was an owl had come in, and she was a real one. And she had sat down across from him. And she had not blinked. And he had said, there is plenty. And she had gone round the back. And it had gone very quiet round there. And he had said, is there something on me. And she had come back round and she had got her glasses off, she was wiping them. And she had said, who did that. And he had said, what. And she had told him. She had told him what was on there. And he had not known what to say, he had put the banana down. And she had said, those are the eyes of my mother. And they had sat there. And she goes round there of an evening now. She does not eat anything. She just likes to sit behind him for a bit. Fly in along the wing, round an eye, over the back, round the core, and say after you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 87ebde1d26a6247f4e957b6ba4f014d9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f1ccb3fa6b0dce93d7b722f4f34618d1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 36892200
+    RestlessExitVolume: 36889000
+    FrenzyEnterVolume: 36941600
+    FrenzyExitVolume: 36932000

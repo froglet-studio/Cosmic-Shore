@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, He Had Never Met Her but She Was on His Back for Years to She Lives in It and She Still Has to Stand on Something (2026-12-27, `claude/forest-cells-218`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{owlbutterflywood,treewellwood,frostcrackwood,fogdripwood,needleicewood,picketfencewood,badgersettwood,filmyfernwood,moonwortwood,adderstonguewood,crampballwood,brackenwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] He Had Never Met Her but She Was on His Back for Years: in along the wing, round an eye, over the back, round the core, and say after you.
+- [ ] Somebody Falls In Every Year and She Has the Kettle On: in over the edge, down past the boughs, round the trunk, round the core, and mind the chair.
+- [ ] It Went Off at Three in the Morning and They Said Sorry: in at the bottom, up the crack, over the lip, round the core, and say sorry.
+- [ ] It Was Raining Under One Tree and Sunny Everywhere Else: in with the fog, through the needles, down with a drop, round the core, and stand under it.
+- [ ] It Lifted Up a Whole Road by One Inch and Put It Back: in between the needles, up to the top, under a stone, round the core, and see the church.
+- [ ] There Were Two Hundred and She Had Tried Them All Once: in over the points, along the rail, out at the loose one, round the core, and leave an egg.
+- [ ] He Had Gone In to Measure Up and He Was Still in the Hall: in at a door, along the road, through the turnips, round the core, and say that you will only be ten minutes.
+- [ ] You Could Read the Paper Through Him and They Did: in behind the water, through a frond, past the big print, round the core, and turn over.
+- [ ] Eleven Horses Went Up That Hill and Came Down Quiet: in under a moon, up the stalk, past the thin one, round the core, and take your shoes off.
+- [ ] It Had Twelve Hundred and Sixty and It Lost Count: in round the leaf, along the tongue, past the whale, round the core, and count again.
+- [ ] It Does Not Do Anything and It Works Every Time: in at the cut, over the silver, in and in, round the core, and stand on the other leg.
+- [ ] She Lives in It and She Still Has to Stand on Something: in under a frond, along the brown, past the stove, round the core, and hold hands.
+
 ## 🔴 Twelve forests, He Was Only Going Across, but He Had Packed for a Year to She Pulled a Plough All Week and She Had Never Sat Down (2026-12-27, `claude/forest-cells-217`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{leafboatwood,walnutboatwood,wengewood,hamperwood,toucanetwood,tanagerwood,tigeroakwood,dungbeetlewood,sapelewood,obechewood,beetreewood,bambooraftwood}.py`.

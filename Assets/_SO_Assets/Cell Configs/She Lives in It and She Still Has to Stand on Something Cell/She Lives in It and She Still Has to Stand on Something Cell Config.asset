@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Lives in It and She Still Has to Stand on Something Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Lives in It and She Still Has to Stand on Something
+  Description: There are nine hills and it is all him. You think that it is a lot of ferns, and it is only the one, he goes along under the ground and he puts a hand up. And he has been there since before there was anybody to say so. And it goes over your head in the July. And there was a deer who lived in that, and she had popped out for some milk. And she could hear the road. And she had gone towards it, and it was behind her. And there was a cap, and there was a very old cricket ball. And there was a family who were on their holidays, they had been in there since 1974. They had got a stove. And they had said, is it that way. And she had said, I was going to ask you. And she had sat down in the brown bit at the bottom where it is dry, and she had said, not to anybody, she had said, I only want to go home. And there was a hand on her back. It was green, it was only soft. And there was another one, it was further on. And it had bent over. And there was another. And it was like when they all hold hands and you go under. And there was her own gate. And the family were behind her, and there was the grandad with the cricket ball. And he had said, how is that. Fly in under a frond, along the brown, past the stove, round the core, and hold hands.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c76c4135f038019c61c4f95e2fcf6f36, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6c2e488417844556fae6c8cc1badf505, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8231c114aee38155a605d60f7bf6b6fb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 11200
+    FrenzyExit: 10600
+    RestlessEnterVolume: 41806200
+    RestlessExitVolume: 41803000
+    FrenzyEnterVolume: 41853600
+    FrenzyExitVolume: 41844000

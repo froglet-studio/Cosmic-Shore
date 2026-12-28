@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Does Not Do Anything and It Works Every Time Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Does Not Do Anything and It Works Every Time
+  Description: It is a black ball. It looks like somebody has put a cake in and gone out. And it is on the ash tree, and it is as light as anything. And you put it in your pocket and you do not get the cramp. And there was a doctor and he had said, that is rubbish. And there was a stork, and she stood up for a living. She stood on the one leg, she had done it for thirty years, and it used to come on of a night, all up the back. And somebody had given her one. And it had stopped. And she had gone to the doctor to tell him. And he had cut it in half, he had wanted to show her. And it was all rings, they were black and silver and black and silver, like a tree that had been out all night. And he had said, there you are, there is nothing in it. And he had stopped talking. And he had counted them. And there was one for the year that his father had died, and it was very thin. And there was one for the year after. And it was wide. And he had put the two halves back together. And he had said, is it the left leg or the right leg. And she had said, it changes. And he has got one in his coat. He says that it is for his keys. Fly in at the cut, over the silver, in and in, round the core, and stand on the other leg.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cd2d2e365d7f4e5783234c6475505801, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 549259d9c526682da0b39a007dbc9c95, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 43809200
+    RestlessExitVolume: 43806000
+    FrenzyEnterVolume: 43859600
+    FrenzyExitVolume: 43850000
