@@ -200,7 +200,8 @@ python3 Tools/Compute/evaluators/podhunt_search.py --report s.jsonl
 - The level-order check is two seeds on two rungs (I2, I4); I1 and I3 below Legendary were not flown.
 - `aiRefuelBelowMissiles` 3 at Legendary, and 2 with `aiRetargetSeconds` 1.6 (3.446) or `aiStandoff` 120 (3.451) on
   seeds 1, 2, 3, score above 2. None has both a fresh-seed confirm and a level-order check, so none replaces the ladder.
-- `aiScanRange` 600 lost one match to the machine running out of memory and is being reflown; `aiStandoff` 240 follows.
+- The one-setting sweeps at refuel 1 are complete: none beats the shipped 0.983 by the swing of 0.40 (`aiScanRange` 600
+  0.887 with its lost match reflown, `aiStandoff` 240 0.696). Only the refuel number moved the score.
 - Every table row names its refuel number: `aiRefuelBelowMissiles` 1 alone is the setting shipped before the ladder.
 - Why 2 helps is read, not measured: the helm refuels only when every magazine is under the number, so at 1 a hull
   flies on with empty or near-empty magazines. No per-blast or per-reload times are logged.
