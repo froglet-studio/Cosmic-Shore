@@ -87,10 +87,23 @@
   prop:
     s: add
     note: Proposal P6. It gives the long game's empty last phase a rhythm built from systems that already tick.
-  src: [proposal]
+  src:
+  - proposal
+  - Docs/UI/specs/tide-home.md
+  - Docs/Lore/HyperSea/THE_TIDE.md (Law VI, 2026-12-19)
   build:
     s: building
     what: This and the quest chain should take over the two little windows under the profile on the home screen.
     by: Garrett
     at: '2026-11-20'
     branch: claude/build-era.tide
+  holes:
+  - 'on': npx
+    q: 'Two things are now called the Tide. This loop''s six-week season has shown its name to players on Home since it
+      was built (the strip''s eyebrow reads "The Tide", Docs/UI/specs/tide-home.md). On 2026-12-19 Garrett adopted Law VI
+      of the HyperSea, also the Tide: the sea keeps one now (Docs/Lore/HyperSea/THE_TIDE.md, PR #3093). A season that comes
+      in and goes out is close to the opposite of a sea with one steady clock, and nothing says which one the word means
+      in the game, or whether they are the same thing.'
+    fill: 'Join them instead of renaming one: Law VI gives the galaxy one shared sea time, so the season is the turn of
+      that clock that every port can agree on, and Home''s line says so in a few words. If Garrett wants the law''s name
+      kept for the law, the season is the one to rename, while it is only a strip on Home.'
