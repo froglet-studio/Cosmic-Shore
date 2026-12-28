@@ -19518,6 +19518,21 @@ And ten more, from a penguin in the fridge to a frog in a watering can:
 
 They ask for a kitchen at night, a hall with a stair, a prison wall, a park with swings, a field with a hedge, a front room, a stage, a church spire, the desk of a small hotel, and a kitchen garden.
 
+And ten more, from a seal on a sun lounger to a lizard on a sundial:
+
+- **It Was There Before the Germans and It Has Not Got a Towel**: a seal on a sun lounger, and the core's its tummy.
+- **She Has Done Four Pages and He Has Done the Title**: a cat walking over a typewriter, and the core's the ball with the letters on.
+- **You Can Come Across When It Has Finished Being on It**: a swan sat on a hump-backed bridge, and the core's in the arch underneath.
+- **It Has Got to the Thirty First Floor and Had a Plant**: a goat in a window cleaner's cradle, and the core's in there for the bucket.
+- **He Has Never Been Late and He Does Not Take Chickens**: a fox driving a milk float, and the core's the big bottle on the back.
+- **It Has Asked Him to Go Round by the Park**: a llama in the back of a taxi with its neck up through the roof, and the core's on the seat with it.
+- **She Wants It the Same as It Was but on Purpose**: a sheep under the dryer at the hairdresser's, and the core's in the middle of all the wool.
+- **He Thinks It Is a Bigger Dog a Long Way Off**: a dog singing along behind a trumpet, and the core's down in the bell of it.
+- **It Has Been Past That Lamp Two Hundred Times**: a mouse running on a gramophone record, and the core's where the label goes.
+- **It Is Lying on Half Past Two and Nobody Has Had Their Tea**: a lizard asleep on a sundial, and the core's the middle of the dial.
+
+They ask for a beach by a hotel, a writer's desk, a village with a river, a tall front of glass, a street before it is light, a town in the rain, a hairdresser's, a shed, a front room, and a garden with one warm stone.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

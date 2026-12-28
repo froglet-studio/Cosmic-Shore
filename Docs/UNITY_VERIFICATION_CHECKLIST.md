@@ -5293,6 +5293,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Was There Before the Germans and It Has Not Got a Towel, She Has Done Four Pages and He Has Done the Title, You Can Come Across When It Has Finished Being on It, It Has Got to the Thirty First Floor and Had a Plant, He Has Never Been Late and He Does Not Take Chickens, It Has Asked Him to Go Round by the Park, She Wants It the Same as It Was but on Purpose, He Thinks It Is a Bigger Dog a Long Way Off, It Has Been Past That Lamp Two Hundred Times, It Is Lying on Half Past Two and Nobody Has Had Their Tea (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Was There Before the Germans and It Has Not Got a Towel**: does it read as a seal, and do you see that it's lying on a lounger?
+2. **She Has Done Four Pages and He Has Done the Title**: do you see a cat stood over a typewriter?
+3. **You Can Come Across When It Has Finished Being on It**: does it read as a swan with its wings out, and do you see the bridge?
+4. **It Has Got to the Thirty First Floor and Had a Plant**: does it read as a goat, and do you see the cradle round it?
+5. **He Has Never Been Late and He Does Not Take Chickens**: does it read as a fox, and do you see the wheel and the roof of the float?
+6. **It Has Asked Him to Go Round by the Park**: does it read as a llama, and do you see that its neck goes through the roof of a car?
+7. **She Wants It the Same as It Was but on Purpose**: does it read as a sheep, and do you see the dryer over its head?
+8. **He Thinks It Is a Bigger Dog a Long Way Off**: do you see a trumpet from the front, and the dog with its paws over the top?
+9. **It Has Been Past That Lamp Two Hundred Times**: does it read as a mouse, and do you see the record and the horn?
+10. **It Is Lying on Half Past Two and Nobody Has Had Their Tea**: does it read as a lizard, and do you see the dial under it?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 He Only Came Down for the Milk, It Is Ten to Three and It Is Also an Owl, He Had Only Put Them Down to Do His Boot Up, It Is the Duck's Turn to Be Down, It Is for You, She Says Have You Got the Hay in, He Has Been Told Not to Get Up and He Has Not Got Up, The Drummer Is Only in the Toilet, The Wind Is from the Squirrel, He Has Rung It and He Is Still on It, She Will Only Want It if It Does Not Rain (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
