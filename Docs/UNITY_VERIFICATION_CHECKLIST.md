@@ -5293,6 +5293,18 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Won Second Prize and It Has Walked Home With It, He Told It About His Brother and It Has Not Interrupted, It Has Come Down on Its Edge Because It Wants to See, There Has Been No Trouble Since but It Has Been Very Damp, It Has Tried All Four and It Is Going to Have a Word, It Can Only Say the One Word but It Says It Very Well (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Won Second Prize and It Has Walked Home With It**: does it read as a pie, and do you find the head and the feet, and a number two on the card?
+2. **He Told It About His Brother and It Has Not Interrupted**: does it read as a bearskin rug, and do you see that the other bear's a real one?
+3. **It Has Come Down on Its Edge Because It Wants to See**: does it read as a coin, and do you see the swan's neck and its wing?
+4. **There Has Been No Trouble Since but It Has Been Very Damp**: does it read as a badge, and do you see that it's a starfish with a face?
+5. **It Has Tried All Four and It Is Going to Have a Word**: does it read as a button, and do you see the bee?
+6. **It Can Only Say the One Word but It Says It Very Well**: does it read as a stop sign, and do you see the parrot?
+7. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Has Been Listening to the Same Worm for Four Years, He Has Only Come In to Hold the Two Halves Apart, It Went In at Number Three and It Has Nearly Got There, There Were Eleven Boats Out There a Minute Ago, There Has Not Been an Accident Since She Laid It, It Took the Morning Off and They Got the Same Amount Done, She Has Let Them Think That for Three Rounds Now, She Has Had Eleven Fights and Slept Through Them All (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

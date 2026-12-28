@@ -19714,6 +19714,17 @@ And eight more, from a blackbird on a manhole cover to a spider in a boxing glov
 
 They ask for a road that everybody goes round, a long table with grapes on it, a pavilion with a clock, a ship's bridge with the door left open, a crossroads, a tree with an office in it, a table in the corner of a pub, and a gym with a nail in it.
 
+And six more, from a tortoise taken for a pie to a parrot on a stop sign:
+
+- **It Won Second Prize and It Has Walked Home With It**: a pie with a lattice top from right above, with a tortoise's head and feet come out of it, and the core's the steam hole.
+- **He Told It About His Brother and It Has Not Interrupted**: a bearskin rug laid out flat with a real bear sat by it with a cup of tea, and the core's the middle.
+- **It Has Come Down on Its Edge Because It Wants to See**: the back of a coin with a swan on it, and the core's its side.
+- **There Has Been No Trouble Since but It Has Been Very Damp**: a sheriff's badge on a shirt that's really a starfish, and the core's in the middle.
+- **It Has Tried All Four and It Is Going to Have a Word**: a coat button with four holes and a bee on it, and the core's the middle.
+- **It Can Only Say the One Word but It Says It Very Well**: a stop sign with a parrot holding on to the edge, and the core's the middle.
+
+They ask for a tent with a long table in it, a floor with a fire at one end, a field with two captains on it, a street with nobody in it, a bus with a seat by the window, and a road by a school.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
