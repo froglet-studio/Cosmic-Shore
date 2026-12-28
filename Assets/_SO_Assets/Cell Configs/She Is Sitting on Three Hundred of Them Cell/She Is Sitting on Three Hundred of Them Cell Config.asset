@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Is Sitting on Three Hundred of Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Is Sitting on Three Hundred of Them
+  Description: The core is Maud, and she is broody. She is a hen. She had come in out of the wind, down a rabbit hole, and there was one there. It was small and it was white, and there was nobody with it. Well, you would. And then there was another one, it came in at the roof, and it bounced. She had never known such a place. People were just leaving them. She has got three hundred and eleven. She has had to sit a bit wide. The rabbits have been very good about it, they go about in hats. And she turns them over every night, and she talks to them, and they have been a very long time. She did think that the spots were a bad sign. And on Sunday there was a hand. It came down through the hole, right up to the elbow, and it felt about. It went all over the floor. And Maud looked at that hand. She thought, he has come back for it. She thought that he must have been out of his mind. So she had a look for the best one. It was number four, it was always a good colour. She had knitted it a small hat. And she put it in his hand, and she shut his fingers up round it, and gave them a pat. And the hand did not move for ever such a long time. And it went back up. He is a Mr Prentice, he is in insurance. He has never hit it. He takes it round with him on a cushion. He has gone and got it a bit of straw. And he told his wife that he could not explain it, but it was still warm.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 70a5b1d66d67d879757c229a9cd528a7, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ca4616b35bacae67d0a92c94846d0f9d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d0c7cc84b974a139ec74b2550232e31b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 15500
+    RestlessExit: 15300
+    FrenzyEnter: 28800
+    FrenzyExit: 28200
+    RestlessEnterVolume: 160471200
+    RestlessExitVolume: 160468000
+    FrenzyEnterVolume: 160523600
+    FrenzyExitVolume: 160514000
