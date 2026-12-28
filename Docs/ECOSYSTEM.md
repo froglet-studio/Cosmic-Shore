@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Is Mostly Hole, She Has Only Stood Up, The Other One Has Got a Bunion, For the Want of a Nail, He Stopped Off at His Sister's, It Was Last Seen by the Canal** (2026-12-25), six cells:
+
+- **It Is Mostly Hole**: He slipped through the net. Everybody has. It is a lovely net, it goes from one side to the other, and it is mostly hole. They have asked for some string. Underneath it there are sixty people with bumped heads having a sandwich, and they look up, and they say, mind out.
+- **She Has Only Stood Up**: Do not rock the boat, they said. It is a very long boat, there are forty in it, and none of them has moved since Easter. And she has stood up. That is all she has done. She has got something to say. They have all got hold of the sides and one of them has shut his eyes.
+- **The Other One Has Got a Bunion**: Best foot forward, they said, and they have all gone, off over the hill, hop, hop, hop, a thousand of them. And here are all the other feet, sat in rows, with their socks off. They have put the wireless on. One of them says, she always did like him best.
+- **For the Want of a Nail**: For the want of a nail the shoe was lost, and the horse, and the battle, and the whole kingdom, it all went down like a row of tins. You can see it from here, it goes right over the hill. And this is the nail. It was in the drawer. It was in the drawer with the string.
+- **He Stopped Off at His Sister's**: It is nine miles as the crow flies. They have followed the crow. He has been over the reservoir and twice round the chip shop. He has stopped off at his sister's. There is a man with a map and a very long bit of red wool, and it has gone all round everything, and he is out of wool.
+- **It Was Last Seen by the Canal**: Her mind has wandered. It went out about two, in the middle of what he was saying. It has been seen by the canal. It has been seen looking at some ducks. They have got a search party out with lamps, and he is still going, he has got as far as gutters.
+
 **Have You Got a Licence for That, It Is Another Corner, Go On, You Do It, They Have Never Had to Get Up, It Has Been Beaten Enough, He Has Got as Far as Leeds** (2026-12-25), six cells:
 
 - **Have You Got a Licence for That**: There is a parade. It has got a band and a big paper swan. And there is a man who has come to rain on it. He has brought his own cloud, it is on a string, and he has got a folding chair and a flask. He has set it up over the trombones. The swan is not looking well.

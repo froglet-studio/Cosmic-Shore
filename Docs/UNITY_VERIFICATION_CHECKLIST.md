@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Is Mostly Hole, She Has Only Stood Up, The Other One Has Got a Bunion, For the Want of a Nail, He Stopped Off at His Sister's, It Was Last Seen by the Canal (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is Mostly Hole, She Has Only Stood Up, The Other One Has Got a Bunion, For the Want of a Nail, He Stopped Off at His Sister's, It Was Last Seen by the Canal". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Mostly Hole**: Up through one hole, over the top, and down through the next.
+2. **She Has Only Stood Up**: Along the boat, low, and do not touch the sides.
+3. **The Other One Has Got a Bunion**: Over the hill with them, and back by way of the waltz.
+4. **For the Want of a Nail**: From the drawer, along the row, and get past the kingdom before it goes.
+5. **He Stopped Off at His Sister's**: Follow the wool. All of it. He did.
+6. **It Was Last Seen by the Canal**: Round it quietly, along the canal, and past the gutters.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Have You Got a Licence for That, It Is Another Corner, Go On, You Do It, They Have Never Had to Get Up, It Has Been Beaten Enough, He Has Got as Far as Leeds (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Have You Got a Licence for That, It Is Another Corner, Go On, You Do It, They Have Never Had to Get Up, It Has Been Beaten Enough, He Has Got as Far as Leeds". Never run in Unity. Toy Box, Cell Selector.
