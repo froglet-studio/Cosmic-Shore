@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Anyway, We Must Let You Get On, Is That Everybody, I Have Put It in Writing, Up a Bit on Your Side, It Will Not Go With You All Standing There, My Feet Are Out** (2026-12-25), six cells:
+
+- **Anyway, We Must Let You Get On**: Two hills are saying goodbye on a doorstep and have been for an hour and a half. One has its coat on. The other is holding the door. Every time that one of them turns to go the other one remembers something about its sister, and a small car has been waiting with its lamps on since ten.
+- **Is That Everybody**: It's just a rope. There's a man with a stool and a flask. He's got a clicker. He says you can look but don't lean, and somebody has left a pushchair.
+- **I Have Put It in Writing**: The mountain has given a month's notice. It's been holding the snow up since before anybody, and it's never once been asked if it wanted to sit down. There's a letter on the mat as big as a field. They're having a whip-round, and somebody's sawing a very large cake.
+- **Up a Bit on Your Side**: The horizon's gone up crooked. There's a man on a ladder at one end and he can't see, so there's a lady standing right back with her head on one side. She says up a bit. All the boats have slid down into the corner.
+- **It Will Not Go With You All Standing There**: It goes every forty minutes, it's in the leaflet. But they've all come and sat round it with their cameras up and now it can't. They've been asked to turn their backs and hum. Somebody's running a tap.
+- **My Feet Are Out**: It's an ice sheet and it's been on since the winter and it's shrunk. The north's got a cold back. If it pulls it up its feet are out at the bottom, and there's a mountain on the other side who has got most of it and says it hasn't.
+
 **Do Not Go Round There, Can You Reach, It Was Like That When I Got Here, It Is My Turn to Be Up, You Blinked, It Was Looking at You** (2026-12-25), six cells:
 
 - **Do Not Go Round There**: There's an ironing board. There's a rowing machine, with washing on it. It has only ever shown us the front, it says it's just a bit of a tip round there.

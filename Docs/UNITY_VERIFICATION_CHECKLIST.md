@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Anyway, We Must Let You Get On, Is That Everybody, I Have Put It in Writing, Up a Bit on Your Side, It Will Not Go With You All Standing There, My Feet Are Out (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Anyway, We Must Let You Get On, Is That Everybody, I Have Put It in Writing, Up a Bit on Your Side, It Will Not Go With You All Standing There, My Feet Are Out". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Anyway, We Must Let You Get On**: Straight between the two of them and in at the door
+2. **Is That Everybody**: Along the rope, and then over it, nobody's looking
+3. **I Have Put It in Writing**: Up past its nose and along what it has written
+4. **Up a Bit on Your Side**: Along the line of it, you will soon find out which way it leans
+5. **It Will Not Go With You All Standing There**: Round the back of the crowd, and do not look up
+6. **My Feet Are Out**: Over the pair of them, from the pillows to the toes
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Do Not Go Round There, Can You Reach, It Was Like That When I Got Here, It Is My Turn to Be Up, You Blinked, It Was Looking at You (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Do Not Go Round There, Can You Reach, It Was Like That When I Got Here, It Is My Turn to Be Up, You Blinked, It Was Looking at You". Never run in Unity. Toy Box, Cell Selector.
