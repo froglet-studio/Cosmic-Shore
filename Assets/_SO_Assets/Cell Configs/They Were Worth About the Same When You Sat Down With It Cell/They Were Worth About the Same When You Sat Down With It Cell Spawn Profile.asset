@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: They Were Worth About the Same When You Sat Down With It Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: a6fd037dd62b1bdc81ffeceaf78b5720, type: 2}
+  - {fileID: 11400000, guid: fd99521115ce737b7f9c4d84937409e6, type: 2}
+  - {fileID: 11400000, guid: d08ece295c0b084a7c0079253ac4b04e, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 3835f7fe16bd8628035f8ac5c3d97633, type: 2}
+  - {fileID: 11400000, guid: 15c5285be003bf669cc3860125da9d04, type: 2}
+  - {fileID: 11400000, guid: 0781204de4e205dedbc3a821f809dbe4, type: 2}
+  - {fileID: 11400000, guid: 9757106488c5d4895baefead6832b6d5, type: 2}
+  - {fileID: 11400000, guid: c15de70e1919183de966432bbb0290ac, type: 2}
+  - {fileID: 11400000, guid: dd08635af095b4e267d272b0c41a7ec3, type: 2}

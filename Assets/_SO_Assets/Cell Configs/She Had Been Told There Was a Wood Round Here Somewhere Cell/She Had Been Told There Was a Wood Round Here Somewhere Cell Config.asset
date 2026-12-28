@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Been Told There Was a Wood Round Here Somewhere Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Been Told There Was a Wood Round Here Somewhere
+  Description: There was a wood and there was a woman and she had come a long way to see it. And she had a map, and it was a green bit on the map, and she was in the green bit. And there was a tree. And she had gone round it, and there was another one. And there was a man with a dog and she had said, excuse me, I am looking for the wood. And he had looked at her. And he had said, well, there is a tree there. And she had said yes, there were a lot of those, they were in the way. And she had her sandwiches behind one of them so that she could not see it for a bit. And it was a beech, and it was two hundred years old, and there was the light coming down it, and there was a nuthatch going down it as well with his head first. And she had written on her card, still no wood. And there was a boy up on the hill and he was with the goats. And he could see it. It was all of it, and it was moving when the wind went over it, like a dog when you stroke it. And there was somebody very small coming out at the side with a map. And she had turned round. She had only wanted to see if she had left her flask. And she had sat down in the grass. And she had said, how long has that been there. Fly in between the trees, round the one that is in the way, round the core, and go up the hill.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5ef8519189164a7e712293d1b0527ae6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f403529d02f145d5e58caf025c37a899, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 16300
+    FrenzyExit: 15700
+    RestlessEnterVolume: 38593200
+    RestlessExitVolume: 38590000
+    FrenzyEnterVolume: 38642600
+    FrenzyExitVolume: 38633000

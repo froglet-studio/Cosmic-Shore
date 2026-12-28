@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Come to Tell Him Something and It Was Milder Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Come to Tell Him Something and It Was Milder
+  Description: There was a bush and there was a bird in it, and there were nine men and they had sticks, and it was their job to go round it and hit the grass. You do not hit the bush. You go round and you make a noise and you hope that it comes out on its own. And it had been working for hundreds of years. And it was in an office. And there was a man called in, and there were two of them on the other side of the table. And one of them had said, so, how are the kids. And the other one had said it was milder. And he had said that they were on a bit of a journey, all of them, as a business. And they had poured him a water. And they had both looked at the plant. And they were going round and round, you could hear the sticks. And it was dark outside by then. And there was a cleaner, she had a hoover, and she had come in for the bin. And she had looked at the three of them and she had looked at the water. She had leaned on it. And she had said, have they told you yet. And he had said, no. And she had said, you are the new boss. And there was a great whirring noise and it was up and it was over the trees. And they had all stood there with their sticks and their mouths open. She did the bin. Fly in past the sticks, over the bush, round the core, and just say it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e49515e8ac9f9df630fbafd8cf96daea, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9fbfb051cad5ac854e0b98637774e3ca, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ee5912acce909f3f19a76592c3e17ecb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 16400
+    FrenzyExit: 15800
+    RestlessEnterVolume: 29171200
+    RestlessExitVolume: 29168000
+    FrenzyEnterVolume: 29220600
+    FrenzyExitVolume: 29211000

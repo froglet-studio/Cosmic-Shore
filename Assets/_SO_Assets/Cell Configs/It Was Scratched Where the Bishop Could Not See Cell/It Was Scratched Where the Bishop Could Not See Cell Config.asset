@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Scratched Where the Bishop Could Not See Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Scratched Where the Bishop Could Not See
+  Description: There was a church and there was a bench in it, and if you lift up the cushion then there is a board on it. It is three squares, it was done with a knife. And it is on the roof at the temple and it is on the deck of the boat in the museum, and it is on the step of the jail. It is everywhere that anybody has ever had to wait. And there were two monks and they had nine beans each, and it was the long sermon, it was the one with the vineyard. And you put your men down. And if you get three in a row then you can take one of the other man's. And they were not allowed to talk, and so they had to do it all with their eyebrows. And the bishop had said, and what did the husbandman do. And there was a bean had gone down with a click. And one of them had got it so that he had three, and he could move the one man out and he could move him in again, and it was three every time. It is called a mill. There is nothing you can do. And the other one had looked at it. And he had eaten the bean. And it had gone very quiet, and it was the end. And everybody had said amen. And they had put the cushion back, and he had sat on it. And there is one bean still down there. It is seven hundred years. It is his go. Fly in over the corner, along the squares, round the core, and do not make a click.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4a78f07180c43994ba283175751392a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fcaec8110a9b28062e28e0794de7bc22, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bd586b6a78f6044c17803d592b55fcde, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e1e395cd2780e6b0b1c7765d9d586991, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 31141200
+    RestlessExitVolume: 31138000
+    FrenzyEnterVolume: 31189600
+    FrenzyExitVolume: 31180000

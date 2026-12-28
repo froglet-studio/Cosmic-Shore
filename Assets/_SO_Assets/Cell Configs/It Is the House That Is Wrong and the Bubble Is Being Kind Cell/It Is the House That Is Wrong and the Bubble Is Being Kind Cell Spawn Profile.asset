@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: It Is the House That Is Wrong and the Bubble Is Being Kind Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: ab8c3804a2c236129cf5546c9cbae4e0, type: 2}
+  - {fileID: 11400000, guid: 0128090eae9f8c006a8c180eb021cd2c, type: 2}
+  - {fileID: 11400000, guid: 0408b4f8f232860bb04184e67de60683, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 3835f7fe16bd8628035f8ac5c3d97633, type: 2}
+  - {fileID: 11400000, guid: 53fb10d6c479327c0073c38710115863, type: 2}
+  - {fileID: 11400000, guid: 942a34c16e0692f087dcfdd35d9f7c74, type: 2}
+  - {fileID: 11400000, guid: c10c90e2070c15d68a7adb6926749f42, type: 2}
+  - {fileID: 11400000, guid: 1b7bc7af9534acb608a0e7a39b488e86, type: 2}
+  - {fileID: 11400000, guid: 3e48170e6705767c82d8df7623ecdcce, type: 2}

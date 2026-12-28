@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Only Gone Out for a Bit of Quiet Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Only Gone Out for a Bit of Quiet
+  Description: There was a boat and it had everybody in it, and it had been raining, and there was nobody on there who was not somebody's dinner. And they had been very good about it. And there was a raven and he had gone out and he had not come back, and nobody was surprised. And then there was a dove. And she had not been asked. She had only gone out for a bit of quiet. And it was all just water. It went the whole way round. And she had gone on, because there was nobody humming. And there was a tree. It was only the top of one, it was sticking up, it was grey and it had an olive on. And she had sat on it. And it was lovely. And she had sat there the whole afternoon. And then she had thought about it, and she had thought that if she went back with nothing then they would say, where have you been. And so she had got a bit of the tree. And she had come in over the side with it, and there was a man there in his dressing gown, and he had looked at her and he had looked at the leaf. And he had sat down on a goat. And they were all shouting then and they were all hugging, and the lions were as well. And now she is on the stamps. And she has never said. Fly in under the tail, past the wing, round the core, and say you were working.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 47551c9463cf5465018740cb01f08b7c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a79e6fcb85cb30c87287695d7bb6f3ff, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 770ff595edec7f3214f2528a52aef36c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 15388200
+    RestlessExitVolume: 15385000
+    FrenzyEnterVolume: 15436600
+    FrenzyExitVolume: 15427000

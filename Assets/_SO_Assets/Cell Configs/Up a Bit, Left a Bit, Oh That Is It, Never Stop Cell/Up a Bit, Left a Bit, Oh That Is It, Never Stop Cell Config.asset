@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Up a Bit, Left a Bit, Oh That Is It, Never Stop Cell Config
+  m_EditorClassIdentifier:
+  CellName: Up a Bit, Left a Bit, Oh That Is It, Never Stop
+  Description: There was a place and it was in the middle of his back, and it was just under where he could get to from the top, and it was just over where he could get to from the bottom. Everybody has got one. It is about as big as a coin. And he was an emperor. And he had four hundred people and one of them was only for his shoes. And it was in the middle of a thing with ambassadors. And it had started. And he had moved in his chair a bit. And he had a very straight face on, and there was a man reading out a list of rivers. And he had tried it on the back of the throne, but it was dragons, and they were the wrong way up. And there was a woman there and she did the fans. And she had seen his eyebrow. And she had gone out, and there was a bamboo, and she had a knife, and she had bent the end of it over a candle and she had given it fingers. And she had come in along the wall. And nobody had seen a thing. They had only seen the emperor, and his eyes had gone, and one of his legs was going up and down. And the ambassador had stopped. And the emperor had said, you can have the river. You can have all of them. Up a bit, he said. And there was peace for sixty years. Fly in along the stick, over the knuckles, round the core, and left a bit.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 71802cfefd86d60931cea52b2a936e6d, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: da28bb4604fbfd145e0bbebb6dd4d322, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3029d156567b7c0273a6103b39d138ce, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 25006200
+    RestlessExitVolume: 25003000
+    FrenzyEnterVolume: 25054600
+    FrenzyExitVolume: 25045000

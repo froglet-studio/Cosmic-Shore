@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, They Had Come to Tell Him Something and It Was Milder to It Was Scratched Where the Bishop Could Not See (2026-12-27, `claude/forest-cells-202`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{bushbeatingwood,olivebranchwood,lowhangingwood,plankwalkwood,woodforthetreeswood,spiritlevelwood,pullduckwood,backscratcherwood,shepherdscrookwood,birdinhandwood,foldingrulewood,ninemenwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] They Had Come to Tell Him Something and It Was Milder: in past the sticks, over the bush, round the core, and just say it.
+- [ ] She Had Only Gone Out for a Bit of Quiet: in under the tail, past the wing, round the core, and say you were working.
+- [ ] They Had Asked Him to Start With the Easy One: in under the last one, up the stair of apples, round the core, and start at the top.
+- [ ] Nobody Had Really Done It but They Had Seen the Film: in past the fins, up under the plank, round the core, and bend your knees.
+- [ ] She Had Been Told There Was a Wood Round Here Somewhere: in between the trees, round the one that is in the way, round the core, and go up the hill.
+- [ ] It Is the House That Is Wrong and the Bubble Is Being Kind: in at the brass, along the glass, round the core, and match.
+- [ ] They Had Gone Three Miles and Not Looked Round Once: in by the string, over the tail, round the core, and do not look round.
+- [ ] Up a Bit, Left a Bit, Oh That Is It, Never Stop: in along the stick, over the knuckles, round the core, and left a bit.
+- [ ] There Is One Sheep and It Is Always the Same Sheep: in along the stick, up over the bend, round the core, and stand there a bit.
+- [ ] They Were Worth About the Same When You Sat Down With It: in between the fingers, up through the bush, round the core, and share your bun.
+- [ ] He Measured It Twice and It Was Two Different Things: in at the first joint, along the inches, round the core, and shut one eye.
+- [ ] It Was Scratched Where the Bishop Could Not See: in over the corner, along the squares, round the core, and do not make a click.
+
 ## 🔴 Twelve forests, The Hat Turned Round to See Who It Was and So Did He to It Said Squirrel Proof and There Was a Squirrel Reading It (2026-12-27, `claude/forest-cells-201`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{oasthousewood,cruckbarnwood,bambooscaffoldwood,logburnerwood,toytrainwood,toyblockswood,eeltrapwood,witchsbroomwood,alderwood,rockinghorsewood,snowfencewood,birdtablewood}.py`.

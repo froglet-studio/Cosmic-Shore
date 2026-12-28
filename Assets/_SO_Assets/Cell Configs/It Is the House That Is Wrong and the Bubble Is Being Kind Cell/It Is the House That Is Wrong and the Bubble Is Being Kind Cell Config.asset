@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is the House That Is Wrong and the Bubble Is Being Kind Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is the House That Is Wrong and the Bubble Is Being Kind
+  Description: There was a man and he was putting up a shelf, and he had a spirit level, and it had been his grandad's. It was mahogany and it had brass on the ends. And there was a little window in it, and there was a bubble, and it was the same bubble. It had been in there since 1911. It had been under a cathedral. And it had never been wrong, it cannot be, it does not have an opinion. And his wife was holding the other end. And he had put it on the shelf and the bubble had gone off to the left. And he had put it on the floor. And it had gone off to the left. And he had put it on the table and the window sill and on the cat. And he had sat back on his heels. And she had said, what. And he had said, nothing. And there was an orange on the sideboard and it had rolled off, it always did, they had thought it was the orange. And they had been there for twenty-six years, and one of his legs was a bit longer than the other, and he had never known why. And she had looked at him. And she had said, are we going to say anything. And they had put the shelf up so it matched. And it is a lovely shelf. It is the only thing in the house that looks straight. Fly in at the brass, along the glass, round the core, and match.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2c5fd0375a4acf0cc10292c1fe34374e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4445f6ac608115120564e8895bad7fdb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ca94380ebd40254403b37f6437fc0c0a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 14600
+    FrenzyExit: 14000
+    RestlessEnterVolume: 40368200
+    RestlessExitVolume: 40365000
+    FrenzyEnterVolume: 40417600
+    FrenzyExitVolume: 40408000

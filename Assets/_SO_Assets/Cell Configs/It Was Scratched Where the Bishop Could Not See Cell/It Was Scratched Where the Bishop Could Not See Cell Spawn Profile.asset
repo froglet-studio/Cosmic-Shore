@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: It Was Scratched Where the Bishop Could Not See Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 102ca4b420178accbd9c9851003c40c4, type: 2}
+  - {fileID: 11400000, guid: eeaa985dcc72137d8bf2d8b236762261, type: 2}
+  - {fileID: 11400000, guid: c16ce63033a8e6dd7f9f90c1b9ca1921, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: fd4dabc92cd70cfd2c1cccf999c389f7, type: 2}
+  - {fileID: 11400000, guid: e419e7039b32d252e6251344c249823b, type: 2}
+  - {fileID: 11400000, guid: 00542a573ecdc868de5f916d9d9f6d27, type: 2}
+  - {fileID: 11400000, guid: 4955645372236019919f0478401edc4b, type: 2}
+  - {fileID: 11400000, guid: b3bb8211b60d26d0ceaf50febe84d105, type: 2}
+  - {fileID: 11400000, guid: 41048780fc781a0394dde314d1e0af8d, type: 2}

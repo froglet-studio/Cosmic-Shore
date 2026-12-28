@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were Worth About the Same When You Sat Down With It Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were Worth About the Same When You Sat Down With It
+  Description: There was a man and he had a bird and it was in his hand. It had just come. He had been sat on a wall eating a bun, and it had come down and it had stood on his thumb and it weighed the same as a letter. And there was a bush. And there were two of them in the bush. He could see them, they had their heads out. And his brother was there and his brother did the books, and he had said, that is one there, and that is two there. And he had written it down. And the man had said, yes but this one is here. And his brother had said that he had to think about growth. And the bird had some of the bun. And his brother had got into the bush. And there was a lot of noise, and it was the sort of a bush with thorns, and he had come out of the other side of it and he had none. And he was bleeding a bit. And he had said it was a learning experience. And the two of them had come down. They had only wanted to know what was in the bun. And there was one on his knee then and there was one on his hat. And he had not moved for a quarter of an hour. And he had wanted to sneeze. And his brother had got his pencil out. And he had looked at it for a long time and he had put it away again. Fly in between the fingers, up through the bush, round the core, and share your bun.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 03c46dd319430fb8831cabde28c59e06, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1788f7ff86c877cf626071e13f776bd0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 810f163b8b3bb41919c82cc78557f7ec, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 12500
+    FrenzyExit: 11900
+    RestlessEnterVolume: 31742200
+    RestlessExitVolume: 31739000
+    FrenzyEnterVolume: 31790600
+    FrenzyExitVolume: 31781000

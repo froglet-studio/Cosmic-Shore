@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Gone Three Miles and Not Looked Round Once Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Gone Three Miles and Not Looked Round Once
+  Description: There was a duck and it was a bit of beech, and it had four wheels, and the wheels were on wrong so that it went up and down when it was pulled. That is the good bit. And there was a string. And there was somebody on the other end of it, and they had only been walking since Tuesday. And they had gone from the door to the table. And they had gone from the table to the door. And there was a woman and she had been going to answer the telephone. And the duck was going up and down behind. It had one eye on each side so it could see where they had been. And there was the lawn, and the gate, and somebody had left the gate. And they went past the shop. And they went past a dog and the dog had looked at the duck and the duck had not said a thing. And there was a real one on the pond with seven of hers behind her. And she had looked at this. And they had gone past each other, and it was all very formal. And there was a policeman walking, he was walking quite slowly, he was a good way back. And there was a woman with one shoe on. And nobody had shouted. You could tell that they had got the hang of it. And then they had sat down, quite suddenly, on the bottom. And they had looked round. And it had come too. Fly in by the string, over the tail, round the core, and do not look round.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 304bbc0cccad85b693cb091282100be5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 00b03fc88bf6e7301ccf4aa25d61add9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 70c0245a926ef546291e764effa1eeff, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 12800
+    FrenzyExit: 12200
+    RestlessEnterVolume: 16631200
+    RestlessExitVolume: 16628000
+    FrenzyEnterVolume: 16680600
+    FrenzyExitVolume: 16671000
