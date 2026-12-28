@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Has Gone for a Table, It Is More from the Elbow, It Has Trodden on Everybody, It Has Taken Its Shoes Off, There Is Plenty of Room, It Did Not Use to Snore (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Has Gone for a Table, It Is More from the Elbow, It Has Trodden on Everybody, It Has Taken Its Shoes Off, There Is Plenty of Room, It Did Not Use to Snore". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Has Gone for a Table**: Under it, between the legs, and do not bump the top
+2. **It Is More from the Elbow**: Through the crook of its arm, on the way up
+3. **It Has Trodden on Everybody**: Along the row, and say sorry to the coat
+4. **It Has Taken Its Shoes Off**: In by the kitchen, up through the ceiling, and quietly
+5. **There Is Plenty of Room**: Over the chairs, there is plenty of room
+6. **It Did Not Use to Snore**: Over the top of it, and do not say anything
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Again, Again, It Will Only Go Like That Again, Has Anybody Got Any Butter, It Has Slammed the Door, Does It Suit You, It Has Gone Very Quiet (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Again, Again, It Will Only Go Like That Again, Has Anybody Got Any Butter, It Has Slammed the Door, Does It Suit You, It Has Gone Very Quiet". Never run in Unity. Toy Box, Cell Selector.

@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Has Gone for a Table, It Is More from the Elbow, It Has Trodden on Everybody, It Has Taken Its Shoes Off, There Is Plenty of Room, It Did Not Use to Snore** (2026-12-25), six cells:
+
+- **It Has Gone for a Table**: Somebody told the cloud that it could be anything. It could be a dragon. It has had a long think about it and it has gone for a table. It is a very good table. Everybody has come out to look and nobody likes to say.
+- **It Is More from the Elbow**: The lake is meeting the Queen on Thursday and it is practising its wave. It is only a small lake. It has been told it is more from the elbow. It has got all the ducks wet.
+- **It Has Trodden on Everybody**: The fog has come in late to the pictures and it cannot see its seat. It has trodden on the whole row. It has said sorry to a coat. Everybody has missed who did it.
+- **It Has Taken Its Shoes Off**: The people downstairs have been banging on the ceiling and it is the sea that they are banging at. It has been asked to keep it down. It has taken its shoes off. It is going up and down the beach in its socks and it has still found the one floorboard.
+- **There Is Plenty of Room**: The desert is having a party and nobody has come yet. It has got four hundred chairs out. It has got a camel doing the coats. It has gone to have another look at the road.
+- **It Did Not Use to Snore**: There is a hill that is pretending to be asleep because somebody has come about the rates. It is snoring, and it did not use to snore. It has got one eye open and there is a man in a bowler hat looking right at it.
+
 **Again, Again, It Will Only Go Like That Again, Has Anybody Got Any Butter, It Has Slammed the Door, Does It Suit You, It Has Gone Very Quiet** (2026-12-25), six cells:
 
 - **Again, Again**: The mountain is being a horse. It is on its hands and knees and there are four little hills on its back and one of them has got hold of its ears. It said once round the valley, and that was in March.
