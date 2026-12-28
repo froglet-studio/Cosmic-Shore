@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Been Hopping All This Time Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Been Hopping All This Time
+  Description: The core is the pom pom. The slipper came off in about 1870, on the way to bed, and it was very warm in it, so they moved in. The toe is the best end. There is a chapel in the heel. They have put in windows. They always thought that it was a hill. Then this morning there was a thump, and a bit of quiet, and a thump. It got nearer. He has been hopping all this time. And now there is a foot at the top of the stairs. It has got five toes, and it is blue. They have had a meeting. Nobody has said a word about whose slipper it is. They have all got down to the one end, with their beds and the piano, and budged up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 551c3f22cd80735bf77b634db1bc896a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 234cf4da348347f07a6f7d5482733a32, type: 3}
+  Sky: {fileID: 2100000, guid: ce065d39c030a9e1b5f042e1043b99f6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 01fa6ce228d14e439e825464578322bc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1abf14aefa35a5d238c32dc598563311, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 21400
+    FrenzyExit: 20800
+    RestlessEnterVolume: 352323200
+    RestlessExitVolume: 352320000
+    FrenzyEnterVolume: 352382600
+    FrenzyExitVolume: 352373000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Asked If It Went Past the Chemist Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Asked If It Went Past the Chemist
+  Description: The core is the number nine. It said not in service on the front, but she put her hand out, because of her feet, and it stopped. The driver did not look round. She said, do you go past the chemist, and he said that he did not go past anything. They go out by the gas works, and they turn left where there is not a left. It is where they all go. There are sixty of them in there, and nobody has to stop for anybody. The forty-one is dancing with the airport coach. The old ones sit round the edge with their lights low. You wait for an hour, and then three of them come in at once, and they all think that is ever so funny. She has had a small sherry. She has had a dance with the twenty-two, and he is very light on his wheels. They have got to be back out by five. She went home on the nine. It did not go past the chemist, but it did wait.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a33e6ab900bdb75cab9ce90d9ac6cf21, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c63830ae9715dffa5f1dd7db5bfd490c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 082dd95226c8341ec146ba9e0addfc88, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f37582a726a2da6acedb08e9584c328c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6f2ce82b2f33579f39f2d7b37e33834b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 22400
+    FrenzyExit: 21800
+    RestlessEnterVolume: 301441200
+    RestlessExitVolume: 301438000
+    FrenzyEnterVolume: 301504600
+    FrenzyExitVolume: 301495000

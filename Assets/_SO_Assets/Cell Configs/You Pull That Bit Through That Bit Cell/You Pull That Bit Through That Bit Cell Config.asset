@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Pull That Bit Through That Bit Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Pull That Bit Through That Bit
+  Description: The core is Mr Baxter. He is in there. He said that he did not need any help. It is only three bits of wood and a bit of cloth, and one of the bits goes through one of the other bits, and then it is meant to go click. The tide was out when he began, and it has been in twice. At five o'clock yesterday he had got it into a chair, a very good one, but it was the wrong way up and he was under it. People have come along with their own chairs to watch. They have all got a different way of doing it. The man from the hut has not said anything, but he has moved a bit nearer. You can see one of his feet. He would like it to be known that he is having a lovely time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5c650e50e6b35d23314d8bebe0da1921, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e14a0931a4ded76b4926811d92e7d636, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 344c7056f301935a45b4d209d717be6b, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9b28281ea843c0ddf5bdc9983f85218d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2fbd7a95af8c2b694578aaba9355844a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 22400
+    FrenzyExit: 21800
+    RestlessEnterVolume: 342035200
+    RestlessExitVolume: 342032000
+    FrenzyEnterVolume: 342096600
+    FrenzyExitVolume: 342087000

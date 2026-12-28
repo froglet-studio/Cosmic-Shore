@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Takes Them Until Thursday Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Takes Them Until Thursday
+  Description: The core is Hildegard, and she has got to sit still. It is two plaits, and it takes the whole of the village. There is a street to every strand. Everybody in Mill Lane gets hold of theirs and they run over the top of Church Street, and Church Street goes under, and then it is the bakers. They start on a Monday. The one on the left is done, it has got a bow on it, and that is the sail off a boat. They were half way down the other one yesterday when somebody asked her if it was too tight, and she shook her head. It was very good of her to say. They found most of them in the reeds. And it got to be Thursday, and it was finished, and it was lovely. Everybody was lying on the floor. And they fetched the pond, it takes sixty of them to hold it up, and they stood it so that she could see. And she had a look at the one side. And she had a look at the other side. She took her time over it. And she said, do you know, I think that I liked it down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2d6961219b1e830d47ba67c9cc96c822, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f7f9b444bf0b5b4e520b233c8cab79fa, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c23fb1ec3f2c267fc1e0e8c8b7698134, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12600
+    RestlessExit: 12400
+    FrenzyEnter: 26000
+    FrenzyExit: 25400
+    RestlessEnterVolume: 362160200
+    RestlessExitVolume: 362157000
+    FrenzyEnterVolume: 362214600
+    FrenzyExitVolume: 362205000

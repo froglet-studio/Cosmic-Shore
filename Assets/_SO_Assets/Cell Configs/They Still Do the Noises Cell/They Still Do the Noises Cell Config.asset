@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Still Do the Noises Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Still Do the Noises
+  Description: The core is the knot, and it has got to come over the line. It is the roof against the floor. They have been at it for four hundred thousand years. There is one rope, and the ones at the top have got the top of it, and the ones at the bottom have got the bottom. You can hear it if you put your ear to the hill. They go, hup, and there is a drip, and they go, hup. There is a bat who is the referee, it was his father before him. It is all very even. The floor got an inch in the ice age, and they still talk about it. And there is a new one, over at the back. He is about as big as a thumb. He had only been a drip on the Monday. And he had got hold of the end, and he was pulling as hard as he could, and he said, what do we get if we win. And nobody could remember. They passed it along, and it went right round, and somebody thought that there had been a cup. And he said, but it is the roof. And they said, what is. And he said, if we win. It is the roof that comes down. And it went very quiet. They all had a look at it. You could see that the ones at the top were having a look at it as well. And nobody let go. They took it in, ever so gently, an inch, and they let it out an inch, and it has been nil all from that day to this. They are very careful. They still do the noises. It is for the bat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a357e13c203e9741cb3f8b51927b038a, type: 3}
+  Sky: {fileID: 2100000, guid: 659c53e132cfeb830cbff004b31438a3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3588ff14e50c61f8ce54c6a429d38981, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ccca6c2c5a7eda573f1b83357ae5e3b9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 16000
+    RestlessExit: 15800
+    FrenzyEnter: 27000
+    FrenzyExit: 26400
+    RestlessEnterVolume: 283741200
+    RestlessExitVolume: 283738000
+    FrenzyEnterVolume: 283800600
+    FrenzyExitVolume: 283791000

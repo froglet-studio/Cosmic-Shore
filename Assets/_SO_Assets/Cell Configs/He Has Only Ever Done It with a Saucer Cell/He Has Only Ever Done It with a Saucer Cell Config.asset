@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Only Ever Done It with a Saucer Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Only Ever Done It with a Saucer
+  Description: The core is the jelly. It is a very big dinner, it is for the mayor, and it took eleven women since Thursday to lay the table. And in between the fish and the goose there was going to be a conjuror. He did the one with the cards. He did the one with the rabbit. And then he got hold of the edge of the table cloth. He rolled up his sleeves. He has seen it done. He has done it at home, with a saucer, and it was nearly all right. And the drum has started. They have all picked up their glass. Nobody told them to. They only looked at each other, and they did it. The jelly has begun to shake. The mayor has put one hand on the goose. And the rabbit has got back in the hat, and it has pulled the lid down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 309b428a34f51c34a28ce71786daab3a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 092d951af7cbd439a968a92eb269f2a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6075dd2773d50ef8ee9a9a9e9e10748e, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 88fe27d6d8f5157765abcc94d7a14c1f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5e659ce9d6b6239da31cc6c7e92c2b68, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11900
+    RestlessExit: 11700
+    FrenzyEnter: 23400
+    FrenzyExit: 22800
+    RestlessEnterVolume: 270925200
+    RestlessExitVolume: 270922000
+    FrenzyEnterVolume: 270986600
+    FrenzyExitVolume: 270977000

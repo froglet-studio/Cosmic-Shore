@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Bit Was Not off This Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Bit Was Not off This
+  Description: The core is the vase. It is eight hundred years old, and it was a very windy day, and somebody had left a door open. It came to nine hundred and twelve pieces. They have got nine hundred and fifteen of them in. There is a piece with a duck on it. There was never a duck. And it has got a spout now, and Mr Loomis says that it always had one and you can not see it in the photograph. It pours very well. They have turned it round so that the duck is at the back, and it turns out that there is a duck at the back. A lady has come in from the tea room next door with a teapot, and she is just standing there with it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8a7f89c0a70fd3f73acf43d1fa313a6d, type: 3}
+  Sky: {fileID: 2100000, guid: cdf1e3f16521e0ae28c3506fcfc51e93, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9dd04540abe5c4b68518e2416881451f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 68a687359a817871210b047b6a10da56, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14700
+    RestlessExit: 14500
+    FrenzyEnter: 25700
+    FrenzyExit: 25100
+    RestlessEnterVolume: 330300200
+    RestlessExitVolume: 330297000
+    FrenzyEnterVolume: 330354600
+    FrenzyExitVolume: 330345000

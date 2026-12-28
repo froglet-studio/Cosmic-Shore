@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Started Asking for Salt Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Started Asking for Salt
+  Description: The core is the dumpling. It is only alphabet soup, you do it on a low heat and you stir it. And one night it said CAT. They were ever so pleased, and they had the neighbours in. And on the Tuesday it said HAT. And then it said, BIT MORE SALT. Now the cook is a proud man, and he wrote NO in it with a spoon. And it said PLEASE. So that was the start of it. It has not got a Q any more, Stephen had that, and it does very well without. It would like to see the sea. They have turned the gas down, and somebody sits up with it, and they read to it. And this morning it said, WHAT IS FOR DINNER. And nobody has known where to look.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69ea21160d2a5965a324dfdd9a85592e, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f6f7e1105ad4654c518366522b9a4042, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2f1dd4dada328d46bda561f4b3e67a5d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11400
+    RestlessExit: 11200
+    FrenzyEnter: 24700
+    FrenzyExit: 24100
+    RestlessEnterVolume: 225339200
+    RestlessExitVolume: 225336000
+    FrenzyEnterVolume: 225390600
+    FrenzyExitVolume: 225381000

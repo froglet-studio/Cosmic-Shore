@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Said Just the One Go Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Said Just the One Go
+  Description: The core is Mrs Abbott. She is ninety today. She had her cake, and she had her sit down, and then she saw the swing. She said just the one go. Higher, she says. There are sixty of them to push, and then they have to lie down flat, because she comes back. The candles went out the first time that she went over them. There is a hole in the roof in the shape of a shoe. Her daughter says, mum, that is enough now. Higher, she says. She has got her eyes shut. There is a man at the front who has been given her bag to hold. He has held it for two hours. He would like a go, but he does not like to say.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ef14449657cf659822d7d1dd8db02b00, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a162edcf5b8152c05dcd36c956b2305e, type: 3}
+  Sky: {fileID: 2100000, guid: 6b7227e12ae275a4b2d8a079e7d71b04, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 133cf62d534fd8c93acf2ee6f414e55e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 57ed6fb22f86d78c473f63fe4f10df9a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11600
+    RestlessExit: 11400
+    FrenzyEnter: 25100
+    FrenzyExit: 24500
+    RestlessEnterVolume: 307395200
+    RestlessExitVolume: 307392000
+    FrenzyEnterVolume: 307450600
+    FrenzyExitVolume: 307441000
