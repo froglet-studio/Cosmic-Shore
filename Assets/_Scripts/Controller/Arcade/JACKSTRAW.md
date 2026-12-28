@@ -292,6 +292,8 @@ Legendary, 300 s matches (or to the target), one match a rung, strikes a seat a 
 | walk: aiLeadSeconds 1.2 + aiRunOutDistance 300 | 3 | 0.90 | 0.70 | 1.27 | 1.49 | 1.09 | 1.439 | 0.75 | 3 of 4 |  |
 | **walk: aiLeadSeconds 1.2 + aiRunOutDistance 300, 3 seeds** | | | | | | 2.05 | **2.421** | | | swing 2.713 |
 | walk: aiLeadSeconds 1.2 + aiRunOutArrive 120 | 1 | 1.35 | 1.23 | 2.62 | 1.64 | 1.71 | 2.326 | 0.91 | 4 of 4 |  |
+| walk: aiLeadSeconds 1.2 + aiRunOutArrive 120 | 2 | 1.78 | 2.00 | 3.45 | 1.39 | 2.15 | 2.850 | 1.30 | 4 of 4 |  |
+| **walk: aiLeadSeconds 1.2 + aiRunOutArrive 120, 2 seeds** | | | | | | 1.93 | **2.588** | | | swing 0.524 |
 <!-- jackstraw-campaign:end -->
 
 **To continue** (with the three `DOTNET_` variables above on a 16 GB machine, one worker; or more workers on a bigger one):
