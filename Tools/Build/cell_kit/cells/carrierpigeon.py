@@ -16,7 +16,7 @@ KEY = "carrierpigeon"
 SEED = 1295
 NAME = "That Was the Last One in the Basket"
 DESCRIPTION = "There were five hundred men in a ravine and nobody knew where they were, and their own side was dropping things on them. They wrote it on a piece of paper as big as a stamp. They had three pigeons in the basket. Then two. Then they had this one, and it went up and sat in a tree. They threw stones at it. Then it went. It got there with one eye and one leg and a hole through the middle, and the note still on. They gave it a medal and a very small wooden foot."
-PARTS = {"nucleus": "Cucumberslices", "membrane": "Divingboat", "cytoplasm": ("Noongun", "streams"), "sky": "Hewasageneral"}
+PARTS = {"nucleus": "Cucumberslices", "membrane": "Doorstomanual", "cytoplasm": ("Noongun", "streams"), "sky": "Hewasageneral"}
 ORIGIN = {
     "maker": "a living pigeon on its way home",
     "today": "a creature that always goes home",

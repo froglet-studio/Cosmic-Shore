@@ -17,7 +17,7 @@ SEED = 1450
 NAME = "It Did Say Something About Cats"
 DESCRIPTION = "The caiman's the one with the teeth. It's got about seventy, and armour, and it's been here since before there were flowers, and it's in the river, where it lives. So it wasn't really looking up. A cat isn't supposed to do this. It's supposed to stand at the edge and put one foot in and shake it. This one swims better than you do, and it bites harder than a lion, and it goes for the back of the head, once, and that's that, it's more of a click. The ones by the river are the size of a sofa because of all this. There's another caiman along the bank who's seen everything. It's shut its eyes and it's being a log. It's never been so good at it."
 SUBJECT = "A jaguar killing a caiman in a river."
-PARTS = {"nucleus": "Crocbird", "membrane": "Crocodiles", "cytoplasm": ("Feeding", "even"), "sky": "Culvert"}
+PARTS = {"nucleus": "Hereisyourtrouble", "membrane": "Crocodiles", "cytoplasm": ("Feeding", "even"), "sky": "Culvert"}
 ORIGIN = {
     "maker": "living jaguars who don't mind getting wet, and living caimans",
     "today": "a crocodile who hadn't thought of cats",

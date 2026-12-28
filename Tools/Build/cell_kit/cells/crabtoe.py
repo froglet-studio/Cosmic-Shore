@@ -17,7 +17,7 @@ SEED = 1954
 NAME = "He Said It Was Lovely Once You Were In"
 DESCRIPTION = "There's a man and he's rolled his trousers up. And he's gone in, and it's cold, and he's gone, ooh, ooh. And he's shouted back, it's lovely once you're in. And there's a crab, and it's sat on the bottom, it's sat in its place. And there's a foot come down. It's as big as a bus. It's come down right in front of its door. And there's five things on the end, wriggling. So it's thought, well. And it's put its hand out. And it's picked the big one. And he's come up out of that water like a rocket. And he's gone right up the beach with it on. And everybody's stood up. And his wife's said, what's it like. And the crab's let go, it's walked back down, sideways, past the lot of them, and got back in."
 SUBJECT = "A shore crab nipping the big toe of a man paddling in the sea."
-PARTS = {"nucleus": "Eyesopenplease", "membrane": "Threemoretogo", "cytoplasm": ("Bubbles", "even"), "sky": "Notontheboilnow"}
+PARTS = {"nucleus": "Eyesopenplease", "membrane": "Threemoretogo", "cytoplasm": ("Bubbles", "heart"), "sky": "Notontheboilnow"}
 ORIGIN = {
     "maker": "a living crab who was there first",
     "today": "a man with his trousers rolled up",

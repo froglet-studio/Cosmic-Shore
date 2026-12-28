@@ -133,7 +133,7 @@ SHOTS = {
     "thread": by(2, 78, 470, 6, 78, 100, 0, 96),
     "ground": by(4, -300, 60, 340, 0, 130, 0, 90),
 }
-PARTS = {"nucleus": "Weighingscales", "membrane": "School", "cytoplasm": ("Spore", "disc"), "sky": "Trilithons"}
+PARTS = {"nucleus": "Weighingscales", "membrane": "School", "cytoplasm": ("Spore", "disc"), "sky": "Fillherup"}
 FLORA = [
     {"species": "Allium", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.8},
