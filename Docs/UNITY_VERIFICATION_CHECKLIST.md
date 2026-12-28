@@ -8775,6 +8775,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Has Got a Loop at the Back, Do Not Take One from the Bottom, Ring the Bell, We're Going Under, What Is That One Standing On, You've Got It, No, I've Got It, It Is Only the One Peg (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Has Got a Loop at the Back, Do Not Take One from the Bottom, Ring the Bell, We're Going Under, What Is That One Standing On, You've Got It, No, I've Got It, It Is Only the One Peg". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Has Got a Loop at the Back**: Up inside the mountain from the hem and round the core
+2. **Do Not Take One from the Bottom**: Over the edge of the top one, and down a sea at a time
+3. **Ring the Bell, We're Going Under**: Through the spokes, round the rim, and hold your breath at the river
+4. **What Is That One Standing On**: Between the bridges from one end to the other, then under the brothers' arms
+5. **You've Got It, No, I've Got It**: Along under the river between the two lines of them
+6. **It Is Only the One Peg**: Round the pole, and out where the peg has come loose
+7. Frame rate in each with the plants grown.
+
 ## 🔴 You Can Hear the Boats Going Over, Do You Want the End Piece, It Is Uphill Both Ways, The Fluffy Ones Are on Two, This Is Half, Yours Is the Next One Up, Mind Your Heads (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "You Can Hear the Boats Going Over, Do You Want the End Piece, It Is Uphill Both Ways, The Fluffy Ones Are on Two, This Is Half, Yours Is the Next One Up, Mind Your Heads". Never run in Unity. Toy Box, Cell Selector.

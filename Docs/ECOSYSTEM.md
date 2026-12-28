@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Has Got a Loop at the Back, Do Not Take One from the Bottom, Ring the Bell, We're Going Under, What Is That One Standing On, You've Got It, No, I've Got It, It Is Only the One Peg** (2026-12-25), six cells:
+
+- **It Has Got a Loop at the Back**: A wet mountain hung up by its loop on a hook, swinging a bit and dripping, with a river scarf and an umbrella on the pegs beside it.
+- **Do Not Take One from the Bottom**: Five seas in a pile like plates, each one going over its edge into the next, yachts on all of them and everybody's hats in the last.
+- **Ring the Bell, We're Going Under**: A water wheel as big as the sky with a village in each of its twelve buckets, a river for them to go through, and a bell to say when.
+- **What Is That One Standing On**: Three bridges one inside the next, each stood on the piers of the smaller one, and two brothers underneath holding up the last.
+- **You've Got It, No, I've Got It**: A river on the shoulders of sixty-eight people, bends and banks and all, with a boat on it that has not noticed and a road going by underneath.
+- **It Is Only the One Peg**: The sky as a striped tent on one pole, with ropes and pegs all the way round, and the one corner that has blown up and shows what is out there.
+
 **You Can Hear the Boats Going Over, Do You Want the End Piece, It Is Uphill Both Ways, The Fluffy Ones Are on Two, This Is Half, Yours Is the Next One Up, Mind Your Heads** (2026-12-25), six cells:
 
 - **You Can Hear the Boats Going Over**: A lake up on thirty thin stilts with grass round it and boats out, and a dry street underneath with the washing on the line.
