@@ -31333,6 +31333,90 @@ MonoBehaviour:
     - shelf: WillNotLetGoFlora
       config: WillNotLetGo Flora Time
       id: 7ee60be06684ab16f1eba31e55b9e28a
+  - Name: NoShadow
+    configs:
+    - shelf: NoShadowFlora
+      config: NoShadow Flora Charge
+      id: 782940678de713e3bf03b98182e0abeb
+    - shelf: NoShadowFlora
+      config: NoShadow Flora Mass
+      id: ee7b0ec26da8ebe234c0de1a4915b31a
+    - shelf: NoShadowFlora
+      config: NoShadow Flora Space
+      id: 8f80c4b335fe8e283d7972671a9f0de1
+    - shelf: NoShadowFlora
+      config: NoShadow Flora Time
+      id: 1aa79db32403d4d3f7d5de6c3db43faf
+  - Name: FollowMe
+    configs:
+    - shelf: FollowMeFlora
+      config: FollowMe Flora Charge
+      id: 28af1a6ac8d395f3cb18fbc96bf09e7a
+    - shelf: FollowMeFlora
+      config: FollowMe Flora Mass
+      id: 5d0d26bd4b1735da59c5da759f7c7061
+    - shelf: FollowMeFlora
+      config: FollowMe Flora Space
+      id: ff1420e1951a0b8380f0d4152069f1aa
+    - shelf: FollowMeFlora
+      config: FollowMe Flora Time
+      id: 57638816df89400d2cef293ff0757d7d
+  - Name: LastOfThePlain
+    configs:
+    - shelf: LastOfThePlainFlora
+      config: LastOfThePlain Flora Charge
+      id: 696b3a0dac78b995efb097ff120db677
+    - shelf: LastOfThePlainFlora
+      config: LastOfThePlain Flora Mass
+      id: f66285ab50210c063141498864fdc984
+    - shelf: LastOfThePlainFlora
+      config: LastOfThePlain Flora Space
+      id: 47675af33c48dd27223cca71cc6526d6
+    - shelf: LastOfThePlainFlora
+      config: LastOfThePlain Flora Time
+      id: 035816799cc1cd8cdbe23357a0aff6d3
+  - Name: SleepsUpThere
+    configs:
+    - shelf: SleepsUpThereFlora
+      config: SleepsUpThere Flora Charge
+      id: 7ef6b13232f6076e06e6f318744251f3
+    - shelf: SleepsUpThereFlora
+      config: SleepsUpThere Flora Mass
+      id: d00d32c8fe515c4f9c689472c8f4057d
+    - shelf: SleepsUpThereFlora
+      config: SleepsUpThere Flora Space
+      id: e8269bfcfc379a9385e5eab2deadce02
+    - shelf: SleepsUpThereFlora
+      config: SleepsUpThere Flora Time
+      id: 70ac67cefdf03ab1fb8f293dbf685d7d
+  - Name: PaysNoRent
+    configs:
+    - shelf: PaysNoRentFlora
+      config: PaysNoRent Flora Charge
+      id: e647d0991a62cdccefea90482bf903f5
+    - shelf: PaysNoRentFlora
+      config: PaysNoRent Flora Mass
+      id: b8a1f720c72ed4e11aba791c0877e027
+    - shelf: PaysNoRentFlora
+      config: PaysNoRent Flora Space
+      id: 6d3d147ee08a330fd1ffb992b9255442
+    - shelf: PaysNoRentFlora
+      config: PaysNoRent Flora Time
+      id: 8b46c19a435ba6a0abbff80150c2fd3b
+  - Name: OutOfAllProportion
+    configs:
+    - shelf: OutOfAllProportionFlora
+      config: OutOfAllProportion Flora Charge
+      id: ef2be8cf998d3b3bcee57a1af790341c
+    - shelf: OutOfAllProportionFlora
+      config: OutOfAllProportion Flora Mass
+      id: fea63bea36e86b3e1ae859a5e6509abb
+    - shelf: OutOfAllProportionFlora
+      config: OutOfAllProportion Flora Space
+      id: c96213d16e82eae3491abb4ddcc25627
+    - shelf: OutOfAllProportionFlora
+      config: OutOfAllProportion Flora Time
+      id: 3bbe95fc5d4ec76503be4cd44d8d3623
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -35868,6 +35952,18 @@ MonoBehaviour:
     Description: "It moved once today. That was enough. Each element is its own plant."
   - Species: WillNotLetGo
     Description: "No jaws, and it never needed them. Each element is its own plant."
+  - Species: NoShadow
+    Description: "Exactly as bright as the sky, so there is nobody there. Each element is its own plant."
+  - Species: FollowMe
+    Description: "One finds it, one breaks it open, both eat. Each element is its own plant."
+  - Species: LastOfThePlain
+    Description: "The tops are where the ground used to be. Each element is its own plant."
+  - Species: SleepsUpThere
+    Description: "Ten months without once sitting down. Each element is its own plant."
+  - Species: PaysNoRent
+    Description: "It ate the tongue and took the job. Each element is its own plant."
+  - Species: OutOfAllProportion
+    Description: "The smallest hunter with fur, and it did not get the message. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

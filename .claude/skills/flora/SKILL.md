@@ -1341,6 +1341,9 @@ Each of these was wrong in the first picture and right after the change named.
 * A crystal shut in on all sides by a solid block of ground can root nothing: every plate comes back out of reach. Put it in the tunnel.
 * A long thing hanging straight down from a body that stands clear of the ground is a leg: lampreys had to trail back along the trout.
 * Animals that nobody would know alone are named by their work: two sausages in a tunnel with soil flying out of the shaft are naked mole-rats.
+* A hunter with its catch in its jaws is a mother with her young until the body says otherwise: the weasel had to be long and low, with short legs, and the vole needed a tail.
+* A bird cut out of a full moon is named as a bird at once and as a kind only by its outline: line the hole with a bright edge, and give a swift long bent wings and a forked tail.
+* The camera fits by height: tall grass behind a long low animal brings both its ends back into the picture.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

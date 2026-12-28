@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 PaysNoRent, NoShadow, LastOfThePlain, SleepsUpThere, OutOfAllProportion, FollowMe (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **PaysNoRent**: does the louse read as sitting where the fish's tongue should be?
+2. **NoShadow**: do the lamps under the hatchetfish read as light, not as legs?
+3. **LastOfThePlain**: do the three read as rock, not as buildings?
+4. **SleepsUpThere**: does the hole in the moon read as a flying bird?
+5. **OutOfAllProportion**: does it read as a weasel with a vole, not a cat with a kitten?
+6. **FollowMe**: do the bird, the badger and the bees' tree read as one story?
+
 ## 🔴 FollowsTheOneInFront, StandsThereAllDay, WillNotLetGo, TeethFirst, ItIsMeantToSmell, LiftHome (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
