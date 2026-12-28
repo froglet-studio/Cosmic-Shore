@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Crept Up for an Hour and She Was Looking at Him Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Crept Up for an Hour and She Was Looking at Him
+  Description: And there are lions and there are cows, and the cows go out in the morning and some of the time one does not come back. And the farmer gets cross and he goes after the lion. And so it is bad for everybody. And there was a man and he was watching a lion, and it was creeping up on an antelope, and she turned round and looked at it. And it stopped! And it lay down and it pretended. Because it is no good if they have seen you. And he thought, I have got an idea. And he cut a potato! And he made a stamp, and he dipped it in the paint. And he did two great big eyes on every cow, one on each side of her bottom. And some he did with only a cross on. And some he did not do. And they went out, two thousand of them, for four years. And they went along eating, and their bottoms were looking at everything. And the lions took some of the plain ones, and they took some of the crosses. And they never took one with eyes on, not one, ever. And there was a lion in the grass, and he had been so quiet. And he looked up. And he said, sorry, madam.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5bfd184ea9e39b641be154238483e1d9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bbf19f29e5461f79b2d6af1b8c421fd0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c69464770a306d37b92dbc308a119d39, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 20300
+    FrenzyExit: 19700
+    RestlessEnterVolume: 35661200
+    RestlessExitVolume: 35658000
+    FrenzyEnterVolume: 35712600
+    FrenzyExitVolume: 35703000

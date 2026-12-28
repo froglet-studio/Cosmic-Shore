@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: It Had Got Up Early and It Was Looking at the Shed Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 0d1f1a71cc64569fe09879862f3c41d7, type: 2}
+  - {fileID: 11400000, guid: 1468e086525947495341c41058137675, type: 2}
+  - {fileID: 11400000, guid: 1c6c9ffec381f591aa2b72ae87e91e6f, type: 2}
+  - {fileID: 11400000, guid: 2f4d8e223b0f3d706b8f6bbbd5e5476f, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: b347343fcb07c5a42e539013ee243c7b, type: 2}
+  - {fileID: 11400000, guid: 10d067236bbb576a9390e01265940934, type: 2}
+  - {fileID: 11400000, guid: 5adf02af1c3ded213382c2b7dc36a26f, type: 2}
+  - {fileID: 11400000, guid: 6c595552bd6bb28040d6747e09649399, type: 2}
+  - {fileID: 11400000, guid: ec77a0b07f436992ba2b21044343c758, type: 2}

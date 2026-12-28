@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Did Not Like the Fast Ones and They Went and Stood Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Did Not Like the Fast Ones and They Went and Stood
+  Description: And there were a thousand cows and nine weeks. And two men from the college came with a box and they put it in the shed. And they played them a slow song, and it was the one about everybody hurting. And the cows all put their heads down. And they gave more! It was only a cup, it was a pint and a bit, but that is every cow and every day. And then they played them a fast one with a lot of drums. And they did not give any more at all, and some of them stood on the bucket. And it has to be slow. It has to be slower than your heart. And they like the one about the bridge, and they like the one by the man who could not hear. And they like a lady singing by herself. And they do not like it when the farmer sings, and he was a bit hurt. And there is an old song that people had, just for milking, and it goes at the speed that your hands go. And so they did know. And now there is a farm where they have got a harp. And I sang to the fridge.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 017837c41e1bab2610ed07ef669a3144, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 03b58a0c7a9e2c9f1efee9d81aae46f2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 040726361fa5f2dd9ae175ade7f15762, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 19000
+    FrenzyExit: 18400
+    RestlessEnterVolume: 54509200
+    RestlessExitVolume: 54506000
+    FrenzyEnterVolume: 54571600
+    FrenzyExitVolume: 54562000

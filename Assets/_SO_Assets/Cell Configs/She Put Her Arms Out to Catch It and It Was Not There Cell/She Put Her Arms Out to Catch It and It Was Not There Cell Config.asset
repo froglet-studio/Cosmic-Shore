@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Put Her Arms Out to Catch It and It Was Not There Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Put Her Arms Out to Catch It and It Was Not There
+  Description: And she has got a head like a triangle and she can turn it round and look at you. And nobody knew if she can tell how far off a thing is, with only that bit of brain. And so they made her some glasses. And they were as big as a lentil, and one was blue and one was green. And they stuck them on with beeswax, and she let them. And they hung her upside down from a little ceiling because that is how she likes to sit. And then they put a film on. And it was only a spot. And it went round and round. And with no glasses she just looked at it. And then with the glasses on it came OUT of the screen, right up to her nose! And she shot her arms out to get it. And there was nobody there. And she looked at her hands. And they did it again, and she did it again. And so she can see how far. And nobody else who is that small can do it. And they took the glasses off and put them in a box with a label. And she cleaned her face for a very long time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5bfd184ea9e39b641be154238483e1d9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5a201e8b95d577f0b32a41ce6b4745ea, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 522e6a709575e6ebfa321ca12cc4b683, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 15000
+    FrenzyExit: 14400
+    RestlessEnterVolume: 56360200
+    RestlessExitVolume: 56357000
+    FrenzyEnterVolume: 56408600
+    FrenzyExitVolume: 56399000

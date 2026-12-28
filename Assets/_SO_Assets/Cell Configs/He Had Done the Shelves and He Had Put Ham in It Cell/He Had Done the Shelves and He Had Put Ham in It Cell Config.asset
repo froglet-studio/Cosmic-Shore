@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Done the Shelves and He Had Put Ham in It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Done the Shelves and He Had Put Ham in It
+  Description: And there were so many mosquitoes that everybody had a fever. And there was a doctor, and he thought, what eats a mosquito. And he thought, he needs a house. And so he got some boxes and he put them up and nobody came. And so he built a tower. And it was thirty foot high and it was on legs, and it had a roof like a church. And he did all little shelves inside for them to hang on. And he did them a slide so that he could get the poo out, because you can sell it. And he wrapped up some guano in cloth so it smelled like home, and he hung up some ham. And he waited. And there was not one bat! There were some sparrows. And he had spent all his money on it. And so he went and he lived in a cave with them for a bit to see what they like. And he found out that it was the smell and it was the wood and it was where it was. And he built another one by the lake. And they came. And there were two hundred and fifty thousand of them! And every night they came out, and it took two hours, and it was like smoke, and people brought their chairs. And the fever went. And there was a brass band, and he tried that as well, to get them out of the old place. And they did not like brass.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 212118006b44f8540d06110e78deff0d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 20090eb4155966efc2885edb54ac0b82, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 22000
+    FrenzyExit: 21400
+    RestlessEnterVolume: 31314200
+    RestlessExitVolume: 31311000
+    FrenzyEnterVolume: 31365600
+    FrenzyExitVolume: 31356000

@@ -48932,3 +48932,35 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **It Was Just the Same and It Took a Week to Get It Off**: do the two halves of the bath read?
 31. **They Have Agreed On It Before They Are Even Born**: does the egg read, with its crack?
 32. **She Was Fat and She Leaned Back**: does the running machine read?
+
+## 🔴 Twenty-seven more small worlds: a mantis at the cinema to a boy and one marshmallow (2026-12-28, `claude/small-worlds-84`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **She Put Her Arms Out to Catch It and It Was Not There**: do the two lenses read?
+2. **He Rang His Friend and They Sang and Then He Rang Again**: does the parrot read inside the screen?
+3. **It Was Not Quiet in There, It Was Never Quiet in There**: do the weeds and their bubbles read?
+4. **It Had Got Up Early and It Was Looking at the Shed**: does the flower read, with the others behind it?
+5. **She Had Eaten a Gate and You Would Not Have Known**: do the nails read round the core?
+6. **It Is Going Away and It Is as Quick as Your Fingernails**: do the tray and the green light read?
+7. **You Could See the Year That Everybody Was Shouting**: do the stripes read?
+8. **It Did Not Want to and Then It Could Not Stop**: does the cloth wave?
+9. **The Bubble Got It Right and the Man With the Ruler Did Not**: do the walls and the pegs read?
+10. **It Was Fourteen Thousand Bits and They Were All Hers**: do the spider and the strings read?
+11. **He Went Up One Rung and Everybody Hung Out Their Washing**: do the jar and the ladder read?
+12. **You Cannot Tip It Up or It Falls Out**: can you fly down into the bowl?
+13. **He Had Crept Up for an Hour and She Was Looking at Him**: do the two eyes stare?
+14. **He Was Picking Up a Pig and It Started**: does the face read?
+15. **They Did Not Like the Fast Ones and They Went and Stood**: do the horn and the cows read?
+16. **It Was Only a Bit Brown and Everybody Had Said**: does the tooth read, with its eyebrows?
+17. **They Broke In and They Did Not Take Any Money**: does the cheese read, with the bit gone?
+18. **He Had Done the Shelves and He Had Put Ham in It**: do the bats read, going out in a curl?
+19. **It Came Up Through the Seat and It Was Late**: do the nose and the smells read?
+20. **He Did the Legs First and It Had Leaves on the Back**: does the chair read?
+21. **It Has to Be Cold and It Has to Shake and So We Went Up**: does the aeroplane read?
+22. **They Came Up in Their Hundreds and It Was Only Him**: do the mole and the worms read?
+23. **There Was No Glue in It and It Was Only Pages**: do the pages of the two books read?
+24. **She Knew What He Was Thinking Because She Had Done It**: does the jay read, with the core for her eye?
+25. **She Made It Up Herself When She Was Four Months**: do the dolphin and the whistle read?
+26. **She Liked It Until She Saw What the Other One Had**: does the face read, with the cucumber flying round it?
+27. **He Turned His Chair Round So It Could Not See Him**: do the hands over the eyes read?

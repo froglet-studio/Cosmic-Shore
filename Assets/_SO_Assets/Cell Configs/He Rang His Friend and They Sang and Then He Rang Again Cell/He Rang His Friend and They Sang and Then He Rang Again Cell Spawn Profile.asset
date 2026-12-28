@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: He Rang His Friend and They Sang and Then He Rang Again Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: fbed30d27644b19e42a30a350b9e9e2f, type: 2}
+  - {fileID: 11400000, guid: 956b872205f5363057c7f1ecdec34462, type: 2}
+  - {fileID: 11400000, guid: 01c3b59427f6ddb0c7dc98e5a9d3eaa4, type: 2}
+  - {fileID: 11400000, guid: 08a389dcad9d968c26b3af50a67428ac, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 2b48c19d0857219d2059376f3ea3beb1, type: 2}
+  - {fileID: 11400000, guid: adfd7409e4d679057080eadaa5f349a3, type: 2}
+  - {fileID: 11400000, guid: cca290ed7f770b476c75563a2775e1de, type: 2}
+  - {fileID: 11400000, guid: 91a58bf364de4e45112304073ff33aac, type: 2}
+  - {fileID: 11400000, guid: a61818a8f98c1cd206c018b9cd765f9f, type: 2}

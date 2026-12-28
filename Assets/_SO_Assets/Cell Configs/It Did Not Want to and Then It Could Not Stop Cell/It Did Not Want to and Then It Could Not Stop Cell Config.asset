@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Did Not Want to and Then It Could Not Stop Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Did Not Want to and Then It Could Not Stop
+  Description: And you would think that a flag would go straight. Because the wind is straight. And it does not go sideways, it goes along. And so who is pushing it sideways. And there was a lord who thought about it, and he had a very big beard, and he did a sum and it said it will always flap. And then there was a man with some washing up. And he had two strings and he let the soap run down in between, like a window, and it was running all the time and it was taller than the door, and it was all purple and green. And he hung a bit of silk thread in it. And that was his flag, and it was as long as a caterpillar. And it hung straight down, and the soap went past it on both sides and you could see the colours. And then he pushed it a little bit. And it went mad! And it went like a fish. And you could see all the curls coming off the end of it. And then he stopped it with his finger. And it stayed stopped. So it can do both, and that was not in the sum. And he did two of them, side by side, and they flapped together. And there is a crisp packet on the fence outside. And it has been doing it since Tuesday.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 170a7d11b8a120877771c2fa104f60c8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 650e128a2a0fbe1833d061108eec9acb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 529cc55fecb725a145d214a47ed908fc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7100
+    RestlessExit: 6900
+    FrenzyEnter: 19600
+    FrenzyExit: 19000
+    RestlessEnterVolume: 37946200
+    RestlessExitVolume: 37943000
+    FrenzyEnterVolume: 37998600
+    FrenzyExitVolume: 37989000

@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: He Had Done the Shelves and He Had Put Ham in It Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: f1ad81bc502d37ee311e2c6dba00cd62, type: 2}
+  - {fileID: 11400000, guid: 22e6f04dc88ff241f362c0abebe531e0, type: 2}
+  - {fileID: 11400000, guid: a65de15e449a63e575d3cc3682e4d6c2, type: 2}
+  - {fileID: 11400000, guid: ee4ddbfc6895a8fb884efe9b48035018, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: cd7e02bc626f1a5f7323275c665b0e23, type: 2}
+  - {fileID: 11400000, guid: 790dcee38f153a64b9a04eae883fb5a0, type: 2}
+  - {fileID: 11400000, guid: f379e1d3497b12d644015d415cd92974, type: 2}
+  - {fileID: 11400000, guid: c0ab3ec514bfce70e77bda963a747883, type: 2}
+  - {fileID: 11400000, guid: eb47640bf86cd72abbe50bddbf4e9468, type: 2}

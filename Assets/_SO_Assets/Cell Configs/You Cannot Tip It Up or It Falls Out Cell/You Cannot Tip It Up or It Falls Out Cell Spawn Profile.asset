@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: You Cannot Tip It Up or It Falls Out Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: dd6c29cfe5416948a05207eb232152eb, type: 2}
+  - {fileID: 11400000, guid: d7efe341682b20fc86081c1c883a9680, type: 2}
+  - {fileID: 11400000, guid: c85e9d9e8a3806ca2b0dfefee47e93b5, type: 2}
+  - {fileID: 11400000, guid: 5c6385743362a2c4267330d9786a7ded, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: f379e1d3497b12d644015d415cd92974, type: 2}
+  - {fileID: 11400000, guid: 1049223b4347a2b29ecf26bc94d6bcb1, type: 2}
+  - {fileID: 11400000, guid: 903e7816d98349d666dab489581ac1f9, type: 2}
+  - {fileID: 11400000, guid: a5eb6350a813cd8a29707260a8150595, type: 2}
+  - {fileID: 11400000, guid: f458be60dffc80d13a279e5ce07a452a, type: 2}

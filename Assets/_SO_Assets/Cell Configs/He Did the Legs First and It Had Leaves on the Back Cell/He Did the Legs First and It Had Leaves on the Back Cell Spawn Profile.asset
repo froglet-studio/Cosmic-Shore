@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: He Did the Legs First and It Had Leaves on the Back Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: dacda833fdc4024ef959f3a4e27ca554, type: 2}
+  - {fileID: 11400000, guid: 22815bbb7c78d7953bbef1d8af714856, type: 2}
+  - {fileID: 11400000, guid: 8ccfb4b0b4e291da866e662a2a87c945, type: 2}
+  - {fileID: 11400000, guid: fc9dd1ae5b7f22c706b3fa172cab7cfc, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 63ea8448197154931a11446224f6e9d6, type: 2}
+  - {fileID: 11400000, guid: 1ca285949be55fe8ea318a5cc9ddf562, type: 2}
+  - {fileID: 11400000, guid: fd5bbdd43b306866cfee515141b5e52e, type: 2}
+  - {fileID: 11400000, guid: 94b7f63793d7820818c5e44c5c6a06be, type: 2}
+  - {fileID: 11400000, guid: ae9e131c491daac3fd356aadb2af37b2, type: 2}
