@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Still Say It for Money and They Have Forgotten Why Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Still Say It for Money and They Have Forgotten Why
+  Description: It is a shop, and it is in the snow, and everything in it has got a price, and the price is in squirrels. And there was a very cold country and there was not any gold, and there were a lot of trees, and in the trees there were squirrels, and they had such soft coats. And people from hot places wanted them for hats. And so that was the money. And you had ten in a bundle, and four bundles was a proper one, and you could have an ear for your change. And if you were naughty the judge said, that is twenty squirrels. And you kept them in a box, and moths got in, and then you were poor. And the word for money there, it used to be the word for squirrel skin, and it still is. And they say it at the bank. And there was a big king, and the towns had to send him squirrels, thousands of them, in a boat. And there was a bit of time when lots of people in the hot places got ill and in the cold places not so many did, and somebody clever thinks that it is because of the fleas. And the squirrels sit up in the tree and they look down at the shop. And one of them has got a lot of nuts, and it says, that is my money, and you can eat it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4f29d7a73c1b73266038fb4ec6c42743, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1be17f3039cb9f94a6b0cd235f39ff95, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 46e1d7bced2b96f749f981339b1e9dcc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 47054200
+    RestlessExitVolume: 47051000
+    FrenzyEnterVolume: 47100600
+    FrenzyExitVolume: 47091000
