@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Coming Out of the Stones and It Is Nearly Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Coming Out of the Stones and It Is Nearly Here
+  Description: It had not rained for ever so long. And the ground was hard, and it had cracks in, and there was a dog and he was lying down. And then he put up his nose. And everybody knows that smell. And it is the best one, and nobody knew what it was. And there were two people, and she was called Isabel, and they were in Australia, and they had got some rocks. And they cooked the rocks. And you would not think that there is anything in a rock. And they did it with steam, and there was a pipe, and at the end there was one drip, and it was yellow. And they smelled it. And it was the whole of the summer. And it is an oil, and it comes out of the plants when they are hot, and it goes and it hides in the stones, and it waits. And then there is one drop of rain, and it lands, and it goes fizz, like pop. And there are tiny bubbles and they jump up and they have got the smell on their backs. And it needed a name, and so they went and got two words from the Greek, and one is a stone, and one is the thing that the gods have got instead of blood. And there was a town in India and they had been putting it in bottles for years and years, and they were very polite about it. And here it is. It is on your arm, there is one. And the lady at the bus stop has not put up her umbrella. And she is just standing there with her face.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a558714647aa2dd3c83f5667199e71d7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 170a7d11b8a120877771c2fa104f60c8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f9085c6d17b11bb1c257d6678fb3bb8a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e174dd1b4972545473bde5b9399ad286, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 12500
+    FrenzyExit: 11900
+    RestlessEnterVolume: 42861200
+    RestlessExitVolume: 42858000
+    FrenzyEnterVolume: 42907600
+    FrenzyExitVolume: 42898000

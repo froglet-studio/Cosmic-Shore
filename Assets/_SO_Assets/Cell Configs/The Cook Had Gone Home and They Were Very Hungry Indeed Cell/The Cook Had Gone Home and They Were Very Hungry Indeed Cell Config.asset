@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Cook Had Gone Home and They Were Very Hungry Indeed Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Cook Had Gone Home and They Were Very Hungry Indeed
+  Description: It was the very end of the night, and he was putting the chairs on the tables. And the door opened. And there were twelve ladies, and they had been shopping, and they had come over the bridge, from the other country, and they had all got hats on and they all wanted their dinner. And he said, yes, of course. And he went into the kitchen and there was nobody. And the cook had gone. And there was a cupboard. And in the cupboard there was a cheese, and there were some old tortillas, and there was a jar of the little hot green ones. And his name was Ignacio, and when you are called Ignacio, everybody calls you Nacho. And he was not a cook. And he cut, and he cut, and he put it in, and he burned his thumb. And he came out with it up on one hand like it was a king's. And it was a mountain and it was dripping. And it went quiet. And then somebody said, oh. And somebody said, is there any more. And she said, what is it called. And he looked at the ceiling. And he said, they are Nacho's special. And there is one that has got all the cheese on, and there are twelve ladies, and they have all seen it. And they are all being very polite. And the bridge is still there. And now they have them at the football. And nobody ever says thank you, Nacho.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81d39003dc676e12ce9b2b46e323b1fc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9ca607c34ab69abe2f50f86c18468205, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 07153fcd928df208c47afd84caeeb108, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1e547ea3b7df0136df8f47815cb12429, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6400
+    RestlessExit: 6200
+    FrenzyEnter: 11600
+    FrenzyExit: 11000
+    RestlessEnterVolume: 84139200
+    RestlessExitVolume: 84136000
+    FrenzyEnterVolume: 84186600
+    FrenzyExitVolume: 84177000

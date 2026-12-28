@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Is Number Forty and She Would Like to Be Gladys Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Is Number Forty and She Would Like to Be Gladys
+  Description: There were some people and they went to five hundred farms and they asked a question, and the farmers thought that it was a joke. And it was, do your cows have names. And one farmer said, no, they have got a number in their ear. And one farmer said, that is Daisy, and that is Buttercup, and that is Mrs Thompson, and that one is Trouble. And they wrote it down. And then they counted the bottles. And it was the ones with the names. And it was a whole bath more, every cow, every year. And it is not the name, it is that he knows it. And he goes down the row in the morning, and it is still dark, and he has got a cold hand, and he says sorry about my hand. And he scratches her just there. And there is a cow in the next field, and she has got a number, and it is four hundred and two. And she has heard. And she has put her head through the hedge. And she looks at him, and she has got very long eye lashes. And he says, hello, and who are you. And nobody has ever asked her. And he looks at her for a bit. And he says, you look like a Gladys. And you should have seen it. And she went home and she did not walk like she did before. And in the morning there was a bucket, and then there was another bucket. And they had to go and get the bath.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5bfd184ea9e39b641be154238483e1d9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 56ee98b22585a470aa4cdb7c324045cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cb25e3c0f2cfa28f9d6a58b8473e999b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b3bc9769b63ba690d9ff7a2fe0f6252e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 51007200
+    RestlessExitVolume: 51004000
+    FrenzyEnterVolume: 51053600
+    FrenzyExitVolume: 51044000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were Made to Measure and There Were No Tadpoles Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were Made to Measure and There Were No Tadpoles
+  Description: Nobody knew how you get a tadpole. And there was a man called Lazzaro, and he wanted to know, and he wanted to know everything, and once he threw a duck off a roof, only a little roof. And so he thought about it, and he got out his needle. And he made some trousers. And they were for a frog. And they were made out of silk, and later on they were made of bladder because the silk let the wet in. And they had got braces, because a frog has not got any hips. And you try it. And he had one frog under his arm, and he had one leg in, and the other leg was already in the pond. And it went on all day. And there were frogs in trousers all over the house. And they were on the stairs, and there was one in the hat, and there was a lady who came about the rent. And they jumped, and they were ever so smart, and one of them looked like a mayor. And then they went back in the pond with the lady frogs. And in the pond where nobody had got any trousers there were tadpoles, and you could not see the bottom. And in the other pond there was not one, there was not one single one. And so he knew. And he wrote it down. And he undid all the buttons. And they went off, in a row, by the light of the moon, and they looked cold. And there was one who would not take them off. And he is still there, and it is Sunday.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 170a7d11b8a120877771c2fa104f60c8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1c5ce2d82d5add4fc1c734695febd1b4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b1ba75899614553a0fe165e8a35869b5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 11700
+    FrenzyExit: 11100
+    RestlessEnterVolume: 46401200
+    RestlessExitVolume: 46398000
+    FrenzyEnterVolume: 46447600
+    FrenzyExitVolume: 46438000

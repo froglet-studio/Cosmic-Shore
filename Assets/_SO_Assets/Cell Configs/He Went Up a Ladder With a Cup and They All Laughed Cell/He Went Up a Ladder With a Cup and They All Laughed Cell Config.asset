@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Went Up a Ladder With a Cup and They All Laughed Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Went Up a Ladder With a Cup and They All Laughed
+  Description: There was a barrel and it was a very good one, it was oak, and it had got iron round it, and it was full right up. And he made a hole in the top. And he put a pipe in the hole, and the pipe was as thin as a pencil, and it was as tall as a church. And everybody came out to see. And he went up on the balcony, and he had got a little funnel and he had got a cup. And they laughed. And he poured. And it is not much, a cup of water, it is only a cup of tea. And it went up the pipe, it went up and up, because there was no room for it to go fat. And it went past the first window. And the barrel went, crick. And they stopped laughing. And it went past the second window, and there was a lady cleaning it, and she watched it go by. And the barrel went, creak. And a tiny bit of water came out between two of the planks, and it was like a hair. And water does not mind how fat you are, it only minds how tall. And he had got a tiny bit left in the cup. And he looked down. And they were all shaking their heads at him. And he looked at the cup. And he tipped it. And you never saw anybody run like it. And there was a hoop and it went all the way down the hill by itself. And there were planks in the tree. And the cooper came, and he said, who has done that. And he put the cup behind his back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8eeda4ecdac101d2af00713d7491f540, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0c1581ac4311289872fbd811e51c27d6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 11100
+    FrenzyExit: 10500
+    RestlessEnterVolume: 42146200
+    RestlessExitVolume: 42143000
+    FrenzyEnterVolume: 42193600
+    FrenzyExitVolume: 42184000

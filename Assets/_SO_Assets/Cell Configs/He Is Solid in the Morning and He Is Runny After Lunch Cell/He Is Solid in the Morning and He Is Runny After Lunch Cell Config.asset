@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Solid in the Morning and He Is Runny After Lunch Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Solid in the Morning and He Is Runny After Lunch
+  Description: There was a man and he was very clever, and he looked at things that run. And there is honey, and there is tar, and there is paint. And he had got a cat. And there was a glass bowl on the side, and it was for the salad, and he came in and it was full. And it was full right up to the edges, and there were no gaps, and it was purring. And he got out his book. And it says that a solid keeps its own shape, and it says that a liquid takes the shape of what it is in. And he looked at the cat. And he put him in a box and he was a square. And he put him in a sink and he was a sink. And there was a vase, and nobody had said that he could, and he was all in it, and there was one ear. And he put him on a wall and he dripped. And if you wait then he goes down between two cushions and he comes out on the floor. But if you try to give him a bath, then he is a solid. And he is a very pointy one. And he wrote it all down with sums in it. And they gave him a prize, and it was a silly one, and he was so pleased, and he went to get it. And there was somebody at home. And the clever man's mum rang up. And she said, where is he. And they said, he is in the teapot. And she said, all of him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7a66941e1c49b2638c5ff714e81c5f3c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f69d28564764d6a1f432dc27d4a69b86, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fa5833af8a21095028f1f60656c2abe7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 48103200
+    RestlessExitVolume: 48100000
+    FrenzyEnterVolume: 48150600
+    FrenzyExitVolume: 48141000
