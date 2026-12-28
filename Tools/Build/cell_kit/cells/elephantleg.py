@@ -17,7 +17,7 @@ SEED = 1975
 NAME = "That Is Her Ninth, She Keeps Growing"
 DESCRIPTION = "There's a hospital in Thailand and it's for elephants. And there's one come in when she was seven months old, and she'd trod on something somebody had left in the ground. And she'd got three. And they weigh a lot, elephants, you want four. And there's a doctor there who makes legs for people. And he's had a look at her. And he's gone and got a lot more plastic. And they've strapped it on and she's stood there and she's gone like that, and she's gone like that. And then she's gone to find somebody to show. And she's grown. So she's had another. And she's had another. She's on her ninth. And the first one, it's stood on a shelf there, it's about that big, it'd do for an umbrella. And of a night he takes it off her, and she holds it for him."
 SUBJECT = "Mosha, an Asian elephant who lost a leg to a landmine and walks on a prosthetic leg at an elephant hospital in Thailand."
-PARTS = {"nucleus": "Visitinghours", "membrane": "Foam", "cytoplasm": ("Clover", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Visitinghours", "membrane": "Isitstillthere", "cytoplasm": ("Clover", "even"), "sky": "Lanterns"}
 ORIGIN = {
     "maker": "a living elephant with a new leg",
     "today": "a doctor who makes them",

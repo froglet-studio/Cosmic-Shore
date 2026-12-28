@@ -17,7 +17,7 @@ SEED = 1853
 NAME = "Number Five Has Put a Bell On"
 DESCRIPTION = "There's a hedgehog and he needs a mile. Every night. And it's all fences now. So there's a lady on the end and she's cut a hole in the bottom of hers, it's as big as a side plate. And she's gone next door and she's told them. And they've cut one. And it's gone all the way round, there's eight of them done it, and they'd not spoken since the parking. And there's one done his with a little arch, and he's put slates on it. And there's one says library, it's got a ramp. And there's a feller at number five, he wasn't having it. He said, I've just had that fence done. And he's come down in the night for a glass of water and there's a hedgehog looking at his fence. It wasn't doing anything. It was just stood there. And he's gone and got his saw. He was out there in his pyjamas. And it said thank you. Well it sneezed."
 SUBJECT = "hedgehog highway, holes cut in garden fences so a hedgehog can walk from one garden to the next"
-PARTS = {"nucleus": "Allofyou", "membrane": "Roots", "cytoplasm": ("Leaf", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Allofyou", "membrane": "Isitstillthere", "cytoplasm": ("Leaf", "even"), "sky": "Moonrise"}
 ORIGIN = {
     "maker": "a living hedgehog who needs a mile",
     "today": "eight neighbours who hadn't spoken since the parking",

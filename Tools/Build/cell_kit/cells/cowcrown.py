@@ -17,7 +17,7 @@ SEED = 2012
 NAME = "She Has Been Up There Since June and Nothing Happened"
 DESCRIPTION = "A cow coming down off the mountain in a hat as big as a table, all flowers, and the core's her bell. They go up in June, to the top, for the grass. And they come down in September. And if they've all come down, if nobody's fell off anything, then the one in front gets the hat. There's fir in it, and there's paper roses, and there's a mirror so the bad luck sees itself and goes home. And everybody's out on the pavement. And she knows. She's going very slow. There's a bus behind her. It's been behind her since the church."
 SUBJECT = "The Alpine cattle drive in September, when the leading cow wears a tall floral headdress and a great bell if no animal was lost."
-PARTS = {"nucleus": "SeedHead", "membrane": "Fronds", "cytoplasm": ("Petal", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Agoodlikeness", "cytoplasm": ("Petal", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "a living cow who had a good summer",
     "today": "a lad in short trousers with a stick",

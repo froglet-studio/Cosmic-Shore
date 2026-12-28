@@ -17,7 +17,7 @@ SEED = 1922
 NAME = "It Has Not Chewed It, It Is Just Minding It"
 DESCRIPTION = "There's a forest in India and there's a man looks after it, and he's stood in a stream. And he's gone up the bank and his boot's stopped behind. And he's turned round and there's a tiger's got it. It's got it by the lace. And it's sat down with it. And he's stood there on the one leg. And he's said, good lad, give. And it's looked at him. It's not chewed it, it's just minding it. And his friend's up a tree and he's said, throw it something. And he's said, throw it what, I've only got the other one. So he's gone home. And there's a letter to write, and there's a box on the form that says, how was the item lost. And there's only room for the one word."
 SUBJECT = "tiger in a forest in India holding a ranger's boot by its lace"
-PARTS = {"nucleus": "Eyesopenplease", "membrane": "Fronds", "cytoplasm": ("Leaf", "even"), "sky": "Shafts"}
+PARTS = {"nucleus": "Eyesopenplease", "membrane": "Threemoretogo", "cytoplasm": ("Leaf", "even"), "sky": "Shafts"}
 ORIGIN = {
     "maker": "a living tiger who has found a boot",
     "today": "a man with one boot on",

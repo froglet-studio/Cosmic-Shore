@@ -17,7 +17,7 @@ SEED = 1961
 NAME = "The Cat Saw It and the Cat Has Not Said"
 DESCRIPTION = "There's a kitchen and it's gone midnight. And there's a slug, it lives under the step. And it's come in under the door, it can get as thin as a letter. And it's crossed the whole of the floor. It's took it two hours. It's had a look at the bin and it's gone round the mop. And there's a dish, and it's got a bit left in it, with jelly. And it's got both its eyes out on the ends and it's put its face in. And there's the cat, sat there. It's watched it all the way over. And it's its dinner. And it's thought, I'm not touching that. And there's somebody come down for a glass of water with nothing on their feet. And in the morning there's a silver line, all the way to the dish and all the way back. And they've looked at the cat."
 SUBJECT = "A garden slug indoors at night eating cat food from a pet dish in a kitchen, leaving a slime trail across the floor, with the cat watching."
-PARTS = {"nucleus": "Shields", "membrane": "Roots", "cytoplasm": ("Drop", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Shields", "membrane": "Straightfromthesheep", "cytoplasm": ("Drop", "even"), "sky": "Hush"}
 ORIGIN = {
     "maker": "a living slug who lives under the step",
     "today": "a cat who isn't going to do anything",

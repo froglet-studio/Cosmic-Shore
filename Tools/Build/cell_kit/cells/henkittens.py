@@ -17,7 +17,7 @@ SEED = 1872
 NAME = "She Thinks They Are Coming On Nicely"
 DESCRIPTION = "There's a farm in Texas and there'd been a big storm, and they'd gone out in the morning to look at the barn. And there's a hen, and she's sat down. She's got no eggs, she'd been trying for weeks. And she won't shift. And the feller's lifted her wing up to see what she's got. And there's a face. And he's lifted the other one and there's another. It's kittens. There's three of them and they've lost their mum, and they're under a hen. And they're warm as toast. And one's got straw on its head. And she's looked at him. And she's put her wing back down. So they've left her. And she's had them out in the yard, showing them how to scratch. And they're doing it. They're scratching. And the one's climbed up the post, and she's stood at the bottom of the post, shouting. She'd not known they could do that."
 SUBJECT = "hen sitting on a litter of orphan kittens as if they were chicks"
-PARTS = {"nucleus": "Inthirtyminutes", "membrane": "Fronds", "cytoplasm": ("Feather", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Inthirtyminutes", "membrane": "Isitstillthere", "cytoplasm": ("Feather", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living hen who had been trying for weeks",
     "today": "a cat who will be back for them",

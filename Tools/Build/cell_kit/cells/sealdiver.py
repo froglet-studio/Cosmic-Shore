@@ -17,7 +17,7 @@ SEED = 1892
 NAME = "It Has Got Him by the Flipper Again"
 DESCRIPTION = "There's a man goes down off the Farne Islands and he counts things. He's got a board and a pencil. And there's a seal. And he's writing on his board and he's stopped. He can't go forward. And he's looked round and it's got his flipper. It's got it in its mouth, not hard, and it's looking at him. And he's took it back. And he's done two more crabs. And it's got the other one. And it's let go, and it's gone round the front, and it's put its face right up to his glass and it's had a look at itself. And it's took hold of his hand. It's got nails on like a dog. It's holding his hand. And he's got forty minutes of air and he's got a square metre to do. And he's come up and they've said, how many crabs. And he's said, two."
 SUBJECT = "grey seal holding a scuba diver by the flipper while he counts crabs, Farne Islands"
-PARTS = {"nucleus": "Onlylooking", "membrane": "Fronds", "cytoplasm": ("Bubbles", "even"), "sky": "Shafts"}
+PARTS = {"nucleus": "Onlylooking", "membrane": "Threemoretogo", "cytoplasm": ("Bubbles", "even"), "sky": "Shafts"}
 ORIGIN = {
     "maker": "a living seal who has nothing to do till four",
     "today": "a man with a board and a pencil",

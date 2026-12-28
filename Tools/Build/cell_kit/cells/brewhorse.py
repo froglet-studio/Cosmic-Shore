@@ -17,7 +17,7 @@ SEED = 1991
 NAME = "He Knows All the Pubs and They Know Him"
 DESCRIPTION = "A very big horse pulling the beer, stood over the core, and the core's a barrel. He does it Tuesdays and Fridays. He goes to the Crown, and then he goes to the Bell, and he stops outside on his own and he looks at the door. And the man on the front hasn't touched the reins since nineteen ninety one. And at every pub somebody brings him a half. In a bucket. And he's got feet like dinner plates with hair on. And they've got a new lorry. It's got a satnav. It went to the wrong Bell. And they've sat down and worked it out, and he's cheaper, he's quicker, and he's never once been done for speeding."
 SUBJECT = "Shire horses pulling a brewery dray, delivering barrels of beer to pubs."
-PARTS = {"nucleus": "Pagefour", "membrane": "Veins", "cytoplasm": ("Grain", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Pagefour", "membrane": "Dontclapyet", "cytoplasm": ("Grain", "even"), "sky": "Afterglow"}
 ORIGIN = {
     "maker": "a living shire horse who has a half at every pub",
     "today": "a man who hasn't touched the reins",

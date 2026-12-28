@@ -17,7 +17,7 @@ SEED = 1852
 NAME = "It Was All Right Until It Barked"
 DESCRIPTION = "There was a zoo in China and they'd had to send the lion away, he was going to have some babies. And they'd got a cage with lion on it and nobody in. And one of the keepers had a dog. And it's a big thing, it's a Tibetan one, it's got a mane on it out here. So they've put him in. They said it was only for the weekend. And there's a lady come with her little lad, he's six, he'd been doing the noises. He'd done a lion on the bus. And they've got to the cage and she said, there he is. And it's stood up. It's shook itself. And the little lad's gone, roar. And it's gone, woof. And nobody said anything. And they went along a bit and there was a leopard, and that was a fox. And there was two snakes, and they've looked at them for quite a while. She got her fifteen yuan back. He's never been so happy. He's had a word with a lion."
 SUBJECT = "zoo in China that passed off a Tibetan mastiff dog as a lion, in a cage with a sign, until it barked"
-PARTS = {"nucleus": "Bigwednesday", "membrane": "Roots", "cytoplasm": ("Bone", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Bigwednesday", "membrane": "Onemorechapter", "cytoplasm": ("Bone", "even"), "sky": "Lanterns"}
 ORIGIN = {
     "maker": "a living dog who was only doing the weekend",
     "today": "a little lad who does the noises",

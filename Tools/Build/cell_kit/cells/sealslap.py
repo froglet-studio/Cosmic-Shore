@@ -17,7 +17,7 @@ SEED = 1869
 NAME = "He Had Only Come for the Quiet"
 DESCRIPTION = "There's a man in New Zealand, and he's out in a canoe. It's flat calm. And there's a seal come up. And it's come up with an octopus. And they've been having a disagreement about it, the seal and the octopus, they'd been at it for a while. And it's come right up out of the water next to him, and it's swung round. And it's hit him in the face with it. With an octopus. Right across the chops. And there's his mate behind and he's got it on film. And you can see it coming. He's looking at it. He's got time to go, oh. And it's all arms. And it went slap. And it's gone back down, and the octopus had got hold of the bottom of the canoe, and it stopped there till dinner time. And nobody's said anything. And he's got a big red mark with little circles in it. And he said to the feller off the news, I thought, what's happened there."
 SUBJECT = "seal slapping a kayaker in the face with an octopus off the coast of New Zealand"
-PARTS = {"nucleus": "Splash", "membrane": "Cilia", "cytoplasm": ("Drop", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Splash", "membrane": "Threemoretogo", "cytoplasm": ("Drop", "even"), "sky": "Shallows"}
 ORIGIN = {
     "maker": "a living seal and an octopus who disagree",
     "today": "a man who had time to go, oh",

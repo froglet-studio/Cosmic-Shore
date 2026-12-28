@@ -17,7 +17,7 @@ SEED = 1977
 NAME = "It Is the Same Grass"
 DESCRIPTION = "There's a field and it's got grass in it, and there's a fence, and there's a field the other side with grass in it. And there's a goat. And it's put its head through. And it's very nice. And it's gone to come back and it can't, it's got horns. They go in and they don't come out. So it's shouted. And the farmer's come, he's put his tea down, and he's turned its head sideways, and he's folded its ear in, and he's posted it back through. And it's looked at him. And he's gone in. And he's sat down. And it's shouted. And that's nine times. So he's got a piece of pipe and some tape, and he's taped it across its horns, so it won't fit. And it's gone and stood by the fence with its pipe on. And there's another goat, and it's holding the wire up."
 SUBJECT = "A goat with its horned head stuck through a wire fence, eating the grass on the other side."
-PARTS = {"nucleus": "Pagefour", "membrane": "Geese", "cytoplasm": ("Leaf", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Pagefour", "membrane": "Straightfromthesheep", "cytoplasm": ("Leaf", "even"), "sky": "Horizon"}
 ORIGIN = {
     "maker": "a living goat with its head through",
     "today": "a farmer who has put his tea down",

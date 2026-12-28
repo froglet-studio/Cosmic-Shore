@@ -17,7 +17,7 @@ SEED = 1855
 NAME = "There Is a Queue, There Is Always a Queue"
 DESCRIPTION = "There was a hurricane coming and there was a zoo in Florida. And they'd got everybody in. They'd got the monkeys in and they'd got the lizards in the office. And there's fifty flamingos. And there's nowhere with a door. And somebody's said, there's the toilets. So they've got them all in the ladies'. They've walked them in, two and two. And they've put some straw down. And it's come over, it's took the roof off the cafe. And in the ladies' they're all stood on one leg looking in the mirror. And they've thought there's a hundred. They've never seen so many of them, they were ever so pleased. And they've all started dancing, that's what they do. And it went over. And they've opened the door in the morning and there's fifty faces looked round. And there's an egg in the sink. And they'd not come out. They had to turn the lights off."
 SUBJECT = "flamingos sheltering from a hurricane in the public toilets at Miami zoo, washbasins and mirrors"
-PARTS = {"nucleus": "Eyesopenplease", "membrane": "Fronds", "cytoplasm": ("Petal", "even"), "sky": "Murk"}
+PARTS = {"nucleus": "Eyesopenplease", "membrane": "Agoodlikeness", "cytoplasm": ("Petal", "even"), "sky": "Murk"}
 ORIGIN = {
     "maker": "three living flamingos who think there are six",
     "today": "somebody who said, there's the toilets",

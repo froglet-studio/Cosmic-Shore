@@ -17,7 +17,7 @@ SEED = 1965
 NAME = "That Is a Nest, It Has Counted Them"
 DESCRIPTION = "There's a robin and it's got moss, and it's got hair, it's done a lining. And there's a long tailed tit, and it's put two thousand feathers in. And there's a pigeon. And it's put a twig down. And it's stood back. And it's put another one on top and that's gone straight through. So it's put that one back. And it's been a day and a half and it's got nine. You can see the egg from underneath. And there's a bit of wind got up. And the robin's come round to have a look. And it's looked at it all the way round. And it's said, have you just started. And the pigeon's said, no. And there's one gone. And it's watched it go down. And it's said, it'll be all right that, it was a spare."
 SUBJECT = "A wood pigeon sitting on its flimsy nest made of nine twigs."
-PARTS = {"nucleus": "Pagefour", "membrane": "Foam", "cytoplasm": ("Feather", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Pagefour", "membrane": "Fiveminutesmore", "cytoplasm": ("Feather", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "a living pigeon with nine twigs",
     "today": "a robin who has done a lining",

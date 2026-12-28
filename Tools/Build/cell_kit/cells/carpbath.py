@@ -17,7 +17,7 @@ SEED = 1993
 NAME = "They Have Given It a Name So That Is That"
 DESCRIPTION = "A carp jumping right out of the bath, over the core, in somebody's flat at Christmas. They have it for their Christmas dinner, there, and you buy it on the Wednesday, live, and you've got to keep it somewhere. So it goes in the bath. And nobody can have a bath. And there's two children, and they've been in every day after school and told it things. And they've given it a name. And you can't, once it's got a name. Their dad's got the big knife out and he's stood there in his apron, and they've all looked at him. So they had soup. And Christmas morning they all got on the tram, with a bucket."
 SUBJECT = "The Czech and Slovak custom of keeping the live Christmas carp in the family bath, and children naming it."
-PARTS = {"nucleus": "Onlylooking", "membrane": "Foam", "cytoplasm": ("Bubbles", "even"), "sky": "Leadlight"}
+PARTS = {"nucleus": "Onlylooking", "membrane": "Dontclapyet", "cytoplasm": ("Bubbles", "even"), "sky": "Leadlight"}
 ORIGIN = {
     "maker": "a living carp with a name",
     "today": "a dad in an apron",

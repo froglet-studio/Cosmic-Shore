@@ -17,7 +17,7 @@ SEED = 1936
 NAME = "They Thought It Looked Cold and It Has a Coat On"
 DESCRIPTION = "There's a park in America and it's got bison in it, and there's a baby one stood by the road. And there's two people in a hired car. And she's said, it looks cold. It's got a coat on like a carpet warehouse. So they've picked it up and they've put it in the back, and they've put its belt on. And they've took it to the ranger. And he's come out and he's looked in the back. And it's looked at him. And he's said, what's that. And they've said, it was cold. And he's took his hat off and he's put it back on again. And outside there's the mother. And she's two thousand pounds, and she's stood across the front of the car. She's not cold either. She just wants a word."
 SUBJECT = "bison calf put in a tourist's car at Yellowstone, baby buffalo on the back seat"
-PARTS = {"nucleus": "Pumice", "membrane": "Roots", "cytoplasm": ("Barb", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Pumice", "membrane": "Sitattheback", "cytoplasm": ("Barb", "even"), "sky": "Horizon"}
 ORIGIN = {
     "maker": "a living bison calf who was not cold",
     "today": "two people in a hired car",

@@ -17,7 +17,7 @@ SEED = 1988
 NAME = "Is There Somebody It Can Speak To"
 DESCRIPTION = "A bull in a bank, face on, right over the core, with everybody behind the counter. It's walked in off the street. There was a door that opens by itself. And there was one person in the queue, and he's said to it, no, you go on. And it's stood on the mat. And they've got a button for that, under the counter, for if anything comes in, and she's pressed it. And the police have rung up. And they've said, is he armed. And she's looked at it. She's said, I don't know what you'd call it. And it's having a look at the leaflets. It's got one stuck to its nose. It's about a mortgage."
 SUBJECT = "A bull that walked into a bank branch in Israel and stood in the lobby."
-PARTS = {"nucleus": "Inthirtyminutes", "membrane": "Veins", "cytoplasm": ("Grain", "even"), "sky": "Window"}
+PARTS = {"nucleus": "Inthirtyminutes", "membrane": "Dontclapyet", "cytoplasm": ("Grain", "even"), "sky": "Window"}
 ORIGIN = {
     "maker": "a living bull who waited its turn",
     "today": "a lady behind the counter",

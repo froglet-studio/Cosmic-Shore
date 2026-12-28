@@ -17,7 +17,7 @@ SEED = 1906
 NAME = "One of Them Is Good at Digging"
 DESCRIPTION = "There's a motorway in California and there's a pipe goes under it, and somebody's put a camera in. It's for counting what goes through. And there's a coyote. And it's stood there at the end and it's bouncing. It's looking back, and it's bouncing, and it's wagging its tail. And you think, what's it waiting for. And there's a badger. It comes round the corner, it's not hurrying, it's built like a footstool. And they've gone off up the pipe together. Because one of them can run, and one of them can dig, and there's something lives down a hole that hasn't thought about that. They're not supposed to get on."
 SUBJECT = "coyote and American badger travelling and hunting together through a culvert"
-PARTS = {"nucleus": "Thatsafoul", "membrane": "Roots", "cytoplasm": ("Paw", "even"), "sky": "Well"}
+PARTS = {"nucleus": "Thatsafoul", "membrane": "Halfofhimishome", "cytoplasm": ("Paw", "even"), "sky": "Well"}
 ORIGIN = {
     "maker": "a living badger who is not hurrying",
     "today": "somebody who put a camera in to count things",

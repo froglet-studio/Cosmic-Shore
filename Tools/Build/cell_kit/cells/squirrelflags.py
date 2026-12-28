@@ -17,7 +17,7 @@ SEED = 1984
 NAME = "It Has Got Nothing Against Anybody"
 DESCRIPTION = "A squirrel sat behind the core with its nest in its lap, and the nest's all flags. There's a place with a lot of old soldiers in it, and every one's got a little flag, on a stick. And they kept going. And there was a lady on the committee, she was very upset, she said, who would do a thing like that. So they've put a camera up. And there's three nights of nothing. And then there's a squirrel. It's had the flag off the stick with its teeth, and folded it. It's folded it properly. And they've looked up in the tree, and there's twenty-two of them. And it's the smartest nest in the county. And they've left it be."
 SUBJECT = "A squirrel that stole the little flags from veterans' graves in a cemetery to build its nest."
-PARTS = {"nucleus": "Rootball", "membrane": "Roots", "cytoplasm": ("Leaf", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Rootball", "membrane": "Shewentupherself", "cytoplasm": ("Leaf", "even"), "sky": "Hush"}
 ORIGIN = {
     "maker": "a living squirrel who folds things properly",
     "today": "a lady on the committee",

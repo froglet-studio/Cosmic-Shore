@@ -17,7 +17,7 @@ SEED = 1854
 NAME = "It Will Only Give Its Number"
 DESCRIPTION = "There was a vulture and somebody at a university had put a tag on it. It'd got a little box on its back and a ring on its leg, and it said the name of the university. And they don't look at the map, vultures. It's gone over a border. And it's come down in a village, it had seen a goat. And they've had a look at it, and it's got an aerial. And that was that, it was in a cell. They took its picture from the front and the side. And it was in the papers, it was, spy. And there's a man asking it questions. And it's got a look, a vulture, it looks as if it knows something. It looked at his shoes. And there were letters, and there was an ambassador got up out of bed. And they've let it go. And he's opened the cage and it's walked out, and it's looked at him over its shoulder. He's moved house."
 SUBJECT = "vulture with a tag on its wing arrested as a spy, griffon vulture held by the police"
-PARTS = {"nucleus": "Armillary", "membrane": "Geese", "cytoplasm": ("Feather", "even"), "sky": "Beacon"}
+PARTS = {"nucleus": "Armillary", "membrane": "Straightfromthesheep", "cytoplasm": ("Feather", "even"), "sky": "Beacon"}
 ORIGIN = {
     "maker": "a living vulture who had only seen a goat",
     "today": "an ambassador who got up out of bed",

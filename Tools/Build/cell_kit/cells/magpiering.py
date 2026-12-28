@@ -17,7 +17,7 @@ SEED = 2009
 NAME = "He Had Only Put It Down for a Second"
 DESCRIPTION = "A magpie going off with somebody's wedding ring, and the core's the diamond. It was on a cushion. It was outside, they'd wanted it outside, with the hay bales. And the vicar's said, has anybody got the ring, and he's gone, yes, and it's gone past him. And they've all looked up. There's a hundred and ten people in hats. And it's gone and sat on the marquee and had a good look at it. And his mam's stood up, and she's took her own off, and she's said, have that one, it's never done me any harm."
 SUBJECT = "A magpie flying off with the wedding ring at an outdoor wedding."
-PARTS = {"nucleus": "Justtheone", "membrane": "Roots", "cytoplasm": ("Petal", "even"), "sky": "Parasols"}
+PARTS = {"nucleus": "Justtheone", "membrane": "Shewentupherself", "cytoplasm": ("Petal", "even"), "sky": "Parasols"}
 ORIGIN = {
     "maker": "a living magpie with an eye for a diamond",
     "today": "a bridegroom in a buttonhole",

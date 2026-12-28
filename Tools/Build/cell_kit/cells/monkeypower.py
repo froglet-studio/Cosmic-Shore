@@ -17,7 +17,7 @@ SEED = 1960
 NAME = "It Only Put Its Hand Out and It Was the Whole of Kenya"
 DESCRIPTION = "There's a power station in Kenya, and there's a monkey on the roof. And it's slipped. And it's put its hand out. And it's landed on a thing, and it's gone, clunk. And that's put too much on the next one, and that's gone, clunk. And then the one after. And it was the whole country. It was four hours. There's a man in a lift. There's a man having his hair cut and he's had half of it done. There's a football match gone very quiet. And they've sent for an engineer and he's come up with a torch, and he's shone it. And there's the monkey, sat there. It's not got a mark on it. And he's looked at it, and it's looked at him. And they've put it in the report. It says, monkey. And it's gone to live at a nice place, away from anything with a switch."
 SUBJECT = "A vervet monkey that fell on a transformer at a hydroelectric power station and blacked out all of Kenya."
-PARTS = {"nucleus": "Windings", "membrane": "Veins", "cytoplasm": ("Spark", "even"), "sky": "Coal"}
+PARTS = {"nucleus": "Windings", "membrane": "Shewentupherself", "cytoplasm": ("Spark", "even"), "sky": "Coal"}
 ORIGIN = {
     "maker": "a living monkey, quite all right",
     "today": "an engineer with a torch",

@@ -17,7 +17,7 @@ SEED = 1876
 NAME = "A Clear Round, Apart From the One It Ate"
 DESCRIPTION = "They have show jumping in Sweden and it's rabbits. It's a proper one. There's fences, and there's a water jump, and there's a man in a tie. And you've got your rabbit on a lead, and it's got a little harness on. And they go round. And there's one gone round lovely, it's gone over the first and it's gone over the red one. And then it's stopped. And it's had a wash. And there's a clock going. And she's stood there with the lead, and you're not allowed to touch it. And everybody's gone quiet. And it's done its one ear. And it's done its other ear. And it's looked at the big one. And it's gone over it from sat down. It's gone three foot in the air. And the man in the tie's stood up. And it's got a rosette. And it's eaten the rosette. And they've given it another, and they've held that one up a bit."
 SUBJECT = "rabbit show jumping, kaninhoppning, Swedish rabbit agility with fences and rosettes"
-PARTS = {"nucleus": "Windings", "membrane": "Fronds", "cytoplasm": ("Clover", "even"), "sky": "Tulips"}
+PARTS = {"nucleus": "Windings", "membrane": "Dontclapyet", "cytoplasm": ("Clover", "even"), "sky": "Tulips"}
 ORIGIN = {
     "maker": "a living rabbit who has had a wash",
     "today": "a man in a tie who stood up",

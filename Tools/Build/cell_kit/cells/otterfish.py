@@ -17,7 +17,7 @@ SEED = 2016
 NAME = "It Went Round Everything and Then It Had the Salmon"
 DESCRIPTION = "An otter stretched right over the core on the fishmonger's slab, with a salmon. It's come up the drain. It's a nice shop, he's got parsley in it. And he'd only gone in the back for some ice. And it's got up on the slab, and it's been round everything. It's had its nose in the crabs. It's thought about the kippers. And it's had the salmon, and it's ninety pounds, that salmon, it's for a wedding. And he's come out with the ice. And it's stopped with it in its mouth and looked at him, like, I'm being served."
 SUBJECT = "An otter in a fishmonger's shop, taking a salmon from the slab."
-PARTS = {"nucleus": "Onlylooking", "membrane": "Veins", "cytoplasm": ("Minnow", "even"), "sky": "Frost"}
+PARTS = {"nucleus": "Onlylooking", "membrane": "Fiveminutesmore", "cytoplasm": ("Minnow", "even"), "sky": "Frost"}
 ORIGIN = {
     "maker": "a living otter who knows what it likes",
     "today": "a fishmonger with a bucket of ice",

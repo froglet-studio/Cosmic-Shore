@@ -17,7 +17,7 @@ SEED = 1948
 NAME = "He Always Had His Head Out of the Window Anyway"
 DESCRIPTION = "There's a man with an aeroplane, it's a little one, and he's got a dog. And he's got in and he's got out again to move the block from in front of the wheel. And the dog's got in the front. And it's put its feet up on the thing. And it's gone. It's gone down the field, and he's run after it, and he's got as far as the hedge. And it's gone over the hedge. And it's gone over the church. And you can see its ears. And it's gone right round and it's come back over, quite low, and it's looked at him. And it's brought it down on the field, bump, bump, bump, and it's stopped by the shed. And it's got out. And it's sat by the back door of the car. Because that's where it sits."
 SUBJECT = "dog flying a light aircraft alone, dog in goggles and scarf in a cockpit"
-PARTS = {"nucleus": "Windcups", "membrane": "Geese", "cytoplasm": ("Feather", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Windcups", "membrane": "Halfofhimishome", "cytoplasm": ("Feather", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "a living dog with its head out of the window",
     "today": "a man who has got as far as the hedge",

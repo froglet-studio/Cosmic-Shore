@@ -17,7 +17,7 @@ SEED = 2010
 NAME = "It Is Nearly Happy Birthday"
 DESCRIPTION = "A sea lion playing the horns over the core, with its nose, and a man holding up a fish. There's nine of them in a row, and they're off old cars, and you squeeze the end and it goes parp. And it can do the first bit of Happy Birthday. And then it gets to the high one. And it always goes for the wrong one, and it knows, you can see it knows. And it's looked at him. And he's looked at the crowd. And everybody's sung the high one for it, all four hundred of them, and it's clapped them."
 SUBJECT = "A sea lion playing a tune on a row of rubber bulb horns."
-PARTS = {"nucleus": "Fromthetop", "membrane": "Cilia", "cytoplasm": ("Bubbles", "even"), "sky": "Beacon"}
+PARTS = {"nucleus": "Fromthetop", "membrane": "Dontclapyet", "cytoplasm": ("Bubbles", "even"), "sky": "Beacon"}
 ORIGIN = {
     "maker": "a living sea lion who is learning a tune",
     "today": "a man with a bucket of fish",

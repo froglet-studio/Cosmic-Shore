@@ -17,7 +17,7 @@ SEED = 1969
 NAME = "It Has Been Cleared for Take-Off, It Thinks"
 DESCRIPTION = "There's an airport in Italy, and there's hares on it. It's nice, there's grass and there's nobody with a dog. And there's an aeroplane come out. And it's gone to the end and it's turned round and it's gone, whoooo. And there's a hare's looked at that. And it's thought, he wants a race. So it's gone. And it's done the whole of the runway. And it's won, because the aeroplane went off up in the air, and that's cheating. So they all do it now. And they've had to shut it for the morning, twice a year. And there's two hundred people come out in a line with their arms out, going, hup, hup. And they've caught fifty seven. And they've took them to the woods. And there's one sat there, and something's gone over. And it's had a stretch."
 SUBJECT = "Hares living on an airport runway in Milan and racing the aeroplanes, until they were rounded up."
-PARTS = {"nucleus": "Anythingtodeclare", "membrane": "Cilia", "cytoplasm": ("Spark", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Anythingtodeclare", "membrane": "Dontclapyet", "cytoplasm": ("Spark", "even"), "sky": "Horizon"}
 ORIGIN = {
     "maker": "a living hare who likes a race",
     "today": "two hundred people in a line",

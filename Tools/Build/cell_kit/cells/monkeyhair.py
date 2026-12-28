@@ -17,7 +17,7 @@ SEED = 1945
 NAME = "She Has Found One and She Is Not Saying What It Was"
 DESCRIPTION = "There's a man on his holidays and he's sat on a wall, and there's a monkey come and sat on his head. And his wife's got the camera. And she's said, keep still. And it's started looking through his hair. It's very gentle. It's parting it. And it's gone, hm. And it's had something out and it's looked at it, and it's ate it. And he's said, what was that. And his wife's said, nothing. And it's gone on to the next bit. That's how they say they like you. They'll do it all afternoon, one does one and then they swap. And it's got to the end of him, it wasn't long. And it's got down off his head and it's sat in front of him, and it's put its own head down. And it's waiting."
 SUBJECT = "macaque grooming a tourist, monkey sitting on a man's head picking through his hair for lice"
-PARTS = {"nucleus": "Bigwednesday", "membrane": "Cilia", "cytoplasm": ("Petal", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Bigwednesday", "membrane": "Threemoretogo", "cytoplasm": ("Petal", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "a living macaque who is very thorough",
     "today": "a man on his holidays",

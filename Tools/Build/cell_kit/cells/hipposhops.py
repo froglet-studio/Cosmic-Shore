@@ -17,7 +17,7 @@ SEED = 1920
 NAME = "It Was Only Looking and It Has Not Touched Anything"
 DESCRIPTION = "There's a town in South Africa and it's by a river, and there's a policeman. And it's two o'clock in the morning. And he's come round the corner and there's a hippo coming down the high street. It's not in a hurry. It's having a look in the windows. It's looked in the shoe shop. It's looked in the bank for a long time. And he's turned his radio down, and he's walked along behind it, a good way behind it. And it eats the lawn outside the library, it's saved them a fortune. And it's stopped at the cake shop, and it's put its nose on the glass. There's a mark there in the morning, it's like a dinner plate. They leave it on."
 SUBJECT = "hippopotamus walking down a town's high street at night, looking in the shop windows"
-PARTS = {"nucleus": "Scaffold", "membrane": "Foam", "cytoplasm": ("Spark", "even"), "sky": "Streetlamps"}
+PARTS = {"nucleus": "Scaffold", "membrane": "Dontclapyet", "cytoplasm": ("Spark", "even"), "sky": "Streetlamps"}
 ORIGIN = {
     "maker": "a living hippo who is only looking",
     "today": "a policeman a good way behind it",

@@ -17,7 +17,7 @@ SEED = 1932
 NAME = "He Got Up Once and It Counted Everybody"
 DESCRIPTION = "There's a place in Kenya for baby elephants. And they've got a mattress each, and they've got a blanket. And they won't sleep on their own, because they never have. So there's a man in with every one, in his pyjamas. And he's got a bunk up on the wall, and he's in it for about ten minutes. And then there's a trunk come up. And it goes on his face. And it pulls the covers off. So he's got down on the mattress. And it's put its leg on him. It weighs as much as a piano. And at four o'clock he's got up for the toilet, only quiet. And he's come back and there's sixteen elephants sat up, looking at the door. And he's said, sorry. And they've all laid down again."
 SUBJECT = "orphan baby elephant asleep on a mattress with its keeper in pyjamas, elephant nursery in Kenya"
-PARTS = {"nucleus": "Bud", "membrane": "Foam", "cytoplasm": ("Pappus", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Bud", "membrane": "Isitstillthere", "cytoplasm": ("Pappus", "even"), "sky": "Nursery"}
 ORIGIN = {
     "maker": "a living baby elephant who does not like to sleep on its own",
     "today": "a man in striped pyjamas",

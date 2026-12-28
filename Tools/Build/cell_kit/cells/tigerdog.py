@@ -17,7 +17,7 @@ SEED = 1898
 NAME = "It Has Been Told Not to Wag"
 DESCRIPTION = "There's a man in India and he's got coffee. And there's monkeys, they come down in the morning and they have the lot. And he's put a toy tiger out, a big fluffy one, and it worked. It worked for a week, and then the sun got at it, it went pink. And he's looked at the dog. It's a yellow dog. And he's got some hair dye, his wife's, it's black. And he's done it stripes. It's held still, it's thought it was lovely, all that attention. And he's took it out in the coffee. And the monkeys have come down the tree, and they've seen it. And they've gone. All forty of them, straight back up. And it's seen them. And it's thought, friends. And its tail's going. And he's said, stop it, stop wagging. And they've stopped up there. And one of them's come down one branch."
 SUBJECT = "dog painted with tiger stripes in hair dye to frighten monkeys off a coffee farm in India"
-PARTS = {"nucleus": "Bigwednesday", "membrane": "Roots", "cytoplasm": ("Leaf", "even"), "sky": "Shafts"}
+PARTS = {"nucleus": "Bigwednesday", "membrane": "Shewentupherself", "cytoplasm": ("Leaf", "even"), "sky": "Shafts"}
 ORIGIN = {
     "maker": "a living dog who thinks that they are friends",
     "today": "a man with a bottle of his wife's hair dye",

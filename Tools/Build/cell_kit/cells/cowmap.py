@@ -17,7 +17,7 @@ SEED = 1967
 NAME = "New Zealand Is Round the Other Side"
 DESCRIPTION = "There's a farm and there's a calf come, and they've dried it off. And the lad's had a look at it and he's gone and got his school book. And it's all there. It's got America down the front and it's got Russia along the top. It's got Italy. And there's people started coming. There's a teacher brings them on a Wednesday, they all stand along the fence. And she says, who can show me Australia, and somebody goes up and puts their hand on it, and it's warm, and it goes in and out. And it's just stood there eating. And there's a man come all the way from Iceland and he's walked all round it, and he's come back round to the front, and he's not said anything. And the lad's said, it's on its elbow. And he's got down and had a look. And he cried."
 SUBJECT = "A Friesian cow whose black and white patches make a map of the world."
-PARTS = {"nucleus": "Anythingtodeclare", "membrane": "Geese", "cytoplasm": ("Clover", "even"), "sky": "Twilight"}
+PARTS = {"nucleus": "Anythingtodeclare", "membrane": "Straightfromthesheep", "cytoplasm": ("Clover", "even"), "sky": "Twilight"}
 ORIGIN = {
     "maker": "a living cow with a map on",
     "today": "a teacher on a Wednesday",

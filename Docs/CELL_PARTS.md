@@ -1054,6 +1054,16 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Halfofitsgone | mice at work on the moon, on overtime | still | the moon, cheese, holes, mines |
 | Youcantseehim | a chameleon on the wallpaper, and the people who chose it | still | leaves, patterns, lizards, hiding |
 | Closeshave | a walrus having a shave, and a penguin with the mirror | still | whiskers, soap, mirrors, cold water |
+| Isitstillthere | an elephant up on a chair because of a mouse | still | elephants, mice, large animals in small rooms |
+| Sitattheback | a giraffe upstairs on the bus, through the roof | still | buses, trains, long necks, queues |
+| Threemoretogo | an octopus with most of its boots on | still | feet, shoes, arms, getting ready |
+| Shewentupherself | a cat at the top of a tree, and a ladder that comes to half way | still | cats, trees, climbing, things stuck |
+| Onemorechapter | a bear in spectacles reading to a row of small beds | still | bears, owls, armchairs, sleep |
+| Agoodlikeness | a pig painting himself as a swan | still | pigs, portraits, vanity, weddings |
+| Fiveminutesmore | a cockerel in a nightcap, and the clock that he has not heard | still | hens, mornings, beds, bells |
+| Halfofhimishome | a dog as long as four flights of stairs | still | dogs, snakes, stairs, doors |
+| Straightfromthesheep | a sheep knitting a jumper off her own back | still | sheep, goats, wool, washing |
+| Dontclapyet | a hippopotamus on a wire with a parasol | still | bridges, balance, heavy things up high |
 | Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
 | Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
 | Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |

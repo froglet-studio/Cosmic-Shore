@@ -17,7 +17,7 @@ SEED = 1879
 NAME = "He Has to Wait for Her to Finish"
 DESCRIPTION = "There's a man drives a lorry, he does gravel. And he's got a hen, and she lays in the lorry. She won't have the hen house. She's up the step at six in the morning and she's sat in his seat. And he's stood there in the yard with his flask. And you can't shift her. If you shift her she'll not lay, and she'll not speak to you. So he waits. And there's a feller in Hereford wants eight ton of gravel by seven. And he's rung him up and he's said, I'm waiting on the hen. And there's been a silence. And she's looking out of the windscreen. She's got her feet on the seat and she's having a good look. And then she shouts. And she gets down. And there's an egg, on the driver's seat, and it's warm. And he has it on the dashboard as far as Leominster. And he boils it on the engine. And they all know now. They put it on the docket."
 SUBJECT = "hen that lays an egg every day on the driver seat of a gravel lorry"
-PARTS = {"nucleus": "Allofyou", "membrane": "Geese", "cytoplasm": ("Feather", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Allofyou", "membrane": "Sitattheback", "cytoplasm": ("Feather", "even"), "sky": "Horizon"}
 ORIGIN = {
     "maker": "a living hen who will not have the hen house",
     "today": "a man in the yard with his flask",

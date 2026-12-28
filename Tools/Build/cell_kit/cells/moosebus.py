@@ -17,7 +17,7 @@ SEED = 2015
 NAME = "The Driver Did Look, but He Did Not Stop"
 DESCRIPTION = "A moose stood in a bus shelter, over the core, out of the rain. It's come down off the hill, and it's come on to rain, and it's looked about, and it's gone in. And there's a bench, and there's a timetable. And it's had a lick of the timetable. And there were two of them waiting already. And they've not left, it's raining. They've just stood at the one end. And its horns stick out both sides, so they've got the drips off that. And the number nine's come round the corner, and it's slowed down, and he's had a look. And he's gone."
 SUBJECT = "A moose sheltering from the rain in a bus shelter."
-PARTS = {"nucleus": "Pagefour", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Streetlamps"}
+PARTS = {"nucleus": "Pagefour", "membrane": "Sitattheback", "cytoplasm": ("Drop", "even"), "sky": "Streetlamps"}
 ORIGIN = {
     "maker": "a living moose who does not like the wet",
     "today": "two people who only want the number nine",

@@ -17,7 +17,7 @@ SEED = 1916
 NAME = "It Has Not Even Got Its Feet Wet"
 DESCRIPTION = "There's a dog and it's rolled in something. And they've said, right, bath. And it knows that word. It's gone under the table and it's gone behind the settee, and they've carried it up the stairs, one at each end. And it's sat in the bath. There's no water in. And it's put its nose up and it's gone, woo. Woo woo woo. And next door's banged on the wall. And he's said, you're all right. And it's looked at him and it's gone, no I'm not, no I'm not, no I'm not. You can hear it's words. And she's put the tap on, just a little bit, just to warm it. And it's told her what it thinks of that. And it's got the towel."
 SUBJECT = "Siberian husky howling and talking back about having a bath"
-PARTS = {"nucleus": "Suds", "membrane": "Foam", "cytoplasm": ("Bubbles", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Suds", "membrane": "Onemorechapter", "cytoplasm": ("Bubbles", "even"), "sky": "Shallows"}
 ORIGIN = {
     "maker": "a living husky who is telling everybody",
     "today": "two people with their sleeves rolled up",

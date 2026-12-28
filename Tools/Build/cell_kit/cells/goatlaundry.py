@@ -17,7 +17,7 @@ SEED = 1888
 NAME = "That Was All the Whites"
 DESCRIPTION = "She's hung the washing out. It's a nice day, there's a bit of a wind. And she's done it all proper, she does it in order, big ones on the outside. And she's gone in for the rest. And there's a goat next door. And it's not next door now. And it's had a sock. It's had a think about it, and it's had the other one. It went, down, like that. And it's had a peg. You could hear it. And it's come to his nightshirt. That was his dad's. And it's started at the bottom. And it's going up. And she's looked out of the window, and there's one arm of it still on the line, and there's a goat on the other end, chewing, and it's looking straight at her. And it's not stopping. And she's run out with a tea towel. And it's looked at the tea towel."
 SUBJECT = "goat eating a nightshirt off the washing line, laundry basket"
-PARTS = {"nucleus": "Justtheone", "membrane": "Roots", "cytoplasm": ("Petal", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Justtheone", "membrane": "Straightfromthesheep", "cytoplasm": ("Petal", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "a living goat who had the pegs first",
     "today": "a woman who hangs it out in the right order",

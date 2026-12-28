@@ -17,7 +17,7 @@ SEED = 1927
 NAME = "It Will Wake Up There and It Will Not Know How"
 DESCRIPTION = "There's a rhino in South Africa and it's got to go somewhere else, it's for its own good. And there's no road. So they've given it a jab, and it's gone to sleep, and they've tied its feet together. And they've picked it up with a helicopter. And it's upside down. And it's better for it, they looked into it. There was a professor hung twelve of them up off a crane to see. And they breathe nicer that way. So it's going over the mountains with its legs in the air and a sock on its eyes. And there's a man on a hill with his goats. And he's looked up. And he's looked at the goats. And it's woke up in a field. And it's thought, well, I don't remember walking."
 SUBJECT = "rhinoceros being airlifted upside down by its ankles under a helicopter, asleep"
-PARTS = {"nucleus": "Anythingtodeclare", "membrane": "Veins", "cytoplasm": ("Samara", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Anythingtodeclare", "membrane": "Isitstillthere", "cytoplasm": ("Samara", "even"), "sky": "Horizon"}
 ORIGIN = {
     "maker": "a living rhinoceros who is fast asleep",
     "today": "a professor with a clipboard",

@@ -17,7 +17,7 @@ SEED = 1863
 NAME = "It Cannot Remember Which Level"
 DESCRIPTION = "It's in Melbourne, at the airport, and it's five in the morning. And there's a kangaroo in the car park. It's on the third floor. And nobody knows how it's got up there. It's not come up the stairs. It must have come up the ramp, it must have come round and round. And it's going along the rows. And there's a man with a suitcase, he's looking for his car, and he's looking down the one row and it's looking down the other. And they've met at the end. And he said, are you all right. And it's looked at him. And there's a barrier, and it's stood at the barrier. And a car's come and the barrier's gone up, and it's let the car go first. And they've had to get somebody out with a van. And they took it to a field and it was right as rain. And he never found his car till Thursday. It was on level four."
 SUBJECT = "kangaroo loose in a multi storey car park at Melbourne airport, level three, barrier and parked cars"
-PARTS = {"nucleus": "Anythingtodeclare", "membrane": "Veins", "cytoplasm": ("Ring", "even"), "sky": "Streetlamps"}
+PARTS = {"nucleus": "Anythingtodeclare", "membrane": "Dontclapyet", "cytoplasm": ("Ring", "even"), "sky": "Streetlamps"}
 ORIGIN = {
     "maker": "a living kangaroo on level three",
     "today": "a man who can't find his car either",

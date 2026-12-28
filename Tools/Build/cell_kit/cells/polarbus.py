@@ -17,7 +17,7 @@ SEED = 1889
 NAME = "It Has Come to Have a Look at Them"
 DESCRIPTION = "There's a town in Canada and you can go on a bus to see the polar bears. It's a big one, it's on wheels as high as you are, so they can't reach. And they've been out since seven, and they've not seen one. They've seen a fox. They've had their soup. And somebody's said, there. And it's a rock. And there's a feller got his flask out, and he's looked up and there's a face. It's at the window. It's right there, it's breathing on it. It's stood up. And it's got its paws either side, as if it's looking in a shop. And nobody's got their camera. And it's looked at the first one, and it's looked at the next one, all along. And there's a little lad with a sandwich. And it's stopped at him. And he's held it up, so it can see. It's egg. And it's thought about it. And it's got down."
 SUBJECT = "polar bear standing up to look in the window of a tundra tourist bus"
-PARTS = {"nucleus": "Roomforonemore", "membrane": "Cilia", "cytoplasm": ("Snowflake", "even"), "sky": "Aurora"}
+PARTS = {"nucleus": "Roomforonemore", "membrane": "Sitattheback", "cytoplasm": ("Snowflake", "even"), "sky": "Aurora"}
 ORIGIN = {
     "maker": "a living polar bear who only wanted to see",
     "today": "a lad with an egg sandwich",

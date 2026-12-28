@@ -17,7 +17,7 @@ SEED = 1958
 NAME = "They Think It Is Raining and It Is Him"
 DESCRIPTION = "There's a gull on the grass outside the flats, and he's dancing. He's not going anywhere. He's going, pat pat pat pat pat, and he's looking at his feet. And there's a lady at the window with her tea, and she's thought, he's happy. And he's gone, pat pat pat. And underneath there's a worm, and it's said, that's rain, that. And it's said to the other one, it's raining. And they've come up. You'd come up, if you thought it was coming in. And they've put their heads out and it's lovely and dry. And there's a face. And his mum did it, and her mum did it, and nobody told them why. And there's one worm at the bottom who doesn't get up for anything. And he's said, I'll have a look at it tomorrow."
 SUBJECT = "A herring gull foot paddling on grass to bring up earthworms, which take it for rain."
-PARTS = {"nucleus": "Rootball", "membrane": "Foam", "cytoplasm": ("Rain", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Rootball", "membrane": "Threemoretogo", "cytoplasm": ("Rain", "even"), "sky": "Afterglow"}
 ORIGIN = {
     "maker": "a living gull who can dance",
     "today": "a lady at a window with her tea",

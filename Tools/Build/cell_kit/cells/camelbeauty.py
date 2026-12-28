@@ -17,7 +17,7 @@ SEED = 1841
 NAME = "She Would Like to Work with Children"
 DESCRIPTION = "They have a beauty contest in the desert, and it's for camels. It's very big. There's forty million pound in it. They have to have a long neck and big feet and a nice droopy lip. And it's got to be her own lip. There's people been putting filler in, and there's a vet comes round with a thing to check. And they threw forty three of them out one year. And there's one stood there and she's had her hair done, she's been up since four. And she's got her eyelashes, there's two rows, and she's let them down at the judge. And he's written something. And the one next to her's gone, hm. And they walk them up and down, and they turn them round at the end, and they've to look as if they've not noticed anybody. And that's not a trouble, for a camel. And she's won it. And she's spat at him. He said it's what sets them apart."
 SUBJECT = "camel beauty contest in the desert, a camel with lipstick and long lashes, hair spray and a judge"
-PARTS = {"nucleus": "Bigwednesday", "membrane": "Foam", "cytoplasm": ("Petal", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Bigwednesday", "membrane": "Agoodlikeness", "cytoplasm": ("Petal", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "a living camel who has been up since four",
     "today": "a judge with a board, and a man with the hair spray",

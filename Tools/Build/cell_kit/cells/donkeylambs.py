@@ -17,7 +17,7 @@ SEED = 1926
 NAME = "They Are Not Heavy, They Are Just All Talking at Once"
 DESCRIPTION = "It's spring and it's Italy, and the sheep are going up the mountain for the summer. And the lambs were only born last week, they've not got the legs for it. So there's a donkey. And somebody's made it a coat with pockets in. And there's two in one side and two in the other, and they've got their heads out. And they've not shut up since Thursday. And the donkey's got its ears back. And at every corner it stops, and the man lifts them out, and he gives them back to their mothers for a drink. And then they've all got to go back in the right pocket. And there's always one gets in twice. And the donkey's stood there. It's looking at the view. It's thinking about firewood."
 SUBJECT = "donkey carrying newborn lambs in the pockets of a saddle coat, Italian shepherds moving the flock up the mountain in spring"
-PARTS = {"nucleus": "Pagefour", "membrane": "Veins", "cytoplasm": ("Clover", "even"), "sky": "Cowherd"}
+PARTS = {"nucleus": "Pagefour", "membrane": "Straightfromthesheep", "cytoplasm": ("Clover", "even"), "sky": "Cowherd"}
 ORIGIN = {
     "maker": "a living donkey with four lambs in its coat",
     "today": "a shepherd with a stick",
