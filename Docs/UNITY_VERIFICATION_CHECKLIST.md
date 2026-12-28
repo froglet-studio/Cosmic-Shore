@@ -48858,3 +48858,40 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **He Was Quite Sure and Then He Met His Own Feet**: does the ring of footprints read?
 31. **They Showed Her the Film Star and Then They Showed Her Sir**: do the faces read?
 32. **They Come Running When They See His Hand**: does the rat read?
+
+## 🔴 Thirty-two more small worlds: a cross sheep to a navy that chased herring (2026-12-28, `claude/small-worlds-82`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **She Had Not Seen Her for Two Years and She Said Baa**: do the sheep faces read as faces?
+2. **He Put His Hand in the Stream and His Hand Lit Up**: does the bending stream read?
+3. **He Took His Hat Off Because They All Took Their Hats Off**: does the lift read, with everybody the wrong way round?
+4. **It Went to Her Cousin and He Knew a Man Who Sold Shirts**: does the letter read?
+5. **On the Fifth Day the Fire Was Going the Right Way Up**: does it read as upside down?
+6. **She Stroked It With a Brush and He Said That Is Mine**: does the hand read, and the hammer?
+7. **There Was Nobody Making Them and They Queued Up**: does the wheel read, with the frog?
+8. **He Could See It Was the Long One and He Went Quite Pink**: do the three lines stand apart?
+9. **The More There Was in It the More They Ran After You**: does the purse read?
+10. **It Took Him Eight Months and His Little Boy Two Weeks**: does the bicycle read?
+11. **She Had a Clip Board and She Counted Who Went Over**: do the socks read?
+12. **He Had His Head Down and His Foot in His Breakfast**: does the fly read?
+13. **They Did It at Night So That He Could See the Flash**: does the bell read under the water?
+14. **It Went Five Miles and Back and He Had Moved On One Tooth**: does the cogwheel read?
+15. **It Was a Violin and a Sausage Skin and a Knitting Needle**: does the violin read?
+16. **The Priest Was at the Back and He Said It Was the Moon**: do the balloon and the pitchforks read?
+17. **It Had Its Seat Belt On and It Did Not Want the Chicken**: does the clock read, in its seat?
+18. **If You Get the Note Wrong It Does Not Say Anything**: does the flame read in its tube?
+19. **They Never Told Anybody About Him and He Was Quite Hurt**: does the bath read, and the ants?
+20. **He Baked It and Then He Had All the Drops in a Box**: do the drops read in the pan?
+21. **He Missed the Eclipse Because He Was Changing the Plate**: does the eclipse read?
+22. **She Went to the Empty One Because It Was Less Than One**: does the empty card stand out?
+23. **It Was the Duke's and He Had Only Come to Watch**: do the lens and the diamond read?
+24. **The King Said That Now Everybody Has to Believe Him**: does the ship read, and the rope?
+25. **He Did Not Have a Clock So He Used His Dad's Lute**: does the slope read, with its bells?
+26. **He Took the One That Said Out and He Looked at the Door**: do the poodle and FOOD read?
+27. **She Only Stung Him Once and That Was Because of a Train**: does the wasp read in the bottle?
+28. **Her Name Was Beauty and She Liked It With a Guitar**: does the carp read, with the record?
+29. **He Got a Prize and He Still Had to Hold It With One Foot**: does the curtain read?
+30. **He Was Six and All the Clever Men Had Gone Quiet**: does the elephant read on the boat?
+31. **He Was Still at School and He Hit the Door**: does the cup read?
+32. **They Had Sent Two Ships and a Helicopter**: do the fish read?

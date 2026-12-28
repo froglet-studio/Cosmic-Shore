@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Took Him Eight Months and His Little Boy Two Weeks Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Took Him Eight Months and His Little Boy Two Weeks
+  Description: You never forget how to ride a bike. Everybody says it. And there was a man and his friends worked with metal, and they made him one for a joke. And they had put a little cog in it, so that when you turned it left then it went right. And that was the only thing. And he laughed, and he got on, and he fell off. And he got on again. And he fell off on the other side. And he knew how it went, he could say it out loud, he said, left is right. And his hands did not listen to him. And he went out every day, and it was five minutes, and the people next door brought their chairs. And it was a week and it was a month. And it was eight months! And then one day there was a sort of a click in his head and he was doing it. And he went right down the road. And he had a little boy, and he gave him one as well, and it was two weeks. And then he went to another country, and there was an ordinary one, and he thought, ah. And he got on it in front of everybody. And he fell off. And they said, can he not ride a bike. And it was twenty minutes. And then there was another click.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 054e97cbf5d677d31bd395f93b3ae639, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 08d37a0e479e5e51bf09f30ed191b4b0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 51db1469c44ccc1b53454b9c35bfba56, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12200
+    RestlessExit: 12000
+    FrenzyEnter: 27600
+    FrenzyExit: 27000
+    RestlessEnterVolume: 21886200
+    RestlessExitVolume: 21883000
+    FrenzyEnterVolume: 21947600
+    FrenzyExitVolume: 21938000

@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: She Only Stung Him Once and That Was Because of a Train Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 604ae220ef7547dc1c2fede2a4310156, type: 2}
+  - {fileID: 11400000, guid: 9a7164b375bc50488f6dd7a51b2fa8da, type: 2}
+  - {fileID: 11400000, guid: 0099441e6f4175d7f9313cb1fee1598a, type: 2}
+  - {fileID: 11400000, guid: bc502d1dbe07253edd025ea98da3fa3f, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 63ea8448197154931a11446224f6e9d6, type: 2}
+  - {fileID: 11400000, guid: 6662765332d0fae5825a441fe0017422, type: 2}
+  - {fileID: 11400000, guid: 3bf983236a00b791687abc3cb06625a2, type: 2}
+  - {fileID: 11400000, guid: 288bc92a143041374cbb294f17d8bfac, type: 2}
+  - {fileID: 11400000, guid: 639b696a379998f127dd1eec619b6dce, type: 2}

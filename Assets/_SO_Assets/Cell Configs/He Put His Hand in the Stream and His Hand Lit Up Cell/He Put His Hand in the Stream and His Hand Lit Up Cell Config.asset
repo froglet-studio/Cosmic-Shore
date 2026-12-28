@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Put His Hand in the Stream and His Hand Lit Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Put His Hand in the Stream and His Hand Lit Up
+  Description: Light goes straight. You know it does, it can not go round the corner, or you would see the kitchen from in bed. And there was a man and he had a lecture to do, and it was a Friday night, and everybody had got their good clothes on. And he had a big tank of water, and he had a lamp behind it. And he pulled out the cork. And the water came out at the side, and it went over in a curve and it went down into a bucket. And he said, put out the lights. And they put out the lights. And the light went into the water, and it could not get out. And it hit the side and it bounced, and it hit the other side and it bounced. And it went over the top of the curve and all the way down, and it was in the bucket. The bucket was full of light! And everybody said oh. And a lady put her fan down. And he put his finger in the stream, and there was a spot of light on it, and it had come round the corner. And that is how you do the telephone now. It is a bit of glass as thin as a hair, and it goes under the sea, and it is somebody saying hello, bouncing. And he had wet cuffs all the way home.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6928d09492d84c5cb5107764c9ab1b76, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a674c22ff5a60702b372e35c256bca30, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 23100
+    FrenzyExit: 22500
+    RestlessEnterVolume: 53936200
+    RestlessExitVolume: 53933000
+    FrenzyEnterVolume: 53989600
+    FrenzyExitVolume: 53980000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had a Clip Board and She Counted Who Went Over Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had a Clip Board and She Counted Who Went Over
+  Description: There is a town at the bottom of the world and it is all hills, and the hills are ever so steep. And in the winter there is ice. And everybody goes to work like a penguin, and they hold on to the hedge. And there was an old lady and she knew what to do. And she put her socks on over her shoes. And everybody laughed. And so there were some doctors, and they stood at the bottom of the hill with a clip board. And they had got a big bag of socks, and they were all odd ones. And they said to people, would you like some socks. And some people got some, and some people did not, and it was a coin that said. And then they went down. And you had to say how slippy it was. And there was a man with a brief case and he had got a pink one and a stripy one. And he walked down as if it was summer. And there was a lady with no socks on her shoes and she went the whole way down sitting up. And it worked! It really did. And one of them did not want to take them off, and he wore them to a meeting. And they gave them a prize. And now if you go there and it is frosty then nobody laughs. And there is one sock left on the hedge.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: fc7efb050b88b921aa7cc4ac88055abc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99f77f1b25fb7727ec00dea93cebeb48, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e7563d7151ef4044f1d8dea9035dcc43, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 53e532adf2da567c15cf924294c788a0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 19900
+    FrenzyExit: 19300
+    RestlessEnterVolume: 51447200
+    RestlessExitVolume: 51444000
+    FrenzyEnterVolume: 51499600
+    FrenzyExitVolume: 51490000

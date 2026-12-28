@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: The Priest Was at the Back and He Said It Was the Moon Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: b0d13862387671310f3277e4ac836fc2, type: 2}
+  - {fileID: 11400000, guid: fc9026f35a1398cd6de0a655e920583a, type: 2}
+  - {fileID: 11400000, guid: d60fe4fb20cd82bda24938b2266b30f2, type: 2}
+  - {fileID: 11400000, guid: 678dd44fb3848a88f485e11a4e10e383, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: b12f76e652bc183201cdc5b2f4025aae, type: 2}
+  - {fileID: 11400000, guid: 990ec2ff7ca9408f2d6cf274f207b81c, type: 2}
+  - {fileID: 11400000, guid: 3827d81e50c089d387e630336836a622, type: 2}
+  - {fileID: 11400000, guid: 240626452fd67561e88a6463d9d8760f, type: 2}
+  - {fileID: 11400000, guid: 9e4cbdfde76de3fa86cfd144971cdada, type: 2}

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Its Seat Belt On and It Did Not Want the Chicken Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Its Seat Belt On and It Did Not Want the Chicken
+  Description: There was a very clever man with hair, and he said that if you go fast then your clock goes slow. And everybody said yes, yes. And nobody had looked. And there were two men and they had got some clocks, and they were the best clocks in the world, and they were as big as a cupboard. And they thought, what goes fast. And they went to the airport. And they bought four tickets, and two were for them, and two were for the clocks. And the ticket said Mister Clock. And they strapped them in. And the lady came round with the trolley and she looked at them. And she did not say anything, she gave them a paper cup. And they went all round the world to the east, and they changed at Istanbul, and they had to run with a clock. And then they went home and had a bath, and they went all round the world to the west. And there was a clock at home, and it had stayed in, in its slippers. And they put them next to each other. And they were different! One had got a bit younger and one had got a bit older. And it was only a tiny bit, it was so small that you could not do anything in it, not even a blink. But it was there. And he had been right, the one with the hair. And they never got their miles.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b8a56a20bbf3a3d09c2cff8de48f5495, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4780475129f17d4f62dc3a659957c1af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d0e91417e571ea6ab197c2ae641a1809, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0e5247bdfa61e16103c209bf2d904f85, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2c5feb8b4a83ec3e8c537176043a78b8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 19900
+    FrenzyExit: 19300
+    RestlessEnterVolume: 73079200
+    RestlessExitVolume: 73076000
+    FrenzyEnterVolume: 73131600
+    FrenzyExitVolume: 73122000

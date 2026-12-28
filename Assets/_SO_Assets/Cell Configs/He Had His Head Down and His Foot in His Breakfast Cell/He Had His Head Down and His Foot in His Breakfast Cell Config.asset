@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had His Head Down and His Foot in His Breakfast Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had His Head Down and His Foot in His Breakfast
+  Description: Nobody knew if a fly has a sleep. Because who would you ask. And there was a lady, and she had got some flies in some glass tubes, and each one had got a tube, and it had got its breakfast at one end. And there was a red light beam, and it went across the middle, and if you walked through it then it went click. And they clicked all day. And then it was night, and they went down to the breakfast end, and they faced the wall. And they put their heads down. And it stopped clicking. And she tapped it with her finger, only a tiny tap. And he did not even look up. And so she said, well, that is asleep. And then she thought, but is he tired. And she made a machine, and it had a little arm, and it tipped them over every time that they nodded off. And it was all night. And in the morning she turned it off. And they had things to do. And they just lay down, all of them, in a row, and they slept right through till after lunch. And one of them had got his foot in his breakfast. And then she gave them some coffee. And they were up again. And one of the tubes went click, click, click, and it was two in the morning. And it was her, she was up as well.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c426714335e3e9b7b31160047f158661, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e6e771c64491260767587c680decff9c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10000
+    RestlessExit: 9800
+    FrenzyEnter: 22900
+    FrenzyExit: 22300
+    RestlessEnterVolume: 37962200
+    RestlessExitVolume: 37959000
+    FrenzyEnterVolume: 38017600
+    FrenzyExitVolume: 38008000

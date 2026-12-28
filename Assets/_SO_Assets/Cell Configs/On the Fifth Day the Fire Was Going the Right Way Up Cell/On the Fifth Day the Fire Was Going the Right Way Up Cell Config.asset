@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: On the Fifth Day the Fire Was Going the Right Way Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: On the Fifth Day the Fire Was Going the Right Way Up
+  Description: What you see is upside down. It is, it is upside down in your eye, and you turn it over in your head and you never notice. And there was a man and he wanted to know what would happen if you turned it over first. And so he made a tube with glass in it, and he tied it on his face. And everything was the wrong way up. And the lamp was growing out of the floor. And his feet were up there, and they were walking about. And he put out his hand to get the milk and it went the other way. And he was sick. And his wife had to cut up his dinner. And at night she put a scarf on his eyes, so that he could not peep. And that was one day. And on the third day he could go in the garden. And he heard the fire, and it was crackling, and it was over there where his hand was. And on the fifth day he was just sitting. And it all went round, very quietly, like a cat does. And it was the right way up! And he had it on for eight days. And he had a biscuit. And then he took it off. And the whole room went over. And his wife said, are you coming to bed. And he was holding on to the table.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 401d34e20ae5aead5a89d41075dcc58b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 591db23254fbdeca76683ec93c6b0463, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 17200
+    FrenzyExit: 16600
+    RestlessEnterVolume: 34603200
+    RestlessExitVolume: 34600000
+    FrenzyEnterVolume: 34657600
+    FrenzyExitVolume: 34648000

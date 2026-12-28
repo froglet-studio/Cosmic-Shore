@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Baked It and Then He Had All the Drops in a Box Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Baked It and Then He Had All the Drops in a Box
+  Description: There was a farmer and he lived where it snows, and he liked things that did not last. And one day it was raining, and he thought, how big is one. And you can not pick one up. And you can not measure it while it is coming down, because it is busy. And so he went in the kitchen and he got a flat pan, and he got his mum's flour, and he put it in and he shook it level. And he went out in the rain, and he held it out and he counted four and he put the lid on. And he went back in. And every drop had made a little ball. And he let it dry, and it was a little hard ball of dough, and it was just as big as the drop was! And he got them out and he put them on a board, in order, like peas. And there were tiny ones and they were from a mist. And there were big fat ones and they were from the front of a thunder storm. And he did it in seventy storms. And he had to run. And the hens stood under the cart and they watched him. And his mum said, where is all my flour. And he said, it is raining in it. And he wrote it all down, and nobody read it for forty years. And there is a drawer and it has got a storm in it, and it is all in a row.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4f29d7a73c1b73266038fb4ec6c42743, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e5c9db924690895c33cae863fa02a29a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 90219cfc8e4e700f7a1fc059089ea364, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 82ac0a69f850fb718927c1fdc81e001c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 19000
+    FrenzyExit: 18400
+    RestlessEnterVolume: 33555200
+    RestlessExitVolume: 33552000
+    FrenzyEnterVolume: 33609600
+    FrenzyExitVolume: 33600000

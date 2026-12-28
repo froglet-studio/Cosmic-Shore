@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Took His Hat Off Because They All Took Their Hats Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Took His Hat Off Because They All Took Their Hats Off
+  Description: There was a man and he only wanted the fifth floor. And he got in the lift, and he turned round and he looked at the door, because that is what you do. And then a lady got in. And she did not turn round. And she stood with her back to the door. And a man got in, and he did it as well. And there were four of them. And they were all looking at the back wall, and there was nothing on it. And he looked at the wall. And he looked at them. And he scratched his nose. And he looked at his watch, and he was pretending. And then he turned a little bit. And he turned a little bit more. And then he was facing the back! And he looked ever so pleased. And on the third floor they all turned to the side. And he turned to the side. And they put their hats on. And he put his hat on. And there was a camera behind the wall, and there was a man behind the camera with a hankie in his mouth. And the doors opened, and it was the fifth floor. And he went out backwards.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 229df665e932840895ce66eec35a3e8d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6f93c23be7b2f954cec685c91b8a7098, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 20300
+    FrenzyExit: 19700
+    RestlessEnterVolume: 71158200
+    RestlessExitVolume: 71155000
+    FrenzyEnterVolume: 71208600
+    FrenzyExitVolume: 71199000

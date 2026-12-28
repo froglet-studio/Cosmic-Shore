@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Her Name Was Beauty and She Liked It With a Guitar Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 34339b373c5fcd036b9746be4229e9e7, type: 2}
+  - {fileID: 11400000, guid: 104c137937531966d64546c5c3e4c5e4, type: 2}
+  - {fileID: 11400000, guid: df7f814358d53c9a1e0a03bf611a8ca6, type: 2}
+  - {fileID: 11400000, guid: 371c1fa65c04068da3e9e30e5bae8b72, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 46efbec5adef908d52f14600aa480e7e, type: 2}
+  - {fileID: 11400000, guid: b86d884acc473c1b0d3a168b0dab3150, type: 2}
+  - {fileID: 11400000, guid: e87650b12fa70ac133f254350da1a4d5, type: 2}
+  - {fileID: 11400000, guid: aebdbc912cdc82ff430de2f77104eac4, type: 2}
+  - {fileID: 11400000, guid: 80baa840bb3528cd910677aab76d0041, type: 2}

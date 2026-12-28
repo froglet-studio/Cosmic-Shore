@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was Nobody Making Them and They Queued Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was Nobody Making Them and They Queued Up
+  Description: There is a wheel, and it is for mice, and they go round and round in it. And somebody said, that is because they are shut in, and they are bored, and it is sad. And there was a lady and she wanted to see. And so she took a wheel and she put it in a wood. And there was a cage round it but the mice could get in and out. And she put a bit of chocolate down, and she put a camera up. And she went home. And in the night there was a mouse, and it was a wild one, and it had got lots of things to do. And it had its chocolate. And it looked at the wheel. And it got on. And it went round and round and round, like anything! And then another one was waiting. And it went on for three years. And then there was a frog, and it got on, and it did not get it at first. And it went boing, and it went round. And it got off and it got on again. And there was a shrew. And there was a slug, and it was on it for a very long time, and it went round once. And there was a snail, but she did not count him, because he had only gone to sleep. And then she took away the chocolate. And they still came.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 345e3b8ee3fb3f101d621060c19f2edd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 25f8fd0de07c747ba29ff95fb4ff2188, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b186868dffe611982c63de784c5f45e9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6600
+    RestlessExit: 6400
+    FrenzyEnter: 14300
+    FrenzyExit: 13700
+    RestlessEnterVolume: 19360200
+    RestlessExitVolume: 19357000
+    FrenzyEnterVolume: 19408600
+    FrenzyExitVolume: 19399000

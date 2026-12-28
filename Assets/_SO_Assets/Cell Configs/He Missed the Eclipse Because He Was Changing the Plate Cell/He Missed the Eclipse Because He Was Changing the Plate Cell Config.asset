@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Missed the Eclipse Because He Was Changing the Plate Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Missed the Eclipse Because He Was Changing the Plate
+  Description: There was a man and he said that heavy things bend the light. And the heaviest thing is the sun. And so if there is a star right next to the sun then it will look as if it has moved over. But you can not see a star next to the sun, because it is the sun. And there was only one time that you could. And so another man got on a ship, with a telescope and a lot of glass plates, and he went to an island with cocoa on it. And there were monkeys, and they had to shoo them. And it was five minutes! That was all that you got. And they had waited two years. And in the morning it rained. It came down like a bath. And everybody stood there. And then it stopped, and there were clouds, and the moon was going over the sun and you could only see bits. And he just had to do it. And he took sixteen photographs, one, two, three, and he was changing the plate. And he never looked up. And then a cock crowed because it was morning again. And there was one plate and it had got five stars on it. And he measured it with a tiny screw. And they had moved over! They had budged up. And he said that it was the best day of his life. And a monkey had got his hat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ebf0f2d461281e219502b3c9d05befdf, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 170a7d11b8a120877771c2fa104f60c8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5818780745aadb0324475e2f32ae1358, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1cb3d24d2fdbdc466cbcc5a68c4fbcb6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 23300
+    FrenzyExit: 22700
+    RestlessEnterVolume: 36101200
+    RestlessExitVolume: 36098000
+    FrenzyEnterVolume: 36167600
+    FrenzyExitVolume: 36158000

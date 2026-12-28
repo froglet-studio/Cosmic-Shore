@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Not Seen Her for Two Years and She Said Baa Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Not Seen Her for Two Years and She Said Baa
+  Description: You think they are all the same. And they do not think that. There were some sheep, and there was a corridor, and it went two ways, and there was a photograph at the end of each. And one was a sheep that you know. And there was some food behind that one. And they learned it. And it was fifty sheep, and they did it from the front, and then they turned the photograph round to the side, and they still knew. And then everybody went away. And it was two years. And there had been lambs, and there had been a haircut, and there had been a lot of rain. And they got out the photographs again. And she came down the corridor and she stopped. And she looked. And she went baa, very quietly, and it was at a picture. And it was her friend from the top field, and she had not seen her since. And they can do people as well. They know the farmer in his hat. They know the farmer with no hat. And they know if you are smiling, and they would sooner that you were. And there was one of the scientists and he had once trodden on a foot. And he came round the corner in a new coat. And fifty sheep turned round and looked at him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: fc7efb050b88b921aa7cc4ac88055abc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 170a7d11b8a120877771c2fa104f60c8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7abf5e2707ed85bb386302e24675ac22, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4d77a6ed3993db8ca6b3c3909696e235, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 24900
+    FrenzyExit: 24300
+    RestlessEnterVolume: 53447200
+    RestlessExitVolume: 53444000
+    FrenzyEnterVolume: 53502600
+    FrenzyExitVolume: 53493000

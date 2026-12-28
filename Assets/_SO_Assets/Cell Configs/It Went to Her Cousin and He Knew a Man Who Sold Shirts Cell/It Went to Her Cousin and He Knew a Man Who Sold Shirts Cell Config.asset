@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Went to Her Cousin and He Knew a Man Who Sold Shirts Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Went to Her Cousin and He Knew a Man Who Sold Shirts
+  Description: There was a man in Boston and he sold shares, and he had a nice coat. And there was a lady a long way away in the middle, where it is all corn. And she got a little brown folder in the post. And it said, please get this to the man in Boston. And you must not send it to him. You have to give it to somebody that you know, and they have to be a bit nearer. And she did not know anybody in Boston. And she thought about it while she was doing the potatoes. And she gave it to the vicar. And he had a friend from school, and he was in a town with a tram. And he knew a man who sold shirts. And everybody wrote their name on it. And the man who sold shirts said, him? He had two off me on Friday. And he took it round. And it was five goes! It was five people from one end to the other end. And they did it with a hundred and sixty. And some got lost behind a clock. And most of them came in through the shirt man. And you are only six people away from a queen. And you are only six people away from a penguin man. And somebody somewhere is six people away from you, and they are doing the potatoes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a6bd2a86b597b809bd06665fb01ae3eb, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 670efbda54c06e13308c99bc60440549, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5c437d99d19900985989f1565a8ba780, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 20300
+    FrenzyExit: 19700
+    RestlessEnterVolume: 20862200
+    RestlessExitVolume: 20859000
+    FrenzyEnterVolume: 20915600
+    FrenzyExitVolume: 20906000

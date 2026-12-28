@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Got a Prize and He Still Had to Hold It With One Foot Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Got a Prize and He Still Had to Hold It With One Foot
+  Description: You are in the shower and you have not done anything. And it is lovely and hot. And then it comes. It is the curtain. And it is cold and it is wet and it has got a fish on it, and it comes in and it puts its arm round you. And you push it out. And it goes out. And it is only waiting. And why does it do it? And everybody had a go. And one said, it is the hot air, it goes up. But it does it when it is cold as well! And one said, it is because the water is quick. And there was a man and he had a computer. And he drew a bath in it, and he drew a curtain in it, and he cut it all up into fifty thousand little boxes, and he let the water go. And it thought about it for two weeks. And he looked. And there was a storm in there! It was a tiny one, it was lying down on its side, and it was going round and round, just like the big ones that knock down a town. And there is a hole in the middle of a storm, and it sucks. And it was sucking the curtain! And so it is not the curtain's fault. It is being pulled. And they gave him a prize. And he went home and had a shower and it got him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c2ec52d87b8cb902e399b7700c557b5d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fee3d9b2a8d7067eb76a942fbb791be, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e72f75c716ab3d0d416e1b6c512873c9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1f61f009b97f38b588707a7f328945fa, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7200
+    RestlessExit: 7000
+    FrenzyEnter: 19400
+    FrenzyExit: 18800
+    RestlessEnterVolume: 67590200
+    RestlessExitVolume: 67587000
+    FrenzyEnterVolume: 67649600
+    FrenzyExitVolume: 67640000
