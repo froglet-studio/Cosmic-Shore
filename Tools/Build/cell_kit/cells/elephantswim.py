@@ -17,7 +17,7 @@ SEED = 1631
 NAME = "It Has Brought Its Own Snorkel"
 DESCRIPTION = "There's a man in a boat and he sees a sort of a pipe, going along. It's going along quite nicely, it's got a bit of a wake. And it breathes out. So he puts his mask on and he has a look, and there's an elephant on the end of it. There's all of it. It's enormous, and it's doing a little run, it's running along on nothing, its feet are going round and round, and it's got its eyes shut. It's as light as anything. It's never been light. It's four tons and it's bobbing. There's some small fish come to live under it. And they used to do it all the time, there, he'd carry timber from one island to the next, and then the timber stopped, and he was the last one who still went in. He was sixty-something. He'd come down the beach in the morning and go in up to his ears. Nobody told him to. He'd got a man who swam with him, and they'd come out at the other end and stand there and drip."
 SUBJECT = "A living Asian elephant swimming in the sea, using its trunk as a snorkel, seen from under water."
-PARTS = {"nucleus": "Mammoth", "membrane": "Waterpark", "cytoplasm": ("Notgoneyet", "streams"), "sky": "Notseenyou"}
+PARTS = {"nucleus": "Behindtheears", "membrane": "Waterpark", "cytoplasm": ("Notgoneyet", "streams"), "sky": "Notseenyou"}
 ORIGIN = {
     "maker": "a living elephant, and six miles of sea",
     "today": "a man in a boat",

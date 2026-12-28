@@ -150,7 +150,7 @@ SHOTS = {
     "left": eye([-900, 260, -720], [-420, 330, -300], 96),
     "behind": eye([200, 760, 900], [0, 0, 0], 112),
 }
-PARTS = {"nucleus": "Stegosaurus", "membrane": "Orbits", "cytoplasm": ("Star", "even"), "sky": "Controlroom"}
+PARTS = {"nucleus": "Overitwent", "membrane": "Orbits", "cytoplasm": ("Star", "even"), "sky": "Controlroom"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

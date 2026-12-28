@@ -471,6 +471,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Allofthem | a waiter with everybody's plates | plates, stacks, kitchens, anything balanced |
 | Wheelitin | a wooden horse on wheels with somebody on the ladder under it | timber, gates, horses, hidden things |
 | Onlyawasher | a very big tap that drips, and a man with a small spanner | water, pipes, buckets, drops |
+| Behindtheears | an elephant in the bath, doing its own back | water, foam, trunks, big animals |
+| Overitwent | a cow going over the moon, with a cat, a fiddle, a dish and a spoon | moons, nights, rhymes, leaping |
+| Wrongside | somebody sawing off the branch they are sitting on | trees, timber, saws, woods |
+| Halfwayin | a pair of boots sticking out of a chimney, and the reindeer | roofs, snow, chimneys, tight places |
+| Bottomrow | a pyramid of acrobats, and the one at the bottom | stacks, circuses, towers, balance |
+| Lookingatyou | a cat pushing a vase off a table | cats, pots, glass, anything near an edge |
+| Thegeneral | a statue of a general on a horse, with a pigeon on his hat | stone, squares, towns, birds |
+| Cannotreach | a tyrant lizard with an ice cream it can't reach | old bones, ferns, teeth, cold things |
+| Donotdisturb | somebody asleep in a hammock between two palms | islands, nets, sleep, hanging things |
+| Keepthemgoing | a man with six plates spinning, and trouble with two | discs, wheels, kitchens, thin stalks |
+| Smallbucket | a high diver on the way down to a very small bucket | falls, towers, wells, deep places |
+| Herturn | a queen playing croquet with a flamingo and a hedgehog | roses, spines, cards, gardens |
 | Cranes | a building site with lorries going round it | building, machines |
 | Derby | a horse race, riders up | horses, racing |
 | Velodrome | cyclists on a banked track | bicycles, laps |

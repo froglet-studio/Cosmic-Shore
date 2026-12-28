@@ -150,7 +150,7 @@ SHOTS = {
     "reel": eye([-760, 420, -640], [160, 60, 60], 106),
     "tally": eye([60, -60, -760], [900, -250, -330], 104),
 }
-PARTS = {"nucleus": "Robot", "membrane": "Baretrees", "cytoplasm": ("Snowflake", "streams"), "sky": "Notgettingup"}
+PARTS = {"nucleus": "Halfwayin", "membrane": "Baretrees", "cytoplasm": ("Snowflake", "streams"), "sky": "Notgettingup"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
