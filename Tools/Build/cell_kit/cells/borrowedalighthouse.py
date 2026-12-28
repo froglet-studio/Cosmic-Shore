@@ -515,7 +515,7 @@ SHOTS = {
     "elephant": look(at_(-2.25, 10, 130)[0], at_(-1.88, 172, 100)[0], 104, at_(-2.0)[1]),
     "ship": look(at_(0.45, -20, 150)[0], at_(0.86, -180, 100)[0], 104, at_(0.6)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Heisstandingin", "cytoplasm": ("Pockets", "clumps"), "sky": "Gauze"}
+PARTS = {"nucleus": "Peel", "membrane": "Heisstandingin", "cytoplasm": ("Pockets", "stairs"), "sky": "Fortymorepages"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

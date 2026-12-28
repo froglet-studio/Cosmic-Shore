@@ -17,7 +17,7 @@ SEED = 1831
 NAME = "They Had to Be Taught to Throw It"
 DESCRIPTION = "They used to do a tea party at the zoo, with the chimps. There was a table and a cloth and they'd got a cup each. And people came to see them make a mess. And they'd showed them how to pour, and how to pass it. And they were very good. They were too good. They sat there. They waited their turn, they put the milk in, they had a drink and they put the cup down. And nobody laughed. There was two hundred people stood there watching somebody have a nice cup of tea. So they had to take them round the back and teach them to do it wrong. They'd a man come in, and he showed them how to stand on the table and tip it on somebody's head. And they've done it. And they've looked at each other. And when everybody had gone home they put the chairs straight, and they had one properly."
 SUBJECT = "chimpanzees' tea party at the zoo, chimps with a teapot, cups and a tablecloth taught to misbehave"
-PARTS = {"nucleus": "Suds", "membrane": "Foam", "cytoplasm": ("Leaf", "even"), "sky": "Verycarefulnow"}
+PARTS = {"nucleus": "Suds", "membrane": "Isthisoneanybodys", "cytoplasm": ("Leaf", "even"), "sky": "Atouchoffthetop"}
 ORIGIN = {
     "maker": "three living chimpanzees with lovely manners",
     "today": "a man who came in to teach them to do it wrong",

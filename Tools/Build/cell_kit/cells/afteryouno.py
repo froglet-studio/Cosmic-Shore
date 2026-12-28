@@ -285,7 +285,7 @@ SHOTS = {
     "tea": eye([560, -240, -1180], [660, -440, -380], 84),
     "doctor": eye([-60, -400, -1240], [-180, -620, -480], 86),
 }
-PARTS = {"nucleus": "Swings", "membrane": "Fronds", "cytoplasm": ("Leaf", "even"), "sky": "Overgrown"}
+PARTS = {"nucleus": "Swings", "membrane": "Fronds", "cytoplasm": ("Leaf", "even"), "sky": "Hehashadthecake"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

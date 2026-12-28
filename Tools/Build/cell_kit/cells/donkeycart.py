@@ -17,7 +17,7 @@ SEED = 1720
 NAME = "He Can See Right Over the Wall"
 DESCRIPTION = "They're loading a cart, and it's bricks. And there's room for a few more. There's always room for a few more. And the donkey's stood there, he's got his ears down, he's thinking about something else. And there's one more gone on, it was only a half one. And the back's gone down. And the front's gone up. And he's gone up with it, he's still got his straps on. He's up there with his four feet hanging. He didn't shout. He's had a look round. He's never seen over the wall before. There's a garden. There's a lady in it having her breakfast, and she's looked at him, and he's looked at her. And they're all underneath, they're shouting, get a brick off, get a brick off. And they've all gone to the back to get one, and they've climbed on it to reach. So he's gone up a bit more."
 SUBJECT = "A donkey lifted into the air in its harness by an overloaded cart that tipped backwards, load of bricks"
-PARTS = {"nucleus": "Onetoomany", "membrane": "Roots", "cytoplasm": ("Splinter", "even"), "sky": "Hehasntgotalicence"}
+PARTS = {"nucleus": "Holdstillsir", "membrane": "Nobodysawathing", "cytoplasm": ("Splinter", "even"), "sky": "Hehasntgotalicence"}
 ORIGIN = {
     "maker": "a living donkey, still in his straps",
     "today": "a lady having her breakfast",

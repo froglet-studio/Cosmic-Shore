@@ -43,6 +43,30 @@ namespace CosmicShore.Gameplay
         Swell = 17,
         /// <summary>Ten balls on a string round the core, a large and a small by turns.</summary>
         Beads = 18,
+        /// <summary>A post, and two flights of steps winding up it.</summary>
+        Stairs = 19,
+        /// <summary>Three cups of six petals, one inside another.</summary>
+        Lotus = 20,
+        /// <summary>Six balls going round the core, each its own way, with a tail that thins out behind it.</summary>
+        Comets = 21,
+        /// <summary>Twelve points standing out from the core, like a glass star's.</summary>
+        Spikes = 22,
+        /// <summary>Two ropes winding round each other, and the rungs between them.</summary>
+        Ladder = 23,
+        /// <summary>A pond that something has just gone into.</summary>
+        Ripples = 24,
+        /// <summary>A jellyfish: the bell, its rim, and eight arms trailing.</summary>
+        Bell = 25,
+        /// <summary>A nautilus: one tube winding out and widening as it goes.</summary>
+        Shell = 26,
+        /// <summary>A hollow ball round the core, and a flat ring round that with a gap in it.</summary>
+        Planet = 27,
+        /// <summary>Three blades on a boss, each twisting towards its tip.</summary>
+        Propeller = 28,
+        /// <summary>The outside of a heart, the kind on a card.</summary>
+        Heart = 29,
+        /// <summary>A band, eight points standing up from it and leaning out, and a ball on each.</summary>
+        Crown = 30,
     }
 
     /// <summary>
@@ -109,6 +133,7 @@ namespace CosmicShore.Gameplay
         public static float Density(CytoplasmLayout layout, Vector3 p)
         {
             float x = p.x, y = p.y, z = p.z, d;
+            if (CytoplasmFigures.Draws(layout)) return CytoplasmFigures.Contains(layout, p, Axis, AcrossA, AcrossB) ? 1f : KeepFigure;
             switch (layout)
             {
                 case CytoplasmLayout.Streams:
