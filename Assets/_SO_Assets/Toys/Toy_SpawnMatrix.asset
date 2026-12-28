@@ -30913,6 +30913,90 @@ MonoBehaviour:
     - shelf: HardlyFeelsItFlora
       config: HardlyFeelsIt Flora Time
       id: 002d13659bd3980434e91b35af9e48cf
+  - Name: DrillsANursery
+    configs:
+    - shelf: DrillsANurseryFlora
+      config: DrillsANursery Flora Charge
+      id: a0e2527778743b4968180dfacd1976cf
+    - shelf: DrillsANurseryFlora
+      config: DrillsANursery Flora Mass
+      id: 912e3865cc6ead067b6f248d9c5bf27d
+    - shelf: DrillsANurseryFlora
+      config: DrillsANursery Flora Space
+      id: 6e417ce701dba03e01fab8b8e8a31019
+    - shelf: DrillsANurseryFlora
+      config: DrillsANursery Flora Time
+      id: d8a57ccceaf78ace2ccdae992fc425db
+  - Name: GoesWhereBlown
+    configs:
+    - shelf: GoesWhereBlownFlora
+      config: GoesWhereBlown Flora Charge
+      id: 550081fbbac546f456e5b65bbd1af8c3
+    - shelf: GoesWhereBlownFlora
+      config: GoesWhereBlown Flora Mass
+      id: 592875bf1379cc5165fc1e6ad81651e7
+    - shelf: GoesWhereBlownFlora
+      config: GoesWhereBlown Flora Space
+      id: 06e7b1b79a16ca4e59b69f20eb3f5bdf
+    - shelf: GoesWhereBlownFlora
+      config: GoesWhereBlown Flora Time
+      id: d5a46e23037da3258c4d1dd92c455737
+  - Name: RoomForEveryone
+    configs:
+    - shelf: RoomForEveryoneFlora
+      config: RoomForEveryone Flora Charge
+      id: 3fea1168ae0211f35d34835a5ea7bc25
+    - shelf: RoomForEveryoneFlora
+      config: RoomForEveryone Flora Mass
+      id: 33fd5352f52a2f15b2845967884332e1
+    - shelf: RoomForEveryoneFlora
+      config: RoomForEveryone Flora Space
+      id: 5ef71ee23cbe649af6e2c8fe0085415b
+    - shelf: RoomForEveryoneFlora
+      config: RoomForEveryone Flora Time
+      id: 56121f90e5a6112b09181f0901a135fb
+  - Name: ThrowsTheWholeNet
+    configs:
+    - shelf: ThrowsTheWholeNetFlora
+      config: ThrowsTheWholeNet Flora Charge
+      id: 53d38a0c6b67d8bee928b30f2f15b2a1
+    - shelf: ThrowsTheWholeNetFlora
+      config: ThrowsTheWholeNet Flora Mass
+      id: d0849d42e5ae07ef151ba43c9dfb803f
+    - shelf: ThrowsTheWholeNetFlora
+      config: ThrowsTheWholeNet Flora Space
+      id: ca32c02bfc37ea4bea19fa3be391ef4e
+    - shelf: ThrowsTheWholeNetFlora
+      config: ThrowsTheWholeNet Flora Time
+      id: ff022c39ddd7183ee2c6965479ba4333
+  - Name: KnocksForSupper
+    configs:
+    - shelf: KnocksForSupperFlora
+      config: KnocksForSupper Flora Charge
+      id: 794aa6f25abd28bb8b27b357ca19cf0e
+    - shelf: KnocksForSupperFlora
+      config: KnocksForSupper Flora Mass
+      id: e35add9ffb48fa11b3e8a3ffaba9cdc0
+    - shelf: KnocksForSupperFlora
+      config: KnocksForSupper Flora Space
+      id: c2a401958b5a9145e79a24856445b71e
+    - shelf: KnocksForSupperFlora
+      config: KnocksForSupper Flora Time
+      id: 562b9723f96c2c44f7321832195fb998
+  - Name: PullsTheTail
+    configs:
+    - shelf: PullsTheTailFlora
+      config: PullsTheTail Flora Charge
+      id: 498c77c40ea04f186e1b4a6965c21126
+    - shelf: PullsTheTailFlora
+      config: PullsTheTail Flora Mass
+      id: 935420f3feb9943dbca815068e14683b
+    - shelf: PullsTheTailFlora
+      config: PullsTheTail Flora Space
+      id: 28e5f0aafe2af4264852919c21a5b5be
+    - shelf: PullsTheTailFlora
+      config: PullsTheTail Flora Time
+      id: 4760bf9848d2dedd3543ab6a41821e7f
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -35388,6 +35472,18 @@ MonoBehaviour:
     Description: "It snaps shut on whatever it bumps into. Each element is its own plant."
   - Species: HardlyFeelsIt
     Description: "There is no water on the island. Each element is its own plant."
+  - Species: DrillsANursery
+    Description: "One hole, one egg, and the larder is all round it. Each element is its own plant."
+  - Species: GoesWhereBlown
+    Description: "It is not one animal, and it has never once chosen a direction. Each element is its own plant."
+  - Species: RoomForEveryone
+    Description: "Nobody knows why they all like it so much. It does not seem to mind. Each element is its own plant."
+  - Species: ThrowsTheWholeNet
+    Description: "Why wait for them to find it. Each element is its own plant."
+  - Species: KnocksForSupper
+    Description: "Press here. Each element is its own plant."
+  - Species: PullsTheTail
+    Description: "When he turns round, somebody else has the bone. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

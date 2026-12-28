@@ -1327,6 +1327,8 @@ Each of these was wrong in the first picture and right after the change named.
 * A bent arm is one outline, shoulder to hand, with the notch drawn at the inside of the elbow; blocks strung on a line read as a robot.
 * A small animal that touches a big one is taken for a part of it (a finch at a booby's tail read as a wing): leave a gap, give it legs, and put a second one apart.
 * A copycat hidden among its models needs one of its kind out in the open beside them, or nobody knows what is hiding.
+* An animal known by its POSE keeps that pose: a standing capybara was a hippopotamus to both judges, a sitting one was a capybara at once.
+* A famous experiment is a famous picture: the gull chick at its parent's bill was named with the experimenter's name, though its one spot hardly showed.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
