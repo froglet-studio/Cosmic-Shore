@@ -5293,11 +5293,11 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
-## 🔴 It Was There Before the Germans and It Has Not Got a Towel, She Has Done Four Pages and He Has Done the Title, You Can Come Across When It Has Finished Being on It, It Has Got to the Thirty First Floor and Had a Plant, He Has Never Been Late and He Does Not Take Chickens, It Has Asked Him to Go Round by the Park, She Wants It the Same as It Was but on Purpose, He Thinks It Is a Bigger Dog a Long Way Off, It Has Been Past That Lamp Two Hundred Times, It Is Lying on Half Past Two and Nobody Has Had Their Tea (2026-12-25)
+## 🔴 It Was There Before the Towels and It Has Not Got One, She Has Done Four Pages and He Has Done the Title, You Can Come Across When It Has Finished Being on It, It Has Got to the Thirty First Floor and Had a Plant, He Has Never Been Late and He Does Not Take Chickens, It Has Asked Him to Go Round by the Park, She Wants It the Same as It Was but on Purpose, He Thinks It Is a Bigger Dog a Long Way Off, It Has Been Past That Lamp Two Hundred Times, It Is Lying on Half Past Two and Nobody Has Had Their Tea (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
 
-1. **It Was There Before the Germans and It Has Not Got a Towel**: does it read as a seal, and do you see that it's lying on a lounger?
+1. **It Was There Before the Towels and It Has Not Got One**: does it read as a seal, and do you see that it's lying on a lounger?
 2. **She Has Done Four Pages and He Has Done the Title**: do you see a cat stood over a typewriter?
 3. **You Can Come Across When It Has Finished Being on It**: does it read as a swan with its wings out, and do you see the bridge?
 4. **It Has Got to the Thirty First Floor and Had a Plant**: does it read as a goat, and do you see the cradle round it?

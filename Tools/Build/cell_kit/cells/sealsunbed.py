@@ -14,7 +14,7 @@ import world as W
 
 KEY = "sealsunbed"
 SEED = 2122
-NAME = "It Was There Before the Germans and It Has Not Got a Towel"
+NAME = "It Was There Before the Towels and It Has Not Got One"
 DESCRIPTION = "A seal on its back on a sun lounger, by the pool at a hotel, and the core's its tummy, it's doing that side. It came up from the beach at five. It didn't know there was a system. It's just the only thing here that's the right shape. And at six there's a man come out with a towel under his arm, he's come first every day for nine years. And he's stood there. And he's looked at the number, and it's his. And he's put the towel on the next one, very neatly, and he's sat down. And it's looked at him over its glasses. It's got glasses, they were on the arm. And he's nodded. And they've not said a word all morning. And at eleven he's done its shoulders."
 SUBJECT = "a seal lying on a sun lounger on a beach under a parasol"
 PARTS = {"nucleus": "Suds", "membrane": "Geese", "cytoplasm": ("Bubbles", "even"), "sky": "Seaside"}

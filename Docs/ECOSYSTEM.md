@@ -19520,7 +19520,7 @@ They ask for a kitchen at night, a hall with a stair, a prison wall, a park with
 
 And ten more, from a seal on a sun lounger to a lizard on a sundial:
 
-- **It Was There Before the Germans and It Has Not Got a Towel**: a seal on a sun lounger, and the core's its tummy.
+- **It Was There Before the Towels and It Has Not Got One**: a seal on a sun lounger, and the core's its tummy.
 - **She Has Done Four Pages and He Has Done the Title**: a cat walking over a typewriter, and the core's the ball with the letters on.
 - **You Can Come Across When It Has Finished Being on It**: a swan sat on a hump-backed bridge, and the core's in the arch underneath.
 - **It Has Got to the Thirty First Floor and Had a Plant**: a goat in a window cleaner's cradle, and the core's in there for the bucket.
