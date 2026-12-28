@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**One, Two, Three, and Mind the Shoes, There Is a Pencil in Here Somewhere, It Has Snowed Pink, They Are Taking the Tent Down With Us In It, Mind Your Feet, It Is Coming, He Sings to It** (2026-12-25), six cells:
+
+- **One, Two, Three, and Mind the Shoes**: It is hoops, all the way up, and it is silk, and it swings. There are two satin shoes and they know where they are going. Everybody who lives in here has learned to step to the left. She has got a biscuit in her garter for later.
+- **There Is a Pencil in Here Somewhere**: It is one long yellow street, and it goes up and round, and it is held with pins as big as trees. It has been sprayed, and it is like glass. There is a pencil, and a bit of cake. They think that there was a bat. She has got to duck for doors.
+- **It Has Snowed Pink**: It is hills of powder and it has got a dent in it like a lake. The sky is a mirror, so there are two of everybody. A great soft puff comes down in the mornings. She is only doing her nose. They are digging out the bakery until ten.
+- **They Are Taking the Tent Down With Us In It**: The circus is over, the king pole is coming out, and the striped roof is sinking slowly over everybody who stayed for the last bow.
+- **Mind Your Feet, It Is Coming**: A roll of patterned lino unrolling along a passage, and the pattern gets to people's feet before they can move.
+- **He Sings to It**: A striped green hall with seeds as big as beds hung along the ceiling, and outside an old man in his slippers singing to it so that it will grow another inch.
+
 **He Has Put On Weight, Everybody Says, It Is Letting In the Morning a Bit at a Time, That Will Not Come Out, You Go Round the Edge First, They Have Still Got Their Shoes On, It Is Only Us and the H Now** (2026-12-25), six cells:
 
 - **He Has Put On Weight, Everybody Says**: It has got four pockets and they are all let. The buttons are the back doors. When he walks, it is a boat. It is only him that does not know. He gave a penny to a man, and the third floor got it back.

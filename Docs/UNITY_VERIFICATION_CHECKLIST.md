@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 One, Two, Three, and Mind the Shoes, There Is a Pencil in Here Somewhere, It Has Snowed Pink, They Are Taking the Tent Down With Us In It, Mind Your Feet, It Is Coming, He Sings to It (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "One, Two, Three, and Mind the Shoes, There Is a Pencil in Here Somewhere, It Has Snowed Pink, They Are Taking the Tent Down With Us In It, Mind Your Feet, It Is Coming, He Sings to It". Never run in Unity. Toy Box, Cell Selector.
+
+1. **One, Two, Three, and Mind the Shoes**: Round with the silk, between the shoes, and out under the frill on three.
+2. **There Is a Pencil in Here Somewhere**: Up and round by the pins, and mind the pencil when she laughs.
+3. **It Has Snowed Pink**: Across the hills to the mirror, wave at yourself, and be gone before the puff.
+4. **They Are Taking the Tent Down With Us In It**: In under the flap, round the ring while they are still bowing, and out before the pole goes.
+5. **Mind Your Feet, It Is Coming**: Go round with the pattern, over the flap, and out past Ron.
+6. **He Sings to It**: In at the stalk, along the seeds, and round the bend before the watering can.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 He Has Put On Weight, Everybody Says, It Is Letting In the Morning a Bit at a Time, That Will Not Come Out, You Go Round the Edge First, They Have Still Got Their Shoes On, It Is Only Us and the H Now (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "He Has Put On Weight, Everybody Says, It Is Letting In the Morning a Bit at a Time, That Will Not Come Out, You Go Round the Edge First, They Have Still Got Their Shoes On, It Is Only Us and the H Now". Never run in Unity. Toy Box, Cell Selector.
