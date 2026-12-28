@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Brought His Own Chair Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Brought His Own Chair
+  Description: The core is Clinker. He is made of lava, and he has been asked to a party. It came under the door, and it went up, but he had seen most of it. So he has come. He has brought his own chair, it is a stone one, he knows about chairs. And he has stood a good way back. He knows about balloons. He was next to the jelly for about a minute, and it is a drink now, and everybody has been very nice about it. He says, it is lovely to see you all, do not get up, and I will not stop long. He has said it four times. He had a coat made with ice in the pockets, and that was gone before he got to the gate. And then at half past eight the stove went out. It was the snow, it had come down the chimney. And it got very quiet in there, and you could see what everybody was saying. They put their coats on. They put their other coats on. And they were all of them looking at the floor. And then somebody small picked up her chair, and she took it across the room, and she put it down next to his, and she held out her feet. And there was a bit of scraping. There are forty of them round him now, with their shoes off, and somebody has found a fork and some bread. He has not moved at all. He has not said that he will not stop long. Nobody has ever sat next to him before.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 309b428a34f51c34a28ce71786daab3a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 092d951af7cbd439a968a92eb269f2a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d43d42a1ec31ee654ac098b7d76fb8fa, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 26ca273bbb8d489841f8a4df837da17a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6871768251bd9eb0ca15b8f3585508ca, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 21000
+    FrenzyExit: 20400
+    RestlessEnterVolume: 203771200
+    RestlessExitVolume: 203768000
+    FrenzyEnterVolume: 203835600
+    FrenzyExitVolume: 203826000
