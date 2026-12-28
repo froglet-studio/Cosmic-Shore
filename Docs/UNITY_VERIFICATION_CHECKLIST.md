@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Leave Them By the Door, You All Go On, I Have Got It, I Have Got It, It Has Gone in Stripes, I Was Here at Six, I Have Got My Own Bucket (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Leave Them By the Door, You All Go On, I Have Got It, I Have Got It, It Has Gone in Stripes, I Was Here at Six, I Have Got My Own Bucket". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Leave Them By the Door**: Round it while it's hopping, and mind the cow
+2. **You All Go On**: Go round, everybody's having to go round
+3. **I Have Got It, I Have Got It**: Ahead of it, and get the door
+4. **It Has Gone in Stripes**: Along it, and don't touch the sides
+5. **I Was Here at Six**: Straight down the middle, and look at neither
+6. **I Have Got My Own Bucket**: In at the top, and tell it that it's deep
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Does Somebody Else Want a Go, And Then There Was Another One, Oh, Get Away, Do Not Tell Me How High It Is, I Will Only Be a Second, Has He Taken It Yet (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Does Somebody Else Want a Go, And Then There Was Another One, Oh, Get Away, Do Not Tell Me How High It Is, I Will Only Be a Second, Has He Taken It Yet". Never run in Unity. Toy Box, Cell Selector.

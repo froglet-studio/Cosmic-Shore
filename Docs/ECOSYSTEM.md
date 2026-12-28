@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Leave Them By the Door, You All Go On, I Have Got It, I Have Got It, It Has Gone in Stripes, I Was Here at Six, I Have Got My Own Bucket** (2026-12-25), six cells:
+
+- **Leave Them By the Door**: It's got a whole farm on them. It's stood on the mat and it's trying to do it without sitting down. It's hopping, and it's knocked the coats off. It's got one off. There's a cow in it.
+- **You All Go On**: They were all going past. It's down on the one knee, right in the middle, and they're all having to go round. It's still on fire. There's a girl on a roof, and she's got her eyes shut, and she's halfway through what she wants.
+- **I Have Got It, I Have Got It**: It's all the way out by the lighthouse and it's got the lot. It's got a boat on each finger, and it's got the shells in its teeth. It's got to do the door with its elbow. There goes a pier.
+- **It Has Gone in Stripes**: It only shut its eyes for a minute, and it was nine thousand years. It's all gone the one colour, and there's a white bit where the hat was. It can't have anything touching it. A camel's just sat down.
+- **I Was Here at Six**: They've both put a towel on it. One's got the crab to say it saw it. They've been not looking at each other since breakfast, and they've both got their sunglasses on. The bit of sea's gone and had a swim somewhere else.
+- **I Have Got My Own Bucket**: It's got a picture of one on its wall. It's stood up very straight, for a hole. It's got a cone at each end, and it's got a mule, it's a small one. A man's come with some tar, and it's asking him what he did at school.
+
 **Does Somebody Else Want a Go, And Then There Was Another One, Oh, Get Away, Do Not Tell Me How High It Is, I Will Only Be a Second, Has He Taken It Yet** (2026-12-25), six cells:
 
 - **Does Somebody Else Want a Go**: It's stood in the one place, everybody else is going round. It's got a bad hip. If it sits down all the boats'll go to Belgium. There's a stool behind it, it's got it ready. It's just going to lean.
