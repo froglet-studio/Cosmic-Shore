@@ -293,7 +293,7 @@ SHOTS = {
     "feather": eye([-780, -380, -1050], [-560, -620, -520], 84),
     "head": eye([-360, 620, -1040], [0, 420, -260], 88),
 }
-PARTS = {"nucleus": "Cupid", "membrane": "Script", "cytoplasm": ("Repeatafterme", "even"), "sky": "Pencil"}
+PARTS = {"nucleus": "Cupid", "membrane": "Script", "cytoplasm": ("Repeatafterme", "even"), "sky": "Nodangeratall"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

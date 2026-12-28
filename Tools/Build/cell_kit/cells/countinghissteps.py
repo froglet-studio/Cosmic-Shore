@@ -154,7 +154,7 @@ SHOTS = {
     "door": eye([-120, -500, -1010], [90, -900, -430], 92),
     "short": eye([-560, -300, -980], [-600, -600, -410], 80),
 }
-PARTS = {"nucleus": "Tramcar", "membrane": "Spillikins", "cytoplasm": ("Shaving", "streams"), "sky": "Pleats"}
+PARTS = {"nucleus": "Tramcar", "membrane": "Spillikins", "cytoplasm": ("Shaving", "streams"), "sky": "Nodangeratall"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

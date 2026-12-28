@@ -1672,6 +1672,16 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Neitherletgo | people at both ends of a rope, and neither lets go | ropes, pairs, vines, cords |
 | Whosnext | smiths at the anvil, and the horse who is next | iron, sparks, hammers, chains |
 | Notafish | pterodactyls going over with somebody's suitcase | wings, cliffs, volcanoes, journeys |
+| Fourthattempt | golfers in the sand, on the fourth attempt | sand, holes, flags, lawns, balls |
+| Askmein | counts at the door, asking to be asked in | bats, night, doors, teeth, castles |
+| Beingreasonable | cats talking to goldfish, very reasonably | cats, glass, bowls, tables, patience |
+| Windowopen | people asleep, with the cat on the quilt | beds, dreams, windows, quiet things |
+| Bounceandagain | people going past on bouncing things with ears | balls, springs, bubbles, games |
+| Forthebirds | gnomes fishing in the birds' bath | gardens, ponds, mushrooms, birds |
+| Heardaboutyou | llamas that have heard about you | mountains, wool, paths, loads |
+| Nothingbutagull | lookouts at the masthead, with nothing in the glass but a gull | ships, masts, ropes, the sea |
+| Sayinggrace | mantises saying grace, with a bee for company | insects, stems, leaves, waiting |
+| Nodangeratall | dodos beside a sign for the way off | islands, eggs, lost things, birds |
 | Blackboard | sums and drawings in chalk | puzzles, physics, chance |
 | Blueprint | a drawing office's sheet | inventions, bridges, machines, anything about to be built |
 | Circuitboard | tracks, pads and chips | computers, tape, telephones, rules that run by themselves |
@@ -1707,7 +1717,7 @@ sisters over a Horizon, or shafts through a Murk. Kept from trying them in the g
 - **A long chain of `else if` in a shader breaks without a word.** Each one is an `if` inside an `else`. With 86 outlines in one chain every sky from the
   78th on came out blank and washed over in the game, though it compiled and the offline pictures were right. The outlines now stand sixteen to a function
   (`standPart0` on); when the last is full, start another, 2026-12-27.
-- **A row along the horizon names the country.** Two hundred and twenty-four outlines (`_Stand...`, `_StandKind` picks one) stand dark against a band of light, a near row and
+- **A row along the horizon names the country.** Two hundred and thirty-four outlines (`_Stand...`, `_StandKind` picks one) stand dark against a band of light, a near row and
   a far one. An outline is read at once, from any distance, through prisms and a line wall, and says where the cell is without taking room from it. The best
   value of anything in the sky so far. To draw another, add its shape to the last `standPart` as distances to a few lines and ovals: ten lines, no new number,
   2026-12-27. Things a pilot could hold (a teapot, a chessman, a candle) read as well as trees do, and make the pilot small. Write a comparison and never `step()`:
