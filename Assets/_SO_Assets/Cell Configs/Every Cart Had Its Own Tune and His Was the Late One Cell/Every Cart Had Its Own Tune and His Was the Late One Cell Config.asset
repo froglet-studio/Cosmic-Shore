@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Every Cart Had Its Own Tune and His Was the Late One Cell Config
+  m_EditorClassIdentifier:
+  CellName: Every Cart Had Its Own Tune and His Was the Late One
+  Description: There was a cart and it had two wheels on it, and they did not have spokes. They were made in slices like a cake. And there was an iron ring in the middle and it went tock, tock, tock, and they had them all tuned. And so you would be in the kitchen, and you would hear it coming down off the mountain with the coffee. And you would say, that is Ramon. And you would put the beans on. And there was one that had painted a star on his. And then the next man had put a flower. And there were points on the flower, and there were points on the points, and there was a bird. And there was a man and he had done his every year on top of the last, and it was as thick as a hand. And there were two oxen. They were called Lucero and General. And there was mud. And there was the tenth of May and it was raining, and it was dark, and there was not a tock. And there was a pan and it was put to the back. And she was stood in the door. And there was somebody said something about the bridge. And she had stood there. And there was a drip and there was a frog. And there was a tock. It was a long way up. And it was slow, and it had gone a bit flat. And she had said, he has got that wheel wet. And she put the beans on. Fly in at a petal, round and round, round the core, and tock.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2dce99fb0f28ec0463ab97dee92f2979, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0e966f189870470ed618f98c5ef1367b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 37405200
+    RestlessExitVolume: 37402000
+    FrenzyEnterVolume: 37453600
+    FrenzyExitVolume: 37444000

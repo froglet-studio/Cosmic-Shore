@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Tapped It on the Table and You Waited for Him to Leave Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Tapped It on the Table and You Waited for Him to Leave
+  Description: There was a biscuit and it was flour and it was water, and they had baked it four times so that there was nothing in it that could go off. And it had holes in it all in rings. And it was in a barrel of oak. And they had put it on a boat. And there was a boy and he had hit it with a hammer. And it had rung. And there was an old man there and he had showed him. You tapped it on the table. And you waited. And there was one had come out. He had come out of the middle hole and he had a look about, and he went off along the table with his things. And the boy had said what is that. And he had said, that is Mister Dobbs. And there was a storm, and they had eaten the candles. And there was the ice. And they were down to the one biscuit. And the boy had tapped it. He had tapped it ever so gently. And nobody had come. And he had said to it, it is all right. He said that they would have the shoes. And they had put it back in the barrel. And they had got home, it was in the spring. And there it is in a glass case. It says seventeen eighty four on it and a ship. And there is a lady comes in at night with a cloth. And she taps on the glass. Fly in between the two of them, in at a hole and out at another, round the core, and mind Mister Dobbs.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 358c456e5e38057958b234bbe0e69776, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ee92d024b7392611c7882ae35631bdc4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 7500
+    FrenzyExit: 6900
+    RestlessEnterVolume: 37205200
+    RestlessExitVolume: 37202000
+    FrenzyEnterVolume: 37252600
+    FrenzyExitVolume: 37243000

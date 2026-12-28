@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, The Angels Had Been Holding It up and Had Never Been Asked to They Planted Two Hundred Million Trees to Lean On (2026-12-27, `claude/forest-cells-192`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{hammerbeamwood,kalimbawood,bagatellewood,logcabinquiltwood,hardtackwood,winecorkwood,leafhopperwood,horehoundwood,roodscreenwood,sluicewood,oxcartwood,shelterbeltwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] The Angels Had Been Holding It up and Had Never Been Asked: in at the great window, down under the beams, round the core, and bring one back for the others.
+- [ ] It Was Eleven Miles but It Had Only Got the One Tune: in at the hole, down between the tongues, round the core, and walk.
+- [ ] It Had Been Going for the Thousand Since Boxing Day: in up the side, round the top, down through the pins, round the core, and do not breathe on it.
+- [ ] It Was Everybody's Trousers and They Were All Warm Again: in at the edge, round every log, down to the core, and shove up.
+- [ ] You Tapped It on the Table and You Waited for Him to Leave: in between the two of them, in at a hole and out at another, round the core, and mind Mister Dobbs.
+- [ ] It Had Been Keeping a Secret for Forty Years and Pop: in down the screw, round and round, round the core, and let it breathe.
+- [ ] It Was There and Then There Was a Small Noise: in at the face, down the stripes, round the core, and do not breathe in.
+- [ ] It Was So Nasty That the Cough Had Gone Home to Its Mother: in through the leaves, round and round the stalk, round the core, and suck, do not crunch.
+- [ ] Saint Apollonia Had a Tooth and She Would Not Put It Down: in at the middle door, under the vines, round the core, and open wide.
+- [ ] The River Had Only Wanted to Know What Was Down There: in under the gate, out with the water, round the core, and wipe your feet.
+- [ ] Every Cart Had Its Own Tune and His Was the Late One: in at a petal, round and round, round the core, and tock.
+- [ ] They Planted Two Hundred Million Trees to Lean On: in with the wind, over the trees, round the core, and get in behind.
+
 ## 🔴 Twelve forests, The House Had Gone When They Woke up and They Were in It to They Were Called Sleepers and They Had Not Had a Wink (2026-12-27, `claude/forest-cells-191`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{bowtopwood,tollgatewood,duckhousewood,fishladderwood,halftimberwood,lacrossewood,hurlingwood,ciderpresswood,tallystickwood,candlenutwood,betonywood,sleeperwood}.py`.

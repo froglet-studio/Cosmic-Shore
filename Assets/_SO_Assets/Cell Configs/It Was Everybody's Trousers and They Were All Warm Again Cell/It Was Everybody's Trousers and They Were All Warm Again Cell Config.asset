@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Everybody's Trousers and They Were All Warm Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Everybody's Trousers and They Were All Warm Again
+  Description: There was a red square and it was the fire, and there was a strip sewn on by the side of it, and that was a log. And you turned it. And there was another. And it went round like that and it had got bigger. And there were dark ones on this side for the night, and there were light ones on that side where the window is. And they had not got any cloth. They had come out in a wagon and there was not a shop for two hundred miles. So there was a bit of a curtain, and that was a wedding. And there was a bit of a flour sack and it said best on it. And there were his trousers. And there was his other trousers. And there was a blue one, and nobody had said anything about the blue one, they had only sewn it in a bit tighter. And it was winter, and there was snow come in under the door. And there were five of them in the one bed. And they had it up to their chins. And there was one with his finger going round, he was going from the edge in. He went over the curtain and he went over the best, and he had turned at all of the corners. And he had got in as far as the red. And he had put his hand flat on it. And he said, it is hot. And they had all put a hand on. Fly in at the edge, round every log, down to the core, and shove up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 374287a70ee6df901a89493b731debb1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5e267a54c0174557a55036520d6fd49a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 29782200
+    RestlessExitVolume: 29779000
+    FrenzyEnterVolume: 29830600
+    FrenzyExitVolume: 29821000
