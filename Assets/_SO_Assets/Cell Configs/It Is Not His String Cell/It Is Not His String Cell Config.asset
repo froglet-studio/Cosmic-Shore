@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not His String Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not His String
+  Description: The core is the map. Mr Tolland is making it. He has got a ball of string, he ties it on at the door, and he lets it out behind him, and he writes it all down, left, left, up a bit, bats. So that he can get home. He had used up nine miles of it. And on the ninth day he came round a corner and there was some string. He was very cross. He thought that he had been round in a ring. He picked it up and it was green. Well, his is red. And he stood there with it in his hand and it gave a sort of a twitch. She had got the other end of it. That was Miss Hester Quayle, she had come in from the other side of the hill, she had been let out from there since the Sunday week. She had got a map as well. It had got all of the bits that his had not. They put them down side by side on a stone, and they had a lamp each, and it fitted, all the way down, there was not a gap in it anywhere. It was finished. And neither of them said so. He said that he was not altogether happy about the bats. She said that she would like another look at that corner. They have got it all to wind in, that is eighteen miles, and you can not hurry string. They have tied it in a bow for the time being.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 76252d0fe409d5818c4197eb8f158c1a, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7a3a56bed2a60afbee72c2b483e1918c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fcfb3729b5550b473559da822a211936, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 23500
+    FrenzyExit: 22900
+    RestlessEnterVolume: 181846200
+    RestlessExitVolume: 181843000
+    FrenzyEnterVolume: 181898600
+    FrenzyExitVolume: 181889000

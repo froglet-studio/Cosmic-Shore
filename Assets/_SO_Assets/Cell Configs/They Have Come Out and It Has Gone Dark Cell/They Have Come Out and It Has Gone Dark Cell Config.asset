@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Come Out and It Has Gone Dark Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Come Out and It Has Gone Dark
+  Description: The core is the lamp. It is off. There are forty thousand fireflies in the roof of that cave, and people come from all over, and Mr Pilbeam takes them through in a boat, and they look up, and they say ooh. And that is not nothing. That is work. They have been on every night since 1911, and nobody has ever brought them a cup of tea. So they have come out. They have got a list. They would like the Sundays, and they would like a hat. They have made signs, and they have been up half the night doing them, and there is a very good one that rhymes. And they have all switched off. And it was only then that somebody said, how is anybody going to read them. They have thought about that. They did not want to put a light on, because of the look of it. So they have done what you do, and they have got some sticks, and they have lit a small fire in a bucket, and there are a hundred and fifty of them round it, rubbing their hands, and somebody has started a song. And the ten o'clock boat has come round the corner. There were thirty people in it with their heads back. It was quite black, and there was one little fire, and all those faces. And nobody said ooh. They did not say anything at all. Mr Pilbeam has given them the hat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b758497962e3f6f506aed680983497fe, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1d31afe8958b0223c292154a147e5fef, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 95fac38ccb0b32f2146e620c3ba9de58, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12600
+    RestlessExit: 12400
+    FrenzyEnter: 25900
+    FrenzyExit: 25300
+    RestlessEnterVolume: 190251200
+    RestlessExitVolume: 190248000
+    FrenzyEnterVolume: 190303600
+    FrenzyExitVolume: 190294000

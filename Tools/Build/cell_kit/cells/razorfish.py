@@ -17,7 +17,7 @@ SEED = 1460
 NAME = "They Do Everything Like That"
 DESCRIPTION = "It isn't dead. It's a fish the shape of a ruler, and it lives standing on its head. It swims like that, sideways, with its face pointing at the floor, and so do all its friends, and when they turn they all turn, so that there's a crowd and then there's nothing, just some lines. It's got its whole skeleton on the outside, very thin, you can see the light through. If somebody comes they go and stand in a sea urchin. They've got a stripe down them that's just the width of a prickle. Nobody's sure what's up, for them. One of them swam the ordinary way once, for about a second, somebody filmed it. The others didn't say anything. He's back in line now, third from the left."
 SUBJECT = "Razorfish (shrimpfish) swimming head down in a shoal."
-PARTS = {"nucleus": "Seahorses", "membrane": "Spillikins", "cytoplasm": ("Krill", "even"), "sky": "Kelpbeds"}
+PARTS = {"nucleus": "Griffin", "membrane": "Spillikins", "cytoplasm": ("Krill", "even"), "sky": "Kelpbeds"}
 ORIGIN = {
     "maker": "living razorfish, and an urchin for them to stand in",
     "today": "a crowd that turns into lines",

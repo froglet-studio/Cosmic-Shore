@@ -17,7 +17,7 @@ SEED = 1501
 NAME = "There Is Another Log Over There"
 DESCRIPTION = "There's one log and the sun's on it. So the first one gets out, and it takes him ten minutes, and he gets his neck out and all four feet and his toes spread, and he shuts his eyes. Then there's a second one. There's plenty of log. She doesn't want log, she wants to be higher up, there's more sun higher up. So she gets on him. And that's how it starts. There's eleven now. Number four's the wrong way round. Number seven has got her foot in somebody's face and she knows. Every so often one of them moves a leg and there's a sort of clonk all the way along, and everybody waits. There's another log over there, exactly the same, and it's empty. If you cough they all go in, all of them, one after the other, plop, plop, plop, and there's the first one, blinking."
 SUBJECT = "Terrapins basking on a log, piled on top of each other."
-PARTS = {"nucleus": "Mountaintop", "membrane": "Fronds", "cytoplasm": ("Leaf", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Bottomrow", "membrane": "Swamphouse", "cytoplasm": ("Leaf", "even"), "sky": "Afterglow"}
 ORIGIN = {
     "maker": "living terrapins, and one good log",
     "today": "eleven people who all want the same thing",

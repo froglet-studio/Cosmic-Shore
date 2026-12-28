@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -377,6 +378,7 @@ def build(w):
     mammoths(w)
     steppe(w)
     core(w)
+    air.fill(w, "tent", "trail", (W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]), SHOTS, SEED, second="lamp")
     land.first(w, "hat", "head", "arm", "man", "fire", "spot", "tusk", "jaw", "bone", "skin", "trunk", "ear", "hide", "leg", "trail", "snow", "core", "core")
     room.open_starts(w)
 

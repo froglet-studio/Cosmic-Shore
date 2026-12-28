@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Thought It Was a Cushion and It Had Been Saving Up Rain Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Thought It Was a Cushion and It Had Been Saving Up Rain
+  Description: He had been walking since breakfast. And it was the first soft thing. It was red and it was green and it was round, it was like something out of a shop. And he said, ah. And he sat. And there was a pause. There was a sort of a sigh, and he thought it was himself. And it had been saving up since the March before last. It had got it all put away in small rooms with a hole in each. It had been so careful. And it gave him the whole lot. And he did not get up. You would think that he would get up. And he sat there, and it was coming up through his trousers like news. And there was a lark going. And he thought, well, it is done now. And he thought, there is nobody here. And he was sixty eight years old, and he had been careful for the whole of it, he had got it all put away. And he lay back. And he put out his arms. And it went in at his collar and it came out at his boots, it was quite warm in the end. And the sky was as big as anything. And he said to it, I do beg your pardon. And it said nothing, it was busy. It had felt a spot of rain. And he had felt it as well. And they lay there and they waited for it together. Fly in between the arms, low, over the drops, round the core and out wet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 68f0fb23679972b7380f25a16d9362a5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1942d7e8504d8739861d5f5dc58676a6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 7600
+    FrenzyExit: 7000
+    RestlessEnterVolume: 17884200
+    RestlessExitVolume: 17881000
+    FrenzyEnterVolume: 17931600
+    FrenzyExitVolume: 17922000

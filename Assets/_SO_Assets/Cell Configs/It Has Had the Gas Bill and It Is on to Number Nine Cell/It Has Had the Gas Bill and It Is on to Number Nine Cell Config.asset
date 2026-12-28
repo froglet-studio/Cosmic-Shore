@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Had the Gas Bill and It Is on to Number Nine Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Had the Gas Bill and It Is on to Number Nine
+  Description: A goat with its front feet up on the postman's bag, which is the core, and somebody's letter in its mouth. He'd only put it down to do the gate. It's one of those gates where you have to lift it. And he's turned round. And it's had number three's gas bill, it's had a wedding, it's had two things from the dentist. It's not keen on the ones with a window in. It's doing the corners first. And he's said oi. And it's looked at him and it's not stopped. It's got one hanging out at the side with a stamp on, and it's going in, it's going in a bit at a time. And that one was his. He'd sent it himself. It was for his mum.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 70f2abb374e4241c51f270eb89b4ec43, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c1c6c317f54a107aca077160fd3ae9e5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 17500
+    FrenzyExit: 16900
+    RestlessEnterVolume: 50753200
+    RestlessExitVolume: 50750000
+    FrenzyEnterVolume: 50801600
+    FrenzyExitVolume: 50792000

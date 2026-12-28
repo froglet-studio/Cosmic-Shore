@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Not a Sheep in It Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Not a Sheep in It
+  Description: The core is one of the flock. There are a hundred and forty of them, and they are all wolves. Nobody knows. That is to say that every one of them knows about the one. He got the coat off a man in a pub, it does up at the front, and he came up here in the dark, and he got in at the back, and he thought, well, here we are then, supper. He has only got to wait until they drop off. And he has been waiting since about 1987. They never drop off. He has never known sheep like it. They lie there in the dark with one eye open and they all look at him. And you have got to keep it up. You have got to eat the grass. It is not bad when you get used to it, there is a sort of a clover. They have had some lovely summers. And they do all have a very good sing, when there is a moon, somebody starts it, and he has often thought that it was not quite the right noise. And the shepherd comes round last thing with the lamp and she counts them. Her name is Lucasta. She is very quiet, and she has a big hat on, and she never takes off her scarf. She got the job off a card in a window. She has never felt so safe in her life, with all of these sheep. She has got ever such small feet. She has said good night to every one of them, and she has said, baa.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cb42c39c9d0b9bed24a69cd5b1ffa64b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 24bcdae24fea30f0b1637bcaefd959ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 56bdafe250c20d0ea08865104bd07895, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8f98396d9a04c0bd779c143b4f274847, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 21800
+    FrenzyExit: 21200
+    RestlessEnterVolume: 180639200
+    RestlessExitVolume: 180636000
+    FrenzyEnterVolume: 180691600
+    FrenzyExitVolume: 180682000

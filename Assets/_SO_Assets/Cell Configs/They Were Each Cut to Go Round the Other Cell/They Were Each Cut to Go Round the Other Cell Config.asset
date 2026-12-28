@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were Each Cut to Go Round the Other Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were Each Cut to Go Round the Other
+  Description: It had been one board. That was a thing that they did not know. They had been one plank, and somebody had gone across it, and there was one of them on one side of the shop and there was one on the other. And they each thought that there was something missing. And there was a man came and he cut bits out of her. He did it with a very thin saw, and he did it with his tongue out. And she was all gaps. And he took some off, and he took some more, it was no more than a breath. And there was the other one, and he had done the same to that. And she thought, well, who will want either of us now. And they lay there. And it was a week. And he picked her up. And he wetted his thumb, and he put it along the edge. And he turned her round. And there it was. It had got a piece wherever she had a hole, and it had a hole wherever she had a piece. And he set them together at the corner, only just, and he put his hand flat. And there was a small sound of air. It was like somebody saying oh. And it was dark in there, and it was a perfect fit. And you could not have said where the one stopped. And he went to have his tea. And they have been a drawer for two hundred years. It has got spoons in it. Fly in at the corner, between the tails, round the core, and shut without a noise.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9406a77679509d39345fd740f7776096, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5950eb90d5f2fbf64c6836caf95a7417, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9b80ac8bf0b89ed9d43d9be5b87dff3e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2800
+    RestlessExit: 2600
+    FrenzyEnter: 7600
+    FrenzyExit: 7000
+    RestlessEnterVolume: 19917200
+    RestlessExitVolume: 19914000
+    FrenzyEnterVolume: 19964600
+    FrenzyExitVolume: 19955000

@@ -17,7 +17,7 @@ SEED = 1515
 NAME = "He Has Been Told About the Sun"
 DESCRIPTION = "There's a tree standing in the river up to its neck, it's flooded, it does that half the year. And in the top of it there's a man of about seventy who's fallen asleep on a beach. That's what you see. He's bald and he's as red as a post box, and he's got a big ginger coat on, with the collar up. He looks at you. He looks as if you'd asked him for money. It's a monkey. It's blood, it's all just under the skin, and the redder he is the better he's feeling, so if there's one who's gone a bit pink they all give him a wide berth, and nobody marries him. He's got hardly any tail. All the others have got a lovely tail. He's got a nut that you couldn't open with a hammer, and he puts it in his mouth, and there's a crack, and he goes on looking at you."
 SUBJECT = "The face of a bald uakari monkey."
-PARTS = {"nucleus": "Bellowscamera", "membrane": "Roots", "cytoplasm": ("Leaf", "even"), "sky": "Shafts"}
+PARTS = {"nucleus": "Bellowscamera", "membrane": "Whosthere", "cytoplasm": ("Lastofafly", "even"), "sky": "Shafts"}
 ORIGIN = {
     "maker": "a living uakari, and a forest standing in a river",
     "today": "somebody who's feeling very well, thank you",

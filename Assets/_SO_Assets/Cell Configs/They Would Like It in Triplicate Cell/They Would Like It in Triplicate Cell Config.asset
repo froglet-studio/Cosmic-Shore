@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Would Like It in Triplicate Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Would Like It in Triplicate
+  Description: The core is the evidence. He did it himself, with a burnt stick. That is the house, or it was, and that is what was sitting on it. It was a mammoth. It had not been angry or anything, it had only been a long walk, and it looked about, and it sat down. And they had been in the house four days, and it was a good house, it was all sticks. Ugg has come to the office. He has got his arm in a sling and he has got his best skin on, and he has walked since Friday. And Miss Lucrezia does the claims. She has got a chisel. She has put down the time and the place, and which end of it, and could he say if he had left the door open. There are a hundred and twenty forms all round the wall, they are very heavy, and they are all about mammoths, but for the one that is about a wheel. She has read it back to him. She said that this would be what they call an act of mammoth. He is not covered for sitting. He has looked in the small writing, and it is there, it is so small that it is only a scratch. And she was sorry, she does not make the rules. She said that he could always ask again. She would want it all three times. And he has looked at the stone, and he has looked at his arm, and he has asked her if she has got a smaller hammer.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 679cd0c02455a89d1edc883c2a17fcf1, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dd937528b686c54b41b0e8882c8d015a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: aa9413ba6676cc81d4aee988f489a883, type: 3}
+  Sky: {fileID: 2100000, guid: 0781795002ca59c11523af5e64a0d283, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 458b43d3ef8d169bbfda12bbdae1a7ad, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d00b445362aa076bb41e01462ba71e22, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13100
+    RestlessExit: 12900
+    FrenzyEnter: 24000
+    FrenzyExit: 23400
+    RestlessEnterVolume: 164281200
+    RestlessExitVolume: 164278000
+    FrenzyEnterVolume: 164336600
+    FrenzyExitVolume: 164327000

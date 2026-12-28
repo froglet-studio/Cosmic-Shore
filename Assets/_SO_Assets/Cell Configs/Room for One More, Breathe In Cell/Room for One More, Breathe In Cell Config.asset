@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Room for One More, Breathe In Cell Config
+  m_EditorClassIdentifier:
+  CellName: Room for One More, Breathe In
+  Description: This is the nick of time. It is a small notch in the rim, about as wide as a person with a bag, and it only comes round once. Everybody gets here just before it does. There is a great deal of room on either side of it, for the people who set off when they said they would.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1767c245f64e765a927dd8bd0f467cf0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fd953ad68ce4037ae5dbd49833e448c5, type: 3}
+  Sky: {fileID: 2100000, guid: e13523de815331c012243dfaf0f3bb75, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f82f419cca4d762940c0291aa0ff8c6d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9b14ce8c0def0de95684f773172b8de9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 18200
+    FrenzyExit: 17600
+    RestlessEnterVolume: 119805200
+    RestlessExitVolume: 119802000
+    FrenzyEnterVolume: 119852600
+    FrenzyExitVolume: 119843000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Gets Into Weddings by Saying That It Is a Rose Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Gets Into Weddings by Saying That It Is a Rose
+  Description: There were ninety roses at the wedding, and they had all got names. And there was a man on the door. And he said, name. And it said, rose. And he looked at it. It had got the frills. It had got the scent of nothing at all, but then so have a lot of them, these days. And it went in, and it stood by the cake. And there was a detective, he was behind a fern. And he had been to eleven weddings. And he had noticed, each time, that there was one too many. And he came along the row with his glass. And he looked at the stalks. And he said, excuse me, madam, where are your thorns. And it all went quiet. And it said that it had left them in its other coat. And the bride looked up. And she came across. And she had been at a table once with people whom she did not know, and nobody had talked to her, and she had said that she was a cousin. And she picked it up. And she said, it is with me. And he has written it down, and he has had some cake. Fly round with the frills, in under one and out over the next, and say that you are a cousin.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c8f6926e183f2c696fb97e006861f071, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3e860de92e07a12a021172c11b19e120, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 7700
+    FrenzyExit: 7100
+    RestlessEnterVolume: 30602200
+    RestlessExitVolume: 30599000
+    FrenzyEnterVolume: 30649600
+    FrenzyExitVolume: 30640000

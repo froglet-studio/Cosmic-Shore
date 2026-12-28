@@ -17,7 +17,7 @@ SEED = 1534
 NAME = "You Will Not Believe What They Charge for It"
 DESCRIPTION = "It comes along the branch at night when they've all gone home, and it goes through the coffee like somebody going through a box of chocolates. It smells every one. It has that one. It doesn't have that one. It only wants the very best cherries on the hill, and it finds them, and it eats them, and it goes away along the wall. And in the morning there's a man with a small bag. He's following it. He's got a pair of tweezers. He washes them, and he washes them again, and then he roasts them, and it goes on an aeroplane, and there's a lady in a hotel with her eyes closed, saying she's getting chocolate. Nobody's told her. It says on the menu. It's in quite small letters."
 SUBJECT = "A palm civet eating coffee cherries, kopi luwak."
-PARTS = {"nucleus": "Sundae", "membrane": "Chocolateworks", "cytoplasm": ("Desertisland", "even"), "sky": "Aurora"}
+PARTS = {"nucleus": "Nearlyon", "membrane": "Chocolateworks", "cytoplasm": ("Desertisland", "even"), "sky": "Aurora"}
 ORIGIN = {
     "maker": "living palm civets, and ripe coffee",
     "today": "somebody with very good taste",

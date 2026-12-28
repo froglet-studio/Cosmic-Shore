@@ -17,7 +17,7 @@ SEED = 1532
 NAME = "We Have Been Looking at You for Some Time"
 DESCRIPTION = "There's three of them in the hole in the tree and they're out on the branch tonight, and you're the first thing that's happened. They've not seen one of you. So they're looking. They go up, and down, and round, and one of them's got its head right over on its side, and the other one's gone past that and it's coming up from underneath, and none of them's moved their feet. It isn't being rude. They can't turn their eyes, they're fixed in like headlamps, so if they want to know how far away you are they've got to take the whole head and try it from over there. That's you done. You're eleven feet away. They've agreed on it. One of them's hissing, and it doesn't know why, it just comes out."
 SUBJECT = "Three owlets bobbing and tilting their heads on a branch."
-PARTS = {"nucleus": "Bellowscamera", "membrane": "Cilia", "cytoplasm": ("Moth", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Sloth", "membrane": "Cilia", "cytoplasm": ("Moth", "even"), "sky": "Hasallday"}
 ORIGIN = {
     "maker": "living owls, and something new to look at",
     "today": "somebody who's never seen one of you",

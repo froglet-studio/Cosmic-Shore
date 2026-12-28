@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -477,6 +478,7 @@ def build(w):
     lovely(w)
     behind(w)
     core(w)
+    air.fill(w, "cloud", "washing", (W.TEAMS[1], W.TEAMS[2], W.TEAMS[0]), SHOTS, SEED, second="post")
     land.first(w, "crew", "looker", "crate", "cow", "sign", "rope", "sun", "rail", "ladder", "batten", "view", "plank", "scene", "window", "door", "house", "roof", "tree", "grass", "board", "core", "core")
     room.open_starts(w)
 

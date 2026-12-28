@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Can We Have Our Ball Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: Can We Have Our Ball Back
+  Description: The core is a ball. If it goes over the bar at that end then it goes in the cave, and nobody has ever gone in after it. So there are four hundred of them. There is a troll in there. He had always wanted a family. And on the first Saturday there was an egg came in at the door, by itself, it rolled right up to his foot. He could not believe his luck. He has sat on every one of them. He turns them over at night, and he has knitted them all a hat. He has been at it for thirty one years, and he does not say anything, but not one of them has ever so much as tapped. And this Saturday there was a boy came in. He is number nine, it was his best ball, it was his birthday. He got to the corner and he saw the hats. And the troll put his finger up to his mouth. Well, what do you say. The boy sat down for a bit. He held some wool. And then he said that he had an idea what it was. He said, they want kicking, it brings them on. The troll went quite white. But he came out, he had one under each arm, and he had a look at what went on. They have put him in the goal. He does not know the rules. He only knows that nobody is going to let one of those hit the ground, and there has not been one get past him since the March.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 304bbc0cccad85b693cb091282100be5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2464eb95fe7dff93aab64db9335539ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5a3d6a315de6c44f6e811f9184409e64, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8e4671a4e9cc3166df96667b529ca65c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4a7dc2191e45a89ffdadac0f0fb365a3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12700
+    RestlessExit: 12500
+    FrenzyEnter: 23600
+    FrenzyExit: 23000
+    RestlessEnterVolume: 196521200
+    RestlessExitVolume: 196518000
+    FrenzyEnterVolume: 196576600
+    FrenzyExitVolume: 196567000

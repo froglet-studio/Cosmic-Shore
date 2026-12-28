@@ -311,7 +311,7 @@ SHOTS = {
     "back": eye(X * 520 + UP * 120 - Z * 260, -Z * 1000, UP, 100),
     "up": eye(Z * 700 - UP * 260, UP * 900 - Z * 300, UP, 110),
 }
-PARTS = {"nucleus": "Stargazers", "membrane": "Rigging", "cytoplasm": ("Gull", "streams"), "sky": "Tallclocks"}
+PARTS = {"nucleus": "Stargazers", "membrane": "Starbear", "cytoplasm": ("Gull", "streams"), "sky": "Tallclocks"}
 FLORA = [
     {"species": "Cedar", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.49},
     {"species": "Lavender", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.46},

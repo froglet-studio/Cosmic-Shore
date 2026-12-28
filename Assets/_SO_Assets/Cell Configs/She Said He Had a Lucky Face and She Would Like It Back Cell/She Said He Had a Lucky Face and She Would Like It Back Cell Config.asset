@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Said He Had a Lucky Face and She Would Like It Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Said He Had a Lucky Face and She Would Like It Back
+  Description: He was only going for the bus. And she had got hold of his sleeve. And she said, you have got a lucky face. And he had not, he had looked in it that morning. And she put a bit in his buttonhole, and it was done up in the silver off a biscuit. And he gave her a pound to be let go. And he missed the bus. And the bus went in the river, only up to the wheels, and they all had to sit there. And he found a five pound note. And a woman he had always liked fell over his foot. And by the Friday he had got a boat, he had won it in a tin of peas. And he did not know where to put it. And everybody that he met was so pleased to see him, and he could not get anything done. And it did not stop. He sneezed and there was a cheque in the handkerchief. And he went back to find her, and he was quite thin. And he held it out. And he said, please. And she looked at it. And she said, I did say that it was you. And she took it back, and he gave her a pound. And it came on to rain straight away, and he had not got a coat, and he stood in it and he laughed. Fly in over the silver paper, up between the spikes, and cross your hand with something.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4456f1a780c160dac6fbaf0f1d845d73, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fcaec8110a9b28062e28e0794de7bc22, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 540595f58c459701730a5eec9ba4ba73, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 03cbbfbaf04bb519313e08767985c02b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 36079200
+    RestlessExitVolume: 36076000
+    FrenzyEnterVolume: 36126600
+    FrenzyExitVolume: 36117000

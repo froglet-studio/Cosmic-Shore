@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Takes an Hour and a Half to Get Out Of Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Takes an Hour and a Half to Get Out Of
+  Description: The core is the sign on the door. It is only down the passage. You can see it from here. Sir Bors has been able to see it since about ten o'clock. He should not have had the squash. His mother always said to go before you put it on. And it is two hundred and eleven buckles, and there is a pin at the back that you can not reach, and there is a bit that goes on with a hammer. He did think about it, this morning. He thought, no, I shall be all right. And there are a hundred and forty of them in here, all standing up, because you can not sit down in it either. The king has got to the part about the river. It is a mighty river. He is doing the noise. And Sir Bors has got his knees together, and there is a small sort of clanking. He is thinking about sand. His squire is nine and is called Osbert, and he has been very good, he has gone and got the big tin opener from the kitchen. And what is the worst is that it is catching. The knight next to him had not been thinking about it at all. Now he is. And you can hear it going along the row, and round the back, and up the stairs. It is like rain on a lot of buckets. He wishes that he had not thought of that.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 76252d0fe409d5818c4197eb8f158c1a, type: 3}
+  Sky: {fileID: 2100000, guid: 9592d3e28c5bbdb9765ace7b49f2a5c7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0ad86cb11bbb86ea17b5841c8dec127a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 99cb54c88ad37e0e9f1869c98e511e7e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13500
+    RestlessExit: 13300
+    FrenzyEnter: 26900
+    FrenzyExit: 26300
+    RestlessEnterVolume: 180278200
+    RestlessExitVolume: 180275000
+    FrenzyEnterVolume: 180330600
+    FrenzyExitVolume: 180321000

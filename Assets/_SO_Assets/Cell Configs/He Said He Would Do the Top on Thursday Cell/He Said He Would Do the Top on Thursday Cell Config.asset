@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said He Would Do the Top on Thursday Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said He Would Do the Top on Thursday
+  Description: An alpaca that's been shorn everywhere but its head, over the core. The core's what came off. It took nine minutes. It went in there as wide as a wardrobe and it's come out as a sort of a table with a hat on. And the others don't know it. They've been in the same field for six years. They've smelled it, one after the other, and they've stood back. And it's cold. And it's seen itself in the trough. And he's got forty more of them to do, and he's stood there with the clippers. And it's looking at him from underneath all that.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: a125c94f2d20ef378e70f051a21fae70, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c7abc9d5d1512ffc9bdc3d77c1dc9b81, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1dcd3567d2d04bd38b27db04ee231a98, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 19500
+    FrenzyExit: 18900
+    RestlessEnterVolume: 59331200
+    RestlessExitVolume: 59328000
+    FrenzyEnterVolume: 59379600
+    FrenzyExitVolume: 59370000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is a White One, Underneath, It Says Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is a White One, Underneath, It Says
+  Description: There's a man and it's Sunday night and he's got his feet up. And there's a noise in the chimney. And he's thought, that's the wind. And it's gone, scrabble, scrabble, whump. And there's a great big cloud of soot come out across the carpet. And when it's gone there's an owl on the mantelpiece. It's sat next to the clock. It's stood up very straight, it's hoping he'll think it's an ornament. And he's looked at it. And it's looked at him. And it's blinked, and there's two white bits. And his wife's shouted through, what was that. And he's said, nothing, love. And there's foot marks all along the shelf, right past their wedding photo. It's had a look at the wedding photo.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b3f9021e5cc839867b3f87f4726fa8b7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f9f2f8fa9dc39bf6d1366399c76992b3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6900
+    RestlessExit: 6700
+    FrenzyEnter: 17900
+    FrenzyExit: 17300
+    RestlessEnterVolume: 60858200
+    RestlessExitVolume: 60855000
+    FrenzyEnterVolume: 60906600
+    FrenzyExitVolume: 60897000

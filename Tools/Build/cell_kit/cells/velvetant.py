@@ -16,7 +16,7 @@ KEY = "velvetant"
 SEED = 1251
 NAME = "Please Do Not Stroke It"
 DESCRIPTION = "It looks like something that has come off a hat. It is really a wasp who has never had any wings, and she has the longest sting for her size of anybody, nearly as long as she is. She squeaks when she is cross. Her coat is too hard to bite and too thick to sting, and people who study insects have bent their pins on it. She is looking for a bee's front door, so that she can leave an egg behind it. Go in under her chin, along between her knees, and out behind, quickly, on the side where the sting isn't."
-PARTS = {"nucleus": "Magnifier", "membrane": "Caravan", "cytoplasm": ("Mirage", "even"), "sky": "Dandelions"}
+PARTS = {"nucleus": "Nearlyon", "membrane": "Caravan", "cytoplasm": ("Mirage", "even"), "sky": "Dandelions"}
 ORIGIN = {
     "maker": "a living velvet ant on hot sand, and the bees that live under it",
     "today": "a soft creature is a harmless one",

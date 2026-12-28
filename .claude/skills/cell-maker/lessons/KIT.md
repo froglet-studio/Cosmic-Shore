@@ -48,3 +48,4 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
   thing with a bend in it, `spin` turns a pot, a bell or a skirt on a wheel, `rows` lays a great ball in tidy courses. Hundreds of the small worlds carried
   their own copy of these; a cell that takes them from the kit is a third as long and builds exactly the same prisms.
 - **`spin` with a colour of None leaves a gap**: open a pot at the front with `None if math.sin(a) < -0.4 else DOM`.
+- **The `hoop` helper copied from cell to cell takes (tall, thick), and works out the length along the ring itself.** Give it the length and it makes blocks that clip each other. To lay a ring flat (a clock face, a table, a hat brim) pass `tilt=99`; its `flat` squashes the ring and does not lay it down.

@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -371,6 +372,7 @@ def build(w):
     crabs(w)
     island(w)
     core(w)
+    air.fill(w, "crab", "road", (W.TEAMS[1], W.TEAMS[0], W.TEAMS[2]), SHOTS, SEED, second="palm")
     land.first(w, "man", "eye", "claw", "rake", "window", "sign", "bridge", "post", "car", "house", "crab", "line", "trunk", "palm", "wave", "sea", "road", "sand", "earth", "core")
     room.open_starts(w)
 

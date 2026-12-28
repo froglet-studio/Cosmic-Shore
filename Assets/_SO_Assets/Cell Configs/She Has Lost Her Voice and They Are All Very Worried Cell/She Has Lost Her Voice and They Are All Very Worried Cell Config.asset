@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Lost Her Voice and They Are All Very Worried Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Lost Her Voice and They Are All Very Worried
+  Description: The core is the bell. They have lent it to her, it is off the school. Ferelith is a banshee, she has the cave at the top of the hill, and at ten o'clock every night she comes to the front of it and she lets go. It goes right down the valley. It is a terrible noise. It is like a cat in a drain pipe. They have had it for two hundred years, and they had always thought that they would like it to stop. And on Monday it did. She has got a cold. She came out, and she filled up, and she put her head back, and it went, eep. And nobody in the village has been to bed since. They do not know when. The baker got up at one in the morning, and the clock on the church has always been set by her, so that has gone. The dogs have been sat at the window. So they have all come up the hill with something. There are a hundred and fifty pots and bottles up there, there is honey, there is lemon, there is a thing with an onion in it that has been in somebody's family for years. And she has sat there with a scarf on, and she has not been able to say thank you. She had not known that anybody could hear her. She had thought that she was only doing it for herself.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 26ee06706aa04ca5828f20ef85b8d1af, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 524b1035ae979ec5ba0da23dffe2d37b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 017837c41e1bab2610ed07ef669a3144, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f8e068e5ff259aa9bad737e45843b36e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 36529f5255fa1404ac4badb7a36beefa, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 24500
+    FrenzyExit: 23900
+    RestlessEnterVolume: 194873200
+    RestlessExitVolume: 194870000
+    FrenzyEnterVolume: 194924600
+    FrenzyExitVolume: 194915000

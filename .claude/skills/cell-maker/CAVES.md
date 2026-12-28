@@ -5,6 +5,7 @@ are in [`caves/`](caves/), sorted by what you are drawing: open the one that you
 
 | You are drawing | Read |
 |---|---|
+| **Start here for a new cave**: the recipe, with every measure | [caves/real-caves.md](caves/real-caves.md) |
 | A subject you have not chosen yet, or a first look that does not work | [caves/choosing-and-framing.md](caves/choosing-and-framing.md) |
 | A face, a head, an animal | [caves/faces-and-animals.md](caves/faces-and-animals.md) |
 | People, hands, a crowd | [caves/people.md](caves/people.md) |

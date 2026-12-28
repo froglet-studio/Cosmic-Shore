@@ -17,7 +17,7 @@ SEED = 1411
 NAME = "He Put It Back Twice"
 DESCRIPTION = "Somebody threw a crust to the ducks and this one got it. It didn't eat it. It walked along to a quiet bit and it put it down on the water, and it stood there with its neck folded up like a deckchair. The bread began to drift off, so it fetched it back and put it down again, a bit to the left. A duck came over and it saw the duck off. Now there's a small fish nibbling, and another, and a bigger one's heard about it. It could have the small one. It's thinking. Nobody showed it how, or perhaps somebody did, there's one in Japan that uses a feather, and one in Florida that uses a fly. You'd expect somebody that clever to look clever. It looks like a wet hat."
 SUBJECT = "A green heron (striated heron) bait fishing with bread."
-PARTS = {"nucleus": "Boiledegg", "membrane": "Cranesover", "cytoplasm": ("Pond", "streams"), "sky": "Rushes"}
+PARTS = {"nucleus": "Pelicanpost", "membrane": "Cranesover", "cytoplasm": ("Pond", "streams"), "sky": "Rushes"}
 ORIGIN = {
     "maker": "living herons, and living fish that like bread",
     "today": "a hunter that gives something away first",

@@ -177,7 +177,7 @@ SHOTS = {
     "bent": eye([430, 120, -1070], [600, 40, -200], 92),
     "above": eye([60, 940, -690], [0, 0, 0], 112),
 }
-PARTS = {"nucleus": "Zoetrope", "membrane": "Filings", "cytoplasm": ("Star", "even"), "sky": "Coal"}
+PARTS = {"nucleus": "Onlyawasher", "membrane": "Filings", "cytoplasm": ("Star", "even"), "sky": "Coal"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

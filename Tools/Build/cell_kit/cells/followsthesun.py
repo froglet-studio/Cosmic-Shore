@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -395,6 +396,7 @@ def build(w):
     garden(w)
     vineyard(w)
     core(w)
+    air.fill(w, "house", "fence", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="clock")
     land.first(w, "hat", "arm", "man", "case", "wheel", "window", "lamp", "stair", "wall", "floor", "roof", "tower", "rail", "path", "tree", "hedge", "house", "vine", "lawn", "field", "core", "core")
     room.open_starts(w)
 
@@ -427,7 +429,7 @@ SHOTS = {
     "above": look(UP * (BASE + 560) + W.unit(U + V) * 230, UP * BASE, 104, U),
     "far": look(W.unit(U - V) * 800 + UP * 880, UP * 600, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Trellis", "cytoplasm": ("Meadow", "streams"), "sky": "Window"}
+PARTS = {"nucleus": "Peel", "membrane": "Balloonmorning", "cytoplasm": ("Meadow", "streams"), "sky": "Window"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

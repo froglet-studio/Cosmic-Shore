@@ -17,7 +17,7 @@ SEED = 1601
 NAME = "It Was Here in October"
 DESCRIPTION = "Everybody else has gone somewhere warm. There's elk, they've gone down to the town, they're standing outside the hotel. It's thirty below. It's got frost on its eyelashes, it's got a drift on its back that's been there since Tuesday and it hasn't melted, that's how good the coat is. And there's four foot of snow and the grass is at the bottom. You'd use a shovel. It's got its head. That lump on its shoulders, people think that's fat, that's what works the head, it's like a crane. So it puts its face in and it goes left, and it goes right. And it goes left. And there's a bit of grass. It's brown. It has that. And it's got a face like a sugared almond, and it takes one step forward. It does that until April. It doesn't look up when you go past. It doesn't think it's hard, it's just what you do, there's a lot of snow and there's a lot of face."
 SUBJECT = "Bison sweeping snow aside with its head to reach grass in a Yellowstone winter, shoulder hump, Hayden Valley."
-PARTS = {"nucleus": "Mammoth", "membrane": "Iceage", "cytoplasm": ("Rightofway", "even"), "sky": "Moosemorning"}
+PARTS = {"nucleus": "Itislovelyout", "membrane": "Iceage", "cytoplasm": ("Rightofway", "even"), "sky": "Moosemorning"}
 ORIGIN = {
     "maker": "a living bison, and a winter",
     "today": "somebody with a shovel",

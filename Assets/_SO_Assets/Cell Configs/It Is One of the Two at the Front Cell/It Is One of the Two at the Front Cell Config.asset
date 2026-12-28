@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is One of the Two at the Front Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is One of the Two at the Front
+  Description: The core is Mr Harbottle, and he has not slept. He has had it tied up since Sunday. He came in sideways. Miss Pym said, now then, which one is it, and he said, it is one of the two at the front. She is a puffin. She has got a white coat on, and a mirror on a stick, and a step ladder. She has had a very good look. It is a yard long. She started at the top, at a quarter past nine, with a little hammer, and she went tap, and she said, does that hurt, and he said no. And she went down a rung. She had her elevenses half way. And there was nothing the matter with it at all. She sat on the bottom step, and she said, Mr Harbottle, do you have anything cold. And he thought about it. He said, well, he said, there is the sea. He puts it in the ice, to pull himself up by. He does it about forty times a day. So she has had an idea. It is blue and white, with a bobble on. Her aunt did them. There are two, so that it would not look odd. And he went out past all of them with his head up, and he smiled at everybody, and you could hear them say, oh, I say. She washed her hands, and she put the ladder away, and she thought, that was a long one. And she opened the door, and she said, next, please. And it was a narwhal.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c5b9b4dcdf9c66d30c0b4170653d2c7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 538794c67392390926d3ba8dd7f58ad1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 51657dbb57f00509498787f910cac1f7, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 25310233c3ad127abc6a8db526283182, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1491366d6c7949156d1d7903898c927c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12800
+    RestlessExit: 12600
+    FrenzyEnter: 26600
+    FrenzyExit: 26000
+    RestlessEnterVolume: 199958200
+    RestlessExitVolume: 199955000
+    FrenzyEnterVolume: 200020600
+    FrenzyExitVolume: 200011000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Has Ever Heard What the Parrot Said Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Has Ever Heard What the Parrot Said
+  Description: The core is the laugh. It comes up the horn every time, it is ever so big. It is a record of a man telling a story. It is Mr. Billy Bright, it was made in 1922. There is a vicar in it, and there is a parrot, and it is a very hot day. And the vicar says, does he bite? And the parrot looks at him, and the parrot says. And that is where he goes. He cannot do it. You can hear him start again, and he gets as far as the parrot. There is somebody else in the room with him, and she has gone as well. And then it is only the needle. They have had it out every Christmas for sixty years. Uncle Ken thinks that it was only on Sundays. The twins have got one that they will not tell to anybody. They have all had a go at it. And there was great gran in the good chair, she is a hundred and one, they thought that she was asleep. And she said, I was there. She said, that is me, that is me laughing, I did the piano. You could have heard a pin. They turned off the oven. And somebody said, what did the parrot say? And she put her hands on her knees. She got as far as the hot day. She got the vicar in. And she took her glasses off, and she said, and the parrot. And that was that. They had to get her some water.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 26ee06706aa04ca5828f20ef85b8d1af, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0a3e25d06e3a39cd94f748ce4b65bc73, type: 3}
+  Sky: {fileID: 2100000, guid: 660dc9cff436346a581b69794ebdcd90, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c8485e1c1de82c9552383f8ba6536cc7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fd738c216b430d2e8a19b7cdc3324895, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 21800
+    FrenzyExit: 21200
+    RestlessEnterVolume: 126307200
+    RestlessExitVolume: 126304000
+    FrenzyEnterVolume: 126362600
+    FrenzyExitVolume: 126353000

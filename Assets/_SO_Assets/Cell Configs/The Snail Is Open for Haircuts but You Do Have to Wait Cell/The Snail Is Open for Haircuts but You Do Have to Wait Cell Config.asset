@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Snail Is Open for Haircuts but You Do Have to Wait Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Snail Is Open for Haircuts but You Do Have to Wait
+  Description: He has got a sign up. It says, no appointment. And they are all sat there, they are in a row, they are very green. And the first one was before breakfast. He said, just a tidy up. And the snail said, been anywhere nice. And he goes round to the back. And you can hear him going round to the back. And they look at each other. And there is a magazine. And he snips one. And it goes, ting. And it is Wednesday. And they have been growing, you see, they cannot help it, that is all that they do, and by the time that he has got to the last one the first one is up to here again. And some of them have given up. They have gone out in a hat. It is a purple one, it is a great round fluffy thing, you would never know that there was hair under it. And the bees like it. And he comes round to the front, and he holds up a mirror. And it is a different one that is sitting there. And it says, oh, yes, that is much better. Fly up between the pipes, round under the hats, and say that you are just looking.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 439acb5f0a785fce588cdecbdb8f7ce4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c4c3d201d7c88d18ffee82b0314e5b10, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9f0bfb992e485848de86c06dd0325a2e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 23422200
+    RestlessExitVolume: 23419000
+    FrenzyEnterVolume: 23469600
+    FrenzyExitVolume: 23460000

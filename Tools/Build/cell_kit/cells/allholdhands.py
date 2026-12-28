@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -285,6 +286,7 @@ def build(w):
     canopies(w)
     field(w)
     core(w)
+    air.fill(w, "balloon", "trail", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="cloud")
     land.first(w, "diver", "person", "camera", "line", "canopy", "plane", "dash", "shed", "cross", "runway", "field", "core")
     room.open_starts(w)
 
@@ -317,7 +319,7 @@ SHOTS = {
     "canopy": look(at(0.60, 0.2, 760), at(1.05, 0.5, 720), 104, at(0.8, 0.3)),
     "far": look(S2 * 1080 + UP * 480, UP * 420, 104, UP),
 }
-PARTS = {"nucleus": "Signposts", "membrane": "Constellation", "cytoplasm": ("Airdrop", "streams"), "sky": "Balloons"}
+PARTS = {"nucleus": "Signposts", "membrane": "Inthepalm", "cytoplasm": ("Airdrop", "streams"), "sky": "Comingdown"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Has Ever Checked Out Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Has Ever Checked Out
+  Description: The core is the key to number seven. It is the only one on the hook. They are full. They have been full since the spring of 1911. And Asterion runs it on his own. He has got the head of a bull, and people do get a bit of a start, but he has got lovely manners, and there is always a biscuit on your pillow. He had thought that nobody would come. It is a maze, there are a hundred and twenty rooms, and you go left, and you go left, and you go down past the fern. And they all came, and not one of them has ever left. He is so proud. He tells everybody. He has never had one complaint. He thinks that it must be the towels. They go by the door in a line sometimes, with their coats on and all of their bags. They are looking for the desk. They have been looking for a good while. They have got a flag. There was a man who found breakfast once, in 1954, it was still warm, and people ask him about it. And tonight somebody has come round the corner. He has got a beard down to his case. He has put both of his hands flat on the desk, and he can not speak. And Asterion has looked in the book, and he has smiled all over his face. He has asked him if he would like to stay on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 94105d937d422672968fe9651cf0c49c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 14044362b8c8c495396efc8f1b7bc955, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e4c9138280e9f4e68c2ada064fe91bad, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: da41498bdd6e350080cdcf647eeb2070, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 20900
+    FrenzyExit: 20300
+    RestlessEnterVolume: 190664200
+    RestlessExitVolume: 190661000
+    FrenzyEnterVolume: 190723600
+    FrenzyExitVolume: 190714000

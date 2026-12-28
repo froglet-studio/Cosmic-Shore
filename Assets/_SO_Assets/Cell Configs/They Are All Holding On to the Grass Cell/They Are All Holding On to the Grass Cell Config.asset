@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are All Holding On to the Grass Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are All Holding On to the Grass
+  Description: The core is a kangaroo. It is the right way up. It is them. They only wanted a bit more room. It was for a wardrobe, it was in Lincolnshire, and Bagshaw had said that they might as well go down. And they had gone down. It got hot in the middle, and they took their vests off. And after that it got cool again, and it started to feel like going up, and nobody had liked to mention it. And then he put his head out. There was grass. And he had a look underneath him, and there was the sky. There was such a lot of it. It went all the way down, and there was nothing in it at all but one bird. So he got hold of the grass. And they all came out after him, one after another, they were pushing from the back, and every one of them has got hold of the grass. There are a hundred and sixty of them now. They have been like that since breakfast. And a lady has come out from the farm, and she asked if they would like some tea. And nobody could let go to hold the cup. So she has told them how it is. She has dropped a spoon, to show them. They are not sure about the spoon. But Bagshaw has always gone first. He has let go with the one hand. And he has shut his eyes, and he has let go with the other one. He has asked her how long it takes to get used to it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 679cd0c02455a89d1edc883c2a17fcf1, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 55185312d35cd46aad23347ff2bb96e7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3fb17862746e3e9519bd524c894f941f, type: 3}
+  Sky: {fileID: 2100000, guid: 22b8efd3b60878560ab27e0231724133, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 66a3e6734e759968df2672803f440cdc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c5726aaf6e53a950567495d4ca8b6cb3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13900
+    RestlessExit: 13700
+    FrenzyEnter: 27000
+    FrenzyExit: 26400
+    RestlessEnterVolume: 187212200
+    RestlessExitVolume: 187209000
+    FrenzyEnterVolume: 187266600
+    FrenzyExitVolume: 187257000

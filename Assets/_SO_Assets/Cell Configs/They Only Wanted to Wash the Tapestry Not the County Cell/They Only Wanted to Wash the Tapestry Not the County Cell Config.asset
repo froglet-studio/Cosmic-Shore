@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Only Wanted to Wash the Tapestry Not the County Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Only Wanted to Wash the Tapestry Not the County
+  Description: It said a handful. And there was a girl who had got very big hands. And they had got the tapestry down off the wall, there were a thousand men on it and a lot of horses, and it had not been done since the battle. And they put it in the tub in the yard, and she rubbed. And it started off quite well. And a man on it said that he had always thought that sky was brown. And it came up over the edge. And they stood back a bit. And it did the yard, and it did the pig. And it went in at the one door of the church and out of the other, and the vicar was in there and he came out with it, and he was singing. And it went down the hill with the ducks on the front. And there was a dirty old man who had lived in a hole for thirty years and never let anybody near him, and it went in there, and it was very quiet, and then somebody said, ooh. And by the evening you could see your face in everything. And you could see everybody else out looking at theirs. And the pig has kept himself to himself since. He holds one foot up. Fly up the lather from the small ones to the big ones, and do go behind your ears.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9335416562149d1cc8f550f2e384ccf5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7da39cddb6d4d7ff9f12e317755fbed6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2300
+    RestlessExit: 2100
+    FrenzyEnter: 6300
+    FrenzyExit: 5700
+    RestlessEnterVolume: 28556200
+    RestlessExitVolume: 28553000
+    FrenzyEnterVolume: 28602600
+    FrenzyExitVolume: 28593000

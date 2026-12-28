@@ -79,3 +79,8 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **Lay a wall or an arch before the bricks that cross it, and keep a fire low in front.** Fortunato's arch was clipped away whole by
   its own bricks, and the Snow Maiden stood behind flames until the front ones came down to her knees.
 - **Keep a camera 300 clear of every prism.** A door leaf, a raised hand or the foot of a hill close to the lens fills half the picture; the game places pilots the same way.
+- **Inside a wall, measure the camera's distance from the core before you trust "clear".** A finder that looks for open space likes it best outside the wall. Keep the camera 100 u inside it.
+- **A room right round the core reads best of all in the game**: walls at radius 850 to 950 in one team colour, a gap or a mirror cut in them, and the subject
+  standing on the core in another. `cloudfitting`, `windsong` and `doorinhorizon` are the models. Give the gap a frame in the third colour.
+- **A street laid round the core like a belt** (radius 525 to 560, high fronts on both sides, the subject walking down the middle) gives six good cockpit
+  pictures out of six. `fogmanners` and `cloudcommute` are the models.

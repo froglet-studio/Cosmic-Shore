@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Is Saving It Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Is Saving It
+  Description: The core is the bit of chocolate. There is always one at the bottom, they put it in to stop the drips. She has been told to hurry up by four different people. It is going down the outside, it has got as far as her elbow, and there are some ants on the wall who have sent back for the others. She goes round it with her tongue. She does not go near the end. She knows what is in there, she has had one before, it was last year and it was in this same place. And there is her brother, he is three. He had one too. He had it until the gate. It is still there, a gull is having a look. He had not cried. He had looked at the cornet and he had looked at the ground, and he said that he was full. He has been sitting on the wall ever since with his hands on his knees. And she got down to it. It was only a small bit of cornet by then, it was about as big as a thimble, and she could see it. She looked at it for a long time. And she turned round. She did not say that she was giving it to him. She said, hold this a minute. She has gone to look at the sea. She has got her back to him so that he can get on with it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f1933c28f871f7a8e41c4db0c38e9e50, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 92e41b902e0ff25150a8f862f02452c5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 21100
+    FrenzyExit: 20500
+    RestlessEnterVolume: 137773200
+    RestlessExitVolume: 137770000
+    FrenzyEnterVolume: 137827600
+    FrenzyExitVolume: 137818000

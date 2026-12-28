@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -288,6 +289,7 @@ def build(w):
     camps(w)
     country(w)
     core(w)
+    air.fill(w, "page", "trail", (W.TEAMS[1], W.TEAMS[0], W.TEAMS[2]), SHOTS, SEED, second="tent")
     land.first(w, "wrong", "arguing", "looking", "flag", "corner", "line", "platform", "leg", "brace", "chain", "tent", "river", "top", "hill", "plain", "core")
     room.open_starts(w)
 

@@ -245,7 +245,7 @@ SHOTS = {
     "band": eye([420, -260, -1230], [-240, -360, -200], 84),
     "river": eye([980, 480, -720], [60, 330, 0], 96),
 }
-PARTS = {"nucleus": "Crockery", "membrane": "Chandeliers", "cytoplasm": ("Bubbles", "even"), "sky": "Culvert"}
+PARTS = {"nucleus": "Crockery", "membrane": "Chandeliers", "cytoplasm": ("Ancientgames", "even"), "sky": "Culvert"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

@@ -17,7 +17,7 @@ SEED = 1594
 NAME = "They Came From the Other End of the Field"
 DESCRIPTION = "He's not allowed to do it in the house. So he took a chair out to the field and he sat down and played them a tune, and there wasn't anybody there. It's a big field. There were some dots. And he'd got as far as the chorus and he looked up, and the dots were bigger. They were coming over the hill in a line. They weren't running, cows don't like to be seen to run, but they were walking as quick as they could. And they came right up, and they stopped. They stood in a row, and they put their ears forward. All of them. Nobody coughed. He's played weddings, he's never had that. So he did them another one, he did them a slow one, and there's one at the front with its eyes shut. And when he stopped nobody moved. He said, well, that's all I know. And they waited. They stood there another twenty minutes. He had to go in for his tea, and he looked out of the window, and they were still looking at the chair."
 SUBJECT = "Cows gathering at a fence to listen to a farmer playing the trombone in a field, curious herd."
-PARTS = {"nucleus": "MusicBox", "membrane": "Viaduct", "cytoplasm": ("Ploughing", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Overitwent", "membrane": "Viaduct", "cytoplasm": ("Ploughing", "even"), "sky": "Borrowedcow"}
 ORIGIN = {
     "maker": "living cows, and a trombone",
     "today": "somebody who isn't allowed to do it in the house",

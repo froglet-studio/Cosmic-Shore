@@ -190,7 +190,7 @@ SHOTS = {
     "lorry": eye([180, -120, -1100], [640, -480, -560], 92),
     "hole": eye([-300, -300, 1080], [80, -640, 60], 104),
 }
-PARTS = {"nucleus": "Caps", "membrane": "Cutlery", "cytoplasm": ("Toadcap", "even"), "sky": "Chapel"}
+PARTS = {"nucleus": "Mowing", "membrane": "Cutlery", "cytoplasm": ("Toadcap", "even"), "sky": "Chapel"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

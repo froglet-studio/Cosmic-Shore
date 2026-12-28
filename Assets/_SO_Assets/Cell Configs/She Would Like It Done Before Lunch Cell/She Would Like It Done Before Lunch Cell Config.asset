@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Would Like It Done Before Lunch Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Would Like It Done Before Lunch
+  Description: Once a year at the zoo they weigh everybody. They do the lot. They do the stick insects in a jam jar. And the owls get on, they're used to it. And they've to do the penguins one at a time because they all want a go. And there's the walrus. She's a big girl and she knows what day it is. She's seen the scales come out. And there's a man there with a bucket, and he's put a herring on the scales, and she's looked at it. And she's put one flipper on. And he said, all of you. And she's got on. And it's gone round. And it's gone round again. And he's writing it down, and she's got her chin on his arm and she's having a look at what he's putting. And she's took the pencil. And he said, it's a kilo less than last year. And she's gone off with the whole bucket. She'd had one foot on the floor.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4a78f07180c43994ba283175751392a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e804bc5605ce48c8e413bd56f1bb7c39, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 94ff36050bc7cd6e1a37888f5ba29308, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 17500
+    FrenzyExit: 16900
+    RestlessEnterVolume: 37864200
+    RestlessExitVolume: 37861000
+    FrenzyEnterVolume: 37913600
+    FrenzyExitVolume: 37904000

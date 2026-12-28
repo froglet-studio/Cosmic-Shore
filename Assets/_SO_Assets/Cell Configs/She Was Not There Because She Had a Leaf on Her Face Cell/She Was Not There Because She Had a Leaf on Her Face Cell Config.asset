@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Was Not There Because She Had a Leaf on Her Face Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Was Not There Because She Had a Leaf on Her Face
+  Description: There was a person with a leaf for a face. It had come up the path and it was standing on the grass. And her mother was at the window. And her mother came out, and she said, good afternoon. She said that she was looking for a small girl. And the leaf said that it had not seen one. And her mother said that it was a pity, because there was cake. And there was a bit of a wait. And the leaf said, what sort, and her mother said that she had lost her about an hour ago, she had got brown shoes. And the leaf looked down. And it said that there were a lot of those about. And her mother sat on the step. She said that she would miss her. She said that she had been very good at climbing. And she said that she sang in the bath, she got all of the words wrong. And the leaf did not say anything. It had begun to shake a bit at the edges. And she said, I expect that she has gone for good. And there was a noise in there. And it said, no. And it said, I think that she might be coming. And it came up quite close, you could see that there was an eye in there. And it was all over in a second. And there was the leaf on the grass, looking up. It had still got its mouth open. Fly in at the mouth, round the core, out at an eye, and say that you have not seen anybody.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90ebb8a17b90206c4c488446c6d6d8ff, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c777359a505aff65f1423a755e8973d6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 48520a60d07a0c78daceee4b3aeb95f5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 28174200
+    RestlessExitVolume: 28171000
+    FrenzyEnterVolume: 28221600
+    FrenzyExitVolume: 28212000

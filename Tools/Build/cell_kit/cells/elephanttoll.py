@@ -17,7 +17,7 @@ SEED = 1629
 NAME = "It Is the Same for Everybody"
 DESCRIPTION = "There's a road goes through a forest and all the sugar goes down it, on lorries, about four hundred a day, and there's an elephant. He's stood in the road. He's not cross, he's not doing anything, he's just stood where the road is. So you stop. And he comes round the side, he takes his time, and he has a feel along the top with his trunk, and he has some. He has about as much as you'd have in your arms. And then he stands back. And he lets you go. He does it with his ears, there you are, off you go. And the next one pulls up. They've got a man who stands on top now and hands it down. They all know him. There was a new driver, he thought he wouldn't stop, and they said, how did that go. And he said, he'd only looked at him. They put it down in the book at the factory, there's a line for it. It says elephant. It's about one per cent. And it's cheaper than the council."
 SUBJECT = "A living Asian elephant taking sugar cane from a lorry on a road in Thailand."
-PARTS = {"nucleus": "Mammoth", "membrane": "Chocolateworks", "cytoplasm": ("Leaf", "even"), "sky": "Shafts"}
+PARTS = {"nucleus": "Behindtheears", "membrane": "Chocolateworks", "cytoplasm": ("Cleanandjerk", "even"), "sky": "Notseenyou"}
 ORIGIN = {
     "maker": "a living elephant, and four hundred lorries a day",
     "today": "a driver on the sugar run",

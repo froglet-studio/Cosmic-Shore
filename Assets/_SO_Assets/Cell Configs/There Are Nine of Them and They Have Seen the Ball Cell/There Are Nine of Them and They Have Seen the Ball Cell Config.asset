@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Are Nine of Them and They Have Seen the Ball Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Are Nine of Them and They Have Seen the Ball
+  Description: They had been turned out of the one tree and they did everything together. They stood up together. And then they all fell down. And there was a boy who came and stood them up, and he said sorry to every one of them, he had got very cold hands. And there was one at the back. He was only small. And he had never been hit. The others went over and he was left there, and there was a sort of a groan from the bar. And he did not know where to look. And they said, you are lucky. And he did not feel it. And there was a night with a wedding in it, and there was a big man who could not see very well. And he took a run. And it went up in the air. And they all looked. And it came down behind them, it came off the back wall. And there he was. He had it all to himself. It was coming at him with the light behind it, it was huge. And he thought, at last. And he stood up as tall as he could get. And it stopped. It was about as far off as your nose. It had only gone and run out. And nobody breathed. And he looked at it. And he looked at the others, they were all looking round. And he shut his eyes. And he leaned. Fly in between two of them, round the back, round the core, and go over with a clatter.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2c5fd0375a4acf0cc10292c1fe34374e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 42e14f49915bffcf1674e025f7d26657, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 49bbf4ba7fad548ffe23c1fd8006a1dc, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 13740ee943aa1df5a77f7184781d56d3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 80c84f13fe46f99d484efbc991e1edcb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 7600
+    FrenzyExit: 7000
+    RestlessEnterVolume: 27567200
+    RestlessExitVolume: 27564000
+    FrenzyEnterVolume: 27615600
+    FrenzyExitVolume: 27606000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Grown and the Tyre Has Not Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Grown and the Tyre Has Not
+  Description: There's a river in Indonesia and there's a crocodile in it, and it's got a motorbike tyre on. It had its head through it when it was little and it's never got it off. So they've all had a go. There was a man came with a drone. There was a man off the television. And there was a prize, and nobody won it, because you had to be stood next to a crocodile. It's been six years. And there's a man lives by there, he sells birds. And he's got some rope and he's tied it to a log, and he's sat there three weeks with a chicken. And he's got it. And they've all sat on it. And they've got a saw and they've sawed it off. And they've let it go again. And the man's said, I just didn't like to see it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cab87c853296cc8cba9d1d431ccca82b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3efb816c3b3406f2f47f991e6cad5105, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 115156200
+    RestlessExitVolume: 115153000
+    FrenzyEnterVolume: 115204600
+    FrenzyExitVolume: 115195000

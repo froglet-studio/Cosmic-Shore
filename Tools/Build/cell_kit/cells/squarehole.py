@@ -157,7 +157,7 @@ SHOTS = {
     "book": eye([-420, -640, -960], [60, -820, -420], 88),
     "behind": eye([520, 380, 980], [-60, -40, 0], 104),
 }
-PARTS = {"nucleus": "Auger", "membrane": "Woodgrain", "cytoplasm": ("Shaving", "even"), "sky": "Foothills"}
+PARTS = {"nucleus": "Auger", "membrane": "Stillgoinground", "cytoplasm": ("Shaving", "even"), "sky": "Foothills"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Acacia", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.5},

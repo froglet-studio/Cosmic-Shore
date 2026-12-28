@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Likes It at Four Minutes Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Likes It at Four Minutes
+  Description: The core is the tea bag. It takes forty of them, and a horse. He does not ask them to. It is only that he can not see it, down there, his eyes are not what they were, and he puts his thumb in, and it is hot. So the village does it. They have done it since there was a village. There is a man who watches the clock, and there is a crane, and somebody shouts, and up it comes, all brown, with the whole of the street under it getting dripped on. And it has to be four minutes. He has never said. But one time it was seven, there was a wedding, they all forgot, and he drank it. He drank all of it. He said, lovely. And they could see his face. Nobody has got over it. There is a woman who was not even born, and she cries about it. So now they have all got a clock, every house, there are a hundred and fifty of them, and they are all set for four. And he found out about that this winter. He was very quiet. The next day he had brought them a biscuit. It has done the roof of the school. He would really rather have coffee. He is never going to tell them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d380962abed5baf262560dc08f0686b4, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 29759e0873f0febfd0219acf3728a544, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 57cdce4591e50fa86b57fc5b62736914, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 22600
+    FrenzyExit: 22000
+    RestlessEnterVolume: 181995200
+    RestlessExitVolume: 181992000
+    FrenzyEnterVolume: 182049600
+    FrenzyExitVolume: 182040000

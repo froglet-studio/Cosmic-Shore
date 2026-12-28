@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Does Not Remember Doing That One Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Does Not Remember Doing That One
+  Description: The core is a mountaineer, and he is made of snow. They come up past the cave every May. You see the lamps first, and then a lot of puffing, and they have got their heads down, and off they go up the hill. They have never once stopped. And Bogdan always has the kettle on. So he makes them. He has a good look when they go by, and he goes in and he does it from memory. He does the goggles, and the beard, and he does the little flag. He has got two hundred and fourteen. He gives them all a bowl of soup of an evening, and he tells them how it has been. And there was a storm in the spring. He came in with the soup, and there was one by the door. He thought, that is a good one. He did not remember doing that one. It had got its eyes shut very tight, and it was shaking a bit, but there was a draught. So he put its hat straight, and he did its scarf up, and he told it about his mother, and he gave it a bowl. And in the morning it had gone. And the bowl was there, and it was empty, and it was washed up. He has thought about it a good deal. And they have been up to the very top since, some people, with a camera, and there was somebody up there before them. It is made of snow. It has got ever such big feet. And somebody has given it a flag.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ef14449657cf659822d7d1dd8db02b00, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f22b92299de0a6039543563ff2ca7080, type: 3}
+  Sky: {fileID: 2100000, guid: 65d57b4c746b60feab02767f8e8f4027, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 21a2998be517aa31b23c7da0c51df912, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 45e9452676456b7412baaf0f35259a34, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11600
+    RestlessExit: 11400
+    FrenzyEnter: 25000
+    FrenzyExit: 24400
+    RestlessEnterVolume: 191929200
+    RestlessExitVolume: 191926000
+    FrenzyEnterVolume: 191981600
+    FrenzyExitVolume: 191972000

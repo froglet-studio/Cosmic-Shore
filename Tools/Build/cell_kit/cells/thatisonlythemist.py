@@ -220,7 +220,7 @@ SHOTS = {
     "king": eye([380, 760, -1020], [0, 480, 0], 82),
     "trees": eye([820, -300, 760], [0, -200, 0], 94),
 }
-PARTS = {"nucleus": "Bronchi", "membrane": "Tendrils", "cytoplasm": ("Leaf", "streams"), "sky": "Redwoods"}
+PARTS = {"nucleus": "Haunted", "membrane": "Tendrils", "cytoplasm": ("Leaf", "streams"), "sky": "Redwoods"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

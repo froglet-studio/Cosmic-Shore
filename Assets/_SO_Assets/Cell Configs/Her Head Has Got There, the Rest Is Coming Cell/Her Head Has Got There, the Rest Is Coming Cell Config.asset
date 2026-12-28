@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Her Head Has Got There, the Rest Is Coming Cell Config
+  m_EditorClassIdentifier:
+  CellName: Her Head Has Got There, the Rest Is Coming
+  Description: The core is Geraldine, and she has got her helmet on. She has only just joined. They all had a look at one another. There were sixteen of them, and they are none of them more than five foot four, it is that sort of a club. And there is a passage. It is called the Letter Box. It is eleven inches high, and it goes on for as long as a bus. In thirty years nobody has got to the other end, and Malcolm has been in it as far as his belt. And she got down on her knees, and she had a look. And she put her neck in. It could have been made for her. It just went on going in, and they stood there, and they watched it go past. And it went very quiet. And then there was a voice, from ever such a long way off. She said, oh. She said, there is a lake. She said that there were white flowers made out of stone, all over the top, and it was all shining, and there were little fish, and they had never seen anybody before, and one of them had come over. And they lay down in a row, on their fronts, in the wet, all sixteen of them with their hats off, and she told them. She did all of it. She was forty minutes. Malcolm had to blow his nose. She cannot get round the corner by the car park. But they have made her the president.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 525ebec428c68c628376feff194a5340, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7c0e33a02211b375226606c1c0b95ab5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1d95d2558c8c5da2c827a3862e70defd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 21000
+    FrenzyExit: 20400
+    RestlessEnterVolume: 193699200
+    RestlessExitVolume: 193696000
+    FrenzyEnterVolume: 193752600
+    FrenzyExitVolume: 193743000

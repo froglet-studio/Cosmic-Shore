@@ -17,7 +17,7 @@ SEED = 1653
 NAME = "It Was Fine Until It Touched the Other One"
 DESCRIPTION = "There's a big room, it's in New York, it's the money. There's four hundred people shouting. There's screens all the way up the wall. And it goes off. All of it, it just goes hmmmm and it stops. And it's very quiet, and there's a man stood there with a phone in each hand. They thought it was the Russians. They got the generals up. Somebody'd got a map out. And forty miles off there's a field with a fence round it, it's got a sign with a man falling over, and there's a chap from the electricity in a van. And he's looked up. And there's a tail. It'd got an acorn. It'd sat on the one side of it, and that's all right, you can sit there all day, and it had thought it might just pop across. It was an hour and twenty two minutes. They lost twenty million shares. And they did it again, seven years on, it was a different squirrel. There's a man keeps a list. He says it's the Russians none, squirrels eight hundred and seventy nine."
 SUBJECT = "A living grey squirrel short circuiting an electricity substation transformer and stopping the stock exchange."
-PARTS = {"nucleus": "Winchman", "membrane": "Veins", "cytoplasm": ("Spark", "even"), "sky": "Edge"}
+PARTS = {"nucleus": "Winchman", "membrane": "Hydrodam", "cytoplasm": ("Wheredidiputit", "even"), "sky": "Edge"}
 ORIGIN = {
     "maker": "a living grey squirrel, and a fence",
     "today": "a man from the electricity",

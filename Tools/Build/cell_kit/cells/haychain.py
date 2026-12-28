@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -290,6 +291,7 @@ def build(w):
     barn(w)
     field(w)
     core(w)
+    air.fill(w, "barrel", "rope", (W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]), SHOTS, SEED, second="sheep")
     land.first(w, "person", "bale", "tractor", "trailer", "frame", "full", "stack", "roof", "board", "yard", "stubble", "core")
     room.open_starts(w)
 

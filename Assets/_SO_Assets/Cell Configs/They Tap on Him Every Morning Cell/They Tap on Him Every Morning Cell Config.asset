@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Tap on Him Every Morning Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Tap on Him Every Morning
+  Description: The core is the tin. It is a round one with ripples on and there is nothing in it at all, and it goes in a bit when it is going to be wet. And there is a chain to a hook, and a spring like a hair, and Mr. Bright. He does the needle. You have to be up. It is ten to eight, and there is a face, and it goes tap, tap. It is a big noise when you are in the tin. And he looks at the ripples and he puts it where it says. He put Change. He put Rain, he put Much Rain. He is very particular. And then in the October it was only the one face, and it was her. He had gone off on the boats. She tapped on it and she shut her eyes first. And Mr. Bright looked at the tin, and it was right in. It was as far in as he had ever seen it. He had got both hands on the needle. And he put Fair. He leaned on it. It was blowing the slates off, there was a bath went past. He put Fair the next day and he put Fair at the week end, he had never been so wrong in his life. It was Fair all the winter. And in the March there were two of them, and one of them had got a beard. He tapped it. It said, Stormy. And it was the loveliest day. She looked right in through the glass, and she said, you can stop now. Thank you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b8a56a20bbf3a3d09c2cff8de48f5495, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: af9c0c1bc804bb8c70689e976e609698, type: 3}
+  Sky: {fileID: 2100000, guid: 6b415a39143a6efb7562bc36d3cb6a4a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bb14b79cab900aecd3c3a8a281b0c5c1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5dd98c8be9492ea22faa3b93f8d4a0a6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 21900
+    FrenzyExit: 21300
+    RestlessEnterVolume: 123843200
+    RestlessExitVolume: 123840000
+    FrenzyEnterVolume: 123896600
+    FrenzyExitVolume: 123887000

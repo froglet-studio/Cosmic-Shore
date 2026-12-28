@@ -222,7 +222,7 @@ SHOTS = {
     "bag": eye([-900, 500, -560], [0, 100, 0], 108),
     "behind": eye([420, 300, 1080], [0, 40, 0], 110),
 }
-PARTS = {"nucleus": "Suds", "membrane": "Butterflies", "cytoplasm": ("Feather", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Barrelorgan", "membrane": "Butterflies", "cytoplasm": ("Feather", "even"), "sky": "Horizon"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

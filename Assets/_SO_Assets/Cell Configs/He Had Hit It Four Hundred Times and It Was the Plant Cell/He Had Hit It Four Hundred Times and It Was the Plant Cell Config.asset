@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Hit It Four Hundred Times and It Was the Plant Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Hit It Four Hundred Times and It Was the Plant
+  Description: They had told him to get rid of the rock. He had got a hammer that weighed as much as his sister. And he hit it on the Tuesday, and it rang, and he had to go and sit down until his teeth stopped. And he hit it all of the Wednesday. And by the Friday there was a mark on it, and it came off with a cloth. And there was a plant on the top of it, about as big as a button. And it said, do you mind if I have a go. And he laughed. He did not laugh in a nasty way. And it put one root down, it was as thin as a hair, and it leaned on it. And nothing happened. It was four thousand years. He had his sandwich. And there was a noise like somebody undoing a very big coat. And there was light coming out of it. And he looked at the hammer. And he looked at the plant, and it had come out in flower, and it was a bit pink. And it said, you had loosened it. And that was not true. And he knew that it was not. And he has told everybody at home that it was the two of them. Fly in through the crack, between the flowers, right round the inside, and shut it after you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2c5fd0375a4acf0cc10292c1fe34374e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 07fb15012143c5fd987c032b922aea61, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 34c4b33bf0f2aa465cba16d0fb953e17, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 41a6b4859841ddd7127a1ceec4b14731, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 7200
+    FrenzyExit: 6600
+    RestlessEnterVolume: 20845200
+    RestlessExitVolume: 20842000
+    FrenzyEnterVolume: 20892600
+    FrenzyExitVolume: 20883000

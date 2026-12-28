@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only the Light Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only the Light
+  Description: The core is what is under the bed. It is not there now. Their mother has looked. She has looked under all of them, and there are a hundred and thirty, and she has looked behind the curtain, and she has looked in the crack over the door where Alaric says that he saw it. She has said it is only the light. She has said that it can not hurt you. And Alaric said, then why is it orange. He is four. He says that it comes in under the door very slowly along the floor, and that if your blanket is hanging down it can get hold of it. It has got a face. Peregrine has seen it as well, and Peregrine is six. So she has had to get out the night dark. It is a little black box, and you plug it in, and it makes a nice small bit of dark in the corner, about as big as a hat. They have all got to be able to see it. She has turned it so that it does Alaric. She has sung the one about the moth. And they have nearly all gone off now. She has hung herself up by the door, only for a minute. And it is five to six, and there is a line along the floor. It is very thin. It is orange. She has pulled her own blanket up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0fef3d1e4042ae2424ff958027f08c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 657be29cd4a692624859e8cfd35c81dd, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9e48286b2877668fea17d2c6367d6fa5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 109288b2f934883b00140bb670162fe2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11700
+    RestlessExit: 11500
+    FrenzyEnter: 25900
+    FrenzyExit: 25300
+    RestlessEnterVolume: 168797200
+    RestlessExitVolume: 168794000
+    FrenzyEnterVolume: 168850600
+    FrenzyExitVolume: 168841000

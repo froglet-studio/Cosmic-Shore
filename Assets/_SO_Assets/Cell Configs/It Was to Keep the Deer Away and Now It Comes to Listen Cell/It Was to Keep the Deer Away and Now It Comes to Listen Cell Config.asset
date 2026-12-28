@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was to Keep the Deer Away and Now It Comes to Listen Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was to Keep the Deer Away and Now It Comes to Listen
+  Description: It had been going for three hundred years. It filled, and it thought about it, and it went over. And there it was, bonk. And there was a deer the first night, he had come for the lettuces, and he had gone over the wall with all four feet in the air. And he told them. And they none of them came for a hundred years. And there was one that did not hear very well. She came over the wall. And she had got a lettuce in her mouth. And it filled. And there was that bit where there is nothing, there is only the water going up in the dark, and you do not know that you are waiting. And it went. And she felt it. It came up through her feet. And she stood there with the lettuce. And it began to fill. And she thought, there will be another one. And there was. And it was not ever quite when you thought. And there was an old man on the step, he had a cup in his hands. He could not sleep. And he had seen her. And he did not get up. And there was the bit where there is nothing. And they both of them had it, he on that side and she on this side. And there was the moon in the bucket. And it leaned. And he put another lettuce out, on the Thursday, by the stone. And he never said. Fly in along the bamboo, under the water, round the core, and wait for it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2c5fd0375a4acf0cc10292c1fe34374e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26e4d89ddf064c3b865375f1e20fe8c2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d629a6f0d0f869c07e671505633455d8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 289bebb4f1fe0983b7314298366a1d0d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 7300
+    FrenzyExit: 6700
+    RestlessEnterVolume: 39464200
+    RestlessExitVolume: 39461000
+    FrenzyEnterVolume: 39510600
+    FrenzyExitVolume: 39501000
