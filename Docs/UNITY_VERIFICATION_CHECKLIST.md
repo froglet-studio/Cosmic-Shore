@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, The Bishop Was Only Going to Put His Hand on It to She Shouted Contact and It Went Over Once and Coughed (2026-12-27, `claude/forest-cells-175`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{banisterwood,jackplanewood,crosscutwood,dovetailwood,acorncupwood,crowsnestwood,toyarkwood,gavelwood,gildedwood,waterclockwood,dugoutwood,propellerwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] The Bishop Was Only Going to Put His Hand on It: in at the top, down the rail, round and round the core, and mind the ball.
+- [ ] It Came off in One Piece and Nobody Has Dared to Move: in at the plane, along the inside of the curl, round the core, and do not sneeze.
+- [ ] You Pull and Then You Let Him Pull and That Is All: in along the teeth, into the cut, round the core, and give it back.
+- [ ] They Were Each Cut to Go Round the Other: in at the corner, between the tails, round the core, and shut without a noise.
+- [ ] She Had Asked Everybody and It Was Only Eleven Acorn Cups: in over the rim, round the tea, out past the saucers, and wipe your feet.
+- [ ] He Shouted Land but It Was Only the Moon Coming Up: in up the ratlines, round the barrel, over the yard, and shout if you see anything.
+- [ ] There Were Two of Everything Except for the Dog: in along the plank, two by two, round the ark, and keep together.
+- [ ] He Banged It Down and Then He Said He Had Been Wrong: in under the hammer, past the block, round the core, and be upstanding.
+- [ ] The Picture Was Gone and He Had Never Seen a Better One: in through the frame, round the core, out by the corner with the snail, and stand well back.
+- [ ] The Water Went on Counting While Everybody Was Asleep: in under the drip, from bowl to bowl, round the core, and do not hurry.
+- [ ] You Can Only Ask a Fire to Do It and Then Say When: in over the stern, down the hollow, round the fire, and say when.
+- [ ] She Shouted Contact and It Went Over Once and Coughed: in off the tip, down the blade, round the hub, and stand clear.
+
 ## 🔴 Twelve forests, Every Island Had Its Own and He Only Wanted One of Each to It Was to Keep the Deer Away and Now It Comes to Listen (2026-12-27, `claude/forest-cells-174`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{treesnailwood,fairydoorwood,barkboatwood,cartwheelwood,ninepinwood,barkletterwood,shinglewood,seatreewood,leafmaskwood,windsorwood,slingwood,bonkwood}.py`.

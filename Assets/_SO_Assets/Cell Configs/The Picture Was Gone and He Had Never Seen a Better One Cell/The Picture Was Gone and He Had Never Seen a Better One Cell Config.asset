@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Picture Was Gone and He Had Never Seen a Better One Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Picture Was Gone and He Had Never Seen a Better One
+  Description: It had been round a duchess. She had not been a nice woman and it was a very bad likeness, and she went to the cleaners, and it turned out that there was somebody else under her, and he went to Zurich. And there was the frame. It had been four years to make. It had got every leaf that there was in a hedge near Lucca, and there was a snail on it, down in the corner, that nobody had ever put in the catalogue. And they put it in the cupboard. And there was a man who went round with the keys, at night, he had got a flask. And he opened the door. And there it was, it was leaning on the wall, and there was a mop. And it was round the mop. And he had been in every room. He had walked by all of them for thirty one years, he had gone past the lilies, he had gone past the lady with the letter. And he sat down on the bucket. And he looked at it. It was the way the light came in on the handle. There was a bit of a cobweb. And he thought, well, look at that. He had not ever seen it before, he had only ever moved it. And it was a quarter past three. And he did not go round. And in the morning they found it hung up at the end of the long gallery, and there was a line of people. Fly in through the frame, round the core, out by the corner with the snail, and stand well back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6368926158370dbbfb82f0305cb2698d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cf00c6bf746ad35e9b464b0e001067ac, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5bb87265e77a93b34ad0b2763d95e9dc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 8100
+    FrenzyExit: 7500
+    RestlessEnterVolume: 23765200
+    RestlessExitVolume: 23762000
+    FrenzyEnterVolume: 23811600
+    FrenzyExitVolume: 23802000
