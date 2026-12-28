@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Thinks That It Is a Cough Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Thinks That It Is a Cough
+  Description: The core is the front door. It is in the small of his back. He has never seen it. He was asleep on that hill for about a hundred years, and somebody came along with a tape measure, and it was south facing, and it was dry, and it was ever so warm. They are the third family to have it. They have put in the stairs. And he woke up in April, and he sat up, and all the plates went, and he has been walking about ever since. You get used to it. They have a different view. The only thing is that he thinks that he has got a cough. It comes on at a quarter past eight in the morning, it is a sort of a rattle, and it goes all the way down him, and then there is a bang. It is the children. There are nine of them. They have been told, they have been told every day, walk, do not run. And he went to a doctor about it. The doctor had to have a ladder. He put the cold thing on him and he said, breathe in, and he said, say ah. And he listened for a good long time, and he went quite pink. He wrote it on his pad, that it was nothing to worry about, that it was only a bit of life, and to keep warm. He has been asked to tea on Sunday. You have to wipe your feet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12827fc1fc9c9975b50c4b5eb9c02096, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dc3397bb74bc3892000109a30b94d36d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2e2bd4cc11086527343120a6ec6dd61a, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2daebd66ab3b1e8e240d2a18b6c33752, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cfc622e67aab17d8919c3cc3eb65af8c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 20000
+    FrenzyExit: 19400
+    RestlessEnterVolume: 165308200
+    RestlessExitVolume: 165305000
+    FrenzyEnterVolume: 165361600
+    FrenzyExitVolume: 165352000

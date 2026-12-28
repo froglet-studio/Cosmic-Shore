@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have All Got to Be Back by Six Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have All Got to Be Back by Six
+  Description: The core is the clock. It is ten past. There are a hundred and sixty of them on the books, and Mister Pargeter has the door. He has had it for nineteen years. They go out at dusk and he says, mind how you go, and at six they are all back up, and he goes round with the lamp and he does the hooks. Everybody has got a hook and a number. He has been round twice. There is a hook at the back with nobody on it. It is Bettina, it is number seven, and it is always number seven. He is not cross. He is only saying that it gets light at four. He has put the kettle on and he has not sat down. And Bettina is standing just inside of the door with her shoes in her hand. She has been there since two minutes to. She had a very good reason, she had it all worked out on the way home, and it had an owl in it. And he has not turned round. He can hear her. They can hear a moth in a wood, those ears, but it was him who heard her, she has got a leaf on her foot. And he has said to the lamp, not to anybody, that if there was a person who got up on to number seven in the next minute, then he would have counted wrong.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0fef3d1e4042ae2424ff958027f08c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 72c09090b78c67776fb39fa6b0b89801, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 18ca9fb4531e5065cc101b704a59f111, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4d1ed8656cbe22fee74ba31884a5caf4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b04894b5560e3afc8adbf9ef15e8a329, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11800
+    RestlessExit: 11600
+    FrenzyEnter: 25100
+    FrenzyExit: 24500
+    RestlessEnterVolume: 160237200
+    RestlessExitVolume: 160234000
+    FrenzyEnterVolume: 160289600
+    FrenzyExitVolume: 160280000
