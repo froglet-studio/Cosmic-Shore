@@ -260,6 +260,8 @@ Legendary, 300 s matches (or to the target), one match a rung, strikes a seat a 
 | aiPassRange 200 | 1 | 0.53 | 0.60 | 0.55 | 0.50 | 0.54 | 0.794 | 0.36 | 1 of 4 | dropped: below shipped on this seed |
 | aiRetargetSeconds 0.2 | 1 | 0.31 | 0.20 | 0.20 | 0.30 | 0.25 | 0.353 | 0.14 | 1 of 4 | dropped: below shipped on this seed |
 | aiRetargetSeconds 0.8 | 1 | 1.03 | 0.65 | 0.55 | 0.60 | 0.71 | 0.982 | 0.35 | 1 of 4 |  |
+| aiRetargetSeconds 0.8 | 2 | 0.70 | 0.50 | 0.35 | 0.35 | 0.47 | 0.650 | 0.26 | 1 of 4 |  |
+| **aiRetargetSeconds 0.8, 2 seeds** | | | | | | 0.59 | **0.816** | | | swing 0.332 |
 | aiChargeSeconds 3 | 1 | 0.20 | 0.25 | 0.70 | 0.35 | 0.38 | 0.475 | 0.26 | 0 of 4 | dropped: below shipped on this seed |
 | aiChargeSeconds 10 | 1 | 0.49 | 0.51 | 0.30 | 0.80 | 0.53 | 0.677 | 0.30 | 2 of 4 | dropped: below shipped on this seed |
 | aiRefuelWhenSilencedChance 0 | 1 | 0.62 | 0.55 | 0.40 | 0.30 | 0.47 | 0.617 | 0.24 | 1 of 4 | dropped: below shipped on this seed |
