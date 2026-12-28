@@ -212,7 +212,7 @@ SHOTS = {
     "above": {"pos": P(300, 1000, 360).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(560, -420, 860).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Boiledegg", "membrane": "Steam", "cytoplasm": ("Pinewood", "even"), "sky": "Bears"}
+PARTS = {"nucleus": "Twoonasaw", "membrane": "Steam", "cytoplasm": ("Pinewood", "even"), "sky": "Bears"}
 FLORA = [
     {"species": "Barley", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "Clover", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

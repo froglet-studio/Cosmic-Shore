@@ -17,7 +17,7 @@ SEED = 1340
 NAME = "Water, Water, Everywhere"
 DESCRIPTION = "It lives in the sea, and catches eels in it, and has a tail like an oar, and there is nothing whatever there to drink. If it drinks the sea it gets ill, the same as you would. So it waits for rain. When it rains hard the fresh water lies on the top of the salt for a while, very thin, and it comes up and drinks the top off the sea. If it doesn't rain it comes up the beach and looks for a puddle. It is about the most poisonous thing on the island, and it's so polite about it that nobody has moved their towel. It would just like a glass of water."
 SUBJECT = "A banded sea krait, a sea snake, drinking fresh rain water from a puddle on a beach."
-PARTS = {"nucleus": "Seahorses", "membrane": "Fathoms", "cytoplasm": ("Tideline", "swell"), "sky": "Seaside"}
+PARTS = {"nucleus": "Griffin", "membrane": "Fathoms", "cytoplasm": ("Tideline", "swell"), "sky": "Seaside"}
 ORIGIN = {
     "maker": "living sea snakes, and some rain",
     "today": "a creature that lives in water and is thirsty",

@@ -177,7 +177,7 @@ SHOTS = {
     "out": eye([60, -60, 1080], [-40, 0, 0], 110),
     "side": eye([-1130, 160, -160], [0, 0, 0], 108),
 }
-PARTS = {"nucleus": "Longship", "membrane": "Dinghies", "cytoplasm": ("Drop", "streams"), "sky": "Heavysea"}
+PARTS = {"nucleus": "Hangingten", "membrane": "Dinghies", "cytoplasm": ("Drop", "streams"), "sky": "Heavysea"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},
     {"species": "WaterHyacinth", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.6},

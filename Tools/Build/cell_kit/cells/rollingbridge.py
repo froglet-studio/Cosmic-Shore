@@ -310,7 +310,7 @@ SHOTS = {
     "water": look(at(math.tau * 5 / 8 - 0.38, -0.10, 500), at(math.tau * 5 / 8 + 0.2, 0.0, 560), 104, at(math.tau * 5 / 8)),
     "far": look(-UP * 960 - S2 * 560 + S1 * 240, -UP * 200, 104, S1),
 }
-PARTS = {"nucleus": "Viaducts", "membrane": "Dinghies", "cytoplasm": ("Petal", "even"), "sky": "Harbour"}
+PARTS = {"nucleus": "Viaducts", "membrane": "Justthefringe", "cytoplasm": ("Backwardsonpurpose", "even"), "sky": "Harbour"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

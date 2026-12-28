@@ -240,7 +240,7 @@ SHOTS = {
     "jet": eye([900, 640, -820], [160, 260, 0], 92),
     "coin": eye([780, -360, -1130], [200, -420, -200], 82),
 }
-PARTS = {"nucleus": "Turbine", "membrane": "Steam", "cytoplasm": ("Drop", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Barrelorgan", "membrane": "Steam", "cytoplasm": ("Drop", "even"), "sky": "Hearth"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

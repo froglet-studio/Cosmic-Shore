@@ -169,7 +169,7 @@ SHOTS = {
     "heap": eye(T * 760 - S * 420 + AX * 620, AX * 420, 104),
     "under": eye(-AX * 1060 + T * 420, AX * -300, 108, T),
 }
-PARTS = {"nucleus": "Nutcracker", "membrane": "Bottles", "cytoplasm": ("Bakery", "funnel"), "sky": "Raindrop"}
+PARTS = {"nucleus": "Cannotreach", "membrane": "Bottles", "cytoplasm": ("Bakery", "funnel"), "sky": "Bringingalamp"}
 FLORA = [
     {"species": "PricklyPear", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Banksia", "element": "Mass", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

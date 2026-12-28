@@ -17,7 +17,7 @@ SEED = 1632
 NAME = "They Have Started on the Brakes"
 DESCRIPTION = "There's a car park at the top of the valley, and there's a notice, and people think it's a joke. It says, wrap your car up. And you look, and there's all these cars, great big shiny ones, and they've all got chicken wire round them. There's one in a tarpaulin like a parcel. So he laughed. He'd gone up the hill with his sandwiches. And he came back and it went for about nine feet. So he's put the lid up. And there's two of them looking at him. They're like a hot water bottle with teeth. They've got a bit of hose each. They've had the washers, they've had the wiring, it's quite warm in there, one of them's brought some grass in. They like the taste. It's something in the rubber. And he says, excuse me. And the one with the hose, it looked at him, and it just went on, sort of slower. The man from the garage came up. He'd brought six. He always brings six."
 SUBJECT = "Two living marmots chewing the hoses in a car engine with the bonnet open."
-PARTS = {"nucleus": "Racingcar", "membrane": "Firestation", "cytoplasm": ("Grain", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Whoiswalkingwho", "membrane": "Firestation", "cytoplasm": ("Grain", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "living marmots, and the brake pipe",
     "today": "a man with some sandwiches",

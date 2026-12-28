@@ -177,7 +177,7 @@ SHOTS = {
     "teeth": eye([420, -260, -1060], [620, -380, 200], 84),
     "above": eye([-260, 1000, -560], [0, -260, 0], 108),
 }
-PARTS = {"nucleus": "PuzzleBall", "membrane": "Tracery", "cytoplasm": ("Key", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Motley", "membrane": "Tracery", "cytoplasm": ("Key", "even"), "sky": "Lanterns"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

@@ -343,7 +343,7 @@ SHOTS = {
     "wheel": look(at(LEAD - 0.30, 0.14, R + HI + 130), at(LEAD, 0.33, R + HI + 60), 104, at(LEAD)),
     "far": look(at(LEAD + 1.5, 0.5, 1130), at(LEAD + 0.9, 0.0, 560), 104, at(LEAD + 1.0)),
 }
-PARTS = {"nucleus": "Waterwheel", "membrane": "Rails", "cytoplasm": ("Pond", "clumps"), "sky": "Foothills"}
+PARTS = {"nucleus": "Waterwheel", "membrane": "Rails", "cytoplasm": ("Pond", "clumps"), "sky": "Fourthattempt"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

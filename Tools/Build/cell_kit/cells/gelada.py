@@ -16,7 +16,7 @@ KEY = "gelada"
 SEED = 1278
 NAME = "It Has Been Sat There Since Breakfast"
 DESCRIPTION = "Everybody expects a monkey to be up a tree. There isn't a tree. There is a mountain with a very good lawn, and eight hundred of them sitting on it, shuffling along on their bottoms and picking it with both hands. Since they are always sitting down there's no point in having a red behind like the others, so they wear it on the front. At night they climb down over the edge and sleep on the cliff."
-PARTS = {"nucleus": "Mountaintop", "membrane": "Dandelions", "cytoplasm": ("Feather", "streams"), "sky": "Elder"}
+PARTS = {"nucleus": "Cloudynine", "membrane": "Dandelions", "cytoplasm": ("Nofootholds", "streams"), "sky": "Elder"}
 ORIGIN = {
     "maker": "a living gelada on a high meadow",
     "today": "a creature that mows",

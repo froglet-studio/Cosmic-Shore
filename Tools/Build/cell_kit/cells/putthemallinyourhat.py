@@ -236,7 +236,7 @@ SHOTS = {
     "shells": eye([360, 900, -760], [0, 260, 0], 86),
     "chair": eye([1000, 60, -720], [340, -160, 100], 88),
 }
-PARTS = {"nucleus": "Scallops", "membrane": "Starfish", "cytoplasm": ("Scallop", "even"), "sky": "Moonroad"}
+PARTS = {"nucleus": "Scallops", "membrane": "Chesswar", "cytoplasm": ("Scallop", "even"), "sky": "Moonroad"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

@@ -283,7 +283,7 @@ SHOTS = {
     "twins": eye([880, -300, -1050], [420, -500, -200], 90),
     "turnip": eye([-980, -200, -760], [-420, -340, 0], 92),
 }
-PARTS = {"nucleus": "Linked", "membrane": "Watchers", "cytoplasm": ("Ghost", "even"), "sky": "Bedroom"}
+PARTS = {"nucleus": "Linked", "membrane": "Watchers", "cytoplasm": ("Ghost", "even"), "sky": "Timeofitslife"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

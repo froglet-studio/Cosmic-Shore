@@ -245,7 +245,7 @@ SHOTS = {
     "chute": front(CHUTE, 0.8, 660, 420, 660, 0),
     "roof": eye(-CLAW * 620 + line(CLAW, 0.6) * 640, CLAW * 700, line(CLAW, 2.0), 92),
 }
-PARTS = {"nucleus": "Bakes", "cytoplasm": ("Seabreeze", "clumps"), "sky": "Switchback"}
+PARTS = {"nucleus": "Bakes", "cytoplasm": ("Seabreeze", "clumps"), "sky": "Sideways"}
 FLORA = [
     {"species": "Allium", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.8},
     {"species": "Poppy", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

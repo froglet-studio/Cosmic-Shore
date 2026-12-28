@@ -480,7 +480,7 @@ SHOTS = {
     "island": look(at_(1.0, -60, 210)[0], at_(1.85, 0, 110)[0], 104, at_(1.3)[1]),
     "far": look(-S * 720 - F * 420 + UP * 700, UP * 460, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Telegraph", "cytoplasm": ("Tideline", "streams"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Peel", "membrane": "Telegraph", "cytoplasm": ("Tideline", "streams"), "sky": "Everythingtheyown"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -417,7 +417,7 @@ SHOTS = {
     "pier": look(spot(-1.30, 0.0, DECK + 72)[0], spot(-0.55, 0.0, DECK + 60)[0], 104, spot(-0.9, 0, 0)[1]),
     "far": look(F * 860 - S * 620 + UP * 460, UP * 400, 104, UP),
 }
-PARTS = {"nucleus": "Windcups", "membrane": "Plumage", "cytoplasm": ("Birdsong", "clumps"), "sky": "Seaside"}
+PARTS = {"nucleus": "Windcups", "membrane": "Breach", "cytoplasm": ("Birdsong", "clumps"), "sky": "Seaside"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

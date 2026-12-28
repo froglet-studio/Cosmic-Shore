@@ -161,7 +161,7 @@ SHOTS = {
     "side": eye([-1000, 280, -420], [0, -100, 0], 108),
     "moon": eye([-100, 760, -820], [330, 420, -200], 100),
 }
-PARTS = {"nucleus": "Puzzlecube", "membrane": "Spillikins", "cytoplasm": ("Dart", "layers"), "sky": "Blackboard"}
+PARTS = {"nucleus": "Almosthamlet", "membrane": "Spillikins", "cytoplasm": ("Dart", "layers"), "sky": "Blackboard"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

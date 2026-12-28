@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Could Hear It Trickling and It Had to Do Something Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Could Hear It Trickling and It Had to Do Something
+  Description: There's a road and there's a pipe goes under it, for the stream. And there's a beaver, and it's in bed. And it can hear something. It can hear water, going. And it can't have that. So it's got up. And it's found the hole and it's put a stick in it. And that's a bit better. So it's put another four hundred in. And in the morning there's no road. There's a lake with a sign sticking out. And they've sent a man, and he's took it all out, with a rake, it's took him all day. And he's gone home. And it's put it all back. So now they've played it a tape of water with the pipe somewhere else, and it's built one on the tape recorder. And the man comes Tuesdays. He's brought it a carrot.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6890d69c10c441b8808a46e46040cc19, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 614ea3ea1698cd85924c6f23c7c007b3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 16800
+    FrenzyExit: 16200
+    RestlessEnterVolume: 46852200
+    RestlessExitVolume: 46849000
+    FrenzyEnterVolume: 46901600
+    FrenzyExitVolume: 46892000

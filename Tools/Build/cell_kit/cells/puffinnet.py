@@ -17,7 +17,7 @@ SEED = 1627
 NAME = "You Have to Throw It Quite Hard"
 DESCRIPTION = "They come out at night, the young ones, they're off to sea, and they go by the moon. And there's a town. So they come down in the town. They're under the cars, they're in the harbour office, there was one in the swimming pool. And all the children are allowed to stay up. It's August, it's two weeks, they've all got a torch and a cardboard box. They go round and round till three in the morning. And they get weighed, there's a lady with a book, and they sleep in the box in the porch. And then in the morning you take it up on the cliff. You hold it with two hands, underneath, and it looks at you. It's got very cold feet. And you have to throw it. Quite hard, up, you can't be nice about it. And it drops, and you think, oh no. And then it goes. It goes straight out and it doesn't come back for three years. Her mum did it. Her gran did it. And she watched it for as long as it was a dot, and then she watched for a bit longer."
 SUBJECT = "A living puffin chick, a puffling, released from a cliff by a child in Iceland."
-PARTS = {"nucleus": "Winchman", "membrane": "Veins", "cytoplasm": ("Nurseryfloor", "streams"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Winchman", "membrane": "Veins", "cytoplasm": ("Nurseryfloor", "streams"), "sky": "Nurserywindow"}
 ORIGIN = {
     "maker": "a living puffin, and a whole town of children",
     "today": "a girl with a torch",

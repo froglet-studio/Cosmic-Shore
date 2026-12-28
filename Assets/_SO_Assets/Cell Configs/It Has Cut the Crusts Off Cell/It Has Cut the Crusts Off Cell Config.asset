@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Cut the Crusts Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Cut the Crusts Off
+  Description: A black bear sat down at a picnic table with the core on it, having somebody's sandwiches. They'd got it all laid out. And they've gone, oh, is that a bear, and it was. And they've got in the car. And it's come up, and it's looked at the table, and it's sat on the bench. With its legs under. Like a person. And it's had the egg ones, and it's had a scotch egg, and it's moved the salad out of the way. And the man's wound his window down a bit. He's said, that's my wife's quiche. And it's looked at him. And it's looked at the quiche. And it's put a bit on a plate, and it's pushed it across.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 9dbd0f9ea45f8da5c13cf52bf2bafcef, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 81d1111605eb115e0cba769d61d55e84, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: eab926b3b7fe232cf28e782dab31c8b7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 17100
+    FrenzyExit: 16500
+    RestlessEnterVolume: 52946200
+    RestlessExitVolume: 52943000
+    FrenzyEnterVolume: 52993600
+    FrenzyExitVolume: 52984000

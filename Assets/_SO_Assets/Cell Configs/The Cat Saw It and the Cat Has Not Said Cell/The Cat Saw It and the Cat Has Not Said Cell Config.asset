@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Cat Saw It and the Cat Has Not Said Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Cat Saw It and the Cat Has Not Said
+  Description: There's a kitchen and it's gone midnight. And there's a slug, it lives under the step. And it's come in under the door, it can get as thin as a letter. And it's crossed the whole of the floor. It's took it two hours. It's had a look at the bin and it's gone round the mop. And there's a dish, and it's got a bit left in it, with jelly. And it's got both its eyes out on the ends and it's put its face in. And there's the cat, sat there. It's watched it all the way over. And it's its dinner. And it's thought, I'm not touching that. And there's somebody come down for a glass of water with nothing on their feet. And in the morning there's a silver line, all the way to the dish and all the way back. And they've looked at the cat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d0bc8bfee4692fed14472d7858c73764, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 39f9ae0fbec521226c4253bcca1eb64d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 18700
+    FrenzyExit: 18100
+    RestlessEnterVolume: 58877200
+    RestlessExitVolume: 58874000
+    FrenzyEnterVolume: 58926600
+    FrenzyExitVolume: 58917000
