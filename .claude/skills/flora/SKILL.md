@@ -1405,6 +1405,9 @@ Each of these was wrong in the first picture and right after the change named.
 * Divers head down under a flat sea hang from a ceiling: draw them side on, each lower than the last.
 * Legs that hang end at different heights and bend; straight ones of one length stand.
 * A bushy tail is one filled outline, never a chain of thick blocks.
+* A filled face has two skins: give shape deep=1 where it has eyes, or the back skin hides the hole.
+* A head cut off at the neck beside a loose ear is an insect; draw the whole elephant.
+* A trunk of two posts is a ladder: put a third bar behind.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

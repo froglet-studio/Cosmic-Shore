@@ -33349,6 +33349,90 @@ MonoBehaviour:
     - shelf: TopShelfFlora
       config: TopShelf Flora Time
       id: 32dea44683c4f2f7d66fe565df447d63
+  - Name: AllTheWayUp
+    configs:
+    - shelf: AllTheWayUpFlora
+      config: AllTheWayUp Flora Charge
+      id: d61ea105279233f23af8988b98004bfa
+    - shelf: AllTheWayUpFlora
+      config: AllTheWayUp Flora Mass
+      id: 7a2597a2d14b4095f2fa7816f158bcde
+    - shelf: AllTheWayUpFlora
+      config: AllTheWayUp Flora Space
+      id: 72ffc088beb70cfc86f3a5f7b93184c7
+    - shelf: AllTheWayUpFlora
+      config: AllTheWayUp Flora Time
+      id: 6bc75b1774b190dca3738cf7b5f849f3
+  - Name: ThirstyWork
+    configs:
+    - shelf: ThirstyWorkFlora
+      config: ThirstyWork Flora Charge
+      id: 45dc2aa717edff23fe5d55d492673c5b
+    - shelf: ThirstyWorkFlora
+      config: ThirstyWork Flora Mass
+      id: 92fce92658a3e7a8cd24d9d632edc59a
+    - shelf: ThirstyWorkFlora
+      config: ThirstyWork Flora Space
+      id: 0dba0965ef3d07b8e80c5d8c1a6c15a0
+    - shelf: ThirstyWorkFlora
+      config: ThirstyWork Flora Time
+      id: 7ae69c9eed0620387d91b8b5cebaad04
+  - Name: SomebodyLookOut
+    configs:
+    - shelf: SomebodyLookOutFlora
+      config: SomebodyLookOut Flora Charge
+      id: 36ac7a2adb6b7a152ca1702154eceb22
+    - shelf: SomebodyLookOutFlora
+      config: SomebodyLookOut Flora Mass
+      id: 61e6f8cbcd88f7dbdea896b3844fdbe1
+    - shelf: SomebodyLookOutFlora
+      config: SomebodyLookOut Flora Space
+      id: f6e35a1a8977ed5527fe65485bf18a35
+    - shelf: SomebodyLookOutFlora
+      config: SomebodyLookOut Flora Time
+      id: 0ef835b7e6e6fdb342861178c7055dfa
+  - Name: FourWaysToCatchAFly
+    configs:
+    - shelf: FourWaysToCatchAFlyFlora
+      config: FourWaysToCatchAFly Flora Charge
+      id: 9f05f9ba9e0d0af4f2ee713cf15099f8
+    - shelf: FourWaysToCatchAFlyFlora
+      config: FourWaysToCatchAFly Flora Mass
+      id: c6c4ad9f50e8b9b04f5421483192fc32
+    - shelf: FourWaysToCatchAFlyFlora
+      config: FourWaysToCatchAFly Flora Space
+      id: a67de8c390119e7b1046ca333c717350
+    - shelf: FourWaysToCatchAFlyFlora
+      config: FourWaysToCatchAFly Flora Time
+      id: bb9b5f79077d86db88e0e42efd952838
+  - Name: RatherRude
+    configs:
+    - shelf: RatherRudeFlora
+      config: RatherRude Flora Charge
+      id: ae26cd77c45da60c85c124ab546022bd
+    - shelf: RatherRudeFlora
+      config: RatherRude Flora Mass
+      id: e3a30367751b61460017cbfe5ad96357
+    - shelf: RatherRudeFlora
+      config: RatherRude Flora Space
+      id: 94c11c254759b9943c164f900c5130b0
+    - shelf: RatherRudeFlora
+      config: RatherRude Flora Time
+      id: a8f1b95fe1b61caebc22fd043b7bded7
+  - Name: ColdOutside
+    configs:
+    - shelf: ColdOutsideFlora
+      config: ColdOutside Flora Charge
+      id: fac407499bb921b2a0e75633a841fd7b
+    - shelf: ColdOutsideFlora
+      config: ColdOutside Flora Mass
+      id: 16eb0c3689f431c63166f08ed01c28d4
+    - shelf: ColdOutsideFlora
+      config: ColdOutside Flora Space
+      id: b2dfa216926d805a64bb06d2bf583739
+    - shelf: ColdOutsideFlora
+      config: ColdOutside Flora Time
+      id: 5b4dcb691c4dbe82a0a36dad4e57a2a0
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -38172,6 +38256,18 @@ MonoBehaviour:
     Description: "They have four. They are saving two. Each element is its own plant."
   - Species: TopShelf
     Description: "One of them read the question again. Each element is its own plant."
+  - Species: AllTheWayUp
+    Description: "The leaves are the same at the top. Each element is its own plant."
+  - Species: ThirstyWork
+    Description: "Only one of them asked for nectar. Each element is its own plant."
+  - Species: SomebodyLookOut
+    Description: "They all mean you. Each element is its own plant."
+  - Species: FourWaysToCatchAFly
+    Description: "The fly was only looking. Each element is its own plant."
+  - Species: RatherRude
+    Description: "Stand to one side. Each element is its own plant."
+  - Species: ColdOutside
+    Description: "Close the door. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
