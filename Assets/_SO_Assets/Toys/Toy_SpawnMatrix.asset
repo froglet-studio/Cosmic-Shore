@@ -31249,6 +31249,90 @@ MonoBehaviour:
     - shelf: StuckFromAcrossTheRoomFlora
       config: StuckFromAcrossTheRoom Flora Time
       id: 800c59ecd74eb5ccec05907be6f3de19
+  - Name: FollowsTheOneInFront
+    configs:
+    - shelf: FollowsTheOneInFrontFlora
+      config: FollowsTheOneInFront Flora Charge
+      id: 8c7a87f3405b6cac27d319ead1f3e795
+    - shelf: FollowsTheOneInFrontFlora
+      config: FollowsTheOneInFront Flora Mass
+      id: 297b11c1f806dc701098b25d5da63db6
+    - shelf: FollowsTheOneInFrontFlora
+      config: FollowsTheOneInFront Flora Space
+      id: 8e0f25208156432565275ba4dacfc606
+    - shelf: FollowsTheOneInFrontFlora
+      config: FollowsTheOneInFront Flora Time
+      id: 6d935486887b0881a5c0ac4dbb51c57c
+  - Name: ItIsMeantToSmell
+    configs:
+    - shelf: ItIsMeantToSmellFlora
+      config: ItIsMeantToSmell Flora Charge
+      id: fa88197779b087010032fed59a0f07dc
+    - shelf: ItIsMeantToSmellFlora
+      config: ItIsMeantToSmell Flora Mass
+      id: 6324444beb1b752bb613007316b93240
+    - shelf: ItIsMeantToSmellFlora
+      config: ItIsMeantToSmell Flora Space
+      id: 9b4901bb446b2afacc131c7e0c4bf493
+    - shelf: ItIsMeantToSmellFlora
+      config: ItIsMeantToSmell Flora Time
+      id: 0d0163b7c86c1bc8ee98a590dfdedccb
+  - Name: LiftHome
+    configs:
+    - shelf: LiftHomeFlora
+      config: LiftHome Flora Charge
+      id: 0c78582c3b2828397a4c8b962cffe8ea
+    - shelf: LiftHomeFlora
+      config: LiftHome Flora Mass
+      id: c5bee42136db84733dea87afe2b84623
+    - shelf: LiftHomeFlora
+      config: LiftHome Flora Space
+      id: 28854f14392982190bccb2effb8ae619
+    - shelf: LiftHomeFlora
+      config: LiftHome Flora Time
+      id: ea57c9bd384781f476cbb11873783b66
+  - Name: TeethFirst
+    configs:
+    - shelf: TeethFirstFlora
+      config: TeethFirst Flora Charge
+      id: 35091d032055ef142df440ba616c619d
+    - shelf: TeethFirstFlora
+      config: TeethFirst Flora Mass
+      id: 1ef58918e7a07ed51981bad9ba19154b
+    - shelf: TeethFirstFlora
+      config: TeethFirst Flora Space
+      id: 3c2eda2929a284e53e5dbaaea5bfa649
+    - shelf: TeethFirstFlora
+      config: TeethFirst Flora Time
+      id: 7acb85995a08beea476fba4eec8415fa
+  - Name: StandsThereAllDay
+    configs:
+    - shelf: StandsThereAllDayFlora
+      config: StandsThereAllDay Flora Charge
+      id: 4586e028dcc30b16d8e96686edba93ab
+    - shelf: StandsThereAllDayFlora
+      config: StandsThereAllDay Flora Mass
+      id: f0ba1ee551f7c266ce3dfaa32d2639e4
+    - shelf: StandsThereAllDayFlora
+      config: StandsThereAllDay Flora Space
+      id: cf5149e6fb00cddef711a5fb0050298f
+    - shelf: StandsThereAllDayFlora
+      config: StandsThereAllDay Flora Time
+      id: b007f613a2f1313514bf3dc6fbb61aa2
+  - Name: WillNotLetGo
+    configs:
+    - shelf: WillNotLetGoFlora
+      config: WillNotLetGo Flora Charge
+      id: d733300f318bf45c21542702ae29112c
+    - shelf: WillNotLetGoFlora
+      config: WillNotLetGo Flora Mass
+      id: 5983f4ee2171dd9f2ec26903eca0d551
+    - shelf: WillNotLetGoFlora
+      config: WillNotLetGo Flora Space
+      id: 8096655fdeb32045528a3d9f13f00402
+    - shelf: WillNotLetGoFlora
+      config: WillNotLetGo Flora Time
+      id: 7ee60be06684ab16f1eba31e55b9e28a
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -35772,6 +35856,18 @@ MonoBehaviour:
     Description: "Nobody saw it arrive. Each element is its own plant."
   - Species: StuckFromAcrossTheRoom
     Description: "It takes a thirtieth of a second, and then there is no hurry. Each element is its own plant."
+  - Species: FollowsTheOneInFront
+    Description: "Every one of them is sure that somebody knows the way. Each element is its own plant."
+  - Species: ItIsMeantToSmell
+    Description: "Supper walks in by itself. Each element is its own plant."
+  - Species: LiftHome
+    Description: "One pool each, or they eat each other. Each element is its own plant."
+  - Species: TeethFirst
+    Description: "Nobody sees much down here, and nobody has asked to. Each element is its own plant."
+  - Species: StandsThereAllDay
+    Description: "It moved once today. That was enough. Each element is its own plant."
+  - Species: WillNotLetGo
+    Description: "No jaws, and it never needed them. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
