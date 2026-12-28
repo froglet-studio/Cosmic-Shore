@@ -17,7 +17,7 @@ SEED = 1440
 NAME = "It Is Usually Very Cross"
 DESCRIPTION = "This is somebody who once charged a train. It charged it twice. It can't see much past the end of its horn, so it charges first and then goes and has a look at what it was, and it's been a bush, quite often, and a wall. And here it is in the pond with its eyes shut. The terrapins come up from the bottom as soon as they feel it get in. They do ticks. They pull, with both arms, and it must hurt, because every so often it opens one eye. But it doesn't charge anybody. One of them's having its lunch out of its ear. It moves its foot so that they can get at the other side of it. If you were to tell the other rhinos they wouldn't believe you, and then they'd charge you."
 SUBJECT = "A black rhino (rhinoceros) in a waterhole with terrapins eating its ticks."
-PARTS = {"nucleus": "Rubberduck", "membrane": "Lilypads", "cytoplasm": ("Bathtime", "even"), "sky": "Oasis"}
+PARTS = {"nucleus": "Rubberduck", "membrane": "Oneleg", "cytoplasm": ("Bathtime", "even"), "sky": "Oasis"}
 ORIGIN = {
     "maker": "living rhinos, and living terrapins with strong arms",
     "today": "the crossest animal there is, being looked after",

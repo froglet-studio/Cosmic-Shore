@@ -205,7 +205,7 @@ SHOTS = {
     "above": {"pos": P(-420, 940, 480).tolist(), "target": P(0, 40, 0).tolist(), "fov": 120},
     "low": {"pos": P(420, -340, 990).tolist(), "target": P(0, 110, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Allotment", "membrane": "Slices", "cytoplasm": ("Shelling", "layers"), "sky": "Bothsides"}
+PARTS = {"nucleus": "Allotment", "membrane": "Mindbelow", "cytoplasm": ("Shelling", "layers"), "sky": "Bothsides"}
 FLORA = [
     {"species": "StarMoss", "element": "Mass", "count": 5, "cap": 7, "sites": W.WATER, "scale": 0.5},
     {"species": "Haircap", "element": "Charge", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

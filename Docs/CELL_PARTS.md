@@ -932,6 +932,16 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Airyinhere | a suit of armour with a family living in it | still | shells, armour, houses, husks |
 | Onlysomuch | an hourglass with a beach in the top and a town in the bottom | still | sand, clocks, deserts, falling things |
 | Upforthewedding | a wig with a ship in it | still | curls, ships, roses, grand rooms |
+| Fourstrings | a cello with a player to every string | still | strings, songs, birds that sing |
+| Popped | a bottle that has just gone off, and who is on the cork | still | bubbles, corks, fountains, parties |
+| Oneleg | a heron on one leg with a boat tied to it | still | ponds, reeds, swamps, long legs |
+| Nolongertired | a mummy getting up while they dust him | still | wrapped things, museums, tombs |
+| Holdthereins | a seahorse with a jockey, coming second to a sofa | still | the sea, races, reefs |
+| Mindbelow | a piano coming down on a parachute, with its player | still | seeds, falling things, canopies |
+| Comesundone | a zip half undone, and the morning behind it | still | cloth, thread, seams, things that split |
+| Somebodythere | a keyhole with somebody at it | still | eyes, doors, windows, things that stare |
+| Guestsfordinner | a spider with the table laid | still | webs, traps, nets, flies |
+| Crewoftwelve | a robot and everybody who works in it | still | works, engines, scrap, levers |
 | Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
 | Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
 | Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |
