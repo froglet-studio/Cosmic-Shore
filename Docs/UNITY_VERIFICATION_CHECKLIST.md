@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, It Had Been Listening to the Ground With Its Hat Off to They Had Rowed Across Half of It Before Somebody Noticed (2026-12-27, `claude/forest-cells-181`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{martagonwood,vetiverwood,miraclefruitwood,skullcapwood,seabeanwood,forgetmenotwood,wormwoodwood,beebalmwood,fingerlimewood,elecampanewood,lambsearwood,camassiawood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Had Been Listening to the Ground With Its Hat Off: in from below, up between the hammers, round the core, and shush.
+- [ ] The Hill Had Packed and the Grass Had Got Hold of Its Coat: in under the turf, down between the roots, round the core, and do not pull.
+- [ ] For One Hour There Was Nothing Sour in the World: in under the teeth, along the tongue, round the core, and have a lemon.
+- [ ] They Stood in Pairs and They Never Saw a War: in up the lip, in under the hat, round the core, and the password is bee.
+- [ ] It Came Four Thousand Miles and She Was Only Out for Wood: in along the seam, over the shine, round the core, and hold on to it.
+- [ ] She Remembered the Flowers but She Had to Think About Him: in between the petals, past the yellow ring, round the core, and tell it your name twice.
+- [ ] The Green Fairy Said She Had Never Seen Him Before: in under the spoon, down through the green, round the core, and one lump or two.
+- [ ] He Threw It All in the Harbour and Then He Wanted a Cup: in under the fringe, up through the first floor, round the core, and no milk, thank you.
+- [ ] He Counted Them Out With Tweezers and Then He Sneezed: in at the broken end, between the beads, round the core, and hold your nose.
+- [ ] It Was Grown From Tears and They Gave It to a Horse: in through the mop, round the eye, round the core, and do not tell the husband.
+- [ ] It Had Been Stroked So Much That It Began to Follow Them: in between the ears, along the soft side, round the core, and go on then, once.
+- [ ] They Had Rowed Across Half of It Before Somebody Noticed: in over the lake, down the hole, round the core, and not the white one.
+
 ## 🔴 Twelve forests, There Were Two Left and He Has Put Them All Back Again to Everybody Claps When She Has Gone and It Is Him (2026-12-27, `claude/forest-cells-180`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{solitairewood,batteringramwood,crumhornwood,knotholewood,washboardwood,nigellawood,daylilywood,echiumwood,broomrapewood,bladdernutwood,asafoetidawood,abeliawood}.py`.

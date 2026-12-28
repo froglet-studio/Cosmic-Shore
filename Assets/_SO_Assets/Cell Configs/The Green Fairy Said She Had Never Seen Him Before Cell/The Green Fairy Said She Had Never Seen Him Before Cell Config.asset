@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Green Fairy Said She Had Never Seen Him Before Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Green Fairy Said She Had Never Seen Him Before
+  Description: There was a grey bush at the side of a road. It was so bitter that the goat had gone round. And it was only good for worms, that is where it had got the name. And there was a man had put it in a bottle. And it was green. And there was a cafe and it was five o clock, and there was a painter at the table by the wall. And he had a glass. He put a spoon across it, it had holes in, it was in the pattern of a leaf. And he put the sugar on the spoon, and he let the water go on it, one drop. And it was a long wait for the next one. And down in the glass it was going white, it was like breath on a window. And he had said, here she comes. And they had all heard about the fairy. She was green, she had wings. She was meant to come and sit on the edge, and she would tell you a thing. And there was a poet, she had told him a whole book. And the painter waited. And there was somebody on the edge of the glass, and she was swinging her foot. He said, at last. And she had looked him up and down. She said, do I know you. She said, I am waiting for somebody. And he had gone home, and he had done a chair. It was a very good chair. Fly in under the spoon, down through the green, round the core, and one lump or two.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0469928e041b2f347c010226adf011f7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 427eec9216039b747131c49636df39b9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 8100
+    FrenzyExit: 7500
+    RestlessEnterVolume: 22392200
+    RestlessExitVolume: 22389000
+    FrenzyEnterVolume: 22439600
+    FrenzyExitVolume: 22430000

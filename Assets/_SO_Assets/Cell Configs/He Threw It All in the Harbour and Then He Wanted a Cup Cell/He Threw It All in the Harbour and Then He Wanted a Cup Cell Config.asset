@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Threw It All in the Harbour and Then He Wanted a Cup Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Threw It All in the Harbour and Then He Wanted a Cup
+  Description: There was a harbour, and there were three ships in it, and it was December. And there were some men, they had got feathers on. You could see who they were. And they had gone up the plank and they had gone down in the hold, and there were three hundred and forty two chests. And it was all tea. And over it went. It was about a tax, and they were all of them very pleased with it. There was one, he had fallen on a thing in the dark, and he was the only one that was hurt. And they had swept up after. They had put back a padlock. And they went home. And it was two in the morning, and his feet were wet. And he sat down. He said, I could murder a cup of tea. And his wife had looked at him. And you could hear the clock. And there was a flower in the bog at the back. It had red hair, and it stood out all round like it had had a shock, and it had another one coming up through the middle. And there was an old man, he had been there a good deal longer than the ships. He had said, you want some of that. And they had put it in the pot. It was not the same. He had said that it was. He had it every day for eight years, with his little finger out, and he did not say. Fly in under the fringe, up through the first floor, round the core, and no milk, thank you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6368926158370dbbfb82f0305cb2698d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f62f5c4b6f248cf1b79ba162d7e2e01b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dfe14f314df03fd2cae1411874f0ca19, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2700
+    RestlessExit: 2500
+    FrenzyEnter: 7100
+    FrenzyExit: 6500
+    RestlessEnterVolume: 41643200
+    RestlessExitVolume: 41640000
+    FrenzyEnterVolume: 41690600
+    FrenzyExitVolume: 41681000
