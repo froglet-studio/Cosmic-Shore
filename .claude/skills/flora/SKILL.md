@@ -1011,6 +1011,11 @@ Each of these was wrong in the first picture and right after the change named.
 * **What a beak holds is thinner than the beak and bends where it leaves it.** A worm as thick as the bill was an elephant's trunk, then a curlew.
 * **A larder needs three different catches.** Hopper, beetle and lizard on thorns made a hook-beaked bird a shrike, certain for both.
 * **A rider sits up.** A baby baboon flat on its mother is a hump. Upright, like a jockey, both were named.
+* **A caravan goes round a bend.** Five shrews in a straight line were one caterpillar. On a circle, from above, each was seen whole and both judges had the shrews.
+* **A wall behind animals takes their outline.** Macaws on a wide clay bank were lumps on bricks. On a narrow stack, clinging to its sides with their tails against the sky, they were macaws.
+* **A life cycle is one picture.** Four stages in a ring with bent arrows were named at once, the surest thing in the set. Other cycles are worth drawing.
+* **The young stands clear of the mother.** A lamb in front of its ewe was a second pair of legs. Half a body behind her, only its head under her, it was a lamb drinking.
+* **A habit nobody else has settles the kind.** A plain white whale is any whale. With a bubble ring before its lips it is a beluga.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

@@ -23787,6 +23787,132 @@ MonoBehaviour:
     - shelf: EmuChicksFlora
       config: EmuChicks Flora Time
       id: b002f218126ada895cc2bdfe0d98c83f
+  - Name: ShrewLine
+    configs:
+    - shelf: ShrewLineFlora
+      config: ShrewLine Flora Charge
+      id: 8995ed675f8b34dd649b43a19f7b28f8
+    - shelf: ShrewLineFlora
+      config: ShrewLine Flora Mass
+      id: 5a699477c38d42e4c1c54bd0809e2a49
+    - shelf: ShrewLineFlora
+      config: ShrewLine Flora Space
+      id: 2769cb71d8b2eb50f0e877b38b219c12
+    - shelf: ShrewLineFlora
+      config: ShrewLine Flora Time
+      id: 839716b96feaf1a7e60fcd15080c480f
+  - Name: GannetDive
+    configs:
+    - shelf: GannetDiveFlora
+      config: GannetDive Flora Charge
+      id: cacaf0c9e65284d5a5a9bcdd4a28f4cf
+    - shelf: GannetDiveFlora
+      config: GannetDive Flora Mass
+      id: 6e42ac2f1e8e18181bd5e919b7d772e8
+    - shelf: GannetDiveFlora
+      config: GannetDive Flora Space
+      id: 73ff9708a39605084a757ba5840aceec
+    - shelf: GannetDiveFlora
+      config: GannetDive Flora Time
+      id: c15ea31d64221ad04ce23111cf309930
+  - Name: MacawClay
+    configs:
+    - shelf: MacawClayFlora
+      config: MacawClay Flora Charge
+      id: 870df5424a9b6ecf657122d13c43b033
+    - shelf: MacawClayFlora
+      config: MacawClay Flora Mass
+      id: 883c02b075d40599a0466149fb2bd646
+    - shelf: MacawClayFlora
+      config: MacawClay Flora Space
+      id: 7a080fb19b261390023a3467d837b549
+    - shelf: MacawClayFlora
+      config: MacawClay Flora Time
+      id: 61f8129de998f450da1c97a73e65e779
+  - Name: BelugaRing
+    configs:
+    - shelf: BelugaRingFlora
+      config: BelugaRing Flora Charge
+      id: b06b67d99cfce8bbfddad31826320cb5
+    - shelf: BelugaRingFlora
+      config: BelugaRing Flora Mass
+      id: 79bf8b73d7be52bb5917cdae7e7b3626
+    - shelf: BelugaRingFlora
+      config: BelugaRing Flora Space
+      id: cf52ea83ca6ea67ec2892d7e9aea0784
+    - shelf: BelugaRingFlora
+      config: BelugaRing Flora Time
+      id: 9e20cb501f6dc08e036d679e4197e1db
+  - Name: StarMussel
+    configs:
+    - shelf: StarMusselFlora
+      config: StarMussel Flora Charge
+      id: bf6f9157daafacfa9c8030c3ea9a0d5d
+    - shelf: StarMusselFlora
+      config: StarMussel Flora Mass
+      id: 13560be29ac1bdb4ecce81f5fb2aea6a
+    - shelf: StarMusselFlora
+      config: StarMussel Flora Space
+      id: 9cbe5df33bb18b73a298ac9320877842
+    - shelf: StarMusselFlora
+      config: StarMussel Flora Time
+      id: 59cf59185d422a45af70deed90ab3c71
+  - Name: GorillaSilver
+    configs:
+    - shelf: GorillaSilverFlora
+      config: GorillaSilver Flora Charge
+      id: fefa36c832aa64e966afaa5ce5de5411
+    - shelf: GorillaSilverFlora
+      config: GorillaSilver Flora Mass
+      id: 2be7d356ee286a73998ae2305170f4e2
+    - shelf: GorillaSilverFlora
+      config: GorillaSilver Flora Space
+      id: fc7c69158e89a27c75ff2172e9427b0e
+    - shelf: GorillaSilverFlora
+      config: GorillaSilver Flora Time
+      id: 646cc044c9e5168d0571413e98b72da0
+  - Name: FrogAges
+    configs:
+    - shelf: FrogAgesFlora
+      config: FrogAges Flora Charge
+      id: c5b36a701b092ca2635744815dcda2cf
+    - shelf: FrogAgesFlora
+      config: FrogAges Flora Mass
+      id: 2acbdab81b375dc6fbd7be8646674ed4
+    - shelf: FrogAgesFlora
+      config: FrogAges Flora Space
+      id: deaa7f8ffb62ffbc5e8119215773e490
+    - shelf: FrogAgesFlora
+      config: FrogAges Flora Time
+      id: ebb66e7d33a260f47614ea457f3728aa
+  - Name: EweLamb
+    configs:
+    - shelf: EweLambFlora
+      config: EweLamb Flora Charge
+      id: d178c3e34e177a91a6b4ad392f2ee3a2
+    - shelf: EweLambFlora
+      config: EweLamb Flora Mass
+      id: bc8695f1360294393a292ee5487b3daf
+    - shelf: EweLambFlora
+      config: EweLamb Flora Space
+      id: baf209357718811c434d2f705ebc91bf
+    - shelf: EweLambFlora
+      config: EweLamb Flora Time
+      id: 1c388930e74df7ec9d8d598adc90971d
+  - Name: LynxSnow
+    configs:
+    - shelf: LynxSnowFlora
+      config: LynxSnow Flora Charge
+      id: df9a697e355262e21331976e64cf897b
+    - shelf: LynxSnowFlora
+      config: LynxSnow Flora Mass
+      id: 5ad1a7a0dc8815c2ec286d11182738e7
+    - shelf: LynxSnowFlora
+      config: LynxSnow Flora Space
+      id: c885fb84ab2ef0a5c47041a15ffe4487
+    - shelf: LynxSnowFlora
+      config: LynxSnow Flora Time
+      id: 8657c1a5d51b6eb323202b65725d776c
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -27244,6 +27370,24 @@ MonoBehaviour:
     Description: "It keeps a tidy pantry. Each element is its own plant."
   - Species: EmuChicks
     Description: "He sat eight weeks without his dinner. Each element is its own plant."
+  - Species: ShrewLine
+    Description: "Nobody let go. Each element is its own plant."
+  - Species: GannetDive
+    Description: "From up there the sea is one thin sheet. Each element is its own plant."
+  - Species: MacawClay
+    Description: "A bitter breakfast wants a mouthful of earth. Each element is its own plant."
+  - Species: BelugaRing
+    Description: "It made that itself, and is pleased. Each element is its own plant."
+  - Species: StarMussel
+    Description: "All it has to do is not get tired. Each element is its own plant."
+  - Species: GorillaSilver
+    Description: "He would rather have celery. Each element is its own plant."
+  - Species: FrogAges
+    Description: "Nobody told it which part was the good part. Each element is its own plant."
+  - Species: EweLamb
+    Description: "It knows her by her voice alone. Each element is its own plant."
+  - Species: LynxSnow
+    Description: "It has already heard you. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

@@ -5562,6 +5562,20 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 ShrewLine, GannetDive, MacawClay, FrogAges, EweLamb, LynxSnow, BelugaRing, StarMussel, GorillaSilver (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **ShrewLine**: are there four young, each at the rump of the one before, or one long caterpillar?
+2. **GannetDive**: is there clear sky between the beak and the rings?
+3. **MacawClay**: hit the stack of clay in the middle. Do the birds above the hole go with it?
+4. **FrogAges**: it leans back like a wall chart. Which way does it face in the cell, and can the ring be read from where a ship flies?
+5. **EweLamb**: does the wool look like curls or like loose tiles?
+6. **LynxSnow**: do the ear tufts read as tufts and not as horns?
+7. **BelugaRing**: hit the ring. Do whale and bubbles stay?
+8. **StarMussel**: do the two shells under the star look parted?
+9. **GorillaSilver**: from in front, are the eyes seen under the brow?
+
 ## 🔴 AyeAyeTap, CondorWarm, ManateeCalf, BaboonRide, FireSalamander, StickInsect, RobinWorm, ShrikeLarder, EmuChicks (2026-12-27)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
