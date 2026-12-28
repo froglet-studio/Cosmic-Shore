@@ -46483,3 +46483,40 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **Somebody Had to Go and Tell the Bees That He Had Died**: does the straw hive read, with its black ribbon?
 31. **He Did the Drains Himself and Then He Went Along in a Boat**: do you feel that you are in a tunnel?
 32. **He Said Walk About a Bit and It Was Two Seconds Long**: can you find the people in the film strip?
+
+## 🔴 Thirty-two more small worlds: Liberty's arm to a cross man and the organs (2026-12-28, `claude/small-worlds-70`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **Her Arm Came First and It Was in the Park for Six Years**: does the arm with the torch read?
+2. **It Was Two Men and Some Bricks and That Was the Bridge**: can you see one man held up by two others?
+3. **He Had a Bit of the Page Left and He Made It a Diamond**: do the squares and letters read?
+4. **There Was a Dip in the Ground and They Dug for Ever**: do you feel that you are down a shaft?
+5. **He Put One Up Everywhere That She Stopped for the Night**: do the tall stone crosses read?
+6. **It Has Got a Point So That You Could Park a Balloon**: do the tower and the airship read?
+7. **He Said I Did It Myself and They Said Go On Then**: can you find the painter and the ones watching?
+8. **She Saw a Blue Fin Sticking Out and She Got a Taxi**: does the big old fish read?
+9. **It Was a Car Like a Fish and It Could Turn on a Penny**: does the long round car read?
+10. **He Was in the Cupboard and They Were Three Days Out**: can you find the boy in the locker?
+11. **They Were on an Island and They Were Not Allowed Off It**: does it read as a twisted glass jug?
+12. **He Laid an Egg and They Had Him Up in Front of the Judge**: does the cockerel read?
+13. **It Is the Oldest Song That Is All There and It Is Tiny**: do the letters wind round the column?
+14. **They Tried It After Dinner and the Chairs Went Over**: do you see them asleep under the table?
+15. **It Went a Long Way and Then a Bit and It Took the Same**: does the lamp look as if it is swinging?
+16. **There Were Two Hundred Monks and They All Jumped at Once**: does the ring of jumping monks read?
+17. **They Had a War and You Had to Leave a Bottle**: do the flag and the bottle read?
+18. **He Sold Everybody a House and He Had Made the Country Up**: does the opera house look like a flat front with sticks behind?
+19. **He Came to the War in a Crate That Said Oranges on It**: does the goat read?
+20. **He Had Put We All the Way Through and It Was Only Him**: do the cat and the typewriter keys read?
+21. **He Did Not Say a Word for an Hour and He Had a Spoon**: does the kettle read?
+22. **He Did It All About One Candle and It Was Christmas**: does the candle read?
+23. **It Has Got a Wire Hat On So That It Does Not Go Off Bang**: does the lamp with its wire cage read?
+24. **He Put Some Snow in a Chicken to See if It Would Keep**: does it read as a chicken on its back?
+25. **He Took a Thermometer With Him and It Was Their Holiday**: does the water look as if it falls round you?
+26. **He Got Her Some Stockings and She Said I Cannot Wear Those**: do the eye and the row of stockings read?
+27. **They Left It Outside the Pub and It Was Still on Fire**: does it read as a steam engine on a hill?
+28. **It Was the First Car There Ever Was and It Hit a Wall**: can you see the hole in the wall?
+29. **He Let It Go in the Lane and It Met the Vicar**: do the engine and the frightened vicar read?
+30. **The Sun Comes All the Way Through and It Is His Birthday**: does the sun look as if it shines through?
+31. **They Only Had One Bar Across and He Said I Will Go First**: can you find him up the rope?
+32. **He Hated the Organs so They All Came to His House**: can you find the monkey?
