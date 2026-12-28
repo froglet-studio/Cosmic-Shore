@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was in the Navy and Then He Lived in the Roses Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was in the Navy and Then He Lived in the Roses
+  Description: It is a tortoise and he is in some roses, and he has got a label on. And his name was Timothy. And he was on a ship, and he belonged to a captain, and there was a big battle and all the guns went off, and he went in. And then the captain gave him to a lord, and he had a castle, and there was a garden. And they painted the family motto underneath him, in case he tipped over. And they wanted him to have some babies, and they got him a wife. And nothing happened. And somebody had a proper look, and Timothy was a girl. And everybody still said he. And in the war he dug himself a hole, all by himself, because of the bombs. And there was a label tied on his shell and it said, my name is Timothy, I am very old, please do not pick me up. And he was a hundred and sixty. And he always woke up when the wisteria came out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 00b032851d23e69db2acfbf02f4aeb84, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1a810d67ac8aa6e5e8b147d794614c07, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 8400
+    FrenzyExit: 7800
+    RestlessEnterVolume: 37970200
+    RestlessExitVolume: 37967000
+    FrenzyEnterVolume: 38016600
+    FrenzyExitVolume: 38007000

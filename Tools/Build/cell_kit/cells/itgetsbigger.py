@@ -172,7 +172,7 @@ SHOTS = {
     "cat": eye([60, -560, -1080], [-140, -720, -540], 90),
     "lagging": eye([960, 460, -640], [560, 0, 0], 104),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Drizzle", "cytoplasm": ("Snowflake", "layers"), "sky": "Frost"}
+PARTS = {"nucleus": "Druse", "membrane": "Icicles", "cytoplasm": ("Elementary", "layers"), "sky": "Divers"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

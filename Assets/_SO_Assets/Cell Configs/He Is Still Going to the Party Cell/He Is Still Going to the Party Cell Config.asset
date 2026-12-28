@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Still Going to the Party Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Still Going to the Party
+  Description: The core is the present. It is tied on his back, it has got a bow. He had an invitation. It said four o'clock, and it was only the other side of the bay, so he set off in good time, about a week before. And there was a lot of mud. He got half way, and he stopped for a minute to get his breath, and a bit more mud came down. That was a hundred and eighty million years ago. He is stone now, and so is the mud, and it has all been lifted up and stood on its side, and there is a cave been cut through the middle of it. You can see the whole road. You can see the line that he made. You can see the ones he had passed, and a very big one who never even waved. There was a lady in here with a small brush last week, and she did his face, and she said, oh, look at you, you look as if you are going somewhere. And he is. He has not given up. He did about the width of a hair in June. He only hopes that nobody has cut the cake.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6d13b6d4b211be749de1ad75a66c334f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3118f8282d8ccaea87a3c648bec92b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: eaf53060e8445b979a93e3035080d742, type: 3}
+  Sky: {fileID: 2100000, guid: e13523de815331c012243dfaf0f3bb75, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4ee03a11e893c81b88ae2f1eb4449c7c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 780eb75465803c981ece719c439bf709, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 16700
+    FrenzyExit: 16100
+    RestlessEnterVolume: 222336200
+    RestlessExitVolume: 222333000
+    FrenzyEnterVolume: 222400600
+    FrenzyExitVolume: 222391000

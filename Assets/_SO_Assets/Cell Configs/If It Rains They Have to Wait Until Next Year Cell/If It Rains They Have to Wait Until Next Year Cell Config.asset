@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: If It Rains They Have to Wait Until Next Year Cell Config
+  m_EditorClassIdentifier:
+  CellName: If It Rains They Have to Wait Until Next Year
+  Description: She was the one who made all the cloth for the sky and he looked after the cows. And they were ever so good at it. And then they met, and they stopped doing it. She did not do any weaving and the cows were everywhere, they were all over the sky. So her dad was cross, and he put a river in between. And it is that white bit, that you can see when there are no lights. And she cried. And he said, all right, once a year, on the seventh of July, if you have done your work. And they went, and there was not a bridge. And she stood on her side and he stood on his side, and they could see each other. And then all the magpies came. All of them, from everywhere. And they made a bridge, they held on to each other, and she walked over on their backs. And that is why they have not got any feathers on their heads. And you write what you want on a bit of paper and you tie it on to a tree. And I put, I hope that it does not rain.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3db8ed26e66dea41dd171b7fbf6f6d96, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 8d51e2325bd3c5de6f457701e7dc4205, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b24c9921a76b95103738ad29d50c9033, type: 3}
+  Sky: {fileID: 2100000, guid: e35c37bd7c014f746f3c390682d0be25, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fcf85d46abffb73b54c8ff5b105a8a15, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ce0bcf024befc0ec153339db30fa9d76, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12100
+    RestlessExit: 11900
+    FrenzyEnter: 17300
+    FrenzyExit: 16700
+    RestlessEnterVolume: 14782200
+    RestlessExitVolume: 14779000
+    FrenzyEnterVolume: 14829600
+    FrenzyExitVolume: 14820000

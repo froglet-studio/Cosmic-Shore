@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Smells Best When You Tread on It and He Was Too Polite Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Smells Best When You Tread on It and He Was Too Polite
+  Description: He had been told, and he had forgotten. And they had been up since four, laying it. And it was the big hall. And it was all down the middle, one across another, and they had done the corners. And there were four hundred people in their best with their hands folded. And the trumpets went. And he came in at the end. And he looked at it. And he had never seen a floor that anybody had taken so much trouble with. And he stopped. And there was a silence. And he bent down, and it took some time because of the crown, and he undid his shoes. And he went round the edge. He went all the way round the edge on his toes, with a shoe in each hand. And he said excuse me to a duchess. And they did not know where to look. And there was a kitchen boy holding a door, and he had cut every bit of it. He had been in the water up to his neck. And he said, sir. He said, you have got to tread on it. He said, that is what it is for. And the king looked at him. And he put one foot out, in a sock. And it smelled of oranges. And he laughed out loud. And he held out his hand to the duchess. And they danced till the whole place smelled like Christmas. Fly in low over the floor, round the core among the swords, and tread on it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d5732cdc6447e1b948a447baa78a2ea4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ff5dc20cf47e827bbc901006fa546d7c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 27f99cf04c40176c6001f0705f5c8156, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 7400
+    FrenzyExit: 6800
+    RestlessEnterVolume: 29963200
+    RestlessExitVolume: 29960000
+    FrenzyEnterVolume: 30010600
+    FrenzyExitVolume: 30001000

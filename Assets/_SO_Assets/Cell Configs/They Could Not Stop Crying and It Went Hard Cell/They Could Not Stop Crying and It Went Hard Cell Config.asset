@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Could Not Stop Crying and It Went Hard Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Could Not Stop Crying and It Went Hard
+  Description: Their brother had borrowed the car, and it was the sun. And he was only a lad, and he could not hold the horses. And it went too high and everybody was cold, and it went too low and it set fire to a mountain. So they had to stop him. And he fell out of the sky, and his hair was on fire, and he went in a river. And it was a long way from home. And his sisters came, and they stood on the bank, and they cried. And it was four months, and they did not go in. And one of them said, my feet have gone funny. And she looked, and they were roots. And another one went to help her, and she could not lift her foot up. And another one put her hand in her hair, and it was all leaves. And their mum came, and she tried to pull the bark off, and they said, ow, mum, that is us. And it went up over their mouths. And they were trees. And they still cried. And it came out through the bark, and it was gold, and it ran down, and the sun made it go hard. And it dropped in the river, and it floats. And ladies wear it. And sometimes there is a fly in it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d5732cdc6447e1b948a447baa78a2ea4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 25d3c8e7c2c596bbd983f68fa00a75fd, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 904e11b4eddf523906362c864caedfe9, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5cef6c0b0d5eac016e95dbdd66b43ad6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 445683a78c2d07575d3f6dd8d6179208, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 11400
+    FrenzyExit: 10800
+    RestlessEnterVolume: 21491200
+    RestlessExitVolume: 21488000
+    FrenzyEnterVolume: 21537600
+    FrenzyExitVolume: 21528000

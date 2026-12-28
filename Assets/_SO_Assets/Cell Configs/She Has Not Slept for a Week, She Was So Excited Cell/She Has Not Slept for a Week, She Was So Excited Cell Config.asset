@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Not Slept for a Week, She Was So Excited Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Not Slept for a Week, She Was So Excited
+  Description: Somebody had stolen his hammer, and it was a giant, and he said, you can have it back if I can marry the pretty one. And she said no. She said it so hard that her necklace broke. So they thought, well, somebody has got to go. And they put a dress on him. And he had got a big red beard so they put a veil on him, and they put the keys on his belt and they did his hair. And he said, everybody is going to laugh at me. And at the party he ate a whole ox. And eight salmon. And he ate all of the things that were for the ladies, and he drank three barrels. And the giant said, I have never seen a bride with such a big bite. And his friend was dressed up too, and he said, she has not eaten for a week, because she was so excited. And then the giant peeped under the veil, and he jumped backwards. And he said, why are her eyes so red. And his friend said, she has not slept. And then they got the hammer out, and they put it on her knee. That was silly.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 59d0a6fffa80b3ef40d5a6216544df78, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c8d1f944e57f797995a71959cfbfacb3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: 58187383adc28a0089b20e2cbd304838, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 36e6be70306bcfcabf4b409857a6346f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ae74c405a08936e6307b4259b6581387, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 48845200
+    RestlessExitVolume: 48842000
+    FrenzyEnterVolume: 48891600
+    FrenzyExitVolume: 48882000

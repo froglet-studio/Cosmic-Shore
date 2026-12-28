@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Asked the Cow Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Asked the Cow
+  Description: It is the moon, and there is a cow going over it. She has got all four of her legs out. And she is not surprised at all, she is only chewing. And there is a cat, and he has got a fiddle, and it was him who started it. He played it faster. And there is a little dog, and he is laughing so much that he has had to sit down. And I asked my dad how high it is, and he said, it is a quarter of a million miles. And you would have to go at seven miles in one second. And I said, she had a run up. And he said, but there is not any air. And I said, she was holding her breath. And do you know what? If you were standing on the moon, and you were a cow, you could jump over a house. You could! Because it does not hold on to you so hard. It is only getting there. And they did send some people, and they went round the back of it, and it is the same thing as a jump. It is just a jump where you miss. And the dish has gone off with the spoon. That is them, down there, they have got a little suitcase. Everybody was looking at the cow. That is why they did it then.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3ab50f031ef207e18d5064f1e45dbd09, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ee751d58783213c29e78ff726bc43709, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 83d84e5dfdb036916f30241dac7521b8, type: 3}
+  Sky: {fileID: 2100000, guid: a125c94f2d20ef378e70f051a21fae70, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f23b1c35c0ac99dba7663dabcb53a0c1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 55405d62049162377cabc4adb89da7ab, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 27720200
+    RestlessExitVolume: 27717000
+    FrenzyEnterVolume: 27767600
+    FrenzyExitVolume: 27758000

@@ -16,7 +16,7 @@ KEY = "pelican"
 SEED = 331
 NAME = "A Good Mouthful"
 DESCRIPTION = "A pelican has the core in its pouch. Fly in under the great bill, run round between the core and the stretched skin, and get out over the edge with the last of the water."
-PARTS = {"nucleus": "Gyroid", "membrane": "Shoal", "cytoplasm": ("Gull", "streams"), "sky": "Currents"}
+PARTS = {"nucleus": "Lookingatyou", "membrane": "Shoal", "cytoplasm": ("Gull", "streams"), "sky": "Hehasgotone"}
 ORIGIN = {
     "maker": "a living pelican, whose mouth holds more than the rest of it does",
     "today": "whoever reaches the core has it",
@@ -229,7 +229,7 @@ SHOTS = {
 }
 FLORA = [
     {"species": "Marram", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
-    {"species": "GiantKelp", "element": "Charge", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.3},
+    {"species": "GiantKelp", "element": "Charge", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 1.0},
     {"species": "SeaLily", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "Elkhorn", "element": "Space", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
 ]

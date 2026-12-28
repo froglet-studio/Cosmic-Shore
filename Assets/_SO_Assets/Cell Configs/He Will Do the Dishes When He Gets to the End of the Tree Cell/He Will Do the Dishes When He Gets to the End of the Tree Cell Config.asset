@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Will Do the Dishes When He Gets to the End of the Tree Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Will Do the Dishes When He Gets to the End of the Tree
+  Description: He sat down with it after his dinner. It was a nice straight bit of lime. And he had a knife that his father had. And she said, it is you tonight. And he said, I will only finish this link. And you can not leave a link. And of course the one link is through the next one. And there were chips up to his knees, and the dog was in them. And the children came in to say good night. And then they came in to say that they were getting married. And it went across the kitchen and down the steps by that time, and it was round the church. And somebody asked him what it was for. And he said, for. And there was a ship in some trouble, and it held. And there was a year when the bridge was out. And he was very nearly at the bark. And he did the last cut, and he blew on it. And it moved. The whole lot of it moved, all the way along, and it had never been in more than one piece. And it made a noise like a wooden sort of rain. And he shut the knife. And he went in. And she was sitting there, and there were the dishes. And she said, I have left them to soak. Fly in through one link and out through the next, all the way round to the log.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2464eb95fe7dff93aab64db9335539ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b6227e65b921cd5a258fd3f35c9f8664, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0a43d34b1f96bece98827d62294b72f4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 7500
+    FrenzyExit: 6900
+    RestlessEnterVolume: 20089200
+    RestlessExitVolume: 20086000
+    FrenzyEnterVolume: 20136600
+    FrenzyExitVolume: 20127000

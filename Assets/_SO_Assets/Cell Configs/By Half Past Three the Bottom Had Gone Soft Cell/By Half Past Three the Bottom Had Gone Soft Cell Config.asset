@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: By Half Past Three the Bottom Had Gone Soft Cell Config
+  m_EditorClassIdentifier:
+  CellName: By Half Past Three the Bottom Had Gone Soft
+  Description: He was a waterman and a poet, and he would do anything for a bet. He had made a boat out of brown paper. For oars he had two canes, with a dried fish tied on the end of each one with string. He asked a friend who sold wine to come with him, and the friend said yes, and nobody has ever found out why. There were thousands of people on the banks. They were not in it for half an hour before the bottom of the boat went to pulp and fell out. But he had thought about that. He had got eight bladders from a butcher and blown them up and tied them on, four down each side, and that was what they were sitting on now, up to their middles, with the paper hanging round them like a wet skirt. They rowed all Saturday night, and all Sunday, and on Monday morning they got to Queenborough, which is forty miles. The mayor gave them a very good dinner. While they were having it, the people of the town pulled what was left of the boat to pieces, and put the bits in their hats. The core is the rest of the brown paper, in a ball, with the string round it. He had bought too much.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5c650e50e6b35d23314d8bebe0da1921, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 92cb54d42d2171fdcf5c6cdb2bd8ef9d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 89fedabd079aa7025dd938f9f9c22329, type: 3}
+  Sky: {fileID: 2100000, guid: 514243553627e077ae11247796786a54, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0f6f5515d446e0dc412eecda48486dfc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a4aadc5397a69873398f06a9b16b4a93, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 19400
+    FrenzyExit: 18800
+    RestlessEnterVolume: 48001200
+    RestlessExitVolume: 47998000
+    FrenzyEnterVolume: 48055600
+    FrenzyExitVolume: 48046000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Pig Was Paid a Shilling Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Pig Was Paid a Shilling
+  Description: It is a boat and it is green. And there is an owl in it, and there is a cat, and they have been to sea for a year and a day. And he is looking up at the stars, and he has got a small guitar, and he is telling her that she is beautiful. And she is steering. Somebody has to. And they have only brought honey, and some money, and the money is wrapped up in more money. And she says that they ought to get married. It was her who said it! And they have not got a ring. So they go to where the trees are all funny, and there is a pig in a wood, and he has got a ring in his nose. And he sells it. It was on the end of him, and he sold it for a shilling, and he did not even mind. And then there is a turkey who does it. And they had mince for tea. And I asked, what sort of a spoon is that? And nobody knows! He made it up. The man who did it made up the word, and now it is in the dictionary, and you can buy one. And he was a very sad man, my dad says. He had fits, and he never told anybody, and nobody ever married him. And he had a cat, and it had half a tail. And he put them in the boat, and he gave them all of it, and the moon as well.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 019803b1f6a9b8bd1822db4b81f5a7ab, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4d8bb6e796e176f1fd47c0f41ba6d806, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 017837c41e1bab2610ed07ef669a3144, type: 3}
+  Sky: {fileID: 2100000, guid: f97be16be7d998e0f7a6922433678ed4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6cf6376c18b153b4843397954586127c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e8891f178827cddffe354abfb8143fae, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 8400
+    FrenzyExit: 7800
+    RestlessEnterVolume: 37801200
+    RestlessExitVolume: 37798000
+    FrenzyEnterVolume: 37848600
+    FrenzyExitVolume: 37839000

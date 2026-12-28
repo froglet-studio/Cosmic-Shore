@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only When You Do His Feet Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only When You Do His Feet
+  Description: The core is the left one. They have done the right one, and it went very well, they only lost the curtains. Ignatius is ever so good about it. He does his own neck, he likes his back done, and he will put his head in the pond if you ask him. But you can not do a dragon's feet. He has tried. He has tried to think of something sad. He holds on to the wall and he shuts his eyes, and he says, I am ready, and Hetty puts the brush on it, and she has not even moved it yet, and it starts. It starts as a sort of a squeak. And then he laughs, and when he laughs it all comes out of the front, and there goes another ledge. So there are buckets. There are well over a hundred of them, all the way up, and most of them have got water in. The ones that are on fire have been used. And Undine has got a saucepan on her head, and she runs. She has been up and down since nine, and she has never spilt a drop until she gets there. And Hetty has said that they could leave this one until next year. And he has gone ever so quiet. And then he put it a little bit nearer. He said, well, you have started now.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 143cff35a7affae17b44ceed9cc9561d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b2e464696472f36453bbb2b0cc8bd6f8, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dce9d404f341871d5bc3e1f02c9cedb0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fb25711e01d830e00fb3e78c9e836df3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 22600
+    FrenzyExit: 22000
+    RestlessEnterVolume: 176840200
+    RestlessExitVolume: 176837000
+    FrenzyEnterVolume: 176895600
+    FrenzyExitVolume: 176886000

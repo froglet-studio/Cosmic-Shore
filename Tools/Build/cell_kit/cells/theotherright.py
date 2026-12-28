@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -327,6 +328,7 @@ def build(w):
     waving(w)
     tarmac(w)
     core(w)
+    air.fill(w, "car", "road", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="boot")
     land.first(w, "man", "flag", "box", "sign", "gantry", "bus", "car", "wheel", "post", "roof", "house", "road", "grass", "core")
     room.open_starts(w)
 
@@ -359,7 +361,7 @@ SHOTS = {
     "lane": look(L(0.62, 0.60, 120), L(1.25, 0.60, 20), 104, W.unit(L(0.9, 0.6))),
     "far": look(-S * 860 + F * 480 + UP * 400, UP * 200, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ripples", "cytoplasm": ("Grain", "layers"), "sky": "Dawn"}
+PARTS = {"nucleus": "Signposts", "membrane": "Signals", "cytoplasm": ("Commuters", "layers"), "sky": "Holdeverything"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

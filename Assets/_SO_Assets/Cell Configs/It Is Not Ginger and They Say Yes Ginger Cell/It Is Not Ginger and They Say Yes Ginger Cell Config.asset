@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not Ginger and They Say Yes Ginger Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not Ginger and They Say Yes Ginger
+  Description: It is a very old family. They were in the soup of a king. They have got pink ends, and they have got rings, and if you cut one it smells like a pine wood with somebody playing a piano in it. And it was in a shop. And it was on a shelf, in a basket. And the man came along with his pen, and he wrote, ginger. And it coughed. And he looked round. And it said, I think that you will find. And he crossed it out. And he thought about it for a while, with his tongue in the corner. And he wrote, posh ginger. And it went a bit pink at the other end too. And there was a real ginger in the next basket, and he was a nice chap, he was ever so sorry about it. He said that people had called him a potato. And there was a lady came in, and she was very small, and she had a stick. And she did not look at the labels. She put her nose down. And she shut her eyes, and she said its name. She said all of it. And it has gone home with her, and it is in the soup, and it is up to its neck. Fly round on its back, from ring to ring, and get the name right.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 33510155ff2ebb8ac5e189588cc6e407, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 16d7a1e55f152f2a5207abc1a453daa7, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5059bdc2bb75615f3de121c5c4201139, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 38a5621301e50edab3e130e21bb31ca9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 19198200
+    RestlessExitVolume: 19195000
+    FrenzyEnterVolume: 19246600
+    FrenzyExitVolume: 19237000

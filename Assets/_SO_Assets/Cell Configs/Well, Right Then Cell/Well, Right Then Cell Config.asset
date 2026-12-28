@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Well, Right Then Cell Config
+  m_EditorClassIdentifier:
+  CellName: Well, Right Then
+  Description: The core is the door knob. He has had his hand on it for two hours and ten minutes. They have all said well. They have said right then, and they have said that they really must, and somebody has slapped both of his knees, and he was standing up. They have got their coats on. It is very hot. Every time that the door opens about an inch, somebody says oh, before I forget, and it is about a boiler. They have done the holidays. They have done which way to go home, and that it is no good going by the bridge. The hosts are both still smiling, but it has stopped going up to the eyes. There is a lady at the back who has quietly taken hers off again, and gone back in, and she is having some of the trifle. In the end it is the cat who goes. He just goes. They all watch him, and they think how do you do it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4a17f5c204e17568157b25f3b27f2917, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 74e25ae882c4f4ff7753180b921c33a8, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 997d4c841fdc3cf0a291d282ea33a7b1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b4842d7c4c3b37a80b2fdcc2a767cc65, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 22000
+    FrenzyExit: 21400
+    RestlessEnterVolume: 105304200
+    RestlessExitVolume: 105301000
+    FrenzyEnterVolume: 105360600
+    FrenzyExitVolume: 105351000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Got As Far as the Ah Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Got As Far as the Ah
+  Description: The core is Ugmund. He is a troll, and at four minutes past five this morning he was going to sneeze. He had got his eyes shut. He had got as far as the ah. And the sun came up. It does that to them. They go to stone, just where they are, and they stay like it until it is dark, and then they carry on from where they had got to. So everybody knows what is going to happen, and they know when. It is at nineteen minutes to nine. It was in the paper. There has not been one of his since 1840, and that was the chapel. They have got the washing in. They have tied down the hens. They have all been in here with their umbrellas up since about three o'clock, and there have been sandwiches. And there is a very small girl, and she has brought him a hanky. It is four sheets, her mother sewed them. She has stood there at the front with it since dinner time, holding it up, and nobody has liked to say anything. And it gets to be half past eight. And the last bit of the sun goes up his chin, and over his nose, and it goes off the top of his hair. And you could hear a pin. And he says, ah. And his whole face goes up. And he stops. And he opens one eye, and then the other one, and he looks round at all of them. And he says, do you know, it has gone.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5407cc506c6041474f24716fe98463d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fe09a3963bd4aeb72bf9e8469bab18f9, type: 3}
+  Sky: {fileID: 2100000, guid: 22b8efd3b60878560ab27e0231724133, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ab7410b126ebfc5544d56733807fda57, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3e2ffdf3b38e43f2f31d715516cc72b9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 20600
+    FrenzyExit: 20000
+    RestlessEnterVolume: 202519200
+    RestlessExitVolume: 202516000
+    FrenzyEnterVolume: 202572600
+    FrenzyExitVolume: 202563000

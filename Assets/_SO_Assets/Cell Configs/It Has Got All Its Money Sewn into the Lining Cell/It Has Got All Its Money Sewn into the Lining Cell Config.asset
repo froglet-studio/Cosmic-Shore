@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Got All Its Money Sewn into the Lining Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Got All Its Money Sewn into the Lining
+  Description: It does not touch the ground. It has never been on it. It lives up on the bough, in a bit of moss, with the squirrels going through. And it looks like it has got nothing. It has got the one coat, it is green, it has been out in all weathers. And there was a dry year, and it curled up, it went brown, it was like a dead hand. And the oak said, I am so sorry, I thought that you had something put by. And it did not say anything. And it rained on the Tuesday, and it uncurled, and it was as green as a frog. It was that evening that the oak saw it. There was a bit of a wind, and the coat blew open. And there was gold all down the inside. It was in two rows, it was very neat, there was hundreds of it. And the oak looked the other way. It is a gentleman. And it said, it is getting up a bit. And the fern did its coat up. It said, it is, is it not. Fly along the bough, in and out of the green, and turn over on your back to see the money.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 997b58bdc5cf049d2b472c761603d08c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9031931a8369ab12f8849f967a598b0e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 7300
+    FrenzyExit: 6700
+    RestlessEnterVolume: 15492200
+    RestlessExitVolume: 15489000
+    FrenzyEnterVolume: 15539600
+    FrenzyExitVolume: 15530000

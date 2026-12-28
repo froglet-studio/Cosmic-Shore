@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Getting Heavy Anyway Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Getting Heavy Anyway
+  Description: He had worked for seven years, and they gave him a lump of gold and it was as big as his head. And he put it in a hanky, and he set off home to see his mum. And it hurt his shoulder. And there was a man on a horse, and he said, you are lucky, you are sitting down. And the man said, I will swap you. And so he had a horse, and he said giddy up, and it did, and he was in a ditch. And there was a man with a cow, and he thought, milk. And he swapped. And it was hot, and he had a go at milking it and it was a hundred, and it kicked him in the head. And there was a man with a pig. And he thought, sausages. And then somebody said, that pig has been pinched, they are looking for it, I will take it off you, you can have this goose. And he said, you are so kind. And there was a man who sharpened scissors, and he was singing. And he said, if you want to be like me then all that you need is a stone, and I have got a spare one, and there is only a bit of it broken. And so he had a stone. It was two stones. And they were so heavy. And he got to a well and he leant over for a drink, and he just nudged them. And they went plop. And he jumped up, and he cried, he was that happy. And he said, there is nobody under the sun as lucky as I am. And he ran all of the way.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 435fee683185892a3591d2f12cfc88b3, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e8f2706cc7440103fa280515248de50d, type: 3}
+  Sky: {fileID: 2100000, guid: c476947d9f6a02603b8cb26a3843845e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 10a6d51d2a3c7fd14d18c727e9d640fe, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4702bc6d24f88e68a2eabebdfc75fda2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 32896200
+    RestlessExitVolume: 32893000
+    FrenzyEnterVolume: 32942600
+    FrenzyExitVolume: 32933000

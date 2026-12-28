@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Had to Swallow the Stone Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Had to Swallow the Stone
+  Description: There was a time when an avocado was nearly all stone, with a bit of green on it, and the tree had a plan. Somebody very large would come and eat the whole thing, in one, and walk about for a day, and then leave the stone a long way off with a good deal of manure. It was as big as an elephant and it stood up on its back legs and its tail and pulled the branch down. It went ten thousand years ago. Nobody told the tree. It goes on making them, every year, with a stone in the middle that is far too big for anybody, and it drops them on the ground, and it waits.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9af717f84c84dddcbe82bddee6d43682, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 33510155ff2ebb8ac5e189588cc6e407, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 697105c843f71e338c000083bb00d30f, type: 3}
+  Sky: {fileID: 2100000, guid: a9aa136b44a0a398858fba5201b4ba3f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 41381636fda01eb4f2beb26d48308679, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e9b0ea83c83177323f8cf72cfd79be12, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 19400
+    FrenzyExit: 18800
+    RestlessEnterVolume: 30130200
+    RestlessExitVolume: 30127000
+    FrenzyEnterVolume: 30181600
+    FrenzyExitVolume: 30172000

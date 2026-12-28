@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have to Wiggle It Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have to Wiggle It
+  Description: It was a wedding, and it was not a very happy one. And the door opened, and nobody had opened it, and there was an old man. He had bare feet and a big hat, and one eye. And he did not say hello to anybody. He walked up to the tree, there was a tree, they had built the house round it, and he got out a sword, and he put it in. He put it right in, like you would put a candle in a cake. And he said, whoever can get it out can have it. And he went out again, and somebody went to look, and there was not anyone. So they had a go. They had all had a drink. The biggest one went first, and he went a funny colour. And there was one who had read about it. And there was one who said that it was stuck, and they all said yes, thank you. And they have been at it since about ten o'clock. And there is one at the back who has not said anything. He has not got a sword. He had one, but his is broken. He is only going to put his hand on it, to be polite, and it will come out as if it was in butter, and it will be the worst thing that ever happened to him. Fly over the line, and under the boughs, and round the light, and just try it, you never know.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 07b9e4f1933a515c65be6138c66c72b7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: f51e3be0748f02f6085d44e55ce1e810, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 457097988f68aaf8fcbf6d9dfb396f9f, type: 3}
+  Sky: {fileID: 2100000, guid: 861f5f53c43aae54e12f452b19020cfa, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d0d47a8821f3c83d19263253802c64e9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a319c36bf5cc4dd748a5c7022f08cb19, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 15695200
+    RestlessExitVolume: 15692000
+    FrenzyEnterVolume: 15742600
+    FrenzyExitVolume: 15733000

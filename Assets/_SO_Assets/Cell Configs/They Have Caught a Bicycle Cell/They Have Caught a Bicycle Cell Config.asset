@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Caught a Bicycle Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Caught a Bicycle
+  Description: There was not much about. There were nine haddock, and a boot, and somebody's front door. Then they went over a hump and they got a bicycle, and it had somebody on it. The core is an octopus. He found it last spring. It took him a month to see what it was for. He has got two arms for the bars, and two for the pedals, and one for the bell, and that leaves three to wave with. He has been to the wreck and back. He has been round the rock with a crab on the back. He was going really quite fast when the net came down over him, and he has not noticed. He is still going. He thinks that it is hills. The haddock have all moved up to give him room. Up there on the boat there is a man looking at a rope, and he has just said to the other man, does it feel to you like it is pedalling?
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c0217d859f0cdbd0c416a75f357129b8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1829c0a4e7f5d1f2a89fc2b581776d41, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e424a9a131562ea101281012f4e17eed, type: 3}
+  Sky: {fileID: 2100000, guid: a47dbfe1e54dee3555fef923bf911802, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d174ad7bbd652c9ab107e235907f70cb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2b8e9d2f9715a8a33e7f49ca3a87e045, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 17900
+    FrenzyExit: 17300
+    RestlessEnterVolume: 37900200
+    RestlessExitVolume: 37897000
+    FrenzyEnterVolume: 37953600
+    FrenzyExitVolume: 37944000

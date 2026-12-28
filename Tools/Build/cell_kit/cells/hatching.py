@@ -16,7 +16,7 @@ KEY = "hatching"
 SEED = 193
 NAME = "Hatching"
 DESCRIPTION = "A crocodile is coming out of its egg, still wound round the core. Drop in through the broken shell, follow the coil of its tail inside, and leave by the crack."
-PARTS = {"nucleus": "Nautilus", "membrane": "Pawprints", "cytoplasm": ("Feather", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Worldturtle", "membrane": "Rainforest", "cytoplasm": ("Nesting", "even"), "sky": "Tyrants"}
 ORIGIN = {
     "maker": "a living crocodile that buried her eggs round something warm, so they would hatch without her",
     "today": "a new creature simply appears, full made",
@@ -255,7 +255,7 @@ FLORA = [
     {"species": "Clover", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.4},
     {"species": "Haircap", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Horsetail", "element": "Time", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 0.4},
-    {"species": "VeilLantern", "element": "Time", "count": 6, "cap": 9, "sites": W.BASKET, "scale": 0.5},
+    {"species": "VeilLantern", "element": "Time", "count": 6, "cap": 9, "sites": W.BASKET, "scale": 0.6},
     {"species": "Radiolarian", "element": "Space", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (

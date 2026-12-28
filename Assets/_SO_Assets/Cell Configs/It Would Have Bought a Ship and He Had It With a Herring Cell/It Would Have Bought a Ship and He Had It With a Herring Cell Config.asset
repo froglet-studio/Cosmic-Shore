@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Would Have Bought a Ship and He Had It With a Herring Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Would Have Bought a Ship and He Had It With a Herring
+  Description: He had been on a boat for a very long time, and he had come to tell a man that his things were here. And the man was so pleased. And he said, have a herring. And so he had a herring. And there was an onion on the side, and it was on a bit of velvet, and he thought, that is a funny place for an onion. And he put it in his pocket. And he said, thank you very much, and he went and he sat on a rope. And then the man looked at the velvet. And it had been a tulip. And it was going to have stripes on it, and there were only two in the world. And you could have had a house for it, and it would be on the canal, and it would have a garden. And people sold them to each other in the pub, and nobody had even seen it, it was in the ground, and there was only a bit of paper. And there were people who had sold the horse. And they all ran down to the boats, and the man had not got his hat on, and his wife was running, and the lady who did the washing was running. And he was sat there in the sun, on his rope, and he had got to the last bit. And he said, it was not very strong. And they told him what it was. And he thought about it. And a week after that, somebody in the pub said, who will give me something for this one, and nobody put their hand up. And that was the end of it, and it was only a flower.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5c650e50e6b35d23314d8bebe0da1921, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b28c8efd6e8c4d23692bcce24e2d1352, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: dc01a80c76ec5de3c5c99a65eda9c5d8, type: 3}
+  Sky: {fileID: 2100000, guid: c2b794ecd472d7b847f2a40c71dcc8d4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f3629b7fc71c4a1ac92ec4b8d2bb1c89, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 33b108fcc5defd3b1f415dd88dad43ec, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 64697200
+    RestlessExitVolume: 64694000
+    FrenzyEnterVolume: 64744600
+    FrenzyExitVolume: 64735000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That One Is a Log Cell Config
+  m_EditorClassIdentifier:
+  CellName: That One Is a Log
+  Description: The core is the famous one. It was in all of the papers. It has got a long neck, and a small head, and it is a bit out of focus, and people have written books about it. And it is a very nice picture, but it is a log. Ossian has lived in that lake for eleven hundred years. He keeps the cuttings, there are two hundred of them, he has got them up on every wall. That one is a log. That one is a log as well. That is a line of ducks. That one is a man in a hat called Donald, who had dropped his sandwich. He has not minded. But he did think that there might be one. He has started to put himself about a bit. He comes up on a Sunday now, when there are people, and he does the neck, and he does all of the three humps, and he holds it. And they look at him, and they put the camera down, and they say, oh, it is only a log. So Morag has come over from the post office, she has known him since she was four. She has put a sheet up, and she has done his hair. She said, now do not smile, and he smiled. She has got it here. It has only just come up in the dish. It is perfectly sharp, and it is very like him. And he has had a long look at it. And he has asked her if she thinks that the log is better.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0842c4fc5e553b7af4140d8f5806e238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 644126f3e525f503003deee35ad4f32b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7c2376d16e762980cef53ea04e0d5c77, type: 3}
+  Sky: {fileID: 2100000, guid: 246189b5dc19eaaf27c2c61166e097b5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b988f5fea3d4a1c2de17a63a9c35e1d3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 09f374fb3ea045164476fb9cede8c783, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12100
+    RestlessExit: 11900
+    FrenzyEnter: 23100
+    FrenzyExit: 22500
+    RestlessEnterVolume: 151912200
+    RestlessExitVolume: 151909000
+    FrenzyEnterVolume: 151972600
+    FrenzyExitVolume: 151963000

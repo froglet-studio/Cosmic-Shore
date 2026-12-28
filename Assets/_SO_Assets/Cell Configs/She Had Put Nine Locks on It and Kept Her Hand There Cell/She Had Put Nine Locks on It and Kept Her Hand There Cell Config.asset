@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Put Nine Locks on It and Kept Her Hand There Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Put Nine Locks on It and Kept Her Hand There
+  Description: There was a man who played so well that the moon came down to listen, and it sat in a birch tree. And the sun came down as well, and it sat in a pine. And there was an old lady from up north, and she had got no teeth, and she did not like him. And she just picked them up. And she took them home, one under each arm. And she put them in a hill, and it was made of copper. And she put nine locks on it. And it went dark. And the cows did not know what to do. And everybody had got candles, and then they ran out of candles. And they sent somebody to ask her, and she said that she had not seen it. And there was light coming out from under the door. So he went to the blacksmith, and he said, make me a lot of keys, and a big fork. And she turned into a bird, and she went and sat on the blacksmith's window. And she said, what are you making. And he said, it is a collar, for an old lady, and it goes on a chain, and the other end goes on a hill. And she went home. And she said, I have just remembered where I put it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4f29d7a73c1b73266038fb4ec6c42743, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 0bc8c43fb4687e8dc269674b27e3715f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1bc6b72a563992bb7b34f5c3ce287cb1, type: 3}
+  Sky: {fileID: 2100000, guid: 033b00fa33c202254c71baf326e997d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b80c9293aeacb09bf367d4887371fb94, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 120a1e5b62bb48370a7356807c604d09, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 41174200
+    RestlessExitVolume: 41171000
+    FrenzyEnterVolume: 41221600
+    FrenzyExitVolume: 41212000

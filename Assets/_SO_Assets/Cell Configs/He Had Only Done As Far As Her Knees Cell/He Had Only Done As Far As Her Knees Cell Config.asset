@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Only Done As Far As Her Knees Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Only Done As Far As Her Knees
+  Description: He was good at statues and he was not good at people. So he made one. It was a lady, and it was out of a tooth, an elephant's one. And he did her head first and then he did down. And he started to say good morning to it. And he put a hat on it, and he got it some shells and a bird, and he put a cushion under its head in case. And everybody could see him through the window. And there was a day for wishing and you had to go up to the front, and he was too shy. He said, please could I have somebody like the statue. He did not say the statue. But she knew. And he went home and he touched its arm and it was warm. And it had gone in where his thumb was, like wax does. And she went red. And she opened her eyes and the first thing that she saw was him and the sky, both at once. And I said, but what did she think? Because it does not say. She did not even get a name, not for about two thousand years. She was a rock and then she was married. And my auntie makes them, she does heads, and she says that there is always a bit where you go out of the room and you come back in and somebody is there. And she says that you have to say sorry to it then, for the nose.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0f9e5bb1cf51a45d6f30ab615a5a3817, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 32aac2ce351020e1739d8c22959041ce, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: c723a4910bbf38c01f15a9c44bafbf92, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cf678c3327bc2fabca849f9d6c342512, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c0e19b542641bf5bb687f7e0fde376dd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 29001200
+    RestlessExitVolume: 28998000
+    FrenzyEnterVolume: 29047600
+    FrenzyExitVolume: 29038000

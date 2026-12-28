@@ -247,7 +247,7 @@ SHOTS = {
     "ghost": eye(X * 200 + Z * 940 + UP * 60, at(-0.22, 2.55) * 830, UP, 94),
     "back": eye(X * 620 + Z * 40 + UP * 330, X * 160 - Z * 900 - UP * 200, UP, 112),
 }
-PARTS = {"nucleus": "Bud", "membrane": "Kelp", "cytoplasm": ("Petal", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Bud", "membrane": "Kelp", "cytoplasm": ("Volley", "streams"), "sky": "Icecave"}
 FLORA = [
     {"species": "Reed", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.8},
     {"species": "WaterHyacinth", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},

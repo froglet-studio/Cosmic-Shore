@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Never Once Come Out Straight and He Has a Level Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Never Once Come Out Straight and He Has a Level
+  Description: He could not pass one. He had been like it since he was a boy. He had put right the pictures in the bank, and he had put right a church. And he had stopped on the road, with a queue behind him, because of a gate. And he saw it. And he said, oh no. And he got out his ladder. And he held up the level, and the bubble went to one end and stayed there. And he said, hold still. And the leaf held still. And he took a bit off the long side. And he got down, and he looked at it with one eye. And he went up again. And he took a bit off the other side. And it was getting on for evening. And his wife had come to find him. And she was a person who had got one shoulder higher than the other, and she always had. And he had never said a word about it. He had never noticed. And she stood there underneath with his tea in a flask. And she said, it is lovely, that. And he was about to tell her. And the wind blew, and the whole tree went over the one way, there were forty thousand of them, and there was not one of them straight. And she had put her head on one side. And so he did. And it was. Fly up along the middle, out along a vein to the teeth, and round the core, and lean a bit.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90ebb8a17b90206c4c488446c6d6d8ff, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d3e12d1bcb394ec1620946e2bff0f157, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f763495aab6d5baac10ce444c2be284d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2600
+    RestlessExit: 2400
+    FrenzyEnter: 7200
+    FrenzyExit: 6600
+    RestlessEnterVolume: 22486200
+    RestlessExitVolume: 22483000
+    FrenzyEnterVolume: 22532600
+    FrenzyExitVolume: 22523000

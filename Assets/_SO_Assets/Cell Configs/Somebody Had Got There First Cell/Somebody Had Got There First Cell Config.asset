@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Had Got There First Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Had Got There First
+  Description: The core is the toffee. It is only spoken of. There are eleven of them, and they are ants, and Captain Rudge has got a beard. They came in at the seam on the Sunday with ropes. It is black dark in here and it is all brown, and it goes up on both sides, and it is as smooth as glass, and they have lost a boot. They have been living on the wall. Every night he writes it down. We went on. There is nobody who has ever been this far. On the sixth day there was a wind, it was somebody in the room, and it all went over sideways. Young Perkins cried, and they let him hold the flag. And on the ninth day it was Perkins who saw it. It was enormous. It was wrapped in gold. They got hold of each other's arms and they walked the last bit all in a row. And they stopped. There was a flag in it. Nobody said anything. The Captain took off his hat. It was a good flag, it had been put in straight. There was a note on it, under a stone. And he got out his lamp, and he read it twice. It said, well done, it is not at all easy, is it, and there is some tea in the tin. And it was his own writing. They had come round the other side of it on the Tuesday.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 47551c9463cf5465018740cb01f08b7c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: bf08c19f57fa4bec76285b0020b68034, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b49af0678d44ad3e6752f1fec564ac81, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 78ff29c7936944658abef28720144faf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 163713200
+    RestlessExitVolume: 163710000
+    FrenzyEnterVolume: 163764600
+    FrenzyExitVolume: 163755000

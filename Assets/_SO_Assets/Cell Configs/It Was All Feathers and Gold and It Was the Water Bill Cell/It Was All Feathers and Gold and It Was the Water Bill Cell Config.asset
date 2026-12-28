@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was All Feathers and Gold and It Was the Water Bill Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was All Feathers and Gold and It Was the Water Bill
+  Description: It is a very big brush, and it is all gold, and it has got peacock feathers in it and ribbons and jewels, and there is a stag's head, and they are carrying it down a hill. And it was a town and it was right on the top, and it was ever so pretty, and there was not any water. And all the water was at the bottom, and it belonged to somebody else. And so every year they had to go and say thank you. And the mayor went, and he had got a posy on a string, and everybody danced behind him, two and two, for a mile, hand in hand. And they gave the other man a pair of gloves, and some beer, and three dozen loaves, and a calf's head, and he had to have the money inside the gloves. And then he gave them the brush back, because it was only to look at. And if they forgot, they got no water, not a drop. And then one lord spent all the money on it and the mayor could not pay for the feathers. And it stopped. And it is in the museum.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99f77f1b25fb7727ec00dea93cebeb48, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6dd88f83d2042f6ad821cbbf1dbd8c5b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8153fd1aee93c2dd09bec4407e534448, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6400
+    RestlessExit: 6200
+    FrenzyEnter: 11600
+    FrenzyExit: 11000
+    RestlessEnterVolume: 30567200
+    RestlessExitVolume: 30564000
+    FrenzyEnterVolume: 30613600
+    FrenzyExitVolume: 30604000

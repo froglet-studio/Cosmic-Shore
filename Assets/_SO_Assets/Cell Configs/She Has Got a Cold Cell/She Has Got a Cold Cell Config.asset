@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Got a Cold Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Got a Cold
+  Description: They found her under the wood pile, and she is about the size of a pig. The core is the fire. There was not going to be one. The matches had been in Dennis's sock and Dennis had been in the river. And then she sneezed. So now they have got her sitting on a box with a blanket round her and her feet in a bowl of hot water, and somebody has given her a spoon of honey. It comes about every four minutes. First her nose goes up, and then her eyes shut, and then there is a very long wait, and everybody holds out a stick. They have got it down to a drill. Two of them stand behind her with a handkerchief, which is a table cloth. Mr Fairweather has got a badge in fire lighting, and he has got a badge in first aid, and he cannot find the page. She is feeling a lot better, as a matter of fact. She has been better since tea time. She has just never been asked to stay before.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f868ca542224382dbce8c5b0e3220931, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ebdf954bff477d8ed612365dc3f423d1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fe09a3963bd4aeb72bf9e8469bab18f9, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 11f54877f54ae62acf7928eea7357620, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a582a637b77065aa614c2e96703564bf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 22400
+    FrenzyExit: 21800
+    RestlessEnterVolume: 85913200
+    RestlessExitVolume: 85910000
+    FrenzyEnterVolume: 85965600
+    FrenzyExitVolume: 85956000

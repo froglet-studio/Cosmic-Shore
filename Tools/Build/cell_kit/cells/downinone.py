@@ -222,12 +222,12 @@ SHOTS = {
     "neck": eye(PITS[0][0] * 640 + FRONT * 560, PITS[0][0] * 860, 96),
     "apart": eye(W.unit([-0.25, -0.75, 0.95]) * 1080, W.unit([-0.80, -0.70, 0.45]) * 800, 96),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Contours", "cytoplasm": ("Spore", "even"), "sky": "Well"}
+PARTS = {"nucleus": "Somebodysin", "membrane": "Birdcages", "cytoplasm": ("Tenfold", "even"), "sky": "Whichnumber"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "JugVine", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.3},
     {"species": "Sundew", "element": "Space", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.35},
-    {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.35},
+    {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.6},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Tripos", "Charge"), ("Pelican", "Mass"), ("Pike", "Space"), ("Mote", "Time"))]

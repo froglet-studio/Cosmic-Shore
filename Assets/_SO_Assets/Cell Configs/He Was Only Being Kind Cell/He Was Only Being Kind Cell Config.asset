@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Only Being Kind Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Only Being Kind
+  Description: He was the richest person that there has ever been. And he went on a trip, and it was across the whole desert, and he took sixty thousand people. And there were a hundred camels, and every one had got a big bag of gold, and there were five hundred people in the front and each one had got a gold stick. And if it was a Friday and there was not a church, then he built one, and then they went on. And when he got to the big city he gave it to everybody. He gave some to the man at the gate, and he gave some to the lady with the oranges, and he just kept on. And then everybody had got gold. And so it was not special. And a loaf of bread was hundreds. And it was like that for twelve years, and he did not mean it. And on the way home he had to borrow some. And somebody drew a map, and all of the bottom of it is just sand, and he is sat there in the middle with a crown on, holding a big gold ball, and he is looking at it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 679cd0c02455a89d1edc883c2a17fcf1, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2dfe75dc2e2fe77b50fc96232adba91f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fcaec8110a9b28062e28e0794de7bc22, type: 3}
+  Sky: {fileID: 2100000, guid: 22b8efd3b60878560ab27e0231724133, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dbb6594035dda2ab5c1283e67d47e6ed, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c8c4d2bf79a22869872f67d6a568d4f0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 15100
+    FrenzyExit: 14500
+    RestlessEnterVolume: 34911200
+    RestlessExitVolume: 34908000
+    FrenzyEnterVolume: 34957600
+    FrenzyExitVolume: 34948000

@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -367,6 +368,7 @@ def build(w):
     stacks(w)
     yard(w)
     core(w)
+    air.fill(w, "car", "road", (W.TEAMS[1], W.TEAMS[0], W.TEAMS[2]), SHOTS, SEED, second="bucket")
     land.first(w, "people", "caught", "dog", "magnet", "claw", "rope", "cube", "ram", "belt", "press", "jib", "strut", "crane", "cab", "weight", "gate", "roof", "house", "stack", "yard", "core")
     room.open_starts(w)
 
@@ -399,7 +401,7 @@ SHOTS = {
     "claw": look(CLAW * 800 - X * 330, CLAW * 680, 104, CLAW),
     "far": look(-MAIN * 330 + Y * 950, MAIN * 80, 106, MAIN),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Girders", "cytoplasm": ("Splinter", "clumps"), "sky": "Smoke"}
+PARTS = {"nucleus": "Anchors", "membrane": "Crewoftwelve", "cytoplasm": ("Repairs", "clumps"), "sky": "Pumpjacks"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Hands Up Who Was Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: Hands Up Who Was Here
+  Description: You put your hand flat on the wall, and you must keep it still. And somebody else has got a mouthful of red mud and a bone with a hole down it, and they blow. And then you take your hand away. And there it is. It is not your hand, it is where your hand was not coloured in. There are hundreds of them, all over the top of each other, and they are nine thousand years old. They are nearly all of them left hands. So that is because they were holding the bone in the other one. And they are not very big. Some of it was children, and somebody has had to be picked up for that one, look where it is. There is one with six fingers. There are some llamas as well, but anybody can do a llama. Nobody knows what it is for. They have written a lot of books. But if you go in there with a school, and you say nothing at all, then every one of them does the same thing. They go up to it and they hold up their hand. And you have to say to them, do not touch it. And they are not going to touch it. They are only saying it back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6d13b6d4b211be749de1ad75a66c334f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f1c66cf4c02331073e524f9b54f2878, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2cf342f3769ccfaef1da2b3ae6b9e920, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3e306166093d5effaf6a2e9c187563a8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 14000
+    FrenzyExit: 13400
+    RestlessEnterVolume: 95127200
+    RestlessExitVolume: 95124000
+    FrenzyEnterVolume: 95174600
+    FrenzyExitVolume: 95165000

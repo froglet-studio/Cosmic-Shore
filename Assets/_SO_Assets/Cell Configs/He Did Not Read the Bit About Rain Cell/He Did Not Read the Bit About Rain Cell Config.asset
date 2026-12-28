@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did Not Read the Bit About Rain Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did Not Read the Bit About Rain
+  Description: He only stopped to ask the way. The core is Sir Percival, and he had just put up his hand to point, and then it came on to rain. It was in the instructions. It was on page four, under Care of Your Armour, and he had meant to look at it. That was in the spring of last year. He cannot move at all, apart from his eyes. The village was very nice about it. For the first week somebody brought him soup. Then Mrs Oddy said that it was a shame to waste that arm, and she put a line up, from his hand to the oak. They do the whites on a Monday. There is a family of robins in his visor, and he has been told not to talk while they are sitting. He has never been so happy. He was on his way to a dragon. Yesterday a boy came by with an oil can, and he looked up at him, and he said, shall I? Sir Percival has asked him to come back on Tuesday, when the sheets are dry.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 40fd8a83a67a0ee39ffc74491b3a49b1, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c02ca24b48bd9056b3d14ff4d13ea1f0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2e2bd4cc11086527343120a6ec6dd61a, type: 3}
+  Sky: {fileID: 2100000, guid: 91b46bb7f573804571ee26f7ba6fe390, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: aba260e0a2fab54dda0ff8e5dd63d71e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9cdaed76a697e6337ac51d11eae9e62d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 17200
+    FrenzyExit: 16600
+    RestlessEnterVolume: 41124200
+    RestlessExitVolume: 41121000
+    FrenzyEnterVolume: 41180600
+    FrenzyExitVolume: 41171000

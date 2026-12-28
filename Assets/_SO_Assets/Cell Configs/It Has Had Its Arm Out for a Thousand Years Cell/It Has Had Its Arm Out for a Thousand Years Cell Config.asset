@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Had Its Arm Out for a Thousand Years Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Had Its Arm Out for a Thousand Years
+  Description: For hundreds of years people had those pictures on the wall and they thought, well, that is just how they do them. They thought that it was a style. Nobody has rocks like that. Nobody has a pine tree growing sideways out of a pencil with a cloud half way up it. And then somebody went. And he stood there with his mouth open and he wrote home, and he said, they were not making it up. They were just copying it out. And there it is, that is the one, it is on the banknotes. It has got its arm out. It has got one arm longer than the other, and it holds it out over the drop, like that, this way, mind the step. And it is not waving at anybody. It does not know that you are there. There is a man who looks after it, that is all he does, there have been nineteen of him. He sleeps next door. He gets up at two in the morning if there is snow, and he goes and stands underneath, and he holds up the arm. Fly in where it is showing you, right round the light, over the clouds and in between the fingers, and thank the man.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cae5feaa983a0f8dff820728bdb2e581, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4fa4f7b18afab420c8818128a839d279, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7abbe2a353849f58aeee047fcdd1988f, type: 3}
+  Sky: {fileID: 2100000, guid: b3901d437b0d7fa21301de496e75c61d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9093bd03e152a468fa50b8ea6bf8059d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 97c1c5a4bd04a2263f50127a198a6290, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 5808200
+    RestlessExitVolume: 5805000
+    FrenzyEnterVolume: 5855600
+    FrenzyExitVolume: 5846000

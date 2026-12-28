@@ -390,7 +390,7 @@ SHOTS = {
     "end": look(at(BAY * 7.4, -BAY * 0.5, 100), at(BAY * 9.4, -BAY * 0.5, 120), 104, axes(BAY * 7.4, 0)[0]),
     "far": look(F * 760 - S * 860 + UP * 320, UP * 120, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Scales", "cytoplasm": ("Ring", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "PuzzleBall", "membrane": "Arches", "cytoplasm": ("Waiting", "even"), "sky": "Undercroft"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

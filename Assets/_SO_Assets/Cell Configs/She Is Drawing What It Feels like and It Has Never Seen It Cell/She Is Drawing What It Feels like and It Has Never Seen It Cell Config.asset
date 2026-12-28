@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Is Drawing What It Feels like and It Has Never Seen It Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Is Drawing What It Feels like and It Has Never Seen It
+  Description: It was a wet Wednesday, and it was a whole class of them, and they had been told a tree each. And there was one left over. It was at the back by the bins. And nobody knew what sort it was. And she put her paper on it. And she had got the red, because the others had taken the brown. And she started at the bottom. And it held very still. It had never been touched there, it had had a bicycle leaned on it. And there was a line. And there was another line, and they went round something. And she said, what is that. And it did not know. It had never been able to get round there to see. And she said, there is a place here like a river. And it said, is there. And she said, there is an eye, and it is shut. And it was not looking at anybody. And she rubbed right up as far as she could reach on her toes. And the whistle went. And she took it down, and she held it up in front of it, the right way round. And the tree looked. It was very red. It had got mountains in. And it said, is that all me. And she said, I ran out of paper. Fly along inside the paper, over the ridges, all the way round the core, and out at the end where it is white.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a8eb7ff32049e78cc0ed577f8291007d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ea025b8b67098f82225c97ecf9a95543, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 7800
+    FrenzyExit: 7200
+    RestlessEnterVolume: 25376200
+    RestlessExitVolume: 25373000
+    FrenzyEnterVolume: 25423600
+    FrenzyExitVolume: 25414000

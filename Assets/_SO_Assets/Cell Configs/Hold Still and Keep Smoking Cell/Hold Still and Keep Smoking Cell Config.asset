@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Hold Still and Keep Smoking Cell Config
+  m_EditorClassIdentifier:
+  CellName: Hold Still and Keep Smoking
+  Description: She was only little and they had no money, so she got the gun down off the wall and she shot their dinner. And she always got it in the head so that it did not spoil. And she paid for the house. And there was a man who went round theatres shooting things, and he said, I will bet you I can beat anybody in this town. And it was a girl of fifteen, and she had got a bonnet on. And he missed one. And she did not. And he married her. And he said, you had better do it from now on, and I will hold the things up. So he had a playing card, sideways. Not the front of it, the edge. And she cut it in half. And then before the bits had come down she put six more in it. And he had a cigarette in his mouth. And a king said, do me, and she shot the end off, and some people have wished since then that she had been a bit worse at it. And she could do it with her back to you, looking in a mirror. And she could do it lying across a chair. And she could throw up six glass balls and then jump over a table and pick the gun up. And Sitting Bull called her Little Sure Shot, and he said that she was his daughter. And when they had a bad day, and she missed, then she used to go off and kick something.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d2cae35551972d3f26bbee42a402f27e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99f77f1b25fb7727ec00dea93cebeb48, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cccdd3d0ec765a5055f07b2d0cf39717, type: 3}
+  Sky: {fileID: 2100000, guid: bea500c35026375648e14ff0b6adc3d8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 464ef6171a0beed8e4d54d1f21903346, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 68570806abdc90a70554a25b9eed65c6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 24356200
+    RestlessExitVolume: 24353000
+    FrenzyEnterVolume: 24402600
+    FrenzyExitVolume: 24393000

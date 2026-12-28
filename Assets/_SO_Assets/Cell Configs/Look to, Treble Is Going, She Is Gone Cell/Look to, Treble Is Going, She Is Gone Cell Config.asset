@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Look to, Treble Is Going, She Is Gone Cell Config
+  m_EditorClassIdentifier:
+  CellName: Look to, Treble Is Going, She Is Gone
+  Description: You do not pull it when you think. Everybody pulls it when they think. There is half a ton of it up there and it is upside down, it is balanced on nothing, and it is waiting for you, and you just give it a little look. And then it goes, and it takes the rope with it, right up into the roof, the whole of it, and you have to let go. That is the only thing that he tells them. He is a yew, he has been tower captain since the Armada. He says, there are two things to learn and one of them is letting go. And there is a new one tonight. It is a rowan. And she is very good. And they say, look to. They say, treble is going. And they all look up. And she is gone. That is only what you say, it means that it has started, it is what they have always said. And it goes down through all of them, one after another, ever so even, it is like somebody running downstairs, and then again. And he counts them. And there are seven. He looks at the rope. And he looks up the rope. And there is a pair of roots in the ceiling. And he says, that is what I meant about the letting go. Fly up through the ropes, right round the light, under the bells, and let go.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: fbbf92cd18658d4f4864f1c01eb17a59, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d1606be64f9de2905718e9b3e166d5c6, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 4731a6fa381942476f6cd909b71fd6e7, type: 3}
+  Sky: {fileID: 2100000, guid: eda5ebc4e8f5630c2a27f0bbf03fee47, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1dd7a802d54ee0d0ca7be86bd3b70ce0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8f9fdfc3f54df4edb7fc690916263180, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 8396200
+    RestlessExitVolume: 8393000
+    FrenzyEnterVolume: 8443600
+    FrenzyExitVolume: 8434000

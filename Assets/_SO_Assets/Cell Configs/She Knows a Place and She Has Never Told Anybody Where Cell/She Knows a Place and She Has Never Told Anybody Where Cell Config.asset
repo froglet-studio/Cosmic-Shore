@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Knows a Place and She Has Never Told Anybody Where Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Knows a Place and She Has Never Told Anybody Where
+  Description: Everybody knew that she knew. She went off on the second of August with a bucket, and she came back on the third and it was full. And her sister had asked her, and the priest had asked her. And one year there was a helicopter. And she had walked round a tree until it went home. And she was ninety now. And there was a grandson, he was a good boy, he was not very quick. And she took him. And she put a scarf round his eyes. And they went a long way, and he fell in twice. And she took it off. And there they were. They went right out to the edge of the sky, one each, and all of them lit. And he did not say anything. And she watched his face the whole time, she had seen the berries. And she said, now you know. And she said, you must not tell a soul. And he said, no. And he said, where are we. And she looked at him. And she looked at the bog. And she laughed so much that she had to sit down in it, and she was wet through. And he said, grandmother, I have shut my eyes again. She had not asked him to. He had wanted to be sure. Fly in between the beads, round the core, and out across the bog from lamp to lamp, and tell nobody.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 74e8908bc20e46b91169737ef7b89b86, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1052d01822e3d49df516d76c47808384, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 8000
+    FrenzyExit: 7400
+    RestlessEnterVolume: 43722200
+    RestlessExitVolume: 43719000
+    FrenzyEnterVolume: 43769600
+    FrenzyExitVolume: 43760000

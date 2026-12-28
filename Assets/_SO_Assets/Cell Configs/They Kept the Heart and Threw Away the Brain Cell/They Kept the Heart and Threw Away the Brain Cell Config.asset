@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Kept the Heart and Threw Away the Brain Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Kept the Heart and Threw Away the Brain
+  Description: It is a feather, and on the other side it is your heart. And there is a man with the head of a dog and he is looking at the string, to see that it is straight. And there is one with a bird's head and he is writing it down. And you have to say all of the things you did not do. There are forty two. You have to say, I did not steal any bread, and I did not make anybody cry, and I did not stop the water when it was going to run. And if it is as light as the feather then you can go in. And if it is not then there is somebody waiting. She has got the front of a crocodile, and the middle of a lion, and the back is a hippo. That is all the things that could eat you, all in one. She sits next to it the whole time and looks at the plate. And so when they did a mummy they had to be careful. They took out all the bits and they put them in jars. And they left your heart in, because you were going to need it. And they pulled the brain out down your nose with a hook. And they threw it in the bin! They did not even have a jar for it. They thought that it was only stuffing. And some of them put a beetle on, a stone one, on top of your heart. And it had writing on the bottom. And it says, do not tell them. It says, oh my heart, do not say anything about me when we get there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: af5e4a507df7eb2a190dc6e8b41ba6ed, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9ba4a362cd99d871190deb16e4f48af7, type: 3}
+  Sky: {fileID: 2100000, guid: ccc06d9717b896a36baba837ba8688d2, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ed9f5e3d11fd66a2ffcb63ed89e7a728, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 46c68d0748e339eb883108f518f703e3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 21881200
+    RestlessExitVolume: 21878000
+    FrenzyEnterVolume: 21928600
+    FrenzyExitVolume: 21919000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said You Get Used to the Cat Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said You Get Used to the Cat
+  Description: He came to stay. He was from the town and he had very good whiskers. And his cousin gave him what there was, it was a bean and a bit of bacon and some of a pea. And he said, how do you live like this. You come to me. So they went, it was dark, and they went in under the door. And it was a big house and they had just had a party and nobody had cleared up. And there was jelly. There was cake as big as a church, and there was a whole cheese, and they sat on the cloth. And there was a noise. And he said, quick. And it was dogs, or it was a cat, it depends who is reading it. And they were in a hole and their hearts were going like anything. And the country one got her hat on. And he said, you have not had any pudding! And she said, does that happen every night? And he said, well yes. And she said, I will have my bean. And they did look. They got some mice out of the park in New York and they got some from the country. And they were not the same any more, not inside. The town ones had got better at chips. They really had, they had got better at fat, it was in the part of them that says how to be a mouse. So he was not showing off. It had been so long that he could not have gone back to a bean. And I think about her going home in the dark, all that way with her little bag.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c0217d859f0cdbd0c416a75f357129b8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 092d951af7cbd439a968a92eb269f2a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 860c4e8745fc685a68d2258db9ddfa1c, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8eaa87bdebd52f8250610a605b3adb1f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7cb2b91a7bf5fe0e6c8e007e1d504d9e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 78261200
+    RestlessExitVolume: 78258000
+    FrenzyEnterVolume: 78307600
+    FrenzyExitVolume: 78298000

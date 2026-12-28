@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Know Before You Do Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Know Before You Do
+  Description: A doctor found out that leeches do not like thunder. They can tell the day before. They go up. So he got twelve bottles and he put a leech in each one, and he stood them in a ring, so that they could all see each other and not be lonely. And at the top of every bottle there was a bit of whalebone, on a string, and the string went to a hammer, and there was a bell in the middle. So if one leech rang it, that was only one leech. But if they all rang it you had to get the washing in. He wanted the government to have one on every beach. They got a barometer.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 99f8657176ce62c10e1befbdf08b11cb, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 416b1717264ef6d1d7bbb752faedf954, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 7e1db6365b524e86df880690915b9608, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5102a9a136551ddd6b0be575ba41cb76, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 92ad3b8b7d0c0d429a7a5851d1570a35, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 56612200
+    RestlessExitVolume: 56609000
+    FrenzyEnterVolume: 56660600
+    FrenzyExitVolume: 56651000

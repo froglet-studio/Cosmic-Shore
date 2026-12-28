@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Did So Many of Them That There Is Not Any Wall Left Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Did So Many of Them That There Is Not Any Wall Left
+  Description: It is a house and it is all flowers, and there is not any wall. Marianne North. It was in the olden days, and she looked after her dad, and then he died, and she was forty, and she said that she was very sorry but she did not want to get married, it was a terrible experiment. And she packed a bag. And she went to see all of the plants. She went to Jamaica, and Brazil, and Japan, and she went up to her knees in it, and she had some old boots and some oil paints, and she got up when it got light. She did one in a morning. She did a flower as big as your head, with the hill behind it. She went twice round the world. And there was a plant that nobody knew about, and they called it after her, and there were four of those. And Mr Darwin said have you been to Australia, so she went to Australia. And when she came home she asked if she could give it all to Kew, and she would pay for the house. And she hung them all up herself, and it took a year. There are eight hundred and thirty two of them. And they are all touching. They go up to the ceiling like stamps. And she did the wood round the doors with it as well. She wanted there to be a cup of tea in there for people. And they said no. So she painted some tea over the door, and some coffee.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7c65396c8534fc2ddb3da08b0b5b96ff, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3b13b908801f3d59a1a538896b7c5585, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 36263200
+    RestlessExitVolume: 36260000
+    FrenzyEnterVolume: 36310600
+    FrenzyExitVolume: 36301000

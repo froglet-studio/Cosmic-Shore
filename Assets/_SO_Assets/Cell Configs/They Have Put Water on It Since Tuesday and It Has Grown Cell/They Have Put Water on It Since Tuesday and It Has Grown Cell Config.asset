@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Put Water on It Since Tuesday and It Has Grown Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Put Water on It Since Tuesday and It Has Grown
+  Description: It was a boy on a bicycle who saw it, through the trees. And he did quite right. And they had come with the bell on, all eleven of them, and it was up a track. And there it was. And it was burning away without a sound. And the captain said, stand back. And they put forty gallons on it. And it got a bit bigger. And he pushed his helmet back. And they put on another forty. And it came out a bit further round the edges. And there were more of them coming up now, there was one by the gate. And it was very hot, and nobody could smell any smoke, it smelled like a cake. And they had been taught what to do about most things. And on the Thursday they had a chair each. And on the Friday one of them had been and got a sandwich, and he held his hand out to it. And it was cool. It was like somebody else being kind to you. And he did not say anything. He went and moved the hose a bit, so that it reached to the roots. And the captain saw. And he wrote down in the book, under control. Fly in over the folded flames, up through the rings, and round the core, and mind the hose.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 143cff35a7affae17b44ceed9cc9561d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 267b8d0085e5140578ad19f0a5a32acb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 959249e0cc932234fc45f5e9b09f109e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 23256200
+    RestlessExitVolume: 23253000
+    FrenzyEnterVolume: 23303600
+    FrenzyExitVolume: 23294000

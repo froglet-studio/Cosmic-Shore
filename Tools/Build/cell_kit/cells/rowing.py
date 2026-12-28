@@ -245,7 +245,7 @@ SHOTS = {
     "bridge": river(-0.02, 2.35, 230, 0.0, 1.68, 150, 88),
     "second": river(-0.02, 3.62, 370, 0.20, 3.2, 30, 84),
 }
-PARTS = {"nucleus": "Windings", "membrane": "Drizzle", "cytoplasm": ("Puddle", "streams"), "sky": "Edge"}
+PARTS = {"nucleus": "Viaducts", "membrane": "Dinghies", "cytoplasm": ("Puddle", "streams"), "sky": "Moonroad"}
 FLORA = [
     {"species": "Willow", "element": "Space", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Cattail", "element": "Time", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.4},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Can See Right Over the Wall Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Can See Right Over the Wall
+  Description: They're loading a cart, and it's bricks. And there's room for a few more. There's always room for a few more. And the donkey's stood there, he's got his ears down, he's thinking about something else. And there's one more gone on, it was only a half one. And the back's gone down. And the front's gone up. And he's gone up with it, he's still got his straps on. He's up there with his four feet hanging. He didn't shout. He's had a look round. He's never seen over the wall before. There's a garden. There's a lady in it having her breakfast, and she's looked at him, and he's looked at her. And they're all underneath, they're shouting, get a brick off, get a brick off. And they've all gone to the back to get one, and they've climbed on it to reach. So he's gone up a bit more.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ce1c8ff418c015a40747c4f306d18b44, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 420cfa48f138f48ea52ab21327443251, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6800
+    RestlessExit: 6600
+    FrenzyEnter: 18000
+    FrenzyExit: 17400
+    RestlessEnterVolume: 28911200
+    RestlessExitVolume: 28908000
+    FrenzyEnterVolume: 28959600
+    FrenzyExitVolume: 28950000

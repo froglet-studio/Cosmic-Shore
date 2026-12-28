@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Went to the Dance and It Was the Only One That Did Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Went to the Dance and It Was the Only One That Did
+  Description: He bought it at four o clock from a woman with a tray. He said, I am going to a dance. And she put it in for him, she had a pin in her mouth, she said, who is the lucky girl. And he had it all planned. He was going to go up to her, and he was going to say something about the band. And it was beautiful, it was like cream. And he got there, and he stood by the coats. And she was there, she was in green. And she danced with a man with a moustache. And then she danced with him again. And he had a sandwich. And the gardenia could hear it all, it could hear the band, and it had its face up against his heart. And it was going like a train. And at ten to one he went and got his hat. And there was a girl giving out the hats. She said, that is lovely, that is, does it smell. And he said, I have not. And she leant over. Fly in under the lapel, round with the petals, and stay for the last one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e1ec032333b02e5da9e87ea44d1ecccd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fa27ab015cb796c2f2def6cd39cf8cf0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 10301200
+    RestlessExitVolume: 10298000
+    FrenzyEnterVolume: 10348600
+    FrenzyExitVolume: 10339000

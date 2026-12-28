@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been Round the World by Way of the Bathroom Shelf Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been Round the World by Way of the Bathroom Shelf
+  Description: It had got a bit broken off it, and somebody put the bit in a glass. And then it was off. It went along the shelf and it had a look at the toothbrushes. And it went down the side of the bath. And there was a boy in that house, and he measured it with a ruler on the door, him and it, every birthday. And it was winning. And he ran off to sea when he was sixteen. And he took a bit of it in his sock. And it went all along the inside of the boat. And in every port there was some woman on some step who said, oh, could I have a bit of that. And he broke her a bit off. And it was in Lisbon, and it was in Hull, and it was in a tin in a place that has not got a name. And he came home and he was sixty one, and he had got a beard, and he did not think that anybody would know him. And he went up to the bathroom to wash his hands. And it had gone right round the room, and it had come back to where it started. And it was on the door. It had stopped just by the last mark. It had been waiting for him to catch up. Fly up the stalk from corner to corner, and bring a bit back for the woman next door.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6182bcf8fe74bebe29fddfd03ebac3e4, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f16524356852345af539c8a83f8524d0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 42865824bbc7379fee5b326a8d6eff9e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 24432200
+    RestlessExitVolume: 24429000
+    FrenzyEnterVolume: 24479600
+    FrenzyExitVolume: 24470000

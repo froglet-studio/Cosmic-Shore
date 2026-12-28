@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Has Been a Complaint About the Bread Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Has Been a Complaint About the Bread
+  Description: The ducks have formed a committee. There is a table, a jug of water, and a chairman with a small bell. The core is the loaf, which is the exhibit. An old man stands in front of them with his hat in his hands and a paper bag. He has come every morning for nineteen years and he had thought that it was going well. They do not want to make a fuss. It is only that it was brown on Tuesday, and that on Thursday there was a crust. One of them has been keeping a note. A duck at the back would like it written down that she has never had any, and that it always goes to the same four. He has said that he is sorry, and that he could do seeds. There is a silence while they think about seeds. The swan has been asked to come as an expert and has not said anything yet. It is only looking at the bag.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 05688aeb77817be6b080d2637c03dbaf, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5323765ba60ece080b97ec56aa35a5bb, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0386be63cdf32a3a87965630f8eedf37, type: 3}
+  Sky: {fileID: 2100000, guid: 7c3f4872cac47cacb682aa88c5fa7f62, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4e5454940734c06173afaeefe3856d7c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8b1d862c9271750865bf433e3541054a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6700
+    RestlessExit: 6500
+    FrenzyEnter: 17400
+    FrenzyExit: 16800
+    RestlessEnterVolume: 37412200
+    RestlessExitVolume: 37409000
+    FrenzyEnterVolume: 37471600
+    FrenzyExitVolume: 37462000

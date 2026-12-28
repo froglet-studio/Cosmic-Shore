@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Only Stand Like That Because They Are Shy Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Only Stand Like That Because They Are Shy
+  Description: You come round the corner. And there are eleven of them. And they are all up, on their tails, with their hoods out, and they have all turned round. And you stop. And nobody says anything. And there is a drip. And you have read about this, you are supposed to be big. And you go, huh. And nothing happens. And you look, and there is a root. And you look at that, and you go up it, and it is a leaf. It is a leaf the whole way up. It is rolled up and it goes over at the top. And one of them has gone a bit red. And they are ever so sorry. They did not know what to do with their faces. They were all just standing about in the bog, talking, and somebody came, and they froze. And that is not a fang. It is a moustache. They have all got it, their mother has got it. And it is true that they eat flies. There is a hole under the chin, and it is all little windows inside, so that you think it is the way out. But they do not like to talk about it with visitors. Fly in between them, and up a tube, and in under the chin, and round the hood, and there are the windows, and it is not that way, and back down, and round the light, and say good afternoon.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fafca0d4e83ee34d9e9551a1d7d81589, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 63adf67d7f1ef83f498da686153b1128, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 8470200
+    RestlessExitVolume: 8467000
+    FrenzyEnterVolume: 8516600
+    FrenzyExitVolume: 8507000

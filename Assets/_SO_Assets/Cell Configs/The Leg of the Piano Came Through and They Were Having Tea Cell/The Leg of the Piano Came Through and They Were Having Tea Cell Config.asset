@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Leg of the Piano Came Through and They Were Having Tea Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Leg of the Piano Came Through and They Were Having Tea
+  Description: It is a dining room and there is a piano leg sticking out of the ceiling. And there was a president, and he had a daughter, and she had two pianos, she was a singer. And she was playing one. And the whole house was ever so old, and they had put in pipes, and baths, and an electric lift, and nobody had asked it. And the floor went down like a jelly. And one leg went through, all of a sudden, and there was plaster in the butter. And a man came and he pushed a stick in the wall, and he said, it is only standing up because it is used to it. And the president's bath was going to be next, and there was a party underneath, and he said, I would have come down on all of the ladies with nothing on but my glasses. And they moved out, and they took out all of the inside. And a digger drove about in it. And they put it back, and it looks just the same.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 32f2ad9320496e51169fbed2042a78d8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 02135ad405553cb2cc8d8c373b825052, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 81034200
+    RestlessExitVolume: 81031000
+    FrenzyEnterVolume: 81081600
+    FrenzyExitVolume: 81072000

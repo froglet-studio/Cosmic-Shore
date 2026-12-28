@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Are Fifty More of Them Upstairs in the Museum Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Are Fifty More of Them Upstairs in the Museum
+  Description: He was a man who could take all week over one sentence. And he used to shout it, out of the window, to see if it was right, and the people on the boats all knew him. And he was doing a story, and it was about a lady called Felicity who did the cleaning. And she had not got anybody. And she had got a parrot, and then it died, and so she had it stuffed, and then she got a bit muddled up about who it was. And so he thought, I had better have one. And he went to the museum and he borrowed one. And he had it on his desk, and it was green, and it had pink on the ends, and it had one eye that was looking at him. And it did that for three weeks. And he said that it was getting on his nerves. And he finished it, and he gave it back. And then he was very famous, and so there is a parrot in his house and it is the one. And there is another parrot in the hospital where his dad worked, and that is the one as well. And a man went to find out, and they took him upstairs, and there had been fifty, and they were all in a row, and they were all looking at him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7a66941e1c49b2638c5ff714e81c5f3c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f242d6a1725a68e0f1210b7617d2ee83, type: 3}
+  Sky: {fileID: 2100000, guid: 2688070c34762eab455803b2f2fe685f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cd8de6c8aac3cf8471aacb7dabf7ecdf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 80e0c943fc38bbe0a0d42bb9f6cd8bc4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 30694200
+    RestlessExitVolume: 30691000
+    FrenzyEnterVolume: 30740600
+    FrenzyExitVolume: 30731000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Could Not Grow Anything and So They Got Rich Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Could Not Grow Anything and So They Got Rich
+  Description: It is a statue and it is a lady, and she is holding up her arms, and there is a beetle in them, and the beetle is as big as a dog. And it is in the middle of the road. And it was a town and everybody grew cotton, and they did not grow anything else. And then the beetle came, and it has got a long nose, and it came from Mexico, and it was only as big as a pea. And it ate it all. And everybody was sad and nobody had got any money. And there was a man and he said, well, what about peanuts? And somebody tried it, and he paid off everything that he owed, and he had some left over. And so they all did it. And they grew peanuts, and potatoes, and they had pigs. And they had more money than they ever had. And they said, that was the beetle, that was. If it was not for him we would still be growing cotton. And so they had a lady made in Italy, and they put the beetle on her thirty years after. And people steal the beetle. And they always get him another one. It says, in profound appreciation.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5d4fc07e3bbd2dd6730225eac76fc979, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 258d68f238f42bcf49c97622aae96adf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 11100
+    FrenzyExit: 10500
+    RestlessEnterVolume: 35586200
+    RestlessExitVolume: 35583000
+    FrenzyEnterVolume: 35632600
+    FrenzyExitVolume: 35623000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been a Very Good Year for the Spaghetti Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been a Very Good Year for the Spaghetti
+  Description: It was on the television, on the most serious programme that there was, on the first of April 1957. It had been a mild winter. There had been hardly any trouble from the spaghetti weevil. So here was a family in the south of Switzerland getting the crop in, with ladders and flat baskets, lifting the strands down off the branches one at a time and laying them out in the sun to dry. The man reading it had a very good voice. He said that people often wondered why spaghetti all comes out at the same length, and that it was the result of many years of patient work by the growers. Then he said goodnight. It lasted for about three minutes. In those days you did not see spaghetti much in England, except in a tin. Hundreds of people rang up. Some of them were cross. Some of them wanted to settle something with their husband. And some of them wanted to know where they could get a tree, and they were told to put a piece of spaghetti in a tin of tomato sauce and hope for the best. The core is the best tree in the orchard. The weevil is on the left, and he has read the date.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 711669f83440ef70eb63358793faf8a2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e9e2499d7e6a82e0dcfa2e3bf7542902, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c6d38f5cccff9257fb6ba4abc66c9ae1, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8b8fa83322bbc111635b13e071de1110, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b41a7ca548c7cf5a5f60c5d7e33b31d6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11600
+    RestlessExit: 11400
+    FrenzyEnter: 27000
+    FrenzyExit: 26400
+    RestlessEnterVolume: 86967200
+    RestlessExitVolume: 86964000
+    FrenzyEnterVolume: 87038600
+    FrenzyExitVolume: 87029000

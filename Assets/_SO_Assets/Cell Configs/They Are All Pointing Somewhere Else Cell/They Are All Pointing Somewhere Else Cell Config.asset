@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are All Pointing Somewhere Else Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are All Pointing Somewhere Else
+  Description: Some people came through here in wagons, and they were lost, and it was a hundred and ten. And they saw these, standing along the ridge with their arms up. And one of the people said, it is Joshua, he is pointing the way. And they all cheered. And then they saw that that one was pointing the other way. And that one was pointing at the ground. And it is not a tree, it is a sort of lily that did not know when to stop. And there used to be a sloth the size of a cow that ate the fruit, and carried the seeds off, and it has not been round for eleven thousand years. They are still doing the fruit in that size, in case. And there is a moth. She is about as big as a grain of rice, and she does it by hand. She rolls up the pollen in a ball, and puts it under her chin, and goes to the next one, and pushes it in with her head. Nobody told her. Fly in under the arms, whichever way that one says, and round the next, and once round the light. It was this way. No. It was his way. Ask him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: bbc07207d78e7b5abc5af12a0c28b8cb, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2aacafc013a2bfb869b0f16f3ac28b5f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: da9205c5344b005f7222eff6480475d9, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a32b7f977ca551d613c9d288d5189454, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 816e60311acbd143c529aa125ab6359d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6400
+    RestlessExit: 6200
+    FrenzyEnter: 12000
+    FrenzyExit: 11400
+    RestlessEnterVolume: 19390200
+    RestlessExitVolume: 19387000
+    FrenzyEnterVolume: 19438600
+    FrenzyExitVolume: 19429000

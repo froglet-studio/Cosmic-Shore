@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Came to Stay and He Asked You a Sum at the Door Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Came to Stay and He Asked You a Sum at the Door
+  Description: He had one suitcase, and it was half empty, and it was everything he had got. And he had not got a house. And he would come to your door, and he would say, my brain is open. And he would stay for three or four days, and you did sums with him, and then he went to somebody else. And he did it for fifty years. And he could not butter a piece of toast. And he got up at four in the morning and he banged the saucepans, and it was so that you would get up too and do some more. And he had a silk thing for his skin, and you had to wash it. And he could not open a carton of juice, and so he stabbed it, and it was all up the wall. And he called children epsilons, and it is a very small thing. And he said that there is a book, and it has got all the best ways of doing every sum in it, and nobody is allowed to look. And if you did a very good one he said, that is out of the book. And if somebody won him a prize he gave it away, and he kept enough for the bus. And he did one with five hundred people. And so if you did one with him you are a one. And if you did one with somebody who did one with him you are a two. And I know somebody who is a six.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a558714647aa2dd3c83f5667199e71d7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a6bd2a86b597b809bd06665fb01ae3eb, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f5822a9778e2fd3b4a7706bcc3b0cf9d, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a8184fab4d7541d9f65ffb99f9b62dff, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e5bfb4a4afce7e28eacd56e6684cd927, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 23737200
+    RestlessExitVolume: 23734000
+    FrenzyEnterVolume: 23783600
+    FrenzyExitVolume: 23774000

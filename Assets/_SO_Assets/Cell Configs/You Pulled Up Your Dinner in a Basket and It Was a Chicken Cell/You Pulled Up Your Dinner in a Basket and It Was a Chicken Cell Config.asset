@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Pulled Up Your Dinner in a Basket and It Was a Chicken Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Pulled Up Your Dinner in a Basket and It Was a Chicken
+  Description: There was a man with a cafe near Paris, and he had read a book about a family who were shipwrecked and had a house up a tree. And there were some big chestnuts. So he put a floor in one, and it had a rail, and there was a table. And there was another one above it, and there was another one above that. And you went up the ladder with your hat on. And there was a waiter at the bottom, and he put your dinner in a basket, and there was a pulley. And up it came. And it was a roast chicken, and there was a bottle, and there was bread sticking out. And there were lamps in all the leaves. And there was somebody playing an accordion, and he was on a bough by himself. And then the man over the road did one, and he called his The Real One. And there was one that said that it was The Great One. And there were ten of them, and there were two hundred trees with people in, and there were donkeys to go home on. And it was a Sunday, and they had come on the train. And everybody was in love with somebody. And bits of bread came down, and a glove came down. And there was a waiter who got a pear on the head. And a long time after there was only one of them left, and it had got a bit of a stair on it. And it was raining. And there was a table up there, laid.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7a66941e1c49b2638c5ff714e81c5f3c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: be14affa3e4a3f3d56fce86b0ed59db6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c91fff14675ab44571aea7d567af810b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 13500
+    FrenzyExit: 12900
+    RestlessEnterVolume: 20443200
+    RestlessExitVolume: 20440000
+    FrenzyEnterVolume: 20489600
+    FrenzyExitVolume: 20480000

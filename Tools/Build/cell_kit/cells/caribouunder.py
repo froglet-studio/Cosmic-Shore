@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -274,6 +275,7 @@ def build(w):
     pipe(w)
     tundra(w)
     core(w)
+    air.fill(w, "snowman", "road", (W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]), SHOTS, SEED, second="tent")
     land.first(w, "person", "antler", "caribou", "truck", "leg", "pipe", "pond", "moss", "hill", "core")
     room.open_starts(w)
 
@@ -306,7 +308,7 @@ SHOTS = {
     "herd": look(at(0.22 + math.tau / 5 + 0.20, -0.50, 620), at(0.22 + math.tau / 5, 0.1, 540), 104, at(1.48, -0.2)),
     "far": look(-UP * 560 - S2 * 960, UP * 0, 104, S1),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Strata", "cytoplasm": ("Snowflake", "even"), "sky": "Aurora"}
+PARTS = {"nucleus": "Viaducts", "membrane": "Walkingtown", "cytoplasm": ("Moosecall", "even"), "sky": "Pumpjacks"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

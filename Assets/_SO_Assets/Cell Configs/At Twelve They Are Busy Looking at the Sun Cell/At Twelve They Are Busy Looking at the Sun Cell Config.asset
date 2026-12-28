@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: At Twelve They Are Busy Looking at the Sun Cell Config
+  m_EditorClassIdentifier:
+  CellName: At Twelve They Are Busy Looking at the Sun
+  Description: If you are on a ship then you have to know what time it is, exactly, or you will hit something. But the ships were in the river, and the good clock was up the hill. So they put a great red ball on a pole on the roof. At five minutes to one it goes up half way, and that means look. At two minutes to one it goes up to the top, and that means really look. And at one o'clock it falls down, and at that moment everybody on all of the ships in the river does something to a watch. It was the first thing that anybody ever did to tell a lot of people the time all at once. They do it at one and not at twelve, because at twelve everybody in the observatory is busy looking at the sun. It has gone wrong now and then. It blew off in a gale once, and nearly landed on somebody. It still goes up every day, although the ships have gone, and there are always some people standing on the grass, looking at it, and then at their telephones, and saying that it is right. The core is the ball. It is at the top. Do not blink.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4beadef0bc791bf34171f302dbddb267, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a28716be8d9b180ca39ee84df1a2e2dd, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7eadc23ecc2638bb116a4334dbd0b09d, type: 3}
+  Sky: {fileID: 2100000, guid: d4ca32718edf1e6bcda87bbff253c2c4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4532754c6ee128b04a0bc4fc67952c4c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5042fc633a8c4d6acc7b059813a99826, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 19000
+    FrenzyExit: 18400
+    RestlessEnterVolume: 53321200
+    RestlessExitVolume: 53318000
+    FrenzyEnterVolume: 53377600
+    FrenzyExitVolume: 53368000

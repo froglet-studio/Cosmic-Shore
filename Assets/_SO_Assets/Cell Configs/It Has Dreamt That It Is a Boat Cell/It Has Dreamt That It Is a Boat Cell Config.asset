@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Dreamt That It Is a Boat Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Dreamt That It Is a Boat
+  Description: The core is the front of the engine. You can tell that it is asleep by the steam, which goes out for a long time and then stops, and then everybody waits, and then it comes in. They shut the line in 1962 and nobody liked to say so. There is a man who comes on Sundays with a bucket. He does the brass. He does it very lightly. The bats are used to him. Lately it has been making a noise in the night that is not a train noise. It is long and it is low, and he knew it at once, because his brother is on the ferries. He has not told it that it is not one. He has brought it a rope, and he has tied it up at the platform.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cb42c39c9d0b9bed24a69cd5b1ffa64b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 406ea221d09d8f590db2beae19acebb0, type: 3}
+  Sky: {fileID: 2100000, guid: cf0939f8e69ef2b088284448dfe149be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1eb4e54b6c8882fac8590235194a8669, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6bfb5f1110a94695b9fbebf594cf0074, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 22400
+    FrenzyExit: 21800
+    RestlessEnterVolume: 162552200
+    RestlessExitVolume: 162549000
+    FrenzyEnterVolume: 162604600
+    FrenzyExitVolume: 162595000

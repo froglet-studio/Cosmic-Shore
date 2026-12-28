@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Were Two Hundred Plates and He Threw Them All In Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Were Two Hundred Plates and He Threw Them All In
+  Description: He was doing a big statue, and it was going to be a man holding up a head, and it was bronze. And everybody said, you will not do it, it will not go down as far as the foot. And he had got a furnace, and it was very hot, and he had a fever, and he said, I am going to die, and he went to bed. And he told them what to do. And then a man came in, and he was all twisted up like a letter, and he said, it has gone wrong and nobody can mend it. And he got up, and he put his clothes on, and he hit everybody. And it had gone thick, like a cake. And he got some oak wood from the lady over the road, and it went up. And it started raining in, and the roof was on fire. And then there was a big bang, and there was a light, and the lid had come off. And it was not running. And he thought, it wants tin. And so he sent them for the plates, and the bowls, and the dishes. And there were about two hundred, and he threw them in, one after another. And it ran. And he got down on his knees. And then he had a salad, on a bench, and he had it with everybody. And it had gone all the way down, and there were only some toes missing, and he had said that there would be.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 143cff35a7affae17b44ceed9cc9561d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fcaec8110a9b28062e28e0794de7bc22, type: 3}
+  Sky: {fileID: 2100000, guid: 6fdf0ba78b02b258fa95098ed2d14135, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d25bd38f787e999d3b1264f5d07b5c18, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 30865f7e07f8ae9484cc1957601fa646, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 31402200
+    RestlessExitVolume: 31399000
+    FrenzyEnterVolume: 31448600
+    FrenzyExitVolume: 31439000

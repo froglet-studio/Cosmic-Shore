@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Was the Third Stair Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Was the Third Stair
+  Description: The core is the knock. It has got its own case. The rest of them work very hard. The third stair has the solo, and she has been with the company since the house was built. The floorboards are the choir. There is a tick in a pipe, on percussion, and he only has the one note, but it is all in when you play it. They wait until the light goes out, and then they wait until you have just gone off, and the conductor gives them a nod. The draught comes in at bar nine. If somebody sits up and says what was that then they all have to stop dead and look like a house. It is a good show, and it has run for ninety years. Nobody plays the knock. It comes in when it wants to. They have asked round the whole of the orchestra, and it is not any of them, and they do not much like it either.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d9fad907af1e3ab435b4c0be85a5e106, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6ebffb4920f0c39921c667bf015057b, type: 3}
+  Sky: {fileID: 2100000, guid: 9dbd0f9ea45f8da5c13cf52bf2bafcef, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b11375857c0a52a959df11e1e53d7cec, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1e99548a1b5b8df19de129cc2064b3ae, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11300
+    RestlessExit: 11100
+    FrenzyEnter: 24600
+    FrenzyExit: 24000
+    RestlessEnterVolume: 151244200
+    RestlessExitVolume: 151241000
+    FrenzyEnterVolume: 151296600
+    FrenzyExitVolume: 151287000

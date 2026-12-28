@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was Only One Path and They Had Put a Guard on It Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was Only One Path and They Had Put a Guard on It
+  Description: They used to be made to fight each other, and people had a sandwich and watched. And they did not like it. So they got out, and they did it with things from the kitchen. And they went up a mountain, and it was a volcano, only nobody knew that. And some soldiers came, and there were three thousand. And there was only one path. So the soldiers sat down at the bottom of it, and they did not even put a fence up, because they said that they would get hungry. And it was all cliffs round the rest of it. But there was something growing on the top, and it was all over the place, and it was vines. And they were nice thick ones. So they sat down, and they plaited them. And they made ladders. And in the night they let them down over the back, and they went down it one at a time, and they were very quiet. And the last one stayed up there, and he dropped all of the swords down, and then he came as well. And then they walked round to the front. And the soldiers were all in bed. And they were looking the wrong way.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5218cf7faeae3c90e2311dbcf4a2bb19, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81d39003dc676e12ce9b2b46e323b1fc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: ea5559ef44706edfaebd00dbf295f6d9, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f2b8b36e1c2f855767154f82e1aad29e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 15ee8cd291f4d5d3f5676fe12ff3812c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6100
+    RestlessExit: 5900
+    FrenzyEnter: 11300
+    FrenzyExit: 10700
+    RestlessEnterVolume: 39733200
+    RestlessExitVolume: 39730000
+    FrenzyEnterVolume: 39779600
+    FrenzyExitVolume: 39770000

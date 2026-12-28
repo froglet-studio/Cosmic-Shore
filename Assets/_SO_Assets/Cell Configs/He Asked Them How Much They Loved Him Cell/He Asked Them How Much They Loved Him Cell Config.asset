@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Asked Them How Much They Loved Him Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Asked Them How Much They Loved Him
+  Description: He was ever so old, and he was a king, and he said he had had enough of it, and he would cut the whole country up in three, like a cake. And all they had to do was say how much they loved him. And the first one said, more than my own eyes. And the second one said, the same as her but more. And the little one said, nothing. And he said, nothing will come of nothing, try again. And she would not. She said, I love you the right amount. So he threw her out. And then he went to stay with the other two, with a hundred knights, and they said fifty was plenty. And then they said twenty five. And then they said, what do you want with even one. So he went outside, and there was the biggest storm that there has ever been, and he had not got a coat, and he shouted at it. He told it to do it harder. And there was only his fool with him, and the fool had got a silly hat on, and he was the only one who had ever told him the truth. And after that he put some weeds on his head and he was happy for a bit.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f1c66cf4c02331073e524f9b54f2878, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 31e64ef62f035f46cf84104a51594e47, type: 3}
+  Sky: {fileID: 2100000, guid: 185e3cb9b0b24d7275212c15724f5fdc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 613d65055e0ea9addfed2abe46a31352, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4e23ee8870e01475e3d04abb506389b4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 65866200
+    RestlessExitVolume: 65863000
+    FrenzyEnterVolume: 65912600
+    FrenzyExitVolume: 65903000

@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -436,6 +437,7 @@ def build(w):
     notes(w)
     wide_sea(w)
     core(w)
+    air.fill(w, "note", "river", (W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]), SHOTS, SEED, second="gulls")
     land.first(w, "man", "stick", "note", "stand", "eye", "mouth", "lamp", "rail", "cap", "sheet", "boat", "beam", "ring", "tower", "ship", "gull", "wave", "rock", "sea", "core", "core")
     room.open_starts(w)
 

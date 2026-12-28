@@ -16,7 +16,7 @@ KEY = "diplodocus"
 SEED = 1155
 NAME = "It Will Hear About It Shortly"
 DESCRIPTION = "It is the longest thing that ever walked about. If something treads on the end of its tail, the news has to go all the way up the back, and all the way up the neck, and by the time it gets there whoever it was has said sorry and gone. It is having its lunch. It is standing over the core, which it took for a rock. Fly up the tail with the news and see if you can get there first, along the back, down the neck, and tell it yourself. Then come home underneath, between the legs."
-PARTS = {"nucleus": "Druse", "membrane": "Roots", "cytoplasm": ("Pappus", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Dinohall", "membrane": "Herds", "cytoplasm": ("Pappus", "even"), "sky": "Apointtomake"}
 ORIGIN = {
     "maker": "a living diplodocus on a flood plain",
     "today": "a creature knows at once what is happening to it",
@@ -157,7 +157,7 @@ FLORA = [
     {"species": "Cycad", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "MonkeyPuzzle", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
     {"species": "Horsetail", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
-    {"species": "Fiddlehead", "element": "Charge", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Charge", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Stegosaur", "Mass"), ("Dragonfly", "Charge"), ("Archaeopteryx", "Time"), ("Pterosaur", "Space"))]

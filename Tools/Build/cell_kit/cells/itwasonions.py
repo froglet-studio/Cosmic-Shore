@@ -168,7 +168,7 @@ SHOTS = {
     "onion": eye([-160, -430, -1050], [120, -780, -480], 92),
     "drain": eye([-960, 60, -640], [-300, -160, -200], 104),
 }
-PARTS = {"nucleus": "Iris", "membrane": "Drizzle", "cytoplasm": ("Rain", "layers"), "sky": "Gauze"}
+PARTS = {"nucleus": "Iris", "membrane": "Snails", "cytoplasm": ("Rain", "layers"), "sky": "Doyoumind"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were Only Stamping and Somebody Shouted for a Doctor Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were Only Stamping and Somebody Shouted for a Doctor
+  Description: It was a new theatre, and it was a hot night, and they had all got their best things on. And there was one of the ones with a very high voice, and it was a bassoon, and it was all on its own. And somebody laughed. And then the curtain went up. And there were some girls, and they had got long plaits, and their feet were pointing in. And they put their faces on their hands, like that. And somebody shouted, a doctor. And somebody shouted, a dentist. And somebody shouted, two dentists. And a lady stood up in her box, and her crown was crooked, and she said that nobody had ever made a fool of her before. And a man hit another man with his stick, and he did it in time to the music, and he did not know that he was. And the other man did not notice for quite a long time. And they threw things at the band. And the band kept playing. And the man who was in charge of the lights turned them on, and off, and on. And the man who had made up the dance was at the side, and he was standing on a chair, and he was shouting out the numbers in Russian, because they could not hear the music. And the man who had made up the music was holding on to his coat so that he would not fall off. And afterwards they went and had their supper. And the man who had paid for it all said, that is exactly what I wanted. And now they do it for children, and there are dinosaurs in it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4780475129f17d4f62dc3a659957c1af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 42e4d9d6d0df46d69a5bf27981880b74, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7d57ad4226307c260d9de5c0fa4398dc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6800
+    RestlessExit: 6600
+    FrenzyEnter: 12000
+    FrenzyExit: 11400
+    RestlessEnterVolume: 16493200
+    RestlessExitVolume: 16490000
+    FrenzyEnterVolume: 16539600
+    FrenzyExitVolume: 16530000

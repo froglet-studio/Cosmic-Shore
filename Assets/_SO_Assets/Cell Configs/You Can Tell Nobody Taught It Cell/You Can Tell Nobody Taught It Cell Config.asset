@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Can Tell Nobody Taught It Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Can Tell Nobody Taught It
+  Description: There's a woman in Colorado, she's got back to her house and there's all flour on the floor. And there's a window out. So she's rung them up. And they've had a look at the camera. And it's come in at four in the morning. It's a bear. It's had what's in the fridge. It's had a bag of icing sugar. And then it's gone in the front room, and there's a piano. And it's stood there. And it's put one foot on it. And it's gone, bong. And it's had a look round. And it's put the other one on. And you can hear it on the film, it goes on for a bit. It's not bad. It's not anything. But you can tell it's thinking about it. And then it's stopped, and it's waited. Like you would. And there's nobody. So it's gone back out the same window. And she's had it tuned, and the man said, what have you been doing to this. And she said there'd been a bear. He said it's the bottom end, mostly.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 57f1e94fbe45537d332ac8ae3e0f54e8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6efa5748b76bfe9d1a4e9c4cb0068f2a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 19900
+    FrenzyExit: 19300
+    RestlessEnterVolume: 102345200
+    RestlessExitVolume: 102342000
+    FrenzyEnterVolume: 102393600
+    FrenzyExitVolume: 102384000

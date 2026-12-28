@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Meant It to Go as Far as the Bridge Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Meant It to Go as Far as the Bridge
+  Description: He had put a beetle in it. It was so that somebody would be in charge. And it had gone. It went round once, to have a look at him, and the wind got hold of the leaf. And he ran along by it. And he told the beetle to mind the stones, and it did mind them. And there was the bridge. And that was as far as he was allowed. And he stood there, and he had got his hand up. And it went through. And it went by the back of the shops, and it went by the works. It went under a road with lorries on it. And it was all night. And there was a swan looked down at it, and there was a man fishing, and he took his hat off. He did not know why, it seemed to be on some sort of business. And it got wide. And it began to taste of something. And there was a bell on a buoy. And the beetle had not ever been in charge of anything. And it had got a stripe on it that it did not have before. And there was a ship, it was as long as a street, and it came right up. And there was a very small light on the front of the bark, going on and off. And the beetle was saying it quite politely. It was saying, I am a bit of a tree, over. And it said, you will have to go round. Fly in under the leaf, round the mast, round the core, and out to sea.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0842c4fc5e553b7af4140d8f5806e238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6182bcf8fe74bebe29fddfd03ebac3e4, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 198ee69ff833701bae01832016a322a3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b2ce0237e6b5b70f61b21638b8c71dac, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 42989200
+    RestlessExitVolume: 42986000
+    FrenzyEnterVolume: 43036600
+    FrenzyExitVolume: 43027000

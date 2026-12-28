@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Think It Is Up to Him Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Think It Is Up to Him
+  Description: There's a kind of goose that had stopped knowing the way. There weren't enough old ones left to show them. So there's a man, he sat in a shed with some eggs for a month and he talked to them, and when they came out he was the first thing they saw. So that's that. They followed him to the shops. And then he got a thing, it's a kite with a lawnmower on it and a chair, and he ran along a field with it, and he took off, and they all took off. They're right there. You could put your hand out. One of them did have a lean on him, on the wing, it was tired. He's got a scarf on. They went over a lot of France like that, there were people coming out of their houses. He'd got sandwiches. He says it's very quiet behind the noise. And he took them the whole way, and he came down in a marsh, and they had a look at it, and they went off with some other geese. And next year they did it without him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c2c319079baf8de3a3e57aaaf31f4473, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 8813454061cb342c596ef710bb84dbb2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e0c328b8c49ab6775fbc935820313ca6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3ef29a652bda50d2628a43e8ed84a94a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6100
+    RestlessExit: 5900
+    FrenzyEnter: 16900
+    FrenzyExit: 16300
+    RestlessEnterVolume: 22035200
+    RestlessExitVolume: 22032000
+    FrenzyEnterVolume: 22083600
+    FrenzyExitVolume: 22074000

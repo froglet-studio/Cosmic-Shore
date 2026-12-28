@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: If It Fits Cell Config
+  m_EditorClassIdentifier:
+  CellName: If It Fits
+  Description: It came this morning. It took four people and it cost a great deal, and it's a cat tree, with a hammock, and a tower, and a sort of a mouse on a spring. It's stood over there by the window. This is the box. It's got a bit of tape on it still. She looked in, and she put in one foot, and then she poured herself in, and turned round twice, and she's square. She goes right up to the corners. There's some that comes over the edge, and she isn't bothered about that, she's asleep, or she's got her eyes shut at you. It's cardboard, it's warm, nobody can come up behind you. You can't have it back. There's a smaller one in the hall and she's got plans for that.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 21b51a55fefffdfa24c152b27dfe2469, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c7d4995156333960343d5d99038f4752, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 618d97249ad71ba5d6bd8b888d3c9cce, type: 3}
+  Sky: {fileID: 2100000, guid: c16a42167afb6859185f352cfa63873d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5ee24518360ad31754cc331e80c397d2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8c6db42c85e820ea6b743619bca2e378, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 17900
+    FrenzyExit: 17300
+    RestlessEnterVolume: 42407200
+    RestlessExitVolume: 42404000
+    FrenzyEnterVolume: 42456600
+    FrenzyExitVolume: 42447000

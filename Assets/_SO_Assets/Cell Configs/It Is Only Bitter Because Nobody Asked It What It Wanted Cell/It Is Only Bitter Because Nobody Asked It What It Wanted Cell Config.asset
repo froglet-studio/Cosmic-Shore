@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only Bitter Because Nobody Asked It What It Wanted Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only Bitter Because Nobody Asked It What It Wanted
+  Description: It had been dug up. That was the first thing. It had been a perfectly good green one, out in a field, with friends. And somebody had dug it up and carried it down to a cellar, and shut the door. And it was November. And it had sat there in the dark up to its knees in cold water. And it had thought about it. And it went red. And by the time that they came for it there was nobody who could say a word to it. And it was on a plate. And there was a waiter, his name was Bruno, and it was his first night. And he had already dropped a soup. And they had shouted at him. And he was standing in the passage with the plate, where the coats are, and he was only going to be a minute. And he said, I do not think that I am very good at this. And there was nobody there. There were the coats. And it thought about it. And one leaf came down, a bit, and it was over his thumb. And it was cool. And he looked at it. And he said, were you all by yourself. And it had never been asked. And he put it down in front of a lady. And she had some. And she looked up. And she said, that is not bitter at all. She said, it is only sad. Fly in down one of the white stalks, between the leaves, and all round the core, and be nice to Bruno.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e74340d2fd776a4de9ae2a9669c185f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4456f1a780c160dac6fbaf0f1d845d73, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2e83131cec87ecc28fdc1d620d9408f8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e23d0663da450c7efa1a858ea44e165a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 41308200
+    RestlessExitVolume: 41305000
+    FrenzyEnterVolume: 41355600
+    FrenzyExitVolume: 41346000

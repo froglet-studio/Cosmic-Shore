@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Could Not Find Any That Fitted So He Did It in His Feet Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Could Not Find Any That Fitted So He Did It in His Feet
+  Description: It is a man and he is running, and it is the night, and there are soldiers with torches all the way along. And he was a guard, he guarded the king, and nobody had heard of him. And the shoes that they gave him hurt. And so he took them off, and he did it with nothing on his feet, it was twenty six miles, and it was on stones. And they had said to him to look out for number twenty six, that is the one who will win. And he could not find him, he had got a different number on. And there is a big stone pillar, and it had been taken from his country in a war and nobody had given it back. And when he got there he went. And he just went. And at the end he did some exercises, he was not even tired.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81d39003dc676e12ce9b2b46e323b1fc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 33f83fac380e73f8a6aa0a25fad2fc0e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 870bcd65f30a7d2254a88e045f61fe39, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 25196200
+    RestlessExitVolume: 25193000
+    FrenzyEnterVolume: 25242600
+    FrenzyExitVolume: 25233000

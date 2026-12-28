@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Water Goes Up First Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Water Goes Up First
+  Description: He fills himself with air and puts his head up and his tail up until he is the shape of a banana, and then for a moment nothing happens. The first part is too low for you. It goes through the water and the water gets up and dances all along his back. Then comes the part that you can hear, and then the one in the next pond, who was not going to be left out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: dac7c7dca863f8e0e7c560fc01321a7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ded29c816cbd2a17f8b51b8f5fbb8ed3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 7e32badf4f1cddda93076c89e77fd672, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e633f773b204e32f9d6b33867979e16a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 295c4a229fe87ce8671b43bbdac63474, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11500
+    RestlessExit: 11300
+    FrenzyEnter: 22500
+    FrenzyExit: 21900
+    RestlessEnterVolume: 104295200
+    RestlessExitVolume: 104292000
+    FrenzyEnterVolume: 104344600
+    FrenzyExitVolume: 104335000

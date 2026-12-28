@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is One Knot and It Is from When You Were Small Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is One Knot and It Is from When You Were Small
+  Description: You had to sit on the stool. And you had to look at the wall. And it began at the bottom, she always began at the bottom, she did the ends, and she held it above with her other hand so that it would not pull. And there was no hurry in it. And she talked. She talked about who was dead. And it went through, and it made a noise like a small wave on small stones. And it was her mothers comb, and it had one tooth gone, and you could always tell where you were by the gap. And then it stopped. It had got to it. And she said, ah. She said, there you are. And she did not pull at it. She put the comb down in her lap, and she did it with her fingers. And she said, this one is an old one. She said, this one was here before school. And you looked at the wall. And there was a thing in your throat, and you had not been going to say it. And you said it. You said it to the wall. And she did not stop, she said, mm. And she had got it nearly, it was down to one hair and another hair. And it let go. You could feel it go all the way to your feet. And she took up the comb. And it went through from the top to the bottom and there was nothing in the way at all. Fly in between the teeth, round the core, through the knot, and out smooth.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cef110b6175347d8638d44e947914d65, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 93f9cb25a9574dde6c64cff0eb5987d6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d518153db429d9d5cbf5b458fc3168c5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 15917200
+    RestlessExitVolume: 15914000
+    FrenzyEnterVolume: 15965600
+    FrenzyExitVolume: 15956000

@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -377,6 +378,7 @@ def build(w):
     mammoths(w)
     steppe(w)
     core(w)
+    air.fill(w, "tent", "trail", (W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]), SHOTS, SEED, second="lamp")
     land.first(w, "hat", "head", "arm", "man", "fire", "spot", "tusk", "jaw", "bone", "skin", "trunk", "ear", "hide", "leg", "trail", "snow", "core", "core")
     room.open_starts(w)
 
@@ -409,7 +411,7 @@ SHOTS = {
     "up": look(UP * (R + 40) + F * 30, UP * (R + 330), 108, F),
     "far": look(-F * 860 - S * 620 + UP * 440, UP * 380, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Fangs", "cytoplasm": ("Ash", "even"), "sky": "Currents"}
+PARTS = {"nucleus": "Bones", "membrane": "Danse", "cytoplasm": ("Kindling", "even"), "sky": "Snowfirs"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -124,12 +124,12 @@ SHOTS = {
     "waves": eye(Z * 420 + X * 560 + UP * 60, out(4.2) * 860 + UP * 40, 100),
     "above": eye(UP * 1060 + Z * 420, -UP * 100, 106, -Z),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Shoal", "cytoplasm": ("Ash", "streams"), "sky": "Colony"}
+PARTS = {"nucleus": "Satonawall", "membrane": "Upforthewedding", "cytoplasm": ("Crumbs", "streams"), "sky": "Inthecurl"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "BeardLichen", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "Anemone", "element": "Time", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.4},
-    {"species": "Radiolarian", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.4},
+    {"species": "Radiolarian", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.45},
 ]
 FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
     ("Samara", "Space", 5), ("Phage", "Charge", 4), ("Tumbleweed", "Mass", 3), ("Spore", "Time", 4))]

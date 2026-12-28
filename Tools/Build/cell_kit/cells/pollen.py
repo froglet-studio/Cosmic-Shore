@@ -215,12 +215,12 @@ SHOTS = {
     "inside": eye(W.unit(DOORS[2] + 0.35 * AIR) * 535, W.unit(DOORS[2] + 1.6 * np.cross(DOORS[2], AIR)) * 540, 108, DOORS[2]),
     "hairs": eye(W.unit(-LENS + 0.7 * U) * 1040, W.unit(-LENS - 0.5 * U) * 740, 98),
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Pinwheels", "cytoplasm": ("Spore", "streams"), "sky": "Horizon"}
+PARTS = {"nucleus": "Radiolarian", "membrane": "Pinwheels", "cytoplasm": ("Tenfold", "streams"), "sky": "Countingonit"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Radiolarian", "element": "Space", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.35},
     {"species": "StarMoss", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
-    {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.35},
+    {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.6},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Elephant", "Charge"), ("Anteater", "Mass"), ("Wasp", "Space"), ("StarMole", "Time"))]

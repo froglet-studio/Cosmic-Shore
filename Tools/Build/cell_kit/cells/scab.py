@@ -212,12 +212,12 @@ SHOTS = {
     "edge": eye(on(720, 260, 330), on(420, -260, 60), 94, N),
     "net": eye(W.unit(N + X * 0.9 + Y * 0.3) * 800, W.unit(N * 0.8 - X * 0.4) * 480, 96),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Crazing", "cytoplasm": ("Rod", "streams"), "sky": "Hush"}
+PARTS = {"nucleus": "Heartbeat", "membrane": "Livingcell", "cytoplasm": ("Rod", "streams"), "sky": "Hush"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "StranglerFig", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.3},
     {"species": "Hibiscus", "element": "Space", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.35},
-    {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.35},
+    {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.6},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Weaver", "Charge"), ("Horsefly", "Mass"), ("Phage", "Space"), ("Vorticella", "Time"))]

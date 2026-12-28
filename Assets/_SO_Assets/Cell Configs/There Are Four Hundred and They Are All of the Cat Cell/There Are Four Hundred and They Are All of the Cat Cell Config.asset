@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Are Four Hundred and They Are All of the Cat Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Are Four Hundred and They Are All of the Cat
+  Description: A cat asleep on the glass of the photocopier, right round the core, which is the light going under. It's the warmest thing in the building. It came in with the caretaker. And it's put a foot on the button. It's a big green one, you couldn't miss it. And it's gone off, and it's on for four hundred, because that's what somebody'd left it on. It's coming out both sides and stapled. And every one of them's the cat. It's the underneath of a cat, it's got its ear bent. And it's half past eight, and they've started coming in. And Janet's picked one up and she's looked at it. And she's put it on the wall.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 63c02f806688fe6d431402d8940a4a22, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1434f4d85e9451e3825aedbfb4b1fd51, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e4ccebef67e4b63b8d2be23d1ffaec75, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 18500
+    FrenzyExit: 17900
+    RestlessEnterVolume: 67489200
+    RestlessExitVolume: 67486000
+    FrenzyEnterVolume: 67537600
+    FrenzyExitVolume: 67528000

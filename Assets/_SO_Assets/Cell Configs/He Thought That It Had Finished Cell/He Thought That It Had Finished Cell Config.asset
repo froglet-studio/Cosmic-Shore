@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Thought That It Had Finished Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Thought That It Had Finished
+  Description: The core is the pause. It is four bars long, and it is the best bit, and the man who wrote it had to have a lie down afterwards. Nobody is meant to breathe. It was going very well. Then somebody in row C went clap, all on his own, twice, and he was quite loud. Two thousand people have turned round. The harp has turned round. The conductor has not turned round, and that is a good deal worse. He is still holding his hands together. He has got about one second. He has thought of being ill. He has thought of being the wrong man. Now he is looking up, very slowly, with his hands just as they were, and he is following something round the ceiling. He is hoping that they will all think that there was a moth. There was not one. But there is now, and it is ever so pleased to be asked.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 017837c41e1bab2610ed07ef669a3144, type: 3}
+  Sky: {fileID: 2100000, guid: 9592d3e28c5bbdb9765ace7b49f2a5c7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0928c032044d28a2fa2c241f236f4872, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3eb01d6a984bbc849c88b2d69aa77ddb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 17100
+    RestlessExit: 16900
+    FrenzyEnter: 30900
+    FrenzyExit: 30300
+    RestlessEnterVolume: 83520200
+    RestlessExitVolume: 83517000
+    FrenzyEnterVolume: 83580600
+    FrenzyExitVolume: 83571000

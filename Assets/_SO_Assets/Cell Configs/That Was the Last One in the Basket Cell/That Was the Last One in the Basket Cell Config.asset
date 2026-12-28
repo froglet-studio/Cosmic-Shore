@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Was the Last One in the Basket Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Was the Last One in the Basket
+  Description: There were five hundred men in a ravine and nobody knew where they were, and their own side was dropping things on them. They wrote it on a piece of paper as big as a stamp. They had three pigeons in the basket. Then two. Then they had this one, and it went up and sat in a tree. They threw stones at it. Then it went. It got there with one eye and one leg and a hole through the middle, and the note still on. They gave it a medal and a very small wooden foot.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e72e59ca48184423c853f4a4e1ef4345, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 444d28492204c9d7ab6b03e9cd62cd01, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1a255cd7da9b62f30b491bd8f98524e5, type: 3}
+  Sky: {fileID: 2100000, guid: 55b660f592434f133ac258ecb0728b65, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 71f5fe25aa86422a1c12a4ab58f8fa4b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b3cc51f656af667dcb84e6f79bffb127, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 26100
+    FrenzyExit: 25500
+    RestlessEnterVolume: 79147200
+    RestlessExitVolume: 79144000
+    FrenzyEnterVolume: 79197600
+    FrenzyExitVolume: 79188000

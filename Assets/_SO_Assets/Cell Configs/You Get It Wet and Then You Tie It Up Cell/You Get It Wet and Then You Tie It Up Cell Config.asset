@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Get It Wet and Then You Tie It Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Get It Wet and Then You Tie It Up
+  Description: It is a wood, but it is all in bits. Somebody had not got a garden. She had a window, and a hook. And she took a little maple that nobody wanted, and she took a lump of mud, and she put the mud round its feet, and then the moss round the mud, and the string round the moss, and she hung it up. And it was perfectly all right. It went round a bit. And the people downstairs said, could we have one. And now there are eighty. And every one of them thinks that it is the ground. That is what it is like in there. They have got a hill. They can see some other hills, over there, going by. There is one that has got a bench. And they say to each other, do you think that anybody lives on that. And on a Sunday the lid comes off the sky, and a very big hand comes down, and the whole of the world goes into a bucket. And there are bubbles. And it is lovely, actually, it is the best thing that ever happens. And they go up again, all dripping, and there is somebody singing. Fly in between the hills, right round the light, and give one of them a little push.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 72777b8f2d5bb9efee621a20df7c7c15, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e591a73f887d18487429a5863d6c8331, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8c6cba1d692ba60b8bf92bf72d960a1e, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d40ae821d3ddfaf78abcd0233de7797c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a9e5b3df404cda540092e17567be01bb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6700
+    RestlessExit: 6500
+    FrenzyEnter: 11000
+    FrenzyExit: 10400
+    RestlessEnterVolume: 3091200
+    RestlessExitVolume: 3088000
+    FrenzyEnterVolume: 3138600
+    FrenzyExitVolume: 3129000

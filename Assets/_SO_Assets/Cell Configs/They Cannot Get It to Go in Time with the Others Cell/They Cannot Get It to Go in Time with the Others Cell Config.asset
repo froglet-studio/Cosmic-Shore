@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Cannot Get It to Go in Time with the Others Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Cannot Get It to Go in Time with the Others
+  Description: Whoomp. And then you wait. Whoomp. And you get so you are waiting for it. They came along the lane with it, one bit at a time, at night, with a police car in front, and they had to take down the bus shelter to get it round the corner, and that was only the one blade. And nobody would say if they liked it. Mr. Tully wrote to the paper. And it stood up, and it went round, and it did every kettle from here to the sea. And they have got three of them, up in the wood, and you would think that they would go round together. But they do not. One of them is always just a bit behind. And if you look at them for long enough they nearly do it. Nearly. Nearly. No. And there is a man who comes and parks there with his sandwiches. He has been coming for six years. Fly in over the trees, wait for the gap, and go through it, once round the light, and out behind. And then they did. It was a Tuesday. He had bent down to get his flask.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f24cffd7d0571848938ea2ced8865e17, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c8d1f944e57f797995a71959cfbfacb3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 4dbc229428c6618e0b14776d6c2d154c, type: 3}
+  Sky: {fileID: 2100000, guid: 699c0a50054e82f58daa16c1dd31419b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2a5f93ae359cf7a331cd823c56288fe4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fea0c1a633215a36c6a916e855f84261, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 11588200
+    RestlessExitVolume: 11585000
+    FrenzyEnterVolume: 11636600
+    FrenzyExitVolume: 11627000

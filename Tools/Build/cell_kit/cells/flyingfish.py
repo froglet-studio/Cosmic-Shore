@@ -16,7 +16,7 @@ KEY = "flyingfish"
 SEED = 809
 NAME = "Falling Slowly, on Purpose"
 DESCRIPTION = "A flying fish has come out of the sea with something behind it, and opened all four of its wings. Only the tip of its tail is still in the water, beating, and it has drawn a row of rings there. Fly up the rings, along its side, and out between the ribs of a wing. It can keep this up for longer than whatever is chasing it can wait."
-PARTS = {"nucleus": "Windings", "membrane": "Shoal", "cytoplasm": ("Drop", "streams"), "sky": "River"}
+PARTS = {"nucleus": "Longship", "membrane": "Drillrig", "cytoplasm": ("Slowlane", "streams"), "sky": "Moonroad"}
 ORIGIN = {
     "maker": "a living flying fish and the thing underneath it that made it jump",
     "today": "a creature that is chased goes faster, or is caught",
@@ -166,7 +166,7 @@ SHOTS = {
     "rings": {"pos": at(900, -330, 640).tolist(), "target": at(340, -300, 0).tolist(), "fov": 104},
 }
 FLORA = [
-    {"species": "GiantKelp", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
+    {"species": "GiantKelp", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 1.0},
     {"species": "SeaFan", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "TableCoral", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "TubeSponge", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},

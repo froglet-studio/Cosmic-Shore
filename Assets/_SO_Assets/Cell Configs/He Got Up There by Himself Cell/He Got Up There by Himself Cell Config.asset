@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Got Up There by Himself Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Got Up There by Himself
+  Description: It is not a cactus. Everybody says that it is a cactus. It just thought of the same thing, on the other side of the world, all on its own, and neither of them has ever been told. And if you break it, there is milk. You would not want that milk. The birds will not sit in it, and the bees made some honey out of it once and it burns your mouth. So nobody touches it, and nobody goes up it. And then he did. He is four. He is as big as a sofa. He saw his aunt do it, there is a place where all of the lions go up trees and nobody knows why, and she makes it look like nothing, she hangs there with her legs down as if somebody had dropped her. And it was very good going up. And there is a breeze, and there are not any flies, and you can see all of the buffalo. And then he looked down. And he has been thinking about it since half past nine. He has put one foot out, and he has put it back. The others have not said anything, they are asleep, but one of them has got one eye open, and it is loving this. Fly up between the arms, right round the light, and do not look at him, he is doing it on purpose.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9c494f7b529fb07c9c1e6802f76a941f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: f0c75b7a50cdc680aa424473a212e19a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: f2e247601ccc20b00e4bad0c2f0bef46, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 24f7b7d1b0699cc0b8afb52ca394f48e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7d48cdaaea247e309ff135aae4294f1b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 13500
+    FrenzyExit: 12900
+    RestlessEnterVolume: 9442200
+    RestlessExitVolume: 9439000
+    FrenzyEnterVolume: 9489600
+    FrenzyExitVolume: 9480000

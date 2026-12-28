@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Auntie Vi Makes It Go Dark Cell Config
+  m_EditorClassIdentifier:
+  CellName: Auntie Vi Makes It Go Dark
+  Description: The core is the bell. You can give it a push. Bernard is a parrot, and he has been working it out for years. It is day, and it is all going on, there is the kettle, there is a bit of sun on the seed. And then there is a knock. And there is a hat with a pheasant on it. And Bernard says one thing. It is only a small thing, he got it off a sailor. And it goes dark. It is not ever anybody else. It has not once done it for the milk man. So it is Auntie Vi, she brings it with her, she must have it in the bag. He has got a lot of respect for her. He sits there in the night, and he can hear them having a cake in it. He thinks that it is ever so brave of them. And on the Wednesday they were all out at the front, waving somebody off. It was dark. And somebody came in, and he knew the shoes. She stood there for a bit. She said, I do not suppose that you mean it, do you? And she took hold of the corner. And it was day. It all came up at once, it was the window and the cups and the garden, and it was pink. Bernard could not say a word. He could not get over it. He has told the cat, and he has told the milk man. He says that she can do it both ways.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5407cc506c6041474f24716fe98463d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e6e8a35b7670ddc53861e7eca39f6db3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: aa577e1dc24bb656df8c2ca3645a6281, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9f67dbcc978f78f28a25c22e78be9b5c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d30a1601af0804af50d1c2cd74413f88, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 18500
+    FrenzyExit: 17900
+    RestlessEnterVolume: 119169200
+    RestlessExitVolume: 119166000
+    FrenzyEnterVolume: 119231600
+    FrenzyExitVolume: 119222000

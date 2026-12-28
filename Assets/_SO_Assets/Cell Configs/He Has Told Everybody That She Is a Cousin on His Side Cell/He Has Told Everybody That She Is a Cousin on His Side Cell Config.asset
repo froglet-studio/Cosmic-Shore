@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Told Everybody That She Is a Cousin on His Side Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Told Everybody That She Is a Cousin on His Side
+  Description: He saw her across the ditch. And he looked at her, and he looked at his own arm. And he looked at her. And he went home and he got out the box with the photographs. And there was his mother, and there was his uncle Des, and they had all got the spots. And he put on a tie. And he went over there and he said, I think that you might be one of us. And she was a lily. She was from Japan, she had come in a crate. And she had been there for two years at the shady end and no one had said good morning. And she looked at him. He had got a wide sort of face. And she said, on which side. And he said, my side. And he told her about uncle Des. And she said, he sounds like my father. And he said that they had a do, of a Sunday, it was only slugs. And she could not come, because of the root. And so they brought it. There were forty of them, they all sat round her in the wet, in their ties. And somebody took a photograph. And if you look at it, it is quite hard to say which one is her. Fly in over a petal, and up between the arms of the fountain, and say hello to the family.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f6af806d3440e70f8eee062c7b3a0de9, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5adfdff161474706e85c46b7e6873ca9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b9fc991712f4ae92b2d2000d7f75eb68, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2500
+    RestlessExit: 2300
+    FrenzyEnter: 6700
+    FrenzyExit: 6100
+    RestlessEnterVolume: 12084200
+    RestlessExitVolume: 12081000
+    FrenzyEnterVolume: 12131600
+    FrenzyExitVolume: 12122000

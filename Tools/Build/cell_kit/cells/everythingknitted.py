@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -370,6 +371,7 @@ def build(w):
     wool(w)
     town(w)
     core(w)
+    air.fill(w, "sock", "washing", (W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]), SHOTS, SEED, second="button")
     land.first(w, "needle", "lady", "knitting", "chair", "rider", "soldier", "general", "horse", "tank", "bus", "track", "lamppost", "plinth", "wool", "roof", "house", "street", "core")
     room.open_starts(w)
 
@@ -402,7 +404,7 @@ SHOTS = {
     "ladies": look(spot(2 * math.tau / 3, 0.28) * 620, spot(2 * math.tau / 3, 0.72) * 510, 104, UP),
     "far": look(F * -760 + S * 300 + UP * 760, UP * 260, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Stitches", "cytoplasm": ("Helix", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "Reels", "membrane": "Gables", "cytoplasm": ("Linen", "clumps"), "sky": "Patchwork"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

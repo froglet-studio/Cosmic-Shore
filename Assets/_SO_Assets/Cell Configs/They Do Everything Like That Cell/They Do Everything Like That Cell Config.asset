@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Do Everything Like That Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Do Everything Like That
+  Description: It isn't dead. It's a fish the shape of a ruler, and it lives standing on its head. It swims like that, sideways, with its face pointing at the floor, and so do all its friends, and when they turn they all turn, so that there's a crowd and then there's nothing, just some lines. It's got its whole skeleton on the outside, very thin, you can see the light through. If somebody comes they go and stand in a sea urchin. They've got a stripe down them that's just the width of a prickle. Nobody's sure what's up, for them. One of them swam the ordinary way once, for about a second, somebody filmed it. The others didn't say anything. He's back in line now, third from the left.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a5bbe936e135d59a21dd543ef7e33188, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 53521edec4c6dff5b61966c498db1b48, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b2f0e547d3ad1739bf5b69b82b876f73, type: 3}
+  Sky: {fileID: 2100000, guid: 68acc8274e6cbc05368bf5e86385607b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cf9a0f738137d45c288efa78371d4f0c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cafb5ba78e0c9fa80f78f525942654f6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7000
+    RestlessExit: 6800
+    FrenzyEnter: 13500
+    FrenzyExit: 12900
+    RestlessEnterVolume: 26650200
+    RestlessExitVolume: 26647000
+    FrenzyEnterVolume: 26698600
+    FrenzyExitVolume: 26689000

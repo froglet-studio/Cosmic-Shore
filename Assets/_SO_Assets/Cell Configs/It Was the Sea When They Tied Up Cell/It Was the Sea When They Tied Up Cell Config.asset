@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was the Sea When They Tied Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was the Sea When They Tied Up
+  Description: You would not drink it. It is saltier than the sea is, it makes your eyes go. And they get down there with a root as long as a street and they drink it like tea. And then they have got a problem, they are full of salt. So they cry it. It comes out along the leaves in the night in little beads, and if there is a bit of dew it drips, and in the morning you would think that there had been a frost. In a desert. And it falls down underneath, and nothing else can grow in it, not anything, so they have got the place to themselves. They did not mean it nastily. Well. And they are so pretty, that is the thing, they look like something that you would dust a chandelier with. There was a man with a boat, and he tied it up to that one there, and he went in for his dinner. And he came out and there was a bit less. And every year there was a bit less, and he kept on saying, it will be back. That is his boat. It is seventy miles from the water now. Somebody has been painting it, though. Every spring. Fly in under the feathers, right round the light, over the boat, and lick your lips when you come out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 43f820414e88dfb07016dfc59bb6d92b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3a00ce7e088675c29fb260c658508139, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c6867af46081d9df0c9ebffd9f52a537, type: 3}
+  Sky: {fileID: 2100000, guid: f0ca4a410cc11fa3dafcbfc4f5f8da81, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 28d78d84b97fafd976028468ce865d89, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2c8741ecd0705f8af78fc537d36269b3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8900
+    RestlessExit: 8700
+    FrenzyEnter: 13400
+    FrenzyExit: 12800
+    RestlessEnterVolume: 10529200
+    RestlessExitVolume: 10526000
+    FrenzyEnterVolume: 10576600
+    FrenzyExitVolume: 10567000

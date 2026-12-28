@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said It Was a Very Big One Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said It Was a Very Big One
+  Description: His brothers would not let him come fishing. So he hid. He hid under the boards at the bottom of the boat, and they did not find him until they were too far out. And they said, well, you are not having any bait. And he had got a hook, and it was made from his granny's jaw. She said that he could. And he banged his own nose and he used that. And he let it down, and it went down and down, and it went under the door of somebody's house at the bottom of the sea, and he pulled. And the boat went right down at the front, and there were bubbles, and they all thought it was a big fish. And then there was a roof. And then there was grass, and people's fires, and birds and a dog. It was a whole island. And he said, do not touch it until I get back. And they did. They could not wait, they chopped at it. And that is why it is all mountains, and it would have been flat. My cousin lives there and it takes a whole day to get there and a night.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c2ec52d87b8cb902e399b7700c557b5d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: bd4a970db94f8d97c8e8a302a0fa5daf, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 8ad58d89db6b881d6a9c7fa653477d5f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 347ca2d80ec1755e2b04a3157167587b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bd9c0552ce3d277e6b7bc5d3400a60b2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 14900
+    FrenzyExit: 14300
+    RestlessEnterVolume: 77437200
+    RestlessExitVolume: 77434000
+    FrenzyEnterVolume: 77483600
+    FrenzyExitVolume: 77474000

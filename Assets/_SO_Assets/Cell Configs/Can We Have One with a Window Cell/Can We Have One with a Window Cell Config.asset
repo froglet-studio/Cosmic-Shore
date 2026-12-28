@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Can We Have One with a Window Cell Config
+  m_EditorClassIdentifier:
+  CellName: Can We Have One with a Window
+  Description: The core is the window. There was not one. It is a hotel in a cave, there are a hundred rooms and they are all very quiet and they have all got a kettle, and there is a quarter of a mile of rock in every direction. And Mr. and Mrs. Tranter came down in the morning, and they said, it is very nice, but could we have one with a window. The porter is called Lucien. He said that he would see what he could do. He had a think about it. He got a brush, and when they were at their dinner he went into forty one and he did them a window. He did the frame and he did a cross in it, and he did the sea. He put a sun in. And they came up, and they never said a word. She drew the curtain. She said, oh, look, Ronald. And in the morning, while they were at their egg, he went in and he put a boat. He put it on the left. And the next day it was in the middle. And it rained on the Thursday, he did that with a sponge, and they stayed in and they played cards. They could hear it, she said. They had a fortnight, and he never missed. And on the last day there was a man in the boat, and he had got a cap on, with a bit of gold on it, and he was waving. They have booked it for next year. They want the same room. She has asked him if you can get to the beach.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 551c3f22cd80735bf77b634db1bc896a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f4ce4afdbdf583a9a11e78487235144d, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d12f30e5c142eace4ee8dfa09f2304a9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3908c71e65ad76415b6438e3c1462a0d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 24500
+    FrenzyExit: 23900
+    RestlessEnterVolume: 242440200
+    RestlessExitVolume: 242437000
+    FrenzyEnterVolume: 242495600
+    FrenzyExitVolume: 242486000

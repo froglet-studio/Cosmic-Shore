@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -290,6 +291,7 @@ def build(w):
     barn(w)
     field(w)
     core(w)
+    air.fill(w, "barrel", "rope", (W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]), SHOTS, SEED, second="sheep")
     land.first(w, "person", "bale", "tractor", "trailer", "frame", "full", "stack", "roof", "board", "yard", "stubble", "core")
     room.open_starts(w)
 
@@ -322,7 +324,7 @@ SHOTS = {
     "trailer": look(flat(520, 420, 170), flat(170, 60, 130), 104, UP),
     "far": look(S1 * 760 + UP * 560 - S2 * 640, UP * 330, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Wicker", "cytoplasm": ("Grain", "streams"), "sky": "Dawn"}
+PARTS = {"nucleus": "Bells", "membrane": "Harvesthome", "cytoplasm": ("Threshing", "streams"), "sky": "Windmills"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Left or Right, and Then the Same Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: Left or Right, and Then the Same Again
+  Description: It is a very simple life if you are a palm. You go up. And when you have been up for sixty years you stop. And then there was one that was going up, like anybody, and it got about as far as that, and it thought, left or right. And it had never come up before. And it stood there for a fortnight. And it went both. And it was ever so pleased, it thought, well, that is that done. And it got a bit further along, and it had got two of them now, and they both thought, left or right. And there are eight of it at the top there. There are two hundred and fifty six things that it could have been, and it is most of them. And one of its ends is a dentist. And they do not all get on. And the fruit is like gingerbread, it is brown and it has got a string through it, and the baboons do not worry about it, they go up the one that is nearest. And there is a small palm growing up in the middle and they have not said anything to it. They thought that they would let it have its summer. Fly in, and when you get to the light go left, or right, and then the same again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 304bbc0cccad85b693cb091282100be5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3c74e917fee5a4d884f7cbccd42fe895, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3358618e9d3b03e3d2d712f664524dbf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 821bd5565187195213fc9b02226e5223, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6600
+    RestlessExit: 6400
+    FrenzyEnter: 13300
+    FrenzyExit: 12700
+    RestlessEnterVolume: 12914200
+    RestlessExitVolume: 12911000
+    FrenzyEnterVolume: 12962600
+    FrenzyExitVolume: 12953000

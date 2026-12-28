@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Put the River Back After and Nobody Said Where Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Put the River Back After and Nobody Said Where
+  Description: He had been to the biggest city that there was, and he had got in, and nobody had got in for eight hundred years. And he had taken everything that was not stuck down. And he was going to go to Africa with it, and the boats all sank, and then he was poorly, and then he had died. And they did not know what to do. They could not take him home, and they did not want anybody to dig him up. And there was a river. And they had a lot of people who had to do as they were told. So they dug it a new bed, off round the side, and they moved it over. And the bottom was all wet, and there were fish, and they were very surprised. And they dug a big hole. And they put him in it, and he was sitting on his horse. And they put it all in with him. They put in the candlesticks, and they put in the plates, and they put in about twenty five carts of gold. And they filled it in, and they trod it down. And they let the river go back. And it went over the top, as if it had never been anywhere. And they thought about all of those people who had done the digging, and they saw to them as well. And people still go and have a look. And it is quite a long river.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e4d7316d219e9f89fe0ecfd690fd1d4d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 00182bbb453326619aa47b42d7c8f80a, type: 3}
+  Sky: {fileID: 2100000, guid: be93bf65fef1b76eac767be9d314eb24, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dbfb0fb0f0d315d05b30be695be0c7e9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 68c98196be38496abb82b56caf557f4f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 54573200
+    RestlessExitVolume: 54570000
+    FrenzyEnterVolume: 54619600
+    FrenzyExitVolume: 54610000

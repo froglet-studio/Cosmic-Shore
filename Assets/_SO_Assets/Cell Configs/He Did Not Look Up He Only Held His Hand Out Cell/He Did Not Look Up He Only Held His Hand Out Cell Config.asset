@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did Not Look Up He Only Held His Hand Out Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did Not Look Up He Only Held His Hand Out
+  Description: He was a lord, and he was in charge of all the ships, and he was playing cards. And he had been playing since yesterday. And there were four of them, and there was a candle, and there was a lot of money in the middle and it was not anybody's yet. And his man came in, and he said, there is dinner, my lord. And he said, not now. And he came in again and it was breakfast. And he said, not now. And his tummy made a noise, and everybody looked at him, because they thought that it was a clue. And he said, all right. And he said, put the meat between the bread. And his man said, between it. And he said, yes. And he did not look up, he only held his hand out. And it came, and it was beef. And he ate it with one hand, and he had got his cards in the other one, and there was not any grease on them at all. And the man on his left looked at it. And he looked at it for quite a long time. And he put down two shillings, and he said, I will have the same as Sandwich. And he lost, in the end, he lost four thousand pounds. And they called some islands after him, and they changed that. And his friends say he was working, he was at his desk. And you have to cut it in triangles, or it is not the same.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5bfd184ea9e39b641be154238483e1d9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: 58187383adc28a0089b20e2cbd304838, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bac05a06ec3bfeafc477c7546e901b29, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 82ca7eb7b9dafaedf8fb84dfc8623575, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 24209200
+    RestlessExitVolume: 24206000
+    FrenzyEnterVolume: 24256600
+    FrenzyExitVolume: 24247000

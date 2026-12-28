@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Put Them In for a Minute Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Put Them In for a Minute
+  Description: The core is the knot. They were quite straight at five past eight. He went as far as the letter box, and he has put his hand in, and it has come out as this. Nobody has ever seen it being done. There is a troop of scouts down here who think that they can find out how. They have got a book with sixty one knots in it, and it is not one of them. It is a reef knot at the front. In the middle there is a bowline, and it goes round the back of a sheep shank, and then it goes through a key ring that he has not had since he was at school. A small one called Colin says that you just have to find an end. There is only the one end, and it goes in at the left, and it comes out at the left. Skip has told them all to leave it alone, and to stand well back. He has put a hand in his own pocket and he has gone very quiet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9406a77679509d39345fd740f7776096, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7c7fb3132282b91467000f9a56459c2b, type: 3}
+  Sky: {fileID: 2100000, guid: 660dc9cff436346a581b69794ebdcd90, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a8c0652330bfaf1bc2c144dd4b59b44f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b1d0992b81138dce1431822acbde8ce8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 19500
+    FrenzyExit: 18900
+    RestlessEnterVolume: 150550200
+    RestlessExitVolume: 150547000
+    FrenzyEnterVolume: 150604600
+    FrenzyExitVolume: 150595000

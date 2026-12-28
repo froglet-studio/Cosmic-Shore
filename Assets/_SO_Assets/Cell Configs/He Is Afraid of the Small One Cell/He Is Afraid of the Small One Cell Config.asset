@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Afraid of the Small One Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Afraid of the Small One
+  Description: His name is Brutus. It is over the door, and there is a notice on the gate about him, and the postman has written to the council. The core is Brutus. He has gone right to the back. He has pulled the blanket up. He has got a collar with spikes on it, and it is not helping. There is a kitten in the door. She came on Tuesday, in a hat box. She is as big as his nose, and she has got her tail straight up, and she has eaten his dinner out of his own bowl, looking at him. He did a growl. She did a growl as well. Hers was much worse. He has got a bone, and a slipper, and one half of a postman's trousers, and she can have all of it. The flea has lived on him for eleven years, and she is so ashamed.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: fefbd29e419f452866a4269374464d7b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee1e671a8784ca21b0fa21c65d9842c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b7883f58ab38d9d58487746dcc92a775, type: 3}
+  Sky: {fileID: 2100000, guid: 5a43adc9c2e12691fadfb92f12437a60, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f0cf1b6bb10f6cab03ccf8c4f20bf9fc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d859e9b654e8bab30597305e8ce4930a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 22300
+    FrenzyExit: 21700
+    RestlessEnterVolume: 115483200
+    RestlessExitVolume: 115480000
+    FrenzyEnterVolume: 115553600
+    FrenzyExitVolume: 115544000

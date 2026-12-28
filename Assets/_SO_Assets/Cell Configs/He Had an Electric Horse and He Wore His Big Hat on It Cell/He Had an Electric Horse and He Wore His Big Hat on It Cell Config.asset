@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had an Electric Horse and He Wore His Big Hat on It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had an Electric Horse and He Wore His Big Hat on It
+  Description: It is a bedroom and it is the president's, and there is a horse in it, and it has got a plug. And he was a very quiet man, he hardly said anything, and somebody at a dinner said, I have had a bet that I can get you to say three words, and he said, you lose. And he used to have a real horse. And they said that it was too dangerous. And so a man gave him an electric one. And it had buttons. And it could trot and it could gallop, and he did it three times a day. And he had his cowboy hat on and not very much else. And he whooped. And the men who looked after him had to stand there and not laugh. And one of them had a go when he was out. And it got into the newspapers. And it is in his library now. And it does not look very much like a horse.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4780475129f17d4f62dc3a659957c1af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 66a340bb0d838f5e7532ebfdc906e2e2, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5571ba98b5a2f460e5d51fec9fd35462, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d79b7b8d831228bb215b81e830fae782, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 38114200
+    RestlessExitVolume: 38111000
+    FrenzyEnterVolume: 38160600
+    FrenzyExitVolume: 38151000

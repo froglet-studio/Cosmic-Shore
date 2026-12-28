@@ -21,6 +21,28 @@ namespace CosmicShore.Gameplay
         Braid = 6,
         /// <summary>Two arms winding out, like a galaxy's.</summary>
         Whorl = 7,
+        /// <summary>A flat ring round the core with gaps in it, like a planet's.</summary>
+        Disc = 8,
+        /// <summary>Eight hollow balls of shards, no two the same size.</summary>
+        Globes = 9,
+        /// <summary>Three ribbons winding up a throat that opens.</summary>
+        Funnel = 10,
+        /// <summary>A wood of columns, all one way.</summary>
+        Pillars = 11,
+        /// <summary>One fat rope tied in a trefoil round the core.</summary>
+        Knot = 12,
+        /// <summary>Two ropes winding round each other from wall to wall.</summary>
+        Twine = 13,
+        /// <summary>Six jets rising together and falling away on every side.</summary>
+        Fountain = 14,
+        /// <summary>Four bows one inside another, like a rainbow's.</summary>
+        Arches = 15,
+        /// <summary>Two cones of rings, meeting at the core.</summary>
+        Hourglass = 16,
+        /// <summary>Sheets lying one over another, all rolling like a sea.</summary>
+        Swell = 17,
+        /// <summary>Ten balls on a string round the core, a large and a small by turns.</summary>
+        Beads = 18,
     }
 
     /// <summary>
@@ -66,7 +88,14 @@ namespace CosmicShore.Gameplay
             new(0.4319f, 0.8639f, 0.2592f, 0.56f), new(-0.8536f, 0.2988f, 0.4268f, 0.72f), new(0.2261f, -0.3618f, 0.9044f, 0.88f),
         };
 
-        // Braid and Whorl: the axis they turn round, leaning so that neither lies flat to any pilot, and two directions across it.
+        // Globes: each ball's centre, and its radius in w.
+        static readonly Vector4[] Balls =
+        {
+            new(0.52f, 0.18f, -0.35f, 0.30f), new(-0.45f, 0.42f, 0.25f, 0.34f), new(0.05f, -0.62f, 0.22f, 0.27f), new(-0.38f, -0.30f, -0.52f, 0.25f),
+            new(0.28f, 0.50f, 0.55f, 0.22f), new(0.15f, 0.55f, -0.62f, 0.17f), new(0.62f, -0.38f, 0.42f, 0.19f), new(-0.72f, -0.25f, 0.42f, 0.16f),
+        };
+
+        // Braid, Whorl, Disc and every layout after Globes: the axis they turn round, leaning so that neither lies flat to any pilot, and two directions across it.
         static readonly Vector3 Axis = new(0.379f, 0.7581f, 0.5307f);
         static readonly Vector3 AcrossA = new(0.8945f, -0.4472f, 0f);
         static readonly Vector3 AcrossB = new(0.2373f, 0.4747f, -0.8476f);
@@ -143,11 +172,114 @@ namespace CosmicShore.Gameplay
                     d *= d * Mathf.Exp(-h * h * 9f);
                     break;
                 }
+                case CytoplasmLayout.Disc:
+                {
+                    float h = Vector3.Dot(Axis, p), a = Vector3.Dot(AcrossA, p), b = Vector3.Dot(AcrossB, p);
+                    float r = Mathf.Sqrt(a * a + b * b);
+                    float gaps = Mathf.Clamp01((Mathf.Cos(34f * r + 2.2f * Mathf.Sin(9f * r)) + 0.35f) / 0.6f);
+                    d = gaps * Mathf.Exp(-h * h * 160f) * Mathf.Clamp01((r - 0.30f) / 0.05f);
+                    break;
+                }
+                case CytoplasmLayout.Globes:
+                {
+                    d = 0f;
+                    foreach (Vector4 ball in Balls)
+                    {
+                        float off = Vector3.Distance(p, ball) - ball.w;
+                        d = Mathf.Max(d, Mathf.Exp(-off * off * 2200f));
+                    }
+                    break;
+                }
+                case CytoplasmLayout.Funnel:
+                {
+                    float h = Vector3.Dot(Axis, p), a = Vector3.Dot(AcrossA, p), b = Vector3.Dot(AcrossB, p);
+                    float wide = (h + 0.9f) / 1.8f;
+                    float off = Mathf.Sqrt(a * a + b * b) - 0.10f - 0.62f * wide * wide;
+                    d = Mathf.Exp(-off * off * 260f) * Mathf.Clamp01((Mathf.Cos(3f * Mathf.Atan2(b, a) - 13f * h) + 0.25f) / 0.8f);
+                    break;
+                }
+                case CytoplasmLayout.Pillars:
+                {
+                    float a = Vector3.Dot(AcrossA, p), b = Vector3.Dot(AcrossB, p);
+                    float c = Mathf.Sin(9.5f * a + 1.2f * Mathf.Sin(4f * b)) * Mathf.Sin(9.1f * b + 1.2f * Mathf.Sin(4.4f * a));
+                    d = Mathf.Clamp01((Mathf.Abs(c) - 0.62f) / 0.25f);
+                    d *= d;
+                    break;
+                }
+                // The layouts from here on have hard edges: a soft edge is lost in the haze of the other shards.
+                case CytoplasmLayout.Knot:
+                {
+                    float h = Vector3.Dot(Axis, p), a = Vector3.Dot(AcrossA, p), b = Vector3.Dot(AcrossB, p);
+                    float r = Mathf.Sqrt(a * a + b * b) - 0.56f, turn = 1.5f * Mathf.Atan2(b, a);
+                    d = 0f;
+                    for (int k = 0; k < 2; k++)
+                    {
+                        float f = turn + Mathf.PI * k;
+                        float across = r - 0.28f * Mathf.Cos(f), along = h - 0.28f * Mathf.Sin(f);
+                        d = Mathf.Max(d, Mathf.Clamp01((0.0121f - across * across - along * along) / 0.004f));
+                    }
+                    break;
+                }
+                case CytoplasmLayout.Twine:
+                {
+                    float h = Vector3.Dot(Axis, p), a = Vector3.Dot(AcrossA, p), b = Vector3.Dot(AcrossB, p);
+                    float c = 0.42f * Mathf.Cos(4.2f * h), s = 0.42f * Mathf.Sin(4.2f * h);
+                    float one = (a - c) * (a - c) + (b - s) * (b - s), other = (a + c) * (a + c) + (b + s) * (b + s);
+                    d = Mathf.Clamp01((0.0169f - Mathf.Min(one, other)) / 0.005f);
+                    break;
+                }
+                case CytoplasmLayout.Fountain:
+                {
+                    float h = Vector3.Dot(Axis, p), a = Vector3.Dot(AcrossA, p), b = Vector3.Dot(AcrossB, p);
+                    float r = Mathf.Sqrt(a * a + b * b), off = OffNearest(Mathf.Atan2(b, a), Mathf.PI / 3f, out _);
+                    float side = r * Mathf.Sin(off), from = r * Mathf.Cos(off) - 0.36f;
+                    float slope = 13.2f * from, rise = h - 0.62f + 6.6f * from * from;
+                    d = Mathf.Clamp01((0.011f - rise * rise / (1f + slope * slope) - side * side) / 0.004f);
+                    break;
+                }
+                case CytoplasmLayout.Arches:
+                {
+                    float h = Vector3.Dot(Axis, p), a = Vector3.Dot(AcrossA, p), b = Vector3.Dot(AcrossB, p);
+                    float s = Mathf.Sqrt(a * a + (h + 0.55f) * (h + 0.55f)) - 0.45f;
+                    float off = s - 0.24f * Mathf.Clamp(Mathf.Round(s / 0.24f), 0f, 3f);
+                    d = h > -0.6f ? Mathf.Clamp01((0.003025f - off * off - 0.15125f * b * b) / 0.0015f) : 0f;
+                    break;
+                }
+                case CytoplasmLayout.Hourglass:
+                {
+                    float h = Vector3.Dot(Axis, p), a = Vector3.Dot(AcrossA, p), b = Vector3.Dot(AcrossB, p);
+                    float off = (Mathf.Sqrt(a * a + b * b) - 0.10f - 0.72f * Mathf.Abs(h)) / 1.23f;
+                    d = Mathf.Clamp01((0.0030f - off * off) / 0.0012f) * Mathf.Clamp01((Mathf.Cos(26f * h) + 0.5f) / 0.6f);
+                    break;
+                }
+                case CytoplasmLayout.Swell:
+                {
+                    float h = Vector3.Dot(Axis, p), a = Vector3.Dot(AcrossA, p), b = Vector3.Dot(AcrossB, p);
+                    float s = Mathf.Sin(9f * (h + 0.07f * Mathf.Sin(6f * a + 1.4f * Mathf.Sin(2f * b)) + 0.04f * Mathf.Sin(5f * b)));
+                    d = Mathf.Exp(-(s * s) * 16f);
+                    break;
+                }
+                case CytoplasmLayout.Beads:
+                {
+                    float h = Vector3.Dot(Axis, p), a = Vector3.Dot(AcrossA, p), b = Vector3.Dot(AcrossB, p);
+                    float r = Mathf.Sqrt(a * a + b * b), off = OffNearest(Mathf.Atan2(b, a), Mathf.PI / 5f, out float n);
+                    float from = r * Mathf.Cos(off) - 0.66f, side = r * Mathf.Sin(off);
+                    float ball = 0.10f + 0.07f * (Mathf.Abs(n) % 2f);
+                    d = Mathf.Clamp01((ball - Mathf.Sqrt(from * from + side * side + h * h)) / 0.02f);
+                    break;
+                }
                 default:
                     return 1f;
             }
             float keep = KeepOf(layout);
             return keep + (1f - keep) * d;
+        }
+
+        /// <summary>How far <paramref name="turn"/> is from the nearest of the directions <paramref name="step"/> apart, and which one that is.</summary>
+        static float OffNearest(float turn, float step, out float which)
+        {
+            which = Mathf.Round(turn / step);
+            return turn - which * step;
         }
 
         /// <summary>One shard's place in a sphere of <paramref name="radius"/> round the origin. Even draws exactly the

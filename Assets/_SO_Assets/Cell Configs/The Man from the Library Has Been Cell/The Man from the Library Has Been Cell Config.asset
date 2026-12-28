@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Man from the Library Has Been Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Man from the Library Has Been
+  Description: The core is chapter one. They make it out of paper. You find a bit of something, and you chew it, and it goes up on the wall, and it is mostly fence. And on the way home one of them had found a book. It had been left on a bench. It was a big one, and it did the whole house. And it was Hilary who noticed, she was doing the ceiling in the nursery. She said, it is the doctor. And they said, what is. And she said, it says here, he has never been to Venice at all. Well, they have none of them done a stroke since. There are four hundred, and they go round from room to room with their finger on it. You have to go up the back stairs for chapter nine. It is a good one, there is a lady with a trunk. And they had got as far as the boat, and it was the last night, and she turned round. And that was the fence. They had run out. They have looked everywhere. They had the lining out of the cupboards. And on Friday there was a man, up a ladder, with a net on, and he put his head in. He said that it was eleven years late. And it went very quiet, and every one of them turned round and looked at him. And he looked at the wall. And he said, oh, I know this one. He took his net off, and he sat down on the top of the ladder. He did the voices.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c0980fb001e389e090f38e9a091003d7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fe6e15b8ec6a78016beb75cb4ca1c70d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8ec5d1d0348f0e17d8735fcf024c55a9, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 51bc68e565cb0dd37dd659c4b2299142, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b0e73aa549372a3c8cd202e51cd01632, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12800
+    RestlessExit: 12600
+    FrenzyEnter: 24600
+    FrenzyExit: 24000
+    RestlessEnterVolume: 111946200
+    RestlessExitVolume: 111943000
+    FrenzyEnterVolume: 112004600
+    FrenzyExitVolume: 111995000

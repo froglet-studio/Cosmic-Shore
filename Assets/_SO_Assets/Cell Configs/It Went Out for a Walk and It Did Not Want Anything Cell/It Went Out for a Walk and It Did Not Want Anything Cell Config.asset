@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Went Out for a Walk and It Did Not Want Anything Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Went Out for a Walk and It Did Not Want Anything
+  Description: There was a man who drew, and he said that a line is a dot that has gone for a walk. And it does not want anything. It is only out. And it went along by itself for a bit, and it went up and it went over. And then it met another line, and that one had got a dog with it, and it could not keep still, and it went round and round the first one all the way down the road. And they came to a river, and it was all little waves, and there was a boat. And there was a field, and somebody had ploughed it. And there was a bit of fog. And they met a man with a basket, and there was a child with very curly hair, and then it got dark, and there was lightning, and there were some stars. And they were nearly home. And it was the same line the whole time, and he had not once taken the pencil off. And his cat walked across it when it was wet, and there was a foot in the corner, and he said, leave it, some very clever people will wonder one day how I did that. And it went home, and it went in, and it shut the door. And it was a dot again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: fc7efb050b88b921aa7cc4ac88055abc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a6bd2a86b597b809bd06665fb01ae3eb, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: af857a6d65521bea11c6bb83b892c5fc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8cbb313ac9e9775a7f06175c682be8cf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 15451200
+    RestlessExitVolume: 15448000
+    FrenzyEnterVolume: 15497600
+    FrenzyExitVolume: 15488000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Would Like It Back When You Have Finished Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Would Like It Back When You Have Finished
+  Description: There was a man who had an accident, with a gun, in a shop. And nobody thought that he would get better, and he did get better, he was very strong, he could carry a canoe. But there was a hole. It never did grow over. It was in his side, and it went right in, and it was his tummy, and if you lifted up the flap you could look. And the doctor thought, well, nobody has ever had one of those. Everybody used to say it was like a mill in there, or a stew, but no one had ever been to see. So he got some beef, and he tied it on a bit of string, and he let it down. And he had a cup of tea and he pulled it up again and looked. He did a bit of cabbage. He did an oyster. He did a raw one and a cooked one. He wrote down how long it was before each of them went. And he found out that it is a juice, and it comes in down the sides like sweating, but only when there is somebody at home. And when the man was cross, it all stopped. He was often cross. He had got a wife, and he had got to stand there with a bit of beef in him. He used to run away, right back to Canada, and the doctor would write to him. They did it two hundred times. And he lived a lot longer than the doctor did.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: dac7c7dca863f8e0e7c560fc01321a7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2f83bc1f96883b7b9f4f526a046106de, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6da1eaa76d7ee98c2709cf8b6d2185e4, type: 3}
+  Sky: {fileID: 2100000, guid: 3f97879e8ba8609c5f7831f9a38a102e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8fa29faba212511294ebfa76bcf4bde9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2fd4dd1c2d25e595b2f7301b46cd2e97, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 31365200
+    RestlessExitVolume: 31362000
+    FrenzyEnterVolume: 31411600
+    FrenzyExitVolume: 31402000

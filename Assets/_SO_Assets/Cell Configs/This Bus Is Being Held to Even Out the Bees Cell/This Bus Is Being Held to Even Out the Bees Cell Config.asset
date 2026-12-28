@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: This Bus Is Being Held to Even Out the Bees Cell Config
+  m_EditorClassIdentifier:
+  CellName: This Bus Is Being Held to Even Out the Bees
+  Description: There's a man drives a bus, it's the forty-three. And he's at the stop, and there's a bee on the step. And it's not moving. It's sort of rowing. And he's put his handbrake on. He's got a flask, he has two sugars, he's got them in a twist of paper. And he's done it in the spoon with a drop of water, and he's got down on his knees, on the step. And he's held it. And everybody's come down the bus to have a look. And it's done nothing. And it's put its tongue out. It's got a long one. And you could see its back end going, like that. And there's a lady said, I've got a hospital appointment. And she said, no, leave it, let it finish. And it's had a wipe of its face. And it's gone up, and it's gone round the bus once, and it's gone out of the skylight. And they all clapped. And he wrote on the sheet, delayed, bee.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 439acb5f0a785fce588cdecbdb8f7ce4, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a768d6077b2e333ca2e8d02a8f872d58, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 64f581f5e58a799d8c582c4ff0f22700, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 18900
+    FrenzyExit: 18300
+    RestlessEnterVolume: 56084200
+    RestlessExitVolume: 56081000
+    FrenzyEnterVolume: 56132600
+    FrenzyExitVolume: 56123000

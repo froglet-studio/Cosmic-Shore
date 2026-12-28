@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Went and Got a Policeman Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Went and Got a Policeman
+  Description: He's sat in his car, he's a police officer, he's in Cincinnati. And there's a noise. And it's a goose. It's pecking his door. And he's thrown it a bit of his sandwich, and it doesn't want it, and he thinks, well, that's not right. And it goes off a bit and it stops and it looks at him. And it comes back and it pecks the door. So he's got out. He's followed it. He's followed a goose a hundred yards across a car park, on the radio they've said, what's your position. And there's a balloon, somebody's let go of it, and there's a baby one all done up in the string, it's got it round both its legs. And the goose stood there. They're terrible, geese, they'd have your arm. And she just stood next to him and she watched. And his mate's undone it. It took her ten minutes. And off they went. It was the week of Mother's Day. It said it on the balloon.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b0c10d245fe037165c025b3399ebf26d, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e4b663e003cb3c118c25570aa204f15c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 48f5ba2ff212b621e6163b08ee0dcdf9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 19500
+    FrenzyExit: 18900
+    RestlessEnterVolume: 39721200
+    RestlessExitVolume: 39718000
+    FrenzyEnterVolume: 39769600
+    FrenzyExitVolume: 39760000

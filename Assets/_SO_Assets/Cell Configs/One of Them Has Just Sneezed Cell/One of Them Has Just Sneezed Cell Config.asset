@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One of Them Has Just Sneezed Cell Config
+  m_EditorClassIdentifier:
+  CellName: One of Them Has Just Sneezed
+  Description: Mr Dobbs counts them every night before he puts the lights out. The core is the spare wax. It is what was left over when they had finished, and somebody puts a new nose on it now and then to keep their hand in. There are eleven. There is the king, and there is the Viking, and there is the lady with the snake, and the first man on the moon, and so on down to the baker, who won a competition. Tonight he has got to twelve. So he has gone back to the door and begun again. The twelfth is between the king and the Viking. He is in a striped jersey and he has got a small black mask, and he is holding a feather duster up in the air like a torch, and there is a card round his neck in pencil that says that he is Lord Nelson. He is really very good. He has not breathed out since ten to. Mr Dobbs has got his lamp right up to his face now, and it is the duster that has done it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: de412d90764dff4fd9d74e4f9753d0ef, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26b758daf9fdeb37a08af735f9dc91af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d1cb6a8ed682acdf4c3dd1cf85ce5ae7, type: 3}
+  Sky: {fileID: 2100000, guid: 9287623278d220c8ac06aa1eddbf53cb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ad858e78b3780f42102e5c8c68025298, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0de9ce0d48e9184d6596fbc34f139af5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11600
+    RestlessExit: 11400
+    FrenzyEnter: 25600
+    FrenzyExit: 25000
+    RestlessEnterVolume: 116040200
+    RestlessExitVolume: 116037000
+    FrenzyEnterVolume: 116095600
+    FrenzyExitVolume: 116086000

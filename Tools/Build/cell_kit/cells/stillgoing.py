@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -319,6 +320,7 @@ def build(w):
     hedges(w)
     field(w)
     core(w)
+    air.fill(w, "hat", "fence", (W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]), SHOTS, SEED, second="boot")
     land.first(w, "jockey", "saddle", "horse", "ditch", "hedge", "rail", "hat", "person", "stand", "roof", "tent", "turf", "field", "core")
     room.open_starts(w)
 
@@ -351,7 +353,7 @@ SHOTS = {
     "loose": look(spot(3.70, 0.12)[0] + spot(3.70, 0)[1] * 110, spot(HEDGES[3] + 0.62, 0.0)[0] + spot(3.06, 0)[1] * 70, 104, at(3.4)),
     "far": look(at(4.6, 0.75, 1120), at(4.6, 0.1, 470), 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Bunting", "cytoplasm": ("Leaf", "streams"), "sky": "Dawn"}
+PARTS = {"nucleus": "Bells", "membrane": "Trojanhorse", "cytoplasm": ("Farriery", "streams"), "sky": "Tipis"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

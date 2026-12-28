@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Brought It for Show and Tell Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Brought It for Show and Tell
+  Description: Susan has brought a shell. Everybody had a listen. Paul has got a conker that beat eleven others, and Janet has got a tooth, and it is not one of hers. The core is the globe from the teacher's desk. Then it was Timothy's turn. Timothy does not say very much, as a rule, and he sits near the back. He stood up, and he said, this is my dragon. He said that it was a boy one, and that he found it, and that it likes toast. He said that they can live to be nine hundred. Nobody put a hand up. It came in by the big doors, and it has gone right round the room behind the desks, and its tail has knocked over the nature table. It is being ever so good. Miss Bell is under her desk. She has asked, in quite a small voice, if it does anything. Timothy has turned round to it, and he has said, go on then.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 10ecc27a1c2930b95107d35887d8fd56, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0605de5e7dbf45b1db7e14582b0469f6, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 98f399e9af9ff8edcb66047b3fe54939, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 85dc146c6ddea515f2f2eabcae9039f0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 18500
+    FrenzyExit: 17900
+    RestlessEnterVolume: 71718200
+    RestlessExitVolume: 71715000
+    FrenzyEnterVolume: 71774600
+    FrenzyExitVolume: 71765000

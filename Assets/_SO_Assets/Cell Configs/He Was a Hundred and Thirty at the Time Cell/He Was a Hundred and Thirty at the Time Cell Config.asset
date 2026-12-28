@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was a Hundred and Thirty at the Time Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was a Hundred and Thirty at the Time
+  Description: There was a wave, the big one, and it left a baby hippo on a reef by itself. It took all day to get it off, with a net for sharks. They put it in a park, and it got out of the lorry and looked round for something large and round and grey, and there was one, so it went and hid behind him. He was a tortoise. He was a hundred and thirty. He hissed at it and walked away, and it walked after him, and by the end of the week he had given up. They ate together, and slept in a heap. He never said that he liked it. He did stop walking away.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: bdc821631ae16a4b098b09580205e65e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 19aac2622cd031f8c77549c772bacd09, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ab9fd3e6979f516152b10b8596047ac6, type: 3}
+  Sky: {fileID: 2100000, guid: 942e2b3f19cf8730425fe1a773162465, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a53ff933542354bc49a59ecf248a371d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 63d87f6bb245841f42512b3e29dfffae, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 19900
+    FrenzyExit: 19300
+    RestlessEnterVolume: 56023200
+    RestlessExitVolume: 56020000
+    FrenzyEnterVolume: 56073600
+    FrenzyExitVolume: 56064000

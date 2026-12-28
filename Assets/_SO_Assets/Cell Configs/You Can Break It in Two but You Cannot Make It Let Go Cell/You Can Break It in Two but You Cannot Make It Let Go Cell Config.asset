@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Can Break It in Two but You Cannot Make It Let Go Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Can Break It in Two but You Cannot Make It Let Go
+  Description: It had been about a saucepan. It was not about the saucepan. And he had gone out, and he had shut the door very quietly, and that was worse. And she had got the dinner to do for one. And there was a root. And she did not get the knife, she just took hold of it, and she snapped it, it was a very good noise. And she had one in the one hand and one in the other. And she pulled. And it did not come. And she held it up to the window. And there were threads. They went from every hole across to the other hole, and there were hundreds. You could hardly see them. And she pulled a bit more and they got longer. And she went back as far as the sink. And they were still on. And her arms were right out, like somebody telling you about a fish. And there was the evening coming through it all, and it was gold. And he was on the stairs. He had got as far as the third floor, and he had stood there, and there was something in his chest like a hook. It was not strong. It was only that it did not stop. And he turned round. And she heard the feet. And she had got both her hands full and she could not open the door. Fly in through any of the holes, along the threads, round the core, and out through the other half.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0842c4fc5e553b7af4140d8f5806e238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d4f920307c6bf641cabeea2d9968c1f8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f441cf870b12b9d4121d2056c157a8e4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4e411fd11dc65f75e4dac11bb8af051f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8000
+    FrenzyExit: 7400
+    RestlessEnterVolume: 56149200
+    RestlessExitVolume: 56146000
+    FrenzyEnterVolume: 56196600
+    FrenzyExitVolume: 56187000

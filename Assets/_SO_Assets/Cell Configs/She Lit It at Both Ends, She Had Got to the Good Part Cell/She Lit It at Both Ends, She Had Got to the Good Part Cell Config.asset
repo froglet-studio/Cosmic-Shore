@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Lit It at Both Ends, She Had Got to the Good Part Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Lit It at Both Ends, She Had Got to the Good Part
+  Description: You had one a night. That was the rule. You could see to eat, and you could see to go up, and that was your lot. And she had been knitting the same thing since August. It was for somebody that was coming in the spring, it was going to be very small. And she had done the back, and she had done the front, she had done the one sleeve. And it was February. And it was all going right, you know how it does, it was just coming. And the light went down to the nip. And she looked at it. There was that much left. And she thought about it, she is not a person who does that kind of thing. And she turned it up, and she lit the other end. And it was like the sun coming out. She could see right into the corners. There was a mouse there with its mouth open. She said, you have not seen anything. And she did the other sleeve. Fly under the bright end, over the top along the rush, and down to the other end before it gets there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1e0824a11cc9cf8c230ce7e0d66ae5f3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 30f280cbbdbabaed4d2a88c180da54f0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2800
+    RestlessExit: 2600
+    FrenzyEnter: 7400
+    FrenzyExit: 6800
+    RestlessEnterVolume: 13526200
+    RestlessExitVolume: 13523000
+    FrenzyEnterVolume: 13573600
+    FrenzyExitVolume: 13564000

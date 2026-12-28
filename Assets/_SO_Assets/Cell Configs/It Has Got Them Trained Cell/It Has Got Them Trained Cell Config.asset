@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Got Them Trained Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Got Them Trained
+  Description: There's a palace with a bishop in it, and there's a moat, and there's a window with a bell. And there was a lady lived there a hundred and fifty years ago, she was the bishop's daughter, and she'd got time on her hands. So she hung a rope out. And when they pulled it she threw them some bread. It took her a summer. Well, she's long gone. There's been eleven bishops. And the swans have shown the other swans. It'll come round the corner about ten past twelve, it's got five little ones behind it, they're all grey, they're all watching. It gets hold of the rope and it gives it a really good pull. It looks up at the window. It gives it another one. And you can hear somebody running, there's a lady coming down the stairs with a bucket and she's still got her glasses on her head. It's got a face on it like you've kept it waiting. It doesn't think it does a trick. It thinks that she does.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 59d0a6fffa80b3ef40d5a6216544df78, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c8e49f58fb2a87d303cffb4bb4d97027, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 84ab09958f220c58dc51199e91a497ff, type: 3}
+  Sky: {fileID: 2100000, guid: bc715962fd4fff56eade53ead082d617, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 439b9209ec0b2e43f42eaa4d8ad4d5c6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9825d5d443ed4dcdd9a73675ae254b78, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7000
+    RestlessExit: 6800
+    FrenzyEnter: 16300
+    FrenzyExit: 15700
+    RestlessEnterVolume: 29607200
+    RestlessExitVolume: 29604000
+    FrenzyEnterVolume: 29656600
+    FrenzyExitVolume: 29647000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Come Down in the Lift at Eleven Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Come Down in the Lift at Eleven
+  Description: It was a joke. He'd been shooting, the manager, it was 1933, and he and his friend had had some whisky, and they put some ducks in the fountain. In the hotel. It's a big marble one, it's in the middle of where you have your drinks. And everybody was so pleased. So then there was a bellman who'd used to be in the circus, and he said, I can teach them to do that. And he did it for fifty years. So at eleven o'clock the lift comes down and it goes ping, and there's a red carpet, and there's a march on, and out they come. There's five. They've got their heads up. They know. They go all the way along with everybody sat on the floor on both sides, and up three little steps, and in, plop, plop. And they do a day's work, they go round. And at five o'clock he taps with his stick, and they get out, and they go home. They've got a palace up there. And they never have duck, in the restaurant, they never have.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11e736316451514372fc81657464446a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 87cd142b010e7d608a3a1f7a103efa2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d66b6a62d99ef116d2e139f834c6ace2, type: 3}
+  Sky: {fileID: 2100000, guid: 819e86ef37fc83150ff7a85c6cbb97d9, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 32c5e9647c32895ba79e96498d2cbb62, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4429226d33697ebc1f6fa17c5191f7a5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 12800
+    FrenzyExit: 12200
+    RestlessEnterVolume: 44470200
+    RestlessExitVolume: 44467000
+    FrenzyEnterVolume: 44519600
+    FrenzyExitVolume: 44510000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Got One Stone for Every Day and You Lie On the Top Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Got One Stone for Every Day and You Lie On the Top
+  Description: It is a tower and it is the shape of a bottle, and there is somebody lying down on the top. It is called Cheomseongdae, and it is in Korea, and it is the oldest one that there is. A queen had it made. She was Queen Seondeok, and it was in about 640. And when she was a little girl, somebody sent her dad a picture of some flowers, and there were some seeds with it, and she looked at it, and she said they are not going to smell. And he said how do you know that. And she said that there are not any bees in it. And they grew them, and they did not smell. So she was the queen. And she wanted to know what the stars were up to. And they made it out of stone, and there are about three hundred and sixty two of them, or it is three hundred and sixty five, it depends which ones you count, and there are twenty seven rows, and she was the twenty seventh. And there is a window half way up, and there is no door. You put up a ladder, and you got in at the window, and then there was another ladder. And at the top there were some boards. And you lay on your back. And they were up there every night, and they wrote it down if there was a new one. And there have been earthquakes, and it leans a bit. It has never come down. It has been there for fourteen hundred years, in a field, looking up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ebf0f2d461281e219502b3c9d05befdf, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 170a7d11b8a120877771c2fa104f60c8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b636b3e09afa18f08352e44e300bba87, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 91754718d980597bb3dd998641f21bb4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 25799200
+    RestlessExitVolume: 25796000
+    FrenzyEnterVolume: 25846600
+    FrenzyExitVolume: 25837000

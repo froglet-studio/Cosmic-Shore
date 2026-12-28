@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Gone Back In with the Same One Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Gone Back In with the Same One
+  Description: The core is the bowl. It is the onion one. It was a carrot. He put it in, and he had a bite off the end of it, and he was telling somebody about a boiler, and he put it in again. There was a gasp. The music stopped. They have got ropes round it now, and lamps, and a man on a very high chair, and they are showing it again from the other side. It went in, there. Bite. There. He says that he turned it round. The whole room has gone quiet. Did he turn it round. It would make all the difference. They have sent for the carrot. There is one lady who saw it plainly, and she is being very brave. Nobody has had any dip since. It has got the mark in it, and it is a good deep one, and they have put a small flag beside it with the number four on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 092d951af7cbd439a968a92eb269f2a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 59cd606cff93e2e7fa89cf65357010b6, type: 3}
+  Sky: {fileID: 2100000, guid: 65d57b4c746b60feab02767f8e8f4027, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3de7cbe9480555fbc0c54c0aeb503cbf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c83d760c35279c0560b645baeeb925b1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 19200
+    FrenzyExit: 18600
+    RestlessEnterVolume: 144192200
+    RestlessExitVolume: 144189000
+    FrenzyEnterVolume: 144248600
+    FrenzyExitVolume: 144239000

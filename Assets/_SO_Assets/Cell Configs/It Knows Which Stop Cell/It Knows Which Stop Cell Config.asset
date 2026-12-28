@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Knows Which Stop Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Knows Which Stop
+  Description: There's about five hundred of them live down there, and there's twenty or so have worked out the trains. They live out at the end where it's quiet, and there's factories, and in the morning they come in with everybody else. They wait on the platform. They let people off. They like the front carriage or the back one, there's fewer feet. And it gets on, and it has a look round, and it lies down in the middle of the floor, and that's a full train, it's ten past eight, and everybody just stands round it. They read their paper over the top of it. It's fast asleep. It's got one ear up. And there's a lady says the name of the station, it's a lady going into town and a man coming home, they've got that sorted out, and it doesn't move, and it doesn't move, and then it gets up. That's the one. That's the one with the kebabs. It'll do the crowds till five. It looks sad at people. And then it goes home, and if it's nodded off and missed its stop, it gets out, and it crosses over.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11e736316451514372fc81657464446a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b55afe8ec6c4f4576821404bfe313da1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cf5ee72445ad4091ffdc02172b7363c7, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4e17b9e6df399ae1800cd697b6964771, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 164836800f8353cdbdd6a4c91edd813a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 19800
+    FrenzyExit: 19200
+    RestlessEnterVolume: 42076200
+    RestlessExitVolume: 42073000
+    FrenzyEnterVolume: 42125600
+    FrenzyExitVolume: 42116000

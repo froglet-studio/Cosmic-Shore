@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were All Facing the Other Way Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were All Facing the Other Way
+  Description: The core is the horses, under a sheet. It all goes in here in November, when the wet comes, and it comes out again at Easter, and Mr Fitch sits with it. He has a chair, and a stove, and a flask. He used to do the tickets. And it is a very quiet job. It is only that at three in the morning there is a sort of a creak, and the big wheel goes round. It just goes the once, ever so slowly, and it stops. The first year, he ran. He put it down in the book as wind. And then he had a think about it. It had been standing still since November, with its arms up, you would want to turn over. So now he goes round at five to three and he sees that there is nothing in the way. And this winter there was one of the horses had got its head out. It was out at the front, under the edge of the sheet, and it was looking at him. It is a green one with a gold nose. He looked at it, and it looked at him. He had been with that fair for thirty one years, and nobody had ever asked him if he wanted a go. And it lifted up. It was only the corner of the sheet, and it was only about as high as a step. He has not put that in the book at all. And when they came for it at Easter they had the sheet off, and there was a young man who said, well, that is a funny thing. They were all facing the other way. Mr Fitch was folding up his chair. He said that he had wanted to see where it had been.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c483856e4415c5d991e2a636ab45e823, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fb47b19a23aca15d7ae64bbc4543d306, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5a949089d09e2a30b897023fc27919a5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d2e0fe58d99aafc9e45226ca99bc15e4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11000
+    RestlessExit: 10800
+    FrenzyEnter: 21900
+    FrenzyExit: 21300
+    RestlessEnterVolume: 219040200
+    RestlessExitVolume: 219037000
+    FrenzyEnterVolume: 219100600
+    FrenzyExitVolume: 219091000

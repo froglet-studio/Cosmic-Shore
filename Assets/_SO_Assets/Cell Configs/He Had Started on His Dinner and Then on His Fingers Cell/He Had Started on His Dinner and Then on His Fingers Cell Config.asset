@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Started on His Dinner and Then on His Fingers Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Started on His Dinner and Then on His Fingers
+  Description: He wanted a new dining room, with a big roof, so that he could have people round. And he wanted one tree for it. And it was a very old one, and it had got ribbons on, and people had hung little cards on it to say thank you. And his men did not want to do it. And he said, give it here. And he hit it, and it went white, all of the leaves, and it groaned. And there was somebody in it. And he did not stop. And it came down on all of the other ones. And the lady that it belonged to was so cross that she sent somebody to see him, and it was Hunger. And she was so thin that you could see all of her bones. And she came when he was asleep, and she breathed on him. And he had a dream that he was eating. And he woke up, and he had breakfast, and he had it again. And he had what they were having in the next town. And the more he had, the more he wanted. And he sold the plates. And he sold the house. And he sold his daughter, and she came home, and he sold her again. And then there was nothing left on the table at all. And he looked down. And he had got two hands.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 88f0652b35352e775415ca001ff283fc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 87d55e4c1bb6e12a7ba88b033f209ba9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: be93bf65fef1b76eac767be9d314eb24, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3c59a3c4e1ef3bc8f3b550fb23a0432f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2ed4a0c8b7a22728a40963037fa2a79c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 29670200
+    RestlessExitVolume: 29667000
+    FrenzyEnterVolume: 29716600
+    FrenzyExitVolume: 29707000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One of Them Has Got to Stay Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: One of Them Has Got to Stay Up
+  Description: You're sitting by the fireplace with a book and a stick comes down. You look at it. Then there's another one. Up on the roof there's a jackdaw with a twig that's longer than it is, and it's walking round the pot, trying it this way and that way, and it gets it over the hole and lets go. It listens. It's got its head on one side. It goes all the way down. So it goes and gets another one. The idea is that one of them will go across and stay there, and then you put one on that. It's done two hundred and there's a wheelbarrow full in your front room. Its wife's come. She's got some sheep. She looks down the hole with one eye, that very pale eye, and she looks at him. And she drops the wool down. And about the ninth of April, somewhere past the bend, there's a click.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c6053a40e72a5f0454d7c3e62b090f00, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 976ce18ac156431736d73b1a999eaf1a, type: 3}
+  Sky: {fileID: 2100000, guid: ea5809cef41413fa6cf9cf2ef54ab8b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 991baac3e5fcb630afcf21aa536eca34, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bf8e2d23edca6a8eb4688ec46bb878cc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6600
+    RestlessExit: 6400
+    FrenzyEnter: 16700
+    FrenzyExit: 16100
+    RestlessEnterVolume: 19009200
+    RestlessExitVolume: 19006000
+    FrenzyEnterVolume: 19058600
+    FrenzyExitVolume: 19049000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Left the Mule to His Good Friend Him Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Left the Mule to His Good Friend Him
+  Description: An old man had died, and he was rich, and all of his family came. And they cried. And then somebody said that he had left it all to the monks. And they stopped crying, and they looked for the will, and they pulled all of the drawers out. And it was true, it was the monks. So then they really cried. And there was a man they did not like, he was from the country, and his girl wanted to marry one of them. And he came in and he had a look. And he said, does anybody else know that he is dead. And they said, no. And he said, right, put him in the other room, and give me his hat. And he got in the bed. And he pulled it up to his nose. And they sent for the lawyer. And he did the voice. And they all came up, one at a time, when nobody was looking, and they said, get me the mule, get me the mill. And he said, yes, yes. And then he did the will. And he gave them each a little field. And he said, and the mule, that is for my good friend, and it was him. And the house. And they could not say a thing, because they had all helped.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 06a3704c41c27f9ca887f555c38757ad, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 67c82534d6782b2986c83754a8f6e59f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fcaec8110a9b28062e28e0794de7bc22, type: 3}
+  Sky: {fileID: 2100000, guid: 16f17e6695e3e536b927054edea68f44, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4db95380797804cacda468e3cbff91b1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 671745c21f11343d10695346ce764711, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 11000
+    FrenzyExit: 10400
+    RestlessEnterVolume: 92813200
+    RestlessExitVolume: 92810000
+    FrenzyEnterVolume: 92860600
+    FrenzyExitVolume: 92851000

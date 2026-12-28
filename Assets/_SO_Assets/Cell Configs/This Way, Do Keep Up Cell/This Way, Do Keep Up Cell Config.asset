@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: This Way, Do Keep Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: This Way, Do Keep Up
+  Description: It knows where the bees are, but it can't get in. You can get in, but you don't know where the bees are. So you go out and call it, a sort of purr and then a hum, the way that your father did, and it comes. It goes on to the next tree and looks back to see if you're coming. It does that for about a mile. When you've smoked them out and had the honey you leave it the wax, on a clean leaf. You have to leave it something. Everybody knows somebody who didn't.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 26dbab663bce4a01a2ae5a7616d29be3, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b73cf9bc0c1cbb93bffc0abeb598a1de, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 439acb5f0a785fce588cdecbdb8f7ce4, type: 3}
+  Sky: {fileID: 2100000, guid: c53d96d7a3abbd65da568c2793aaa5ce, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 764885560e8a8ada92ebefd04e1b2744, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 63c8eedeed66c874c997a8509d786d9f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 19000
+    FrenzyExit: 18400
+    RestlessEnterVolume: 36957200
+    RestlessExitVolume: 36954000
+    FrenzyEnterVolume: 37008600
+    FrenzyExitVolume: 36999000

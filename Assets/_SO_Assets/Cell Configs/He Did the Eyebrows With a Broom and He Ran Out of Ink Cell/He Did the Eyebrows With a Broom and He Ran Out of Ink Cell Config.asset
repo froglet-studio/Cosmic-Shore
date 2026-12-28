@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did the Eyebrows With a Broom and He Ran Out of Ink Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did the Eyebrows With a Broom and He Ran Out of Ink
+  Description: They had stuck a lot of paper together, and it was a hundred and twenty mats big, and it was in front of the temple. And they had put straw under it. And everybody had come. And he came out, and he had rolled his trousers up. And he had got a tub of ink, and it was a barrel, really. And he had got a broom, and it was made out of reeds. And he dipped it in, and he ran. And he did a line, and he ran round and he did another one. And everybody said, what is it. And somebody said, it is a mountain. And somebody said, it is a boat. And he got a different broom, and he did a bit that was round, and it was as big as a pond. And a horse could have walked through the mouth. And you could not tell. And then somebody got up on the roof. And he shouted. And he said, it is the holy man, the one who sat and looked at a wall for nine years, and his legs dropped off. And they all got up on the roof. And he was looking at them. And he did not look very pleased. And afterwards he did two sparrows on one grain of rice, and nobody could see that one either.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 03c46dd319430fb8831cabde28c59e06, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aecb92b71876e02d8d9481f45ca31c45, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 93ef1c1ec42c9d55cf81d8c8dad6ca4a, type: 3}
+  Sky: {fileID: 2100000, guid: 22fd3f0764e3061238b8d9da412ef5e7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0007629983e92fdafe82bb1362f9b3a3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 630cd3e3318fe5deb2a07f830053ea38, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 56952200
+    RestlessExitVolume: 56949000
+    FrenzyEnterVolume: 56999600
+    FrenzyExitVolume: 56990000

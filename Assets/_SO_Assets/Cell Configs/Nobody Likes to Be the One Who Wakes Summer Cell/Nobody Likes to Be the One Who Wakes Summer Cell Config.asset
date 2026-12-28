@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Likes to Be the One Who Wakes Summer Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Likes to Be the One Who Wakes Summer
+  Description: The core is the sun, turned down low, with a dust sheet over it. It belongs to Summer, who is asleep in a deck chair with a hat over the face and has been since September. You do not wake Summer. They sent somebody in to do it once, in March, and there was a drought. Autumn never sits down. Autumn has a rake, and rakes all four corners, and the others have asked if it could stop. Winter's door is the one with the rug along the bottom. It is kept shut, and there is a light on under it, and somebody in there is humming. Spring's door is open. Spring got out in the middle of February, with no coat on, and there is grass all down the passage, and they have all agreed that it was not anybody's turn to be watching.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9b8df3cc2e80842fc214eac52075c10c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d78b68567262c4a611ad650dffd74770, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b58d839a0eef84ed15db073ca54b2c66, type: 3}
+  Sky: {fileID: 2100000, guid: 511c50d8d5edc91165c08bd9e3686750, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c4a0ec743546090923f6e5125351eab0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0e7bf3d60be7bfba614c0f0743947506, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 23200
+    FrenzyExit: 22600
+    RestlessEnterVolume: 137115200
+    RestlessExitVolume: 137112000
+    FrenzyEnterVolume: 137169600
+    FrenzyExitVolume: 137160000

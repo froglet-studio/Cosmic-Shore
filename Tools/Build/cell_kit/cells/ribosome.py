@@ -289,10 +289,10 @@ SHOTS = {
     "made": eye(W.unit(UP * 0.62 + OUT * 0.75) * 1150, UP * 860, 92),
     "along": eye(pt(1.9, 860, 40), pt(1.0, 540, -30), 94),
 }
-PARTS = {"nucleus": "Ladder", "membrane": "Stitches", "cytoplasm": ("Helix", "streams"), "sky": "Trench"}
+PARTS = {"nucleus": "Pillarbox", "membrane": "Chromosomes", "cytoplasm": ("Scriptorium", "streams"), "sky": "Tenpaces"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
-    {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.35},
+    {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.6},
     {"species": "Radiolarian", "element": "Space", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.35},
     {"species": "Halimeda", "element": "Time", "count": 3, "cap": 5, "sites": W.LEDGE, "scale": 0.4},
 ]

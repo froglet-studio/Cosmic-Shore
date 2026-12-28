@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had to Touch Everybody and You Got a Coin on a Ribbon Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had to Touch Everybody and You Got a Coin on a Ribbon
+  Description: It is the king and he is touching people, that is what it is for. And if you had got a bad neck the king could make it better, he only had to put his hand on it. And they came from everywhere. And they stood in a queue all the way out of the door, and they knelt down, and he touched them on both cheeks. And somebody read a bit out. And then they went round again and he put a ribbon over their heads and there was a gold coin on it with an angel on. And he did nearly a hundred thousand of them. And some of them came back for another go because of the coin. And the next king but one said that it was silly, and he only did it once. And he said to the man, God give you better health, and more sense.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5d6f85dc9946d2bf5debe3d6a6632274, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2b974da6aa0a895bdc004dd7a76533a2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 29418200
+    RestlessExitVolume: 29415000
+    FrenzyEnterVolume: 29465600
+    FrenzyExitVolume: 29456000

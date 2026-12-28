@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said Walk About a Bit and It Was Two Seconds Long Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said Walk About a Bit and It Was Two Seconds Long
+  Description: It is a garden and there are some people walking about in it, and that is all. And it was in Leeds, in October. And he had made a box, and it was wood, and it had got a handle and a strip of paper in it. And he said, just walk about and laugh. And his son was there, and there was a lady called Harriet. And there was his wife's mum and dad, and she was called Sarah, and she was quite old, and she walked backwards. And he had his coat flapping. And it is two seconds. And it was the first one that anybody had ever made, there was not a train in it or anything. And he was going to show it to everybody in New York. And he got on a train in France, and he had his bags. And the train came in, and he was not on it. And they have never found out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 77749922cf39ff191bc8bc77860dee83, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 07fae1a7f0abd4924a53372e0af2402c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 31153200
+    RestlessExitVolume: 31150000
+    FrenzyEnterVolume: 31199600
+    FrenzyExitVolume: 31190000

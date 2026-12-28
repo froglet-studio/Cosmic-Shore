@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Is Another One for Number Nine Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Is Another One for Number Nine
+  Description: He was a lawyer and he had not got any children, and he liked a joke. He used to leave a dollar on the pavement and hide, and see who picked it up. And then he died. And they read his will out, and there was a holiday house in it, and he had left it to three men who could not stand each other. And he had left some shares in a racecourse to the people who said that racing was wicked. And then they got to the end bit. And it said, and all of the rest is for the lady in this town who has the most babies in the next ten years. And they read it again. And they said, he can not do that. And they went to a judge, and the judge said, yes he can. So everybody waited. And the times were very hard and nobody had got any work, and it was a great deal of money. And it was in the newspaper, like the football, with a list. And there was a lady who had got nine, and there was another lady who had got nine as well. And it went on for ten years. And on the last day everybody came to court, and they had all had a wash. And it was a draw. It was nine, and nine, and nine, and nine. So they cut it in four. And they all got a house. And nobody ever did find out if that was the joke.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a6cdd55768322207ed8ef3049f065cf0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2316d18d8f689f04491c8d980c13759b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a958f3ce1cdce8cd2aaa376de7aafd59, type: 3}
+  Sky: {fileID: 2100000, guid: 22fd3f0764e3061238b8d9da412ef5e7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b8ae8c6821cd9beb1f8945be94ddf36c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: db7f920ab6cb3e86793f30047306dfea, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 29418200
+    RestlessExitVolume: 29415000
+    FrenzyEnterVolume: 29465600
+    FrenzyExitVolume: 29456000

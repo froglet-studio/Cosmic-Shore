@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Had to Drink Beer and the Old Ladies Hid the Pot Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Had to Drink Beer and the Old Ladies Hid the Pot
+  Description: It is a nose, and it has got a soldier on it, and he is sniffing. And there was a king and he wanted everybody to drink beer. Because he had beer when he was a boy, and his daddy did, and all the soldiers did, and coffee cost a lot of money and it came from somebody else. And so he said that nobody could cook it. And only posh people were allowed. And so everybody did it in secret, in the cellar, with a blanket over the window. But you can not hide the smell. And so he had four hundred soldiers and they had all got hurt in the war and they had not got any work. And he said, you are the sniffers. And they went up and down the street with their noses up. And if they smelled it they could come right into your house, and look in the bed, and look in the teapot, and you had to pay. And everybody hated them. And people had carrots instead, burned ones, and acorns. And there was a picture and somebody hung it up, and it was the king and he was grinding coffee. And the king said, hang it lower, they can not see it up there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 001a6ae02499e02da21ecc736831647a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dbfc6b09d2eaa73469e4037a0665dd57, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 40440200
+    RestlessExitVolume: 40437000
+    FrenzyEnterVolume: 40486600
+    FrenzyExitVolume: 40477000

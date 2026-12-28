@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Sells Balloons and He Has Turned Down the Wrong Road Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Sells Balloons and He Has Turned Down the Wrong Road
+  Description: He had got eleven when he set off. And there was a wind, and he had said to his wife, I will go by the back road, it is quicker. And it was quiet at first. And then there was one on each side. And then there were a good many. And he went on his toes. And he had got the strings all wound up short, he had them in under his coat, he looked like a big man. And one of them went. And he stood still. And a very old one, by the wall, it said, oh I am sorry. And it was, it was mortified. It had not touched anybody for years. And it pulled its arms in. And it said to the rest of them, pull your arms in. And you could hear it going along the road, creak, creak. And he went by. And there was not one of them that breathed. And there was a small one at the end with a flower on, and it had never seen a balloon. And it was a yellow one. And he stopped. He had a think. And he tied it on, by a long, long string, to a stone. And it has been there since the Sunday, and it is just out of reach. And it is as happy as anything. Fly in and out between the pads and keep your elbows in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a5bbe936e135d59a21dd543ef7e33188, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e2ee0dd884506ef0d13d2cb8c0d6cc63, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d0ce4380399d92b189011e035e0a35e7, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fc5a7aa74459fb82992ba26a60b1cd8f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5ea1bb6a175ca220e7c4428a148819a4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 28017200
+    RestlessExitVolume: 28014000
+    FrenzyEnterVolume: 28064600
+    FrenzyExitVolume: 28055000

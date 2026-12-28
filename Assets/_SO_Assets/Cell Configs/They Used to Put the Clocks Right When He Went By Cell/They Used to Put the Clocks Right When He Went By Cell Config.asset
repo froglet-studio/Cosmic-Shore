@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Used to Put the Clocks Right When He Went By Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Used to Put the Clocks Right When He Went By
+  Description: He got up at five. And he had a man to wake him, and the man had been a soldier, and he had to say, it is time, and he was not allowed to give in. And he had two cups of tea, and it was very weak, and he had one pipe. And he thought until seven. And then he did a lesson, and then he thought. And he had his dinner with people, and it had to be more than three and not more than nine. And then at half past three he went out. And he had a grey coat on, and he had got a stick, and it was always the same street, and there were some trees. And he went up it and down it, and it was eight times. And he breathed through his nose, and so he did not talk to you. And all the ladies along there had their clocks in their hands. And his man came along behind with a big umbrella in case. And there was only one day that he did not come. And everybody came out, and they said, is he ill. And he had got a book, and it was a new one, and he could not put it down. And he never went anywhere else at all. He never saw a hill. And he used to do a talk about London Bridge, and people thought that he was from there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c79fc0b328a4f9f3b93f2b6a2f980612, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 72c09090b78c67776fb39fa6b0b89801, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 66b288b200580f21eb52f18296ac242c, type: 3}
+  Sky: {fileID: 2100000, guid: bc5fc59bebd40dd6cc77c0c393031e40, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 98b23929711e0623429224599d3c4d30, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a27220168aedd68c478bb900079e5f31, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 28603200
+    RestlessExitVolume: 28600000
+    FrenzyEnterVolume: 28650600
+    FrenzyExitVolume: 28641000

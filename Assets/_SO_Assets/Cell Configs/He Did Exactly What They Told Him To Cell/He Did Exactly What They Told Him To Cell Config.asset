@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did Exactly What They Told Him To Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did Exactly What They Told Him To
+  Description: He never did anything wrong. He just did what they said. He worked for a baker, and he said, what shall I bake, and the baker was cross, and he said, what do you think, owls and monkeys. So he baked owls and monkeys. It was all night, and it was the whole of the dough. And the baker threw him out, and he sold them all by lunch time. And a tailor told him to throw the sleeves on to the coat, and he stood there all night throwing sleeves at it. And he said to a town that he was going to fly off the roof of the town hall, and everybody came. And he stood up there and he flapped. And then he said, I thought that I was the only fool in the world, and here is a whole town of them. You believed me, he said, and I have not got any feathers. And he taught a donkey to read. And he walked on a rope, and they cut it. And he has got a hat with bells on. And he has always got his owl, and he has got a mirror, and he holds it up, and he says, go on then, have a look.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e4a1d20502f165ffbdf3293ac0e68bd9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ae2fffca5cbacb41e57704d64a6d0c52, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e4cf4f1135f5c144a571fa5fd1d2bda0, type: 3}
+  Sky: {fileID: 2100000, guid: 22fd3f0764e3061238b8d9da412ef5e7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4fd4031fd431974027c03f7df29b62ee, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 43661db98318a278616e025480171df3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 53964200
+    RestlessExitVolume: 53961000
+    FrenzyEnterVolume: 54010600
+    FrenzyExitVolume: 54001000

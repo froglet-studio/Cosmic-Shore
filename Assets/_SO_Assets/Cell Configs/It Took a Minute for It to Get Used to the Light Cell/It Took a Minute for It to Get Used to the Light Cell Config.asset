@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Took a Minute for It to Get Used to the Light Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Took a Minute for It to Get Used to the Light
+  Description: He had been looking for years and years and there was only enough money for one more go. And the boy who brought the water found a step. And it was under the sand, under some old huts, and there were sixteen. And there was a door, and there was a passage full of stones, and there was another door. And he made a hole in the corner of it. It was only a little hole. And hot air came out, and it made the candle go funny. It had been in there for three thousand years, that air. And he put his face up to it. And everybody was stood behind him and nobody could see, and nobody said anything, and he did not say anything. And they said, can you see anything. And he said, yes. Wonderful things. And it was all gold, and it was all just piled up, there were beds that were like cows, and chairs, and there were wheels off of something, and there were two men standing by a wall and they were not real. And somebody had left some flowers. And there was a box of his dinner, and there was a chair, and it was a little one, it was from when he was small. My mum has got my wellies in the loft from when I was two. I went up with a torch.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9836fcb8878a95a584e174bfce4ab409, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ee751d58783213c29e78ff726bc43709, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 386f0b31224988a25262d670cb478091, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 545916f85df8e38fc5dbc8acc697839d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2b46a0ec024198864e2b2d4df2b5116a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 58014200
+    RestlessExitVolume: 58011000
+    FrenzyEnterVolume: 58060600
+    FrenzyExitVolume: 58051000

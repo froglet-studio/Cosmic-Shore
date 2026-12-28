@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Raining and It Is Only Some Peas in a Tray Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Raining and It Is Only Some Peas in a Tray
+  Description: You could not see anything, because it was the wireless. And somebody had to be coming along the road on a horse. And there was a man, and he had got half a coconut in each hand. And he did the horse coming, and he did it going over a bridge. And he had a tray with peas in, and he tipped it one way and it rained, and he tipped it the other way and the rain went out to sea. And he had a sheet of tin, and he shook it, and an old lady in Leeds put her knives away in a drawer. And there was a door, and it was only a little door, and it was in the middle of the floor and it did not go anywhere, and he opened it and he shut it and somebody had come in. And he walked in a box of gravel, and he was two people, and one of them was a lady. And when it snowed it was a bag of flour, and he squeezed it. And a fire was cellophane. And when somebody was hit it was a cabbage, and he was sorry about the cabbage. And a bird flying off was a pair of gloves. And he did it all in his socks, and he was not allowed to cough. And they said at the end who had been the duke, and who had been the maid. And they did not say who had been the sea. And a boy wrote in from Hull. And he said, I liked the sea.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 99f8657176ce62c10e1befbdf08b11cb, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 017b29560637ae49fb5237cad82128e9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2ceb9fce6891e9e1ca3eea618148154d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d732190664b1d1c38bbbe51b56267e78, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 19472200
+    RestlessExitVolume: 19469000
+    FrenzyEnterVolume: 19518600
+    FrenzyExitVolume: 19509000

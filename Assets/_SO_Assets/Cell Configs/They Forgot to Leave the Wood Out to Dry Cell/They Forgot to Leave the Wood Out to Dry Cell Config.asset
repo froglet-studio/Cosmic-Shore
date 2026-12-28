@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Forgot to Leave the Wood Out to Dry Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Forgot to Leave the Wood Out to Dry
+  Description: It is a church and it has got a very tall pointy hat, and it is all twisted, like a sweet. And there was a devil and he was flying over, and he was tired, and he had a sit down on it. And he put his tail round it so that he would not fall off. And they were all being ever so nice in church and there was some smoke that smelled of flowers and it went up his nose. And he sneezed. And that is one. And there is another one, and it says that a lady was getting married, and she was really good, and the church was so surprised that it turned round to look. And it says that if it happens again it will go straight. And there was a man and he had a look, and he said, it is the lead. It weighs as much as six elephants, and the wood was green, and there was a plague and all the good carpenters had died. And it leans over by as much as a very tall man lying down. And they have to keep going up and measuring it. And everybody from there is called a spireite. And they sell mugs.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 56ee98b22585a470aa4cdb7c324045cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b987b909bd2abf0a8271e15b15ce3534, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7e9b8a2adbe8d06bb0f2583d8ddd7f5f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 8500
+    FrenzyExit: 7900
+    RestlessEnterVolume: 42337200
+    RestlessExitVolume: 42334000
+    FrenzyEnterVolume: 42384600
+    FrenzyExitVolume: 42375000

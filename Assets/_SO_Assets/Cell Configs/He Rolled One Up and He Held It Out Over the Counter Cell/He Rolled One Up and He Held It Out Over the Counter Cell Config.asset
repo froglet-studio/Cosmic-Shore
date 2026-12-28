@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Rolled One Up and He Held It Out Over the Counter Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Rolled One Up and He Held It Out Over the Counter
+  Description: It was the biggest fair that there had ever been, and it had a wheel, and it had a palace, and there was an elephant made of almonds. And it was as hot as a drawer. And there was a man and he was selling ice cream, and he had got a queue, and he had got little glass bowls. And they kept walking off with them. And he had one left. And then he had not. And there were forty people, and the front one was a little girl, and she had got her penny held out. And next to him there was a man with waffles. And nobody wanted a waffle, not when it is that hot. And he was only standing there. And they had not spoken, because of something about the awning. And he looked over. And he took one off the iron, and it was still soft, and he rolled it round so that it was a point at the bottom. And he held it out over the counter. And the ice cream man looked at it. And he put a big round one on the top. And the little girl took it, and she looked at it all over, and she said, do I have to bring it back. And there were six people afterwards who said that they were the waffle man. And there was a lady in England who had already done it in a book. And it goes down your sleeve, and you have to go round it, and you have to be quick.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b0c07e951e655680bb0953497570f3ac, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ea8cbe450ab8719b7cfd230e4074cc84, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 59db5b403b91812d417cf9b02b9c576d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 33146200
+    RestlessExitVolume: 33143000
+    FrenzyEnterVolume: 33193600
+    FrenzyExitVolume: 33184000

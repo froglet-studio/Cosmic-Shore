@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Do Not Stop for Leaves on the Line Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Do Not Stop for Leaves on the Line
+  Description: The railway had a bank and nobody could cut it. It was too steep, and a lad had gone down it with his mower. So they've got some goats. You can hire them. There's a man comes with a trailer and you have thirty for a week. And they've let them out. And they've gone straight up it like it was a carpet, they've ate the brambles, they've ate the nettles, they've had a sign. And there's people on the seven fifteen all looking out of the window. And there's one of them looking back. And it's got a bit of something hung out of its mouth, and it's a glove. And they'd done it in four days. And the man's come back with the trailer, and there was thirty when he left them, and there's thirty one. And they've put in for overtime. And there's a new sign up, it says keep off the bank, and it's got a corner gone.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d1cf0c0aceaf38695293ad7b35c0768d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 79385d33d201d750355ac2e447dc7107, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 20300
+    FrenzyExit: 19700
+    RestlessEnterVolume: 40311200
+    RestlessExitVolume: 40308000
+    FrenzyEnterVolume: 40360600
+    FrenzyExitVolume: 40351000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only Meant to Be Soup and It Has Been Round Twice Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only Meant to Be Soup and It Has Been Round Twice
+  Description: The man at the allotment said that it looked like something. And they all stood and looked. It is a ball, and it has got these arms. And one of them said, it looks as if it is going somewhere. And it was a clear night. And there was some fertiliser. And you know how it is when there are five of you and somebody has got a box of matches. And it went over the shed. And it went over the church. And then it was very small, and it was a star, and then it had gone behind the gasworks. And they all went home and they did not say a word to their wives. And at ten to nine it came back. It came up on the other side, over the bus station. And it went, beep. And Arthur took off his hat. And it goes round every ninety minutes. And they have a flask. And they do not know what they are going to say to the man from the government. And they counted up. And there was somebody missing, it was the dog. And there it was, in the little window, with its ears out sideways. Fly round it with your lights off, in at the hatch, and give the dog a biscuit.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2c5fd0375a4acf0cc10292c1fe34374e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d4f920307c6bf641cabeea2d9968c1f8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e1fc2720cd560098758382d85422d2b7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3e99400cd5fda94afc4e3f79cdb77da2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2300
+    RestlessExit: 2100
+    FrenzyEnter: 6200
+    FrenzyExit: 5600
+    RestlessEnterVolume: 26520200
+    RestlessExitVolume: 26517000
+    FrenzyEnterVolume: 26567600
+    FrenzyExitVolume: 26558000

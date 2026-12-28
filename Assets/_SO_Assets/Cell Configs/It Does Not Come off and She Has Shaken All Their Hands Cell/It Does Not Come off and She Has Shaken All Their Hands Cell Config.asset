@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Does Not Come off and She Has Shaken All Their Hands Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Does Not Come off and She Has Shaken All Their Hands
+  Description: She had very good manners. And she had been at it since she was nine, she was blue up to here. And they had a man come, from the ministry, with a hat. And she shook his hand. And he shook the hand of the mayor. And there was a wedding on, across the road, and the mayor went over. And there was a baby. And there was a bishop, and he patted the dog. And the train came in at ten past. And she had gone back to her vat. She lifted one out, and it was green, and she held it up to the light. And you have to wait then. You have to stand there and not say anything. And it goes over it like somebody remembering something. And there was a man in the capital at about that time, taking his glove off. And she pegged it up. And she undid the knots, and there was a ring for each of them, and they were all of them different, she never did know what she would get. And by the Friday they could see it from the moon. And there was a thing on the wireless. And she had a look at her hands. And she thought, well it was nice to meet them. Fly round between the sheets and through the gaps, and do not touch anything that is still green.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 8e1d6026a65968a2a0ff2d325361d54a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bd962b283c1e656a39deb17fd76aa458, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7a5bd2f1fef6322f7cca601612c5745f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 6800
+    FrenzyExit: 6200
+    RestlessEnterVolume: 26935200
+    RestlessExitVolume: 26932000
+    FrenzyEnterVolume: 26981600
+    FrenzyExitVolume: 26972000

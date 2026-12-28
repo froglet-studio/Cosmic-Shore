@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -299,6 +300,7 @@ def build(w):
     tables(w)
     jungle(w)
     core(w)
+    air.fill(w, "boot", "steps", (W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]), SHOTS, SEED, second="cloud")
     land.first(w, "people", "plane", "plant", "fall", "cloud", "top", "cliff", "trunk", "leaf", "wood", "core")
     room.open_starts(w)
 
@@ -331,7 +333,7 @@ SHOTS = {
     "low": look(W.unit(TABLES[5][0] + TABLES[7][0] + TABLES[8][0]) * 560, TABLES[5][0] * 700, 110, W.unit(TABLES[5][0] + TABLES[7][0])),
     "far": look(-TABLES[AWAY][0] * 1070 - Y * 260, Y * 0, 106, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Canopy", "cytoplasm": ("Drop", "clumps"), "sky": "Hush"}
+PARTS = {"nucleus": "Ziggurat", "membrane": "Starbear", "cytoplasm": ("Billygoat", "clumps"), "sky": "Saguaro"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

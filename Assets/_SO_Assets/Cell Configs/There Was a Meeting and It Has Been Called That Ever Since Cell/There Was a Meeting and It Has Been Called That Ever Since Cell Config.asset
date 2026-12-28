@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was a Meeting and It Has Been Called That Ever Since Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was a Meeting and It Has Been Called That Ever Since
+  Description: It was a Tuesday, it was in 1967. And they had got a jug of water. And the man in the chair said that nobody was going to pay money for a tree tomato. And they went round the table. And one of them said that you could leave the tree off. And one of them said, what about Brenda. And it was in a bowl in the middle, and it could hear every word. It had been a tree tomato since there was a tree. And there was one man at the end who had not said a thing for eleven years. And he had only come in for the biscuits. And he said, tamarillo. And they all looked at him. And he did not know where it had come from. And the man in the chair said, say it again. And he said it, and the light changed. And it sat up in the bowl. It had gone a good deal redder. And they asked him what it meant, and he said that it did not mean anything. And he went home on the bus with his coat on inside out. And his wife said, how was it. And he looked at her. And he said to her, very slowly, do you know, you have never told me if you like Maureen. Fly in at the bottom and up through the seeds on the one side, and back down through the other.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 97121e98216bd05ba9174f20e087b331, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a958f3ce1cdce8cd2aaa376de7aafd59, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 299f1830b286b868cbfac0d8bbc70aae, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 38354a956e7cbea8b9f55b0424982784, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 7700
+    FrenzyExit: 7100
+    RestlessEnterVolume: 22620200
+    RestlessExitVolume: 22617000
+    FrenzyEnterVolume: 22667600
+    FrenzyExitVolume: 22658000

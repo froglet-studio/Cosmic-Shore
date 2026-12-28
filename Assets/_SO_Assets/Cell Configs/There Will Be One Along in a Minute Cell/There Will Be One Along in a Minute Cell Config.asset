@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Will Be One Along in a Minute Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Will Be One Along in a Minute
+  Description: They are very good about it. Nobody has pushed. He came round the corner at ten past, with his paper, and he said, is this for the town, and she said yes. And that was all right. So he stood there. And after a bit you put your bag down. And you look up the road. And you do not want to go home, do you, because you know what will happen, it will come. It will come the minute you go. And he has got something in his sleeve that tickles. And the lady in front has got a bit of moss, and the one in front of her can not feel his feet, he says it is the wet. They have gone down. They have gone right down through the pavement. And the one at the front has been here longest, she has got a fare in her hand, she has got two owls. There is a notice, on the pole, but it is behind the ivy. It says that the service has been withdrawn. It has made a lovely avenue. Fly along the queue from the back to the front, round the light, and past the pole, and do not stop there, somebody will put their arm out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a33e6ab900bdb75cab9ce90d9ac6cf21, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 495097113559bdfd5445b74b91dd715e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: d8957b297207f99032e09804934fc5d4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c64d2880764c77c125ff822654f3d6e5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 66bf38a9db8d6061444c90de5520ace0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 7900
+    FrenzyExit: 7300
+    RestlessEnterVolume: 10868200
+    RestlessExitVolume: 10865000
+    FrenzyEnterVolume: 10915600
+    FrenzyExitVolume: 10906000

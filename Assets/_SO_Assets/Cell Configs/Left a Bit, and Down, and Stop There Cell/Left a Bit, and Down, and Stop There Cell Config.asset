@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Left a Bit, and Down, and Stop There Cell Config
+  m_EditorClassIdentifier:
+  CellName: Left a Bit, and Down, and Stop There
+  Description: Two porcupines having a cuddle over the core, very slowly, in the snow. It's minus nine. And you'd want to get close, wouldn't you. But there's thirty thousand of them, each. So they've got as near as they can, and one's gone ow, and they've gone back a bit. And then they've got cold. And they've come in again. And they've been at it since teatime. And they've worked it out now. If they both keep them flat, and it's noses first, and nobody sneezes. And there's a robin watching. And it's gone very quiet. And they're touching, just the noses. And one's said, is this all right. And it is, it's lovely. It's a bit sharp.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26e4d89ddf064c3b865375f1e20fe8c2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0d73408689b71a6c2de5f7a098917161, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 133da03c6a8e350fe617a8d423fe4e43, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11000
+    RestlessExit: 10800
+    FrenzyEnter: 20000
+    FrenzyExit: 19400
+    RestlessEnterVolume: 56431200
+    RestlessExitVolume: 56428000
+    FrenzyEnterVolume: 56480600
+    FrenzyExitVolume: 56471000

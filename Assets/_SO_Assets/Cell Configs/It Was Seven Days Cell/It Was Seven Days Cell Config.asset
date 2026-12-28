@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Seven Days Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Seven Days
+  Description: They follow the one in front. It's a good rule, the one in front puts a silk thread down and you walk on it and everybody gets to supper. A man in France who liked insects waited until they were going round the edge of a flowerpot and then he joined up the ends. That's all he did. So everybody was following somebody, and nobody was in front. They went round for seven days. It was quite cold at night. They did three hundred and thirty-five times round, he counted, and he put their supper just there, nine inches off, and they could smell it. On the eighth day one of them got so tired that it fell off the wrong side, and looked up, and it was the leader.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1d96bf7ea8a3cc744f61e587caf049b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 66604acf45038fc2d3eb365ceb95ffe3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3932f4e7c9f03cc9b91b2067712e8a27, type: 3}
+  Sky: {fileID: 2100000, guid: e184715ef668b8717b37151180868f3f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5fa6aa0c09cf18985a383fa832ad67fb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2a303378a52d8cc733d86be217b945aa, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 17400
+    FrenzyExit: 16800
+    RestlessEnterVolume: 8305200
+    RestlessExitVolume: 8302000
+    FrenzyEnterVolume: 8355600
+    FrenzyExitVolume: 8346000

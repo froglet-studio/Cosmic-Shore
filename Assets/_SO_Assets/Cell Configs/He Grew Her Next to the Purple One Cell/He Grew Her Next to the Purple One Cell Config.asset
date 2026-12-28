@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Grew Her Next to the Purple One Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Grew Her Next to the Purple One
+  Description: There is a garden, and you can only see it from one window. And there is a marble thing in the middle, all broken, and it has still got water in it. And there is a bush, and it has got purple flowers all over it like jewels, and it is so bright that it lights up the wall. And there is an old man who goes round it with gloves on, and he has got a thing over his mouth. And he never touches any of them. And then he says, you do that one, and his daughter comes out. And she puts her arms round it. And she says, hello, sister. And she has not got any gloves on. And there was a student upstairs. And he threw her a bunch of flowers down, and she caught it, and he thought that they went brown, but it was a long way. And a butterfly flew round her head, and she was so pleased, and it fell on the floor. And she said, oh, not again. And he went down there every day. And they talked. And she would never let him touch her hand, and once she did, and it left a mark, with four fingers and a thumb. And one morning he had got a spider in his room, and he breathed on it. And it stopped. And somebody gave him a little silver bottle, and he said, this will make you both better. And she had it first. And she was made of it, all the way through. So it did.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5b2d3d899fa9b34ffe97b4e7628d8f50, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 525becaaf6abfda9660a121ef61c2654, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 89494f5bfb3e9f23eb1254c1f0d8e9b5, type: 3}
+  Sky: {fileID: 2100000, guid: 6ed987d91ee85494aa41556671fe7f4f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9d85a7d5138b0ee8362df2aa69826ef2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a7c9dcd022c223035bee37dc0625dab3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 46626200
+    RestlessExitVolume: 46623000
+    FrenzyEnterVolume: 46672600
+    FrenzyExitVolume: 46663000

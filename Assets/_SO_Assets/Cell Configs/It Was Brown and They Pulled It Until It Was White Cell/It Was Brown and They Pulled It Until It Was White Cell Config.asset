@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Brown and They Pulled It Until It Was White Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Brown and They Pulled It Until It Was White
+  Description: It is sugar. It is only sugar, and it was in a pan, and it was brown, and you could see through it, and it was hotter than a chip. And he pours it out, and he picks it up! With his hands. And he hangs it on a hook, on the wall. And he pulls it. It comes down and down, like a sleeve, and just when it is going to touch the floor he chucks it over the hook again and he pulls it. And he does it again. And it goes gold. And it goes white. And I said, what have you put in it? And he said, nothing. It is only air. Every time he folds it, he gets a bit of the outside in, and then he makes it twice as thin, and it is twice as many. And if you do that twenty times then there are a million. He has only folded it twenty times and there is a million of them in there. They are all little pipes, as long as the sweet, and thin as a spider. So the light can not get through any more. That is all that white is. It is the light getting lost. And then he pulls it out thin, and there is an old lady with scissors, and she turns it, and she cuts, and she turns it. And they are all the shape of a little cushion.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 74133ca008871bbf1c0e6593bddd3952, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 87cd142b010e7d608a3a1f7a103efa2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d43d42a1ec31ee654ac098b7d76fb8fa, type: 3}
+  Sky: {fileID: 2100000, guid: bea500c35026375648e14ff0b6adc3d8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b719a261f3fc56e79c50f2cff79b3223, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ed757d56d5b17b4e3d8e8c5e731a8b03, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 40572200
+    RestlessExitVolume: 40569000
+    FrenzyEnterVolume: 40618600
+    FrenzyExitVolume: 40609000

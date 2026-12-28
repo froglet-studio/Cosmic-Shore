@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Says It Was the Wind Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Says It Was the Wind
+  Description: It was not the wind. The core is the ball. It has got a smile, where he caught it with the thin edge, and it was a new one this morning. It went over the fence, and off the greenhouse, and off the vicar, and into the bag, which is the only hole that it has gone in all day. He has not seen that. He is out there looking. He has been looking for a long time, and the people behind have sat down. All the clubs are in here, and they have got their woolly hats on, and they are not going to tell him. The big one is a tiger. The putter is a duck. The putter says that it is nothing to do with him. There is a sandwich in the bottom from the captain's cup of last year. The mole knows where the ball is too. The mole has got eleven.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 133581963cc655fe74eb07b5c62d80b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e9e2499d7e6a82e0dcfa2e3bf7542902, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9ebbc63c984db86d053392c78c7eb18b, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1dd476c50ecabaf33a97b6495588520d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fbf26960c194f1e5ec908b95a6044fe8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 19400
+    FrenzyExit: 18800
+    RestlessEnterVolume: 86157200
+    RestlessExitVolume: 86154000
+    FrenzyEnterVolume: 86211600
+    FrenzyExitVolume: 86202000

@@ -16,7 +16,7 @@ KEY = "sunfish"
 SEED = 1078
 NAME = "That Is All There Is of It"
 DESCRIPTION = "It looks like the front half of something. There is a face, and a fin up, and a fin down, and then a frill, where whoever was making it was called away. It is two tons of fish and has nearly no tail. It lies on its side at the top of the sea to get warm, and small fish come and clean it. Fly out along the tall fin, down past the face, and look into the mouth it can never quite shut."
-PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Drop", "even"), "sky": "River"}
+PARTS = {"nucleus": "Bootcaught", "membrane": "Breach", "cytoplasm": ("Sunnyspell", "even"), "sky": "Flukes"}
 ORIGIN = {
     "maker": "a living sunfish, and the jellies that it is made out of",
     "today": "a creature has a front and a back",
@@ -185,7 +185,7 @@ SHOTS = {
     "mouth": {"pos": at(-1070, -260, 420).tolist(), "target": at(-600, 0, -200).tolist(), "fov": 110},
 }
 FLORA = [
-    {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 1.0},
     {"species": "Sargassum", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "SeaPen", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "Anemone", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},

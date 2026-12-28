@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Do Not Do That One Any More Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Do Not Do That One Any More
+  Description: The core is what is left. It says on the lid that it is called Evening. She had said, do not throw it out, we shall want it for touching up. That was thirty one years ago. It is all drips in here, they were on the way down and they stopped. And there is a brush. He is called Cyril, and somebody put him down for a minute. He has gone quite hard. He says to the drips that it was a hall, or it was a landing. He remembers a skirting board. He remembers the two of them, she had got it in her hair. And then it was other people, they had a van and a baby. They took the paper off in the hall. And under it there was another one, and there was some green, and at the bottom there was a bit as big as a stamp, and the baby put her hand on it. So they went and looked in the shed. And the man in the shop took the lid off and he had a look, and he had a look at Cyril. He said, they do not do that one any more. He put his sleeves up. It took him eleven goes. And they did the hall. And there is an old lady who comes by with a dog, of an evening, and they had the front door open. And she stopped at the gate. She said to the dog, oh, look, we left the light on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ef403bf7fedd0de4d0758275ef140973, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 05d8a62ff9fdac6ff02ea1a4f8571fd9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 139561200
+    RestlessExitVolume: 139558000
+    FrenzyEnterVolume: 139615600
+    FrenzyExitVolume: 139606000

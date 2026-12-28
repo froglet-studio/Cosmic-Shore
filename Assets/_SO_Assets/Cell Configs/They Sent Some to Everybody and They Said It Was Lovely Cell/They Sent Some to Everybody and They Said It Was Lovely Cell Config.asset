@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Sent Some to Everybody and They Said It Was Lovely Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Sent Some to Everybody and They Said It Was Lovely
+  Description: There was a war on, and there was not any rubber, because it was all in the wrong place. And a man was trying to make some, in a glass tube, and he put in a drop of something that you put on boils. And it went pink, and it went like dough. And he threw it on the floor, and it came back. And everybody in the laboratory stopped work. And you could pull it, slowly, and it went right across the room. And if you pulled it fast it broke, with a snap. And if you hit it with a hammer it went in bits like a plate. And if you left it on the desk it went flat and it ran down in the drawer. And you could press it on the funny page, and it came off with the picture on it, and then you could pull his nose. And it was wonderful. And it was not any use at all. And they sent a lump of it to all the cleverest men in the country, and they said, what is it for? And they all wrote back. And they said, we do not know, but could we have some more. And it was at a party, for years, it was only at parties. And there was a man there, and he was out of work, and he owed twelve thousand dollars. And he said, I know what it is for. And it was nearly Easter, so he put it in an egg. And some men took it round the moon with them, to hold the spanners down. And they got it out, and they looked at it. And one of them had got it in his hair.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c79fc0b328a4f9f3b93f2b6a2f980612, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e5c9db924690895c33cae863fa02a29a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 350a8f137940cef9657fd45adfdc7cfe, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ee93f31a24fe236a0a021e52cff39b8b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 23267200
+    RestlessExitVolume: 23264000
+    FrenzyEnterVolume: 23314600
+    FrenzyExitVolume: 23305000

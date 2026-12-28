@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: All Right, but What Would You Have Done Cell Config
+  m_EditorClassIdentifier:
+  CellName: All Right, but What Would You Have Done
+  Description: It is a promise, so the king has got to do it. He goes up the tree and gets him down, and puts him over his shoulder like a carpet. And off they go. And the ghost says it is a long way, is it not, shall I tell you a story. And the king does not say anything. So he tells it. It is always very good. It has got three brothers in it, and a lady, and a lion that they should have left alone. And then he stops, just at the end, and he says, so which of them was in the wrong. And if you know, and you do not say, your head will go off bang. And if you do say, I am going back to my tree. And the king knows. He is ever so clever, that is his whole trouble. He holds it in as long as he can. And he goes, well, it was the second one, obviously. And whoosh. And there he is, upside down, waving. The king has not got angry once. He just turns round. I think he likes the stories. Fly in along the flat boughs, round the light, and mind the ghost, and if he asks you something say you do not know.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1d819ef9427b55ce9326cec4765fcee1, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c018972b17ab39f1e2e03e8622ffa618, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 718f839ae1bc5a2bf89fffa72e49f101, type: 3}
+  Sky: {fileID: 2100000, guid: cf0939f8e69ef2b088284448dfe149be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cf689a6eb30f66ea77b5f54e5a7323db, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3dce29806f79ead73c30f318924a2eac, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 11200
+    FrenzyExit: 10600
+    RestlessEnterVolume: 17844200
+    RestlessExitVolume: 17841000
+    FrenzyEnterVolume: 17891600
+    FrenzyExitVolume: 17882000

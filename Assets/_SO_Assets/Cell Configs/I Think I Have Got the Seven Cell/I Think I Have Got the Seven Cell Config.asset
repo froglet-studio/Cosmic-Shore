@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: I Think I Have Got the Seven Cell Config
+  m_EditorClassIdentifier:
+  CellName: I Think I Have Got the Seven
+  Description: The core is the purse. It was four pounds and seven. She had got the four. I think I have got the seven, she said, and she put her finger into the corner of it, and that was at ten to one. There is a five. That is a foreign one. That is a button. That is off her good cardigan, she has been looking for that. The queue goes out past the bread, and it goes round, and it goes up over the top of the shop and round again, and they have all got one thing each and a lunch hour. Nobody has said a word. There is a man at the back who does not know what it is a queue for. Here we are, she says, and she puts down a two, and she looks very pleased, and another two. The girl on the till has got a drawer full of sevens. She would give her one. It would not be the same.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e74340d2fd776a4de9ae2a9669c185f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5f88fbadf79f87505b374b2642930136, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ce07f60671cdef0e15c0b58354579fa8, type: 3}
+  Sky: {fileID: 2100000, guid: f0d370629b44fc34e43c9b98b3d70a17, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f752a8fa704910fd32a9dac18306cf6e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0f147ddc9810ee138ed79f1d7e473714, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 22000
+    FrenzyExit: 21400
+    RestlessEnterVolume: 115360200
+    RestlessExitVolume: 115357000
+    FrenzyEnterVolume: 115421600
+    FrenzyExitVolume: 115412000

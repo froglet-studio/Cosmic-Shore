@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Got Both of Her Girls on the Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Got Both of Her Girls on the Back
+  Description: Her husband had been a king, and he was careful, and when he died he left half of it to the emperor and half of it to his girls. And he thought, that will keep everybody happy. And the men came from the emperor and they counted it, and they took all of it. They took the chairs. And she said, excuse me. And they hit her. And they hurt the girls. So she got her chariot out. And she was very tall, and she had a great lot of red hair and it came down to her knees, and she had a gold thing round her neck as thick as a rope. And she put the girls on the back. And she went round everybody, in the cart, and she stopped at every lot and she said it again, look at these two. And they all came. They brought their wives, and they brought the dinner. And she let a hare go out of the front of her dress, to see which way it went. And it went the right way. And they burnt down three towns, and one of them was London. You can dig down and there is a red line. And people say that there were knives on the wheels, and there were not, somebody put them on the statue. And they say that she is under platform ten.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 80ccda860dba9d721019f8b6aaa7b38a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cf5ee72445ad4091ffdc02172b7363c7, type: 3}
+  Sky: {fileID: 2100000, guid: 5a09aaa87577ed8e5a8a2c687049990a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ca96257e5b13d0ca1786e6b3a6026db0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5c43e533684b44dd55aa36984d1866b2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 11400
+    FrenzyExit: 10800
+    RestlessEnterVolume: 67351200
+    RestlessExitVolume: 67348000
+    FrenzyEnterVolume: 67397600
+    FrenzyExitVolume: 67388000

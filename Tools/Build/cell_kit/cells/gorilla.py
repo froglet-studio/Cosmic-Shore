@@ -16,7 +16,7 @@ KEY = "gorilla"
 SEED = 619
 NAME = "This Is a Good One"
 DESCRIPTION = "A gorilla has found out what noise the core makes. One fist has just come down on it and the other is on its way, and you can see the sound going out in rings. Fly up one arm, over the shoulders and round behind the head, and get down the other arm before it lands."
-PARTS = {"nucleus": "Shattered", "membrane": "Canopy", "cytoplasm": ("Leaf", "even"), "sky": "Tissue"}
+PARTS = {"nucleus": "Almosthamlet", "membrane": "Canopy", "cytoplasm": ("Feeding", "even"), "sky": "Pulledrightback"}
 ORIGIN = {
     "maker": "a living gorilla with a new drum",
     "today": "nothing in a cell makes a noise on purpose",
@@ -178,7 +178,7 @@ SHOTS = {
     "up": {"pos": at(-640, 280, 980).tolist(), "target": at(-600, 720, 260).tolist(), "fov": 96},
 }
 FLORA = [
-    {"species": "Fiddlehead", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "TreeFern", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Orchid", "element": "Charge", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "Anthurium", "element": "Space", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},

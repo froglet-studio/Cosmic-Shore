@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -154,6 +155,7 @@ def build(w):
     venus(w)
     road(w)
     core(w)
+    air.fill(w, "flower", "trail", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="pot")
     land.first(w, "people", "clay", "stick", "roof", "venus", "line", "edge", "dot", "core")
     beds(w, G0 - 4)
     room.open_starts(w)
@@ -189,7 +191,7 @@ SHOTS = {
     "along": look(path(0.255) + Y * 62, path(0.268), 104, Y),
     "under": look(eye(4.1, 520, -780), eye(4.1, 330, 0), 108, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Constellation", "cytoplasm": ("Petal", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Satellites", "membrane": "Planets", "cytoplasm": ("Petal", "even"), "sky": "Blackboard"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

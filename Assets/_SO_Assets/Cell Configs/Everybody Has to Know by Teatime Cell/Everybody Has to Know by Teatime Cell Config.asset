@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Has to Know by Teatime Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Has to Know by Teatime
+  Description: OYEZ! That is how it starts, and it is not oh yes, it is French and it means listen. And you ring the bell first. He has got a red coat with gold on it, and a hat with three corners and a feather. He stands on the steps, and he gets out a long piece of paper, and he reads it, and you can hear it at the station. It is because nobody could read. So if there was a new king, or if somebody had lost a cow, then he had to go round and shout it at people. And you were not allowed to hit him. That was a law. Even if it was bad news, even if it was about the tax. And when he has finished he nails it up on the door of the pub. That is why it is called a post. They had a competition, and there was one who was louder than a motorbike. He was at the baby's one, outside the hospital, and nobody had asked him to. He just came.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cdd8ed18bc8a6c1657a65d3d02a95633, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 13398a98fe50e57d05b9cb6a9d627656, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a958f3ce1cdce8cd2aaa376de7aafd59, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8e5c5a3325e09c39d72d68a2691a7f93, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a40b9cc125a814343b160c89dac4f2e2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 8500
+    FrenzyExit: 7900
+    RestlessEnterVolume: 69447200
+    RestlessExitVolume: 69444000
+    FrenzyEnterVolume: 69494600
+    FrenzyExitVolume: 69485000

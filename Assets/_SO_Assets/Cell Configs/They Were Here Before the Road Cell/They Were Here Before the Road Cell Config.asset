@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were Here Before the Road Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were Here Before the Road
+  Description: It is the first warm wet night of the year, and every toad in the wood has got up and is walking to the pond where it was born. The road was put in afterwards. Nobody asked them. So eleven people have come out in the rain with torches and buckets, and they pick them up on this side and put them down on that side, and write down how many. It was four hundred and six last night. Some of them are carrying another one, and those count as two.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 05688aeb77817be6b080d2637c03dbaf, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6929d7e7688feea9a33443a212c6aeff, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5504602ba2a7600208bfb914ff35f69f, type: 3}
+  Sky: {fileID: 2100000, guid: 5d9dc63b4eaabc1f44679ed6cdc045fc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4dece258033b9a1aaa60dffd72d6312a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 546bc1752f8dc6b8ea14d094d580bd48, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 15900
+    FrenzyExit: 15300
+    RestlessEnterVolume: 63341200
+    RestlessExitVolume: 63338000
+    FrenzyEnterVolume: 63390600
+    FrenzyExitVolume: 63381000

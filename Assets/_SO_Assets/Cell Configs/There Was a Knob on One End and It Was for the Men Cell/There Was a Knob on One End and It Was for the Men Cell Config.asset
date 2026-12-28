@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was a Knob on One End and It Was for the Men Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was a Knob on One End and It Was for the Men
+  Description: It is a church and it is a very long talk, and there is a man creeping about with a pole. And there is a brass knob on one end, and on the other end there is the tail of a fox. And if you are a man and you go to sleep, he bonks you with the knob. And if you are a lady he tickles you on the nose. And it was his job, and he got paid for it, and he had a blue coat. And the vicar went on for three hours, he had got an hour glass, and when it ran out he turned it over and everybody went, oh. And there was another man and he was for the dogs. Because everybody brought their dog. And if two dogs had a fight he had got some big wooden tongs, and they stretched out like a ladder, and he got hold of the dog by its middle and he took it outside. And it had to be long, so that it could not bite him. And there is still one of the tongs, in Wales, and it has got teeth marks on it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e20b57610b0284e70a19bf9b3c169499, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: af29012002d79fbcb5c7460a522284f3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 46899200
+    RestlessExitVolume: 46896000
+    FrenzyEnterVolume: 46946600
+    FrenzyExitVolume: 46937000

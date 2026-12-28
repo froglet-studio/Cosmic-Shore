@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: They Are Still Finding Them in the River Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 9386c879ae78aad5b468c5ff2ecc407f, type: 2}
+  - {fileID: 11400000, guid: 9072ce5c09e871163f3ee306761984bf, type: 2}
+  - {fileID: 11400000, guid: c707d3630ccc6dad3558ac95224e3665, type: 2}
+  - {fileID: 11400000, guid: c94b5f368ff08a5ff7f69947aed3266f, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 2d96518eef0b059e6f210af1185ad049, type: 2}
+  - {fileID: 11400000, guid: 8473dbacd9d07b9d3b6173bb6f11be50, type: 2}
+  - {fileID: 11400000, guid: b9df9e80bb96d856eec3cd34ac590660, type: 2}
+  - {fileID: 11400000, guid: 68e208b9511d922a405d50e7e0412526, type: 2}

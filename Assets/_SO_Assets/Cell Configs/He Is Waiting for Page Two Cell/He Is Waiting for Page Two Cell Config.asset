@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Waiting for Page Two Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Waiting for Page Two
+  Description: The core is the full stop. It came off the end of the first sentence, and it rolled, and they have never been able to lift it back. All of the books here are stone. It was so that nobody would take them home. If you would like to read one you fill in a slip, and they will send for the oxen. It takes forty people and two cranes to open the cover, and then they have to have their lunch. There is one reader. He came about the page on bees. He has been here since he was a boy, and he has got a cushion, and he has read page one a good many times. It is about ants. They start on page two on Monday. The ropes have been tied on, and somebody has gone round and asked everybody to stand well back, and to please be quiet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 10ecc27a1c2930b95107d35887d8fd56, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 17c3dc2f59c3f3f134985888ac40cde0, type: 3}
+  Sky: {fileID: 2100000, guid: d26b7a44a2ec2ad63639ef0d545027bd, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d60370b94f08d2d0ea5d7fece95e3d27, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9bf11d81c160c962dbf3a876356f129d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 19400
+    FrenzyExit: 18800
+    RestlessEnterVolume: 323317200
+    RestlessExitVolume: 323314000
+    FrenzyEnterVolume: 323371600
+    FrenzyExitVolume: 323362000

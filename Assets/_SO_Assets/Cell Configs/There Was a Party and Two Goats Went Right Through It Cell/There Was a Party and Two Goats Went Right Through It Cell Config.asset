@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was a Party and Two Goats Went Right Through It Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was a Party and Two Goats Went Right Through It
+  Description: It is a very big room with a chandelier and there are two goats coming, and they are pulling a chair, and there is a boy on it. And his father was the president, and there was a war, and he was ever so sad. And he liked the goats. And they were called Nanny and Nanko, and they slept on the boy's bed. And they had cost five dollars each. And there were some ladies, they had come from Boston, and they were having a look at the East Room. And the doors went bang. And they came right through the middle, and the ladies picked up their skirts, and they went round, and they went out of the other door. And he had got his father's glasses on. And his father laughed, and nobody had seen him do it for weeks. And when they went away he sent a letter, and it said, tell him that his father and the goats are well, especially the goats.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99f77f1b25fb7727ec00dea93cebeb48, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f05d3f49b124724c2e871dbd77edb009, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8dcd13467ad9282cd59d03d6fa96eb46, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 59245200
+    RestlessExitVolume: 59242000
+    FrenzyEnterVolume: 59291600
+    FrenzyExitVolume: 59282000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Went Up to Say That He Was Stopping Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Went Up to Say That He Was Stopping
+  Description: It is a bicycle, and it is an aeroplane, and it is mostly nothing. It is as wide as a big one, that you go on your holidays in, and you can pick it up with one hand. It is made of that stuff that you put over a sandwich. And there was a man in it, and he had to pedal it all the way to France. If he stopped then he would be in the sea, because it was only as high as a door. It should have been two hours. And then the wind got up, and it had been two hours, and he could not see France. His radio had gone, so that he could hear them and they could not hear him. And he had drunk all his water. And he had a cramp in this leg, and then he had a cramp in that one. So he thought, that is it. And he pointed to say, I am stopping, come and hook me on. And you have to go up a bit to be hooked on. So he pedalled as hard as he could, only that once, and he went up. And it was nice up there. It was smooth. It was only down by the waves that it had been so bumpy. So he shook his head at them, and he went on. It was nearly three hours. There was a beach, and there was a rock on it, and he went round the rock, and he stopped pedalling, and that was France.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9434c7f59a69e71422e4787241b702bf, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 40d77abeeb42be9660e272c7830b0277, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7eadc23ecc2638bb116a4334dbd0b09d, type: 3}
+  Sky: {fileID: 2100000, guid: ecbc37def528ff5cfa1135133eab301c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bcac76297fc630bd6fe8817534fa951a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 46318504f66b11dc52fed35aff02be95, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 18560200
+    RestlessExitVolume: 18557000
+    FrenzyEnterVolume: 18606600
+    FrenzyExitVolume: 18597000

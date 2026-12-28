@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were to Say Sorry and They Have Outlasted the Row Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were to Say Sorry and They Have Outlasted the Row
+  Description: He had got them at the garage. He could not remember what he had done, and he knew that it was something. And she put them in the jug, and she did not say anything, she did it quite hard. And that was the third of the month. And by the ninth they were talking. And by the twelfth it was all forgotten, they had been to the coast. And they were still there. They had opened some more. And every morning she came down and there they were on the table, being sorry. And it brought it all up again. And she said, what was it, that you did. And he said that he had hoped that she would know. And they had another one about that. And he went to the garage. And there are two jugs now. And there are little marks on the petals, one and two and three, and she says that they are keeping count. And the cat has been under the table since the start. It is his jug, he has it for the water. And he looks at them, and they look at him. And one petal came down on the thirty first. And everybody went and stood round it. Fly in between the stripes, round the core and out by the whiskers, and say that you are sorry anyway.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 42978f4880c4572ad8fd3631b492eab5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b087940931f32447a56665505d2aa8ec, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2600
+    RestlessExit: 2400
+    FrenzyEnter: 7500
+    FrenzyExit: 6900
+    RestlessEnterVolume: 17765200
+    RestlessExitVolume: 17762000
+    FrenzyEnterVolume: 17812600
+    FrenzyExitVolume: 17803000

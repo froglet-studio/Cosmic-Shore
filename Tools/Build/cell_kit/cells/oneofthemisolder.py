@@ -204,7 +204,7 @@ SHOTS = {
     "home": eye([-330, 330, -640], [-660, 60, 160], 104),
     "away": eye([330, 160, -860], [620, 260, 60], 106),
 }
-PARTS = {"nucleus": "Orrery", "membrane": "Orbits", "cytoplasm": ("Star", "layers"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Headdown", "membrane": "Planets", "cytoplasm": ("Star", "layers"), "sky": "Neighbour"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
