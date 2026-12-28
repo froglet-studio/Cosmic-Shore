@@ -17,7 +17,7 @@ SEED = 1836
 NAME = "It Only Came In for the Doors"
 DESCRIPTION = "There's a duck goes to the big supermarket. And it isn't for bread. It comes across the car park and it stands on the mat, and the doors come open. And it's stood there. And it takes one step back, and they shut. And it's thought, right. And it's gone forward. And it's had them open and shut for twenty minutes, and there's people trying to get out with trolleys. And the manager's come down. And he's had a word with it. And it's walked in past him, and it's gone up the first aisle and down the second, and it's come out the other end through the tills. It hadn't got anything. And the girl said, have you your own bag? And it's gone round the front and it's got on the mat again. They've turned them off on a Tuesday. And it stood there, and it looked up at the little light, and it said something to it."
 SUBJECT = "duck standing on the mat of a supermarket's automatic doors, opening and shutting them, with trolleys"
-PARTS = {"nucleus": "Zoetrope", "membrane": "Geese", "cytoplasm": ("Duckling", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Zoetrope", "membrane": "Geese", "cytoplasm": ("Duckling", "even"), "sky": "Itisntmine"}
 ORIGIN = {
     "maker": "a living duck who hadn't got anything",
     "today": "a manager who had a word with it",

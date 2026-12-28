@@ -499,7 +499,7 @@ SHOTS = {
     "car": look(FACE + F * 470 + S * 330 - UP * 90, FACE + F * 220 + S * 40, 106, UP),
     "scarf": look(at_(0.95, 330, 170)[0], at_(0.45, 120, 130)[0], 106, at_(0.6)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Knitting", "cytoplasm": ("Pinewood", "streams"), "sky": "Nursery"}
+PARTS = {"nucleus": "Peel", "membrane": "Knitting", "cytoplasm": ("Pinewood", "streams"), "sky": "Hedoeswave"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

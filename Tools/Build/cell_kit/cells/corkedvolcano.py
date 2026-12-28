@@ -463,7 +463,7 @@ SHOTS = {
     "cork": look(P(250, -200, 700), P(0, 0, 500), 106, UP),
     "round": look(at_(-1.25, 80, 260)[0], P(0, 0, 230), 106, at_(-0.9)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Contours", "cytoplasm": ("Cinders", "even"), "sky": "Murk"}
+PARTS = {"nucleus": "Peel", "membrane": "Contours", "cytoplasm": ("Cinders", "even"), "sky": "Theyallwenthome"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -508,7 +508,7 @@ SHOTS = {
     "under": look(at_(0.32, 92, 60)[0], at_(-0.4, -30, 170)[0], 106, at_(0.0)[1]),
     "swings": look(at_(0.45, 110, 330)[0], at_(-0.05, 330, 130)[0], 106, at_(0.1, 200)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Pinwheels", "cytoplasm": ("Birdsong", "clumps"), "sky": "Nursery"}
+PARTS = {"nucleus": "Peel", "membrane": "Pinwheels", "cytoplasm": ("Birdsong", "clumps"), "sky": "Hedoeswave"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

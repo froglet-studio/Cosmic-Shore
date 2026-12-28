@@ -467,7 +467,7 @@ SHOTS = {
     "sacks": look(at_(-1.36, 30, 250)[0], P(-60, 0, 100), 106, at_(-0.8)[1]),
     "up": look(UP * 1010 - F * 330 + S * 420, UP * 460 - F * 60, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Knitting", "cytoplasm": ("Hedgerow", "clumps"), "sky": "Beacon"}
+PARTS = {"nucleus": "Peel", "membrane": "Knitting", "cytoplasm": ("Hedgerow", "clumps"), "sky": "Hundredandfour"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

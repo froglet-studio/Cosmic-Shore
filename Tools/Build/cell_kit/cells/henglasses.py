@@ -17,7 +17,7 @@ SEED = 1678
 NAME = "Everything Is a Lovely Colour Now"
 DESCRIPTION = "The trouble with hens is they're horrible. You get two thousand of them in a shed, and there's one's got a bit of red on her, she's caught it on a nail. And they've all seen it. And they'll have a go at that till there's nothing left of her. So there's a man in Tennessee, and he thinks, well, what if it was all red. So he's made some glasses. They've got little pink lenses, they sit on the beak, there's a pin. They're a quarter each. He sold millions. And so she's stood there and she's got them on, and there's the shed, and there's the corn, and it's all this lovely colour, and there's Doreen with a bit of red on her and you'd never know. They're all getting on. They've started having a sit down together. They look like they're waiting for the results of something. And there was a law about it in Kansas, about what you had to do when one got lost. And she's looking at you over the top of them. She thinks you look very well."
 SUBJECT = "chicken eyeglasses, rose-coloured spectacles for hens to stop feather pecking"
-PARTS = {"nucleus": "Bud", "membrane": "Cilia", "cytoplasm": ("Eggshell", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Bud", "membrane": "Cilia", "cytoplasm": ("Eggshell", "even"), "sky": "Itisntmine"}
 ORIGIN = {
     "maker": "a living hen, and a man with a lot of pink glass",
     "today": "somebody in Tennessee",

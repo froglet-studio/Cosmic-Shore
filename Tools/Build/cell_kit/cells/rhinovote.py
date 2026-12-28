@@ -17,7 +17,7 @@ SEED = 1681
 NAME = "She Got a Hundred Thousand Votes"
 DESCRIPTION = "It's Brazil, it's 1959, and it's the council elections. And there's five hundred and forty people standing, and nobody can stand any of them. The drains are open. There's no meat. And there's a rhino at the zoo. She's only on loan, she's from the other zoo. And there's some students and they've got a printing press and somebody's said, better a rhinoceros than a donkey. So they've done two hundred thousand bits of paper with her name on. Cacareco. And it's the day. And they're opening the boxes, and it's her, and it's her, and it's her again. And there's a man writing it down and he's stopped writing. She's got a hundred thousand. She's got more than the whole of the next party put together. Well, they said it didn't count. They'd sent her back two days before, to be on the safe side, in a lorry. And one of the ones that lost, he said he'd never been so insulted. And she was having a bit of a lie down."
 SUBJECT = "Cacareco the rhinoceros elected to Sao Paulo city council in 1959 as a protest vote, a hundred thousand ballot papers, a ballot box, election rosette."
-PARTS = {"nucleus": "Tumblers", "membrane": "Roots", "cytoplasm": ("Petal", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Tumblers", "membrane": "Roots", "cytoplasm": ("Petal", "even"), "sky": "Alwaysasurprise"}
 ORIGIN = {
     "maker": "a living rhinoceros, and a printing press",
     "today": "a man who's stopped writing",

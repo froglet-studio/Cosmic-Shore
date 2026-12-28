@@ -17,7 +17,7 @@ SEED = 1746
 NAME = "The One at the Front Is Following the One at the Back"
 DESCRIPTION = "There's a farm, and there's a lady, and she's got a camera on the sheep. And she's looked at it, and there's a few of them walking round in a ring. And she's thought, oh, they're having a game. And it's got dark. And she's looked in the morning and they're still at it, and there's more of them. It's all of them now. They've got a proper track worn. And it's gone on. It's day four, and it's day nine. They don't stop for each other. They've had professors. They've said it's an illness, and they've said it's an old gate. And there's one stood in the middle looking at them. And she's gone down and she's stood there as well, with a cup of tea. And she's come over a bit funny. And her husband's had to come and get her at dinner time."
 SUBJECT = "A flock of sheep walking in a circle for twelve days on a farm in Inner Mongolia"
-PARTS = {"nucleus": "Orrery", "membrane": "Fronds", "cytoplasm": ("Pappus", "even"), "sky": "Spiral"}
+PARTS = {"nucleus": "Orrery", "membrane": "Fronds", "cytoplasm": ("Pappus", "even"), "sky": "Hundredandfour"}
 ORIGIN = {
     "maker": "thirty living sheep, and one who's thought about it",
     "today": "a lady with a cup of tea",

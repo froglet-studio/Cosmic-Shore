@@ -17,7 +17,7 @@ SEED = 1680
 NAME = "Somebody Is Going to Have to Let Him Down"
 DESCRIPTION = "There's a lady rings up, and she says, I've got a hedgehog and he's too big. And they say, how do you mean. And she says, well, he's in the garden and he's the size of a beach ball. He's got a leg at each corner and none of them's touching. It's a thing they get. They get a hole somewhere on the inside and every time he breathes some of it goes under the skin and it can't get out again, so there he is. He's twice as big as he was at breakfast. You can roll him, but you shouldn't. So they've got him on the table, and he keeps going off it. And there's a vet and she's got a needle. And there's that moment, isn't there. And she puts it in, and it goes pssssss. It goes on for ages. And he gets smaller and smaller and his feet come down, one, and then two, and then he's stood on the table. And he looks at everybody. He'd had a lovely view."
 SUBJECT = "Balloon syndrome in a European hedgehog, gas trapped under the skin from a damaged lung, a hedgehog inflated like a ball, a vet letting the air out with a needle at a wildlife hospital."
-PARTS = {"nucleus": "Suds", "membrane": "Foam", "cytoplasm": ("Barb", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Suds", "membrane": "Foam", "cytoplasm": ("Barb", "even"), "sky": "Alwaysasurprise"}
 ORIGIN = {
     "maker": "a living hedgehog, and a hole in him somewhere",
     "today": "a vet with a needle",

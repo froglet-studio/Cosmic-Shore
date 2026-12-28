@@ -492,7 +492,7 @@ SHOTS = {
     "cupboard": look(G(150, 90, 320), G(230, 100, -60), 104, UP),
     "down": look(G(300, 540, 0), G(-200, 150, 0), 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Trellis", "cytoplasm": ("Button", "clumps"), "sky": "Coal"}
+PARTS = {"nucleus": "Peel", "membrane": "Trellis", "cytoplasm": ("Button", "clumps"), "sky": "Hundredandfour"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

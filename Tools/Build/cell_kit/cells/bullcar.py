@@ -17,7 +17,7 @@ SEED = 1760
 NAME = "He Is Only Going as Far as the Parade"
 DESCRIPTION = "There's a policeman in Nebraska, and somebody's rung up and said there's a man driving down the main road with a cow in his car. And he's thought, it'll be a calf. It'll be on the back seat. And it's come round the corner. And it's a bull. It's a big one, it's a Watusi, and he's had half the roof cut off for him, and the one door's gone, and there's a gate off a field where it was. And he's stood in the front with his horns out both sides, looking at the road. He's called Howdy Doody. And the policeman's pulled them over. He's walked up on the one side and he's had to walk round the other to find somebody to talk to. And he's told the man to take him home. He didn't know what to write. And the bull's looked at him the whole time, he'd got his chin on the mirror."
 SUBJECT = "Howdy Doody, a Watusi bull riding in the passenger seat of a car in Norfolk, Nebraska"
-PARTS = {"nucleus": "Iris", "membrane": "Foam", "cytoplasm": ("Splinter", "even"), "sky": "Scarecrows"}
+PARTS = {"nucleus": "Iris", "membrane": "Foam", "cytoplasm": ("Splinter", "even"), "sky": "Verycarefulnow"}
 ORIGIN = {
     "maker": "a living bull who goes to parades",
     "today": "a policeman who thought it would be a calf",

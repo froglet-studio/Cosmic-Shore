@@ -17,7 +17,7 @@ SEED = 1819
 NAME = "They Would Have All Voted for Him"
 DESCRIPTION = "It's the church hall, and it's a polling station for the day, and you can't take your dog in. So they're outside. There's a rail, and they've all been tied to it. There's a big one and a stout one and one that's mostly hair. And they've none of them been introduced. And they're all looking at the door. And somebody comes out, and they all stand up. And it isn't theirs, it's just a man, and they all sit down again. And then it's hers. And she's gone mad. You'd think the woman had been to sea. She'd been four minutes, she'd put a cross on a bit of paper. And the other two are pleased for her. But you can see them thinking. And there's a feller up for the council, he's stood there with his rosette on, and every one of them dogs has had a sniff of him. And he said, it's going well, this."
 SUBJECT = "dogs tied up outside a polling station on election day"
-PARTS = {"nucleus": "Shields", "membrane": "Foam", "cytoplasm": ("Paw", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Shields", "membrane": "Foam", "cytoplasm": ("Paw", "even"), "sky": "Alwaysasurprise"}
 ORIGIN = {
     "maker": "three living dogs who have been told to wait",
     "today": "somebody with a very short pencil",

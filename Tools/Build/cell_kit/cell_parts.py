@@ -20,6 +20,7 @@ has a collider. Only the look is made here, in the cage's two-tone, out of colou
 """
 from __future__ import annotations
 
+import ast
 import base64
 import collections
 import functools
@@ -64,11 +65,12 @@ PAINT = {"Nucleus": (BLUE, NAVY, LAVENDER), "Membrane": (DEEP, DEEP, SHADE), "Pi
 BUDGET = {"Nucleus": 16000, "Membrane": 320000, "Shard": 80}         # triangles: a nucleus, a whole wall, one mote
 OPEN = 0.40                                   # share of the lines through a nucleus that must be clear: play goes on in it
 
+# a name that two kinds of part share has its plain line for one of them, and a (kind, name) line for the other
 ABOUT = {
     "Cats": "cats sitting up, walking, and one asleep",
     "Dice": "dice in the air, no two showing the same",
     "Post": "letters shut and open, parcels, a pillar box",
-    "Hands": "hands: open, pointing, waving, a thumb up",
+    ("nucleus", "Hands"): "hands: open, pointing, waving, a thumb up",
     "Telephones": "telephones with dials, some off the hook",
     "Shears": "scissors, blades out",
     "Flasks": "a chemist's flasks and tubes, some bubbling over",
@@ -110,7 +112,7 @@ ABOUT = {
     "Pianos": "grand pianos, lids up",
     "Pennyfarthings": "penny-farthings",
     "Saucers": "a cow in the air and the saucers that came for her",
-    "Wagontrain": "covered wagons round a camp fire",
+    ("nucleus", "Wagontrain"): "covered wagons round a camp fire",
     "Lightship": "a lighthouse, its two beams and ships going round",
     "Dragons": "a castle with dragons round it",
     "Picnic": "a cake, and two lines of ants",
@@ -139,7 +141,7 @@ ABOUT = {
     "Toadstool": "a house in a toadstool, and snails",
     "Scarecrow": "a scarecrow, and the crows it doesn't bother",
     "Smallworld": "a very small world with rings, a rose and rockets",
-    "Bathtime": "a bath with too many bubbles, and the ducks",
+    ("nucleus", "Bathtime"): "a bath with too many bubbles, and the ducks",
     "Countingsheep": "a bed, and the sheep going over it",
     "Snowglobe": "a house in a snow globe, just shaken",
     "Dodgems": "the dodgems, going both ways",
@@ -157,7 +159,7 @@ ABOUT = {
     "Sandcastle": "a sandcastle, and the crabs who are looking it over",
     "Igloo": "an igloo with somebody in it, and bears going round",
     "Treasurechest": "a treasure chest an octopus has moved into",
-    "Cuckooclock": "a cuckoo clock at four, with everybody out",
+    ("nucleus", "Cuckooclock"): "a cuckoo clock at four, with everybody out",
     "Washingline": "a washing line on a good drying day",
     "Stonecircle": "standing stones on the longest day, and the procession",
     "Birdbath": "a birdbath, one at a time please",
@@ -218,16 +220,16 @@ ABOUT = {
     "Mountaintop": "a mountain with thirteen people roped up it, and goats",
     "Easel": "a picture on an easel, and a painter who is not happy with it",
     "Bigbrolly": "an umbrella with nine people and dogs under it, and ducks who do not mind",
-    "Octopus": "an octopus juggling, with four arms to spare",
+    ("nucleus", "Octopus"): "an octopus juggling, with four arms to spare",
     "Teapot": "a teapot pouring, with a dormouse under the lid",
     "Cello": "a cello with its bow across it, and everybody it plays with",
     "Honeybear": "a bear with its paw in the honey, and the bees on their way",
     "Bellowscamera": "a camera on three legs, the man under the cloth, and people holding still",
     "Weighingscales": "a pair of scales, on which the mouse is heavier",
     "Hourglass": "an hourglass with people digging in both ends",
-    "Robot": "a tin robot with a key in its back, and thirteen small ones",
+    ("nucleus", "Robot"): "a tin robot with a key in its back, and thirteen small ones",
     "Hermitcrab": "a hermit crab in a good shell, and a queue for it by size",
-    "Magnet": "a magnet, and the whole of the kitchen drawer",
+    ("nucleus", "Magnet"): "a magnet, and the whole of the kitchen drawer",
     "Gumball": "a gumball machine and a queue of children",
     "Toaster": "a toaster, breakfast walking round it",
     "Kangaroo": "a kangaroo with a joey, and the mob hopping round",
@@ -303,7 +305,7 @@ ABOUT = {
     "Pirate": "a pirate with a wooden leg, among the chests and palms",
     "Ballelephant": "an elephant on a ball with a parasol, and the clowns",
     "Whitebear": "a white bear and two cubs on the last big floe",
-    "Nestingdolls": "a nesting doll with her top half lifted off, and the rest in a ring",
+    ("nucleus", "Nestingdolls"): "a nesting doll with her top half lifted off, and the rest in a ring",
     "Gnome": "a garden gnome fishing from a toadstool",
     "Mummycase": "a mummy on the way out of the case, among the cats and jars",
     "Highstriker": "a try-your-strength machine and a man with the mallet",
@@ -446,7 +448,7 @@ ABOUT = {
     "Wolfpack": "the one who sings, and those who run",
     "Henhouse": "a house on legs, ten hens and a fox",
     "Icecreamvan": "a van playing a tune, and everybody running",
-    "Cranes": "a building site with lorries going round it",
+    ("nucleus", "Cranes"): "a building site with lorries going round it",
     "Derby": "a horse race, riders up",
     "Velodrome": "cyclists on a banked track",
     "Skaters": "skaters round a fire, both ways",
@@ -515,7 +517,7 @@ ABOUT = {
     "Antibody": "a Y, each arm of it double",
     "Corpuscle": "a red cell of the blood",
     "Skyrocket": "a firework going up on its stick",
-    "Pencil": "a pencil, sharp end first",
+    ("cytoplasm", "Pencil"): "a pencil, sharp end first",
     "Mouse": "a mouse, tail out",
     "Bat": "a bat, wings out",
     "Peg": "a clothes peg, jaws first",
@@ -984,9 +986,9 @@ ABOUT = {
     "Flask": "a chemist's flask",
     "Magnet": "a horseshoe magnet",
     "Telescope": "a brass telescope on three legs",
-    "Nest": "a nest with two eggs in it",
-    "Cactus": "a cactus in a pot, arms up",
-    "Ladder": "a short ladder",
+    ("cytoplasm", "Nest"): "a nest with two eggs in it",
+    ("cytoplasm", "Cactus"): "a cactus in a pot, arms up",
+    ("cytoplasm", "Ladder"): "a short ladder",
     "Cobweb": "down, and now and then a fly",
     "Hatchery": "feathers and eggshell",
     "Feeding": "fish bones and teeth",
@@ -1000,7 +1002,7 @@ ABOUT = {
     "Fairground": "confetti and balloons",
     "Teatime": "petals and teacups",
     "Tracks": "dust and paw prints",
-    "Seabed": "sand grains and scallops",
+    ("pair", "Seabed"): "sand grains and scallops",
     "Bathtime": "bubbles and bath ducks",
     "Bakery": "sugar and gingerbread men",
     "Snowday": "snow and lost mittens",
@@ -1015,7 +1017,7 @@ ABOUT = {
     "Laundry": "suds and odd socks",
     "Foragers": "cut leaves and ants",
     "Drought": "dust and tumbleweeds",
-    "Snowmen": "snow and snowmen",
+    ("pair", "Snowmen"): "snow and snowmen",
     "Lamplight": "dust and moths",
     "Haunting": "soot and ghosts",
     "Filament": "sparks and light bulbs",
@@ -1025,7 +1027,7 @@ ABOUT = {
     "Wager": "coins and dice",
     "Infection": "germs and the viruses that land on them",
     "Immunity": "drops and antibodies",
-    "Bloodstream": "plasma and red cells",
+    ("pair", "Bloodstream"): "plasma and red cells",
     "Fireworks": "sparks and rockets",
     "Schoolroom": "shavings and pencils",
     "Crumbs": "crumbs and mice",
@@ -1093,8 +1095,8 @@ ABOUT = {
     "Duelling": "sparks and swords",
     "Heraldry": "petals and shields",
     "Decrees": "ash and scrolls",
-    "Laboratory": "bubbles and flasks",
-    "Filings": "iron filings and magnets",
+    ("pair", "Laboratory"): "bubbles and flasks",
+    ("pair", "Filings"): "iron filings and magnets",
     "Stargazing": "stars, and telescopes to see them with",
     "Nesting": "feathers and nests",
     "Mirage": "sand and cactuses",
@@ -1128,7 +1130,7 @@ ABOUT = {
     "Castle": "six small castles on one world, each with its flag",
     "Fruitbowl": "apples, pears, bananas and grapes",
     "Allotment": "carrots, turnips, leeks and radishes, pulled up",
-    "Chessmen": "the whole rank of chessmen, back to back",
+    ("nucleus", "Chessmen"): "the whole rank of chessmen, back to back",
     "Anchors": "anchors on their chains, let go every way",
     "Crabs": "crabs with their claws up",
     "Rockets": "rockets of the old kind, leaving",
@@ -1144,12 +1146,12 @@ ABOUT = {
     "Ziggurat": "six step pyramids back to back",
     "Vault": "the ribs and rose windows of a round church",
     "Railway": "three round railways with a train on each",
-    "Balloons": "hot air balloons, all let go at once",
+    ("nucleus", "Balloons"): "hot air balloons, all let go at once",
     "Pomegranate": "a pomegranate torn open on its seeds",
     "Masks": "carnival masks, cut through at the eyes and mouth",
     "Pendulums": "rows of pendulums, each a little faster than the last",
     "Weathercocks": "weathercocks swinging to one wind",
-    "Sunflowers": "sunflowers turning to a sun that goes round them",
+    ("membrane", "Sunflowers"): "sunflowers turning to a sun that goes round them",
     "Watchers": "pairs of eyes, following something behind you",
     "Compasses": "compasses hunting for a north that wanders",
     "Brollies": "umbrellas from above, being twirled",
@@ -1218,9 +1220,9 @@ ABOUT = {
     "Baretrees": "winter trees, every twig showing",
     "Twisters": "twisters going round on their toes",
     "Rainclouds": "rainclouds in a row, raining",
-    "Dandelions": "dandelion clocks, going",
+    ("membrane", "Dandelions"): "dandelion clocks, going",
     "Oars": "rowing eights from above, pulling",
-    "Teapots": "teapots pouring and stopping",
+    ("membrane", "Teapots"): "teapots pouring and stopping",
     "Alleycats": "cats along the top of a fence",
     "Signals": "railway signals changing their minds",
     "Breakers": "great waves, about to come down",
@@ -1253,7 +1255,7 @@ ABOUT = {
     "Ducklings": "a duck and eleven more",
     "Scrollwork": "a vine carved along the top of a wall, birds in it",
     "Bigdipper": "a big dipper with no way off",
-    "Rooftops": "the tops of houses, with cats",
+    ("membrane", "Rooftops"): "the tops of houses, with cats",
     "Glyphs": "a wall covered in writing that is all birds and eyes",
     "Sleddogs": "a sled, five dogs, and somebody holding on",
     "Monkeyvines": "monkeys going along a creeper hand over hand",
@@ -1335,12 +1337,12 @@ ABOUT = {
     "Barn": "a barn with its side off, from the mice up to the owl",
     "Funfair": "a funfair after dark, with everybody on something",
     "Plains": "the plains when everybody comes down to drink, and who lives under them",
-    "Attic": "an attic, and everything that was going to be sorted out at the weekend",
+    ("membrane", "Attic"): "an attic, and everything that was going to be sorted out at the weekend",
     "Mangrove": "a mangrove at half tide, with somebody on every root",
     "Canyon": "a canyon with a town half way up it and a river at the bottom",
     "Terminus": "a railway terminus, and the other railway under it",
     "Moonvillage": "a village on the moon, with a cow",
-    "Laboratory": "a laboratory on the day that it worked",
+    ("membrane", "Laboratory"): "a laboratory on the day that it worked",
     "Divingboat": "a submarine with her side off, and a squid looking in",
     "Castlekeep": "a castle from the flag to the dungeon",
     "Antcity": "an ants' city, the queen in the bottom room but one",
@@ -1612,7 +1614,7 @@ ABOUT = {
     "Bronchi": "one stem forking until its tips make a ball",
     "Stairwell": "two flights of stairs winding round one well",
     "Nest": "twigs wound round three eggs",
-    "Parasols": "twelve beach umbrellas with their feet together",
+    ("nucleus", "Parasols"): "twelve beach umbrellas with their feet together",
     "Diatom": "a glass boat with ribs", "Needles": "a pair of pine needles", "Krill": "a shrimp with its back bent",
     "Salt": "three cubes of salt grown together", "Sherd": "a piece of a broken pot", "Bone": "a small long bone",
     "Shaving": "a curl of wood off a plane", "Copepod": "a copepod, feelers out", "Acorn": "an acorn in its cup", "Sprig": "the end of a fern",
@@ -1986,6 +1988,16 @@ ABOUT = {
     "Perfectlysafe": "lifeguards on their chairs, and one or two fins",
     "Holdeverything": "policemen holding everything up for ducks",
     "Sittinginfront": "trombones, and the people who sit in front of them",
+    "Hundredandfour": "sheep going over a gate, being counted",
+    "Nothingbutcoppers": "people listening to the sand, and what is under it",
+    "Aboutthirtythousand": "anteaters, and what they have come for",
+    "Verycarefulnow": "bulls among the china, being careful",
+    "Alwaysasurprise": "somebody on a spring out of every box",
+    "Quarterpast": "clocks with somebody in, coming out to say so",
+    "Theyallwenthome": "skunks with their tails up, and everybody leaving",
+    "Hedoeswave": "somebody large in the snow, waving",
+    "Itisntmine": "hens on an egg that can't be theirs",
+    "Hewentthatway": "people with a magnifying glass, and footprints",
     "Woodland": "old trees with mist between them",
     "Redwoods": "a few trunks as wide as houses",
     "Saplings": "hundreds of thin stems, a low moon behind",
@@ -2427,13 +2439,14 @@ def look(names, folder):
 
 
 def wearers():
-    """How many cells name each part, read from their PARTS lines."""
+    """How many cells wear each part, by (kind, name), read from their PARTS lines."""
     worn = collections.Counter()
     for path in glob.glob(os.path.join(HERE, "cells", "*.py")):
         with open(path, encoding="utf-8") as fh:
             line = re.search(r"(?ms)^PARTS\s*=\s*\{.*?\}", fh.read())
         if line:
-            worn.update(set(re.findall(r'"(\w+)"', line[0])))
+            parts = ast.literal_eval(line[0].split("=", 1)[1].strip())
+            worn.update((kind, name if isinstance(name, str) else name[0]) for kind, name in parts.items())
     return worn
 
 
@@ -2529,8 +2542,8 @@ def main(argv):
         return 0
     if argv[:1] == ["list"]:
         worn = wearers()
-        for title, table in (("nucleus", NU.NUCLEI), ("membrane", MB.MEMBRANES), ("cytoplasm", SH.SHARDS), ("two motes in one field", SH.PAIRS), ("sky", SK.SKIES)):
-            print(title + "".join(f"\n  {n:<14}{worn[n]:>4}  {'quiet  ' if n in QUIET else '       '}{ABOUT[n]}" for n in table))
+        for title, table in (("nucleus", NU.NUCLEI), ("membrane", MB.MEMBRANES), ("cytoplasm", SH.SHARDS), ("pair", SH.PAIRS), ("sky", SK.SKIES)):
+            print(("two motes in one field" if title == "pair" else title) + "".join(f"\n  {n:<14}{worn['cytoplasm' if title == 'pair' else title, n]:>4}  {'quiet  ' if n in QUIET else '       '}{ABOUT.get((title, n)) or ABOUT[n]}" for n in table))
         print("  strewn: " + ", ".join(SH.LAYOUTS) + "; Dust is the shared mote")
         print("  the number is how many cells wear it: of two that suit, take the rarer. Quiet: dark and open, for a busy world")
         print("  backdrops worn most: " + ", ".join(f"{w or 'shared'}+{k or 'shared'} {n}" for (w, k), n in collections.Counter(backdrops().values()).most_common(6)))

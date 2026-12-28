@@ -503,7 +503,7 @@ SHOTS = {
     "under": look(P(-20, -190, 90), P(40, 60, 150), 112, UP),
     "bend": look(at_(1.25, 230, 330)[0], P(90, 40, 150), 108, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Score", "cytoplasm": ("Pinewood", "even"), "sky": "Aurora"}
+PARTS = {"nucleus": "Peel", "membrane": "Score", "cytoplasm": ("Pinewood", "even"), "sky": "Hedoeswave"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

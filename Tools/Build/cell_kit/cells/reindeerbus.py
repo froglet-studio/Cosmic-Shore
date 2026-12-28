@@ -17,7 +17,7 @@ SEED = 1775
 NAME = "There Is Supposed to Be One at Twenty Past"
 DESCRIPTION = "There's a town right up at the top of Norway, and it's dark, it's been dark since November. And there's a man come out for the bus. And there's a reindeer at the stop. It's stood at the front of the queue, it's got its nose by the timetable. So he's stood behind it. Well, you don't push in. And it's snowing a bit. And he's looked at his watch, and it's looked down the road. And the bus has come, and it's lit up, and the doors have gone. And the driver's looked at the reindeer. And the reindeer's looked in, and there's a lady with a pushchair and it's all steamed up and there's only the one seat. And it's thought about it. And it's stood back. The man got on, he said thank you. It'll have the next one."
 SUBJECT = "a reindeer waiting at a bus stop in Tromso in the snow"
-PARTS = {"nucleus": "Antlers", "membrane": "Roots", "cytoplasm": ("Snowflake", "even"), "sky": "Streetlamps"}
+PARTS = {"nucleus": "Antlers", "membrane": "Roots", "cytoplasm": ("Snowflake", "even"), "sky": "Hedoeswave"}
 ORIGIN = {
     "maker": "a living reindeer at the front of the queue",
     "today": "a man who wouldn't push in",

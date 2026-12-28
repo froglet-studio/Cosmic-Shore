@@ -654,6 +654,16 @@ SKIES.update({
                  "_SeaStrength": 1.0, "_SeaHeight": -0.06, "_SeaScale": 3.0, "_SeaGlint": 0.6, "_SeaDirection": (-0.5, 0.0, 0.85)},
     "Holdeverything": {**OUT, "_StandKind": 242.0, "_StandCount": 7, "_StandTall": 0.80, "_StandWarm": 0.7, "_StandLamps": 1.0, "_StandFull": 1.0},
     "Sittinginfront": {**OUT, "_StandKind": 243.0, "_StandCount": 7, "_StandTall": 0.78, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Hundredandfour": {**OUT, "_StandKind": 244.0, "_StandCount": 7, "_StandTall": 0.80, "_StandWarm": 0.4, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Nothingbutcoppers": {**OUT, "_StandKind": 245.0, "_StandCount": 7, "_StandTall": 0.80, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Aboutthirtythousand": {**OUT, "_StandKind": 246.0, "_StandCount": 7, "_StandTall": 0.70, "_StandWarm": 0.7, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Verycarefulnow": {**OUT, "_StandKind": 247.0, "_StandCount": 6, "_StandTall": 0.74, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Alwaysasurprise": {**OUT, "_StandKind": 248.0, "_StandCount": 7, "_StandTall": 0.80, "_StandWarm": 0.7, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Quarterpast": {**OUT, "_StandKind": 249.0, "_StandCount": 7, "_StandTall": 0.82, "_StandWarm": 0.3, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Theyallwenthome": {**OUT, "_StandKind": 250.0, "_StandCount": 7, "_StandTall": 0.72, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Hedoeswave": {**OUT, "_StandKind": 251.0, "_StandCount": 7, "_StandTall": 0.82, "_StandWarm": 0.1, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Itisntmine": {**OUT, "_StandKind": 252.0, "_StandCount": 7, "_StandTall": 0.78, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Hewentthatway": {**OUT, "_StandKind": 253.0, "_StandCount": 7, "_StandTall": 0.80, "_StandWarm": 0.4, "_StandLamps": 1.0, "_StandFull": 1.0},
 })
 
 

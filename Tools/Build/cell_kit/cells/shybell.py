@@ -480,7 +480,7 @@ SHOTS = {
     "cake": look(at_(0.80, 190, 190)[0], at_(0.52, 60, 100)[0], 106, at_(0.7)[1]),
     "side": look(at_(0.2, 470, 210)[0], P(0, 0, 220), 108, at_(0.1, 300)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Score", "cytoplasm": ("Birdsong", "clumps"), "sky": "Hush"}
+PARTS = {"nucleus": "Peel", "membrane": "Score", "cytoplasm": ("Birdsong", "clumps"), "sky": "Quarterpast"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

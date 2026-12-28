@@ -17,7 +17,7 @@ SEED = 1825
 NAME = "Nobody Has Had the Heart to Say"
 DESCRIPTION = "There was a lamb and it hadn't got a mother, and they brought it up in the kitchen with the dogs. There were three dogs. And it slept in the basket with them, and it ate out of a bowl. And it's grown up, and it's a sheep, it's a great big sheep. And it thinks it's a dog. It sits. It'll sit for a biscuit. It goes to the door when the post comes. And they take it out on a lead, and it does the lamp posts, and it fetches a stick. And they went past a field once and there were forty sheep in it. And they've all come up to the wall to have a look. And it's looked at them. And it's looked up at him, as if to say, what are those? And he said, never you mind. And it barked. Well, it did its best. And one of the dogs looked at the floor."
 SUBJECT = "a hand reared pet sheep that thinks it is a dog, walking on a lead with a stick"
-PARTS = {"nucleus": "Husk", "membrane": "Veins", "cytoplasm": ("Paw", "even"), "sky": "Streetlamps"}
+PARTS = {"nucleus": "Husk", "membrane": "Veins", "cytoplasm": ("Paw", "even"), "sky": "Hundredandfour"}
 ORIGIN = {
     "maker": "a living sheep who sleeps in the basket",
     "today": "a man who said never you mind",

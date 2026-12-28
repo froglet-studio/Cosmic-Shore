@@ -17,7 +17,7 @@ SEED = 1660
 NAME = "It Can Do the Lid from the Inside"
 DESCRIPTION = "There's a scientist, she's got a tank, she's got a jar with a crab in it. She wants to see if it can get in. It's got in. It took it about a minute. It had a feel all round and it put its arms flat on the lid and it leaned, and round it goes. So she thought, well, all right, clever, and she put the octopus in the jar. And she did the lid up. She did it up tight, she'd had to use a cloth. And she went to get her pencil. And it's looking at her through the glass, it's gone all pushed up against the side with one eye. And then it's got an arm up in the top. There's all those suckers, they've each got a mind of their own, there's two hundred and forty of them a side. And the lid goes. It just goes eek. And it comes up with it on, like somebody getting out of a tank. Fifty-four seconds. She wrote it down. It'd got the pencil."
 SUBJECT = "octopus unscrewing a jar lid from the inside, octopus problem solving in the laboratory"
-PARTS = {"nucleus": "Bronchi", "membrane": "Cilia", "cytoplasm": ("Bubbles", "even"), "sky": "Trench"}
+PARTS = {"nucleus": "Bronchi", "membrane": "Cilia", "cytoplasm": ("Bubbles", "even"), "sky": "Alwaysasurprise"}
 ORIGIN = {
     "maker": "a living octopus, and somebody with a cloth",
     "today": "a scientist who's lost her pencil",

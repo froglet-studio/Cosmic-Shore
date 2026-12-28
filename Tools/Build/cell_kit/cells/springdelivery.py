@@ -499,7 +499,7 @@ SHOTS = {
     "van": look(at_(1.95, 190, 190)[0], at_(1.2, -10, 90)[0], 106, at_(1.5)[1]),
     "back": look(at_(-1.45, 90, 260)[0], P(-60, 0, 200), 106, at_(-0.9)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Butterflies", "cytoplasm": ("Birdsong", "clumps"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Peel", "membrane": "Butterflies", "cytoplasm": ("Birdsong", "clumps"), "sky": "Alwaysasurprise"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
