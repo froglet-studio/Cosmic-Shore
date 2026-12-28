@@ -1311,6 +1311,9 @@ Each of these was wrong in the first picture and right after the change named.
 * A lodger names its host: a crested lizard is an iguana until a seabird sits in its burrow, and then both judges said tuatara.
 * A thing taken for something else by its first look (froth for eggs, a wet stone for an egg) is settled by what moves through it: bubbles rising, a current, the grown insect leaving.
 * A leaf blade is one flat shape tapering to a point; two thin lines side by side were a giant insect's legs.
+* A jug or a nest with somebody inside: leave out its back wall as well as its front, or the lodger is lost against tiles of its own colour.
+* A bird seen small in a crowd is two bent wings with a gap between them; one falcon is a whole outline, head and tail told apart.
+* One famous oddity settles a plain animal: six cubes on a stone made a brown lump a wombat.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

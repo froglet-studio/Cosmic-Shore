@@ -30465,6 +30465,90 @@ MonoBehaviour:
     - shelf: SharesTheBurrowFlora
       config: SharesTheBurrow Flora Time
       id: 468546778703a807f6f830dbdd33a295
+  - Name: WaitsForTheMoon
+    configs:
+    - shelf: WaitsForTheMoonFlora
+      config: WaitsForTheMoon Flora Charge
+      id: 2ece3d7e17bf073bed8fc84bf9bafec7
+    - shelf: WaitsForTheMoonFlora
+      config: WaitsForTheMoon Flora Mass
+      id: 32538f9afe89727ca1657615dfa005a3
+    - shelf: WaitsForTheMoonFlora
+      config: WaitsForTheMoon Flora Space
+      id: 3bf00b1553a8c6f4adb718152ef14b81
+    - shelf: WaitsForTheMoonFlora
+      config: WaitsForTheMoon Flora Time
+      id: e64620b80f6fa69c0a10dd89ae7361c3
+  - Name: RoomForOne
+    configs:
+    - shelf: RoomForOneFlora
+      config: RoomForOne Flora Charge
+      id: 14d686bb7d9e9005702d3d1b1eeb73cd
+    - shelf: RoomForOneFlora
+      config: RoomForOne Flora Mass
+      id: b16f5bae191f35f96580138b27d822d7
+    - shelf: RoomForOneFlora
+      config: RoomForOne Flora Space
+      id: f23a75de8cd67435c988314b3f082470
+    - shelf: RoomForOneFlora
+      config: RoomForOne Flora Time
+      id: dd7f54aee4d212d45e9256db4a314417
+  - Name: OnlyPretending
+    configs:
+    - shelf: OnlyPretendingFlora
+      config: OnlyPretending Flora Charge
+      id: cfbdd838ad1c45b1c80984ae3a2ea694
+    - shelf: OnlyPretendingFlora
+      config: OnlyPretending Flora Mass
+      id: 47dd9c0d84787999b4e4bf22db5259eb
+    - shelf: OnlyPretendingFlora
+      config: OnlyPretending Flora Space
+      id: 83fb8506c5ed80004556d7fa10037452
+    - shelf: OnlyPretendingFlora
+      config: OnlyPretending Flora Time
+      id: 8d81acc682043c4d3a8fdad8b1043836
+  - Name: CarriesWaterHome
+    configs:
+    - shelf: CarriesWaterHomeFlora
+      config: CarriesWaterHome Flora Charge
+      id: 928563f01a5aa1d07c409fd12240026d
+    - shelf: CarriesWaterHomeFlora
+      config: CarriesWaterHome Flora Mass
+      id: d302708b7ae348c677ddcd1dd1769cd9
+    - shelf: CarriesWaterHomeFlora
+      config: CarriesWaterHome Flora Space
+      id: eb931514cd6d135b0faee9e5cd6b3184
+    - shelf: CarriesWaterHomeFlora
+      config: CarriesWaterHome Flora Time
+      id: 41f173d2136a97b164e93f65d124ad8a
+  - Name: NobodyIsLeading
+    configs:
+    - shelf: NobodyIsLeadingFlora
+      config: NobodyIsLeading Flora Charge
+      id: 6a9c4f9b433c52b2fa16fa2cc0bdcaba
+    - shelf: NobodyIsLeadingFlora
+      config: NobodyIsLeading Flora Mass
+      id: 64bcfe851c7f37e12e321d8aa49899a5
+    - shelf: NobodyIsLeadingFlora
+      config: NobodyIsLeading Flora Space
+      id: b70cc9d233c95b48ea8f5951ff13a9f0
+    - shelf: NobodyIsLeadingFlora
+      config: NobodyIsLeading Flora Time
+      id: ef57f76b62812aa468d2f21994dc041d
+  - Name: ShutsItsOwnDoor
+    configs:
+    - shelf: ShutsItsOwnDoorFlora
+      config: ShutsItsOwnDoor Flora Charge
+      id: 740dc704d5bcc9af49446cd5c0583433
+    - shelf: ShutsItsOwnDoorFlora
+      config: ShutsItsOwnDoor Flora Mass
+      id: f9c5d161f24c50dee34311bdb36c5528
+    - shelf: ShutsItsOwnDoorFlora
+      config: ShutsItsOwnDoor Flora Space
+      id: 7c66aa8b9f500bce57e4a8f921bd6511
+    - shelf: ShutsItsOwnDoorFlora
+      config: ShutsItsOwnDoor Flora Time
+      id: d90b5ed1a6ff0687970018f2dd37f07c
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -34876,6 +34960,18 @@ MonoBehaviour:
     Description: "This is it being as frightening as it can. Do try to look worried. Each element is its own plant."
   - Species: SharesTheBurrow
     Description: "The bird dug it and the old reptile moved in. One is out all day and the other all night, so they hardly ever meet. Each element is its own plant."
+  - Species: WaitsForTheMoon
+    Description: "Forty million of them live in the forest. Once a year they all look at the same moon and set off. Each element is its own plant."
+  - Species: RoomForOne
+    Description: "The jug was made for drowning flies. This one takes a lodger instead, and is paid in droppings. Each element is its own plant."
+  - Species: OnlyPretending
+    Description: "There is nothing the matter with that wing. Ask the fox in a minute, a long way from here. Each element is its own plant."
+  - Species: CarriesWaterHome
+    Description: "He flies thirty miles of desert with a drink for three in his shirt front. Each element is its own plant."
+  - Species: NobodyIsLeading
+    Description: "Each one minds only its nearest seven. The falcon cannot find anybody in it to chase. Each element is its own plant."
+  - Species: ShutsItsOwnDoor
+    Description: "Everything behind is gristle, and it does not mind being bitten there. The cubes are so they will not roll away. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
