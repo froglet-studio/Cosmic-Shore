@@ -5293,6 +5293,18 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Is Making Itself Look Big in Case, It Has Been Told It Is a Lion and It Is Thinking about It, It Is Not Looking at You There Is a Moth, It Heard You the First Time and It Is Finishing This Bit, You Were Only Looking for a Pound, There Is a Soft Side and Hardly Anybody Gets Shown (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Is Making Itself Look Big in Case**: does it read as an elephant from in front, and do you see the ears and the trunk?
+2. **It Has Been Told It Is a Lion and It Is Thinking about It**: does it read as a cat, and do you see that the mane's cardboard?
+3. **It Is Not Looking at You There Is a Moth**: does it read as a frog on the glass, and do you see the toes stuck to it?
+4. **It Heard You the First Time and It Is Finishing This Bit**: does it read as a camel's face, and do you see its eyelashes?
+5. **You Were Only Looking for a Pound**: does it read as a cat from underneath, and do you see the four flat feet and the face?
+6. **There Is a Soft Side and Hardly Anybody Gets Shown**: does it read as a hedgehog on its back, and do you see the two hands holding it?
+7. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Is Half Past Nine and It Has Smelt a Peanut, It Has Been in There Three Weeks and It Has Got a List, It Has Never Seen You and It Is Very Pleased You Came, He Has Said Good Afternoon and It Has Started at the End, It Has Lived Here Longer Than You and It Is Not Cross (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

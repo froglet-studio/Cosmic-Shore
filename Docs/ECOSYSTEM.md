@@ -19617,6 +19617,17 @@ And five more, five whole faces, from a badger to a mouse:
 
 They ask for a garden with a hole at the bottom, a shed with the sun coming in, a farm with eleven years of sheep, a wall with a drain by it, and a front room with a carpet down.
 
+And six more, six more seen face on or from underneath, from an elephant to a hedgehog:
+
+- **It Is Making Itself Look Big in Case**: an elephant from right in front with both its ears out, and the core's in the middle of its forehead.
+- **It Has Been Told It Is a Lion and It Is Thinking about It**: the whole face of a cat in a lion's mane made out of a cardboard box, and the core's its nose.
+- **It Is Not Looking at You There Is a Moth**: the whole of the underneath of a tree frog on the outside of the kitchen window, and the core's its tummy.
+- **It Heard You the First Time and It Is Finishing This Bit**: the whole face of a camel, chewing, and the core's the end of its nose.
+- **You Were Only Looking for a Pound**: a cat sat on a glass table, seen from the floor, and the core's its tummy.
+- **There Is a Soft Side and Hardly Anybody Gets Shown**: a hedgehog on its back in somebody's two hands, and the core's its tummy.
+
+They ask for a track with somewhere to back up, a front room on a wet afternoon, a kitchen with the light on, a yard with a wall to lean on, a glass table with a fruit bowl on it, and a road with long grass on the far side.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
