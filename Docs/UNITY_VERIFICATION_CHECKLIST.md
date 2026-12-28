@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 AllTogetherNow, EveryOneForItself, TheNicestOne, SomethingWrapped, MindTheRiver, EveryoneFacesHer (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **AllTogetherNow**: is the seal seen on the ice, not hidden behind it?
+2. **EveryOneForItself**: do the little ones read as turtles, and the ring as a pit in the sand?
+3. **TheNicestOne**: is the pebble in the beak known for a stone?
+4. **SomethingWrapped**: does the parcel read as wrapped, between the two spiders?
+5. **MindTheRiver**: do the crocodile's jaws read as jaws from the side?
+6. **EveryoneFacesHer**: does it read as a queen and her court up close, not only from afar?
+
 ## 🔴 Gravediggers, EyesBehind, WaitingForRain, OneGoodKick, LookAtMe, SupperOnTheBeach (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

@@ -1290,6 +1290,10 @@ Each of these was wrong in the first picture and right after the change named.
 * **A dead or sleeping animal must still show its own outline**: a mouse on its back was a hull or a heart; the same mouse on its belly, with its nose, round ear and tail, was a mouse.
 * **Let both animals of a scene touch**: a rat's feet on a snake's snout, a beetle's feelers over the mouse. One of two dolphins hung in the air above the first and was taken out; the scene lost nothing.
 * **A round eye in this kit is a dark hole with a ring of eight small plates in it**, the ring no wider than two thirds of the hole and no deeper than the head: it worked for an owl and for a spider.
+* **Spiders and turtles are seen from above, never from the side**: from the side two spiders were ants to both judges; from above, legs spread like a star, the parcel between them was a wedding gift at first sight.
+* **A turtle's shell is three rows of plates, not stripes**: striped, eight hatchlings were bees; with a middle row and a row on each side they were turtles.
+* **Put a narrow waist at the crystal**: an insect seen from above has a gap there anyway, so the crystal's empty room costs nothing.
+* **Honeybees round a hornet are a queen's court to everybody**, so it became one.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
