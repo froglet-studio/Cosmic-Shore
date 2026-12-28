@@ -516,6 +516,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Notthatone | a mole, a lawn, and a man with a mallet looking the other way | burrows, grass, soil, digging |
 | Bessiewentfirst | somebody under a parachute with a cow | falling, floating, canopies |
 | Signhere | a stork over the roofs with a delivery | nests, eggs, bills, roofs |
+| Overdue | somebody bringing all of the books back at once | books, stacks, anything overdue |
+| Coldfeet | a ghost with a candle, a hot water bottle and rabbit slippers | cold places, night, old houses, sheets |
+| Nearlydone | a dragon doing marshmallows for two knights | fire, smoke, scales, red things |
+| Shutthatdoor | a white bear in the refrigerator, eating | bears, food, doors, cupboards |
+| Meetinthemiddle | somebody and a dog on either end of one piece of spaghetti | dogs, dinners, pairs |
+| Onetoomany | a balloon seller who has sold too few, on his way up | balloons, strings, flight, fairs |
+| Thismaysting | a lion with a thorn in its paw, and a mouse with the pliers | lions, mice, thorns, spines |
+| Andpointe | a rhinoceros in a skirt, up on one toe | dancing, frills, petals |
+| Homedelivery | a tortoise with a sofa on its back and two people still on that | tortoises, shells, furniture |
+| Secondverse | a seal at a row of horns | seals, horns, noise, tunes |
+| Allthecreases | an elephant being ironed, as far as the ear | elephants, folds, bark, cloth |
+| Goodboy | a postman up a lamp post, and the dog with his shoe | dogs, letters, streets, posts |
 | Itislovelyout | a snowman in a deckchair with a tall drink | snow, ice, beaches, hot days |
 | Heisallours | a very big cuckoo in a small nest, and the two who feed it | nests, reeds, eggs, birds |
 | Whoiswalkingwho | one man being walked by eight dogs | dogs, parks, ropes, anything that pulls |

@@ -17,7 +17,7 @@ SEED = 1756
 NAME = "It Had Not Booked but They Found It Something"
 DESCRIPTION = "There's a restaurant in California, it's a nice one, it's right on the sea, and they've come in to open up. They've put the lights on. And there's somebody in the corner booth. It's a sea lion, it's about eight months, it's no bigger than a cushion. And it's walked in the back, in the night, up through the kitchen, and it's gone past forty tables. And it's got itself up on the seat by the window, with the view. You can wait three weeks for that one. And it's looking out. They've not liked to ask it. The chef's come through, and he's said, well, it's a bit early, but he'll see what there is. And a man's come from the zoo with a towel. And they looked it over, and it wanted feeding. And it's had a fortnight, and it's gone back. It left a bit of sand."
 SUBJECT = "a starving sea lion pup found in a booth at a restaurant in La Jolla, California"
-PARTS = {"nucleus": "Agate", "membrane": "Cilia", "cytoplasm": ("Bubbles", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Shutthatdoor", "membrane": "Cilia", "cytoplasm": ("Bubbles", "even"), "sky": "Shallows"}
 ORIGIN = {
     "maker": "a living sea lion pup, too small for the time of year",
     "today": "a chef with not much in yet",

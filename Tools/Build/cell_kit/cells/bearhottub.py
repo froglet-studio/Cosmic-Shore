@@ -17,7 +17,7 @@ SEED = 1710
 NAME = "It Has Put the Bubbles On"
 DESCRIPTION = "They've got one of those hot tubs. It's on the decking. They'd been in, and they'd had a drink, and they'd gone in to see to the potatoes. And he's looked out. He's said, did you leave the bubbles on. And there's a bear in it. It's got in up to here. It's got its arms along the back like it's paid. And it's got its feet up at the other end, you could see all its toes. And it's had her drink, it had the lot, it had the bit of fruit. And they've stood there at the window in their towels. You don't like to say anything. And it's laid its head back. It's shut its eyes. It was in there for an hour and ten minutes. And it's got out, and it's had a shake, and it's gone off up the garden ever so slowly. And they went to look. And it had put the lid on. It hadn't put it on straight."
 SUBJECT = "A black bear sitting in a hot tub, a jacuzzi on a deck, arms along the rim and feet up, bubbles and steam"
-PARTS = {"nucleus": "Suds", "membrane": "Fronds", "cytoplasm": ("Bubbles", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Shutthatdoor", "membrane": "Fronds", "cytoplasm": ("Bubbles", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "a living black bear, and a tub that somebody left warm",
     "today": "two people in towels",

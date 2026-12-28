@@ -17,7 +17,7 @@ SEED = 1668
 NAME = "He Is Just Going Down to the Shops"
 DESCRIPTION = "There's two chaps from Australia, they've got hair down to here, they'd gone into the big shop for a tie. And there's a lion. It's in a cage about like that, it's three months old, it's two hundred and fifty guineas. So they've bought it. They've not got anywhere to put it. There's a shop, it's pine tables, and there's a basement, so he has that. He comes up in the evening and he sits in the window among the chairs. And there's a lady opposite, she's gone past, she's gone, what a lovely stuffed lion, and he's yawned. They've got a Bentley. He goes in the back. He's got his arms on the two front seats like your nan, he likes to see where he's going. The vicar lets him run about in the graveyard. Well, he got big. So they took him to Africa and he went off. And they went back, a year on, and there's one comes down a hill and he stops, and he looks, and he comes at a run. And he put both his arms round their necks."
 SUBJECT = "Christian the lion, bought at Harrods, King's Road furniture shop, riding in an open Bentley"
-PARTS = {"nucleus": "Iris", "membrane": "Foam", "cytoplasm": ("Petal", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Thismaysting", "membrane": "Foam", "cytoplasm": ("Petal", "even"), "sky": "Afterglow"}
 ORIGIN = {
     "maker": "a living young lion, and a department store",
     "today": "two chaps with a furniture shop",

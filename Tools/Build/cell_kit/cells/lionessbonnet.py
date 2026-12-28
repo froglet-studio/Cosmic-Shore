@@ -17,7 +17,7 @@ SEED = 1798
 NAME = "They Did Not Like to Beep"
 DESCRIPTION = "There's a car park in the Kruger, well, it's a road. And they'd stopped for a photograph. And one of the lions has got up and she's come over, and she's looked at the car, and she's got on it. On the bonnet. Because it's warm, you see, it's an engine. And it's gone down a bit at the front. And she's had a turn round, and she's gone to sleep. And there's a family of four in there with a cool box. And he's said don't anybody do anything. So they haven't. It's been an hour. They've had their sandwiches ever so quietly. And there's a queue. And the bonnet's gone cold, and she's opened one eye, and she's looked through the windscreen at him, as if to say, well, put it on again then. And he did. He did, he turned the key. He said it seemed rude not to."
 SUBJECT = "a lioness asleep on the warm bonnet of a safari car"
-PARTS = {"nucleus": "Turbine", "membrane": "Fronds", "cytoplasm": ("Grain", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Thismaysting", "membrane": "Fronds", "cytoplasm": ("Grain", "even"), "sky": "Horizon"}
 ORIGIN = {
     "maker": "a living lioness who likes it warm",
     "today": "a family of four with a cool box",

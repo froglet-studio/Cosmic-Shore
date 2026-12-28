@@ -232,7 +232,7 @@ SHOTS = {
     "beard": eye([-360, -420, -1550], [0, -200, 0], 68),
     "stone": eye([760, 160, -1500], [200, -20, 0], 74),
 }
-PARTS = {"nucleus": "Masks", "membrane": "Glyphs", "cytoplasm": ("Barley", "even"), "sky": "Pyramids"}
+PARTS = {"nucleus": "Secondverse", "membrane": "Glyphs", "cytoplasm": ("Barley", "even"), "sky": "Pyramids"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
