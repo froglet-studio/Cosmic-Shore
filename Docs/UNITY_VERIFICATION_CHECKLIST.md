@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 NearlyTwoYears, LongWayToTheTop, HoldsItsBreathForLife, OneStomachForTheOthers, MillInTheBack, UpstairsAndBack (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NearlyTwoYears**: is the calf inside a calf?
+2. **LongWayToTheTop**: heart, pipe up, brain?
+3. **HoldsItsBreathForLife**: does the air bag read as separate from the backbone?
+4. **OneStomachForTheOthers**: which is the nectar bag?
+5. **MillInTheBack**: do the silk bags lead to the nozzles?
+6. **UpstairsAndBack**: can you follow the gut up and back?
+
 ## 🔴 HatsOn, BuiltForIt, Distinguished, FourUsesForAFeather, PressedAndKept, NineTenthsLostOnTheStairs (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
