@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 FourBouquets, SomeAssemblyRequired, SteersFromTheBack, WeAllHaveABackbone, SeedsInside, FourWaysToBeACoral (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **FourBouquets**: do the four arrangements keep apart?
+2. **SomeAssemblyRequired**: is it one flower in parts, or a lamp?
+3. **SteersFromTheBack**: is it about tails?
+4. **FourWaysToBeACoral**: does the maze say brain coral?
+5. **WeAllHaveABackbone**: is the frog a frog?
+6. **SeedsInside**: a tomato, or an orange?
+
 ## 🔴 LeftByTheTide, NothingLikeTheirMother, TableForOne, KnifeForkStraw, OneLegFourJobs, NotADinosaurAmongThem (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

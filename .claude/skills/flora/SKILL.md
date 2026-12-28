@@ -1414,6 +1414,11 @@ Each of these was wrong in the first picture and right after the change named.
 * Classroom sets (insect mouths, insect legs, leaves on a stem, young and grown) are named by theme AND by every item: the best six in a row so far.
 * A ring of leaves seen level is a clump: tip each ring so the near leaves hang low and the far ones stand high.
 * An animal at a flower needs both its wings; the bat with one wing was a rabbit.
+* A thing taken apart is stacked along one line with gaps; tip each flat ring towards the viewer, or it is a line.
+* A round slice with three walls is a peace sign; five walls make a tomato.
+* Peas, pips and other round things are flat filled discs with a dark gap between them, never balls of loose tiles.
+* A pattern that winds (a brain coral, a maze) is drawn as rows of # and . in the code: curves break into loose tiles.
+* at() returns a point already turned to the camera: to use it again as x, y take p @ RIGHT and p @ UP, or the part lands in the wrong place.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
