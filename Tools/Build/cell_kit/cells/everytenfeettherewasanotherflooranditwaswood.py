@@ -232,7 +232,7 @@ def eye(p, q, fov=92, up=UP):
 SHOTS = {
     "whole": eye([-20, 60, -1168], [0, -20, 0], 124),
     "pit": eye([0, 100, -1950], [0, 0, 0], 66),
-    "top": eye([-420, 1250, -1650], [0, 800, -150], 42),
+    "top": eye([0, 1750, -1300], [0, 740, -150], 42),
     "sea": eye([500, 0, -1700], [0, -560, 0], 50),
 }
 PARTS = {"nucleus": "Lightship", "membrane": "Kites", "cytoplasm": ("Star", "even"), "sky": "Pinpricks"}
