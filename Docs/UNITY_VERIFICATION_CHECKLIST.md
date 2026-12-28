@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, The Short One Came Over by Itself and It Knew Where He Was to Everybody Looked at the Pig and It Had Not Been the Pig (2026-12-27, `claude/forest-cells-184`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{flailwood,trencherwood,pestlewood,figureheadwood,arboretumwood,cigarboxwood,agrimonywood,saltboxwood,selfhealwood,pennyroyalwood,patchouliwood,bergeniawood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] The Short One Came Over by Itself and It Knew Where He Was: in at this door, between the two of them, round the core, and listen.
+- [ ] He Turned It Over and There Was Somebody Else's Pudding: in over the rim, round the dip, round the core, and turn it over.
+- [ ] She Said It Was in the Wrist and It Was All in the Song: in over the rim, round with the stick, round the core, and sing all nineteen.
+- [ ] She Saw Everything First and Nobody Ever Asked Her: in along the bow, past the lady, round the core, and she saw you first.
+- [ ] There Was One of Each and They Had All Got a Label On: in round the pond, between the labels, round the core, and say something to somebody.
+- [ ] It Had Been Full of Buttons and It Remembered All of Them: in at the lid, between the wires, round the core, and mind the buttons.
+- [ ] She Went Out to Post a Letter and He Was Still Asleep: in between the steeples, under the bells, round the core, and leave that where it is.
+- [ ] You Put Your Hand in Without Looking and There Was a Nose: in under the lid, down the slope, round the core, and do not look.
+- [ ] It Said It Would Be Fine and It Had Been Mown Four Times: in low, under the blades, round the core, and it is only a scratch.
+- [ ] They Had Lived on Him for Years and They Took It Very Hard: in along the pompoms, down the high street, round the core, and mind the luggage.
+- [ ] She Would Not Buy One Unless It Smelt Like a Long Way Off: in under the fold, along the fringe, round the core, and put it through a ring.
+- [ ] Everybody Looked at the Pig and It Had Not Been the Pig: in between the leaves, over the wall, round the core, and wet your thumb.
+
 ## 🔴 Twelve forests, It Cost Forty Pounds and She Liked the Box It Came in to She Was the Bridge and She Never Saw the Other Side (2026-12-27, `claude/forest-cells-183`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{scratchingpostwood,hayrakewood,hurdygurdywood,guirowood,mancalawood,cabledrumwood,quarterstaffwood,ziplinewood,oystershroomwood,honeyfunguswood,winepresswood,armyantwood}.py`.
