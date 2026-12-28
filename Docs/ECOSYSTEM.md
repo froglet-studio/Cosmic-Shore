@@ -18266,6 +18266,21 @@ And ten more, from a crocodile with a lawnmower in its mouth to a pig at the top
 
 They ask for a crocodile park in Australia, a road with street lamps, a hospital in Alaska, a well in India, a wall with a view, a wedding at a farm, a front room with the television on, a field with a hedge, a hall in Queensland, and a house with thirteen stairs.
 
+And ten more, from a train caught by a whale's tail to a slug in a cat's dish:
+
+- **Somebody Thought a Whale Would Look Nice Just There**: the front of a train run off the end of the line, with the core in the middle of it, sat on a whale's tail.
+- **It Has Grown and the Tyre Has Not**: a crocodile coming straight at you with a tyre round its neck and the core in the tyre.
+- **It Has Been Seen at the Post Office**: a rhea with the core inside it, stood in a village with a vicar and a man on a bicycle.
+- **He Said It Was Lovely Once You Were In**: a crab with the core for the front of its shell, and a foot coming down over it with its toe by the claw.
+- **It Does Its Own First and Then It Does Everybody's**: a horse with its head over a stable door undoing the bolt, and another one looking out on each side.
+- **It Has Not Got a Ticket and It Is Not Moving**: a goose sat on the core in a car park with cones all round it.
+- **They Think It Is Raining and It Is Him**: a gull stood over the core with one foot up, and worms coming up out of the grass.
+- **It Has Been Asked if There Is a Man in It**: a bear stood on its back legs waving, with the core for the sun on its chest.
+- **It Only Put Its Hand Out and It Was the Whole of Kenya**: a monkey hanging off some wires by its tail and one hand, with the core between its feet and a dark town underneath.
+- **The Cat Saw It and the Cat Has Not Said**: a slug gone right over the core to a cat's dish, and the cat sat watching.
+
+They ask for the end of a line at midnight, a river in Indonesia, a very quiet village, the edge of the sea on a hot day, a stable yard at half past two in the morning, a car park on a Saturday, the grass outside some flats, a zoo in China, a power station in Kenya, and a kitchen floor after midnight.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

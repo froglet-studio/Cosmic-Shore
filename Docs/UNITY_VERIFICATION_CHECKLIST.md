@@ -4461,6 +4461,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 Somebody Thought a Whale Would Look Nice Just There, It Has Grown and the Tyre Has Not, It Has Been Seen at the Post Office, He Said It Was Lovely Once You Were In, It Does Its Own First and Then It Does Everybody's, It Has Not Got a Ticket and It Is Not Moving, They Think It Is Raining and It Is Him, It Has Been Asked if There Is a Man in It, It Only Put Its Hand Out and It Was the Whole of Kenya, The Cat Saw It and the Cat Has Not Said (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Somebody Thought a Whale Would Look Nice Just There**: does it read as a train, and do you see that it is on a tail?
+2. **It Has Grown and the Tyre Has Not**: does it read as a crocodile, and do you see the tyre?
+3. **It Has Been Seen at the Post Office**: does it read as a rhea, and do you see the village?
+4. **He Said It Was Lovely Once You Were In**: does it read as a crab, and do you see the foot?
+5. **It Does Its Own First and Then It Does Everybody's**: does it read as a horse, and do you see the bolt?
+6. **It Has Not Got a Ticket and It Is Not Moving**: does it read as a goose, and do you see the cones?
+7. **They Think It Is Raining and It Is Him**: does it read as a gull, and do you see the worms?
+8. **It Has Been Asked if There Is a Man in It**: does it read as a bear, and do you see that it is waving?
+9. **It Only Put Its Hand Out and It Was the Whole of Kenya**: does it read as a monkey, and do you see that it is hanging off the wires?
+10. **The Cat Saw It and the Cat Has Not Said**: does it read as a slug, and do you see the cat?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Did Not Want It but It Is Not Having It Back, It Went Down There Thinner Than That, It Is Not Visiting Time and It Has Not Brought Anything, They Have Let It a Ladder Down and They Have All Run, She Has Found One and She Is Not Saying What It Was, It Has Had All the White Ones and It Is on the Greenery, It Has Seen This One but It Likes the Dog in It, He Always Had His Head Out of the Window Anyway, It Is Number Four in the Queue and It Is Not Hanging Up, It Can Do Up and Nobody Has Told It About Down (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
