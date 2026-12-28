@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Have You Got a Licence for That, It Is Another Corner, Go On, You Do It, They Have Never Had to Get Up, It Has Been Beaten Enough, He Has Got as Far as Leeds (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Have You Got a Licence for That, It Is Another Corner, Go On, You Do It, They Have Never Had to Get Up, It Has Been Beaten Enough, He Has Got as Far as Leeds". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Have You Got a Licence for That**: Along with the band, in under the cloud, and out by the swan.
+2. **It Is Another Corner**: Follow the flag round the corner. Then round the corner.
+3. **Go On, You Do It**: Down the pole, twice round it, and do not touch.
+4. **They Have Never Had to Get Up**: Down the middle, slowly, and say good morning to the bath.
+5. **It Has Been Beaten Enough**: In at the end of the roll, round and round, and mind the kettle.
+6. **He Has Got as Far as Leeds**: Along the string from the bow to the suitcase.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Is Hard to Get a Deckchair, The Rest of Them Are Still in Bed, He Has Had It Since Friday, That Was the Gate Shutting, It Will Not Come Out in the Wash, He Did Say Help Yourselves (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Is Hard to Get a Deckchair, The Rest of Them Are Still in Bed, He Has Had It Since Friday, That Was the Gate Shutting, It Will Not Come Out in the Wash, He Did Say Help Yourselves". Never run in Unity. Toy Box, Cell Selector.

@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Have You Got a Licence for That, It Is Another Corner, Go On, You Do It, They Have Never Had to Get Up, It Has Been Beaten Enough, He Has Got as Far as Leeds** (2026-12-25), six cells:
+
+- **Have You Got a Licence for That**: There is a parade. It has got a band and a big paper swan. And there is a man who has come to rain on it. He has brought his own cloud, it is on a string, and he has got a folding chair and a flask. He has set it up over the trombones. The swan is not looking well.
+- **It Is Another Corner**: They have turned a corner. They are ever so pleased, they have got a flag. It is a very big corner, it is sixty feet high, and they all come round it with their hats on. And there it is, look. It is another corner. Somebody says it is a nicer one.
+- **Go On, You Do It**: Nobody would touch it with a barge pole. That is the pole, it is ninety foot. There are twenty of them on the other end and they are all leaning back. It is just sat there. It is round, it is quite warm, and it has got a ribbon on. Somebody says it moved.
+- **They Have Never Had to Get Up**: This is Easy Street. The houses are lying down. The bath comes round at eight. There is a hill at each end and they both go down. The lamp posts bend over so that you can read. A man at number nine dropped a spoon on Friday and they are sending somebody.
+- **It Has Been Beaten Enough**: This is off the beaten track. There is nobody here but some very long grass and a kettle. The track is just over there. It has been beaten by nine thousand boots since the Romans, and at night it comes over here itself, and it rolls up, and it has a cup of tea.
+- **He Has Got as Far as Leeds**: He is still tied to his mother's apron strings. They have given him some slack. It goes out of the kitchen and round the gasworks and it has been round a horse. He has got as far as Leeds. It has just gone tight, and he has put down his suitcase, and he says, coming.
+
 **It Is Hard to Get a Deckchair, The Rest of Them Are Still in Bed, He Has Had It Since Friday, That Was the Gate Shutting, It Will Not Come Out in the Wash, He Did Say Help Yourselves** (2026-12-25), six cells:
 
 - **It Is Hard to Get a Deckchair**: Always look on the bright side. This is the bright side. Everybody is here, there are eleven thousand of them, and they have all got their hand up over their eyes and nobody can see a thing. Round the back there is one man on his own in the shade with a book and he is having a lovely time.
