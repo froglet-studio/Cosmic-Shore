@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has to Be Back Up by Seven Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has to Be Back Up by Seven
+  Description: They do it every hundred years. They let it down at breakfast, very slowly, into a wooden frame that was put up for it, and then two hundred people climbed on with ladders and mops and soap, and they have done nearly half. You can see how yellow it is meant to be. The holes are the worst because the dust gets in them. Fly round it inside the frame, under the planks, and mind the wet side.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: a60dcc524495c8810e2ca5a7b37eae7d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2e111d594b8e9148bf6a378fcfd5f8b4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2594c1f0118e8bb5263c1df8511339d2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 61444200
+    RestlessExitVolume: 61441000
+    FrenzyEnterVolume: 61490600
+    FrenzyExitVolume: 61481000

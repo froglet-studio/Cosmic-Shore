@@ -192,7 +192,7 @@ SHOTS = {
     "bell": on(0.22, 0.10, 120, 0.0, 0.05, 70, 88),
     "bunch": on(4.42, 0.50, 190, 3.85, 0.20, 40, 90),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Wicker", "cytoplasm": ("Splinter", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Meander", "membrane": "Wicker", "cytoplasm": ("Tenpastten", "streams"), "sky": "Starfield"}
 FLORA = [
     {"species": "Allium", "element": "Charge", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.35},
     {"species": "Clover", "element": "Mass", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 0.35},

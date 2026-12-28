@@ -16,7 +16,7 @@ KEY = "lemmings"
 SEED = 1291
 NAME = "There Were Only Nine of Us"
 DESCRIPTION = "They don't, you know. They never did. There was a film about it once and it won a prize, and everybody has believed it ever since. Some children had sold them to a man for a small coin each. He put snow on a turntable, and he put the lemmings on the turntable, and round and round they went, and if you point the camera very low it looks like all the lemmings in the world. Then he needed an ending. They'd been quite happy where they were, eating moss."
-PARTS = {"nucleus": "Zoetrope", "membrane": "Veins", "cytoplasm": ("Snowflake", "even"), "sky": "Pencil"}
+PARTS = {"nucleus": "Mammoth", "membrane": "Filmstudio", "cytoplasm": ("Downhill", "even"), "sky": "Pencil"}
 ORIGIN = {
     "maker": "nine living lemmings, a long way from home",
     "today": "a creature that everybody has got the wrong story about",

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Would Think It Would Be Lower Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Would Think It Would Be Lower
+  Description: He weighs as much as a piano and he's got a tree on his head and he's up to his knees in mud that he made himself, and he opens his mouth, and out comes a noise like a small girl who's seen a spider. Then it goes up. Then he coughs. It carries for four miles. It's supposed to say come here to some people and go away to some others, and it does, it's just that nobody was ready for it. He's had his antlers since April and they come off in March, and he's grown the whole thing in between, an inch a day, and it itched. He hasn't eaten for a fortnight. Across the valley there's another one doing it back. That one's a bit higher. He's going to have to go over there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4633efe3358819ee13bf9ed0dddd0af7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1990a3218201ba6080d5456a3b2c8592, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3aa7f87d53be4b17f80795cd3f4bea5a, type: 3}
+  Sky: {fileID: 2100000, guid: 376374b5422086b2365c0cc9cc754e08, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 50b352a2d27f9578ab55ee5627e9aad2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: add6c47cc9eab7f6ea54031ae7e756d7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 20800
+    FrenzyExit: 20200
+    RestlessEnterVolume: 18115200
+    RestlessExitVolume: 18112000
+    FrenzyEnterVolume: 18164600
+    FrenzyExitVolume: 18155000

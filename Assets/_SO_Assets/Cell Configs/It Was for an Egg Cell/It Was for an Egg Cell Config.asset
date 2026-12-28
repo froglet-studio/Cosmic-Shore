@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was for an Egg Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was for an Egg
+  Description: They wanted an egg. It was a penguin's, and that sort of penguin only does it in the winter, in the dark, at the bottom of the world. So three of them went. It was so cold that their teeth broke. It was so cold that when he looked up his clothes froze, and he had to walk like that, looking up. And the tent blew away, and they lay down and they sang. And then they found the tent. They got three eggs, and he took them to the museum, all by himself, after, because the others were dead, and the man at the museum said, who are you, this is not an egg shop.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d1b9147d5e0f335e751e63c7c7bd5d9e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fc09b3f6294fa7c7d985c0fb6d7cf71f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 33b0eeeaa8c636fdc14ca6f09c397471, type: 3}
+  Sky: {fileID: 2100000, guid: a9354e6d13b960714b930b13403d34b3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f90be6ce96c7bba9be59cf38d39ffcde, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e28a8ec5f21c46c89877f2a3f854f3cd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 65780200
+    RestlessExitVolume: 65777000
+    FrenzyEnterVolume: 65826600
+    FrenzyExitVolume: 65817000

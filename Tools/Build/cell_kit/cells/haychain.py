@@ -322,7 +322,7 @@ SHOTS = {
     "trailer": look(flat(520, 420, 170), flat(170, 60, 130), 104, UP),
     "far": look(S1 * 760 + UP * 560 - S2 * 640, UP * 330, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Wicker", "cytoplasm": ("Grain", "streams"), "sky": "Foothills"}
+PARTS = {"nucleus": "Bells", "membrane": "Harvesthome", "cytoplasm": ("Threshing", "streams"), "sky": "Windmills"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

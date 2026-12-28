@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Said It Was From the Pedal and He Looked at the Bride Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Said It Was From the Pedal and He Looked at the Bride
+  Description: She would not do any spinning, and her mum was shouting at her, and the queen was going past. And the queen said, what is all the noise. And her mum did not like to say. So she said, I can not get her to stop. And the queen said, I love that noise, she can come home with me. And there were three rooms, and they were full up to the ceiling. And she said, do all of that and you can marry my son. And she sat there for three days. And then there were three ladies going past the window. And one of them had got a big flat foot, and one of them had got a lip that came right down over her chin, and one of them had got a very big thumb. And they said, we will do it, if you ask us to the wedding, and say that we are your aunties. And the first one did the pedal, and the next one licked the thread, and the other one twisted it. And they did all three rooms. And she did ask them. And he said to them, how did you get a foot like that. And she said, from the pedal. And he said, how did you get a lip like that. And he looked at the bride. And he said, she is never going to touch one of those again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 284652f49943df4532c191c968d0f55a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 4edc1ffd059c784db0d952912ce96b13, type: 3}
+  Sky: {fileID: 2100000, guid: 16f17e6695e3e536b927054edea68f44, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 18c6a3fd72ab6e69c71776b988e2f57a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9282216d27bd455441896ad6cffeb986, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 60897200
+    RestlessExitVolume: 60894000
+    FrenzyEnterVolume: 60943600
+    FrenzyExitVolume: 60934000

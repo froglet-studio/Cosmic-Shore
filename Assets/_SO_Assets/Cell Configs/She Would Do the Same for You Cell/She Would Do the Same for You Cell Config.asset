@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Would Do the Same for You Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Would Do the Same for You
+  Description: If it doesn't find a cow for two nights running it dies. It's that close. About one in ten of them comes home with nothing, in the dark, light as a glove, and goes along the row. It strokes somebody under the wing, and it licks their face. And the one who's had a good night, who's as round as a plum, opens her mouth and brings some up. She doesn't have to. She'll go a bit short tomorrow. They aren't sisters, they've just hung next to each other for a long time. But she remembers. If you were asked and you didn't, that's remembered as well. People have worked it all out with sums. It looks like two very small umbrellas kissing. Best not to ask what it is.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0fef3d1e4042ae2424ff958027f08c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9a6bc7971121aac26e19abd8cf95c9a0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3ff46e3697724043961dce7388c569b7, type: 3}
+  Sky: {fileID: 2100000, guid: 386f0b31224988a25262d670cb478091, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9641d7d956791708863bcd13d26f8523, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 22b63eec86995642e6565dbe610efd27, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 17100
+    FrenzyExit: 16500
+    RestlessEnterVolume: 15165200
+    RestlessExitVolume: 15162000
+    FrenzyEnterVolume: 15215600
+    FrenzyExitVolume: 15206000

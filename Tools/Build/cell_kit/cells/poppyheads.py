@@ -136,7 +136,7 @@ SHOTS = {
     "field": {"pos": (D1 * 660 + Y1 * 400).tolist(), "target": (D1 * 800 - Y1 * 60).tolist(), "fov": 94},
     "low": {"pos": (D0 * 500 + Y0 * 260).tolist(), "target": (D0 * 800 - Y0 * 40).tolist(), "fov": 94},
 }
-PARTS = {"nucleus": "Husk", "membrane": "Wheat", "cytoplasm": ("Grain", "streams"), "sky": "Foothills"}
+PARTS = {"nucleus": "Husk", "membrane": "Wheat", "cytoplasm": ("Ploughing", "streams"), "sky": "Windmills"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 14, "cap": 20, "sites": W.BED, "scale": 1.0},
     {"species": "Allium", "element": "Space", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.8},

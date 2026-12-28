@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: I Do Not Suppose You Could Cell Config
+  m_EditorClassIdentifier:
+  CellName: I Do Not Suppose You Could
+  Description: It is a cat, and he is standing up, and he has got a very good pair of boots on. And that is a lion, and it is roaring at him. Only it is not a lion, it is a giant, and he has got a castle, and he can turn into whatever he wants. And the cat has got his hat in his hand. And he says, that is marvellous. I was so frightened. I nearly fell off the roof, it was the boots. And he says, I heard that you could do small things as well. But I expect that is much harder. I expect that you can not do that. And you know what comes next! Everybody does. I shouted at him, do not do it. But he had to. Somebody had said that he could not. And now there is a very little mouse in the middle of the carpet, and he is ever so pleased with himself. And there is a cat. And that is how they got the castle. And the boy got it, really, the cat gave it to him. He was just a miller's boy, and his brothers had the mill and the donkey and he got the cat. And he nearly made some gloves out of him. And he said, give me a bag and some boots. He never told him why. And I asked why boots, and my mum said, because nobody listens to a cat, but if you have got the boots on, they think that you must be from somebody.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4a17f5c204e17568157b25f3b27f2917, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20f11609ba4afec7e9d0e3bafb0a9d14, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d67daf34d5ec43cd5817ca4866bf2448, type: 3}
+  Sky: {fileID: 2100000, guid: d7556f3589c5dce61d74ad50eb24e40d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f330fe6ea079332420dbb0f67d5363f9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: de01eaab41463791a1be632aee7d5498, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 52651200
+    RestlessExitVolume: 52648000
+    FrenzyEnterVolume: 52697600
+    FrenzyExitVolume: 52688000

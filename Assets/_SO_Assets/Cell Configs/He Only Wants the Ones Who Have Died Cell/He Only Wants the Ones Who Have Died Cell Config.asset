@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Wants the Ones Who Have Died Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Wants the Ones Who Have Died
+  Description: A man came to our town. He was not fat and he was not thin. And he went round to see all of the people who had big houses, and he had tea, and he was so polite. And then he said, have you got many dead ones. And they had to pay tax on all of the people who worked for them, and they only counted up every few years, so if somebody died then you still had to pay for him. And he said, I will have them. And one man just gave him his. And there was an old lady with feathers stuck to her, and she said, what do you want them for, are you going to dig them up. And she thought that she was selling them too cheap. And one man was like a bear, and he said, a hundred roubles, and that one could build a cart, and that one did not drink. And he said, but they are dead. And he said, well, yes. And he got four hundred. And he had all of their names in a box, and he looked at them at night. And there was a Stepan who was a carpenter, and he was seven feet tall. And he wondered what had happened to him. And then there was a ball and somebody said it out loud. And he had to go, quickly. And there were three horses and they just went. And there were bells on. And everything else got out of the way. And where is it off to. It does not say.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 09a57da9f84a080d8dd64e2760d0ac60, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6d40de9454d17724b78abc85f6bf5ba0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a78de6ac03d77f2a05dd352f34433963, type: 3}
+  Sky: {fileID: 2100000, guid: c2b794ecd472d7b847f2a40c71dcc8d4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ac07c322d4760ddad1b0845bbca585d8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dff59d8b72001ed312b5676aba369e67, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 30779200
+    RestlessExitVolume: 30776000
+    FrenzyEnterVolume: 30825600
+    FrenzyExitVolume: 30816000

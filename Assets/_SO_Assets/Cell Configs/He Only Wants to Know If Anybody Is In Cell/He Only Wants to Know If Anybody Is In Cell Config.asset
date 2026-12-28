@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Wants to Know If Anybody Is In Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Wants to Know If Anybody Is In
+  Description: The bell has gone twice. Everybody in the house is standing very still, because nobody is dressed. Then the flap goes up, and there is somebody looking in. It is the postman. He has a parcel, and it will not go through, and he would like a signature. He can see the bottom half of the stairs and an umbrella. He can see that the kettle is on. He says hello. The dog has been waiting for this all of its life. It has thought about that hand every night. The cat is on the third stair and has decided to know nothing about it. The core is the postman. He can hear somebody breathing. He is going to leave a card that says you were out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ea93d45447327e90928be250741a8aea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 55185312d35cd46aad23347ff2bb96e7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90a63a222deab3bdab0298c78598f563, type: 3}
+  Sky: {fileID: 2100000, guid: b6d82873616cf3d9052231c5722c9073, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5bf13866665156e58bd09392c7d512ec, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d0cf38109c1239742edf4a33e8334dee, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 23400
+    FrenzyExit: 22800
+    RestlessEnterVolume: 50615200
+    RestlessExitVolume: 50612000
+    FrenzyEnterVolume: 50679600
+    FrenzyExitVolume: 50670000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: If You Are Late You Hit Somebody's Hammer Cell Config
+  m_EditorClassIdentifier:
+  CellName: If You Are Late You Hit Somebody's Hammer
+  Description: It is too big for a machine, so it is being done by twenty people and a song. It came out of the fire on a chain, so bright that nobody can look at it, and they have about four minutes. They stand all the way round. The hammers go up one after another, like people in a wave, and they come down one after another, and it sounds like a very large clock that is in a hurry. If you are early you hit nothing. If you are late you hit somebody's hammer. When it goes red they stop and it goes back in the fire, and there is a boy whose whole job is the beer.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: fbbf92cd18658d4f4864f1c01eb17a59, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: 65d57b4c746b60feab02767f8e8f4027, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5592c64c98993e6a80f09c62ce9d86b8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ea8bd0a696c76888fa183a11698b6076, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8900
+    RestlessExit: 8700
+    FrenzyEnter: 18400
+    FrenzyExit: 17800
+    RestlessEnterVolume: 75074200
+    RestlessExitVolume: 75071000
+    FrenzyEnterVolume: 75120600
+    FrenzyExitVolume: 75111000

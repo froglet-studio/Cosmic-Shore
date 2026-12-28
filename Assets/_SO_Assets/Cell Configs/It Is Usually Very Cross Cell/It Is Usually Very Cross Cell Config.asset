@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Usually Very Cross Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Usually Very Cross
+  Description: This is somebody who once charged a train. It charged it twice. It can't see much past the end of its horn, so it charges first and then goes and has a look at what it was, and it's been a bush, quite often, and a wall. And here it is in the pond with its eyes shut. The terrapins come up from the bottom as soon as they feel it get in. They do ticks. They pull, with both arms, and it must hurt, because every so often it opens one eye. But it doesn't charge anybody. One of them's having its lunch out of its ear. It moves its foot so that they can get at the other side of it. If you were to tell the other rhinos they wouldn't believe you, and then they'd charge you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0842c4fc5e553b7af4140d8f5806e238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 744c12877f36cc06e447c52131b85cc2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f4fecd3ac4254a07e6b36b5cf2e0b52, type: 3}
+  Sky: {fileID: 2100000, guid: 39010340abaa77706250dc8960777d70, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 280b5610fa41ca2b379ac10ad139bf13, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c727f2ed9b1c8904c0a7ebb087a92ddf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 17400
+    FrenzyExit: 16800
+    RestlessEnterVolume: 17641200
+    RestlessExitVolume: 17638000
+    FrenzyEnterVolume: 17689600
+    FrenzyExitVolume: 17680000

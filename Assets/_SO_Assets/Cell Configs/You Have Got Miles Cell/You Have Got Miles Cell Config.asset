@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have Got Miles Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have Got Miles
+  Description: The core is the steering wheel. There was nobody in this street. He looked, and there was not a soul, and he put it into reverse, and they all came out. There is a man with a dog, and there is a man with a bun. There are eleven of them in the road now, and every one of them has got both arms up. Left hand down. Your other left. Come on, come on, come on, come on. They are all of them waving, and no two are waving the same way. Straighten her up. Whoa. You have got miles. He has been in that space three times, and each time he came out again for luck. A lady has moved her flower pots. You have got miles, says the man with the bun, and there is a crunch. They look at the lamp post. That was never there before, they say, and they have all gone in for their tea.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f22bff79ca127773ddf8418db0d5bfda, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c63830ae9715dffa5f1dd7db5bfd490c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 76252d0fe409d5818c4197eb8f158c1a, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9cfe8191b5fa7a224a6cbdceafa03330, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c43b503e2e720c169d3732c6451b4cb8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 19600
+    FrenzyExit: 19000
+    RestlessEnterVolume: 136921200
+    RestlessExitVolume: 136918000
+    FrenzyEnterVolume: 136976600
+    FrenzyExitVolume: 136967000

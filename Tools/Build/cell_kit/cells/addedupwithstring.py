@@ -179,7 +179,7 @@ SHOTS = {
     "wheels": eye([-760, 420, -820], [-420, 260, 330], 104),
     "back": eye([260, 160, 1130], [0, 0, 300], 112),
 }
-PARTS = {"nucleus": "Tumblers", "membrane": "Ammonites", "cytoplasm": ("Tideline", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Countdown", "membrane": "Ammonites", "cytoplasm": ("Tideline", "beads"), "sky": "Movement"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

@@ -223,7 +223,7 @@ SHOTS = {
     "above": {"pos": P(300, 960, 460).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(640, -420, 780).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Linked", "membrane": "Constellation", "cytoplasm": ("Coin", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Hearts", "membrane": "Squirrels", "cytoplasm": ("Coin", "even"), "sky": "Snowfirs"}
 FLORA = [
     {"species": "Gentian", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "Clover", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

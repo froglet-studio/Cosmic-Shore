@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is the Good Tablecloth Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is the Good Tablecloth
+  Description: There are four of them. There were none yesterday. The core is the tank. It is copper, and it has got a red jacket on with three belts, and it is the warmest thing in the house, and she has known about it since she was small. The blankets were too scratchy. The towels had a draught. So she went up a shelf, and she found the good tablecloth, the one with the lace, that comes out for the bishop. The bishop is coming on Sunday. One of them is going to be black. One of them has got its foot in another one's ear. Somebody has come up the stairs and opened the door this much, and has stopped, and has gone down again very quietly, and has said to everybody in the kitchen that nobody is to go up there. Then they all went up there. She does not mind. She would like them to know what she did.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 55185312d35cd46aad23347ff2bb96e7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2e2bd4cc11086527343120a6ec6dd61a, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0c77393a1eed46771c8d703250575a70, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 41b01286679584a7776a4215aead2cbc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 21300
+    FrenzyExit: 20700
+    RestlessEnterVolume: 150282200
+    RestlessExitVolume: 150279000
+    FrenzyEnterVolume: 150354600
+    FrenzyExitVolume: 150345000

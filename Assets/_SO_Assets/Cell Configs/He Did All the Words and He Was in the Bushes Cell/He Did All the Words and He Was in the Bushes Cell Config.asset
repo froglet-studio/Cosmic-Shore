@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did All the Words and He Was in the Bushes Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did All the Words and He Was in the Bushes
+  Description: He had got a very big nose. It was so big that it came round the corner before he did. And if you said anything about it he would fight you, and he would make up a poem at the same time, and on the last line he got you. He could do a hundred people at once. And there was a girl and he loved her, and he thought, she would laugh at my nose. And there was another man and she liked him, he was handsome, but when he talked to her he could not think of anything. So he said, I will do the words and you can do the face. And he wrote all of the letters. And one night he was in the bushes under her balcony, and he was whispering what to say, and then he just did it himself, because it was dark. And she said, come up. And it was the other one who climbed up and got the kiss. And he did not tell her for fifteen years.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d78b68567262c4a611ad650dffd74770, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f242d6a1725a68e0f1210b7617d2ee83, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 43b5c5cdc00bf5991aafb09412744f86, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 030999c228e61276a22383fd3cfbcc92, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 44381200
+    RestlessExitVolume: 44378000
+    FrenzyEnterVolume: 44428600
+    FrenzyExitVolume: 44419000

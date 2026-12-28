@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Tell Them That It Is a Boat Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Tell Them That It Is a Boat
+  Description: The elephants will not go on a boat. They have been asked. So the men have made rafts as big as a yard, and put earth all over them, and grass, and a bush, and joined them to the bank, and walked two cows on first as if there was nothing in it. The elephants came on behind the cows. Then somebody cut the rope. They have got as far as the middle now. One of them has just looked over the edge. Some of the others are going across along the bottom with only the end of the nose sticking out, and are quite happy.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0842c4fc5e553b7af4140d8f5806e238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: bdb05c34137a8b8eb1f2dad75a3db7ab, type: 3}
+  Sky: {fileID: 2100000, guid: 3bf653ea8e57b41f02c9030e67db8f9c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1ec16c2b5296716ea3016b36e79adca1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7ae27564e1bac42c8c9d71c6a6d6e5e6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 35374200
+    RestlessExitVolume: 35371000
+    FrenzyEnterVolume: 35421600
+    FrenzyExitVolume: 35412000

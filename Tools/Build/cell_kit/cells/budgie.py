@@ -17,7 +17,7 @@ SEED = 1319
 NAME = "He Comes Here Every Day As Well"
 DESCRIPTION = "There is another one. He lives in there, behind the bell. He is very good-looking and he never interrupts. When I am at the seed he is at the seed, and when I come over here for a chat he always seems to have just got here himself. I have told him everything. I bring up a bit of breakfast for him, out of politeness, and he always brings a bit up for me, and we both say no, no, you have it. I have asked him round. He asked me at the same time."
 SUBJECT = "A pet budgerigar in a cage talking to its own reflection in a mirror with a bell."
-PARTS = {"nucleus": "Orrery", "membrane": "Geese", "cytoplasm": ("Feather", "even"), "sky": "Window"}
+PARTS = {"nucleus": "Barberschair", "membrane": "Geese", "cytoplasm": ("Feather", "hourglass"), "sky": "Window"}
 ORIGIN = {
     "maker": "living budgies and something shiny",
     "today": "a creature that answers its own reflection",

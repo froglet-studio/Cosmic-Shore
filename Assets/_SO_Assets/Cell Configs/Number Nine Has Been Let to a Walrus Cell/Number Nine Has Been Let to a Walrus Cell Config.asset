@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Number Nine Has Been Let to a Walrus Cell Config
+  m_EditorClassIdentifier:
+  CellName: Number Nine Has Been Let to a Walrus
+  Description: It is the same people every year. The core is the beach ball that belongs to number four. At eleven o'clock they all take the padlock off, and open the doors, and get the chair out, and put the kettle on, and sit there in the doorway looking at the people opposite. Nobody goes down to the sea. You can hear it from here, and that is near enough. Then in March the Hendersons gave up number nine. It was let to somebody by post. He signed with a sort of smudge. He came up the steps this morning, wet, with a bucket, and he sat down in the doorway and it creaked, and there was a silence all along the row. Then he took the lid off the bucket, and got out a cup and a saucer, and crooked one flipper, and looked at the people opposite. They have asked him to be on the committee.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: f7afc5a430e8e4fe144e27fd84fb4253, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d380962abed5baf262560dc08f0686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 6de6f92aa82915155dd4ff91e07a6f53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 44902da92fbf8041ce045d4ef46c5f9e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dc285e5b8595d1339c2c50187ba8bf26, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 22300
+    FrenzyExit: 21700
+    RestlessEnterVolume: 81540200
+    RestlessExitVolume: 81537000
+    FrenzyEnterVolume: 81591600
+    FrenzyExitVolume: 81582000

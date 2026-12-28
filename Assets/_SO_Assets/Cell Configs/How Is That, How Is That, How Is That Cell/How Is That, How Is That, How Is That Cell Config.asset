@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: How Is That, How Is That, How Is That Cell Config
+  m_EditorClassIdentifier:
+  CellName: How Is That, How Is That, How Is That
+  Description: The core is the ball. It has rained on the second Saturday in June since 1954, and this is where they go. There is a mat, and there are eleven lamps, and one of the umpires holds a bat, and it is a real bat, it was asleep on his coat. If you hit it into the lake, that is four, and you go in after it. If it hits the big stone that looks like an organ then it is six, and there is a chord. Nobody can tell where it has come down. It goes up into the dark and it does not come back for a bit. They all stand there with their hands out, looking up, very quiet, all the way round. How is that, says somebody, and it says how is that, how is that, how is that. And the umpire has to give him out four times. It is a hundred and six for nine. There is tea. The ball that they lost in 1971 came down in the second over.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 823d4bd86f61d99510602a5faa6f6c4e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: 9dbd0f9ea45f8da5c13cf52bf2bafcef, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 85a5de0119f76cd8aa63019cbad10dd2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ffb633ef763daf7a7d29ea723d7542ad, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13100
+    RestlessExit: 12900
+    FrenzyEnter: 26300
+    FrenzyExit: 25700
+    RestlessEnterVolume: 113634200
+    RestlessExitVolume: 113631000
+    FrenzyEnterVolume: 113685600
+    FrenzyExitVolume: 113676000

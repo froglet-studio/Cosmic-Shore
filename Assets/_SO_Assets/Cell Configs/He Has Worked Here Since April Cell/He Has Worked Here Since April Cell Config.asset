@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Worked Here Since April Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Worked Here Since April
+  Description: May I help you, madam? The core is Mr Horace, who is the manager. He has worked here since April and he has never broken a thing. Nobody can believe it. They come in to look. They say that they want an egg cup, and then they stand by the door with their shoulders up. He has got very good at sideways. He knows where his tail is at all times. He dusts the top shelf himself, with his eyes shut, holding the brush in his teeth. The one who breaks things is Mr Pym. He has done eleven tea pots since the spring, and a shepherdess, and each time everybody in the shop has turned round and looked at Mr Horace. He has never said a word. He gets the dust pan. Just now a very small boy in a very red coat has come in, and it has all gone quiet, and you can hear the cups. Mr Horace has looked at the coat for some time. He has said that it is a lovely colour, and is it wool?
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3b14cc07b8ccaf1994a40aea01c7a0c9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d380962abed5baf262560dc08f0686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 985f9f60d1838fb028c2e2f40bb9d1a8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fd5339755d5d1e3a85a8189405bd7f53, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dc9f1bf7b2c723e4aa1775dd11b46e54, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 23800
+    FrenzyExit: 23200
+    RestlessEnterVolume: 51011200
+    RestlessExitVolume: 51008000
+    FrenzyEnterVolume: 51065600
+    FrenzyExitVolume: 51056000

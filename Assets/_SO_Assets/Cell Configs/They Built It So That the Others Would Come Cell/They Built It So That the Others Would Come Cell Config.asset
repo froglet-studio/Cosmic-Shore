@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Built It So That the Others Would Come Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Built It So That the Others Would Come
+  Description: An aeroplane made of straw, on a runway in the jungle, with a tower made of sticks. Real ones used to come, with tins of peaches, and boots, and once a refrigerator. Then they stopped. So everybody has made it all again, exactly as it was, as well as they can remember. There is a man in the tower with half a coconut on each ear. They light the fires every evening and look up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8485853acf6aef04b27b6183fa200a7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dd2d3bfb39b3de5278d7e197385de972, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 4a3073799eca18dd8b95ee163a63263b, type: 3}
+  Sky: {fileID: 2100000, guid: 47248dca0b00edf2000b788e75633f9e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 58ee5f5c0f470e13b2936c386cf58e97, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f3e97f5089962932d04d53e2ffd2077f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 19300
+    FrenzyExit: 18700
+    RestlessEnterVolume: 49641200
+    RestlessExitVolume: 49638000
+    FrenzyEnterVolume: 49688600
+    FrenzyExitVolume: 49679000

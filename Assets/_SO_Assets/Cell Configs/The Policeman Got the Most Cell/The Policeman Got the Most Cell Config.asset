@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Policeman Got the Most Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Policeman Got the Most
+  Description: It is the hottest week of the whole year, and it is New Year, and there are three days of this. There are tubs on every corner. People ride round and round in the back of open lorries with a barrel of water, throwing it at the ones on the pavement, and the ones on the pavement are throwing it back. It is to wash off the old year. The elephants are allowed to join in and they are extremely good at it. The only person who has stayed dry is a baby, and that will not last.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18e0cd02eddb9321218de058897e4a7a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 122c00be387478e5ed687bcdfd096679, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 72b830889ab611c09bd57222597baf24, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0d713bf0bd213fd9618d2ee24a83657d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 19900
+    FrenzyExit: 19300
+    RestlessEnterVolume: 87904200
+    RestlessExitVolume: 87901000
+    FrenzyEnterVolume: 87951600
+    FrenzyExitVolume: 87942000

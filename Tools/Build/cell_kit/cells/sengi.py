@@ -16,7 +16,7 @@ KEY = "sengi"
 SEED = 1277
 NAME = "Somebody Has to Keep the Road Clear"
 DESCRIPTION = "It has long legs and a nose like a very small elephant's, and it runs everywhere, because everything wants to eat it. So it has made roads. They go from the bush to the other bush and round by the ants. Every morning before breakfast it does all of them, and flicks off each leaf and twig with one foot, since if you trip over at that speed you are somebody's lunch. There is a leaf on it now. It was clear a minute ago."
-PARTS = {"nucleus": "Chromatin", "membrane": "Veins", "cytoplasm": ("Leaf", "streams"), "sky": "Dawn"}
+PARTS = {"nucleus": "Sidecar", "membrane": "Veins", "cytoplasm": ("Leaf", "streams"), "sky": "Burrow"}
 ORIGIN = {
     "maker": "a living sengi, out sweeping",
     "today": "a creature that builds a road and looks after it",

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Those Are Not Giants Cell Config
+  m_EditorClassIdentifier:
+  CellName: Those Are Not Giants
+  Description: He has got a tin hat on and it is a shaving bowl. And he has got a horse and it is very thin. And he read so many books that he did not go to bed, and his brain dried up. And he looks over there and he says, giants! There are thirty of them, and they have got long arms. And his friend is on a donkey. And his friend says that they are windmills. And he says that you do not know anything about giants. And he goes, and he goes as fast as the horse can. And the wind gets up. And his spear goes in the sail, and it picks him up, and it picks up the horse as well. And his friend comes, and he does not say I told you. He says sit up a bit, you are all on one side. And my gran read it to me, and she said that she laughed at him when she was at school. And then she read it when she was fifty and she cried. And now she is eighty, and she does not think he is mad at all. She thinks that he knew. And he wrote it in prison, the man who did it. And the friend starts to see them, later on. That is the best bit. The man goes home and he gets better. And it is his friend who is crying, and he says get up, there are giants.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1baec7624dcfd53e785d6f62f8117f30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9d28e4b1bdf3d893f824e97d249aaa66, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 352fdcc7818abbaa88c3d5f23bc272ab, type: 3}
+  Sky: {fileID: 2100000, guid: 861f5f53c43aae54e12f452b19020cfa, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6882a6f39d2f336b4ef466fb3e20507e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 946b5e2601746262d47efd741a900e16, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 33220200
+    RestlessExitVolume: 33217000
+    FrenzyEnterVolume: 33266600
+    FrenzyExitVolume: 33257000

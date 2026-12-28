@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Lefty Loosey Cell Config
+  m_EditorClassIdentifier:
+  CellName: Lefty Loosey
+  Description: It's an egg, and it's got a thread on it. She laid it on the sand and it was soft, and she'd got about a day. So she picked it up in her mouth and took it to a crack in the rock, and pushed, and turned it, and pushed, and it went in a bit further. When it set it was in there for good. Nobody's going to get that out. Crabs have had a go and seals have had a go, and people who study them have to bring the rock. There's somebody in it, he's got a year in there. He's about as long as a pencil, with a spike on each fin and a face like a small pig. When he's done he comes out of the wide end. He doesn't have to turn it. Nobody knows who showed her about screws, and she can't have seen one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e6d933eccc9cebea94faea3e645f983e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 921aa20b69d87f94e4ddab82c4195e09, type: 3}
+  Sky: {fileID: 2100000, guid: 68acc8274e6cbc05368bf5e86385607b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f7145995732a65a8f4918d5ee8402415, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1bf10ab43c9fb46b79f07df91d87dd76, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 16600
+    FrenzyExit: 16000
+    RestlessEnterVolume: 14999200
+    RestlessExitVolume: 14996000
+    FrenzyEnterVolume: 15048600
+    FrenzyExitVolume: 15039000

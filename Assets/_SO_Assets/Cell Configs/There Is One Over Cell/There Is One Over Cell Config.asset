@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is One Over Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is One Over
+  Description: The core is the steering wheel. He has not turned it yet. He took forty eight in, and he has counted them back on, and he has got forty nine. He has done it from the front and he has done it from the back. He made them all put a hand up. It is quite a job, because they are the Thursday Club, and they move about. And then he did it by names, and everybody said yes. And then he did it by coats. And there is one near the back, by the window, who is very quiet and very pale and a bit damp, and it has not got a coat. It has not got any eyes. It has got a pencil from the shop, with the name of the cave on it, and it is holding it with both hands. Mrs Tully is sat next to it. She says that it is with her. She has given it a mint. She said, he has never seen the sea, driver. And he looked at his list for a long time. He got his pen out, and he wrote forty nine. They are stopping for chips.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4a17f5c204e17568157b25f3b27f2917, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c63830ae9715dffa5f1dd7db5bfd490c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 23a25f5a4b97ffc58d727116b035ff10, type: 3}
+  Sky: {fileID: 2100000, guid: c407b7c53d5cb977d5a740b2d5e3e33b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1c5c40bf57ee0ca8faaabcfa66242bab, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9d517539cb23464edd836bad73e84e2d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11400
+    RestlessExit: 11200
+    FrenzyEnter: 22500
+    FrenzyExit: 21900
+    RestlessEnterVolume: 139018200
+    RestlessExitVolume: 139015000
+    FrenzyEnterVolume: 139071600
+    FrenzyExitVolume: 139062000

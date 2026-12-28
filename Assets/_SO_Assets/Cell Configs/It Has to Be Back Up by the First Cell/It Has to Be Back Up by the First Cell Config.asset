@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has to Be Back Up by the First Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has to Be Back Up by the First
+  Description: The core is the moon. It comes in on the dark nights, when people think that it is only not there. It is put up on props, and the planks go round it, and everybody gets a trowel. They have been filling in the holes for as long as there has been a dock. They have never got further than a bit round the left side. There is always somebody who says that this time they will manage it, and there is always the date. On the last night they sweep it, and take the planks down, and polish the edge that is going to show first. Then they open the gates and it goes up by itself, quite slowly, with one bucket still on it. If you know where to look you can see the bucket.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f22bff79ca127773ddf8418db0d5bfda, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4a78f07180c43994ba283175751392a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fbb94814db82e6e77bbc4ea2847b81fc, type: 3}
+  Sky: {fileID: 2100000, guid: 2514a4252fd7f4a5bc01154f38b75de4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 20ca503c586212e539d19def7afeab50, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 574f78c11ec15c8f48765f9abcc1c613, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 23900
+    FrenzyExit: 23300
+    RestlessEnterVolume: 98243200
+    RestlessExitVolume: 98240000
+    FrenzyEnterVolume: 98295600
+    FrenzyExitVolume: 98286000

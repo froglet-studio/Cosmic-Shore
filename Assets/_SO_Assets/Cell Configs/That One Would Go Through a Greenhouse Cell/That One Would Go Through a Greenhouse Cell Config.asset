@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That One Would Go Through a Greenhouse Cell Config
+  m_EditorClassIdentifier:
+  CellName: That One Would Go Through a Greenhouse
+  Description: The core is the big one, still on its string. A hailstone starts off as nothing much. It goes up the pipe, and gets a coat, and falls down the pipe, and goes up again for another coat, and you are supposed to take it off when it is about like a pea. Somebody went to the dentist, and nobody took over, and this one has been round four hundred times. They all came and looked at it. It is lovely, really. There is a rule about how big, and there is a brass ring to put them through, and it is a very long way from going through the ring. They have looked underneath to see what is there, and it is a man who has just finished a greenhouse. It took him three years, and he is standing back to look at it. So it is staying on the string, for now, and nobody is to touch the string.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: af9c0c1bc804bb8c70689e976e609698, type: 3}
+  Sky: {fileID: 2100000, guid: 659c53e132cfeb830cbff004b31438a3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e716127e3dd4fdeab57a9e4185c3f233, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d07cb587af166584a5715ddb74a00133, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12200
+    RestlessExit: 12000
+    FrenzyEnter: 25300
+    FrenzyExit: 24700
+    RestlessEnterVolume: 68608200
+    RestlessExitVolume: 68605000
+    FrenzyEnterVolume: 68667600
+    FrenzyExitVolume: 68658000

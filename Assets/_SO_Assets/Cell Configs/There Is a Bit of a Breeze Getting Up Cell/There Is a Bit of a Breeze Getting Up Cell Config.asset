@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is a Bit of a Breeze Getting Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is a Bit of a Breeze Getting Up
+  Description: There's nuts on the other side. It can see them. It's gone all the way round before and it took a week. So it's got a bit of bark, and it's got it down to the edge, and it's looked at it. It's got on. It's a very small boat and it's gone down at one side. And it's sat up straight in the middle, and it's put its tail up. That's all you've got to do. Linnaeus said so, he put it in his book. He'd never seen it, a man had told him, and somebody had told the man. They say that if there's too much wind they all go over, and it's a good day for the people on the bank, they go home with a coat. It's a story. A squirrel can swim, if it has to, it just looks awful. But this one's half way. It's got its paws on its tummy. It's going along very nicely, and it's thought of something. It doesn't know how you stop.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e14a0931a4ded76b4926811d92e7d636, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fda77262e7a333ce0bac4f6516b39cd2, type: 3}
+  Sky: {fileID: 2100000, guid: a72bfd91e4ca56077123907fc723a681, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2e5849f3e34a0e5352964218103a2923, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4c72d6e67b97048c99e286e226646cec, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 15200
+    FrenzyExit: 14600
+    RestlessEnterVolume: 33788200
+    RestlessExitVolume: 33785000
+    FrenzyEnterVolume: 33838600
+    FrenzyExitVolume: 33829000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Will Not Go over the Knuckle Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Will Not Go over the Knuckle
+  Description: It is a very big day on Saturday. The ring is lovely. It will not go over the knuckle. He has sent the boy for some soap. Everybody has said congratulations to the wrong planet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2c5fd0375a4acf0cc10292c1fe34374e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c9b4b23d41103b6c722274ac8f4cf375, type: 3}
+  Sky: {fileID: 2100000, guid: b467aea5448384da622d96ff3f5d5bdc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a63e783f0a6d4e44b2e849f9c5928e14, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dbe5fb5bb203b302c22d1e15e7c52e2f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11600
+    RestlessExit: 11400
+    FrenzyEnter: 21100
+    FrenzyExit: 20500
+    RestlessEnterVolume: 52184200
+    RestlessExitVolume: 52181000
+    FrenzyEnterVolume: 52231600
+    FrenzyExitVolume: 52222000

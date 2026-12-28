@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Whatever You Do, Do Not Say Good Evening Cell Config
+  m_EditorClassIdentifier:
+  CellName: Whatever You Do, Do Not Say Good Evening
+  Description: It happens about twice a year and it is nearly always a Tuesday. At ten past two all of the skylights open, and out they come, in their nightshirts, with their arms out in front of them. The baker goes first. They go up one side of a roof and down the other and over to next door on a washing line, and not one of them has ever put a foot wrong, because it is only when you are awake that you can fall off. The policeman is the only one who does not do it. He stands at the bottom with his hat off and turns round slowly. The cats have given up and gone indoors.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a33e6ab900bdb75cab9ce90d9ac6cf21, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 36ac88ebd1cae34bc84339c8fe3b10af, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 616efd15f4c7326b9a19fdce6dd5a928, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c572546a483f59533acb3b77f043e427, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14100
+    RestlessExit: 13900
+    FrenzyEnter: 23600
+    FrenzyExit: 23000
+    RestlessEnterVolume: 73102200
+    RestlessExitVolume: 73099000
+    FrenzyEnterVolume: 73149600
+    FrenzyExitVolume: 73140000

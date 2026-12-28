@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Been Told Not to Laugh and They Had Laughed Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Been Told Not to Laugh and They Had Laughed
+  Description: The caliph had had his dinner and he was in a good mood, and a man came round with a box. And there was a drawer in it, and there was some black powder in the drawer, and a piece of paper that nobody could read. And they got somebody who could. And it said, have a sniff of this, and say the word, and you can be any animal you like, and you can hear what they are talking about. And when you want to come back, bow three times to the east and say the word. But do not laugh, or you will forget it. And he thought that was wonderful. And he went for a walk with his friend, and there were some storks. And they had a sniff. And their legs went thin. And they went and listened. And one of the storks said, I have got to do my dance for tonight, and she did it, on one leg. And they laughed. They laughed until they had to sit down. And then they bowed, and they bowed. And it begins with an M. And they were at it all afternoon. And there was somebody else being the caliph now, and he was going past, with a band.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 62b3039a643b1c8a2046a1f8063775c8, type: 3}
+  Sky: {fileID: 2100000, guid: 96df0cf645a53a9c1a1e20d8c8494d96, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6e2a72be55c1fbb5e90a67e373998ed4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c07bedfed91e464dcea50440a31f41e0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 44507200
+    RestlessExitVolume: 44504000
+    FrenzyEnterVolume: 44554600
+    FrenzyExitVolume: 44545000

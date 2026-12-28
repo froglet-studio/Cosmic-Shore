@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Buffalo Decide When It Is Over Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Buffalo Decide When It Is Over
+  Description: Two buffalo, one plank and one farmer, going through a flooded rice field as fast as the buffalo want. The farmer stands on the plank with bare feet and has hold of both of the tails. There are no reins. If the two of them disagree about which way it is, then it is both, and the farmer does the splits. Nobody has ever won it clean. The one who goes the straightest gets the most money, because a buffalo that goes straight can plough.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 435fee683185892a3591d2f12cfc88b3, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a71410860a5743ed33e58fa6ae703613, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c3c2a834071aeb857c7584a521c3b00d, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f08dc102c701a8b611c24852a3be2a3e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6fc2dbaacf9a2e71d1684ebea39533bf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 18300
+    FrenzyExit: 17700
+    RestlessEnterVolume: 48012200
+    RestlessExitVolume: 48009000
+    FrenzyEnterVolume: 48058600
+    FrenzyExitVolume: 48049000

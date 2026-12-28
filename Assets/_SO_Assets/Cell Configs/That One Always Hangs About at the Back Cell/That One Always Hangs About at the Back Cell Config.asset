@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That One Always Hangs About at the Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: That One Always Hangs About at the Back
+  Description: They have been up there since April. They go all over the place if there is any wind, and you want them in before it is dark, because of the aeroplanes. There are a hundred and six of them and one is black, and that is the one that does the rain. The dog has to jump for it. Down in the yard three of them are being clipped, and it goes into sacks for pillows. Fly along with the flock as it comes down between the walls.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: af347e264043ba1ba91a5a363291d369, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f0e37c7715258211bd6fa8f64fbf0d9a, type: 3}
+  Sky: {fileID: 2100000, guid: b467aea5448384da622d96ff3f5d5bdc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 442c7752f888c78e7e3d319072191dfe, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 69a16d7495914ad03e5bf8385527dfb1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12200
+    RestlessExit: 12000
+    FrenzyEnter: 21700
+    FrenzyExit: 21100
+    RestlessEnterVolume: 51118200
+    RestlessExitVolume: 51115000
+    FrenzyEnterVolume: 51165600
+    FrenzyExitVolume: 51156000

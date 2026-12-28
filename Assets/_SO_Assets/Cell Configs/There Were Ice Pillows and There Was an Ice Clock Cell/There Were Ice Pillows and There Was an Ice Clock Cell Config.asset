@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Were Ice Pillows and There Was an Ice Clock Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Were Ice Pillows and There Was an Ice Clock
+  Description: She was in charge of Russia and she was bored, and it was the coldest winter that anybody could remember. And she had got a prince, and she was cross with him, because he had married somebody without asking. So she made him be a jester, and he had to sit on a nest and be a chicken. And then she said, I have found you a new wife. And they built them a house. And it was on the river, and it was as high as a church, and it was made of ice, and they stuck it together with water. And there were ice trees, and there were ice oranges on them, and there were ice birds. And there were six cannons, and they really went off. And there was an elephant, and it was ice, and there was a man in it who blew the trumpet, and in the night it squirted fire. And there was a bed, and it had got ice curtains and it had got ice pillows and it had got two ice nightcaps. And there was a fireplace, and the logs were ice, and they put something on them and they burned. And they got married. And they went there on a real elephant, and they were in a cage on the top, and everybody else came on camels and reindeer and pigs. And they put them in the ice bed, and there was a man on the door. And she had got a pearl necklace, and she gave it to the man, and he gave her his coat. And so they were all right. And they had two boys. And the house melted, and it was the end of March, and the last bit to go was the wall.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4f29d7a73c1b73266038fb4ec6c42743, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 538794c67392390926d3ba8dd7f58ad1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3e46eac8b935b6a7dd614512a35c700f, type: 3}
+  Sky: {fileID: 2100000, guid: 033b00fa33c202254c71baf326e997d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 399239ebd572b8c2bb9196128b72f8c1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bc4549e94a9182eeebe6f8f11ea39c49, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 47462200
+    RestlessExitVolume: 47459000
+    FrenzyEnterVolume: 47508600
+    FrenzyExitVolume: 47499000

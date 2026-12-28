@@ -104,7 +104,7 @@ SHOTS = {
     "above": eye([240, 960, -420], [0, 0, 0], 106),
     "close": eye([130, -160, -800], [-40, 40, 0], 104),
 }
-PARTS = {"nucleus": "Suds", "membrane": "Webs", "cytoplasm": ("Drop", "rays"), "sky": "Hush"}
+PARTS = {"nucleus": "Gumball", "membrane": "Laboratory", "cytoplasm": ("Laboratory", "rays"), "sky": "Hush"}
 FLORA = [
     {"species": "Globigerina", "element": "Space", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.7},
     {"species": "Spirogyra", "element": "Time", "count": 2, "cap": 3, "sites": W.WATER, "scale": 0.7},

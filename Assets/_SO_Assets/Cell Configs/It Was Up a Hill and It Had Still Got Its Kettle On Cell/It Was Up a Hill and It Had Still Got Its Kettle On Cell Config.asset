@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Up a Hill and It Had Still Got Its Kettle On Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Up a Hill and It Had Still Got Its Kettle On
+  Description: There was an island, and it blew up. And it was the loudest noise that there has ever been, and somebody heard it three thousand miles away, and he thought that it was some guns. And the sea stood up. And there was a ship, and it was in the harbour next door, and it was tied to a big buoy. And it had a wheel on each side. And the first wave put it up on the beach. And they thought that that was bad enough. And then there was another wave, and it was as high as a church. And it picked it up, and it took it over the top of the houses, and up the valley, and round the bend. And it put it down. And it was two miles from the sea. And it was in the middle of a forest, and it was across a river, like a bridge. And it was hardly even bent. And there was not anybody to ask about it. And there was a monkey on the funnel. And the trees grew up through it, and there were things in the engine. And people came, and they took a bit each, for a souvenir. And it was still there when they were old. And the moon was blue for years, and the sky was green, and everybody was painting it. And the buoy went as well, and that is up there too. It is next to the road. And there are some goats.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: bfa039552a41e184673b5d11acfebe6c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2f7e259a19ca0efa7ff762770251496c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fffbd558c3487e9b8c53bbe2972c5b9d, type: 3}
+  Sky: {fileID: 2100000, guid: e756ed8d6ab5fd4b94c934c28e90781f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0728b30df231c435af2562fd765bad7f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ec31745fdf81810588813ac4ef4c816c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 62935200
+    RestlessExitVolume: 62932000
+    FrenzyEnterVolume: 62981600
+    FrenzyExitVolume: 62972000

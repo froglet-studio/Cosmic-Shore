@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Asked Them to Make It Round So That It Would Pop Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Asked Them to Make It Round So That It Would Pop Up
+  Description: Everybody who went up there got stuck in the ice, and it squashed them. And he said, I am going to go and get stuck in the ice. And they said that it was the silliest thing they had ever heard. And he said, if it is moving then it will take me with it. And he had a ship made, and it was round underneath like half of a coconut. And the ice came and it got hold of it and it squeezed. And the ship went up. And it sat on the top. And that was it, for three years. And they had got a windmill for the lights. And they had got a piano that you did with your feet, and six hundred books. And they had dogs, and the dogs had puppies. And there was nothing to do, and they got fat, all of them, and there was a big dinner whenever it was anybody's birthday, and they looked for things that it could be the birthday of. And there was a sort of green curtain, right over the sky, every night. And he got so fed up that he got out and walked. And three years later it came out at the other side, all by itself, just where he had said. And nobody was poorly.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4f29d7a73c1b73266038fb4ec6c42743, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: 65d57b4c746b60feab02767f8e8f4027, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4959385083a64ce49b44579c51bda89e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 22124d07d6367f63c6005e2d04a3f997, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 75528200
+    RestlessExitVolume: 75525000
+    FrenzyEnterVolume: 75575600
+    FrenzyExitVolume: 75566000

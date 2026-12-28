@@ -129,7 +129,7 @@ SHOTS = {
     "ladder": eye([760, -200, -820], [0, -60, 0], 104),
     "front": eye([-160, 200, -1130], [0, 0, 0], 114),
 }
-PARTS = {"nucleus": "PuzzleBall", "membrane": "Beads", "cytoplasm": ("Infection", "clumps"), "sky": "Beacon"}
+PARTS = {"nucleus": "Puzzlecube", "membrane": "Beads", "cytoplasm": ("Infection", "clumps"), "sky": "Drifters"}
 FLORA = [
     {"species": "Coccolith", "element": "Space", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.6},
     {"species": "Asterionella", "element": "Charge", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.7},

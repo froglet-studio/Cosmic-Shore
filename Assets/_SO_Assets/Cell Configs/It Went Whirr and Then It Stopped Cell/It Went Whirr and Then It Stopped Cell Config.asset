@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Went Whirr and Then It Stopped Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Went Whirr and Then It Stopped
+  Description: There was a little grey one and it lived in the wood by the sea. And everybody who went to see the king said that the palace was nice and the garden was nice but the bird was the best. And he had never even heard of it. He read about it in a book. And they found it because the girl from the kitchen knew. And it sang, and he cried, and he gave it a gold slipper to wear round its neck and it said, no thank you, I saw you cry. And then a parcel came. And it was another one, but it had got diamonds on, and rubies, and you wound it up and its tail went up and down. And it did the same song thirty-three times, and it was never tired, and it was much nicer to look at. And nobody saw the real one go out of the window. And one night it went whizz. Something went in it, and all of the wheels went round, and it stopped. And then he was ill. And there was somebody sitting on his chest, and he had got his crown on already. And he said, sing, sing, and it could not, because there was not anybody to wind it. And then there was one, on the branch, outside. And I have got a keyboard with a button for a demo.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: af347e264043ba1ba91a5a363291d369, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6b28ce67f95e401d5533228659fd2c81, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1b56e5ffb0803334d40bdd0535258b9b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 34473200
+    RestlessExitVolume: 34470000
+    FrenzyEnterVolume: 34519600
+    FrenzyExitVolume: 34510000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Got the Wrong Glasses On Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Got the Wrong Glasses On
+  Description: The letters come down the wire, only they are not letters, they are five little yes or noes. Yes, no, no, yes, yes. And there is a typewriter, and there is nobody at it. And it starts! All by itself. It goes ching, chugga chugga chugga, and the paper comes up, and it says something, and it was somebody in Leeds who said it. Just now. You can see it coming out. And if you are in the room then you all go and stand round it. And the bell means look. If there is one bell then it is the football. And ten bells is the most, and that is only for when it is the king, or a war. And my nan worked in there, and one day it did ten, and nobody moved. She said that the noise was the thing. There were sixty of them all in one room, all talking, and nobody's mouth was open. And there was a tape with holes in. When they were bored they learnt to read the holes. And at Christmas they made it do a picture of a lady out of only full stops.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d5285d205895462c5e8e6f3306f60e8a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: c9712bf9390067d2f9e29ce52e0817b0, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e62965810ee26f740f5966ef4bc47805, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0245d5aa759779e80a39b59f6e3e399e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 35755200
+    RestlessExitVolume: 35752000
+    FrenzyEnterVolume: 35801600
+    FrenzyExitVolume: 35792000

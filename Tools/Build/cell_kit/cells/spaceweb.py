@@ -16,7 +16,7 @@ KEY = "spaceweb"
 SEED = 1303
 NAME = "It Took Her Three Days to Get It Right"
 DESCRIPTION = "A girl at school wanted to know if a spider could do it without any down. So they sent two of them up. When she came out of her box she swam. She didn't know what she was. The first web went off at the corners and gave up, and the men on board didn't say anything. She slept on it. The next day she ate it, and she had another go, and it was a web, with thin bits where there oughtn't to be, but anybody could see what it was. She's in a museum in Washington now, in a jar, with a label."
-PARTS = {"nucleus": "Gyroid", "membrane": "Roots", "cytoplasm": ("Drop", "even"), "sky": "Neighbour"}
+PARTS = {"nucleus": "Spacewalk", "membrane": "Webweaver", "cytoplasm": ("Webbing", "even"), "sky": "Listeners"}
 ORIGIN = {
     "maker": "a living spider in a frame a long way up",
     "today": "a creature that has to learn its own trade again",

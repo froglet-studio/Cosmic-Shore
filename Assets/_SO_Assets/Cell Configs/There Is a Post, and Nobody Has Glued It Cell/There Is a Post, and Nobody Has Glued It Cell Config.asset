@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is a Post, and Nobody Has Glued It Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is a Post, and Nobody Has Glued It
+  Description: You could live in it. It has got a floor that goes up in the middle and a ceiling that goes up in the middle, and it goes in at the sides where somebody's elbow has got to go. It is all wood, and it smells of varnish, and there is some fluff, there is always some fluff. The light comes in by two windows, and they are like an f, and one of them is the wrong way round. There is a label, that somebody has stuck on the floor, and you can only read it through the left window, and it says who made it, and it is nearly always a fib. And there is a long beam under the ceiling, that is for the low notes. And then there is the post. It is only a little stick. It goes from the floor to the ceiling, just behind one foot of the bridge, and it is not glued, and it is not nailed. It is only standing there, because everything is pushing on it. If you took all the strings off then it would fall over, and you would hear it rolling about. And if you move it by as much as a fingernail, then it is a different fiddle. In France they do not call it a post. They call it the soul. A man comes with a bent bit of wire and he puts it in by the window, and he has a look, and he gives the soul a very small push, and he says, try it now.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 346746bc01a2a1177672c2ed87a55fc6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 13398a98fe50e57d05b9cb6a9d627656, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 50a57d21655c252347f3839aed60308e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e16e5a3a1fa35b28b820735bcb970c66, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 76141200
+    RestlessExitVolume: 76138000
+    FrenzyEnterVolume: 76188600
+    FrenzyExitVolume: 76179000

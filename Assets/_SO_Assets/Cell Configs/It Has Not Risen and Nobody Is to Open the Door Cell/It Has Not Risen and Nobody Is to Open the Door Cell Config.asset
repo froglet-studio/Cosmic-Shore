@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Not Risen and Nobody Is to Open the Door Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Not Risen and Nobody Is to Open the Door
+  Description: It is doing its best. It went in at ten past four, and the book says forty minutes, and the book has never met this oven. They have all come to look. That is the whole trouble. He says that it is sinking. She says that it is not sinking, it is thinking. Somebody small wants to know whether you can put a jumper on it. If anybody opens that door now the cold gets in and it is finished, so nobody is to touch the handle, and nobody is to slam anything, and will somebody please hold the dog. There is a chip under the bars at the back that has been in here since Easter. It has seen eleven cakes. It does not say anything to them. The core is the cake. It has shut its eyes and it is pushing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 143cff35a7affae17b44ceed9cc9561d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b3eb96e1547e931483876873eb4a8166, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2ef47e4ac07be0a2ca2f3c7f12606b4a, type: 3}
+  Sky: {fileID: 2100000, guid: 15cf69873c6e677aa62a41da84e71d96, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1d0e31ee9e557e88b3d5967f6b8b02d2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 57ec883376dcde611a440e1c178e0e06, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 21400
+    FrenzyExit: 20800
+    RestlessEnterVolume: 70732200
+    RestlessExitVolume: 70729000
+    FrenzyEnterVolume: 70803600
+    FrenzyExitVolume: 70794000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Said Not Until You Have Stopped the War Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Said Not Until You Have Stopped the War
+  Description: There had been a war on for twenty years, and everybody was sick of it, and the men would not stop. So she had a meeting, and she said, girls, I have had an idea. And they said, anything, we will do anything. And she told them what it was. And they said, could we not just walk through a fire. And then they all swore on it, on a big cup of wine. And the old ones went up the hill, and they went in where the money was kept, and they shut the gates. And the old men came up with some logs, to smoke them out. And it took them ages, and their backs hurt. And the old ladies had got buckets, and they tipped them on their heads. And somebody came from the government. And she said, it is just like when you have got a tangle in your wool. You put it on the spindles and you pull it a bit this way and a bit that way. And they gave him the wool to hold, and they put a veil on him. And some of the girls were trying to get out, and one of them said that she had left something on the bed. And after a week the men were walking about bent over. And they signed it. And there was a dance.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1bc6b72a563992bb7b34f5c3ce287cb1, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dd6a885ca939e93863b0ab11e179c22c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 26e24ff5cea8aaaef766ad1d0fa77278, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 39040200
+    RestlessExitVolume: 39037000
+    FrenzyEnterVolume: 39087600
+    FrenzyExitVolume: 39078000

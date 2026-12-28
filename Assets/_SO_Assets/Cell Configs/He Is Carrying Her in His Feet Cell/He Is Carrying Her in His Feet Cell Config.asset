@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Carrying Her in His Feet Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Carrying Her in His Feet
+  Description: There was a lady who looked after some apples. And if you were a god and you felt a bit old, then you had one, and you were fine again. And nobody thought about it. And one of them had got himself stuck to an eagle, and it was his own fault, and the eagle said, I will let you off if you get me the lady. And it was not an eagle, it was a giant. And so he said to her, I have seen some apples in the wood just like yours, bring yours and we can see. And she went out of the gate, with her basket. And there was a big shadow. And in a week they were all sat about. One of them could not hear. And one had got a stick, and the one with the hammer could not pick it up. And they said, who was the last person to see her. And they all looked at him. And he said, alright. So he borrowed a coat, and it was made of feathers, and he was a hawk. And the giant was out fishing. And she was on her own in a big cold house. And he said some words, and he turned her into a nut, and he got the nut in his feet, and he went. And the giant came home. And he put his eagle on. And you could hear him coming, it was like a storm. And all of the old gods had come out on the wall, and they were holding each other up, and they had got a heap of shavings. And they said, not yet. Not yet. And the hawk went over. And they said, now.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 87d55e4c1bb6e12a7ba88b033f209ba9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c03b713cab96f0b4aa8dc6386eb0a979, type: 3}
+  Sky: {fileID: 2100000, guid: 699c0a50054e82f58daa16c1dd31419b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 89a6d9d1c09702104cafb889eb348505, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ff34d3b949c98a516697024815bf7587, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 73913200
+    RestlessExitVolume: 73910000
+    FrenzyEnterVolume: 73959600
+    FrenzyExitVolume: 73950000

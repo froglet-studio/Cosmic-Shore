@@ -178,7 +178,7 @@ SHOTS = {
     "ear": eye([-1080, 120, -420], [-560, -80, -40], 100),
     "coil": eye([420, 120, 1100], [0, -360, 300], 104),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Telegraph", "cytoplasm": ("Note", "streams"), "sky": "Vigil"}
+PARTS = {"nucleus": "Bandstand", "membrane": "Telegraph", "cytoplasm": ("Seventyeight", "streams"), "sky": "Cellos"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Is Ringing It, It Is Only the Sea Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Is Ringing It, It Is Only the Sea
+  Description: It is a bell in a cage on a sort of a fat bottle, and it is all on its own in the middle of the sea. And there is nobody in it. There are four hammers, and they just hang there. And when a wave comes, it leans over, and one of the hammers falls on it. Ding. And then it leans back, and it is a different one. Dong. So it never does a tune, and it never does it when it is flat. If it is flat then you do not need it. The worse it is, the more it rings! And it is so that the boats know where the rock is when it is foggy. You turn the engine off and you all go shh. And there is a sea lion on it. There is always a sea lion. He is fast asleep, with a bell going in his ear, and he does not mind. And it has got a chain that goes down and down to a big lump on the bottom, and the chain has got a whole town growing on it. My uncle said that when they took one away to be painted, nobody on the beach could get to sleep.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 26ee06706aa04ca5828f20ef85b8d1af, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 949531a8011c8e03938c06edf36fb76a, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: aaf6b3ccd9d8ec12697c5639e0dc52d8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 89680fd95cae66659f7724b48dfba96c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 8400
+    FrenzyExit: 7800
+    RestlessEnterVolume: 22570200
+    RestlessExitVolume: 22567000
+    FrenzyEnterVolume: 22617600
+    FrenzyExitVolume: 22608000

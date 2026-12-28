@@ -18,7 +18,7 @@ KEY = "serpentknot"
 SEED = 75
 NAME = "Serpent Knot"
 DESCRIPTION = "One enormous snake, knotted round the core with its tail in its mouth, long since bones. Fly the hall of its ribs for two whole laps, and mind the teeth where it ends."
-PARTS = {"nucleus": "Anchors", "membrane": "Veins", "cytoplasm": ("Bone", "braid"), "sky": "Parting"}
+PARTS = {"nucleus": "Skullgarden", "membrane": "Snakesladders", "cytoplasm": ("Bone", "braid"), "sky": "Parting"}
 ORIGIN = {
     "maker": "a serpent that had no end and so could not be eaten; what was inside it starved",
     "today": "serpents swim and trace their own path; a fallen giant keeps its prisms",

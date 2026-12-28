@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were So Clever That They Bumped Into Things Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were So Clever That They Bumped Into Things
+  Description: He thought that it was a cloud. And then it stopped, right over the top of him, and there was a chain let down with a chair on it. And it was an island, and it was flat underneath and shiny, and it could fly. It had got a magnet in the middle, the biggest one in the world, on an axle, in a cave, and if you tipped the magnet the entire island went up, or down, or sideways. And the people on it only thought about sums and music. And they had got one eye that looked in and one eye that looked up. And they thought so hard that they forgot that you were there. So they all had a man with a bag of peas on a stick, and he bopped them on the ear when it was their turn to listen, and on the mouth when it was their turn to talk. And the dinner was cut into triangles. And his suit did not fit, because they had measured him with a telescope. And if a town did not pay, they went and stopped on top of it, so that it did not get any sun. And they were always worried about a comet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2c5fd0375a4acf0cc10292c1fe34374e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9406a77679509d39345fd740f7776096, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1bc6b72a563992bb7b34f5c3ce287cb1, type: 3}
+  Sky: {fileID: 2100000, guid: 699c0a50054e82f58daa16c1dd31419b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 625c0caf6645ffad5b39000b641eb6c7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1e72e3386c41b27bcc94afbb150a7122, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 159033200
+    RestlessExitVolume: 159030000
+    FrenzyEnterVolume: 159079600
+    FrenzyExitVolume: 159070000

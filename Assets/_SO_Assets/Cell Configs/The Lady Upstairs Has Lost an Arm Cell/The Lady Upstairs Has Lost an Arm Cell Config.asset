@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Lady Upstairs Has Lost an Arm Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Lady Upstairs Has Lost an Arm
+  Description: They have all sat very still since the last time. That is their job. He is in the kitchen with his plaster ham, and the baby is in the bath with his hat on, and the lady is upstairs, in bed, and she has lost an arm, and she is being good about it. Then there is a click, and the whole of the front of the house goes away, and there is an eye. It is as big as a sofa. Nobody screams. The core is her. She is six. She has got jam on, and she has a plaster on her nose. She has come about the arm. She found it in the hoover bag, and she has got it between two fingers, and she is holding her breath so that she does not knock over the piano. In the kitchen, at the small table, a real mouse has sat down in one of the chairs. She has seen it, and it has seen her, and they have both decided not to say.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e53fba7e226025ac05fb2238b849330, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 551c3f22cd80735bf77b634db1bc896a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95fcabf10e52c69b416ffcfabae683cf, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e6d179e575681254df8737c91bd97b61, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 10e0192173842e0dc5922ca4612d9607, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 72366200
+    RestlessExitVolume: 72363000
+    FrenzyEnterVolume: 72441600
+    FrenzyExitVolume: 72432000

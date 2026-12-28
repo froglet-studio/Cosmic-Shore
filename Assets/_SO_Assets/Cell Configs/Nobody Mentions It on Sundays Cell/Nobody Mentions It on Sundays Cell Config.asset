@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Mentions It on Sundays Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Mentions It on Sundays
+  Description: It has been nine hundred years. There is grass on it and a church, and the river goes round by the elbow, and if you put your ear to the floor of the pub you can hear it. It breathes twice a day. Everybody ties down the plates. Last Tuesday it turned one of its feet over, that is all, and four farms went for a ride, and the vicar said that it was the trains. There are no trains. Fly low along its neck, and round, and have a look at the eye.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b2e464696472f36453bbb2b0cc8bd6f8, type: 3}
+  Sky: {fileID: 2100000, guid: e35c37bd7c014f746f3c390682d0be25, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6cb8dbd3f4ae78ca51406466ad411706, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ddfdab93c5e7456f66026a3fdb0d2d14, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 20300
+    FrenzyExit: 19700
+    RestlessEnterVolume: 33931200
+    RestlessExitVolume: 33928000
+    FrenzyEnterVolume: 33977600
+    FrenzyExitVolume: 33968000

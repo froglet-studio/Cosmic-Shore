@@ -16,7 +16,7 @@ KEY = "inchworm"
 SEED = 1271
 NAME = "It Has Got You Down for a New Coat"
 DESCRIPTION = "It has legs at the front, and legs at the back, and nothing at all in between. So the front holds on, and the back comes up to meet it, and everything in the middle has to go somewhere. If you find one walking on your sleeve it is taking your measurements and somebody is going to give you a new coat. Don't brush it off before it gets to the shoulder."
-PARTS = {"nucleus": "Bud", "membrane": "Fronds", "cytoplasm": ("Leaf", "even"), "sky": "Drifters"}
+PARTS = {"nucleus": "Magnifier", "membrane": "Antcity", "cytoplasm": ("Leaf", "even"), "sky": "Drifters"}
 ORIGIN = {
     "maker": "a living inchworm on a twig in May",
     "today": "a creature that eats leaves",

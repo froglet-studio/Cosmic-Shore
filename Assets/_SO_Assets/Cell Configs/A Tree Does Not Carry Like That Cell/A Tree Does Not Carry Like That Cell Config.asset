@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: A Tree Does Not Carry Like That Cell Config
+  m_EditorClassIdentifier:
+  CellName: A Tree Does Not Carry Like That
+  Description: There's a woodpecker, and what he does, he knocks on a tree to tell everybody he's there. It isn't for food, it's like ringing a bell. And you want one that's got a nice sound to it. And he's tried all the trees. And he's found this lady's chimney. It's got a tin cowl on the top. And he's gone up at half past four in the morning and he's given it one go. And he's stopped. He couldn't believe it. They heard that in Kettering. And he's gone at it, he does twenty a second, and she's come out of bed, she thought it was the boiler. She thought it was a machine gun. And she's stood on the lawn in her nightie, and he's had a look at her, and done it again. And every lady woodpecker for nine mile's heard it. He's had to turn some of them down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d4b2c8d82c11a8ce32697ca7c2e80a63, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1bdc034de1672e6f9e8c57f7016800a8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 20200
+    FrenzyExit: 19600
+    RestlessEnterVolume: 67374200
+    RestlessExitVolume: 67371000
+    FrenzyEnterVolume: 67422600
+    FrenzyExitVolume: 67413000

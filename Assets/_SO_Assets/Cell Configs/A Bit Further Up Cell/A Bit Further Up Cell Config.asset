@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: A Bit Further Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: A Bit Further Up
+  Description: It's come a long way for this. There's a corner of the reef where you go, everybody knows it, and you hang there with your arms and legs out and don't do anything, and they come. It's yellow ones mostly. They do the shell, it gets green on it, it gets so that you're carrying a garden about. They're very quick, and they've each got their own bit, and one of them does behind the neck, and she's stretched it right out so as not to miss any. There are two more waiting over there. They're pretending to look at some coral. There's no money in it, the fish think that they're having lunch. When it's done she'll have a scratch against a rock and go up for one breath, and it'll last her till teatime.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c4421e2b706d2ed2d1cac81e63e309fc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d5fa5cf741459139a2a7d86596dec5b5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9636499adc6b6ae3f01ab287bfff567e, type: 3}
+  Sky: {fileID: 2100000, guid: 51c4df6b657f8790e80acec7977d11ab, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d31973e86bfb9e60b1d6a8b208c53971, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c8094d29373dad72dff7cc80cd9908c2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 12300
+    FrenzyExit: 11700
+    RestlessEnterVolume: 30086200
+    RestlessExitVolume: 30083000
+    FrenzyEnterVolume: 30135600
+    FrenzyExitVolume: 30126000

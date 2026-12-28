@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Stop It Now Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Stop It Now
+  Description: There is only one rule. You can do anything you like with it, but you can not stop. Desmond has stopped. It was for ninety nine seconds, and he got a cornet with a flake in it. The core is what you get. It is a ball, and it is as hard as a bank, and it is going round and round in there now and knocking. It has picked things up. There is his other glove. There is a spade that three men have been blamed for. There is a cone off the by pass, and a sandwich in its paper that will be there when the pyramids have gone. The two blades go round the wall like the thread of a screw. They will push it out if it turns one way and keep it in if it turns the other, and nobody has ever told Desmond which. He has put his head in at the hole to look. So has his mate. The ice cream has started to run down his arm. There is a school waiting for a floor.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f22bff79ca127773ddf8418db0d5bfda, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 100f2c4ae49825ee2f61774efdc223e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 38d1eaa8667fad4ffb2c7ecc05670e91, type: 3}
+  Sky: {fileID: 2100000, guid: 6b7227e12ae275a4b2d8a079e7d71b04, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 10cff26c7f8e2ecb5e23b8cf47b5f8bc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b64a7f08f7768d8e0b2226273aab66a6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7000
+    RestlessExit: 6800
+    FrenzyEnter: 18200
+    FrenzyExit: 17600
+    RestlessEnterVolume: 156602200
+    RestlessExitVolume: 156599000
+    FrenzyEnterVolume: 156656600
+    FrenzyExitVolume: 156647000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Which One Did You Want Cell Config
+  m_EditorClassIdentifier:
+  CellName: Which One Did You Want
+  Description: It winds down on six handles, and it squeaks. It has come as far as the lamp posts. An old lady in a coat has wanted to touch one since she was four. She has brought gloves. All the big ones have been moved to the back so as not to frighten her. The birds are walking. Somebody holds the moon still with a broom. She has got her hand up, and nobody in the street is saying a word. Fly in low between the lamp posts under the stars, past the men on the handles, and up through the gap beside her hand.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a33e6ab900bdb75cab9ce90d9ac6cf21, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e1ef6082efdd2fcf843358a5a832d944, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0383e7b7ff213c672a143d215559e63d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d4c9962df045c94270bf0746eb15b376, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 20300
+    FrenzyExit: 19700
+    RestlessEnterVolume: 50462200
+    RestlessExitVolume: 50459000
+    FrenzyEnterVolume: 50509600
+    FrenzyExitVolume: 50500000

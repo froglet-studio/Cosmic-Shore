@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Was Only Allowed to See It Backwards Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Was Only Allowed to See It Backwards
+  Description: She lived in a tower on an island, and she was not allowed to look out of the window. And nobody had told her what would happen. She just knew that something would. So she had a mirror, and she looked at everything in that, the people going to market and the boats and somebody's funeral. And she sewed it. She sewed it all day long and all of it was the wrong way round. And she did not mind very much. And then there were two people who had just got married, and she said that she was a bit sick of shadows. And then a man came past on a horse and he was very shiny, and he was singing tirra lirra. And she got up. It only took three steps. And she looked, and she saw the lilies and she saw his hat. And the whole thing flew out of the window and the mirror cracked right across. And she went down and she got in a boat and she wrote her name on it. And she sang until she could not. And he saw her, and he said that she had a nice face. He did not even know that it was him! And I did not like it, and I said to my teacher, it is not fair, she only looked. And she said, that is what it is about. And she said that she had been in for two years once when she was my age, with her chest, and she had a mirror on her bed so that she could see the road. And she said that she would have looked as well.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0842c4fc5e553b7af4140d8f5806e238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 91d1dd5474cbb9f5785b9178177997e5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: 246189b5dc19eaaf27c2c61166e097b5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8a2427c9b4ac1fb9e27c8d26b44c196f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b9783081632388f756f55d6e7fa90849, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 39462200
+    RestlessExitVolume: 39459000
+    FrenzyEnterVolume: 39508600
+    FrenzyExitVolume: 39499000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Went Over the Wall and He Was Laughing Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Went Over the Wall and He Was Laughing
+  Description: It was London and it was foggy, and a girl was walking home, and something came over a wall. It was a tall thin man in a big black cloak, and the wall was nine feet. And he laughed, and he went back over it. And then everybody saw him. He was on a roof. He was on a barracks, and he slapped the soldier in the face, and his hand was as cold as anything. And he rang on a door, and he said, I am a policeman, bring me a light, we have caught him in the lane. And she brought him a candle, and he held it up under his chin, and he was him. And he had got eyes like red balls, and a helmet on, and a tight white suit, like oilskin, and he breathed out, and it was blue fire. And they said that it was a lord doing it for a bet. And they said that he had got springs in his boots. And a German army tried that, a long time after, and they all broke their ankles. And they looked for him for sixty years. And the last time that anybody saw him he was in Liverpool, and he was going up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 524b1035ae979ec5ba0da23dffe2d37b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 22fd3f0764e3061238b8d9da412ef5e7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ff23f42a0ec611e3eb0d97add98faca5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 04ded28c8f0d842cec8af74c41a4e45f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 52288200
+    RestlessExitVolume: 52285000
+    FrenzyEnterVolume: 52334600
+    FrenzyExitVolume: 52325000

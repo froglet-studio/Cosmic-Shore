@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Snores in the Quiet Parts Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Snores in the Quiet Parts
+  Description: The core is the reel. It is the third one out of five. It is a sad film, and there is hardly any talking in it, and it is lovely and warm in here, and it is dark. He came in about ten minutes after the beginning. He said excuse me, very nicely, all the way along the back row, and he sat down in the middle, and he had a look at the first bit. And then his head went. He is a bear. It is not that he doesn't like it. It is that it is December. He is not going to be awake until about Easter. He is quite good through the music. But whenever she looks out of the window, and it all goes quiet, and everybody has got a handkerchief, you can hear him in the car park. Nobody has liked to say anything. The girl with the ice creams has put a blanket on him. She has written it on a card for the ones who do the mornings. They have had to have the same film on ever since, because it is the only one that he doesn't wake up in. People have started to cry at the snoring.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 284652f49943df4532c191c968d0f55a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b24c9921a76b95103738ad29d50c9033, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d3d24151b0c60b2a607e58f339c123ad, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3a6f5eec5f1ea260a859f7d606f7c4da, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 22200
+    FrenzyExit: 21600
+    RestlessEnterVolume: 116188200
+    RestlessExitVolume: 116185000
+    FrenzyEnterVolume: 116245600
+    FrenzyExitVolume: 116236000

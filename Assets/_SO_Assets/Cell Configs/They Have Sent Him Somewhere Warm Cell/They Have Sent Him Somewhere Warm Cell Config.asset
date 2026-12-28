@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Sent Him Somewhere Warm Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Sent Him Somewhere Warm
+  Description: The core is his head. The doctor said a fortnight, somewhere warm, and no walking about in blizzards. He has caught the sun on his nose. He has a handkerchief on with a knot in each corner, and he is on his ninth lolly. The man in the next chair takes photographs. He has been up that mountain for thirty years with a flask and a very good camera, and he has got eleven hundred pictures of some snow. His sister said that he ought to have a rest from it. They have been getting on very well. They have talked about knees. He has asked the big chap if he would mind just taking one of him, with the sea behind, and it has come out beautifully.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d784f956f6684f8d0611f41751355f28, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 538794c67392390926d3ba8dd7f58ad1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56966224835a082de16af129a56f989f, type: 3}
+  Sky: {fileID: 2100000, guid: 22b8efd3b60878560ab27e0231724133, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5a23027ed52abcc0f1514afca95fb576, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7faa15e1a5025654c2a4903ad847b071, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 20000
+    FrenzyExit: 19400
+    RestlessEnterVolume: 43778200
+    RestlessExitVolume: 43775000
+    FrenzyEnterVolume: 43833600
+    FrenzyExitVolume: 43824000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not Your Heart, It Is Next Door's Drum Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not Your Heart, It Is Next Door's Drum
+  Description: You feel it in the soles of your feet about four miles away. Each drum is as big as the man, and he has it tied on his front, and he jumps with it. There are nine rings, one inside the other, and each goes round the other way from the next. On the fourth beat they all leave the ground at the same time. The people in the middle have tall white feathers, and the feathers arrive after they do. All the cups in the valley have walked to the edge of the shelf. They have only just begun, and it goes on until the rice is in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b410a27e1997140f25472db22f163c85, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: be0b3a42a0b93603b0f9a2b6abd3a43e, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ad5818fa0dfd070a84adf961f3d63295, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 476d3d202814689178a4844ce0574f2f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 20000
+    FrenzyExit: 19400
+    RestlessEnterVolume: 43518200
+    RestlessExitVolume: 43515000
+    FrenzyEnterVolume: 43564600
+    FrenzyExitVolume: 43555000

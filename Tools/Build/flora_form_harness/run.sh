@@ -23,7 +23,10 @@ SRCS=("$ROOT/Assets/_Scripts/Utility/DataContainers/FloraElementalForm.cs" \
 DOTNET_ROOT="${DOTNET_ROOT:-$HOME/.dotnet}"
 DOTNET="$DOTNET_ROOT/dotnet"
 CSC=$(ls "$DOTNET_ROOT"/sdk/*/Roslyn/bincore/csc.dll | head -1)
-REFDIR=$(ls -d "$DOTNET_ROOT"/packs/Microsoft.NETCore.App.Ref/*/ref/net8.0 | head -1)
+# The SDK's own reference pack: ref/net8.0 where it has one, else its newest (a .NET 10 SDK has only ref/net10.0).
+REFDIR=$(ls -d "$DOTNET_ROOT"/packs/Microsoft.NETCore.App.Ref/*/ref/net8.0 2>/dev/null | head -1 || true)
+[ -n "$REFDIR" ] || REFDIR=$(ls -d "$DOTNET_ROOT"/packs/Microsoft.NETCore.App.Ref/*/ref/net* 2>/dev/null | sort -V | tail -1 || true)
+if [ -z "$REFDIR" ]; then echo "no reference pack under $DOTNET_ROOT/packs/Microsoft.NETCore.App.Ref" >&2; exit 1; fi
 OUT="${TMPDIR:-/tmp}/flora_form_harness"
 mkdir -p "$OUT"
 NEED=0
@@ -40,8 +43,9 @@ if [ "$NEED" = 1 ]; then
   "$DOTNET" "$CSC" -nologo -langversion:9.0 -nostdlib -noconfig -optimize+ "@$OUT/refs.rsp" \
     -nowarn:CS1591,CS1574,CS8632 \
     -target:exe -main:Driver -out:"$OUT/form.exe" "@$OUT/files.rsp" 1>&2
-  V=$(ls "$DOTNET_ROOT"/shared/Microsoft.NETCore.App | head -1)
-  printf '{"runtimeOptions":{"tfm":"net8.0","framework":{"name":"Microsoft.NETCore.App","version":"%s"}}}' "$V" \
-    > "$OUT/form.runtimeconfig.json"
 fi
+# Written on every run, not only on a build: the cached exe may have been built under another dotnet root.
+V=$(ls "$DOTNET_ROOT"/shared/Microsoft.NETCore.App | head -1)
+printf '{"runtimeOptions":{"tfm":"net8.0","framework":{"name":"Microsoft.NETCore.App","version":"%s"}}}' "$V" \
+  > "$OUT/form.runtimeconfig.json"
 "$DOTNET" "$OUT/form.exe" "$@"

@@ -16,7 +16,7 @@ KEY = "millipede"
 SEED = 1281
 NAME = "Mind My Feet, and Those, and Those"
 DESCRIPTION = "There aren't a thousand. Somebody was guessing. There are three hundred and twelve on this one, two pairs to a ring, and they go in waves from the back to the front like wind over barley, so that there's always somebody's foot down. It has never been in a hurry. Four hundred million years ago there was nothing on the land but moss, and a small millipede came up out of the water to see. It has not found any reason to go back."
-PARTS = {"nucleus": "Segments", "membrane": "Roots", "cytoplasm": ("Tadpole", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Magnifier", "membrane": "Antcity", "cytoplasm": ("Tadpole", "even"), "sky": "Burrow"}
 ORIGIN = {
     "maker": "a living giant millipede on a mossy log",
     "today": "a creature that is mostly feet",

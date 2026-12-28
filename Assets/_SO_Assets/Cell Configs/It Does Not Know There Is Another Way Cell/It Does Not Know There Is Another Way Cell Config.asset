@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Does Not Know There Is Another Way Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Does Not Know There Is Another Way
+  Description: There were eleven, and there was one at the end who couldn't get his back legs to do it. So the lady had brought him in to the vet's in a shoe box. And you know what for. And the vet's had him out on the table, and he's looked up at him, and he's grunted. And the vet said, leave him with me. He went home. He'd a boy, and the boy'd got a box of that stuff, it's all rods and wheels and it goes together. And he sat up. He'd got his glasses on the end of his nose. It took him till two. And he's put him in it. There's a strap. And the piglet stood there, and he had a think, and he did one foot, and the back came too. Well. He went right round the kitchen. He went under the table, he went out of the door, he went twice round the garden with his ears flat and the wheels off the ground. He had to have a bigger one by June. He couldn't stop. They did a thing about brakes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 8559ca76d3af1d4ff91f46c57b1799a0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 42d3489d65b24485282a6341d507fb53, type: 3}
+  Sky: {fileID: 2100000, guid: 507516f2cc9e57fb7f629d20897fd0d6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1a49e8d12bcc1af5bb7463755952686b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f011bb6ff369ddfa6d84788470df31ba, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7500
+    RestlessExit: 7300
+    FrenzyEnter: 17800
+    FrenzyExit: 17200
+    RestlessEnterVolume: 85043200
+    RestlessExitVolume: 85040000
+    FrenzyEnterVolume: 85090600
+    FrenzyExitVolume: 85081000

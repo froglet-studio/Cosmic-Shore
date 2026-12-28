@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Not Counted the Floorboards Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Not Counted the Floorboards
+  Description: They have locked them all up in a castle on top of a rock, because these are the ones who keep getting out. There are bars, and dogs, and lights, and a great big drop on every side. So they have put a pretend wall across the end of the attic, and they are building a glider behind it. It is made out of floorboards and bed slats and the blue checked sheets, and they have boiled up their porridge to paint it with, so that it goes tight. The runway is going to be along the top of the roof on some tables, and they are going to drop a bath full of concrete off the end to pull it. Come in at the attic window and go along the wing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1547608fb067f13e78a696593cf709bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 417ffd1a3002c0349a75010044ccd80b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6d9c1fde336ca6bc608fc0670b77b272, type: 3}
+  Sky: {fileID: 2100000, guid: 65be894ebbbdbb2879a2ddb6417931c1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 58ab416d7ed379ea7863f982b94cc12f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 696fee52fc926db3780106d72cbf5cfd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 18700
+    FrenzyExit: 18100
+    RestlessEnterVolume: 50971200
+    RestlessExitVolume: 50968000
+    FrenzyEnterVolume: 51018600
+    FrenzyExitVolume: 51009000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Already Had His Dinner Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Already Had His Dinner
+  Description: He was only thin. That was what nobody could work out. And he had a very big mouth, and he could get twelve eggs in it, or an apple in each cheek. And he used to do it in the street and people gave him a basket of apples, and he ate the basket. And he was in the army and they gave him four dinners, and he still went round the back and he looked in the bins. So the doctors had him, and they wanted to see. And they laid a table for fifteen men, and he had it. He had all of it, and then he had a little sleep. And they gave him an eel, and he bit the head off and it went down like a noodle. And a general said, can you swallow a box with a letter in, and he said yes. So he was a spy. And the first letter only said, tell me if this works. And they caught him in half a day, because he did not know any German. And they hit him, and he came back, and he said, please make me stop. And they tried vinegar, and they tried tobacco, and soft boiled eggs. And he was still going out at night. And then there was a cat gone. And then there was something else gone and they chased him out of the hospital. And he said that it was not him. And he said, is anybody finishing that.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1637fffcbd07f724369de485ec94817, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 465c6e488531f7ea5154d972395c884a, type: 3}
+  Sky: {fileID: 2100000, guid: 386f0b31224988a25262d670cb478091, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4f5ee22268cbed17aa28d29eba71fe23, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3a0bb76b2f71c1224a6db9a239e68dfc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 27022200
+    RestlessExitVolume: 27019000
+    FrenzyEnterVolume: 27068600
+    FrenzyExitVolume: 27059000

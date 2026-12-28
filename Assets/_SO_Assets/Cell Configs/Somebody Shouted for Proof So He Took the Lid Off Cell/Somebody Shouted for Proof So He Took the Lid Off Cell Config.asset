@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Shouted for Proof So He Took the Lid Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Shouted for Proof So He Took the Lid Off
+  Description: There were four of them, and they had been to see a big flat hill, and there was not any way up it. And they had got up it. And they said that there were dinosaurs on the top. And nobody believed them. There was a meeting, and there were five thousand people, and they were sitting on each other. And a man got up and he had got a beard, and he said it all nicely. And somebody shouted, prove it. And everybody was stamping. So he said, all right. And they brought a big box in, and it was a packing case, and it had got a rope round it. And he took the lid off, and he said, come on then, pretty, pretty. And there was a scratching noise. And it put its head out. It was horrible. It had got a beak full of teeth, and two little red eyes, and a shawl on. And there was a duke in the front row and he fell in the orchestra. And then it got up on the edge, and it opened its wings, and they were twenty foot. And it went round and round the hall over everybody, and it smelled. And he shouted, shut the window. And it was a bit late for that.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ff1508d09cb59acefe68dde962bbb27a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e643d35ee7a4d05f363910b13846ae81, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7a7905552eccb9596db0e6f0e8fb8c8c, type: 3}
+  Sky: {fileID: 2100000, guid: 15c60c8c544d4d3fcee2eb505bec554d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8764fe25552dd46d108bbc0d139ff8ec, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9370ed3a2a31fddc95bb287327434bd6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 70841200
+    RestlessExitVolume: 70838000
+    FrenzyEnterVolume: 70888600
+    FrenzyExitVolume: 70879000

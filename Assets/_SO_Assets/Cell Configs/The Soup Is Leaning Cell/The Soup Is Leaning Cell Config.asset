@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Soup Is Leaning Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Soup Is Leaning
+  Description: The table is laid. There are candles, and there is a cook in the middle with a small stove, and nothing underneath anybody's feet. They have all got a belt on like in a car. The lift goes up first and then the starter. Everybody was very noisy until about the tenth floor, and then they all began to be extremely polite. The bread is going round. When the wind blows, the whole of the dinner turns slowly and looks at the river instead. Somebody has dropped a fork. They are all listening for it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11e736316451514372fc81657464446a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 4b93170ca5c742e823e1e0e0e8615f09, type: 3}
+  Sky: {fileID: 2100000, guid: b30254f7b46a5c00eb1255f25886bf14, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 20dc80bed1046d1fc55db41de4b334fc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fde8d708d6a1485128875f4ee1eea160, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11000
+    RestlessExit: 10800
+    FrenzyEnter: 20500
+    FrenzyExit: 19900
+    RestlessEnterVolume: 117436200
+    RestlessExitVolume: 117433000
+    FrenzyEnterVolume: 117483600
+    FrenzyExitVolume: 117474000

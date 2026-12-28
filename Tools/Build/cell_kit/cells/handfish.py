@@ -16,7 +16,7 @@ KEY = "handfish"
 SEED = 1208
 NAME = "It Would Rather Walk"
 DESCRIPTION = "It is a fish, and it has fins, and at the end of each fin there is a hand. It goes about the bottom of one cold bay on them, slowly, with its elbows out, looking cross. There are not many left, so it takes care where it puts its fingers. The core was in the way and it has decided to go over the top. Come in between its two hands, round the core, up past its chin, over the sail on its head, and along its back to the tail, which it hardly ever uses."
-PARTS = {"nucleus": "DesertRose", "membrane": "Kelp", "cytoplasm": ("Bubbles", "even"), "sky": "River"}
+PARTS = {"nucleus": "Submarine", "membrane": "Kelp", "cytoplasm": ("Downscope", "even"), "sky": "Aquarium"}
 ORIGIN = {
     "maker": "a living handfish on the floor of a cold bay",
     "today": "a creature swims or flies",

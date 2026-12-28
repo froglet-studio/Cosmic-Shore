@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: To Me, To You, Mind the Swan Cell Config
+  m_EditorClassIdentifier:
+  CellName: To Me, To You, Mind the Swan
+  Description: They are doing it flat so that it does not run off. It has all got to go, with the reeds and the island. A swan is sitting in the middle and has not been told. It is slopping at one corner. The one in front is walking backwards and cannot see the stile. A rowing boat has gone right down to one end. When they stopped for a rest they put it on a church. The hole is ready, and it is not quite the right shape. Fly in under it between the men, up over the edge that is slopping, across to the island, and on to where it is going.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d5732cdc6447e1b948a447baa78a2ea4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f894492dd059fdb6d4fb9e2ee7f45417, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 142b5c4c37d815d54072cafb26421850, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c43311f5d7de838b22e4696bc329a5ce, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 19200
+    FrenzyExit: 18600
+    RestlessEnterVolume: 43094200
+    RestlessExitVolume: 43091000
+    FrenzyEnterVolume: 43140600
+    FrenzyExitVolume: 43131000

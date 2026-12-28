@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Gone All That Way and Nobody Bought a Paper Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Gone All That Way and Nobody Bought a Paper
+  Description: She wrote for a magazine, and she saw an aeroplane, and she thought, that looks quite easy. So she learned it. And she was the first lady in America that was allowed. And they all wore dirty old trousers, and she did not want to. So she had one made, and it was satin, and it was purple, and it had a hood on. And if you did up the buttons it was trousers and if you undid them it was a skirt. And she thought that she would fly over the sea to France, because no lady had done it. And there was a man who said that he would do it for her. He said, I will put your suit on, and you can meet me on the beach, and nobody will know. And she did not want that either. And it was foggy. And he showed her how the compass went, because she had not had one before. And she had a hot water bottle on her tummy. And she went up, and she could not see anything at all, there was not any up. And the petrol went the wrong way. And she came down a bit, and there was some sand. And all the fishermen came running, and they gave her some tea, and it was in a great big cup. And she had done it. And she got the paper to have a look. And a ship had sunk, the day before, and that was all there was in it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 860c4e8745fc685a68d2258db9ddfa1c, type: 3}
+  Sky: {fileID: 2100000, guid: 3a3eda96430e3c4cdb88fd478a5fad87, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2d14b55ed0aa4d0bd7c1c526039346be, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a70b532c778b112f264864b11d69d3d9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 31732200
+    RestlessExitVolume: 31729000
+    FrenzyEnterVolume: 31779600
+    FrenzyExitVolume: 31770000

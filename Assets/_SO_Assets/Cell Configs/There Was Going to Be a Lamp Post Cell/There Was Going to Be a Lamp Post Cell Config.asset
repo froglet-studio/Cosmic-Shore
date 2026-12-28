@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was Going to Be a Lamp Post Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was Going to Be a Lamp Post
+  Description: They dug a hole for a lamp post, and the lamp post did not come. After a time there were weeds in the hole. A man on the newspaper could see it from his desk, on the second floor. He did not think much of it, so he went down and planted flowers. Then he wrote in the paper that he had looked out of the window and seen a leprechaun digging, and had run down and caught it, and had wished for a park. He had not said how big. So the leprechaun gave him the hole. It is two feet across. He wrote about it for the rest of his life, the leprechauns who lived there, and the snail races they had, and the mayor of the city, who was told not to shut it at night. It is a proper city park now. It has had a swimming pool, with a diving board, for butterflies. It has had a very small big wheel, that was put there by a very large crane. People come from all over the world, and wait for the lights, and look down. The core is the park. From in there it is quite a good size, and the cars are weather.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 93864a45af71e6b691f9cfd0c6e14cce, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1aff52fb108a60499455df2a9662922f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9bd91a060907553a08babe54a82e2e6f, type: 3}
+  Sky: {fileID: 2100000, guid: bc5fc59bebd40dd6cc77c0c393031e40, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ef3a3aa9d9025d6f469f1ef86d16d2f1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f30e7820a69b60a72cbdd1e6966584af, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11100
+    RestlessExit: 10900
+    FrenzyEnter: 25000
+    FrenzyExit: 24400
+    RestlessEnterVolume: 121251200
+    RestlessExitVolume: 121248000
+    FrenzyEnterVolume: 121311600
+    FrenzyExitVolume: 121302000

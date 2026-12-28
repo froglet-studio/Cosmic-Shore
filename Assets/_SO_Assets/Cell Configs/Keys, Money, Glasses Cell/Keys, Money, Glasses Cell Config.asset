@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Keys, Money, Glasses Cell Config
+  m_EditorClassIdentifier:
+  CellName: Keys, Money, Glasses
+  Description: The core is a coat button. The dance has got five steps in it, and nobody was ever taught it. Left side, right side, chest, chest, and then round to the back. Then you do the left side again, in case. Two hundred people in their coats are doing it in time, and the band has got it down to a waltz. He has got his keys. He has got his money. He has done the chest four times now, and the back twice, and he has gone rather pale, and he has begun on the coat that he wore last week. His wife is on the step with the door open. She has been watching him for some time, and so has the bus. She could tell him. She is going to let him go round once more, because he does do it so nicely. They are on his head.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4a17f5c204e17568157b25f3b27f2917, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 66a340bb0d838f5e7532ebfdc906e2e2, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a764e160fc6cc396a871dcf4b03258b7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a312b4262645494bceb762bc83c821f2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10000
+    RestlessExit: 9800
+    FrenzyEnter: 23300
+    FrenzyExit: 22700
+    RestlessEnterVolume: 97255200
+    RestlessExitVolume: 97252000
+    FrenzyEnterVolume: 97309600
+    FrenzyExitVolume: 97300000

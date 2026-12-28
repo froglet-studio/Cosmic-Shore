@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was the Shovel Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was the Shovel
+  Description: The core is the shovel. He came up here with a mule and a map. Everybody else went home in about a fortnight. He has dug north, and he has dug south, and he has dug all the way round and come in at the back of where he started. He has moved a whole hill, one bit at a time, and he has looked at every bit. There has not been any gold. There was a button once. He bought the shovel off a man in a hat, on the first day, for two dollars, and it was old then, and black, and ever so heavy, and it has never got blunt, and it has never gone rusty. He did think that was good for two dollars. And this morning a girl came to do a picture of him for the paper. She said, could he hold something. So he gave it a wipe. He had not ever wiped it. He gave it a bit of a rub with his sleeve. He has sat down. He has been leaning on it since 1893. The mule has always known. The mule did try to say.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cb42c39c9d0b9bed24a69cd5b1ffa64b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ce07f60671cdef0e15c0b58354579fa8, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6fc8600abb6a7f57267aa0c812abb442, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1ff75254cf02e139f93878e7983b3e61, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 19400
+    FrenzyExit: 18800
+    RestlessEnterVolume: 101495200
+    RestlessExitVolume: 101492000
+    FrenzyEnterVolume: 101551600
+    FrenzyExitVolume: 101542000

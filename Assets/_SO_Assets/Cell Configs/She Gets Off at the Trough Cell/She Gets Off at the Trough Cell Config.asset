@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Gets Off at the Trough Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Gets Off at the Trough
+  Description: It's raining a bit and there's a puddle from here to the barn. And the pig's setting off across it, he's a big pig, he's got one ear over his eye. And there's a chicken stood on him. She's not sitting. She's standing up, side on, with her feet apart, like you'd stand on a bus. She got on at the gate. It's every morning, she waits by the post, and he comes along, and he slows down. He doesn't stop. She has a look about, on the way, she picks something off him and eats it. When he goes down into the deep bit she puts one wing out. He gets to the trough and she steps down on to the edge, and shakes her skirts, and off she goes to see to whatever it is. He's never looked round. But she was broody for a fortnight in May, and he stood at that post.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1e08fd85df7d0c8b1db72a6d645be1f0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2f83bc1f96883b7b9f4f526a046106de, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2ad9d178d182acdcd6c997eb0aaae2f0, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 13b60a4633828fe106b8d4290dc169c3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e87a473912a2b2e565f2a26d055fcdaf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 21800
+    FrenzyExit: 21200
+    RestlessEnterVolume: 14630200
+    RestlessExitVolume: 14627000
+    FrenzyEnterVolume: 14679600
+    FrenzyExitVolume: 14670000

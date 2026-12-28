@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said That It Was Not His Fault That She Was Pretty Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said That It Was Not His Fault That She Was Pretty
+  Description: A man came and he said, I will build you a wall, all the way round, and nobody will ever get in. And it will take me one winter. And they said, what do you want for it. And he said, the sun, and the moon, and that lady there with the necklace. And they all laughed, and one of them said, say yes, he will never do it, and we will get half of a wall for nothing. So they said yes, but nobody is allowed to help you. And he said, can I have my horse. And they said, all right. And they had not looked at the horse. And it could pull a hill. And it went all night and all day, and it brought the stones, and he put them on, and it was a very good wall. And there were three days left and there was only the gate to do. And they all looked at the one who had said, say yes. And they said, you had better think of something. So that night the horse was coming along with a stone, and there was another horse in the trees. And she was a white one, and she looked at him and she went, and she shook her tail. And he went mad. And he broke the ropes and he left the stone in the road, and off they both went. And the man ran after them all night shouting. And the gate never got done. And the one who had thought of it was not home for ages. And when he did come back, he had a baby horse with him. And it had eight legs. And nobody liked to ask.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4f29d7a73c1b73266038fb4ec6c42743, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7f0b69ebe06e76b9fe54d683eb997dd8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 4c7a8c779ad9f0b3c537954a10bc3991, type: 3}
+  Sky: {fileID: 2100000, guid: 033b00fa33c202254c71baf326e997d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5ebf724d701b9deb9e39fa1cd02cf6d3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 22da07d638e412c22dd052a7a307709d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 38391200
+    RestlessExitVolume: 38388000
+    FrenzyEnterVolume: 38437600
+    FrenzyExitVolume: 38428000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Told There Would Be a Ceiling Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Told There Would Be a Ceiling
+  Description: The core is his head. He has got the room underneath. It is a very nice room, and it has a bed in it and a jug, and he was told that there would be a ceiling, and there was, on the first day. He has said that he is sorry about the floorboards. The grocer is a man who sells things, and he has put a price on him, because it looked untidy without. It is quite a high price. A lady has come in twice now to look, and she would like to know if he comes in a smaller one. He is very good with the top shelf. In the evening they turn the lamp down and he says good night, and all of him goes down through the hole, and it takes about a minute and a half.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ab21a891e8cf4198a7ba239ddfd68f0a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 70a5b1d66d67d879757c229a9cd528a7, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 632a791ce04f4310802d5cb8857f6a94, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 425b88202427234fae91da7faa8ffa2e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 21400
+    FrenzyExit: 20800
+    RestlessEnterVolume: 55710200
+    RestlessExitVolume: 55707000
+    FrenzyEnterVolume: 55763600
+    FrenzyExitVolume: 55754000

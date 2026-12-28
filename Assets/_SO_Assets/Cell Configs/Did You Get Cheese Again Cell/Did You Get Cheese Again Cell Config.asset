@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Did You Get Cheese Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: Did You Get Cheese Again
+  Description: Eleven men having their lunch on a beam, with their feet hanging down over a city that is still being built. It is the sixty-ninth floor. There is no sixty-eighth yet, only the edges of it. One of them has dropped a crust and they are all watching it go. The crane has stopped for half an hour. Down there it is a street, with hats going along it, and in a minute one of the hats is going to look up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 56695fc457c3e34d989319282941245f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 24bcdae24fea30f0b1637bcaefd959ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a33803cef07cf2b80b3b0efea921129f, type: 3}
+  Sky: {fileID: 2100000, guid: 55b660f592434f133ac258ecb0728b65, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b0a1967cf19c05f8dad4a2e54d3482a1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: eba65a71944381298be0a598d47b9490, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 73316200
+    RestlessExitVolume: 73313000
+    FrenzyEnterVolume: 73362600
+    FrenzyExitVolume: 73353000

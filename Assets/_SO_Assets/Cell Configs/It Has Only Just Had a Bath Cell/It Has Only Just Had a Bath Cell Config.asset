@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Only Just Had a Bath Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Only Just Had a Bath
+  Description: She's been in the river for an hour and she's come out black and shining and as clean as she's ever going to be. She walks up the bank. She stops. She puts the end of her trunk down, and has a feel about, and gets a good lot of it, and up it goes over her head and all down her back, and it sticks, because she's wet. That's the idea. It's sun cream. Then she does the other side. Then she blows some at her stomach. In five minutes she's the same red as the road and you can't see her against the bank, only her eyes. There's a small one stood underneath who hasn't got the hang of his trunk yet, he's had a go, and it's all gone up his nose. He's sat down. Every elephant's the colour of where it lives.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 679cd0c02455a89d1edc883c2a17fcf1, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e6d933eccc9cebea94faea3e645f983e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b78f2bd7b21731da4d660360b0e39274, type: 3}
+  Sky: {fileID: 2100000, guid: 348427b1b5ab801b0dff0ba273288d5c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 066f23162fe7b618c1ddf10764e1a9a7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a7777573d0be64c214e84ad4f4d982f7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11400
+    RestlessExit: 11200
+    FrenzyEnter: 22800
+    FrenzyExit: 22200
+    RestlessEnterVolume: 15969200
+    RestlessExitVolume: 15966000
+    FrenzyEnterVolume: 16020600
+    FrenzyExitVolume: 16011000

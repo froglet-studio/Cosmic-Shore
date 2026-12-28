@@ -16,7 +16,7 @@ KEY = "stormpetrel"
 SEED = 1273
 NAME = "Everybody Else Has Gone In"
 DESCRIPTION = "The ships have gone in, and the big birds, and the forecast is not something that you would read out to children. This one weighs as much as a letter with one stamp on it. It puts its wings up and lets its feet down and patters along the front of a wave as if the floor were hot, picking up bits. It only goes near land to lay an egg, and then only when it's dark."
-PARTS = {"nucleus": "Splash", "membrane": "Cilia", "cytoplasm": ("Drop", "streams"), "sky": "Smoke"}
+PARTS = {"nucleus": "Shipinabottle", "membrane": "Breakers", "cytoplasm": ("Thunderstorm", "streams"), "sky": "Heavysea"}
 ORIGIN = {
     "maker": "a living storm petrel in a gale",
     "today": "a creature that lives out at sea",

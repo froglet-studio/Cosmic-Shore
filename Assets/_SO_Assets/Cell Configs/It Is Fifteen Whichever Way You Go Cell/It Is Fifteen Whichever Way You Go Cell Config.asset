@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Fifteen Whichever Way You Go Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Fifteen Whichever Way You Go
+  Description: The river kept on coming up, and it was in everybody's kitchen, and they gave it a present every time and it did not make any difference. And then a turtle walked out. And on its back there were some dots, in nine squares, one dot, and two dots, up to nine. And a boy counted them. He went along the top and it was fifteen. And he went along the middle and it was fifteen. He went down, and he went from corner to corner. It was always fifteen. So that was how many presents it had wanted. And it went down again. There is only one way to do it with nine squares. You can turn it over, but it is the same one. The turtle did not wait.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0842c4fc5e553b7af4140d8f5806e238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: db1e3f33fb4477d0b8847a138f33e9b0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 92f1f71a1ab32dfd8e0ddaa85d3b21ad, type: 3}
+  Sky: {fileID: 2100000, guid: 39d9f07d9b6724cb9aa823e7f05d4403, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f2034a9f35a49b130627aa02b76903ea, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 565201cb2bee6c5734b15723a0df5b30, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 23222200
+    RestlessExitVolume: 23219000
+    FrenzyEnterVolume: 23270600
+    FrenzyExitVolume: 23261000

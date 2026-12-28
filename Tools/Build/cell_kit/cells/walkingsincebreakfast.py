@@ -346,7 +346,7 @@ SHOTS = {
     "stone": look(F * 330 + S * 70 + UP * 640, F * 60 + UP * 900, 104, UP),
     "far": look(-F * 820 - S * 560 + UP * 580, UP * 600 - F * 60, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Webs", "cytoplasm": ("Feather", "layers"), "sky": "Leadlight"}
+PARTS = {"nucleus": "Sheaves", "membrane": "Contraption", "cytoplasm": ("Carpentry", "layers"), "sky": "Nave"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

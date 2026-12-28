@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Would Not Take the Other Half Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Would Not Take the Other Half
+  Description: They were going to Tenerife at six in the morning. The cases were in the hall, and he'd put the passports on the top so nobody'd forget them. And he's come down and there's a corner of one on the rug. And there's his wife's face, on its own, by the piano. And the dog's sat there with her mouth shut. And he said, open. And she's looked at the wall. And he got a bit more out. And they went anyway, they'd got it in a sandwich bag. And there's a young lad on the desk at the airport and he's tipped it out, and he's moved it round with a pen. He's very nearly had it. And he said, where's the rest? And they said, she'll be done with it by Thursday. And they'd to go to Rhyl. And the dog came with them. And she had a lovely time. She thought that was what they'd wanted.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 97121e98216bd05ba9174f20e087b331, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 97f305b57e6d1d984b376d71d7e439d8, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 52f5dacf27891e184e57a7409e562508, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e97b4124f2ef56eaf7cf4369f3303a0f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 21500
+    FrenzyExit: 20900
+    RestlessEnterVolume: 60907200
+    RestlessExitVolume: 60904000
+    FrenzyEnterVolume: 60956600
+    FrenzyExitVolume: 60947000
