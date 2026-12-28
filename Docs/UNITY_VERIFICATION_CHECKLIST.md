@@ -5562,6 +5562,16 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 HardHeaded, WholeValleyKnows, StripedForTheWoods, EverybodyUp, PullsItselfUp (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **HardHeaded**: do the rings of tiles read as curled horns, not wheels?
+2. **WholeValleyKnows**: does the cloud before the mouth read as breath, not a bush?
+3. **StripedForTheWoods**: do the long bands on the piglets read as stripes, not armour?
+4. **EverybodyUp**: does the half disc at the right read as the sun coming up?
+5. **PullsItselfUp**: is the straight middle piece of the tendril seen, so that the two springs read as one?
+
 ## 🔴 MindTheIce, PaysItsRent, EveryoneLeads, BestShadeThereIs, BentForTheJob (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

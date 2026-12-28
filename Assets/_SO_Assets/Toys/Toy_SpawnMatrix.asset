@@ -28883,6 +28883,76 @@ MonoBehaviour:
     - shelf: PaysItsRentFlora
       config: PaysItsRent Flora Time
       id: 3c55fedf380756d6cb26a76626619677
+  - Name: StripedForTheWoods
+    configs:
+    - shelf: StripedForTheWoodsFlora
+      config: StripedForTheWoods Flora Charge
+      id: a905e1cb9e8ee7dbff417f8d9a902a6d
+    - shelf: StripedForTheWoodsFlora
+      config: StripedForTheWoods Flora Mass
+      id: c3c998f5f06d9829df16ccadf2ba3c22
+    - shelf: StripedForTheWoodsFlora
+      config: StripedForTheWoods Flora Space
+      id: 8412269cbffa8ce6d429cb71bd142b09
+    - shelf: StripedForTheWoodsFlora
+      config: StripedForTheWoods Flora Time
+      id: 37ae7dc1d17cb6a0f89392449ca2c3f4
+  - Name: EverybodyUp
+    configs:
+    - shelf: EverybodyUpFlora
+      config: EverybodyUp Flora Charge
+      id: c97170b0d2a1edee5ebc46b43023173c
+    - shelf: EverybodyUpFlora
+      config: EverybodyUp Flora Mass
+      id: 8446eefcef62b1e263cfa62c50fdb298
+    - shelf: EverybodyUpFlora
+      config: EverybodyUp Flora Space
+      id: df32062c3c7ded9479634f1fd9891d56
+    - shelf: EverybodyUpFlora
+      config: EverybodyUp Flora Time
+      id: c9bfb52775ee442125a97b9dd6f519b8
+  - Name: HardHeaded
+    configs:
+    - shelf: HardHeadedFlora
+      config: HardHeaded Flora Charge
+      id: 2838a38ad73a2fff0a3772423b77ade1
+    - shelf: HardHeadedFlora
+      config: HardHeaded Flora Mass
+      id: 8b6ca3e22943d75b88dba70e7bfdbe26
+    - shelf: HardHeadedFlora
+      config: HardHeaded Flora Space
+      id: 4e3b764bbeda29ef29f536a899bef682
+    - shelf: HardHeadedFlora
+      config: HardHeaded Flora Time
+      id: c87d900d6330babab675c7d0acde3474
+  - Name: WholeValleyKnows
+    configs:
+    - shelf: WholeValleyKnowsFlora
+      config: WholeValleyKnows Flora Charge
+      id: 3e34f17263fe7d3643582d1b8912a85c
+    - shelf: WholeValleyKnowsFlora
+      config: WholeValleyKnows Flora Mass
+      id: f90c62aa16dead8308a28a3ffd40c6bb
+    - shelf: WholeValleyKnowsFlora
+      config: WholeValleyKnows Flora Space
+      id: 0851d0f5334359af3612da7c709c950f
+    - shelf: WholeValleyKnowsFlora
+      config: WholeValleyKnows Flora Time
+      id: eed38db220f54f1eb1d5cb06e06b0e59
+  - Name: PullsItselfUp
+    configs:
+    - shelf: PullsItselfUpFlora
+      config: PullsItselfUp Flora Charge
+      id: 256bafa579bd407f2cd000a797c83b46
+    - shelf: PullsItselfUpFlora
+      config: PullsItselfUp Flora Mass
+      id: 52f40ec990242553d99d4c783b681e92
+    - shelf: PullsItselfUpFlora
+      config: PullsItselfUp Flora Space
+      id: 37d042f27851c49ec99298605da24fd8
+    - shelf: PullsItselfUpFlora
+      config: PullsItselfUp Flora Time
+      id: 48d72fcdfd43544db86862649f849987
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -33068,6 +33138,16 @@ MonoBehaviour:
     Description: "Two minutes on the ice and it is lost. Each element is its own plant."
   - Species: PaysItsRent
     Description: "It leaves the ground richer than it found it. Each element is its own plant."
+  - Species: StripedForTheWoods
+    Description: "They grow out of the stripes, and into the temper. Each element is its own plant."
+  - Species: EverybodyUp
+    Description: "He is quite sure that he does it. Each element is its own plant."
+  - Species: HardHeaded
+    Description: "Neither of them has a headache. Each element is its own plant."
+  - Species: WholeValleyKnows
+    Description: "He would like a word with everybody. Each element is its own plant."
+  - Species: PullsItselfUp
+    Description: "One end cannot turn, and nor can the other, so the middle changes its mind. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

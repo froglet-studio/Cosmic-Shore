@@ -1242,6 +1242,10 @@ Each of these was wrong in the first picture and right after the change named.
 * **A flock is few and spaced**: nine geese wingtip to wingtip were a zigzag, seven with air between them a skein at first sight.
 * **Something shown larger needs a ring round it and a pointer to where it came from**: both judges read the cut root knob as a magnified view.
 * **The crystal must not sit inside a big body**: lower the whole animal until the crystal hangs over its back.
+* **A sow standing behind her young was a hill with sheep before it**: show the whole outline of the big animal, legs and the light under its belly, and put the young before and behind it.
+* **Stripes in one colour are bands standing proud of a plain body**, never a body built of separate bands, which is a brick hut.
+* **The time of day can be drawn**: half a disc with rays on the edge of the ground is sunrise, and with a cockerel it was sure 5.
+* **A voice is a cloud at an open mouth with the neck stretched up.**
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
