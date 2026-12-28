@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Would Have Got Away With It Except for the Daisy Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Would Have Got Away With It Except for the Daisy
+  Description: There was a desert and it was all stones. And there was a gazelle and she was hungry. And she had been past that stone twice. And there was something about it. It was a nice stone. It had a pattern on top and it had a line down the middle, and it was just sitting there being a stone. And it was thinking, I am a stone. I am a stone. And it had read up on it. It had got a couple of real ones either side so that nobody would notice, and they did not know, they were just stones. And there was a lizard sat on it and even he did not know. And she had said, excuse me. And it had not said anything, which is what a stone would do. And she had said, only I am looking for something green. And it was sweating. And it was October. And it had felt it coming, it had been coming for days, it had crossed its legs. And there was a sort of a creak. And there was a daisy. It had come straight up out of the crack, it was enormous, it was like a hat going up at a wedding. And everybody had looked at it. And the lizard had got down. And it had said, that is not mine. And she had looked at the daisy and she had looked at the stone. And she had said that she had not seen anything. She ate the hat. Fly in along the crack, between the two halves, round the core, and be a stone.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2c5fd0375a4acf0cc10292c1fe34374e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e27c3deecbc332e073b1c537475d2fbc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4011022b18b9b2e7ecc695af13dc60cc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 12300
+    FrenzyExit: 11700
+    RestlessEnterVolume: 16450200
+    RestlessExitVolume: 16447000
+    FrenzyEnterVolume: 16500600
+    FrenzyExitVolume: 16491000

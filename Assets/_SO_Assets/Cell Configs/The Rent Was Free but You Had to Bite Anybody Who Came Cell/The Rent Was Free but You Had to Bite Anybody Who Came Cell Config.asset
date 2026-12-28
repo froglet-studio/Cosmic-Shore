@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Rent Was Free but You Had to Bite Anybody Who Came Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Rent Was Free but You Had to Bite Anybody Who Came
+  Description: There was a tree and it was hollow, and it was all rooms, one on top of the other, and there was a little thin place in the wall of every one like a door that has been painted over. And there was a queen and she was looking for somewhere. And she had chewed through the thin place and it was dry, and it was just right, and there was nobody in. And there was a kitchen. There was a sort of a mat under every leaf, and it had little white eggs on that were not eggs, they were lunch. And the tree had grown them on purpose. And she had thought, what is the catch. And there was a list on the back of the door. And it said no parties, and it said that if there was a vine you were to cut it off at the ankle, and if there was anybody at all with feet. And it was a sloth. He had only wanted a leaf. And there were eleven thousand of them out on the landing in their socks, and he had looked at them. And they had looked at him. And he is very slow, and there was a lot of time for everybody to think. And there was a small one at the front, and she had a list. And she had said, have you got feet. And he had looked down. He had said, not so you would notice. Fly in at the thin place, up through the rooms, round the core, and wipe your feet if you have got them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 304bbc0cccad85b693cb091282100be5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 24bcdae24fea30f0b1637bcaefd959ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8b674caa50d9357bd457a0af2b48d02f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 643cc949aed990792d14d5e3e77f6168, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 11400
+    FrenzyExit: 10800
+    RestlessEnterVolume: 61958200
+    RestlessExitVolume: 61955000
+    FrenzyEnterVolume: 62007600
+    FrenzyExitVolume: 61998000

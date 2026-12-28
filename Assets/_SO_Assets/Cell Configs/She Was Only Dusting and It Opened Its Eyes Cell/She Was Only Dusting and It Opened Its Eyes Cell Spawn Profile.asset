@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: She Was Only Dusting and It Opened Its Eyes Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 8ca4377dbb45e693456321f63bd5c71d, type: 2}
+  - {fileID: 11400000, guid: d3f3daefa47c36f0926a8df802967336, type: 2}
+  - {fileID: 11400000, guid: eefb528225df59e42f0e47c18f554a56, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 05057f0cd5407afdd2e6dcd4da76cf51, type: 2}
+  - {fileID: 11400000, guid: 5368b24a89134a351662c9db93831829, type: 2}
+  - {fileID: 11400000, guid: 2749af851ad711ce85e6cfbac388fd16, type: 2}
+  - {fileID: 11400000, guid: 3bf983236a00b791687abc3cb06625a2, type: 2}
+  - {fileID: 11400000, guid: 05a03871247b33f81df8a0e1fc035076, type: 2}
+  - {fileID: 11400000, guid: e9da8fc27bd12d24231f8789c864b4f0, type: 2}

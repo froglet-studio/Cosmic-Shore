@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, The Rent Was Free but You Had to Bite Anybody Who Came to There Was One on the Dashboard and It Did the Whole Street (2026-12-27, `claude/forest-cells-205`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{cecropiawood,upaswood,poisonivywood,skunkcabbagewood,ghostplantwood,wintersweetwood,jerichowood,lithopswood,cypresskneewood,ensetewood,buckeyewood,champakwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] The Rent Was Free but You Had to Bite Anybody Who Came: in at the thin place, up through the rooms, round the core, and wipe your feet if you have got them.
+- [ ] Everybody Stood Well Back and Nobody Had Asked the Tree: in past the hoods, up through the leaves, round the core, and have a go on the swing.
+- [ ] They Had Told Him the Rhyme but Not Until the Tuesday: in between the leaves, up the vine, round the core, and leave them be.
+- [ ] It Was Twenty Degrees in There and It Smelled of Feet: in under the hood, round the seat, round the core, and move your knees.
+- [ ] It Has Never Cooked and Nobody Has Liked to Bring It Up: in under the bowed heads, up between the stalks, round the core, and do not ask who it is for.
+- [ ] The Post Was Late All January and Nobody Knew Why: in between the sticks, over the wax, round the core, and be a bit late.
+- [ ] She Was Only Dusting and It Opened Its Eyes: in past the fingers, down into the palm, round the core, and let go of it.
+- [ ] It Would Have Got Away With It Except for the Daisy: in along the crack, between the two halves, round the core, and be a stone.
+- [ ] We Asked About the Knees and We Have Been Told to Wait: in between the knees, under the moss, round the core, and do not ask it anything.
+- [ ] Everybody Asks It About Bananas and It Has Been Very Good: in under the leaves, up along the red stripes, round the core, and say that you came for the bread.
+- [ ] It Was Good for His Knee So Long as Nobody Asked How: in between the leather, over the white lining, round the shine, and keep it in your trousers.
+- [ ] There Was One on the Dashboard and It Did the Whole Street: in down the long petals, in among the gold, round the core, and leave the window down.
+
 ## 🔴 Twelve forests, You Have to Lie Down for It and Then You Do Not Get Up to It Is for Somebody Who Has Not Been In Since the Ice (2026-12-27, `claude/forest-cells-204`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{snowbellwood,frankliniawood,zelkovawood,casuarinawood,hakeawood,gumnutwood,raintreewood,flametreewood,bauhiniawood,bodhiwood,spindletreewood,osageorangewood}.py`.

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Twenty Degrees in There and It Smelled of Feet Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Twenty Degrees in There and It Smelled of Feet
+  Description: There was a bog and it was February and it was all shut. It was white and it was hard and nothing was open. And there was a hole in the snow, and it was quite round, and there was steam. And there was somebody in there with a hood up. And it was purple with green bits, like something that you find at the back of the fridge. And it was hot. It makes its own. It burns its dinner, it had got a great big root down there from the summer and it was putting it on the fire. And it was minus ten in the bog and it was twenty degrees in there. And it smelled of feet. It smelled of feet and a bit of old mince. And there was a fly, and it was the only fly in the county. She had got up on the wrong day. And she was walking on the snow, and she was walking slower. And she had smelled it. And she had said, oh, that is lovely. And she had gone in under the hood, and there was a sort of a seat in the middle and it was warm, and there was another fly on it. And he had moved his knees. And they had stopped in there till the April. And there was a man with a flask and he was looking for the first sign of the spring. And he had bent down. And he had said that he would wait for a daffodil. Fly in under the hood, round the seat, round the core, and move your knees.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 33510155ff2ebb8ac5e189588cc6e407, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 92839a39eeb72ca872a35c2029967272, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 779c786f66faba9a8236a0c3051d35bf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 14900
+    FrenzyExit: 14300
+    RestlessEnterVolume: 21237200
+    RestlessExitVolume: 21234000
+    FrenzyEnterVolume: 21287600
+    FrenzyExitVolume: 21278000

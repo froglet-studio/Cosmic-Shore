@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Never Cooked and Nobody Has Liked to Bring It Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Never Cooked and Nobody Has Liked to Bring It Up
+  Description: There was a wood and it was a dark one, and there was a ring of them, and they were white. They were white all the way down, like candles, and they had all got their heads bent. And you would have thought that somebody had died. And there was a badger and it had a lamp. And it had taken its hat off. It had stood at the back. And nobody had said anything for a good while. And it had whispered to the one on the end, was it sudden. And the one on the end had said, was what sudden. And it had said, well, who is it for. And they had looked at each other, they had sort of looked along. They had said, it is lunch. And it was. The tree makes it up there out of the sunshine, and it sends it down. And there is a mushroom on the landing who takes it off the tree for minding the roots. And they take it off the mushroom. And the mushroom thinks they are with the tree. And the tree has not said, it has only noticed that it is getting through a lot of sugar. And they do not say grace, they are just embarrassed. And one day one of them is going to have to look up. Fly in under the bowed heads, up between the stalks, round the core, and do not ask who it is for.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dabdb096a2376063a794d80d71bf7433, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1b241fa1d44aa99b31243c7bc602fe93, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 11700
+    FrenzyExit: 11100
+    RestlessEnterVolume: 18710200
+    RestlessExitVolume: 18707000
+    FrenzyEnterVolume: 18758600
+    FrenzyExitVolume: 18749000

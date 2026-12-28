@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Told Him the Rhyme but Not Until the Tuesday Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Told Him the Rhyme but Not Until the Tuesday
+  Description: There was a camp and there was a tent, and there was a boy, and he was from the town. And there was a man with a whistle and he had told them about bears. He had done bears for an hour. And they had all got a stick. And it was the night, and the boy had to go, you know, he had to go for a walk. And he had his torch and he had gone behind a tree. And there was no paper. And there were some lovely leaves. They were ever so shiny, they were in threes, and they were just by his hand. And in the morning he was walking about. He was at the back. And he was asked did he want to sit down and he had said that he was all right. And it had come up on his hands then. And it was behind his ears, he did not know how, he had been thinking. And by dinner he was the shape of a pudding. And the man with the whistle had said, now then, boys. Leaves of three. And it was the Tuesday. And there was an old lady with a farm and she had a goat. And the goat was up to its shoulders in it, it was eating it like salad. And she had a tub of something pink. And she had looked at him, and she had looked at how he was standing. And she had said, was it behind the tree. And nobody had seen one bear. Fly in between the leaves, up the vine, round the core, and leave them be.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4456f1a780c160dac6fbaf0f1d845d73, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3dd05aefc277a910339977b7dfbd0646, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 87558d244463588ad6a8f5218ba11808, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 14949200
+    RestlessExitVolume: 14946000
+    FrenzyEnterVolume: 14998600
+    FrenzyExitVolume: 14989000

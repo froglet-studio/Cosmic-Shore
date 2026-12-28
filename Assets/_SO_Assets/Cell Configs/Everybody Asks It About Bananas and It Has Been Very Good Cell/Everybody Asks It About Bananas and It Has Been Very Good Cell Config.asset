@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Asks It About Bananas and It Has Been Very Good Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Asks It About Bananas and It Has Been Very Good
+  Description: There was a tree and it was a banana tree. It had the leaves, they were the size of a boat, and it had the big red stripe up the middle of every one. And there was a monkey. And the monkey had walked from the other side of the valley and it had brought a basket. And it had sat down. And it had looked up, and it had waited, because it had manners. And the tree had said, before you say anything. And the monkey had said, no, no, when you are ready. And there was an old lady with a hoe and she was looking at them. And the tree had said, it is not that sort. And the monkey had said, are they late. And there had been a whole family of monkeys the week before, they had brought their mother. And the thing is that you can eat it. You can eat all of it. You dig it up, and you scrape it, and you bury it in a hole, and in the winter you make a flat bread out of it, and it has fed about twenty million people and it has never once let them down. And nobody has written a song about it. And the old lady had given the monkey a bit of the bread. And the monkey had looked at the bread. And it had chewed. And it had said, and the bananas come after. Fly in under the leaves, up along the red stripes, round the core, and say that you came for the bread.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5f8a71ad5519c19589c3668d3328ee19, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4dfbc2116e919bb92a48228e6147f133, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 11900
+    FrenzyExit: 11300
+    RestlessEnterVolume: 25927200
+    RestlessExitVolume: 25924000
+    FrenzyEnterVolume: 25976600
+    FrenzyExitVolume: 25967000

@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: It Would Have Got Away With It Except for the Daisy Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 0dbc7f415f858b94730f56e2c92e6b3b, type: 2}
+  - {fileID: 11400000, guid: 1eb2316e3ab88dd8a067fd52d34bd24f, type: 2}
+  - {fileID: 11400000, guid: 0002b95911140842f22c8f0bed04b6f5, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 5368b24a89134a351662c9db93831829, type: 2}
+  - {fileID: 11400000, guid: 05057f0cd5407afdd2e6dcd4da76cf51, type: 2}
+  - {fileID: 11400000, guid: 2749af851ad711ce85e6cfbac388fd16, type: 2}
+  - {fileID: 11400000, guid: 283c01670d0ef6b7bafa6bdea798f830, type: 2}
+  - {fileID: 11400000, guid: abea2a8641dad44e71ec37a11b9462a2, type: 2}
+  - {fileID: 11400000, guid: 0fe19da367228463c0ca907f8ceff409, type: 2}

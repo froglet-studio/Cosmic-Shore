@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: We Asked About the Knees and We Have Been Told to Wait Cell Config
+  m_EditorClassIdentifier:
+  CellName: We Asked About the Knees and We Have Been Told to Wait
+  Description: There was a swamp and it was very old and it was very still, and there were trees in it with moss on like old coats. And there were knees. They came up out of the water, there were hundreds of them, they were about so high. They were all standing about like people at a bus stop. And there was a professor and there had been a professor before that. And the first one had said, they are for breathing. And he had put a bag over one, and it was quite happy with the bag on. And the next one had said, they are for holding on, for when there is a wind. And they had sawn some off and there had been a wind and there it still was. And there was one who said that they were storing something. And they had looked in and there was nothing in. And there was a lady in waders, she had a clipboard, and she had been in there since the Tuesday with a turtle. And she had said to the biggest one, look, what are you for. And it had been quiet. There was a sort of a plop. And it had said, what are you for. And she had thought about that. And she had stood there for a good long while with only her top half showing, and a heron had come and stood next to her. Fly in between the knees, under the moss, round the core, and do not ask it anything.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d5732cdc6447e1b948a447baa78a2ea4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b620832fa639525262732f15034453eb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: eb3591c303285a35edbad7e8a9083d39, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6400
+    RestlessExit: 6200
+    FrenzyEnter: 13600
+    FrenzyExit: 13000
+    RestlessEnterVolume: 24216200
+    RestlessExitVolume: 24213000
+    FrenzyEnterVolume: 24265600
+    FrenzyExitVolume: 24256000

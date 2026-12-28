@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Stood Well Back and Nobody Had Asked the Tree Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Stood Well Back and Nobody Had Asked the Tree
+  Description: There was a tree and there was a story about it, and it was that nothing would live near it, not for fifteen miles. And there was a doctor on a ship, he had put it in a magazine. And the birds dropped out of the air. And there were only bones. And they sent the bad men up there to fetch the poison, with a leather hood on, and it was one in ten came back. And there were poets then, and they had all got hold of it. It was in everything. There was an opera. And there was the tree. And it was a big tree in a wood, and it had a bird in it. It had ferns on it. It is true that the sap is not very nice, you would not want it on toast. And there was a lizard. And there was a man walking up the path and he had been walking for a week, he had a scarf over his nose, and he had written to his wife. And there were some children coming the other way with a goat. And he had said, get back, get back, it is the tree. And they had looked at it. And it was where they had their swing. And he had come up a step, and he had come up another step. And there was the shade. And he had taken his scarf off, only for a second. And it had smelled of tree. And it had been on its own there for two hundred years with everybody shouting at it from a long way off. Fly in past the hoods, up through the leaves, round the core, and have a go on the swing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dc3397bb74bc3892000109a30b94d36d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 23eeddf5a482a60fbc1f36849b39a0f2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 403a0d24701147652bebff2408181780, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 10160200
+    RestlessExitVolume: 10157000
+    FrenzyEnterVolume: 10208600
+    FrenzyExitVolume: 10199000

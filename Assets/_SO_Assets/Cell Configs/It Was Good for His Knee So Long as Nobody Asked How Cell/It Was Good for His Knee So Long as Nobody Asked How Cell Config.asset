@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Good for His Knee So Long as Nobody Asked How Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Good for His Knee So Long as Nobody Asked How
+  Description: There was a man and he had a bad knee, and he had a nut in his pocket. It was a brown one and it had a light patch on, it was just like the eye of a deer. And his grandad had given it to him. And his grandad had said, you keep that in your trousers and you will never have a bad knee. And he had had it for forty years. And it was as shiny as a piano. And there was a doctor. And the doctor had said, and does it work. And he had said, I have got two knees and I have only got one nut. And there it was. And you must not eat it. It would make you ever so ill. And there was a squirrel and it knew that, and it still had to go and pick one up every time, it could not help it, it was that shiny. And in the autumn there was a case up there and it had split. It had gone in three, it was like a purse, and it was white inside like the lid of a good box. And there was the new one. And nobody had ever looked at it before, it was quite wet. And it was looking at him. And he had got down to it on the good knee. And he had put it in the other pocket. And he had gone home very level. Fly in between the leather, over the white lining, round the shine, and keep it in your trousers.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26e4d89ddf064c3b865375f1e20fe8c2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 49bbf4ba7fad548ffe23c1fd8006a1dc, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 428d94c32e002978e7895b7e8946c2b6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fe359b2f2f658e50668927c752229379, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 31364200
+    RestlessExitVolume: 31361000
+    FrenzyEnterVolume: 31411600
+    FrenzyExitVolume: 31402000

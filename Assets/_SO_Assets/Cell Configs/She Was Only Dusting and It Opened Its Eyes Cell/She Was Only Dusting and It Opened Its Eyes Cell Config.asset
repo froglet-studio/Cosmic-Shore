@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Was Only Dusting and It Opened Its Eyes Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Was Only Dusting and It Opened Its Eyes
+  Description: There was a shelf and there was a thing on it, and it was like a dead spider only bigger. It was all screwed up. And it had been her uncle who had brought it, he had been in the desert, he had brought it back in a sock. And that was before the war. And nobody had liked to throw it out and nobody had liked to touch it, so it was next to the clock. And it had seen three carpets. And there was an aunt and she was doing the flowers, and she had a jug. And she had caught it with her elbow. And there was a bit of water. It was not much, it was an eggcup. And she had said bother. And she had gone for a cloth. And she had come back and it had moved. She had thought, no. And she had looked at the clock. And she had looked at it again and there was a finger up. And there was another finger. It was going ever so slowly and it creaked, and it was green on the inside. And she had sat down on the coal scuttle. And by teatime it was as big as a hat. And it had been holding on to that since before she was born. And she had thought of a number of people, and she had gone round the house then with the jug. Fly in past the fingers, down into the palm, round the core, and let go of it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1b9ac59f561aca0ca6013129f35c286, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0bd8ac0ad1aa0e5c0d809b78e795b6fd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 569b9b5b8709f37f58a24efd7d3b72ba, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 11200
+    FrenzyExit: 10600
+    RestlessEnterVolume: 27835200
+    RestlessExitVolume: 27832000
+    FrenzyEnterVolume: 27884600
+    FrenzyExitVolume: 27875000
