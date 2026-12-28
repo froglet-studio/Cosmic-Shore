@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Somebody Has Got To, Well, We Have Come to It, Four Hundred and Something, Have You Got a Ticket for Nine, It Has Got Round the Corner, It Says Something About Thursday** (2026-12-25), six cells:
+
+- **Somebody Has Got To**: Mind the gap, they say, all day, and somebody has got to. There are six of us. We do four hours on. You sit at the edge with your flask and you look at it, and it looks at you, and trains go over the top with everybody's feet in them.
+- **Well, We Have Come to It**: They said they would cross that bridge when they came to it. This is it. They have all come to it at once, with their bags, and they are standing at this end. It is quite a long way down. Somebody has asked if there is another bridge, that they could come to later.
+- **Four Hundred and Something**: You are inside a guess. It is only a rough one. The walls are about there, and the roof is more or less, and the floor is somewhere between two and five. A lady has written it all down on the back of an envelope, and she has put a little wavy line in front.
+- **Have You Got a Ticket for Nine**: Everybody wants cloud nine. There are eight others. Cloud four is mostly paperwork. Cloud six is all right, it has a nice bit of carpet. There is a rope across at the top of the stairs, and a lady with a clipboard, and behind her you can hear them all laughing.
+- **It Has Got Round the Corner**: The law has got a long arm. It comes out of the police station window and it goes right round the world, over the hills and behind the gasworks, in a blue sleeve with buttons on. The hand is just feeling about behind the bins now. There is a man in there. He has got somebody's bicycle.
+- **It Says Something About Thursday**: The writing is on the wall. It goes all the way round and over the top, in letters as big as a bus. Everybody has seen it. Some of them have leaned a bicycle against it. A man with a sponge is doing the left hand end.
+
 **Do Not Look at It, He Did Say He Would, He Does It on Tuesdays, Oh, I See, Is It a Left Bend, Forty Has Got a Horse in It** (2026-12-25), six cells:
 
 - **Do Not Look at It**: It is a very big pan and it never boils, because there are ninety people round the edge watching it. The water knows. It gets as far as one bubble, and then it sees them all lean in, and it stops. If somebody would just go and put the washing out.

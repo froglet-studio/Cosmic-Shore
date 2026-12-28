@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Somebody Has Got To, Well, We Have Come to It, Four Hundred and Something, Have You Got a Ticket for Nine, It Has Got Round the Corner, It Says Something About Thursday (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Somebody Has Got To, Well, We Have Come to It, Four Hundred and Something, Have You Got a Ticket for Nine, It Has Got Round the Corner, It Says Something About Thursday". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Somebody Has Got To**: Fly along the bottom between the two walls, and say evening to all six.
+2. **Well, We Have Come to It**: Go over it, somebody has got to, and then come back underneath.
+3. **Four Hundred and Something**: Round the sweets as many times as you like, you will get a different number.
+4. **Have You Got a Ticket for Nine**: Up the stairs, one cloud at a time, and duck under the rope.
+5. **It Has Got Round the Corner**: Start at the window and fly along the sleeve, and see what it has got hold of.
+6. **It Says Something About Thursday**: Go round and read it, and start again at the top.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Do Not Look at It, He Did Say He Would, He Does It on Tuesdays, Oh, I See, Is It a Left Bend, Forty Has Got a Horse in It (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Do Not Look at It, He Did Say He Would, He Does It on Tuesdays, Oh, I See, Is It a Left Bend, Forty Has Got a Horse in It". Never run in Unity. Toy Box, Cell Selector.
