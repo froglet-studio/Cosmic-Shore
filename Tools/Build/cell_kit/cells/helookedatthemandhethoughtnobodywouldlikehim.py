@@ -244,7 +244,7 @@ SHOTS = {
     "elephant": eye([-350, -150, -1700], [-120, -420, -600], 44),
     "lion": eye([700, -100, -1550], [330, -430, -560], 42),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Fiddles", "cytoplasm": ("Feather", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Druse", "membrane": "Fiddles", "cytoplasm": ("Feather", "even"), "sky": "Neitherletgo"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

@@ -234,7 +234,7 @@ SHOTS = {
     "counters": eye([100, -250, -1850], [-40, -690, -600], 46),
     "map": eye([1100, 500, -1450], [100, -60, -100], 58),
 }
-PARTS = {"nucleus": "Dice", "membrane": "Knotwork", "cytoplasm": ("Key", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Dice", "membrane": "Knotwork", "cytoplasm": ("Key", "even"), "sky": "Highboard"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

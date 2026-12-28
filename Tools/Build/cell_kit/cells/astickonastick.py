@@ -190,7 +190,7 @@ SHOTS = {
     "wind": eye([330, 160, -1080], [560, 0, 0], 98),
     "low": eye([-900, -460, -560], [40, -80, 0], 108),
 }
-PARTS = {"nucleus": "Lightbulb", "membrane": "Wheat", "cytoplasm": ("Fetch", "even"), "sky": "Barometer"}
+PARTS = {"nucleus": "Helikesit", "membrane": "Wheat", "cytoplasm": ("Fetch", "even"), "sky": "Barometer"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

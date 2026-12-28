@@ -174,7 +174,7 @@ SHOTS = {
     "lodge": {"pos": (at(1.85, -0.15, 740)).tolist(), "target": (C0 * 520).tolist(), "fov": 88},
     "room": {"pos": (C0 * 590 + W.tangent_pair(C0)[1] * 95).tolist(), "target": (C0 * 520 - W.tangent_pair(C0)[1] * 200).tolist(), "fov": 104},
 }
-PARTS = {"nucleus": "Eights", "membrane": "Riverbank", "cytoplasm": ("Shaving", "streams"), "sky": "Stillwater"}
+PARTS = {"nucleus": "Eights", "membrane": "Justthelastbit", "cytoplasm": ("Shaving", "streams"), "sky": "Stillwater"}
 FLORA = [
     {"species": "Lotus", "element": "Time", "count": 7, "cap": 10, "sites": W.WATER, "scale": 0.6},
     {"species": "Cattail", "element": "Charge", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.8},

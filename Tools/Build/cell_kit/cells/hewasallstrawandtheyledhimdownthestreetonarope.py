@@ -237,7 +237,7 @@ SHOTS = {
     "keeper": eye([-550, -350, -1950], [-330, -560, -680], 44),
     "dancers": eye([1300, 250, -1300], [300, -500, 0], 56),
 }
-PARTS = {"nucleus": "Heartbeat", "membrane": "Festmasks", "cytoplasm": ("Grain", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Heartbeat", "membrane": "Festmasks", "cytoplasm": ("Grain", "streams"), "sky": "Likeitnoted"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

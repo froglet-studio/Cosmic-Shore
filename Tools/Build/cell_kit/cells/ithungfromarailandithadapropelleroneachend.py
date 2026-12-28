@@ -242,7 +242,7 @@ SHOTS = {
     "coal": eye([500, -250, -1850], [80, -640, -560], 48),
     "propeller": eye([1550, 300, -1100], [500, 60, 0], 56),
 }
-PARTS = {"nucleus": "Lightship", "membrane": "Icicles", "cytoplasm": ("Drop", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Lightship", "membrane": "Icicles", "cytoplasm": ("Drop", "streams"), "sky": "Longviaduct"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

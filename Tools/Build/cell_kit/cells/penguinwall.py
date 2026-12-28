@@ -17,7 +17,7 @@ SEED = 1709
 NAME = "It Was Six Foot Six, That Wall"
 DESCRIPTION = "There's an aquarium in Tokyo, and there's a wall, it's two metres. And there's a hundred and thirty five penguins. And they've counted them, and there's a hundred and thirty four. And they've counted them again. And there's a man on a boat, he does the harbour, and he's seen a penguin. He's rung up, he's said, have you lost a penguin. And they've gone, no. And then they've gone, what did it look like. It'd got over the wall, and then it'd got over a fence, and it's one year old, it's only that big. It doesn't know how to get its own dinner. It's always come in a bucket. And they've given it a week. And it was eighty two days. It was up and down the bay. It was under the big bridge. It had its picture took. And they got it in the end, in a river, it was having a lie down. And they weighed it. It'd put weight on. They've put a bit more on the wall. It looks at it."
 SUBJECT = "A Humboldt penguin escaping an aquarium over the wall at night in a searchlight, keepers with a net and a fish"
-PARTS = {"nucleus": "Coldfeet", "membrane": "Foam", "cytoplasm": ("Fishbone", "even"), "sky": "Murk"}
+PARTS = {"nucleus": "Lefthandsideup", "membrane": "Foam", "cytoplasm": ("Fishbone", "even"), "sky": "Murk"}
 ORIGIN = {
     "maker": "a living Humboldt penguin, one year old, and a wall",
     "today": "a man on a boat who does the harbour",

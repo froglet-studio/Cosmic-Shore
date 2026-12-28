@@ -236,7 +236,7 @@ SHOTS = {
     "dogs": eye([-900, -300, -1500], [-250, -380, -200], 62),
     "clapping": eye([700, 500, -1300], [0, -50, 200], 80),
 }
-PARTS = {"nucleus": "Heartbeat", "membrane": "Festmasks", "cytoplasm": ("Drop", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Heartbeat", "membrane": "Festmasks", "cytoplasm": ("Drop", "even"), "sky": "Snowmen"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

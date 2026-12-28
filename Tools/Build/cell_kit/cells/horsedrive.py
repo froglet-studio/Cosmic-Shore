@@ -17,7 +17,7 @@ SEED = 2030
 NAME = "It Says Does It Come with an Apple"
 DESCRIPTION = "A horse with its head in the window of a drive-through, and the core's the thing you talk to. She'd only wanted a coffee. They won't serve you if you walk through. It has to be a vehicle. So she's gone home, and she's come back. And there's a van in front and there's a van behind and they've been very good about it. And he's leaned out to say does she want sugar with that. And there's a horse come in. It's had the straws. It's had a look at the menu. It's having the hat."
 SUBJECT = "A horse ordering at a drive-through window."
-PARTS = {"nucleus": "Zoetrope", "membrane": "Cilia", "cytoplasm": ("Star", "even"), "sky": "Vigil"}
+PARTS = {"nucleus": "Zoetrope", "membrane": "Cilia", "cytoplasm": ("Star", "even"), "sky": "Hewasupitatthetime"}
 ORIGIN = {
     "maker": "a living horse in the right lane",
     "today": "a lad in a paper hat",

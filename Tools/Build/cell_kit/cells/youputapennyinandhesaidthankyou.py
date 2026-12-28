@@ -234,7 +234,7 @@ SHOTS = {
     "penny": eye([350, -150, -1850], [0, -640, -690], 42),
     "face": eye([-1100, 500, -1350], [-650, 380, -120], 46),
 }
-PARTS = {"nucleus": "Clocks", "membrane": "Signals", "cytoplasm": ("Pip", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Clocks", "membrane": "Signals", "cytoplasm": ("Pip", "even"), "sky": "Heonlynodded"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

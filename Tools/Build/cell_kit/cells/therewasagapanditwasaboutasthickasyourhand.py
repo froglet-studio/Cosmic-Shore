@@ -232,7 +232,7 @@ SHOTS = {
     "gap": eye([60, 40, -1500], [260, 190, -450], 50),
     "ladder": eye([-900, -200, -1500], [-380, -40, -500], 60),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Tracery", "cytoplasm": ("Grain", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Meander", "membrane": "Tracery", "cytoplasm": ("Grain", "even"), "sky": "Blackboard"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

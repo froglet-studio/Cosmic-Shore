@@ -235,7 +235,7 @@ SHOTS = {
     "bird": eye([-560, 900, -1350], [-60, 640, 0], 58),
     "funeral": eye([300, -260, -1700], [0, -560, -200], 62),
 }
-PARTS = {"nucleus": "MusicBox", "membrane": "Tracery", "cytoplasm": ("Leaf", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "MusicBox", "membrane": "Tracery", "cytoplasm": ("Leaf", "even"), "sky": "Saysitagain"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

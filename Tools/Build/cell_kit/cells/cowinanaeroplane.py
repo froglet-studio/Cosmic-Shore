@@ -161,7 +161,7 @@ SHOTS = {
     "milking": eye([420, -480, -960], [60, -520, -380], 88),
     "under": eye([240, -1130, -200], [-60, -300, -200], 104),
 }
-PARTS = {"nucleus": "Biplanes", "membrane": "Kingofthecity", "cytoplasm": ("Teacup", "even"), "sky": "Sheissittingstill"}
+PARTS = {"nucleus": "Thereisonepieceover", "membrane": "Kingofthecity", "cytoplasm": ("Teacup", "even"), "sky": "Sheissittingstill"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Acacia", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.5},

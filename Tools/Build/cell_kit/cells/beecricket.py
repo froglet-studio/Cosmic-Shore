@@ -17,7 +17,7 @@ SEED = 2087
 NAME = "It Is in the Scorebook As Bees Stopped Play"
 DESCRIPTION = "A swarm of bees going over a cricket match, round the core, which is the ball, and everybody lying on their fronts. It was forty-one for two. And there was a noise, like a lorry a long way off. And the wicket keeper's looked up and got down. He didn't say why. And then they've all got down, one after the other, like that's the game. And the umpire. And it's come across at about head height, the whole lot, there's a queen in the middle and she's not even looking. It went over the bowler. It went over the sight screen. And it was ever so quiet. And somebody's said is that lunch."
 SUBJECT = "A swarm of honey bees stopping a cricket match while the players lie on the ground."
-PARTS = {"nucleus": "Pollen", "membrane": "Cilia", "cytoplasm": ("Grain", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Pollen", "membrane": "Itlikesthetune", "cytoplasm": ("Grain", "even"), "sky": "Horizon"}
 ORIGIN = {
     "maker": "living bees, about nine thousand, moving house",
     "today": "thirteen men lying down",

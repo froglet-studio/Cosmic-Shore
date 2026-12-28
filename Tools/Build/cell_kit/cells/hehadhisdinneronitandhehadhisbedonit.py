@@ -239,7 +239,7 @@ SHOTS = {
     "dinner": eye([-250, -150, -1650], [-500, -200, -250], 54),
     "friends": eye([1000, -500, -1400], [-100, -330, -200], 70),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Pendulums", "cytoplasm": ("Fork", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Meander", "membrane": "Pendulums", "cytoplasm": ("Fork", "even"), "sky": "Onlyresting"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

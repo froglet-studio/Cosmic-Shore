@@ -17,7 +17,7 @@ SEED = 1739
 NAME = "Just a Tidy Up Round the Ears"
 DESCRIPTION = "It's a hairdresser's, on Long Island, and there's a lady on the settee looking at a magazine. And the window's come in. The whole window. And there's a deer. It's come through it like it's a hedge. It's gone over the lady, it's clipped her on the head, and it's landed on the lino. And there's hair on the floor so it's skidding. It's going like that. It's gone past the basins, it's gone past the dryers, and it's had a look at itself in every mirror, and it doesn't like it. And there's a girl holding a pair of scissors, she's not moved. And it's gone all the way to the back, where the towels are, and it's come all the way back again. And out through the same hole. And the lady's sat up. And she's said, how long's the wait."
 SUBJECT = "A deer that leapt through the plate glass window of a hair salon on Long Island, over a customer"
-PARTS = {"nucleus": "Whoturnsthemoff", "membrane": "Veins", "cytoplasm": ("Sherd", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Whoturnsthemoff", "membrane": "Topfloorfront", "cytoplasm": ("Sherd", "even"), "sky": "Hush"}
 ORIGIN = {
     "maker": "a living deer who has gone in the wrong door",
     "today": "two ladies under the dryers",

@@ -479,7 +479,7 @@ SHOTS = {
     "trail": look(at_(-1.5, 60, 250)[0], at_(-0.6, 0, 130)[0], 110, at_(-1.1)[1]),
     "lettuce": look(at_(1.45, 160, 330)[0], at_(2.05, 0, 60)[0], 106, at_(1.7)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Swirl", "cytoplasm": ("Hedgerow", "clumps"), "sky": "Vigil"}
+PARTS = {"nucleus": "Peel", "membrane": "Swirl", "cytoplasm": ("Hedgerow", "shell"), "sky": "Vigil"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

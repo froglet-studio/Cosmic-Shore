@@ -234,7 +234,7 @@ SHOTS = {
     "band": eye([0, -500, -1700], [0, -740, -580], 44),
     "park": eye([500, 700, -1500], [0, -500, 350], 60),
 }
-PARTS = {"nucleus": "Fruitbowl", "membrane": "Kites", "cytoplasm": ("Button", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Fruitbowl", "membrane": "Kites", "cytoplasm": ("Button", "streams"), "sky": "Justthechimneyplease"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

@@ -17,7 +17,7 @@ SEED = 2057
 NAME = "There Was Not a Window There Before"
 DESCRIPTION = "An elephant with its head in at the kitchen window, and its trunk over the core to the bread. It was a wall. It's two in the morning. They'd heard a noise like a lorry, and they've come down, and there's a head. There's a head where the draining board was. And it's got its trunk in the drawer. It's had the rice, bag and all. It's had the salt. And it's very careful, it's moved a glass. And he's holding a saucepan, and she's said, put that down. It comes with the kitchen, she's said. And it's found the bread bin. It knows how they open."
 SUBJECT = "An Asian elephant that broke through a kitchen wall at night looking for bread and rice"
-PARTS = {"nucleus": "Suds", "membrane": "Roots", "cytoplasm": ("Grain", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Suds", "membrane": "Missedabit", "cytoplasm": ("Grain", "even"), "sky": "Moonrise"}
 ORIGIN = {
     "maker": "a living elephant who could smell bread",
     "today": "a couple in their night things",

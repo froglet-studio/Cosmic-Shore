@@ -17,7 +17,7 @@ SEED = 1987
 NAME = "He Was Here Before the Railway and He Will Tell You"
 DESCRIPTION = "A badger looking out of a railway bank, with the core in the hole and a train stopped on the top. The track went down an inch. So a man's come and had a look, and there's a hole. And he's shone a torch in it, and it goes back forty yards. There's bedrooms. And you can't move them, it's the law. So there's no trains till March. It's a bus. And there's people stood at the station with their bags, and they're furious, and they've all been told why, and they've all gone, aah. And the badger's come out at ten past nine and it's looked up. And it's thinking, that's better. You can hear yourself think."
 SUBJECT = "Badgers digging a sett under a railway embankment and closing the line, in the Netherlands and England."
-PARTS = {"nucleus": "Rootball", "membrane": "Fiveminutesmore", "cytoplasm": ("Burr", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Rootball", "membrane": "Fiveminutesmore", "cytoplasm": ("Burr", "even"), "sky": "Nearlygotone"}
 ORIGIN = {
     "maker": "a living badger who's put in for an extension",
     "today": "a man with a torch and a clipboard",
