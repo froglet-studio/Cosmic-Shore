@@ -228,7 +228,7 @@ SHOTS = {
     "quill": eye([980, 420, -1160], [160, 40, 0], 82),
     "flap": eye([-320, 1080, -760], [0, 60, 0], 84),
 }
-PARTS = {"nucleus": "Shears", "membrane": "Galleon", "cytoplasm": ("Quill", "streams"), "sky": "Rushes"}
+PARTS = {"nucleus": "Shears", "membrane": "Firstclasspost", "cytoplasm": ("Quill", "streams"), "sky": "Rushes"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

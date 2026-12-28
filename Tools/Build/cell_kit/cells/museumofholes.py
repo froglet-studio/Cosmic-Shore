@@ -472,7 +472,7 @@ SHOTS = {
     "inside": look(at_(1.5, 0, 140)[0], at_(2.15, 0, 130)[0], 108, at_(1.8)[1]),
     "golf": look(-UP * 700 - S * 520 + F * 200, -UP * 420 - S * 160, 104, -UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Netting", "cytoplasm": ("Dig", "even"), "sky": "Drifters"}
+PARTS = {"nucleus": "Peel", "membrane": "Halfofitsgone", "cytoplasm": ("Dig", "even"), "sky": "Drifters"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -478,7 +478,7 @@ SHOTS = {
     "isle": look(at_(2.25, -110, 190)[0], at_(2.7, 30, 100)[0], 104, at_(2.5)[1]),
     "far": look(-F * 700 + S * 860 + UP * 820, UP * 600, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Script", "cytoplasm": ("Bubbles", "even"), "sky": "Vigil"}
+PARTS = {"nucleus": "Peel", "membrane": "Firstclasspost", "cytoplasm": ("Bubbles", "even"), "sky": "Vigil"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

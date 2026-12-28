@@ -477,7 +477,7 @@ SHOTS = {
     "pond": look(at_(-1.42, 60, 230)[0], at_(-0.74, 0, 60)[0], 106, at_(-1.1)[1]),
     "birds": look(W.unit(UP * 0.42 + S * 0.9) * (R + 220), P(0, 0, 230), 108, W.unit(UP * 0.6 + S * 0.7)),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Blossom", "cytoplasm": ("Birdsong", "layers"), "sky": "River"}
+PARTS = {"nucleus": "Peel", "membrane": "Firstclasspost", "cytoplasm": ("Birdsong", "layers"), "sky": "River"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

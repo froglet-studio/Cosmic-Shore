@@ -1020,6 +1020,16 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Fairsfair | a hippopotamus being weighed against buns | still | heavy things, balances, pairs, pigs |
 | Nobodysaidanything | a sock with a great deal to say, and a crocodile glove who disagrees | still | hands, voices, theatres, gloves |
 | Abitoverdressed | a bear in a deckchair, being fanned by a penguin | still | ice, beaches, bears, summer |
+| Thatoneplease | a lobster in a napkin, choosing somebody from the tank | still | claws, restaurants, tanks, dinners |
+| Dryingweather | a moose with the washing out between his antlers | still | antlers, washing, things hung up |
+| Onlyforaminute | a snowman who came in to warm his hands | still | snow, ice, stoves, anything melting |
+| Hewasinvited | a hedgehog at a party, with one balloon left | still | prickles, balloons, parties |
+| Ithasmymoney | a machine that has kept the money, and somebody most of the way in after it | still | shops, queues, coins, things that stick |
+| Thistimeanet | somebody out of a cannon, and a net some way off | still | jumps, falls, tents, flying |
+| Firstclasspost | a tortoise on wheels with a rocket and a letter | still | letters, slow things, snails, rockets |
+| Halfofitsgone | mice at work on the moon, on overtime | still | the moon, cheese, holes, mines |
+| Youcantseehim | a chameleon on the wallpaper, and the people who chose it | still | leaves, patterns, lizards, hiding |
+| Closeshave | a walrus having a shave, and a penguin with the mirror | still | whiskers, soap, mirrors, cold water |
 | Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
 | Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
 | Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |

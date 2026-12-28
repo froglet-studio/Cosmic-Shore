@@ -498,7 +498,7 @@ SHOTS = {
     "bus": look(at_(1.0, 170, 230)[0], at_(1.42, 20, 80)[0], 106, at_(1.2)[1]),
     "side": look(at_(0.32, -210, 150)[0], at_(-0.06, 0, 110)[0], 106, at_(0.1)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Crazing", "cytoplasm": ("Pinewood", "streams"), "sky": "Beacon"}
+PARTS = {"nucleus": "Peel", "membrane": "Firstclasspost", "cytoplasm": ("Pinewood", "streams"), "sky": "Beacon"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

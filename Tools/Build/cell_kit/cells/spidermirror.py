@@ -17,7 +17,7 @@ SEED = 1823
 NAME = "It Has Been Coming to Work With Him"
 DESCRIPTION = "There's a spider lives in his wing mirror. It's in behind the glass. And every morning he comes out and it's done a web from the mirror to the door, and it's beautiful, it's got the dew on. And he gets in and he sets off. And by the ring road the web's gone and it's got in behind the glass and shut its eyes. And he's doing seventy. And it's thinking, it's blowy. And they get to the car park, and it comes out and has a look, and it does another one. And there's flies there, it's near the bins. And then at half past five they go home. And he's sold the car. And he told the man about the clutch and he told him about the back window. And he said, and there's a spider. And the man said, does it come with it? And he said, I think you come with it, if I'm honest."
 SUBJECT = "a spider living behind the wing mirror of a car with a web to the door"
-PARTS = {"nucleus": "Moire", "membrane": "Veins", "cytoplasm": ("Drop", "even"), "sky": "Vigil"}
+PARTS = {"nucleus": "Moire", "membrane": "Closeshave", "cytoplasm": ("Drop", "even"), "sky": "Vigil"}
 ORIGIN = {
     "maker": "a living spider who has never seen the driver",
     "today": "a man who does the ring road at seventy",

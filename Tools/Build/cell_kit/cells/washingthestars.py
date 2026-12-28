@@ -492,7 +492,7 @@ SHOTS = {
     "wires": look(at_(0.35, 0, 60)[0], at_(-0.35, 0, 245)[0], 108, at_(0)[1]),
     "drying": look(at_(0.12, -60, 170)[0], at_(-0.12, 20, 80)[0], 104, at_(0)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Filings", "cytoplasm": ("Midnight", "clumps"), "sky": "Trench"}
+PARTS = {"nucleus": "Peel", "membrane": "Dryingweather", "cytoplasm": ("Midnight", "clumps"), "sky": "Trench"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

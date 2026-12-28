@@ -483,7 +483,7 @@ SHOTS = {
     "whale": look(at_(1.36, -20, 240)[0], at_(1.74, -170, 110)[0], 104, at_(1.5)[1]),
     "far": look(F * 860 - S * 480 + UP * 250, F * 330, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Rigging", "cytoplasm": ("Tideline", "streams"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Peel", "membrane": "Halfofitsgone", "cytoplasm": ("Tideline", "streams"), "sky": "Afterglow"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

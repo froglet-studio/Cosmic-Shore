@@ -505,7 +505,7 @@ SHOTS = {
     "lake": look(spot3(1.2, 0.3, 270)[0], spot3(0.95, 2.6, 260)[0], 106, UP),
     "back": look(spot3(-0.2, 3.14, 330)[0], spot3(0.5, 3.14, 130)[0], 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Swirl", "cytoplasm": ("Pockets", "clumps"), "sky": "Abyss"}
+PARTS = {"nucleus": "Peel", "membrane": "Closeshave", "cytoplasm": ("Pockets", "clumps"), "sky": "Abyss"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

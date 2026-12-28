@@ -480,7 +480,7 @@ SHOTS = {
     "stamp": look(-F * 260 + UP * 800 + S * 120, UP * 860 + S * 340, 104, UP),
     "edge": look(S * 820 + UP * 640 + F * 60, UP * 640, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Script", "cytoplasm": ("Seafront", "even"), "sky": "Colony"}
+PARTS = {"nucleus": "Peel", "membrane": "Firstclasspost", "cytoplasm": ("Seafront", "even"), "sky": "Colony"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

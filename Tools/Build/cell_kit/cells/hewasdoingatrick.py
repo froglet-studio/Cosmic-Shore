@@ -227,7 +227,7 @@ SHOTS = {
     "coin": eye([300, -520, -1550], [0, -260, 0], 70),
     "pivot": eye([-980, 260, -1450], [-140, -20, 0], 72),
 }
-PARTS = {"nucleus": "Viaducts", "membrane": "Pendulums", "cytoplasm": ("Coin", "even"), "sky": "Longbridge"}
+PARTS = {"nucleus": "Viaducts", "membrane": "Thistimeanet", "cytoplasm": ("Coin", "even"), "sky": "Longbridge"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

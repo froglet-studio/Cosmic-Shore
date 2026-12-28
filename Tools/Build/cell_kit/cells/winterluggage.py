@@ -541,7 +541,7 @@ SHOTS = {
     "belt": look(at_(2.3, 88, 210)[0], at_(2.95, 88, 50)[0], 110, at_(2.3)[1]),
     "queue": look(P(-520, -190, 210), P(-60, 20, 210), 108, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Rails", "cytoplasm": ("Parade", "streams"), "sky": "Horizon"}
+PARTS = {"nucleus": "Peel", "membrane": "Onlyforaminute", "cytoplasm": ("Parade", "streams"), "sky": "Horizon"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
