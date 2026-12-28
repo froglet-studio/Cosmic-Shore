@@ -146,22 +146,28 @@ pilots means one blast in the whole arena at a time.
 
 The card's description now says what a bend does to the rival's blast. Text only, on the card asset.
 
-### 2.2 The AI for The Bends: what can be trained, what blocks it, in order (2026-12-27)
+### 2.2 The AI for The Bends: what it takes to train it, in order (2026-12-28)
 
-The board says step 3 is to do. No AI match of this game has been recorded in the real game.
+The board says step 3 is to do. No AI match of this game has been recorded in the real game, and none has been flown by
+the judge. **The 2026-12-27 version of this list said the headless game does not boot. That no longer holds**: it boots on
+a 16 GB cloud machine (row 3), and Undertow, the same shape of game, is being searched that way. Worked out by reading;
+nothing here was run.
 
 | # | Step | State | Whose |
 |---|---|---|---|
 | 1 | A person flies I2, then I1, I3 and I4, and answers the Fun Cards (steps 1 and 2 come before 3) | open | Yash |
-| 2 | The AI's numbers in an asset a search can set (`BendsSettings.asset`, BENDS.md) | written, NOT compiled | this branch |
-| 3 | The headless game boots again. On 2026-12-27 it took 10.5 GB and had not reached the menu after 8 minutes, so no AI in any game can be trained | **blocks everything below** | Shombith's engine, meeting Garrett's creature and cell catalogues |
-| 4 | A judge for any combat-point game (`charge_judge.py`, `charge_ai_search.py`) | on `claude/funny-mayer-bv1bl5`, compiled, no match flown | Yash's AI session |
-| 5 | One line there once both land: `"Bends": ("Dolphin", G + "BendsSettings.asset")` | waits for 2 and 4 | Yash's AI session |
-| 6 | Baseline on I1-I4, then `charge_ai_search.py run`, `confirm`, `write` with `--game Bends` | waits for 3 and 5 | a session, one machine |
-| 7 | One hand comparison the search cannot make: the drift boost is off for the AI here (`DolphinAIBoostPolicy.disabledInModes` holds 42). Taking Rampage off that list, with more throttle, made its AI faster and raised its volume score 6-15 % | waits for 3 | a session |
+| 2 | The AI's numbers in an asset a search can set (`BendsSettings.asset`, BENDS.md) | written, NOT compiled; the checks need Yash's OK | this branch |
+| 3 | The headless game boots: three .NET memory settings (`PLAYER_HEAP_ENV`, `Tools/Compute/evaluators/regatta_judge.py`) | works in the cloud on `claude/funny-mayer-bv1bl5`; about 10 GB and 150 s to the menu, so one match at a time on 16 GB | Yash's AI session |
+| 4 | A judge for any combat-point game (`charge_judge.py`, `charge_ai_search.py`; `"combat": true` in `RaceJudge.cs`, Shombith's engine) | on the same branch, has flown Undertow; not on `Ys-work` | Yash's AI session |
+| 5 | One line in `charge_judge.py` once 2 and 4 are on one branch: `"Bends": ("Dolphin", G + "BendsSettings.asset")` (today `None`, so its AI has nothing to search) | waits for 2 and 4 | a session |
+| 6 | Baseline on I1-I4, then `charge_ai_search.py run`, `confirm` on fresh seeds, `write`, all with `--game Bends` | waits for 5 | a session on its own 16 GB cloud machine with .NET 10 |
+| 7 | One hand comparison the search cannot make: the drift boost is off for the AI here (`DolphinAIBoostPolicy.disabledInModes` holds 42). Taking Rampage off that list, with more throttle, made its AI faster and raised its volume score 6-15 % | waits for 5 | a session |
 
-Four genes: how often the AI picks a rival, its extra lead, its range, and how much it prefers a silenced rival. A match
-is a race to 3 bends, so each one says little: use more seeds than the eleven other Charge games.
+Four genes: how often the AI picks a rival, its extra lead, its range, and how much it prefers a silenced rival. **Try
+the extra lead first** (`aiInterceptLeadSeconds`, 0.35 s here): in Undertow's search so far, more lead alone took the
+composite from 7.4 to 12.5 (1.2 s) and 18.3 (1.8 s), three seeds, not yet confirmed on fresh ones
+(`claude/ai-train-undertow-1227`, UNDERTOW.md). That is a different hull and weapon, so it says where to look, not what
+to write. A match is a race to 3 bends, so each one says little: use more seeds than the other Charge games.
 
 ## 3. Mass-Space: one game
 
