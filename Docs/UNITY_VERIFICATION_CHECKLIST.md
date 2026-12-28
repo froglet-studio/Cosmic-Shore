@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Have Put a Net Round It, It Has Gone Over Next Door, Lift Your Foot Up, They Have Not Brought It, It Wants Another Five Minutes, It Did Look Like It Went Through (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Have Put a Net Round It, It Has Gone Over Next Door, Lift Your Foot Up, They Have Not Brought It, It Wants Another Five Minutes, It Did Look Like It Went Through". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Have Put a Net Round It**: Up the ropes, over the vicar, and through between a pair before they come down
+2. **It Has Gone Over Next Door**: Follow the ball over the wall and through the greenhouse, and look back at the eye
+3. **Lift Your Foot Up**: Round the milk, under the dog, and between the leaves, and do not touch anything
+4. **They Have Not Brought It**: Round the pile from the bed up to the bear, over the lorries, and tell him it is not on this one
+5. **It Wants Another Five Minutes**: Through the handle, round the lid, and up through the steam with your ears shut
+6. **It Did Look Like It Went Through**: Up the alley over all their heads, over the wall, and round the front
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Closed on the Wednesday, Dave Has Landed on the Wrong One, It Came Away in One Piece, The Chin Is in the Next Village, There Is a Family in the Left One, They Have Got Until Ten Past (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Closed on the Wednesday, Dave Has Landed on the Wrong One, It Came Away in One Piece, The Chin Is in the Next Village, There Is a Family in the Left One, They Have Got Until Ten Past". Never run in Unity. Toy Box, Cell Selector.

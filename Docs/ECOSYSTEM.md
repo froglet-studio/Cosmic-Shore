@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**They Have Put a Net Round It, It Has Gone Over Next Door, Lift Your Foot Up, They Have Not Brought It, It Wants Another Five Minutes, It Did Look Like It Went Through** (2026-12-25), six cells:
+
+- **They Have Put a Net Round It**: It has raised a few eyebrows. They are on ropes. It takes six men to an eyebrow. They have got the vicar one up as far as the clock, and he still has not finished reading it. There is one that will not go. It belongs to a lady in the second row, and she says I have seen worse than that, dear.
+- **It Has Gone Over Next Door**: Keep your eye on the ball, they said. So he has. It went forty yards. It went over the wall and through a greenhouse, and it has all been very interesting. He has seen a swan from underneath. And now it is in the long grass at number nine, and he says I can see a boot.
+- **Lift Your Foot Up**: Time has stood still. It was about twenty to four. The milk is half way into the cup and it is stopping there. There is a dog in the air. And there is a lady with a cloth, she comes round every time it does it. She dusts the dog. She has just turned a man round, so he is facing the right way.
+- **They Have Not Brought It**: They have brought everything but the kitchen sink. It has taken nine lorries. There is a piano, and a stuffed bear, and all the doors. They have got it all up on the hill in a pile. And he has got the sleeves rolled up, and the bowl of dirty cups, and he is looking down the road.
+- **It Wants Another Five Minutes**: There is trouble brewing. It is in the big brown pot. You can hear it. There was a bit of a row about the hedge, and they put that in, and then the money, and what she said at the wedding. She has given it a stir. He says is it ready, and she says no, leave it, it wants to be nice and strong.
+- **It Did Look Like It Went Through**: It is a blind alley. They come up it at a fair old pace, with their cases, and there is a wall. So they stand and have a look at the wall. There are ninety now. There is a man does teas. One of them says well somebody must have come in the other way, and they all look at the wall again.
+
 **It Closed on the Wednesday, Dave Has Landed on the Wrong One, It Came Away in One Piece, The Chin Is in the Next Village, There Is a Family in the Left One, They Have Got Until Ten Past** (2026-12-25), six cells:
 
 - **It Closed on the Wednesday**: The business has folded. It went in half on the Wednesday, and then in half again. He has got it down to about the size of a tea towel. There were three hundred people worked there. They are all standing on the grass. He says it might open up again in the spring, if you give it a shake.
