@@ -46705,3 +46705,40 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **There Were Two Thousand and He Knew Who Had Had Each**: do the drawers read?
 31. **He Had a Gold Collar and It Said His Name**: does the goose read?
 32. **You Are Allowed Wax but You Must Not Use a Hairpin**: does the moustache read?
+
+## 🔴 Thirty-two more small worlds: a marble that rolls uphill to a hen race (2026-12-28, `claude/small-worlds-76`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **They Were Going to Knock It Down and Then They Bolted It**: does the lean read?
+2. **It Is Not on Anybody and So They Did Not Have to Pay**: does the little house read?
+3. **The Lamps Were Corned Beef and He Stayed Behind to Finish**: does the chapel front read?
+4. **It Stopped if You Picked the Bottle Up**: does the train on the table read?
+5. **And Everybody Stood a Little Bit Back**: does the arch read, with its engines?
+6. **It Is Fifty-Eight Letters and the Sign Goes Along the Wall**: do the letters going round read?
+7. **It Was Only as Big as a Marble and You Had to Find It**: does the swing read?
+8. **The Higher the Bun Is the More Luck It Has Got in It**: does the tower read as buns?
+9. **It Took Twenty-Five Years and Then a Man Did It**: do the man and the horse read?
+10. **They Said It Was Hundreds of Years Old and It Was Not**: does the wet cloth on the stick read?
+11. **They Asked It a Lot of Questions and It Ate the Pen**: is it told gently enough?
+12. **The Taps Were Still On It and So Was the Plug**: does the bath read?
+13. **She Went From Side to Side and It Did Not Make a Sound**: does she read, hanging from the bell?
+14. **They Had to Put Their Noses in the Mud to Make Sure**: does the counting read?
+15. **Everybody Wrote Down How Much Tea and One Lady Was Right**: does the kettle read, with a boy looking out?
+16. **There Were Fourteen of Them and Nobody Pushed His Chair**: does the dinner read from below?
+17. **There Was a Fast One and There Was a Slow One and a Post**: does the pavement read as moving?
+18. **Nobody Had Thought of a Tin Opener for Another Fifty Years**: does the sheep in the jar read?
+19. **They Do Not Have to Light It and They Can Not Turn It Off**: does the grill read?
+20. **They All Went Home Early Because Nobody Could Think**: is the heap funny and not nasty?
+21. **She Had Never Been So Happy and He Wrote That Down Too**: does the face read?
+22. **She Had Some Biscuits and a Bottle of Lime Juice**: does the cupboard read?
+23. **It Took Fifty-Four Years and He Got Married on the Way**: does the long road read?
+24. **They Bought the Dog a Steak and It Was a Very Big One**: do the dog and the player read?
+25. **A Man Made It Up and He Was the One Who Sold the Fans**: does the great fan read?
+26. **Before That You Did It With a Rag and Some Soot**: does the brush read?
+27. **It Had Got Wood for Wood Written on the Side**: do the wooden aeroplanes read?
+28. **They Only Went in the Dark and in the Day They Had Birds**: does the ship under the trees read?
+29. **He Did Not Charge if It Was Very Sad**: do the beds and the umbrellas read?
+30. **Four Thousand People Came to Look at Them Get Married**: does the bottle read?
+31. **It Was Only a Joke and They Had All Got Good at It**: does the haggis read, in the air?
+32. **They Are Not Allowed to Fly and Nobody Has Told Them**: do the hens read?
