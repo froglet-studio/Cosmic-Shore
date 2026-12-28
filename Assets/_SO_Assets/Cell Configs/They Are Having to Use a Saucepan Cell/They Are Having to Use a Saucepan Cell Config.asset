@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Having to Use a Saucepan Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Having to Use a Saucepan
+  Description: There was a feller had a shed, and there was a kettle in it, on a nail. And he'd gone off for his fortnight. And he's come back and he's reached up for the kettle, and it's looked at him. There's a robin in it. She's got it all done out with moss, and she's got a bit of his string. And there's five eggs. And he's put his hand down very slow. And he's told his wife there's no tea. And she said, there's a kettle in the kitchen. He said, it's not the same. And he's been going in the shed on tiptoe. He's took his drill next door. And the other one comes in with a worm and he gives him a look. And they've hatched, and there's five mouths, and they're all going, and it sounds like it's boiling. And he was stood there with a tea bag. And they went on a Thursday, one after another, out of the spout. And he's never had it down since. It's on the nail. She's had four lots in it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: abbf4c14c255ec0f28d84508580afc49, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4b0b979bb02629275dad51c22a555aa8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 15500
+    FrenzyExit: 14900
+    RestlessEnterVolume: 34997200
+    RestlessExitVolume: 34994000
+    FrenzyEnterVolume: 35045600
+    FrenzyExitVolume: 35036000

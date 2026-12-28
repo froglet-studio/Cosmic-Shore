@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Paid for the Wax Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Paid for the Wax
+  Description: There's a feller in the desert and he's got a camel, and it's dusty. You can't tell what colour it is. And they've opened a car wash, on the main road, with the brushes. And he's thought, well. And he's gone up to the lad in the hut and he's said, how much for that. And the lad's looked. And he's said, is it a saloon. So it's gone in. And it's stood there. And the thing's come over the top with the water, and it's shut its nose, they can do that. And it's shut its eyes, it's got two lots of eyelashes. And the brushes have started, and they've come up one side of it and they've gone round. And it's gone, oh. It's leaned on it. And it's come out the other end, and it's a different colour. It's about four foot wide. It's gone all fluffy. And he's took hold of the rope, and it's turned round and it's gone back in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 9287623278d220c8ac06aa1eddbf53cb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9bcd851be3fd0a23dfd7761b0bf12a56, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e9f6c6bb6f2e4fe3e4265a3011130c8b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11800
+    RestlessExit: 11600
+    FrenzyEnter: 23500
+    FrenzyExit: 22900
+    RestlessEnterVolume: 101550200
+    RestlessExitVolume: 101547000
+    FrenzyEnterVolume: 101601600
+    FrenzyExitVolume: 101592000
