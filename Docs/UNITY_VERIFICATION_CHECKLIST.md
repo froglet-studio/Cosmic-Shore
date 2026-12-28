@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, It Was a Leaf and Then It Had Another Leaf on the End to She Had a Cup of It Every Day to Annoy the Family (2026-12-27, `claude/forest-cells-185`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{makrutwood,cocodemerwood,sisalwood,tormentilwood,costmarywood,harpywood,duckingstoolwood,musicstandwood,paddlewood,willowtunnelwood,sliderulewood,motherwortwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Was a Leaf and Then It Had Another Leaf on the End: in at the point, over the waist, round the core, and do not stop there.
+- [ ] They Worked Out That There Must Be a Wood on the Sea Bed: in at the split, along the husk, round the core, and do not be sad for it.
+- [ ] It Had Been a Sword Once and Now It Said Welcome: in between the points, along the rope, round the core, and wipe your feet.
+- [ ] It Had Four Where Everybody Else in the Family Had Five: in at the notch, down to the root, round the core, and count them again.
+- [ ] The Sermon Was Three Hours and She Had Got a Leaf for It: in along the benches, over the page, round the core, and have a sniff of that.
+- [ ] It Had a Face Like a Judge and It Had a Sloth in to Tea: in under the wing, past the feet, round the core, and do stay.
+- [ ] She Went In Talking and She Was Talking When She Came Up: in under the beam, over the pond, round the core, and mind the splash.
+- [ ] He Nodded at Everything and She Turned Every Time: in through the lyre, between the pages, round the core, and wait for the nod.
+- [ ] He Had Nine Paddles and He Was Up the Creek Without a Boat: in between the blades, over the creek, round the core, and wait there.
+- [ ] It Was for Infants and the Headmaster Had Gone In First: in at the ribbon, along the sticks, round the core, and say what you are.
+- [ ] They Had Gone to the Moon on It and It Was About Right: in at the window, along the numbers, round the core, and it is about right.
+- [ ] She Had a Cup of It Every Day to Annoy the Family: in between the hands, past the prickles, round the core, and will you have a cup.
+
 ## 🔴 Twelve forests, The Short One Came Over by Itself and It Knew Where He Was to Everybody Looked at the Pig and It Had Not Been the Pig (2026-12-27, `claude/forest-cells-184`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{flailwood,trencherwood,pestlewood,figureheadwood,arboretumwood,cigarboxwood,agrimonywood,saltboxwood,selfhealwood,pennyroyalwood,patchouliwood,bergeniawood}.py`.

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Nine Paddles and He Was Up the Creek Without a Boat Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Nine Paddles and He Was Up the Creek Without a Boat
+  Description: There was a man who made paddles. He made them out of cherry and he made them out of ash, and he sat on a stump with a crooked knife. And they were so thin that you could feel the water think. And he had painted them. He had done one with waves on it, and he had done one with a zigzag, it was for his mother. And he had nine. And he had thought, I will go up the creek. He got them all on his back and he had walked it, it was four days. And he was up there. It was a very nice creek. It went about in a wood. And he had stood there and he had looked at it, and he put them down. And he had gone through what he had got. He did that twice. And he stood them all up in the ground with their blades in the air, so he would know the place. He said, wait there. And off he went. And they had waited. And it was the autumn. And they were not a bit of use, and they were the best looking thing for a hundred miles. And there was a moose had stood and looked. And there was a beaver, he had only come to see the wood. And he went all round with his hands behind him. He had gone back to the zigzag. And there was a canoe came down the creek by itself, it was empty. It was looking for somebody. Fly in between the blades, over the creek, round the core, and wait there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3c74e917fee5a4d884f7cbccd42fe895, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 376ba3319cb54f101324fbb6df954983, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 077ae93521e0eb3b10878ed6253f63ec, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 8200
+    FrenzyExit: 7600
+    RestlessEnterVolume: 24817200
+    RestlessExitVolume: 24814000
+    FrenzyEnterVolume: 24864600
+    FrenzyExitVolume: 24855000

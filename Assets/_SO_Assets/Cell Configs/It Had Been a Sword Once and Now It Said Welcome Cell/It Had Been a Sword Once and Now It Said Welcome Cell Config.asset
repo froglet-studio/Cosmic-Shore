@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Been a Sword Once and Now It Said Welcome Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Been a Sword Once and Now It Said Welcome
+  Description: There was a field of swords. They stood up in rings with the points out, and they were as good as an army. And there was nobody would go in there, not a goat. And there was one, it had a black spike on the end of every one, and it was very proud. It said, let them come. And they had come with a knife on a Tuesday. And they had put it through a machine, it took all the green off. And there was hair in it. It had been all hair inside, it had not told anybody. It was long and it was yellow. And they had hung it out on a line in the sun, and it blew about. And it was a bit embarrassed. And there was some of it was a rope, that went to sea. And there was some of it was a mat. And it was put down on the ground outside a door. It had a word on it. It could not read what it was, it was upside down from there. And it thought it was the name of a battle. And it lay there with all its points up. And there was a man had come home in the rain, and he had stood on it. He stood on it for a good while going left and right. He had shut his eyes. He said, that is better. And it had thought about that. And it had put its points down a bit. Fly in between the points, along the rope, round the core, and wipe your feet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1b9ac59f561aca0ca6013129f35c286, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 33510155ff2ebb8ac5e189588cc6e407, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d0ce4380399d92b189011e035e0a35e7, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 42835791fdd7c162b90fc0a13fbc2aab, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: faaf8342a6c4789d8413ad845b955077, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 39193200
+    RestlessExitVolume: 39190000
+    FrenzyEnterVolume: 39240600
+    FrenzyExitVolume: 39231000
