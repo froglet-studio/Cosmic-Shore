@@ -32173,6 +32173,90 @@ MonoBehaviour:
     - shelf: MostlyBillFlora
       config: MostlyBill Flora Time
       id: 2ad747bcc66a78908edd53fffb01a3df
+  - Name: SixLegsFourIdeas
+    configs:
+    - shelf: SixLegsFourIdeasFlora
+      config: SixLegsFourIdeas Flora Charge
+      id: bf0dcd92ccc14a04cbb4a83fb7995c91
+    - shelf: SixLegsFourIdeasFlora
+      config: SixLegsFourIdeas Flora Mass
+      id: ef74ec136b24ff2087da3a1086e08eac
+    - shelf: SixLegsFourIdeasFlora
+      config: SixLegsFourIdeas Flora Space
+      id: 198bf31861d14bfecf8e249e41268009
+    - shelf: SixLegsFourIdeasFlora
+      config: SixLegsFourIdeas Flora Time
+      id: c8e399e95690caef05a43a07154ba64e
+  - Name: AllTheBetter
+    configs:
+    - shelf: AllTheBetterFlora
+      config: AllTheBetter Flora Charge
+      id: 26e2bea8a70ba091a99b9a2510209134
+    - shelf: AllTheBetterFlora
+      config: AllTheBetter Flora Mass
+      id: f9862e96c6167a64c94972263ba99288
+    - shelf: AllTheBetterFlora
+      config: AllTheBetter Flora Space
+      id: 3b59d8bac603051d5d4d912c3c87b6cd
+    - shelf: AllTheBetterFlora
+      config: AllTheBetter Flora Time
+      id: 9ee567c3bc49015fe1d4022e7dce7b81
+  - Name: LivingJars
+    configs:
+    - shelf: LivingJarsFlora
+      config: LivingJars Flora Charge
+      id: 94224d97b130f747010349c71ce89f9d
+    - shelf: LivingJarsFlora
+      config: LivingJars Flora Mass
+      id: 7094e48cc3157be744f9d2a24f6e6c17
+    - shelf: LivingJarsFlora
+      config: LivingJars Flora Space
+      id: b235d1c2adb31844d825dd3b0b8925dd
+    - shelf: LivingJarsFlora
+      config: LivingJars Flora Time
+      id: a13ef42ac31839c4ba3a705c2c539071
+  - Name: SmallWolf
+    configs:
+    - shelf: SmallWolfFlora
+      config: SmallWolf Flora Charge
+      id: 7b888cb197679f734639a9673a6746bb
+    - shelf: SmallWolfFlora
+      config: SmallWolf Flora Mass
+      id: 63d634e143a88f62027ef4a39c2fbee0
+    - shelf: SmallWolfFlora
+      config: SmallWolf Flora Space
+      id: bad0dd9c345604f6b6aab463ea2f217c
+    - shelf: SmallWolfFlora
+      config: SmallWolf Flora Time
+      id: 0cbd22b5f0a81e8b83b7dfd60ba8bc4f
+  - Name: ThreeFromAbove
+    configs:
+    - shelf: ThreeFromAboveFlora
+      config: ThreeFromAbove Flora Charge
+      id: d6a48dfbc5836535f0aa019acffd1fe3
+    - shelf: ThreeFromAboveFlora
+      config: ThreeFromAbove Flora Mass
+      id: 717e73fa63de9e527e10539b375dffc3
+    - shelf: ThreeFromAboveFlora
+      config: ThreeFromAbove Flora Space
+      id: 1ae8d4fb4cb8e828632c9f06cc9500a7
+    - shelf: ThreeFromAboveFlora
+      config: ThreeFromAbove Flora Time
+      id: d23b4e4b003bef80f93c2017b9e3b4c7
+  - Name: SaidWithFeeling
+    configs:
+    - shelf: SaidWithFeelingFlora
+      config: SaidWithFeeling Flora Charge
+      id: cc14255164ca3ac4f8e5a5749db53fd2
+    - shelf: SaidWithFeelingFlora
+      config: SaidWithFeeling Flora Mass
+      id: 1bf42d5e0ca22292d04c4f2541856242
+    - shelf: SaidWithFeelingFlora
+      config: SaidWithFeeling Flora Space
+      id: 5bfab38dd5353ddbd8b391ebc022ee86
+    - shelf: SaidWithFeelingFlora
+      config: SaidWithFeeling Flora Time
+      id: de8e444a84913339f7d9294cb9271770
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -36828,6 +36912,18 @@ MonoBehaviour:
     Description: "Yawning took planning. Each element is its own plant."
   - Species: MostlyBill
     Description: "It looks heavy. It is packing foam. Each element is its own plant."
+  - Species: SixLegsFourIdeas
+    Description: "Same parts in the box, four ways to put them together. Each element is its own plant."
+  - Species: AllTheBetter
+    Description: "Say something quietly. You have been heard four times. Each element is its own plant."
+  - Species: LivingJars
+    Description: "The pantry is on shift until spring. Each element is its own plant."
+  - Species: SmallWolf
+    Description: "Four inches of wolf. The scorpion laughed at first. Each element is its own plant."
+  - Species: ThreeFromAbove
+    Description: "One brought a hammer, one drinks soup, one has a reputation. Each element is its own plant."
+  - Species: SaidWithFeeling
+    Description: "One shoots, one curls, one smells, one sticks. Nobody asked them to talk. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
