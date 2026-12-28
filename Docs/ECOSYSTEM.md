@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**He Has Got Them Over His Ears, The Nooks Are Very Expensive Now, It Has Only Got the Two, It Has Got a Postman in the Sleeve, It Is Mostly Cooks Now, They Have Got It in the Nest** (2026-12-25), six cells:
+
+- **He Has Got Them Over His Ears**: He was told to pull his socks up. He has. They are very good socks. He has got them up over his knees and past his belt and he has got them over his ears, and there is a bit left. He is looking out of the top. He says is that better. And she says, well, it is a start.
+- **The Nooks Are Very Expensive Now**: They have looked in every nook and cranny. It is a big wall and it is all nooks. There is a light on in most of them. There is a man in a nook who has had it done out. The crannies are round the back. They are smaller, she says, but you do get the evening sun.
+- **It Has Only Got the Two**: He is on the horns of a dilemma. He has been up there since Tuesday. He has got one leg over each. It is a big animal, and it has got a kind face, and it would like to go in for its tea, but it does not want to rush him. It says would it help if I went round again.
+- **It Has Got a Postman in the Sleeve**: You have got to cut your coat according to your cloth. He had four acres. It was in the sale. So it is a big coat. It is on the hill, it is done up, he is in there somewhere. There is a bus goes in at the pocket. There is a postman in the left sleeve, and he can see a light.
+- **It Is Mostly Cooks Now**: There are too many cooks. There were two and they got on. Now there are three hundred, all the way up the side on ladders, and every one of them has put a bit of salt in. It is a very big pan. The broth has got out. It is sat on the step with its coat on, and it says I will come back when they have finished.
+- **They Have Got It in the Nest**: He was going to get two birds with one stone. Well, they have got the stone. They have got it up there and they are sat on it. They are taking turns. He is stood underneath with his hand still out. And one of them says I think I felt it move, and they have both gone very quiet.
+
 **It Did Have Forty, It Was Something Somebody Said, It Was a Very Good Speech Otherwise, He Has Got Eleven Miles of It, He Has Done the Other Four Thousand, He Will See You in a Minute** (2026-12-25), six cells:
 
 - **It Did Have Forty**: It is on its last legs. It had forty when they bought it. It is a sideboard. They are behind it in a row down the hill, all the others, stood where it left them. It has got three to go, and it is taking its time, it wants to get to the corner, it has heard there is a nice view.

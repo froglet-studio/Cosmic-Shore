@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 He Has Got Them Over His Ears, The Nooks Are Very Expensive Now, It Has Only Got the Two, It Has Got a Postman in the Sleeve, It Is Mostly Cooks Now, They Have Got It in the Nest (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "He Has Got Them Over His Ears, The Nooks Are Very Expensive Now, It Has Only Got the Two, It Has Got a Postman in the Sleeve, It Is Mostly Cooks Now, They Have Got It in the Nest". Never run in Unity. Toy Box, Cell Selector.
+
+1. **He Has Got Them Over His Ears**: Up the left sock from the toe, over the belt, and look him in the eye at the top
+2. **The Nooks Are Very Expensive Now**: Right round the front past everybody's front room, and then round the back while the sun is on it
+3. **It Has Only Got the Two**: Up one horn, over his hat, and down the other one, and then do it again the other way
+4. **It Has Got a Postman in the Sleeve**: In at one cuff past the postman, across behind the buttons, and out at the other one
+5. **It Is Mostly Cooks Now**: Round the inside of the pan between the ladders, under the spoons, and stop by the step to say hello to the broth
+6. **They Have Got It in the Nest**: Up the trunk from his hand, twice round the nest quietly, and look at the stone from above
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Did Have Forty, It Was Something Somebody Said, It Was a Very Good Speech Otherwise, He Has Got Eleven Miles of It, He Has Done the Other Four Thousand, He Will See You in a Minute (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Did Have Forty, It Was Something Somebody Said, It Was a Very Good Speech Otherwise, He Has Got Eleven Miles of It, He Has Done the Other Four Thousand, He Will See You in a Minute". Never run in Unity. Toy Box, Cell Selector.
