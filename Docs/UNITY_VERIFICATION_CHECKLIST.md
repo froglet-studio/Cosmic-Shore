@@ -5293,6 +5293,21 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 They Have Tried the Whistle and It Rather Liked It, It Has Done the Tail and It Needs a Sit Down, It Has Said Hello Twice and It Only Nods, It Was Best in Show Until About Half Past Nine, The Cello Has Gone Home on the Bus by Itself, There Is No Water in the Hall and That Is Why, She Is Only Going to Lean on It, It Can Read the Menu from There, It Has Had a Hundred Litres and It Is Still Thinking (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **They Have Tried the Whistle and It Rather Liked It**: does it read as a bull, and do you see the train?
+2. **It Has Done the Tail and It Needs a Sit Down**: does it read as a chameleon, and do you see the tartan on its tail?
+3. **It Has Said Hello Twice and It Only Nods**: do you see that one's a horse and the other's a rocking horse?
+4. **It Was Best in Show Until About Half Past Nine**: does it read as a rabbit, and do you see that it's in a cabbage?
+5. **The Cello Has Gone Home on the Bus by Itself**: does it read as a cat, and do you see the shape of the case?
+6. **There Is No Water in the Hall and That Is Why**: does it read as a beaver, and do you see that the dam's shoes?
+7. **She Is Only Going to Lean on It**: does it read as an elephant, and do you see the pumpkin under her foot?
+8. **It Can Read the Menu from There**: does it read as a lobster, and do you see the bands on its claws?
+9. **It Has Had a Hundred Litres and It Is Still Thinking**: does it read as a camel, and do you see the hose and the pump?
+10. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Has Had a Long Night as Well and It Would Like a Fork, They Have Told Him It Is Bigger Than It Looked in the Wood, There Is Half a Tree in There and Somebody Who Lives in It, It Is Dry and It Is Dark and There Is Only the One Way In, It Has Not Made a Noise So They Have Got Nothing to Go On, It Is Whatever Time It Says It Is and It Says Ten Past, Nothing Is Wrong with It and It Gets a Lift Every Day, She Is Not in the Band but She Has Got the Only Roof (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

@@ -19560,6 +19560,20 @@ And eight more, from a fox with a bag of chips to a cow on a bandstand:
 
 They ask for a street at night, a yard in the snow, a plain with one tree, a back door with boots by it, a reading room, a front room with a mantelpiece, a lane with a hedge, and a park in the rain.
 
+And nine more, from a bull on a railway line to a camel at a petrol station:
+
+- **They Have Tried the Whistle and It Rather Liked It**: a bull stood over a railway line with a train waiting, and the core's under it.
+- **It Has Done the Tail and It Needs a Sit Down**: a chameleon walking over a tartan blanket trying to match it, and the core's the middle square.
+- **It Has Said Hello Twice and It Only Nods**: a horse come in at the nursery window to a rocking horse, and the core's between them.
+- **It Was Best in Show Until About Half Past Nine**: a rabbit sat up in the prize cabbage on the morning of the show, and the core's the heart of it.
+- **The Cello Has Gone Home on the Bus by Itself**: a cat asleep in the bottom of a cello case, curled round the core.
+- **There Is No Water in the Hall and That Is Why**: a beaver that's dammed somebody's front hall with shoes, and the core's behind the dam.
+- **She Is Only Going to Lean on It**: an elephant with one foot up on a giant pumpkin, and the core's the middle of the pumpkin.
+- **It Can Read the Menu from There**: a lobster in a restaurant tank with rubber bands on its claws, and the core's the bubbles.
+- **It Has Had a Hundred Litres and It Is Still Thinking**: a camel at a petrol station having the water, and the core's the dial on the pump.
+
+They ask for a line across a farm, a picnic blanket, a nursery, a tent at a vegetable show, a room with a case left open on the floor, a front hall, a zoo, a restaurant with a tank in it, and a petrol station on the edge of a desert.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
