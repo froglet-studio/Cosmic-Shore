@@ -5562,6 +5562,23 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 HumpOrTwo, BeeOrWasp, TwoElephants, FishOrNot, ShellOrShell, HareOrRabbit, DragonOrDamsel, EightOrTen, HundredOrThousand, OneLeafOrTwo, EarsOrNone, TailOrNone (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **HumpOrTwo**: does the lower camel's head stand clear of the sand above it?
+2. **BeeOrWasp**: are the wasp's wings wings, or two more legs?
+3. **TwoElephants**: does the lower one read as another kind, or as a calf?
+4. **FishOrNot**: is the dolphin's breath a breath, or a small palm?
+5. **ShellOrShell**: is the string of diamonds bubbles from the turtle?
+6. **HareOrRabbit**: can you make out three young in the burrow?
+7. **DragonOrDamsel**: do the bent reed leaves look like legs?
+8. **EightOrTen**: do the octopus's eyes show?
+9. **HundredOrThousand**: the millipede's legs in Mass.
+10. **OneLeafOrTwo**: can you count five petals on the right?
+11. **EarsOrNone**: does the sea lion's ear show?
+12. **TailOrNone**: does the lower one read as a chimpanzee?
+
 ## 🔴 FourGrains, FourTeeth, FourWebs, KangarooAges, PenguinAges, MossAges, FourGalaxies, FourVolcanoes, BeeAges (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

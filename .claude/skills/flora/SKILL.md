@@ -1053,6 +1053,10 @@ Each of these was wrong in the first picture and right after the change named.
 * **Stand small plants on a strip of ground.** Moss shoots with loose rootlets were pine cones, bagworms and jellyfish to a judge; on a low cushion of earth both named the moss at once.
 * **One thing touching the next makes one thing of two.** A fang's drop that hung just over an elephant's tooth was a horn dripping on a brush; clear sky between them gave both back.
 * **Two empty rooms are welcome.** A comb with every cell full is a pattern; with two left open it is a home, and a way through.
+* **Two that people mix up, side by side, are the surest chart of all.** Twelve pairs were drawn and two judges named eleven at once: one of each pair explains the other. Draw the one difference big: the waist, the hump, the brow in two bumps.
+* **A bar along a rump that stands off the body is a tail.** An ape drawn so was a baboon to one judge; carry the tiles right up to the bar (a smaller step, a smaller margin). Sitting still with no tail it was a macaque even then: hang an ape by its long arms, face on, and it is named at once. Draw an animal doing what only it does.
+* **Give arms that lie over one another each its own share of the width.** Eight octopus arms set round a circle showed as four.
+* **Look for the file before you name one.** `likeness_figures.py` was already taken; `ls Tools/Build/<name>_figures.py` first.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

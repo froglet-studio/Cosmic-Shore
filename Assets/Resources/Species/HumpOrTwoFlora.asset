@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: HumpOrTwoFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 7aa9305afb29aae131a4d566c4943ecc, type: 2}
+  - {fileID: 11400000, guid: ab7115d3e94719405e7267d26ea941b1, type: 2}
+  - {fileID: 11400000, guid: cc7f66eb21645a8d58f34c90b242ccaa, type: 2}
+  - {fileID: 11400000, guid: d61c7e1048d46a5b618d498224dd14d0, type: 2}
