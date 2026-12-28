@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 We Said the Post Office, Somebody Has Got to Point at Something, It Has Left Its Key, It Is Across Two Bays, Half Past Four Until Six, You Can See All the Stitching (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "We Said the Post Office, Somebody Has Got to Point at Something, It Has Left Its Key, It Is Across Two Bays, Half Past Four Until Six, You Can See All the Stitching". Never run in Unity. Toy Box, Cell Selector.
+
+1. **We Said the Post Office**: Up on to the high one, off the end, and hope that the low one is there
+2. **Somebody Has Got to Point at Something**: Once round the pool at the end where everybody is, and then to the man with the flag
+3. **It Has Left Its Key**: In at the letterbox if you fit, and out with the tide underneath
+4. **It Is Across Two Bays**: Under its bonnet, past the man with the machine, and round the lady who cannot get out
+5. **Half Past Four Until Six**: Behind the coat and down through the drips, then across to the bowl
+6. **You Can See All the Stitching**: Along a seam from the bottom to the top, through the threads, to the label
+7. Frame rate in each with the plants grown.
+
 ## 🔴 I Never Asked for Salt, It Is Two Pounds a Go, They Want It in Writing, It Is Mostly From March, It Will Be Back by Tea, It Has Got All Its Arms In (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "I Never Asked for Salt, It Is Two Pounds a Go, They Want It in Writing, It Is Mostly From March, It Will Be Back by Tea, It Has Got All Its Arms In". Never run in Unity. Toy Box, Cell Selector.
