@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, She Is Looking Straight at It and She Would Like Her Lunch to You Must Not Let It Burn and You Must Not Let It Go Out (2026-12-27, `claude/forest-cells-172`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{pepperedmothwood,hobbyhorsewood,hatstandwood,clotheshorsewood,lazysusanwood,cocktailumbrellawood,treenailwood,rollingpinwood,lerpwood,driptipwood,carnaubawood,tarkilnwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] She Is Looking Straight at It and She Would Like Her Lunch: in between the wings, over the pepper, round the core, and out by a feeler.
+- [ ] You Have to Do the Legs Yourself and It Is Very Fast: in under the bridle, round the eye, out along the mane, and do the noise.
+- [ ] Everybody Has Gone Home and There Is One Coat Left on It: in under the hats, between the coats, round the core, and remember your scarf.
+- [ ] It Is Not a Horse but It Will Stand There All Night: in between the sleeves, round the fire, and out dry.
+- [ ] It Has Gone Past Him Four Times and He Was Brought Up Well: in low over the dishes, round with them, past the core, and take one.
+- [ ] It Is Very Small and It Has Never Once Been Rained On: in under the rim, round the core, up between the ribs, and out by the cherry.
+- [ ] There Is Not a Nail in It and It Is Better for a Wetting: in at the stem, between the ribs, round the core in the hold, and out over the stern.
+- [ ] It Was Only for a Small Pie but He Was Thinking of Her: in along the pastry, through a star, round the core, and look out for the pin.
+- [ ] It Is Very Well Made and It Is Made Out of Sugar: in under the flap, along the ribs, round the core, and lick your wing.
+- [ ] It Has Been Going to Fall for Some Time and He Is Ready: in down the vein, off the point, round the core in the drop, and let go.
+- [ ] He Had Got It So Shiny That It Was Tomorrow in There: in along a fold, down to the middle, round the core, and off the end like a drop.
+- [ ] You Must Not Let It Burn and You Must Not Let It Go Out: in between the logs, along to the middle, round the glow, and out by the spout.
+
 ## 🔴 Twelve forests, He Had Not Made One for Seventy Years and It Still Went to There Is a Rope on the Bottom of the Sea and It Is Talking (2026-12-27, `claude/forest-cells-171`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{whistlewood,lotusrootwood,annattowood,dillwood,toothpickwood,veneerwood,espartowood,marquetrywood,woodwoolwood,combwood,lacquerwood,guttaperchawood}.py`.
