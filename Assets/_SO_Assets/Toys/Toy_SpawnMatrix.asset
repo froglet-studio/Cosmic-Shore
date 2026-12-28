@@ -26293,6 +26293,48 @@ MonoBehaviour:
     - shelf: FingerDownFlora
       config: FingerDown Flora Time
       id: 0e3749f11553f6166127885f29cce5c2
+  - Name: RingOfBreath
+    configs:
+    - shelf: RingOfBreathFlora
+      config: RingOfBreath Flora Charge
+      id: 06956026ee8fd3706848386970433657
+    - shelf: RingOfBreathFlora
+      config: RingOfBreath Flora Mass
+      id: 805add4db78f103e167ebd8777f51cf3
+    - shelf: RingOfBreathFlora
+      config: RingOfBreath Flora Space
+      id: bc8894688048fbd8cadaeffebf3adf0c
+    - shelf: RingOfBreathFlora
+      config: RingOfBreath Flora Time
+      id: 31db14ce478c378968cd46be9b5bc0aa
+  - Name: AgainstTheStairs
+    configs:
+    - shelf: AgainstTheStairsFlora
+      config: AgainstTheStairs Flora Charge
+      id: 0f1322028eb705ade78dce190e145196
+    - shelf: AgainstTheStairsFlora
+      config: AgainstTheStairs Flora Mass
+      id: 4ce86a2ae76159e1be23ac3c63358e34
+    - shelf: AgainstTheStairsFlora
+      config: AgainstTheStairs Flora Space
+      id: b4ddfb8182707218fdbc55130d87cf64
+    - shelf: AgainstTheStairsFlora
+      config: AgainstTheStairs Flora Time
+      id: 6995f87f9ced8e07a83f707d5adad93b
+  - Name: PatientHole
+    configs:
+    - shelf: PatientHoleFlora
+      config: PatientHole Flora Charge
+      id: 9e852b5b16834acc141b9d0d9acc88b1
+    - shelf: PatientHoleFlora
+      config: PatientHole Flora Mass
+      id: 3a3c0f614c228a48e9656ac108eeb5db
+    - shelf: PatientHoleFlora
+      config: PatientHole Flora Space
+      id: a69945ef707a4d16b2766a72c8965eec
+    - shelf: PatientHoleFlora
+      config: PatientHole Flora Time
+      id: 3fb2ef3fb853e916ad7a9cf52a4b907b
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -30108,6 +30150,12 @@ MonoBehaviour:
     Description: "It stayed one second and they named the place after it. Each element is its own plant."
   - Species: FingerDown
     Description: "The sky puts one finger on the map. Each element is its own plant."
+  - Species: RingOfBreath
+    Description: "They built a net out of nothing but breathing out. Each element is its own plant."
+  - Species: AgainstTheStairs
+    Description: "It is going home, and home is up. Each element is its own plant."
+  - Species: PatientHole
+    Description: "It dug a hole and let the world do the rest. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
