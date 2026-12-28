@@ -17,7 +17,7 @@ SEED = 1780
 NAME = "It Is Better if You Do Not Look Down"
 DESCRIPTION = "There's a national park in America and there's mountain goats in it that shouldn't be. Somebody brought them for a present. And they've got the taste for salt, there's none up there, so they follow people. They want your socks. They want the handle of your stick. They've been stood outside of the toilet. So they've got to go and live at some other mountains where it's allowed. And they've sent a helicopter. There's a man gets down, he's called a mugger, that's his job, and he puts a scarf on its eyes and a bit of hosepipe on its horns, and it goes in a bag with its feet out. And up it goes. And it's gone all quiet. It's a goat. It's never once been anywhere it couldn't stand on. It's got its feet going, a bit, just in case. And there's another mountain coming. It'll be fine. There's a lick there, it's been put out specially."
 SUBJECT = "a blindfolded mountain goat carried in a sling under a helicopter to new mountains"
-PARTS = {"nucleus": "Notthroughthedoor", "membrane": "Cilia", "cytoplasm": ("Pappus", "even"), "sky": "Hedoeswave"}
+PARTS = {"nucleus": "Notthroughthedoor", "membrane": "Hehasgotthebottom", "cytoplasm": ("Pappus", "even"), "sky": "Hedoeswave"}
 ORIGIN = {
     "maker": "a living mountain goat with a scarf on",
     "today": "a man whose job is called mugger",

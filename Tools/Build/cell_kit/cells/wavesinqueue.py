@@ -462,7 +462,7 @@ SHOTS = {
     "booked": look(at_(-1.55, -140, 220)[0], at_(-2.2, 0, 130)[0], 106, at_(-1.9)[1]),
     "man": look(at_(1.05, 40, 230)[0], at_(0.45, -80, 190)[0], 106, at_(0.8)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ripples", "cytoplasm": ("Seafront", "streams"), "sky": "Leadlight"}
+PARTS = {"nucleus": "Peel", "membrane": "Thisoneisoverdue", "cytoplasm": ("Seafront", "streams"), "sky": "Leadlight"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

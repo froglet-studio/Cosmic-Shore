@@ -487,7 +487,7 @@ SHOTS = {
     "towns": look(W.unit(S * 0.5 + UP * 0.7 + F * 0.5) * 790, S * 560 + UP * 60, 104, UP),
     "barge": look(loop(0.0) + UP * 130 + F * 170 + S * 90, loop(0.0) + UP * 40, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Knitting", "cytoplasm": ("Pond", "streams"), "sky": "Twilight"}
+PARTS = {"nucleus": "Peel", "membrane": "Hehasgotthebottom", "cytoplasm": ("Pond", "streams"), "sky": "Twilight"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

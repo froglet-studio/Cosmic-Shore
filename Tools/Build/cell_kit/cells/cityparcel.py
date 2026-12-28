@@ -521,7 +521,7 @@ SHOTS = {
     "out": look(P(-150, 10, 230), P(300, 0, 130), 112, UP),
     "back": look(P(-700, -300, 330), P(0, 60, 230), 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Script", "cytoplasm": ("Parade", "layers"), "sky": "Fifteenlove"}
+PARTS = {"nucleus": "Peel", "membrane": "Signforhim", "cytoplasm": ("Parade", "layers"), "sky": "Fifteenlove"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

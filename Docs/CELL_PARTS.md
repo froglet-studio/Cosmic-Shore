@@ -1098,6 +1098,16 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Shutitquickly | a wardrobe that has been opened, and who was in it | still | coats, doors, cupboards, bears |
 | Makeawish | a tortoise on a birthday cake with a hundred and fifty candles | still | birthdays, cake, candles, great age |
 | Itwasbyatree | a squirrel with a map on which it is by a tree | still | squirrels, nuts, digging, maps, lost things |
+| Signforhim | a stork with an elephant to deliver | still | post, parcels, babies, rooftops |
+| Itisallintheneck | a crane at the top of a crane, with an egg on the hook | still | building, bridges, lifting, hooks |
+| Thisoneisoverdue | an orangutan putting the library back | still | books, quiet, letters, long arms |
+| Heneedstogo | a stack of five bunks, and the one at the top wide awake | still | beds, night, sleep, snoring |
+| Thereismoreofhim | a cat being picked up, and still on the floor | still | cats, long things, tails |
+| Itisthatway | a weathercock who does not agree with the wind | still | wind, steeples, weather, directions |
+| Oneofyoumustgetout | a lift with a hippopotamus, a bear, a goose, a penguin and a lady in it | still | lifts, queues, crowds, heavy things |
+| Hehasgotthebottom | the rope trick, and a goat with the end of the rope | still | ropes, goats, tricks, knots |
+| Whatkeptyou | a mountain with a goat already at the top of it, knitting | still | mountains, cliffs, climbs, goats |
+| Itisallhers | a magpie's nest, with a bicycle in it | still | nests, treasure, spoons, lost things |
 | Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
 | Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
 | Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |

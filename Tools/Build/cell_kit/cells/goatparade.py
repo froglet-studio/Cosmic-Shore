@@ -17,7 +17,7 @@ SEED = 1669
 NAME = "He Has Been Reduced to the Ranks"
 DESCRIPTION = "He's on the strength. He's got a number, he's got a rank, he's got a man to do his hooves. He gets two cigarettes a day, he eats them. And it's the Queen's birthday, it's Cyprus, it's ninety in the shade. There's all the ambassadors sat there. And he's out in front. He's got the green coat on with the badge, he's got gold on his horns, he's been told. And the band's struck up, and off they go, left, right, left, right, and he's looked round. And he's gone right. He's gone in and out of the drummers. He's got his head down, there's a drummer, he's got a leopard skin on, and he can see him coming. Well. There was an inquiry. Lack of decorum, they put, and disobeying a direct order, and he was a fusilier for three months. The other fusiliers didn't have to stand up for him any more. And then it was the next one, and he never put a foot wrong, and he got it back. He had his picture took. He ate it."
 SUBJECT = "William Windsor, Royal Welsh regimental goat, demoted from lance corporal, Queen's birthday parade"
-PARTS = {"nucleus": "Notanotherstep", "membrane": "Fronds", "cytoplasm": ("Star", "even"), "sky": "Nothingbutcoppers"}
+PARTS = {"nucleus": "Notanotherstep", "membrane": "Hehasgotthebottom", "cytoplasm": ("Star", "even"), "sky": "Nothingbutcoppers"}
 ORIGIN = {
     "maker": "a living white goat, and the regulations",
     "today": "a man who does his hooves",
