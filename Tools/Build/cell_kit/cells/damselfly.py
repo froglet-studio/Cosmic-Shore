@@ -17,7 +17,7 @@ SEED = 1349
 NAME = "It Only Looks Like a Heart to Us"
 DESCRIPTION = "He holds her by the back of the neck, with the end of his tail, which has a special pair of tongs on it for that. Then she curls the end of hers all the way round to the front of him. There isn't any other way of doing it, for a damselfly. It takes about twenty minutes, and they can fly like that if they've got to, with eight wings going, not very well. It isn't a present for anybody. They don't know what shape they are. A person came along the river who had been having a bad week, and looked, and went and sat down on the bank for a bit, and then went home and rang somebody up."
 SUBJECT = "Two banded demoiselle damselflies mating in the wheel position, which makes the shape of a heart."
-PARTS = {"nucleus": "Holdmyscarf", "membrane": "Nearlyhadit", "cytoplasm": ("Reedbed", "streams"), "sky": "Neitherletgo"}
+PARTS = {"nucleus": "Shehasawarmheart", "membrane": "Nearlyhadit", "cytoplasm": ("Reedbed", "streams"), "sky": "Neitherletgo"}
 ORIGIN = {
     "maker": "living damselflies, and a river with reeds",
     "today": "two creatures that fly as one while they're joined",

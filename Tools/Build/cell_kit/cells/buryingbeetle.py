@@ -17,7 +17,7 @@ SEED = 1324
 NAME = "It Is Best Not to Ask About the Ball"
 DESCRIPTION = "They can smell one from two miles off. They get there in the dark, and if it is the right size they lie on their backs underneath and carry it along on their feet to somewhere soft, and dig, and it goes down. By the morning there is nothing on the top. Then they tidy it up and roll it into a ball, and make a little dip in the top, and call the children. They call them by squeaking. The children sit up and beg like birds, and are fed by mouth, by both parents, which hardly any beetle does. It was a mouse."
 SUBJECT = "A pair of burying beetles, Nicrophorus, sexton beetles, feeding begging larvae on a buried carrion ball."
-PARTS = {"nucleus": "Midnightcoach", "membrane": "Museum", "cytoplasm": ("Antsforsupper", "even"), "sky": "Fairyring"}
+PARTS = {"nucleus": "Holdstillsir", "membrane": "Museum", "cytoplasm": ("Antsforsupper", "even"), "sky": "Fairyring"}
 ORIGIN = {
     "maker": "living burying beetles and somewhere soft",
     "today": "a creature that takes what has died and gives it to its young",

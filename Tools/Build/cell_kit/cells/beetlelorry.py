@@ -17,7 +17,7 @@ SEED = 1880
 NAME = "It Has Not Noticed There Is a Lorry"
 DESCRIPTION = "They have them in Japan, in the summer. They sell them in the shop, beetles, in a box with some jelly. And they have a competition, to see how much it can pull. And there's a lad's brought his, and it's got a big horn on the front and he's called it Kevin. And they've tied it to a toy lorry with a bit of cotton. And there's a cup of rice in the back. And it's gone. It's just walked off. So they've put another cup in. And it's still going. It's not looked round. And they've put a tin of peaches on. And everybody's got their chin on the table. And they've put a mobile phone in it, and his mum's purse. And it's come to the edge of the table, and it's stopped, and it's had a think. And it's got its wings out. And it's took off. And the whole lot's gone up about an inch. And it's sat back down. He's had it a week. It's been going round with a slipper."
 SUBJECT = "rhinoceros beetle pulling a toy lorry in a strength contest in Japan, kabutomushi"
-PARTS = {"nucleus": "Bismuth", "membrane": "Foam", "cytoplasm": ("Grain", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Itwentineasilyenough", "membrane": "Foam", "cytoplasm": ("Grain", "even"), "sky": "Lanterns"}
 ORIGIN = {
     "maker": "a living beetle called Kevin",
     "today": "a lad with his chin on the table",

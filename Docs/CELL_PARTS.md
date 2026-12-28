@@ -612,6 +612,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Mindthestep | a tortoise at his own front door in a dressing gown | tortoises, shells, homes, callers |
 | Leaveitwithme | a rhinoceros holding everybody's hats and coats | rhinos, horns, cloakrooms, evenings out |
 | Itfoldsout | two people on a camel watching the television | camels, humps, sofas, evenings in |
+| Thereisonepieceover | a platypus on the bench, and the two who have the drawing | odd animals, workshops, spare parts, puzzles |
+| Shewonitatthefair | a whale in a goldfish bowl, and the small girl who won it | whales, bowls, tight fits, fairs |
+| Straightdownhesaid | a zebra half way through being painted | stripes, paint, horses, unfinished work |
+| Blessyou | a dragon with a cold, and the knights who are standing well back | dragons, fires, weather, being unwell |
+| Itwassoupwhenhesetoff | a sloth with the soup, and the two who ordered it | slow things, bones, waiting, dinners |
+| Itwentineasilyenough | a snail moving house, and the men with the piano | shells, spirals, houses, heavy lifting |
+| Everythingisfreshtoday | a raccoon in a tall hat, serving from the dustbin | bins, raccoons, suppers, night |
+| Allofyouacross | a crocodile seeing the ducklings over the road | crocodiles, ducks, roads, crossings |
+| Twostepsback | a hippopotamus dancing, and the heron he has dipped | dances, birds, large animals being graceful |
+| Thisisnottheallotment | a mole who has come up on the moon | moons, moles, holes, gardens |
+| Holdstillsir | a knight who has rusted, and the tin opener | armour, metal, rain, being stuck |
+| Shehasawarmheart | a robot on one knee, and the toaster he has asked | machines, robots, kitchens, sweethearts |
 | Itislovelyout | a snowman in a deckchair with a tall drink | snow, ice, beaches, hot days |
 | Heisallours | a very big cuckoo in a small nest, and the two who feed it | nests, reeds, eggs, birds |
 | Whoiswalkingwho | one man being walked by eight dogs | dogs, parks, ropes, anything that pulls |
@@ -2149,6 +2161,9 @@ minute, one boot for all of them. New numbers in `parts/skies.py` need no asset 
 - **Put one thing in the middle and send its company round it.** Bees and a hive, swifts and a church tower, vultures and a cactus: `parts/processions.py`, `parts/roundabouts.py`, `parts/callers.py`, `parts/fairground.py`, `parts/pastimes.py` and `parts/visitors.py`
   draws one figure, and `troop` stands a row of them on a circle, facing the way they go, tipped and banked, as one moving part. Two or three rows at
   different speeds and leans fill the ball; a single flat row leaves it a disc. 2026-12-27.
+- **Keep the head in the clear.** A rhinoceros was a barrel on legs until the people at its nose were moved to its tail: the head and the one thing that names the animal (a horn, a trunk, a neck) need
+  empty air round them from every side. Draw a new nucleus from three angles, a third of a turn apart, before it goes in, and move whoever stands before the head. One long straight thing pointing up reads as a cannon: open
+  the jaws, bend the neck, let the legs hang. 2026-12-28.
 - **Look at the whole set side by side now and then.** All 158 nuclei on four sheets took a minute, and four of the early ones (Masks, Moon, Clutch, Coral) stood out as
   tangles of lines. Drawn again as solid things (`parts/redrawn.py`), they changed 170 cells without touching one of them. 2026-12-27.
 - **Never leave a default on.** 237 landscapes came in with Peel at the middle and one of a few walls and skies, and 87 of those cells wore the same three

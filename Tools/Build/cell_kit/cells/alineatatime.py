@@ -188,7 +188,7 @@ SHOTS = {
     "slides": eye([-560, 860, -520], [60, 560, 160], 100),
     "arm": eye([1080, 260, -330], [200, 180, 60], 104),
 }
-PARTS = {"nucleus": "Lovelyday", "membrane": "Crewoftwelve", "cytoplasm": ("Coin", "even"), "sky": "Madamorderedthefish"}
+PARTS = {"nucleus": "Straightdownhesaid", "membrane": "Crewoftwelve", "cytoplasm": ("Coin", "even"), "sky": "Madamorderedthefish"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "Ocotillo", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},
