@@ -395,7 +395,7 @@ SHOTS = {
     "row": look(at(-360, 60, 230), at(-160, 10, 210), 104, axes(-360, 60)[0]),
     "far": look(-F * 900 - S * 540 + UP * 460, UP * 400, 104, UP),
 }
-PARTS = {"nucleus": "Birdhouses", "membrane": "Doorwasopen", "cytoplasm": ("Birdsong", "even"), "sky": "Woodland"}
+PARTS = {"nucleus": "Birdhouses", "membrane": "Doorstomanual", "cytoplasm": ("Birdsong", "even"), "sky": "Woodland"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

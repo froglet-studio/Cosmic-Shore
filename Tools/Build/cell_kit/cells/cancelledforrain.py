@@ -360,7 +360,7 @@ SHOTS = {
     "legs": look(at(LEAD - 0.52, 0.0, 510), at(LEAD - 1.0, 0.0, 515), 104, at(LEAD - 0.8)),
     "far": look(at(LEAD - 2.6, -0.60, 1150), at(LEAD - 2.4, 0.0, 480), 104, at(LEAD - 2.5)),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Greatwave", "cytoplasm": ("Drought", "streams"), "sky": "Justbehindtheears"}
+PARTS = {"nucleus": "Peel", "membrane": "Isthatyours", "cytoplasm": ("Drought", "streams"), "sky": "Justbehindtheears"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

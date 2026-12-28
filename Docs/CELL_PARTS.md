@@ -1186,6 +1186,16 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Blowintothisend | a tuba, a mouse, and all that has come out of the other end | still | pipes, bands, wind, noise |
 | Goodevening | a shark who has called about the room, with flowers | still | sharks, teeth, doors, visitors |
 | Itpicksupeverything | a carpet sweeper that has had the cat, the bicycle and an aunt | still | dust, bags, brushes, tidy people |
+| Oneofeach | a polar bear with a cornet, who did not like to choose | still | bears, ice, scoops, seasides |
+| Mindthecandles | a walrus on the chandelier, and the dance underneath | still | tusks, candles, crystals, ballrooms |
+| Therightwayup | a bat with the paper, which he has got the right way up | still | bats, roosts, upside down things, evenings |
+| Isthatyours | a hippopotamus whose bath has come through the ceiling | still | water, bubbles, heavy things, falling |
+| Hehasnotsaid | a heron stood in the hall, and everybody's coats | still | long legs, patience, birds, hats |
+| Thirdonedown | a chest of drawers, with somebody in every one | still | boxes, burrows, holes, hidden things |
+| Topfloorfront | a stag whose antlers have been let as rooms | still | antlers, branches, trees, lodgings |
+| Justthelastbit | a beaver with one bite to go, and those who live upstairs | still | trees, bark, teeth, woods |
+| Couldyouturnitdown | a thermometer, and the penguins who have been up to see about it | still | cold, heat, deserts, ice |
+| Doorstomanual | an albatross who is taking passengers | still | birds, journeys, windows, queues |
 | Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
 | Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
 | Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |

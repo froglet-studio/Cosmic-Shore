@@ -251,7 +251,7 @@ SHOTS = {
     "back": eye(X * 520 + UP * 120 - Z * 260, -Z * 1000, UP, 100),
     "up": eye(Z * 700 - UP * 260, UP * 900 - Z * 300, UP, 110),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Fangs", "cytoplasm": ("Ash", "rays"), "sky": "Hasallday"}
+PARTS = {"nucleus": "Shattered", "membrane": "Justthelastbit", "cytoplasm": ("Ash", "rays"), "sky": "Hasallday"}
 FLORA = [
     {"species": "Conifer", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 1.3},
     {"species": "Birch", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
