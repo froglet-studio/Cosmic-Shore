@@ -191,7 +191,7 @@ was flown in Unity.
   candidate below shipped after its first seed is flown no further.
 
 <!-- ai-step3-table:start -->
-Search seeds 1, 2, 3; 144 matches flown so far. I1-I4 are points a seat a minute; petals are taken a seat a minute.
+Search seeds 1, 2, 3; 156 matches flown so far. I1-I4 are points a seat a minute; petals are taken a seat a minute.
 
 | Candidate | Seeds | Composite | Shipped, same seeds | I1 | I2 | I3 | I4 | Petals I1-I4 | Mean match s | Ended on target | Result |
 |---|---|---:|---:|---:|---:|---:|---:|---|---:|---:|---|
@@ -211,6 +211,12 @@ Search seeds 1, 2, 3; 144 matches flown so far. I1-I4 are points a seat a minute
 | `aiDashRange=180` | 1,2,3 | 10.06 | 7.38 | 5.74 | 9.00 | 7.31 | 6.73 | 0.00 / 3.00 / 2.44 / 2.24 | 38 | 12 of 12 | beats shipped by more than the swing; loses I1 |
 | `dash120+lead1.8` | 1,2,3 | 20.11 | 7.38 | 12.85 | 14.63 | 12.75 | 14.72 | 0.00 / 4.88 / 4.25 / 4.91 | 18 | 12 of 12 | beats shipped by more than the swing |
 | `aiInterceptLeadSeconds=2.4` | 1,2,3 | 17.46 | 7.38 | 10.25 | 13.57 | 12.56 | 12.95 | 0.00 / 4.52 / 4.19 / 4.32 | 22 | 12 of 12 | beats shipped by more than the swing |
+
+Confirm, fresh seeds 101, 102, 103 (shipped is the control on the same seeds):
+
+| Candidate | Seeds | Composite | Shipped, same seeds | I1 | I2 | I3 | I4 | Petals I1-I4 | Mean match s | Ended on target | Result |
+|---|---|---:|---:|---:|---:|---:|---:|---|---:|---:|---|
+| `shipped` | 101,102,103 | 6.77 | 6.77 | 5.20 | 5.62 | 4.03 | 4.17 | 0.00 / 1.87 / 1.34 / 1.39 | 52 | 12 of 12 | the bar: single seeds 6.70, 10.39, 5.98, swing 4.42 |
 <!-- ai-step3-table:end -->
 
 ## Known limitations / follow-ups
