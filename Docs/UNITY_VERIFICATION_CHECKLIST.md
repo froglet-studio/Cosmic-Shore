@@ -5562,6 +5562,18 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 HeardAcrossTheValley, PackedForAHeadache, AtTheEndOfTheTunnel, StillStandingInARow, QuickerLyingDown, FoldedUnderItsChin, LeftOverFromWalking (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **HeardAcrossTheValley**: do the horns read as horns, not wheels?
+2. **PackedForAHeadache**: does the tongue round the skull show?
+3. **AtTheEndOfTheTunnel**: does the bank read as earth, not a wall?
+4. **StillStandingInARow**: does the log read under the trees?
+5. **QuickerLyingDown**: do the sliding penguins read as penguins?
+6. **FoldedUnderItsChin**: does the shot-out jaw show?
+7. **LeftOverFromWalking**: do the two small hip bones show?
+
 ## 🔴 PaidByTheDrop, OneGoodSwing, LetsItselfOut, SeventeenYearsDown, ThrowsItsInsides, GoneWithTheWind (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

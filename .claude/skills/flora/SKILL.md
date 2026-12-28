@@ -1199,6 +1199,10 @@ Each of these was wrong in the first picture and right after the change named.
 * **Few and large beats a whole tree.** A cicada on a full tree was a speck; on the foot of a trunk that leaves the frame it was named at once.
 * **A thin slab of ground with roots under it is a table.** Break it where things pass through, and put a round room below.
 * **All the feet of a thing on tiptoe meet at one point.** Spread out, the same legs were a net held between them.
+* **Earth is uneven beds, not blocks.** Courses of one height are a brick wall; thick and thin beds that dip and break are a river bank.
+* **A cutaway head inside its own outline** (skull, tongue, bill in a hole) is sure 4 to 5 at the first showing.
+* **Two animals meeting mirror each other**: draw one, multiply x by the side, and join them with a burst of short lines.
+* **The crystal eats what passes behind it.** Work out where it sits along a slope before putting a head there.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
