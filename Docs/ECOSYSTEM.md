@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Nobody Goes Round There, He Won't Hurt You, Has Anybody Seen a Cloud, It Used to Fit It, They Go Quiet If There Is a Tractor, It Is Half Past, I Said Half Past** (2026-12-25), six cells:
+
+- **Nobody Goes Round There**: It looks lovely from the front. It's all round the back, there's a mangle and somebody's bicycle and a bath. It's got one foot against the cupboard door.
+- **He Won't Hurt You**: It's where people bring their breezes. They let them off the lead, and there's hats going everywhere. A very small one has gone for a big man's scarf.
+- **Has Anybody Seen a Cloud**: It's only the shadow. It's been over this field twice. It keeps stopping at gates. There's a farmer pointing at the sky for it.
+- **It Used to Fit It**: It's shrunk. It doesn't come down to the ground. You can see the afternoon all along the bottom, and its wrists.
+- **They Go Quiet If There Is a Tractor**: They lean over at the top. That's not the wind. They're talking about the gatepost. They go quiet if there's a tractor.
+- **It Is Half Past, I Said Half Past**: They're all over the yard. There's a big one that's winning. Somebody's mother is shouting it's half past, and there's a drain that they're all trying not to look at.
+
 **Who Was in Last, It's Got a Name in It, It's Got a Lovely View, Do Not Look, It Will Stop, It Is Meant to Be the Other Way About, It Has Been Going to Since Tuesday** (2026-12-25), six cells:
 
 - **Who Was in Last**: Somebody has let the sea out and gone. There's a ring. It goes all the way round. She's down there with a cloth, and she's only done as far as Wales.

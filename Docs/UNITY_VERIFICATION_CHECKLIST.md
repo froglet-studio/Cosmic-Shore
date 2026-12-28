@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Nobody Goes Round There, He Won't Hurt You, Has Anybody Seen a Cloud, It Used to Fit It, They Go Quiet If There Is a Tractor, It Is Half Past, I Said Half Past (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Nobody Goes Round There, He Won't Hurt You, Has Anybody Seen a Cloud, It Used to Fit It, They Go Quiet If There Is a Tractor, It Is Half Past, I Said Half Past". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Nobody Goes Round There**: Round the smile, and then have a look behind
+2. **He Won't Hurt You**: Up the middle of the big one, and mind the hats
+3. **Has Anybody Seen a Cloud**: Low over the fields through the sheep, then under to the cloud
+4. **It Used to Fit It**: Round under the hem, and out where the afternoon is
+5. **They Go Quiet If There Is a Tractor**: All the way down the lane, under what they're saying
+6. **It Is Half Past, I Said Half Past**: In and out of the ring, and keep away from the drain
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Who Was in Last, It's Got a Name in It, It's Got a Lovely View, Do Not Look, It Will Stop, It Is Meant to Be the Other Way About, It Has Been Going to Since Tuesday (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Who Was in Last, It's Got a Name in It, It's Got a Lovely View, Do Not Look, It Will Stop, It Is Meant to Be the Other Way About, It Has Been Going to Since Tuesday". Never run in Unity. Toy Box, Cell Selector.
