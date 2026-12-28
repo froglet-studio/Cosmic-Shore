@@ -160,43 +160,8 @@ def last_nights_dinner():
     return f.finish(38.0, heart=8.0)
 
 
-def flies_without_wings():
-    """How a spider flies: at the left a spider on tiptoe on the tip of a bent grass blade, its tail end lifted, letting out a fan of long silk threads that stream up on the wind; at the upper right another one already in the air, hanging with folded legs under its own fan of threads."""
-    f = Figure()
-    for i in range(12):
-        f.plate(at(-84.0 + 14.0 * i, -106.0 + 1.0 * math.sin(2.0 * i)), NEAR, UP, (13.4, 44.0, 9.0), "ground")
-    for x, h, b in ((-62.0, 40.0, -14.0), (-14.0, 34.0, 16.0), (14.0, 44.0, 12.0), (44.0, 30.0, 14.0), (64.0, 38.0, 12.0)):
-        chain(f, ((x, -102.0), (x + 0.3 * b, -102.0 + 0.6 * h), (x + b, -102.0 + h)), 5.4, 2.6, "grass", 3.0, step=9.0, z=10.0 * math.sin(x))
-    chain(f, ((-46.0, -102.0), (-46.0, -66.0), (-40.0, -34.0)), 6.4, 4.0, "grass", 4.4, step=9.0)
-    def spider(x, y, legs, k, tilt):
-        d = at(math.cos(tilt), math.sin(tilt))                          # from the head to the tail end
-        for m, w in enumerate((8.0, 11.0, 10.0)):                        # the front part
-            f.plate(at(x, y) + d * k * (-16.0 + 5.2 * m), NEAR, d, (w * k, w * k, 5.0 * k), "front")
-        for m, w in enumerate((9.0, 15.0, 18.0, 18.0, 14.0, 7.0)):       # the round back part
-            f.plate(at(x, y) + d * k * (1.6 + 5.2 * m), NEAR, d, (w * k, w * k, 5.0 * k), "back")
-        for root, knee, foot in legs:                                    # eight legs: the four far ones a little behind and between the near ones
-            for z, dx in ((7.0, 0.0), (-9.0, 7.0)):
-                g = [(x + k * a, y + k * b) for a, b in (root, (knee[0] + dx, knee[1] + 0.4 * dx), foot)]
-                chain(f, g, 2.8 * k, 2.0 * k, "leg", 2.4 * k, step=7.0, z=z * k)
-        return at(x, y) + d * k * 31.0
-    S = spider(-40.0, 2.0, (((-12.0, -8.0), (-38.0, 2.0), (-10.0, -36.0)), ((-9.0, -8.0), (-24.0, -12.0), (-4.0, -36.0)), ((-3.0, -6.0), (10.0, -14.0), (3.0, -36.0)), ((1.0, -4.0), (27.0, -2.0), (9.0, -36.0))), 1.0, 1.0)
-    T = spider(48.0, 14.0, (((-12.0, -8.0), (-34.0, -4.0), (-30.0, -24.0)), ((-9.0, -10.0), (-21.0, -22.0), (-13.0, -36.0)), ((-3.0, -8.0), (8.0, -22.0), (2.0, -36.0)), ((1.0, -5.0), (24.0, -8.0), (22.0, -27.0))), 0.9, 1.05)
-    for P, n, top in ((S, 4, 62.0), (T, 4, 62.0)):                       # the silk, a fan of long thin threads
-        for j in range(n):
-            a = 0.12 + 0.26 * j if P is S else -0.1 + 0.24 * j
-            q = []
-            for m in range(8):
-                L = 6.0 + (top / 7.0) * m
-                aa = a + 0.05 * math.sin(1.3 * m)
-                q.append((float(np.dot(P, RIGHT)) + L * math.sin(aa), float(np.dot(P, UP)) + L * math.cos(aa)))
-            chain(f, q, 1.9, 1.5, "silk", 1.9, step=9.0)
-    lit(f, clear=13.0, far=170.0)
-    return f.finish(38.0, heart=8.0)
-
-
 SPECIES = {
     "LastNightsDinner": (last_nights_dinner, "An owl on its bough, and below it a pellet broken open with a mouse's skull, leg bones and ribs laid out.", "It keeps the good part and hands back the rest. Each element is its own plant."),
-    "FliesWithoutWings": (flies_without_wings, "A spider on tiptoe on a grass blade letting out silk to the wind, and another already flying under its threads.", "It has crossed oceans this way. Each element is its own plant."),
 }
 
 if __name__ == "__main__":

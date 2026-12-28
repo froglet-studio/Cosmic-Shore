@@ -5562,16 +5562,26 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
-## 🔴 NobodyIsLeading, OnlyPretending, CarriesWaterHome, ShutsItsOwnDoor, WaitsForTheMoon, RoomForOne (2026-12-28)
+## 🔴 TwoWetRopes, WhateverIsLyingAbout, MostlyMouth, OneLongThread, LetHimselfIn, JumpsOnSprings (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **TwoWetRopes**: do the two jets read as coming from the worm, and the loops as holding the cricket?
+2. **WhateverIsLyingAbout**: can the four houses be told apart: sand, twigs, leaves, snail shells?
+3. **MostlyMouth**: does the open mouth read as a pouch and not a net?
+4. **OneLongThread**: does the thread at the bottom read as silk?
+5. **LetHimselfIn**: does the skull on the moth's back show its two dark eyes?
+6. **JumpsOnSprings**: is the flea in the air the same animal as the one among the hairs?
+
+## 🔴 NobodyIsLeading, CarriesWaterHome, ShutsItsOwnDoor, WaitsForTheMoon, RoomForOne (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
 
 1. **NobodyIsLeading**: do the small bent wings read as a flock of birds, and the big one as a falcon coming down?
-2. **OnlyPretending**: does the bird's one wing read as trailing, and are the four eggs seen as eggs?
-3. **CarriesWaterHome**: do the chicks reach the wet feathers?
-4. **ShutsItsOwnDoor**: is it clear which end of the wombat the wild dog has met?
-5. **WaitsForTheMoon**: does the first crab show with its claws up in the water?
-6. **RoomForOne**: does the bat's face show against the open lid of the jug?
+2. **CarriesWaterHome**: do the chicks reach the wet feathers?
+3. **ShutsItsOwnDoor**: is it clear which end of the wombat the wild dog has met?
+4. **WaitsForTheMoon**: does the first crab show with its claws up in the water?
+5. **RoomForOne**: does the bat's face show against the open lid of the jug?
 
 ## 🔴 NeatLittleDiscs, LivesInItsOwnFroth, SharesTheBurrow, WalksOnTheBottom, StandsUpTall, MindTheSting (2026-12-28)
 
@@ -5771,15 +5781,14 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 5. **ABillionEach**: do both heartbeats fit in the view at once?
 6. **NewsByFoot**: do the rings read as going through the ground?
 
-## 🔴 HardHeaded, WholeValleyKnows, StripedForTheWoods, EverybodyUp, PullsItselfUp (2026-12-28)
+## 🔴 WholeValleyKnows, StripedForTheWoods, EverybodyUp, PullsItselfUp (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
 
-1. **HardHeaded**: do the rings of tiles read as curled horns, not wheels?
-2. **WholeValleyKnows**: does the cloud before the mouth read as breath, not a bush?
-3. **StripedForTheWoods**: do the long bands on the piglets read as stripes, not armour?
-4. **EverybodyUp**: does the half disc at the right read as the sun coming up?
-5. **PullsItselfUp**: is the straight middle piece of the tendril seen, so that the two springs read as one?
+1. **WholeValleyKnows**: does the cloud before the mouth read as breath, not a bush?
+2. **StripedForTheWoods**: do the long bands on the piglets read as stripes, not armour?
+3. **EverybodyUp**: does the half disc at the right read as the sun coming up?
+4. **PullsItselfUp**: is the straight middle piece of the tendril seen, so that the two springs read as one?
 
 ## 🔴 MindTheIce, PaysItsRent, EveryoneLeads, BestShadeThereIs, BentForTheJob (2026-12-28)
 
@@ -5791,7 +5800,7 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 4. **BestShadeThereIs**: is the calf seen under its mother, with its own ear and trunk?
 5. **BentForTheJob**: do the two halves of the bill cross, and does the hanging thing read as a cone?
 
-## 🔴 CrackAndSupper, LetGravityDoIt, ThrowsAwayAFeather, LastNightsDinner, FliesWithoutWings, HisTurn, SoftestTeeth (2026-12-28)
+## 🔴 CrackAndSupper, LetGravityDoIt, ThrowsAwayAFeather, LastNightsDinner, HisTurn, SoftestTeeth (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
 
@@ -5799,9 +5808,8 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 2. **LetGravityDoIt**: do the splinters over the lower bone read as splinters, not a little bridge?
 3. **ThrowsAwayAFeather**: does the thing on the water read as a feather, and the same bird in both pictures?
 4. **LastNightsDinner**: do the skull, leg bones and ribs below read as bones, not a hut and posts?
-5. **FliesWithoutWings**: do the threads read as silk, not as more legs?
-6. **HisTurn**: do the small ones read as seahorses leaving the big one's belly?
-7. **SoftestTeeth**: do the two small ones read as riding in the jaws, not as teeth?
+5. **HisTurn**: do the small ones read as seahorses leaving the big one's belly?
+6. **SoftestTeeth**: do the two small ones read as riding in the jaws, not as teeth?
 
 ## 🔴 OneMakesTwo, SewnShut, JustAddWater, RightTool, SaysSorry, BringsItsOwnSpring (2026-12-28)
 
@@ -5887,7 +5895,7 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 6. **FoldedUnderItsChin**: does the shot-out jaw show?
 7. **LeftOverFromWalking**: do the two small hip bones show?
 
-## 🔴 PaidByTheDrop, OneGoodSwing, LetsItselfOut, SeventeenYearsDown, ThrowsItsInsides, GoneWithTheWind (2026-12-28)
+## 🔴 PaidByTheDrop, OneGoodSwing, LetsItselfOut, SeventeenYearsDown, ThrowsItsInsides (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
 
@@ -5896,7 +5904,6 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **LetsItselfOut**: do the cracks in the first egg show?
 4. **SeventeenYearsDown**: does the ground read as ground, not a table?
 5. **ThrowsItsInsides**: do the threads read as threads falling on the crab?
-6. **GoneWithTheWind**: does the silk read as silk, not a tail?
 
 ## 🔴 TakesTurnsOutside, ShutsTheDoor, PaidInBerries, YourTurnInTheMiddle, FillsItselfIn, NoTeethNeeded, ClapsAndLeaves, OneDartADay, DropsInWhenReady (2026-12-28)
 

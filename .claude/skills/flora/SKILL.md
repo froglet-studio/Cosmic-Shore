@@ -1314,6 +1314,9 @@ Each of these was wrong in the first picture and right after the change named.
 * A jug or a nest with somebody inside: leave out its back wall as well as its front, or the lodger is lost against tiles of its own colour.
 * A bird seen small in a crowd is two bent wings with a gap between them; one falcon is a whole outline, head and tail told apart.
 * One famous oddity settles a plain animal: six cubes on a stone made a brown lump a wombat.
+* A mark on a back (a skull, an eye spot) is a flat shape with big holes, and nothing may stand behind the holes: start wings and legs outside it.
+* A hunter that shoots something faces its prey with a gap between, the shot straight across the gap and tangled only where it lands.
+* An animal known for what it builds with is best drawn four times, each with another stuff.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

@@ -146,44 +146,8 @@ def the_last_one_out():
     return f.finish(38.0, heart=8.0)
 
 
-def gone_with_the_wind():
-    """How a small spider travels: a tuft of grass with a spiderling on its tallest tip, up on tiptoe with its head low and its tail in the air and a long thread drawn out of it by the wind; and higher up, another already flying, legs folded, under a sail of many fine threads."""
-    f = Figure()
-    def spider(X, Y, k, tip, legs):
-        c, s = math.cos(tip), math.sin(tip)
-        def q(x, y, z=0.0):
-            return at(X + (x * c - y * s) * k, Y + (x * s + y * c) * k, z)
-        d = at(c, s)
-        for x, w in ((-21.0, 9.0), (-16.6, 16.0), (-12.0, 19.0), (-7.4, 17.0), (-3.2, 11.0)):
-            f.plate(q(x, 0.0), NEAR, d, (w * k, 14.0 * k, 4.3 * k), "belly")
-        for x, w in ((3.0, 11.0), (7.6, 13.0), (12.0, 10.0)):
-            f.plate(q(x, -0.6), NEAR, d, (w * k, 11.0 * k, 4.2 * k), "chest")
-        f.plate(q(13.0, 2.6, 6.0 * k), NEAR, d, (3.0 * k, 3.0, 3.0 * k), "eye")
-        for a, b, e in legs:
-            for z in (-1.0, 1.0):
-                p, m, n = q(*a, 3.0 * z), q(*b, 11.0 * z), q(*e, 12.0 * z)
-                bar(f, p, m, 2.8 * k, 2.8, "leg", 7.0); bar(f, m, n, 2.4 * k, 2.4, "leg", 7.0)
-    for (x0, x1, bow, top), w in (((-34.0, -58.0, 8.0, -6.0), 11.0), ((-46.0, -88.0, 16.0, -40.0), 9.0), ((-22.0, 0.0, -12.0, -46.0), 9.0), ((-28.0, -18.0, -3.0, -64.0), 8.0)):
-        pts = tuple((x0 + (x1 - x0) * u * u + bow * math.sin(math.pi * u) * 0.5, -106.0 + (top + 106.0) * u, 0.0) for u in (0.0, 0.25, 0.5, 0.75, 1.0))
-        chain(f, pts, w, 3.4, "grass", 5.0, 9.0)                         # a tuft of grass
-    spider(-54.0, 40.0, 1.3, math.pi + 0.62, ())                         # head low at the left, tail high
-    for x0, y0, x1, y1, x2 in ((-70.0, 27.0, -92.0, 33.0, -66.0), (-68.0, 24.0, -82.0, 15.0, -62.0), (-62.0, 24.0, -48.0, 12.0, -55.0), (-57.0, 28.0, -32.0, 20.0, -51.0)):
-        for z in (-1.0, 1.0):                                            # on tiptoe, all eight on the tip
-            bar(f, at(x0, y0, 4.0 * z), at(x1, y1, 10.0 * z), 3.6, 3.2, "leg", 7.0); bar(f, at(x1, y1, 10.0 * z), at(x2, -2.0, 4.0 * z), 3.0, 2.8, "leg", 7.0)
-    chain(f, tuple((-28.0 + 122.0 * u, 58.0 + 26.0 * u + 5.0 * math.sin(2.6 * math.pi * u), 0.0) for u in [q / 12.0 for q in range(13)]), 2.4, 1.8, "silk", 2.4, 9.0)
-    # the one that flies
-    fold = (((6.0, -4.0), (15.0, -10.0), (8.0, -17.0)), ((2.0, -5.0), (3.0, -14.0), (12.0, -19.0)), ((-1.0, -5.0), (-8.0, -14.0), (0.0, -20.0)))
-    spider(46.0, -36.0, 1.15, -0.5, fold)
-    for m, (ex, ey) in enumerate(((94.0, 14.0), (88.0, 30.0), (74.0, 40.0), (56.0, 44.0))):
-        o = W.unit(at(-(ey + 22.0), ex - 28.0))
-        chain(f, tuple(tuple(at(28.0 + (ex - 28.0) * u, -22.0 + (ey + 22.0) * u) + o * (4.0 * math.sin(2.0 * math.pi * u))) for u in [q / 8.0 for q in range(9)]), 2.2, 1.8, "silk", 2.4, 9.0)
-    lit(f, clear=11.0, far=170.0)
-    return f.finish(38.0, heart=8.0)
-
-
 SPECIES = {
     "ThrowsItsInsides": (the_last_one_out, "A sea cucumber throwing sticky threads over a crab.", "It will grow another set by spring. Each element is its own plant."),
-    "GoneWithTheWind": (gone_with_the_wind, "A spiderling on tiptoe letting out its thread, and another already flying on hers.", "She does not steer, and she has crossed oceans. Each element is its own plant."),
 }
 
 if __name__ == "__main__":

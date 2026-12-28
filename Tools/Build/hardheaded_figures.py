@@ -100,48 +100,6 @@ def puffs(f, cx, cy, cz, r, part, size=7.4):
         f.plate(at(cx, cy, cz) + o * r, o, W.unit(np.cross(o, NEAR + UP * 0.3)), (size, 3.4, size), part)
 
 
-def argument():
-    """Two bighorn rams crashing their heads together: both side on, up on their hind legs and falling forward, thick bodies, small lifted front hooves, and at the middle, brow against brow, two great horns that each curl right round in a full turn; a mountain ledge below."""
-    f = Figure()
-    put = f.plate                                                        # the whole fight stands lower, so that the crystal hangs over the two brows
-    f.plate = lambda p, n, a, s, part: put(0.84 * p + RIGHT * 0.0 + UP * -27.0, n, a, tuple(0.84 * v for v in s), part)
-    for i, h in enumerate((30.0, 24.0, 20.0, 15.0, 12.0, 9.0, 9.0, 12.0, 15.0, 20.0, 24.0, 30.0)):   # a saddle of rock
-        f.plate(at(-88.0 + 16.0 * i, -104.0 + h / 2), NEAR, UP, (15.2, 56.0 - 4.0 * (i % 2), h + 8.0), "rock")
-    for s in (-1.0, 1.0):
-        d = W.unit(at(-s, 0.42))                                         # from rump to shoulder
-        e = at(0.42 * s, 1.0) / math.hypot(1.0, 0.42)
-        R = at(86.0 * s, -48.0)
-        for m, (lo, hi) in enumerate(((-9.0, 10.0), (-14.0, 15.0), (-16.0, 17.0), (-16.0, 17.0), (-16.0, 17.0), (-18.0, 18.0), (-20.0, 20.0), (-20.0, 21.0))):
-            f.plate(R + d * 6.4 * m + e * (lo + hi) / 2, NEAR, e, (6.2, 30.0, hi - lo), "ram")
-        N = R + d * 50.5
-        for m in range(2):                                               # a short thick neck
-            f.plate(N + d * 5.6 * m + UP * 1.0 * m, NEAR, e, (5.6, 24.0, 27.0 - 2.0 * m), "ram")
-        H = at(20.0 * s, 0.0) + UP * float((N + d * 17.0) @ UP)
-        for m, (lo, hi) in enumerate(((-8.0, 13.0), (-12.0, 13.0), (-20.0, 12.0), (-25.0, 5.0))):   # the head, brow to the front, muzzle down
-            f.plate(H + at(-s * (5.6 * m - 6.0), (lo + hi) / 2), NEAR, UP, (5.4, 19.0 - 1.4 * m, hi - lo), "head")
-        f.plate(H + at(-s * 5.0, 2.0) + NEAR * 10.6, NEAR, UP, (4.4, 3.0, 4.4), "eye")
-        C = H + at(14.0 * s, 3.0)                                        # the horn, a full turn, thick at the brow and thin at the tip
-        for z in (17.0, -17.0):
-            n = 15
-            for m in range(n):
-                q = m / (n - 1)
-                a = 0.75 * math.pi - 1.95 * math.pi * q                  # up over the brow, back, down and round under the ear
-                r = 20.0 - 5.5 * q
-                o = at(-s * math.cos(a) * -1.0, math.sin(a))
-                g = W.unit(np.cross(o, NEAR))
-                f.plate(C + o * r + NEAR * (z + (5.0 * q if z > 0 else -5.0 * q)), NEAR, g, (12.0 - 7.5 * q, 9.0 - 4.0 * q, 8.0 - 2.4 * q), "horn")
-        for z in (10.0, -10.0):                                          # hind legs, driving
-            x0 = 84.0 * s
-            chain(f, ((x0, -56.0), (x0 + 6.0 * s, -72.0), (x0 - (1.0 if z > 0 else -6.0) * s, -86.0)), 12.0, 6.0, "leg", 9.0, step=8.0, z=z)
-            q = N - e * 17.0                                             # front legs, tucked
-            a, b = float(q @ RIGHT), float(q @ UP)
-            chain(f, ((a + 8.0 * s, b), (a - 9.0 * s, b - 12.0 - 0.3 * z), (a + 3.0 * s, b - 25.0)), 8.0, 5.0, "leg", 7.0, step=8.0, z=z)
-        f.plate(at(94.0 * s, -36.0), NEAR, W.unit(at(s, 0.5)), (6.0, 7.0, 10.0), "tail")
-    del f.plate
-    lit(f, clear=11.0, far=170.0)
-    return f.finish(38.0, heart=8.0)
-
-
 def whole_valley_knows():
     """A stag elk calling in autumn: side on, neck stretched up and forward, mouth open, great antlers laid back along its shoulders with all their points, a shaggy dark throat, thin legs on a rise of grass, and its breath coming out in a cloud on the cold air."""
     f = Figure()
@@ -186,7 +144,6 @@ def whole_valley_knows():
 
 
 SPECIES = {
-    "HardHeaded": (argument, "Two bighorn rams up on their hind legs, crashing their curled horns together.", "Neither of them has a headache. Each element is its own plant."),
     "WholeValleyKnows": (whole_valley_knows, "A stag elk calling with its neck stretched out and its antlers laid back, breath clouding in the cold.", "He would like a word with everybody. Each element is its own plant."),
 }
 
