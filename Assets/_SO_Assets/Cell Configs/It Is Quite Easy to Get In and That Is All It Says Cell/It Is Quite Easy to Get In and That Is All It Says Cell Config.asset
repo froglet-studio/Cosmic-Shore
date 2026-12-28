@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Quite Easy to Get In and That Is All It Says Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Quite Easy to Get In and That Is All It Says
+  Description: There was a river and there was a man who made baskets for it. And it was willow, and it was as long as he was and it had a wide end and a thin end, and inside of the wide end there was another one that was pointing in, and it was all points. And you could push past them if you were an eel. And you could not push back. And he had put a worm in it and he had sunk it by the bridge with a stone. And there was an eel. And she had come from the other side of the world when she was like a bit of glass, and she had gone up a drain and she had gone over a field, and she had lived in the one pond for nineteen years. And now she was going home. And it was dark, and it had to be raining. And there was a way in. And it was nice in there. It was all sticks and it was the right sort of tight. And there was a way in after that. And there was a worm. And it was the morning and the man had pulled it up on the string and he had looked in at the thin end, and there was an eye looking out. It was silver all round it. And they only go like that the once. And he had looked at the rain. And there is a bung in the thin end, and it is for getting them out. And he had held it over the side, and he had pulled the bung. Fly in at the wide end, past the points, round the core, and out at the thin one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 644126f3e525f503003deee35ad4f32b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 795ecead9c44779bd5d6228816c5509e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a6f7fb5e2285f449e2dd25900ee5183a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 13400
+    FrenzyExit: 12800
+    RestlessEnterVolume: 46608200
+    RestlessExitVolume: 46605000
+    FrenzyEnterVolume: 46657600
+    FrenzyExitVolume: 46648000

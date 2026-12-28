@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Went Under the Sofa Bridge and Out by the Radiator Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Went Under the Sofa Bridge and Out by the Radiator
+  Description: There was a train and it was beech and it had magnets, and there was a red one and there was a yellow one, and there was one that would only go on backwards. And there was a track and it was in bits and they went in each other, and there was always one bit wrong. You had two that stuck out. And it was a father who had said that he would just get it started. And his knees had gone and it was half past nine and the boy had been in bed since seven. And he had got it over the rug. He had a bridge and he had a station, and he had it going under the sofa and out by the radiator, and he had only the one bit to do. And there were two that stuck out. And he had lain there with his cheek on the floor. And it was how it used to look. It was exactly how high up you had been. There was the light coming under the door and there was the driver with his face rubbed off, and he knew who had done that, he had done it. He used to suck him. And there was a pair of feet. And they were very small and they had come up quite quiet. And there was a hand with a bit of track in it, and it was the one with the two holes. It had been in his bed. And he had said, it goes there. Fly in along the rails, under the bridge, round the core, and mind your knees.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e156e3691224213c729889e78392ce22, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9f2369a00b4a930e4a6e0165a8212974, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5f36dc8b2bbc6ff08a555eeec88a9940, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 80a60c60520eda4f5fbbb8d8d1fb4162, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 15300
+    FrenzyExit: 14700
+    RestlessEnterVolume: 18731200
+    RestlessExitVolume: 18728000
+    FrenzyEnterVolume: 18781600
+    FrenzyExitVolume: 18772000

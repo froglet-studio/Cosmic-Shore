@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Put It Up in August and You Feel a Fool All August Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Put It Up in August and You Feel a Fool All August
+  Description: There was a road and it went over the top, and every winter it was shut, and it was the wind that did it. There was not a lot of snow. It was only that it was always the same snow and it was going past. And there was a man and he had a lorry and there were sticks on it, they were chestnut, and they were on a wire like a necklace. And he had put it up. It was not on the road. It was a field away. And it had gaps in, you could put your hand through, and it was August, and he had his shirt off. And there were people going by with their buckets and spades and they had pointed. And he had put up four miles. And there was a man had stopped his car and he had said, that will not stop anything, it is mostly holes. And he had said, no. And then there was a night. And it had come over the top flat, and it was howling, and it had got to the sticks and gone through. And it was all in bits on the other side. It had lost its place. And so it had put down what it was carrying. And it had put it down there, in the field, behind the fence, and it was up to the wires. And there was the road and it was black and dry. And there was one car on it in the morning, and it had buckets in the back still. And he had not even looked. Fly in through the gaps, along the wire, round the core, and feel a fool all August.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 542d3f7357a384012e1bc9f704a484e4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9ea03718145e73504a5f3bef5fac7731, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 633f59b1318f648c912a2aab3753328f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 14300
+    FrenzyExit: 13700
+    RestlessEnterVolume: 25796200
+    RestlessExitVolume: 25793000
+    FrenzyEnterVolume: 25844600
+    FrenzyExitVolume: 25835000

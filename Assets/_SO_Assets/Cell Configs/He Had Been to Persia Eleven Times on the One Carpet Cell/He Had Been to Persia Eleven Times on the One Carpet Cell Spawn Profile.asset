@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: He Had Been to Persia Eleven Times on the One Carpet Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 82b855c5d42b7bd0eaffce95f134e913, type: 2}
+  - {fileID: 11400000, guid: bfb02803e6e3c979b635badb62e0cf2a, type: 2}
+  - {fileID: 11400000, guid: fe7ead357828982b87a8735cee6c3224, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 244eb853e9fcbaae28a83105d1a2e306, type: 2}
+  - {fileID: 11400000, guid: 05057f0cd5407afdd2e6dcd4da76cf51, type: 2}
+  - {fileID: 11400000, guid: 2f084198e802092e1da8b8c918a8a17e, type: 2}
+  - {fileID: 11400000, guid: 933916e56d00079a3d451f6b1f81d764, type: 2}
+  - {fileID: 11400000, guid: ca92d4ec764fce91f68cba45406ceb95, type: 2}
+  - {fileID: 11400000, guid: 4467f700aaa8799db2cc64addb0ed710, type: 2}

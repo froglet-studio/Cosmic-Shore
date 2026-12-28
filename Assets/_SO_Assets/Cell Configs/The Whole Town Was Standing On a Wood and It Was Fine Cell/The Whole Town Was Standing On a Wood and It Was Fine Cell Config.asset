@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Whole Town Was Standing On a Wood and It Was Fine Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Whole Town Was Standing On a Wood and It Was Fine
+  Description: There was a lagoon and there was some mud, and there were people being chased, and they had stopped there because the horses would not go in it. And they could not go back and so they had built it. And you cannot put a palace on mud. And there is a tree that grows with its feet in the river, and nobody wants it, it burns badly and it bleeds when you cut it. But if you put it under the water and you leave it there then it does not rot. It turns into a sort of stone. And they had sharpened the ends. And they had put them in with their heads down, side by side by side, and there were two men with a lump of iron and they had sung to keep the time, and it was a hundred thousand of them for one church. And they had put the town on the top. And it is a wood down there. It is a whole wood and it is standing on its head in the dark, and it is holding up the opera. And there was a man in a boat who had two people from Ohio in it, and she had said, is it sinking. And everybody asks that. And he had put his oar against the wall and he had pushed off. And he had said that it was tired. And there was a tree growing out of a crack by the water, it was only small. It was an alder. It was looking for its feet. Fly in under the floor, up through the wood, round the core, and do not ask if it is sinking.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 47551c9463cf5465018740cb01f08b7c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 72b61f6dc60f37d5f096260fe9b573aa, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 82fd71ba75ecb953edc8ce85cf2eeadc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 16100
+    FrenzyExit: 15500
+    RestlessEnterVolume: 59526200
+    RestlessExitVolume: 59523000
+    FrenzyEnterVolume: 59575600
+    FrenzyExitVolume: 59566000

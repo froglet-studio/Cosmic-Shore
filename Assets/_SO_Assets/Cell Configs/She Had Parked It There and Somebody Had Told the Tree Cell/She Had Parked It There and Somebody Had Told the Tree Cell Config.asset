@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Parked It There and Somebody Had Told the Tree Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Parked It There and Somebody Had Told the Tree
+  Description: There was a birch and there was a lump in it, up near the top, and it was all twigs. It was like a bird had started a nest and lost its temper. And it was a sort of a mould. It had got in at one bud and it had told the bud, go on. And there is something in a tree that says when to stop and it had put its hand over that one's mouth. And so it was twigs, and they had twigs. And everybody had said that it was a witch had gone over and she had caught it on something. And there was a woman in the village who was quite old, and she had one tooth and a cat, and she could not help it. And every time there was a new one they had looked at her. And there was a storm and it had come down, it was as big as a cow, and it was in the road, and nobody would touch it. And there was the vicar's car on one side and there was the milk on the other. And she had come out. And she had walked all round it. And there were a hundred things living in there, there were moths in it and there was a wren and there was a mouse with her arms full, and they had all of them looked at her. And she had got hold of it by the stick. And she had said, well, it is a bit big for me but thank you. And she had taken it in. Fly in through the twigs, mind the wren, round the core, and put it back where you found it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d0ce4380399d92b189011e035e0a35e7, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 302650d59bd6e15aaf492a7b92d3bb82, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0a6b0406a5f97f4cb5eea8a97ced3aed, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 12500
+    FrenzyExit: 11900
+    RestlessEnterVolume: 27088200
+    RestlessExitVolume: 27085000
+    FrenzyEnterVolume: 27138600
+    FrenzyExitVolume: 27129000

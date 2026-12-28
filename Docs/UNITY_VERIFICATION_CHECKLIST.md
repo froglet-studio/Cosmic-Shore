@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, The Hat Turned Round to See Who It Was and So Did He to It Said Squirrel Proof and There Was a Squirrel Reading It (2026-12-27, `claude/forest-cells-201`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{oasthousewood,cruckbarnwood,bambooscaffoldwood,logburnerwood,toytrainwood,toyblockswood,eeltrapwood,witchsbroomwood,alderwood,rockinghorsewood,snowfencewood,birdtablewood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] The Hat Turned Round to See Who It Was and So Did He: in at the door, up through the slats, round the core, and stay awake.
+- [ ] They Went Out and Looked for a Tree With a Bad Back: in under the bends, along the ridge, round the core, and look for a crooked one.
+- [ ] Not One of Them Was Tied On and Every Knot Was Tied: in between the poles, up past the lunch, round the core, and do a turn and a tuck.
+- [ ] It Warmed Them When They Cut It and Again and Then Again: in at the little door, through the flames, round the core, and shut it after you.
+- [ ] It Went Under the Sofa Bridge and Out by the Radiator: in along the rails, under the bridge, round the core, and mind your knees.
+- [ ] It Was the Highest Ever and There Was a Baby Coming: in under the arch, quite slowly, round the core, and do not breathe on it.
+- [ ] It Is Quite Easy to Get In and That Is All It Says: in at the wide end, past the points, round the core, and out at the thin one.
+- [ ] She Had Parked It There and Somebody Had Told the Tree: in through the twigs, mind the wren, round the core, and put it back where you found it.
+- [ ] The Whole Town Was Standing On a Wood and It Was Fine: in under the floor, up through the wood, round the core, and do not ask if it is sinking.
+- [ ] He Had Been to Persia Eleven Times on the One Carpet: in past the hooves, under the girth, round the core, and lean back.
+- [ ] You Put It Up in August and You Feel a Fool All August: in through the gaps, along the wire, round the core, and feel a fool all August.
+- [ ] It Said Squirrel Proof and There Was a Squirrel Reading It: in under the roof, over the seeds, round the core, and mind the grease.
+
 ## 🔴 Twelve forests, You Lean On It and Nothing and Then It Has Always Moved to It Would Burn for Nine Days and She Had Asked for Eight (2026-12-27, `claude/forest-cells-200`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{lockgatewood,hayloftwood,noticeboardwood,woodpigeonwood,quebrachowood,rabbithutchwood,soapboxwood,windowboxwood,fumitorywood,periwinklewood,fritillarywood,agarwoodwood}.py`.

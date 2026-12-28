@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Said Squirrel Proof and There Was a Squirrel Reading It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Said Squirrel Proof and There Was a Squirrel Reading It
+  Description: There was a table and it was on a pole, and it was a little house with a roof on and nothing else, and it was outside of the kitchen window. And there was a woman who had not been very well. And her son had put it up. And it was seeds and it was half a coconut. And there was nobody for four days. And then there was a blue one. And there was a robin and he would not have the other robin, and there was a big soft thing that was a dove and it had sat in the dinner. And she had got a book. And she had got up a bit earlier for it. And there was a list on the fridge. And then there was a squirrel and he had eaten the lot. And there was a thing you could get, it was a sort of a hat for the pole, and it was grease, and it was chilli powder. And he had gone along the washing line on his hands. And he had come down off the roof on a plant pot. And she had been out there in the rain with a wire and a pair of pliers and her tongue out. And her son had rung up. And he had said, how are you, are you resting. And she had said, I cannot talk now, he has got a run up. And he was on the shed with his elbows back. And she had put down the phone. And she had thought, I bet you can. Fly in under the roof, over the seeds, round the core, and mind the grease.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5aeaeb39f92d38e5cd79bda32de252b3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 572b8ce13fe70bc86dab38f652f0cf5d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 12000
+    FrenzyExit: 11400
+    RestlessEnterVolume: 38125200
+    RestlessExitVolume: 38122000
+    FrenzyEnterVolume: 38175600
+    FrenzyExitVolume: 38166000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Went Out and Looked for a Tree With a Bad Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Went Out and Looked for a Tree With a Bad Back
+  Description: There was a barn and it was seven hundred years old and it had no nails in it. And it was made out of bent ones. If you want a straight tree then you go where everybody goes, but if you want a bent one you have to walk about. And there were two men who had walked about for a winter with their heads on one side. And there was one on a bank that had fallen over when it was small and had thought better of it. And they had cut it down and they had split it down the middle, and there were two of it, and they were the same. And they had stood them up and leaned them on each other at the top. And that was one. And it was five of those, and they put the roof on after. And it was like being in a boat that somebody had turned over. And there was hay in it and there were cows in it, and there was a wedding, and there were soldiers, and there was a man had hung up his coat in fifteen hundred and it was still there. It was only the peg. And there was a man had come to see if it was safe. He had a hard hat and he had a hammer and he had gone along all five. And he had listened to it. And he had put his hand flat on one. And he said to them, I would worry about the house. Fly in under the bends, along the ridge, round the core, and look for a crooked one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a5bbe936e135d59a21dd543ef7e33188, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dc3397bb74bc3892000109a30b94d36d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 904ee90599d1bcc07e17e5e64a390d11, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9d004910376cc9ea014e9d9ccd216521, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 14900
+    FrenzyExit: 14300
+    RestlessEnterVolume: 50775200
+    RestlessExitVolume: 50772000
+    FrenzyEnterVolume: 50825600
+    FrenzyExitVolume: 50816000

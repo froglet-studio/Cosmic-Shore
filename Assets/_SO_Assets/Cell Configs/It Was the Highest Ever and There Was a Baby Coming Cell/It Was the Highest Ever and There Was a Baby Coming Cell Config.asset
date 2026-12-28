@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was the Highest Ever and There Was a Baby Coming Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was the Highest Ever and There Was a Baby Coming
+  Description: There were bricks and they were maple and they had a letter on the front, and an animal on the side, and there were tooth marks on the G. And there was a boy who was five and he was an architect. And it was going to be an arch. Everybody does a tower. And an arch is no good at all until the last one, it is only two towers that are falling over, and he had got his knee on one side and his foot on the other, and he had one hand. And he had asked if somebody would hold it. And nobody had come. And there was his sister. She was eleven months. She had been put down over by the door. And she could not walk, but she had a way of getting about on her bottom that was quicker, and she had seen it. And she had never in her life seen anything so good. And she was coming. And he had said, no. He said, no, no, no. And he could not move, because of his foot. And she had got there. And she had put out her hand and it had been in her mouth. And there was a brick in it. It was an H. And she had put it up on the top, in the gap, and it went in. And he had taken away his knee. And he had taken away his foot. And they had both sat there. And then she had knocked it down. Fly in under the arch, quite slowly, round the core, and do not breathe on it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 309b428a34f51c34a28ce71786daab3a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2464eb95fe7dff93aab64db9335539ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b3ae24782f03f4136b957166ccd1bd80, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 53ab0980581e8746a26831f520c436c9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 13400
+    FrenzyExit: 12800
+    RestlessEnterVolume: 17079200
+    RestlessExitVolume: 17076000
+    FrenzyEnterVolume: 17127600
+    FrenzyExitVolume: 17118000
