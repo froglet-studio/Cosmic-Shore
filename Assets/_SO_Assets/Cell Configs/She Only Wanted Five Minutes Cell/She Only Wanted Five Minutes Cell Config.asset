@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Only Wanted Five Minutes Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Only Wanted Five Minutes
+  Description: The core is the door, and there has never been one before. It was all just open. You would be having your supper, and somebody would come in and sit on it. There was a draught, and there was an uncle. And Oona had been looking at a big flat stone. And on Tuesday she went in, and she got her back against it, and she pushed it across. And it was quiet. She had never heard that. She sat down, and she put her feet in some water. And they all came home. There were sixty of them, with the fish, and it had gone. They felt all along the hill. They tried the one next door. Somebody said that they had had a cave when he went out. They stood there, and it got dark, and nobody could think of anything, and one of them had leaned his club on it, and it slipped. It went bonk. And a voice said, who is it. Well, nobody had ever asked them that. They had a talk about it. It took quite a time. And in the end one of them put his mouth up close, and he said, it is only us. And there was a bit of a splash. She said, I shall be out in a minute. She had thought of that one as well. They have all gone home and done it now. You can hear it all the way up the valley of an evening, it goes bonk, and then it goes, who is it. They need not ask. It is always the uncle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 94105d937d422672968fe9651cf0c49c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 42e14f49915bffcf1674e025f7d26657, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 739a1f2ffca5bda6d9b316c3d3677a76, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5db5759048f809d3c98eb4f6d6bbc29b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: de6aaaa873920d0382d1c4bf6081f058, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 21300
+    FrenzyExit: 20700
+    RestlessEnterVolume: 195840200
+    RestlessExitVolume: 195837000
+    FrenzyEnterVolume: 195899600
+    FrenzyExitVolume: 195890000
