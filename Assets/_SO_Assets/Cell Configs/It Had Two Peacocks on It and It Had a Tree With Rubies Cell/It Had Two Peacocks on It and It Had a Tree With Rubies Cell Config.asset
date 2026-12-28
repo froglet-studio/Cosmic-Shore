@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Two Peacocks on It and It Had a Tree With Rubies Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Two Peacocks on It and It Had a Tree With Rubies
+  Description: There was a man who had the most of everything. And he had a building put up for his wife when she died, and it was white, and everybody has seen that one. But he had a chair as well. And it cost twice as much. And he had got so many jewels, and they were all in boxes, and he said, what is the good of that. So he told them to put it all on a chair. And it was a ton of gold. And it took seven years. And it was like a bed with a roof on. And it had twelve posts, and they were emeralds. And there were three steps to get up. And on the roof there were two peacocks, and their tails were up, and they were sapphires, and they each had a ruby on the front and it was as big as an egg, and there was a pearl hanging down like a pear. And there was a tree in between, and it had diamonds on for leaves. And there was one diamond, and it was the size of half a hen's egg, and it was so that he could look at it when he was sitting there. And he sat on it. And he sat with his legs crossed. And people came in at the other end, and they had to put something over their eyes. And he was thinking about his knees. And there was another man, a hundred years after, and he came with an army, and he took it away on some camels, and it got broken up, and nobody knows where it is. Somebody has got a bit. And his sons shut him up in a room in the end. And it had a window. And he could see the white one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 80bccd2855fd9f27b37c219f99edb2f3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 74d6d90da42fef52f74410a0e0e77ed7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 43317200
+    RestlessExitVolume: 43314000
+    FrenzyEnterVolume: 43364600
+    FrenzyExitVolume: 43355000
