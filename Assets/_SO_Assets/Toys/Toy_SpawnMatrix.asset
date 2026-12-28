@@ -29303,6 +29303,90 @@ MonoBehaviour:
     - shelf: SeeingRedFlora
       config: SeeingRed Flora Time
       id: 9fed86475cde1c3c1fe28cc7b1ed262a
+  - Name: MostlyBluff
+    configs:
+    - shelf: MostlyBluffFlora
+      config: MostlyBluff Flora Charge
+      id: 5636ed554eb820abdcf06c0a5920585b
+    - shelf: MostlyBluffFlora
+      config: MostlyBluff Flora Mass
+      id: 372daf6a7d7e55e585870ab955f7487a
+    - shelf: MostlyBluffFlora
+      config: MostlyBluff Flora Space
+      id: 34d982a5ee97c8cc6dedcf54402c5bfe
+    - shelf: MostlyBluffFlora
+      config: MostlyBluff Flora Time
+      id: 1ff1d5923248aff9f19e58cb84457fd8
+  - Name: LookIntoMyEyes
+    configs:
+    - shelf: LookIntoMyEyesFlora
+      config: LookIntoMyEyes Flora Charge
+      id: 94671a296bf006c18578b410d2a16863
+    - shelf: LookIntoMyEyesFlora
+      config: LookIntoMyEyes Flora Mass
+      id: c3512250ae4d363d86e97f9e7438d93f
+    - shelf: LookIntoMyEyesFlora
+      config: LookIntoMyEyes Flora Space
+      id: e13114675ef9a910d73ea40646984793
+    - shelf: LookIntoMyEyesFlora
+      config: LookIntoMyEyes Flora Time
+      id: 5882ce7a8431b5e8d1ecf127d37ee50f
+  - Name: ItIsAllInTheStare
+    configs:
+    - shelf: ItIsAllInTheStareFlora
+      config: ItIsAllInTheStare Flora Charge
+      id: 6bd886d2410662e8c7a03541c751545a
+    - shelf: ItIsAllInTheStareFlora
+      config: ItIsAllInTheStare Flora Mass
+      id: 91b28de4616e73ba1bd6aefba7785fe1
+    - shelf: ItIsAllInTheStareFlora
+      config: ItIsAllInTheStare Flora Space
+      id: c9110a7bcf610e448c9aa8a552518b82
+    - shelf: ItIsAllInTheStareFlora
+      config: ItIsAllInTheStare Flora Time
+      id: a6a5aae3e82d908eb408be213673853f
+  - Name: SmallAlterations
+    configs:
+    - shelf: SmallAlterationsFlora
+      config: SmallAlterations Flora Charge
+      id: 449758be2f2d41f0e948a73ece293c8c
+    - shelf: SmallAlterationsFlora
+      config: SmallAlterations Flora Mass
+      id: 9ea0748bb256f00c732ef794f8970c12
+    - shelf: SmallAlterationsFlora
+      config: SmallAlterations Flora Space
+      id: 9718dc8ae7566057c8e3f65ed95d2faa
+    - shelf: SmallAlterationsFlora
+      config: SmallAlterations Flora Time
+      id: 7b50ac039f7f27d21d4069504764c506
+  - Name: FindersNotKeepers
+    configs:
+    - shelf: FindersNotKeepersFlora
+      config: FindersNotKeepers Flora Charge
+      id: 1d470ada73813c0cf1175d5d0474422c
+    - shelf: FindersNotKeepersFlora
+      config: FindersNotKeepers Flora Mass
+      id: 1096b038e31b0dd7ed9267e3e1ac1b72
+    - shelf: FindersNotKeepersFlora
+      config: FindersNotKeepers Flora Space
+      id: 6b5f69ceacbc4c52602bc99f39c84cb6
+    - shelf: FindersNotKeepersFlora
+      config: FindersNotKeepers Flora Time
+      id: dd1644718fcc97c772dc73acb0098340
+  - Name: UpYouGo
+    configs:
+    - shelf: UpYouGoFlora
+      config: UpYouGo Flora Charge
+      id: 96324f81fe8cdf3b741909231322f413
+    - shelf: UpYouGoFlora
+      config: UpYouGo Flora Mass
+      id: 8adaffd162a5d56eb9ac481bbca60763
+    - shelf: UpYouGoFlora
+      config: UpYouGo Flora Space
+      id: 9eb03b7097fd43041c49ac788cc19d05
+    - shelf: UpYouGoFlora
+      config: UpYouGo Flora Time
+      id: 624a02d100e4948520d784f58cf5221d
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -33548,6 +33632,18 @@ MonoBehaviour:
     Description: "It cannot sweat, so it bought a coat. Each element is its own plant."
   - Species: SeeingRed
     Description: "It had tried looking frightening. Each element is its own plant."
+  - Species: MostlyBluff
+    Description: "One of them bites. The other is hoping you will not ask which. Each element is its own plant."
+  - Species: LookIntoMyEyes
+    Description: "The stripes were only to hold its attention. Each element is its own plant."
+  - Species: ItIsAllInTheStare
+    Description: "Nobody has been bitten. They have only been looked at. Each element is its own plant."
+  - Species: SmallAlterations
+    Description: "It uses its own needle and somebody else's cloth. Each element is its own plant."
+  - Species: FindersNotKeepers
+    Description: "It finds them. Somebody else has the omelette. Each element is its own plant."
+  - Species: UpYouGo
+    Description: "The way down is not mentioned until later. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

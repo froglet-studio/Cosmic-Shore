@@ -1264,6 +1264,11 @@ Each of these was wrong in the first picture and right after the change named.
 * **A flat animal is drawn flat**: a horned lizard as tall as it was long was a stegosaurus.
 * **The strange true detail named it**: four small legs under a jacana's wing, blood from a lizard's eye. Both judges knew the story at once.
 * **A web can stand behind an animal** when its threads are under 3 units wide and the animal's tiles over 6.
+* **Imposter under original, with the very same head**: a caterpillar beneath the viper it copies was named by both judges, idea and all.
+* **A bear is a head with round ears on a barrel, and the head must be bent toward what it looks at**; in line with a climbing body it was a bird.
+* **Two animals large and apart beat five crowded**: overlapping sheep hid each other's faces.
+* **What is hidden under the ground is shown in a gap cut right through**, right under the nose that smells it.
+* **A face in the moon on a ring round the Earth was six masks or an atom**: tidal locking failed; try it only with a really different idea.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

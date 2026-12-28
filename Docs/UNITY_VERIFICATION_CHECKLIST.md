@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 FindersNotKeepers, LookIntoMyEyes, UpYouGo, SmallAlterations, MostlyBluff, ItIsAllInTheStare (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **FindersNotKeepers**: can the two truffles be seen in the gap under the grass?
+2. **LookIntoMyEyes**: does the raised pair of arms read as the cuttlefish's, not as horns?
+3. **UpYouGo**: do the bears' heads sit on their shoulders?
+4. **SmallAlterations**: does the thread reach from the seam to the bill?
+5. **MostlyBluff**: is the lower one seen as a caterpillar?
+6. **ItIsAllInTheStare**: is it a dog and not a wolf?
+
 ## 🔴 ExtraPetal, CountTheLegs, SeeingRed, PayMeTomorrow, NoSweat, SavedForLater (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
