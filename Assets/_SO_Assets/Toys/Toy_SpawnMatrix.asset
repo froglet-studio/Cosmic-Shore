@@ -25215,6 +25215,90 @@ MonoBehaviour:
     - shelf: QuillsOrNeedlesFlora
       config: QuillsOrNeedles Flora Time
       id: 94b68486d6db77299ddeb313854835cc
+  - Name: HowlOrBark
+    configs:
+    - shelf: HowlOrBarkFlora
+      config: HowlOrBark Flora Charge
+      id: 8d8de6d27f0ddd402366acc5fd85e41e
+    - shelf: HowlOrBarkFlora
+      config: HowlOrBark Flora Mass
+      id: ba2e7ba41b6b501564dcbaf1a3162347
+    - shelf: HowlOrBarkFlora
+      config: HowlOrBark Flora Space
+      id: 904712d185fe58c9d6cf10f0bc8a4f6e
+    - shelf: HowlOrBarkFlora
+      config: HowlOrBark Flora Time
+      id: eec38c54bfa447566b6bc73369033ac1
+  - Name: ScaleOrSkin
+    configs:
+    - shelf: ScaleOrSkinFlora
+      config: ScaleOrSkin Flora Charge
+      id: df89f160be2a791119feb9c75aae23cd
+    - shelf: ScaleOrSkinFlora
+      config: ScaleOrSkin Flora Mass
+      id: 9865c2877a92128912fc7432f18f9bf0
+    - shelf: ScaleOrSkinFlora
+      config: ScaleOrSkin Flora Space
+      id: f9859e1ed8d9e08dc4e139a0396d064e
+    - shelf: ScaleOrSkinFlora
+      config: ScaleOrSkin Flora Time
+      id: 1e1c218c210955672966825bbfec6442
+  - Name: CurveOrStraight
+    configs:
+    - shelf: CurveOrStraightFlora
+      config: CurveOrStraight Flora Charge
+      id: b6227bcbf0092f57295123c6348838b7
+    - shelf: CurveOrStraightFlora
+      config: CurveOrStraight Flora Mass
+      id: 2f9e3a8492539b3d556181a17b169f21
+    - shelf: CurveOrStraightFlora
+      config: CurveOrStraight Flora Space
+      id: 97f83fe48a6686a8dfa809a8ba1eb6cc
+    - shelf: CurveOrStraightFlora
+      config: CurveOrStraight Flora Time
+      id: 1940a9a5b427bef3009a49698dd9a8d6
+  - Name: HumpOrLevel
+    configs:
+    - shelf: HumpOrLevelFlora
+      config: HumpOrLevel Flora Charge
+      id: 614b7cdbd4b6d18b7c8dd84950f38c92
+    - shelf: HumpOrLevelFlora
+      config: HumpOrLevel Flora Mass
+      id: e36e90f808f324e038e9bb38b1de8b55
+    - shelf: HumpOrLevelFlora
+      config: HumpOrLevel Flora Space
+      id: 935a015180842f438293d6476c7c1f76
+    - shelf: HumpOrLevelFlora
+      config: HumpOrLevel Flora Time
+      id: 2207476da2b7ecb1b3c8c267b64f4a41
+  - Name: FeatheredOrBare
+    configs:
+    - shelf: FeatheredOrBareFlora
+      config: FeatheredOrBare Flora Charge
+      id: 8dc33ee0be79ddc9cec93712fa79c824
+    - shelf: FeatheredOrBareFlora
+      config: FeatheredOrBare Flora Mass
+      id: 2ad54873f593e9c0f91763afba4878f7
+    - shelf: FeatheredOrBareFlora
+      config: FeatheredOrBare Flora Space
+      id: 37e03b5abd8ba1f9e0315cd613e22248
+    - shelf: FeatheredOrBareFlora
+      config: FeatheredOrBare Flora Time
+      id: 6cfa740262c5b167d450b4dc4bbc1a99
+  - Name: DownOrUp
+    configs:
+    - shelf: DownOrUpFlora
+      config: DownOrUp Flora Charge
+      id: f7a37c77d9770e4cc37ad483b80e8ced
+    - shelf: DownOrUpFlora
+      config: DownOrUp Flora Mass
+      id: 136a09531eb09c8adab75fea82b8f810
+    - shelf: DownOrUpFlora
+      config: DownOrUp Flora Space
+      id: 3e6aae84ee2714d666463a823f61505e
+    - shelf: DownOrUpFlora
+      config: DownOrUp Flora Time
+      id: e7df2c7d22e672add9cd54f37fd4b3e0
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -28876,6 +28960,18 @@ MonoBehaviour:
     Description: "One waits up there all day. The other is already past you. Each element is its own plant."
   - Species: QuillsOrNeedles
     Description: "Hug neither, but one of them twice as much. Each element is its own plant."
+  - Species: HowlOrBark
+    Description: "One of them is what the other one's grandmother warned it about. Each element is its own plant."
+  - Species: ScaleOrSkin
+    Description: "One left the water for good. The other still goes back to say sorry. Each element is its own plant."
+  - Species: CurveOrStraight
+    Description: "The same bird, asked two different questions. Each element is its own plant."
+  - Species: HumpOrLevel
+    Description: "Same family. One of them never agreed to the fence. Each element is its own plant."
+  - Species: FeatheredOrBare
+    Description: "One kills for its dinner and gets on the flag. Each element is its own plant."
+  - Species: DownOrUp
+    Description: "A thousand years to the finger's width, and they can already see each other. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

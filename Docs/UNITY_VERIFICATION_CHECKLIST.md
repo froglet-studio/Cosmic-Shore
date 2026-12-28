@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 HowlOrBark, ScaleOrSkin, CurveOrStraight, HumpOrLevel, FeatheredOrBare, DownOrUp (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **HowlOrBark**: is the upper one a wolf, and the fox's tail its own?
+2. **ScaleOrSkin**: from above, can you tell the lizard's toes from the newt's?
+3. **CurveOrStraight**: does the goose's head stand clear of the swan's water?
+4. **HumpOrLevel**: are the gaps in the cow patches, or missing prisms?
+5. **FeatheredOrBare**: eagle and vulture, or a parrot and an ibis?
+6. **DownOrUp**: do the drops read as drops?
+
 ## 🔴 HouseOrNone, CrabOrLobster, EarsAndTail, ManeOrStripes, HornOrMouth, FarEnds, TwoToes, FingersOrPoints, QuillsOrNeedles (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

@@ -1061,6 +1061,9 @@ Each of these was wrong in the first picture and right after the change named.
 * **Give a horn, a bill or an ear its own part.** As a corner of an outline it is thinner than a tile and comes out as a few loose pieces.
 * **The first piece of a bill set inside the head is dropped.** Start it just outside the head's radius, or it floats.
 * **Leaves on a twig under an animal read as its legs.** Keep the thing it stands on bare.
+* **Two bodies of one build need a bare sky behind them.** Stones and ripples under a lizard and a newt hid both; with nothing there, the toes and the tails told them apart.
+* **Spots on a face do not work.** Rings cut in a leopard's brow ran into the eyes. Say it with a whole body, or with another animal.
+* **A neck of feathers is a column, not a skirt.** Let it widen by no more than half, or the head sits on a ghost.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

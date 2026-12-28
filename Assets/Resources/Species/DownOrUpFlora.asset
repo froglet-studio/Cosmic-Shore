@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: DownOrUpFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 136a09531eb09c8adab75fea82b8f810, type: 2}
+  - {fileID: 11400000, guid: 3e6aae84ee2714d666463a823f61505e, type: 2}
+  - {fileID: 11400000, guid: e7df2c7d22e672add9cd54f37fd4b3e0, type: 2}
+  - {fileID: 11400000, guid: f7a37c77d9770e4cc37ad483b80e8ced, type: 2}
