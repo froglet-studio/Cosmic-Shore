@@ -5562,6 +5562,16 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 PullsItUp, SaysItOnce, DryOrWet, ComesOutSoft, OneWayIn (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **PullsItUp**: do the arrows inside the trunk read as climbing?
+2. **SaysItOnce**: does the spray reach the fox, and does the tail read as a brush?
+3. **DryOrWet**: do the shut and the open cone read as the same thing?
+4. **ComesOutSoft**: does the empty shell read as empty beside the whole crab?
+5. **OneWayIn**: do the two arrows read as a squeeze?
+
 ## 🔴 LastGoodDay, OutOfACrash, GoneInABlink, OneOtter, FromOneWolf, BackEndFirst (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

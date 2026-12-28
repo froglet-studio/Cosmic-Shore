@@ -1149,6 +1149,10 @@ Each of these was wrong in the first picture and right after the change named.
 * **Show an animal in its best-known pose, not the one the story needs.** The otter diving read as nothing; afloat on its back with an urchin on its belly it was named at once.
 * **One ancestor over its descendants needs only arrows**: a wolf over a dachshund, a poodle and a bulldog. Take the breeds with the least alike outlines.
 * **Neck and head belong in the same outline as the body.** A camel with its neck set on as a chain was a camel and a swan.
+* **One thing twice with its cause drawn above it** (rain and sun over a pine cone) was named by both judges, sure 5. It is the surest picture there is.
+* **An empty thing is an outline, a whole one is filled**: that alone told a crab from its cast shell.
+* **A tail of hair is a filled plume with tufts lying along its edge**; tufts standing off it on stalks made a cactus of it.
+* **Before drawing, ask the index what the thing DOES as well as what it is.** The pores of a leaf were drawn twice because the first ones are described as "the mouths a leaf breathes through".
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

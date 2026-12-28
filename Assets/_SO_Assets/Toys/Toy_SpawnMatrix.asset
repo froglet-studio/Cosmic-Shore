@@ -27189,6 +27189,76 @@ MonoBehaviour:
     - shelf: GoneInABlinkFlora
       config: GoneInABlink Flora Time
       id: 64553a12cc0ce916f550405b99684c61
+  - Name: PullsItUp
+    configs:
+    - shelf: PullsItUpFlora
+      config: PullsItUp Flora Charge
+      id: 145558945283001ff8a029940e65f8e4
+    - shelf: PullsItUpFlora
+      config: PullsItUp Flora Mass
+      id: 382b425265dd76f421e63c51ec3bd1da
+    - shelf: PullsItUpFlora
+      config: PullsItUp Flora Space
+      id: 813da760adeba9399ac01dcdb8d93f96
+    - shelf: PullsItUpFlora
+      config: PullsItUp Flora Time
+      id: 882a8a25771d3644382c725baa3c65ee
+  - Name: SaysItOnce
+    configs:
+    - shelf: SaysItOnceFlora
+      config: SaysItOnce Flora Charge
+      id: 140d6d3e9271388cfb455386e0eef521
+    - shelf: SaysItOnceFlora
+      config: SaysItOnce Flora Mass
+      id: 45626bc76d52fcc1d30fdbe62a880e20
+    - shelf: SaysItOnceFlora
+      config: SaysItOnce Flora Space
+      id: a9aad40843e93d8133f90066ca7b20fb
+    - shelf: SaysItOnceFlora
+      config: SaysItOnce Flora Time
+      id: 70b7639fdc17c3074fa48749367ca40d
+  - Name: ComesOutSoft
+    configs:
+    - shelf: ComesOutSoftFlora
+      config: ComesOutSoft Flora Charge
+      id: ae0657ebfb98d584988cc693b8c49835
+    - shelf: ComesOutSoftFlora
+      config: ComesOutSoft Flora Mass
+      id: fcce4c590410271214e9b447b59a60e6
+    - shelf: ComesOutSoftFlora
+      config: ComesOutSoft Flora Space
+      id: 382e899af24dfce388a2c8dc133b9495
+    - shelf: ComesOutSoftFlora
+      config: ComesOutSoft Flora Time
+      id: 06a215cfdd08fab5e32ceaa357f372c6
+  - Name: OneWayIn
+    configs:
+    - shelf: OneWayInFlora
+      config: OneWayIn Flora Charge
+      id: eef57e6fc08d716c069b6913199bdbf8
+    - shelf: OneWayInFlora
+      config: OneWayIn Flora Mass
+      id: 717ad94de1b263a3e40b8506b1e1e6a4
+    - shelf: OneWayInFlora
+      config: OneWayIn Flora Space
+      id: a725c3b8411d08189afa0ebb09faaa10
+    - shelf: OneWayInFlora
+      config: OneWayIn Flora Time
+      id: 2f543ca72beb492e6d1400616a9b2aa8
+  - Name: DryOrWet
+    configs:
+    - shelf: DryOrWetFlora
+      config: DryOrWet Flora Charge
+      id: f3e8c2ba7ceb9dbe8a2b36bf03b8dfce
+    - shelf: DryOrWetFlora
+      config: DryOrWet Flora Mass
+      id: bb48f13c5851a2a038204b3bd086b487
+    - shelf: DryOrWetFlora
+      config: DryOrWet Flora Space
+      id: a85a89566538ee3ad909e49adc0b32d6
+    - shelf: DryOrWetFlora
+      config: DryOrWet Flora Time
+      id: 8ccdfbe0f3b57d5aade3360eb60d8679
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -31132,6 +31202,16 @@ MonoBehaviour:
     Description: "The best thing that ever came of an accident. Each element is its own plant."
   - Species: GoneInABlink
     Description: "It swallows with its eyes. Each element is its own plant."
+  - Species: PullsItUp
+    Description: "A hundred feet without a pump. Each element is its own plant."
+  - Species: SaysItOnce
+    Description: "It only asks politely once. Each element is its own plant."
+  - Species: ComesOutSoft
+    Description: "Nothing to wear for a week. Each element is its own plant."
+  - Species: OneWayIn
+    Description: "It works standing on your head. Each element is its own plant."
+  - Species: DryOrWet
+    Description: "It has never been wrong about today. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
