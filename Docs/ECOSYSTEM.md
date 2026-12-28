@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Could Go Either Way, It Was the Biggest Until Just Now, Not the Feet, One Elephant, Two Elephants, It Was by the Door a Minute Ago, I Am Sorry, But** (2026-12-25), six cells:
+
+- **It Could Go Either Way**: You are inside a maybe. It is made of corridors that fork, and each fork forks again, and every one bends just before you would see the end of it. People have lived in here for years. They are quite comfortable. A lady comes round with a list and a pencil and asks if you will be wanting a firm answer, and nobody has ever said.
+- **It Was the Biggest Until Just Now**: This is where the numbers stop. They come marching round the inside of the sky in rows, getting longer, until they reach a wall with a chair and a man with a paintbrush, who paints the last one. Then a small girl says, and one. He has asked her mother to have a word.
+- **Not the Feet**: You are inside a tickle. The walls are fingers, thousands, all wriggling in from every side, and none of them has touched anybody yet, and that is the worst part. Everybody has their elbows in. The mayor has gone already and he is only thinking about it.
+- **One Elephant, Two Elephants**: This is the gap between the lightning and the thunder. The flash is still standing there at one side of the sky, all branches, and the bang is on its way from the other in rings. In between is quite a nice little town where everybody counts elephants. The elephants come through at regular times.
+- **It Was by the Door a Minute Ago**: You are inside a hurry. Everything in here leans over the way it is going, the houses and the trees and the walls, and it is all going out of the same door. There is toast in the air. Somebody has gone back for the keys, and somebody has gone back for them.
+- **I Am Sorry, But**: You are inside an apology. It starts off very well. It is all soft and pink and going the right way. And then in the middle there is a great big but, right across the whole of it, like a wall across a road, and on the other side it is all pointing at you.
+
 **It Sticks, This Time of Year, He Is All Right, He Is Just Tired, It Is in One of These, She Has Got a Bit Left, Go On, Then, There Are Some of Them Out There** (2026-12-25), six cells:
 
 - **It Sticks, This Time of Year**: The night is a shell all the way round and there is a crack in it with orange coming through, and four men with a very long spoon who do this every morning.

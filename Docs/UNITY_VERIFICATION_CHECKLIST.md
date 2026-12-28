@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Could Go Either Way, It Was the Biggest Until Just Now, Not the Feet, One Elephant, Two Elephants, It Was by the Door a Minute Ago, I Am Sorry, But (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Could Go Either Way, It Was the Biggest Until Just Now, Not the Feet, One Elephant, Two Elephants, It Was by the Door a Minute Ago, I Am Sorry, But". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Could Go Either Way**: Take a corridor, and then the next one, and do not ask where it goes.
+2. **It Was the Biggest Until Just Now**: Along the rows from one, and up to the top before she says it again.
+3. **Not the Feet**: In and out of the fingers with your elbows in, and round the feather.
+4. **One Elephant, Two Elephants**: Off from the flash, over the elephants, and get there before the bang does.
+5. **It Was by the Door a Minute Ago**: The way that everything is leaning, and out by the door with whatever you have got.
+6. **I Am Sorry, But**: Through the cushions, and stop before the big word if you can.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Sticks, This Time of Year, He Is All Right, He Is Just Tired, It Is in One of These, She Has Got a Bit Left, Go On, Then, There Are Some of Them Out There (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Sticks, This Time of Year, He Is All Right, He Is Just Tired, It Is in One of These, She Has Got a Bit Left, Go On, Then, There Are Some of Them Out There". Never run in Unity. Toy Box, Cell Selector.
