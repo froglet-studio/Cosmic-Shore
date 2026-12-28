@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: We Do Not Stand on the Good Chairs, Uncle Desmond Cell Config
+  m_EditorClassIdentifier:
+  CellName: We Do Not Stand on the Good Chairs, Uncle Desmond
+  Description: You start at the back and you go to the front. And then you go from side to side. And then you go down again, it is on the top of the first ones. And it has not got hold of anything yet. It is only a lot of string. And then you go across, and this time it goes under and it goes over. And it still is not much. And then there is the corner ones. And you put the first of those in, and there it is, it all goes tight. And there was a woman who could not see, and she did it with her fingers, and she was singing. She had done nine hundred. And it had been in a dining room, it had held up a bishop. And there was a Christmas. And there was an uncle. And everybody said, get the steps, Desmond. And he said, it will hold. And it did, it held for all of the angel. It held for a bit of the wire. And it was holding on with every one that it had got, over and under. And there was a sort of a twang. And there he was, he was up to his thigh. He had still got the star. And nobody could speak. There was an aunt who had to go out. And it had been so ashamed. And it is up in the loft now. And they will not hear of it being mended. Fly in down the hole, over and under, round the core, and get the steps.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 50fec46ce785fa8db77630b98f8e12e2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 32d77cfaf2669e05ac5350d92db2008e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 23429200
+    RestlessExitVolume: 23426000
+    FrenzyEnterVolume: 23475600
+    FrenzyExitVolume: 23466000

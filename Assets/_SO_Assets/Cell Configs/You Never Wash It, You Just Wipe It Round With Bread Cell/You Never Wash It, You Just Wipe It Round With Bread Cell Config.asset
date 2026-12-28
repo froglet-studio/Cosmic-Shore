@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Never Wash It, You Just Wipe It Round With Bread Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Never Wash It, You Just Wipe It Round With Bread
+  Description: It had been a wedding present, and she had been told. They had said, you do not ever wash that. You wipe it round. And so there had never been any soap on it. And there was a great deal of oil had gone in, and there was garlic, it had been rubbed round with half of a clove for forty six years. And it had gone as dark as a violin. And it was all in there. There was the salad on the first night that she had burned the rest. There was a tomato from the year with no rain. There were the candles in, there was somebody who had come for one supper and he stopped for a month. It was a bowl and it did not forget a thing. And then it was at her daughter, she had got one of those machines. And there was a lad that was being helpful. And he had got it in his hand, and the machine was open, it had its tongue out. And it could smell the lemon. And it had thought, there goes the summer, there goes the lot of them. And there was a voice from the next room. She did not even look up. She was eighty nine. She said, not that one. And he put it down as if it was a baby. And there was a bit of bread. Fly in over the rim, between the fork and the spoon, round the core, and give it a wipe.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e0fb63402bf5a82a66ee7e8a4275e57f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1f1dc7d56ee253a2bafeaccd2c58b51b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 7900
+    FrenzyExit: 7300
+    RestlessEnterVolume: 39975200
+    RestlessExitVolume: 39972000
+    FrenzyEnterVolume: 40022600
+    FrenzyExitVolume: 40013000

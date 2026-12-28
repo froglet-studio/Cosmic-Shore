@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Not Rained Here Since His Granny Was Little Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Not Rained Here Since His Granny Was Little
+  Description: It had stood in the sand for a hundred and ten years, and it had seen rain four times. It had been very careful with it. It had kept some of it right in the middle for best. And it had got thorns, it had all of them on the outside, in case. And then it was dead, and it was dry, it was as light as a hat. And there was an old man. He sat with it over his knee. And he took the thorns, one at a time, and he pushed them in the other way. And it took him the whole of a week. He had a cup of little stones and he tipped them in, and he put a plug in it. And it lay on a shelf. And there was a boy, and he had been told not to touch. And he looked at the door. And he took it down, and he turned it up on its end. And he stopped. He had never heard that. There was nobody of his age who had. And it went on and on, it was soft, it was going down in the dark from one thorn to the next. And his granny was in the yard. She had a bucket. And she had put it down. She had come to the door and her face was all wet. And he said, sorry. And she said, no. She said, do it again. And it had always thought that it was no good at rain. Fly in at the window, from thorn to thorn, round the core, and turn it over.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1b9ac59f561aca0ca6013129f35c286, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4456f1a780c160dac6fbaf0f1d845d73, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0c1e043c2172cb7b8d97a8cd8734cdb2, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ca71a15382590ef743fc8f9cffb2c0cc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 169bc380ccd836a2823042cd014d242b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 75008200
+    RestlessExitVolume: 75005000
+    FrenzyEnterVolume: 75056600
+    FrenzyExitVolume: 75047000

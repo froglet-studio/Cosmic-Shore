@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, There Is a Moon in the Door and Somebody Is Humming to They Walked to Jerusalem and Back and Never Left the Roof (2026-12-27, `claude/forest-cells-179`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{outhousewood,beehotelwood,saladbowlwood,treeguardwood,rainstickwood,canechairwood,polelathewood,mapletapwood,sandpaperwood,bookshelfwood,hyssopwood,treadwheelwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] There Is a Moon in the Door and Somebody Is Humming: in at the moon, along the planks, round the core, and take your time.
+- [ ] She Has Asked for a Room on the Sunny Side: in over the doors, between the tubes, round the core, and wipe your feet, all six.
+- [ ] You Never Wash It, You Just Wipe It Round With Bread: in over the rim, between the fork and the spoon, round the core, and give it a wipe.
+- [ ] It Was Put There to Keep It Safe and Nobody Had the Key: in between the bars, round the trunk, round the core, and let it have a stretch.
+- [ ] It Has Not Rained Here Since His Granny Was Little: in at the window, from thorn to thorn, round the core, and turn it over.
+- [ ] We Do Not Stand on the Good Chairs, Uncle Desmond: in down the hole, over and under, round the core, and get the steps.
+- [ ] One Push for Him and One Pull for the Tree All Day: in down the string, over the shavings, round the core, and keep your foot going.
+- [ ] She Has Been Holding That Pancake Since the Thaw: in under the spout, down with the drip, round the core, and have it while it is hot.
+- [ ] It Has Made Everything Smooth but It Is Still Like That: in along the curl, between the grit, round the core, and go with the grain.
+- [ ] They Had All Been a Wood Once and They Still Whisper: in along the row, over the one that fell, round the core, and bring it back by the ninth.
+- [ ] The King Had Asked for It by Name in the Middle of a Night: in over the lip, between the whiskers, round the core, and come out clean.
+- [ ] They Walked to Jerusalem and Back and Never Left the Roof: in between the spokes, along the boards, round the core, and left foot first.
+
 ## 🔴 Twelve forests, It Had Been as High as a Church and Then There Was a Tree to There Are Five in the Bag and You Can Not Share Them Out (2026-12-27, `claude/forest-cells-178`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{kitetreewood,cattreewood,eyriewood,woodchipperwood,cochinealwood,shellacwood,birchgumwood,carawaywood,batboxwood,loglorrywood,splittingwood,almondwood}.py`.
