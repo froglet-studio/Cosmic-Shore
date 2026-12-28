@@ -5562,6 +5562,18 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 NetOrLines, PackedLooseOrFree, TwoOrFour, TurnOrFold, JoinOrSplit, ApartTogetherPast, RiverOrIce (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **ApartTogetherPast**: do the arrows show the way each slab moves?
+2. **RiverOrIce**: is there water in the bottom of the sharp valley?
+3. **NetOrLines**: is the right one a blade of grass, or a banana?
+4. **PackedLooseOrFree**: can you see into all three boxes?
+5. **TwoOrFour**: do the threads inside the cells show from across the cell?
+6. **TurnOrFold**: do the broken lines read as lines of symmetry, or as rays?
+7. **JoinOrSplit**: do the balls hold together as bunches?
+
 ## 🔴 PaddleOrRudder, ArrowOrOval, FlukeOrPaddle, TwoStrandsOrOne, ShakeOrSqueeze, AboveOrBelow (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

@@ -25467,6 +25467,104 @@ MonoBehaviour:
     - shelf: FlukeOrPaddleFlora
       config: FlukeOrPaddle Flora Time
       id: 08f3128842925ca292956667e00fc655
+  - Name: ApartTogetherPast
+    configs:
+    - shelf: ApartTogetherPastFlora
+      config: ApartTogetherPast Flora Charge
+      id: f108ac1336e4c9e85fff1b1c1476f971
+    - shelf: ApartTogetherPastFlora
+      config: ApartTogetherPast Flora Mass
+      id: a4aad01d060b10958b9c0d7a97b25ddd
+    - shelf: ApartTogetherPastFlora
+      config: ApartTogetherPast Flora Space
+      id: ac56b3b8e395f616e37d6741d4824b4e
+    - shelf: ApartTogetherPastFlora
+      config: ApartTogetherPast Flora Time
+      id: 85c9a7f421e67f36a1e970d4e00dcfec
+  - Name: RiverOrIce
+    configs:
+    - shelf: RiverOrIceFlora
+      config: RiverOrIce Flora Charge
+      id: 09624a9cd5d2e46bd772b93ceade8ccb
+    - shelf: RiverOrIceFlora
+      config: RiverOrIce Flora Mass
+      id: ae1e3bf3fcfeff9e639f432ab230e7cc
+    - shelf: RiverOrIceFlora
+      config: RiverOrIce Flora Space
+      id: 86fec5fbdcc171bf055d23099c2b0a9c
+    - shelf: RiverOrIceFlora
+      config: RiverOrIce Flora Time
+      id: 2478d07a6ada5de464afc3812bf675f0
+  - Name: TwoOrFour
+    configs:
+    - shelf: TwoOrFourFlora
+      config: TwoOrFour Flora Charge
+      id: 28e56e60071b8ae652c59d80af25bbb0
+    - shelf: TwoOrFourFlora
+      config: TwoOrFour Flora Mass
+      id: dc64c8ee6c724da2af3a46b25a9fdfda
+    - shelf: TwoOrFourFlora
+      config: TwoOrFour Flora Space
+      id: 1c3832c28e7aa08463a9a6597506517f
+    - shelf: TwoOrFourFlora
+      config: TwoOrFour Flora Time
+      id: e50e368a23e2302b40856a55d86d8300
+  - Name: TurnOrFold
+    configs:
+    - shelf: TurnOrFoldFlora
+      config: TurnOrFold Flora Charge
+      id: 60c54ab77ef6d40e6d1a2de8af286e42
+    - shelf: TurnOrFoldFlora
+      config: TurnOrFold Flora Mass
+      id: ad6ebc11cebdcf0a23fc73003f1f5eca
+    - shelf: TurnOrFoldFlora
+      config: TurnOrFold Flora Space
+      id: 8b682e9ca10bf33c0d8bbe2269f7fc52
+    - shelf: TurnOrFoldFlora
+      config: TurnOrFold Flora Time
+      id: 1ab5255ee3096e3c96e10f7795c4fdb5
+  - Name: JoinOrSplit
+    configs:
+    - shelf: JoinOrSplitFlora
+      config: JoinOrSplit Flora Charge
+      id: b6abc353663404dcb8cbe52ba4e0d6ed
+    - shelf: JoinOrSplitFlora
+      config: JoinOrSplit Flora Mass
+      id: fab8aaef465aef022ec07faad4c0e013
+    - shelf: JoinOrSplitFlora
+      config: JoinOrSplit Flora Space
+      id: be194b80a9b29014efaf7888c5bfb25c
+    - shelf: JoinOrSplitFlora
+      config: JoinOrSplit Flora Time
+      id: 58fd9583d083a0a06b29a6f79852e73f
+  - Name: NetOrLines
+    configs:
+    - shelf: NetOrLinesFlora
+      config: NetOrLines Flora Charge
+      id: bfe69515276f3d4be4b1cb43ba4f9ace
+    - shelf: NetOrLinesFlora
+      config: NetOrLines Flora Mass
+      id: fa43550fce593ae3beb303659d3c3bac
+    - shelf: NetOrLinesFlora
+      config: NetOrLines Flora Space
+      id: 09663a7841ae819b500b67bedacd6d51
+    - shelf: NetOrLinesFlora
+      config: NetOrLines Flora Time
+      id: 1e0e6bd6fbe2fdbcc9378a61e9a2d8db
+  - Name: PackedLooseOrFree
+    configs:
+    - shelf: PackedLooseOrFreeFlora
+      config: PackedLooseOrFree Flora Charge
+      id: f4585e70b903fafcf92567a65a13a637
+    - shelf: PackedLooseOrFreeFlora
+      config: PackedLooseOrFree Flora Mass
+      id: 71fca8115aedb1976ec8cedac1634f92
+    - shelf: PackedLooseOrFreeFlora
+      config: PackedLooseOrFree Flora Space
+      id: 4f12a16b6328c757d3ffa52e10e94309
+    - shelf: PackedLooseOrFreeFlora
+      config: PackedLooseOrFree Flora Time
+      id: b3433a05140dfdda29e828bf9a146dbb
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -29164,6 +29262,20 @@ MonoBehaviour:
     Description: "Only one of them would like you to be afraid. The other is hoping. Each element is its own plant."
   - Species: FlukeOrPaddle
     Description: "Sailors fell in love with one of them, and nobody will say which. Each element is its own plant."
+  - Species: ApartTogetherPast
+    Description: "Everything on the map got there by one of these. Each element is its own plant."
+  - Species: RiverOrIce
+    Description: "Water saws. Ice scoops. Each element is its own plant."
+  - Species: TwoOrFour
+    Description: "One way makes more of you. The other way makes somebody else. Each element is its own plant."
+  - Species: TurnOrFold
+    Description: "One can be folded five ways and the other only shut. Each element is its own plant."
+  - Species: JoinOrSplit
+    Description: "The sun does it by hugging. We do it by hitting. Each element is its own plant."
+  - Species: NetOrLines
+    Description: "One leaf is a town and the other is a railway. Each element is its own plant."
+  - Species: PackedLooseOrFree
+    Description: "Nothing changed but how much they fidget. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
