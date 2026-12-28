@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: OppositesGetOnFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 0d76709612545e8263ff4985ed19f4bc, type: 2}
+  - {fileID: 11400000, guid: 799b963a4555f88e14cfb4c12075b035, type: 2}
+  - {fileID: 11400000, guid: a3cbae305370ad4d95d0d4613dcfa0f1, type: 2}
+  - {fileID: 11400000, guid: d421e2d87d7bddd27fd39a740485f5dc, type: 2}

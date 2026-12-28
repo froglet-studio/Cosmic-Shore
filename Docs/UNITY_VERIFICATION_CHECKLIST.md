@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 StandsOnItsFinger, SameStuffThreeMoods, FourSmallFamilies, OppositesGetOn, WorksInTheBlood, CountTheElectrons (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **StandsOnItsFinger**: is the first one a flying reptile, or a bat?
+2. **SameStuffThreeMoods**: do the speed streaks read as movement?
+3. **FourSmallFamilies**: are all four hydrogens of the methane seen?
+4. **OppositesGetOn**: does the lower pair read as two charges, or two spiders?
+5. **WorksInTheBlood**: is the net read as a clot?
+6. **CountTheElectrons**: can the outer electrons be counted?
+
 ## 🔴 NeverGetsQuiet, ShortOfBreath, NobodyPutTheLightOn, FourWaysToBeALizard, FeetOnTheHead, EightLegsFourTrades (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

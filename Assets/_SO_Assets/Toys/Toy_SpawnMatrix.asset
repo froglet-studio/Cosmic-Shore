@@ -34525,6 +34525,90 @@ MonoBehaviour:
     - shelf: EightLegsFourTradesFlora
       config: EightLegsFourTrades Flora Time
       id: b378e81abfa61064dd106c3c1cc2e2c5
+  - Name: WorksInTheBlood
+    configs:
+    - shelf: WorksInTheBloodFlora
+      config: WorksInTheBlood Flora Charge
+      id: 4760504c3dc115c1c7ba7702d7ecb497
+    - shelf: WorksInTheBloodFlora
+      config: WorksInTheBlood Flora Mass
+      id: e81aee87f23e4c44b8a319ce31400e8a
+    - shelf: WorksInTheBloodFlora
+      config: WorksInTheBlood Flora Space
+      id: 49d81c1fca92349dd5645a88557c6e1b
+    - shelf: WorksInTheBloodFlora
+      config: WorksInTheBlood Flora Time
+      id: 040855675c9245d2a35b726c2c9f55a6
+  - Name: CountTheElectrons
+    configs:
+    - shelf: CountTheElectronsFlora
+      config: CountTheElectrons Flora Charge
+      id: 17d1a184c0ad2c4a2c9f580a2dd9af49
+    - shelf: CountTheElectronsFlora
+      config: CountTheElectrons Flora Mass
+      id: 72845863fea339dcb9287ebd7cea5346
+    - shelf: CountTheElectronsFlora
+      config: CountTheElectrons Flora Space
+      id: c6f095764ab1fc7c8533df0975c6b5f6
+    - shelf: CountTheElectronsFlora
+      config: CountTheElectrons Flora Time
+      id: 04eaba02c13f3d03b4da3c641309d843
+  - Name: FourSmallFamilies
+    configs:
+    - shelf: FourSmallFamiliesFlora
+      config: FourSmallFamilies Flora Charge
+      id: 842a521f79b618fa455bc0268376dcc9
+    - shelf: FourSmallFamiliesFlora
+      config: FourSmallFamilies Flora Mass
+      id: 7beb19032b38a37d1ad8d31bbad43e3d
+    - shelf: FourSmallFamiliesFlora
+      config: FourSmallFamilies Flora Space
+      id: 0ef5fd6c91144b002232ed85d3ed9045
+    - shelf: FourSmallFamiliesFlora
+      config: FourSmallFamilies Flora Time
+      id: 1fed5b1521fd46fd1989904b44bedaa9
+  - Name: OppositesGetOn
+    configs:
+    - shelf: OppositesGetOnFlora
+      config: OppositesGetOn Flora Charge
+      id: 799b963a4555f88e14cfb4c12075b035
+    - shelf: OppositesGetOnFlora
+      config: OppositesGetOn Flora Mass
+      id: a3cbae305370ad4d95d0d4613dcfa0f1
+    - shelf: OppositesGetOnFlora
+      config: OppositesGetOn Flora Space
+      id: 0d76709612545e8263ff4985ed19f4bc
+    - shelf: OppositesGetOnFlora
+      config: OppositesGetOn Flora Time
+      id: d421e2d87d7bddd27fd39a740485f5dc
+  - Name: StandsOnItsFinger
+    configs:
+    - shelf: StandsOnItsFingerFlora
+      config: StandsOnItsFinger Flora Charge
+      id: 3866b5dd5384e082da18427d5d8d548a
+    - shelf: StandsOnItsFingerFlora
+      config: StandsOnItsFinger Flora Mass
+      id: 11163ae5a426d18182f391afc1b98cb5
+    - shelf: StandsOnItsFingerFlora
+      config: StandsOnItsFinger Flora Space
+      id: 969b2d338ecfefec7e4d7ad5ff616cce
+    - shelf: StandsOnItsFingerFlora
+      config: StandsOnItsFinger Flora Time
+      id: d1869fbbf12d9c92415e4712f7f51156
+  - Name: SameStuffThreeMoods
+    configs:
+    - shelf: SameStuffThreeMoodsFlora
+      config: SameStuffThreeMoods Flora Charge
+      id: b61ccf9cd13ebdd625d7e183b3e5338a
+    - shelf: SameStuffThreeMoodsFlora
+      config: SameStuffThreeMoods Flora Mass
+      id: aab4623c4bdfd1a3a0493c03f03fde98
+    - shelf: SameStuffThreeMoodsFlora
+      config: SameStuffThreeMoods Flora Space
+      id: 9590b17df95741b46e63111bbfdff2b5
+    - shelf: SameStuffThreeMoodsFlora
+      config: SameStuffThreeMoods Flora Time
+      id: ad10c2e0e557f14e0ffd24ba990061ef
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -39516,6 +39600,18 @@ MonoBehaviour:
     Description: "Only the visitor is. Each element is its own plant."
   - Species: EightLegsFourTrades
     Description: "One waits, one leaps, one knits, and one has been in the corner since spring. Each element is its own plant."
+  - Species: WorksInTheBlood
+    Description: "One carries, one looks, one eats and one mends. None of them has met you. Each element is its own plant."
+  - Species: CountTheElectrons
+    Description: "The full ones do not go to parties. Each element is its own plant."
+  - Species: FourSmallFamilies
+    Description: "One you drink, one you breathe out, one burns and one clears the room. Each element is its own plant."
+  - Species: OppositesGetOn
+    Description: "They have never met anyone they felt nothing about. Each element is its own plant."
+  - Species: StandsOnItsFinger
+    Description: "None of them was a dinosaur. They got tired of saying so. Each element is its own plant."
+  - Species: SameStuffThreeMoods
+    Description: "All it takes is a little encouragement. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
