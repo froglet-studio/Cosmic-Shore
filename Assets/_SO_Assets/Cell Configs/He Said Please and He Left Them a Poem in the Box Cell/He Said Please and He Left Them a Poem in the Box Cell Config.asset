@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said Please and He Left Them a Poem in the Box Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said Please and He Left Them a Poem in the Box
+  Description: It is a box and there is no money in it. Black Bart, in California. It was in 1877, and he held up the stage coach. He had a flour sack on his head with two holes in it, and a long white coat, and he said please. He said would you throw down the box. And there were guns all along behind the rocks, pointing, and it was only him, they were sticks. And he did not take anything from the ladies. And when they came back for the box there was a bit of paper in it, and it was a poem, and it rhymed. He signed it, the Po 8. He did it twenty eight times. And he walked home, every time, over the mountains, because he did not like horses. And the last time he dropped his handkerchief. And it had a little mark on it from the laundry. And there were ninety one laundries in San Francisco, and a man went to all of them. And they said oh yes, that is Mr Bolton, he is in on Thursdays. He had a gold watch and a very nice hat, and he said he was in mines.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 054e97cbf5d677d31bd395f93b3ae639, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dd937528b686c54b41b0e8882c8d015a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e9c8eeeebca13e393032859f7e076470, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 129bda495cfb0b611bf077707ccb123d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 52776200
+    RestlessExitVolume: 52773000
+    FrenzyEnterVolume: 52822600
+    FrenzyExitVolume: 52813000

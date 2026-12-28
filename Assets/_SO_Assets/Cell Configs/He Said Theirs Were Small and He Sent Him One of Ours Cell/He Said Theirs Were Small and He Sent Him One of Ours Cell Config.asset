@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said Theirs Were Small and He Sent Him One of Ours Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said Theirs Were Small and He Sent Him One of Ours
+  Description: It is a moose and it is in somebody's hall in Paris. Thomas Jefferson had it sent. It was in 1787. And there was a very important Frenchman who had written thirty-six books about animals, and he had put that everything in America was smaller, because it was damp there. The bears were small, and the dogs did not bark, and so on. He had not been. And Jefferson was cross. He measured everybody's weasels. And he had dinner with the Frenchman, and he said that a reindeer could walk underneath one of our moose. And the Frenchman said show me. So he wrote to a general, and the general sent twenty men out in the snow, and they got one, and they had to cut a road to get it home, and it took fourteen days. And it had gone off a bit. And it had not got its horns, so they put in some other ones, and they said that he could fix those on. And it came up the stairs with its hair coming out. And the Frenchman was not very well. He said that he would put it in his next book, and then he died.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a48016f52c7eb4e5532d051d827fdb94, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3418c72b48e4164f187d3879a84260b6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 36262200
+    RestlessExitVolume: 36259000
+    FrenzyEnterVolume: 36309600
+    FrenzyExitVolume: 36300000

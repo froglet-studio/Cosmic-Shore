@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They All Ran Into the Inn and They Would Not Let Him In Cell Config
+  m_EditorClassIdentifier:
+  CellName: They All Ran Into the Inn and They Would Not Let Him In
+  Description: It is the mail coach and there is a lioness on it. The Pheasant Inn, near Salisbury. It was in October in 1816, and it was dark, and it was the coach from Exeter, and they were just slowing down. And the driver thought there was a calf running next to the horses. And it jumped. And it was a lioness, and she had got out of a circus down the road. She had hold of the front one, he was called Pomegranate, and he used to be a race horse. And he kicked her. And there was a big dog, and he went for her too. And all the people in the coach got down very fast, and they ran in the inn, and they shut the door and they put a chair against it. And there was one man who was not quick enough. And he banged and he banged, and they looked at him through the window. And she went past him. She brushed against his coat. And she went under a barn, and her keeper crawled in after her with a candle, and he said come on, and they carried her out in a sack. And the horse got better, and they put him in the circus too. You could see them both for a shilling.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81d39003dc676e12ce9b2b46e323b1fc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0b7a918f6526111c37e0bb07ee119ffb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: da5d1beef69b503162a6537224820584, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 42051200
+    RestlessExitVolume: 42048000
+    FrenzyEnterVolume: 42098600
+    FrenzyExitVolume: 42089000

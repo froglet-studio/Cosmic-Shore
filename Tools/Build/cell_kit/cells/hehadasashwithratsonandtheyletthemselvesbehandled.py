@@ -198,8 +198,8 @@ def build(w):
     def on(a, r=R0, up=0.0): return (u_ * math.cos(a) + v_ * math.sin(a)) * r + ax * up
     for n in range(NN):
         a = math.tau * n / NN; o = u_ * math.cos(a) + v_ * math.sin(a); t_ = -u_ * math.sin(a) + v_ * math.cos(a); L = math.tau * R0 / NN * 0.92
-        for j_ in (-1, 0, 1): fill(w, o * R0 + ax * 74 * j_, o, ax, (70, 13, L), W.BLUE if n % 6 == 0 and j_ == 0 else COAT, "there was a big leather belt right across him", 446, 1130)
-        for e in (-1, 1): fill(w, o * (R0 + 14) + ax * 122 * e, o, ax, (20, 18, L), W.BLUE if n % 2 else CAGE, "there was a big leather belt right across him", 446, 1130)
+        for j_ in (-1, 0, 1): fill(w, o * R0 + ax * 74 * j_, o, t_, (70, 13, L), W.BLUE if n % 6 == 0 and j_ == 0 else COAT, "there was a big leather belt right across him", 446, 1130)
+        for e in (-1, 1): fill(w, o * (R0 + 14) + ax * 122 * e, o, t_, (20, 18, L), W.BLUE if n % 2 else CAGE, "there was a big leather belt right across him", 446, 1130)
     def rat(c, up, f, k, C_, part):
         f = W.unit(f - up * (f @ up)); s_ = np.cross(up, f); tube(w, [c - f * 70 * k + up * 30 * k, c - f * 20 * k + up * 44 * k, c + f * 40 * k + up * 38 * k, c + f * 92 * k + up * 30 * k, c + f * 122 * k + up * 24 * k], [20 * k, 40 * k, 34 * k, 22 * k, 8 * k], C_, part, 9, 30 * k + 6, lambda t, q: W.BLUE if q % 9 == 4 else C_, th=9); [disc(c + f * 66 * k + up * 62 * k + s_ * 22 * e * k, W.unit(f + s_ * 0.6 * e + up * 0.4), 19 * k, C_, part, 14, 9) for e in (-1, 1)]; [fill(w, c + f * 96 * k + up * 42 * k + s_ * 15 * e * k, W.unit(s_ * e + up * 0.5), f, (9, 9, 10), W.BLUE, part, 446, 1130) for e in (-1, 1)]; tube(w, [c - f * 76 * k + up * 26 * k, c - f * 130 * k + up * 16 * k + s_ * 24 * k, c - f * 180 * k + up * 22 * k - s_ * 16 * k, c - f * 226 * k + up * 40 * k], [8, 7, 6, 5], C_, part, 4, 32); [fill(w, c + f * (p_ * 44 - 6) * k + s_ * 26 * e * k + up * 9 * k, up, f, (15 * k, 13, 30 * k), W.BLUE, part, 446, 1130) for p_ in (-1, 1) for e in (-1, 1)]
     for n in range(9):
