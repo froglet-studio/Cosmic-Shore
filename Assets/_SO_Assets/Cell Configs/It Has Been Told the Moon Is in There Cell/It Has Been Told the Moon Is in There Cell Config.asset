@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been Told the Moon Is in There Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been Told the Moon Is in There
+  Description: A hare on top of a big telescope, leaning over, looking in the front of it, and the core's the glass. It's the astronomy club, it's a hill, it's the first clear night since October. And Dennis has set it up. It took him an hour and a half. And he's put his eye to it, and he's got his hand out for his cocoa. And he's not said anything. He's not said anything for a bit. And then he's said, it's got a nose. And it's got its ears up and it's looking right down there. It's been told the moon's in there. It's got an interest in the moon, it's family. And what it can see's an eye. It's a very big one, and it's watering.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c3358edb63af3436809d4523fb80840a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8640e00ace3742f591b5214dea3966d0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 16400
+    FrenzyExit: 15800
+    RestlessEnterVolume: 62916200
+    RestlessExitVolume: 62913000
+    FrenzyEnterVolume: 62964600
+    FrenzyExitVolume: 62955000

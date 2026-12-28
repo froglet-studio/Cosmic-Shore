@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One of Them Has Not Got a Tap on the End Cell Config
+  m_EditorClassIdentifier:
+  CellName: One of Them Has Not Got a Tap on the End
+  Description: A garden hose wound up on the wall, round the core, which is the reel, and one of the turns of it's a snake. It's warm there, and it's the right sort of shape. It saw how the hose was doing it and it's done it the same. And he's come out with his hat on. He's going to do the beans. And he's got hold of it, and he's pulled, and it's come off the reel lovely. It's a bit heavy. And he's walked it all the way down to the beans, and he's looked for the bit that you turn. And it's looked at him. And he's said, Jean. He's not shouted it. And he's held it, very still, at arm's length, over the beans.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: c407b7c53d5cb977d5a740b2d5e3e33b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 501a5ac3cf0a00803855201073d4fbff, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 39444ac8cecc607e506355a7818b0ef4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13000
+    RestlessExit: 12800
+    FrenzyEnter: 21200
+    FrenzyExit: 20600
+    RestlessEnterVolume: 75699200
+    RestlessExitVolume: 75696000
+    FrenzyEnterVolume: 75747600
+    FrenzyExitVolume: 75738000
