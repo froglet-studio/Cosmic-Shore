@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Sits Next to Him on the Bus but He Has Good Shoes Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Sits Next to Him on the Bus but He Has Good Shoes
+  Description: He could not smell it. He had stopped being able to in about 1974. And he got on the bus, and it was full, and by the time it got to the bridge it was not full. And he had got two seats. And he looked out of the window. He used to think that they were all getting off for the market. And he had been standing in a hole since he was fourteen, there was a white one and a brown one and a yellow one. And you got in, and you trod. It was like walking home, and you never got there. And he had very good shoes. He had made them. They were yellow, they were as soft as an ear. And there was a girl got on, with a violin. And she sat down. There were nine empty ones and she sat down next to him. And he moved over. And he said, you will want to sit somewhere else. And she said, why? And she had got a cold, it was a dreadful one, she could not have smelled a fire. And she looked down. And she said, where did you get those? And he told her. He told her all of it, he told her about the bark, and about May, how it comes off in one if you ask it. And it was her stop, and she did not get off. Fly in low, from pit to pit, round the core, and hold your nose, and out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6af7569c13009557df27fe2278bb91c7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1c86c6fc09e92c1b645e31392c87d88f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2800
+    RestlessExit: 2600
+    FrenzyEnter: 7200
+    FrenzyExit: 6600
+    RestlessEnterVolume: 14419200
+    RestlessExitVolume: 14416000
+    FrenzyEnterVolume: 14466600
+    FrenzyExitVolume: 14457000

@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, She Only Wanted Somewhere to Put the Children to He Has One Tooth and He Has Found Something to Do with It (2026-12-27, `claude/forest-cells-170`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{barkbeetlewood,stomatawood,xylemwood,spanglegallwood,mameywood,acaiwood,arganwood,marjoramwood,spurtlewood,tanbarkwood,leafscarwood,arrowrootwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] She Only Wanted Somewhere to Put the Children: in at the hole, down the straight road, and out along any of the small ones.
+- [ ] There Are a Million of Them and Every One Is Saying Oh: in between the lips, round the core, and out with a breath.
+- [ ] Do Not Let Go of the Person in Front and Do Not Look Down: in at the root, up between the pipes, round the core, and off the top into the air.
+- [ ] Somebody Has Sewn Buttons All over the Back of a Leaf: in under the edge, from button to button, round the biggest, and out by the stalk.
+- [ ] There Was a Piano in the Fruit and Somebody Can Play: in at the slice, round the core, along the edge of the sunset, and out before the last note.
+- [ ] He Went up with White Socks on and He Came down with None: in up under the strings, round the core, and out through the beads with your mouth shut.
+- [ ] You Have to Sing or You Will Hit Your Thumb and They Sang: in between the shells, over the mat, round the core, and out on the beat.
+- [ ] It Is Only for People Who Are Happy and They Let Him in: in under the crown, round by the ribbon, past the core, and out at the bow.
+- [ ] The Spoon Has Gone Flat on the Side She Always Leans On: in along the handle, down into the stirring, round the core and round the core, and out on the spoon.
+- [ ] Nobody Sits Next to Him on the Bus but He Has Good Shoes: in low, from pit to pit, round the core, and hold your nose, and out.
+- [ ] There Is a Horseshoe on the Twig and There Was No Horse: in under the bud, through the open end of the shoe, round the core, and out past the horse.
+- [ ] He Has One Tooth and He Has Found Something to Do with It: in through the bite, over the crumbs, round the core, and out by one of the small holes.
+
 ## 🔴 Twelve forests, It Is Eating Its Way out and It Has Never Seen the Outside to There Is No Glue in It and There Is No Nail and He Dances (2026-12-27, `claude/forest-cells-169`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{leafminerwood,cuckoospitwood,pincushionwood,treecorewood,mosscapsulewood,sorghumwood,sphagnumwood,fernsporewood,logflumewood,woodenshoewood,tarspotwood,cooperwood}.py`.
