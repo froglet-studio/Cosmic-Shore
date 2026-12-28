@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Something Else Will Have to Go Cell Config
+  m_EditorClassIdentifier:
+  CellName: Something Else Will Have to Go
+  Description: The core is the balloon. They wanted to see what was at the top. And it goes up a little way, and it stops, and they all look at each other, and somebody throws something out. It was the sand to begin with. And then it was the tent, and the piano, and the stool that goes with the piano. And off it goes again. Now there are people who live in that shaft, they have got a ledge each, and they had never had anything. And one morning there was a sofa. They have done very well. Number eight has got the piano, and number nine has got the stool, and they had not spoken before that. There is somebody with a wedding cake. It has stopped again. There is nothing left in the basket but a flask, and the four of them. And they have all looked at the flask, and then they looked at Uncle Bert. And he said that he had been thinking. There is a lady on the next ledge with a piano. He has been listening to her since Tuesday. And he plays the violin.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ef14449657cf659822d7d1dd8db02b00, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 93ef1c1ec42c9d55cf81d8c8dad6ca4a, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 807efcefb92cdccf88d78c5a43cd326e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c8b07bb7b3b923e47951db6d4bc2def8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11900
+    RestlessExit: 11700
+    FrenzyEnter: 25500
+    FrenzyExit: 24900
+    RestlessEnterVolume: 315916200
+    RestlessExitVolume: 315913000
+    FrenzyEnterVolume: 315970600
+    FrenzyExitVolume: 315961000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Came Out of There, So It Must Go Back In Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Came Out of There, So It Must Go Back In
+  Description: The core is the bag. It came out of there, so it must go back in. It is only a small tent. It sleeps two. They have very nearly done it four times. You have to get the air out, that is all it is. There are twenty of them to walk on it, and nine to sit on the bag, and one man to read out what it says on the label. It says, do not roll. The wind has got in underneath again on the left. There is a bit of rope over, and nobody is saying anything about the rope. And now they have got all of it in but one corner, and they are standing very still, and a lady has asked if anybody has seen Gerald.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3fb17862746e3e9519bd524c894f941f, type: 3}
+  Sky: {fileID: 2100000, guid: 660dc9cff436346a581b69794ebdcd90, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9d242115689e942396a8908a547e1edd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9629cb25f404c133cffd384a5b1890be, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 322758200
+    RestlessExitVolume: 322755000
+    FrenzyEnterVolume: 322813600
+    FrenzyExitVolume: 322804000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Is on the One That You Need Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Is on the One That You Need
+  Description: The core is the cat. She could have had any of them. There are eleven, and she is on the one that you need. You can not step over her. It has been tried. So they go round by the banister, on a rope, and nobody talks, and there is a hut halfway up where you can have some soup. He has got a breakfast on that tray. It is the cat's. It is getting cold. She will want to know why nobody came. There is a mouse on the landing who has been waiting since Sunday to come down, and he has got a suitcase. Everybody says he has been very good about it. One of her ears has just gone round.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ae32c85262bc9beae92a6a61b7a29937, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 89ec8f1e5ecec5e35aab9e4c00aebec2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0f29b25570b9c50465ac800a96f4de38, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 23800
+    FrenzyExit: 23200
+    RestlessEnterVolume: 334888200
+    RestlessExitVolume: 334885000
+    FrenzyEnterVolume: 334940600
+    FrenzyExitVolume: 334931000

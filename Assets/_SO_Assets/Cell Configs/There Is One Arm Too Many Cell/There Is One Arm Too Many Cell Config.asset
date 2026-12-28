@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is One Arm Too Many Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is One Arm Too Many
+  Description: The core is the last chair. It is a round one, with buttons. There were forty of them going round it, and it was Mr Baxter who stopped the music, and he had waited until they were all on the one side. And they all went for it. So now there are forty people on one chair, and nobody can get up, because nobody is sure which ones are his. Somebody has got pins and needles. She has asked, and it is not anybody on her side. Mr Baxter gave a foot a tickle, and there was a laugh from right round the back. So he has got his notebook out, and he is going to do it properly. He has done the legs. There are eighty legs, and that is right. And he has done the arms, and he has done them again, and there are eighty-one. He went round and he felt them. They were all nice and warm. And there is one that is a bit cold. And it has got hold of Miss Pym by the hand. It has had hold of it since the music stopped. And she has not said anything. It is ever so nice.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 309b428a34f51c34a28ce71786daab3a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ef14449657cf659822d7d1dd8db02b00, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 082dd95226c8341ec146ba9e0addfc88, type: 3}
+  Sky: {fileID: 2100000, guid: e35c37bd7c014f746f3c390682d0be25, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c1123c6dcef6672edc9b4c2936698b76, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1bb7be12ea4df357621e6d8681d24566, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11700
+    RestlessExit: 11500
+    FrenzyEnter: 23300
+    FrenzyExit: 22700
+    RestlessEnterVolume: 309010200
+    RestlessExitVolume: 309007000
+    FrenzyEnterVolume: 309072600
+    FrenzyExitVolume: 309063000
