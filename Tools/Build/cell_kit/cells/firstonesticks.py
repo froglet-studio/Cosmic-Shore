@@ -160,7 +160,7 @@ SHOTS = {
     "waffle": eye([-420, 420, 960], [-760, 60, 400], 100),
     "side": eye(H * 1100 + UP * 160, [0, 60, 0], 112),
 }
-PARTS = {"nucleus": "Sushibelt", "membrane": "Flames", "cytoplasm": ("Rod", "layers"), "sky": "Allinone"}
+PARTS = {"nucleus": "Threeyearsrunning", "membrane": "Flames", "cytoplasm": ("Rod", "layers"), "sky": "Allinone"}
 FLORA = [
     {"species": "Hibiscus", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Mistletoe", "element": "Charge", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

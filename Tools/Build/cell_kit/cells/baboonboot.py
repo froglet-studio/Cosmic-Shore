@@ -17,7 +17,7 @@ SEED = 1708
 NAME = "They Have Left the Lettuce"
 DESCRIPTION = "It says on the sign. It says keep your boot shut. And it's a nice day, they've done a big shop, they've got it all in the back, and they've pulled over because there's baboons. They're only sat on a wall. They're doing each other's hair. And he's said, I'll just get the camera, it's in the boot. Well. The big one's walked over. He didn't even run. He's walked over and he's got in. And the other two have come round the sides. And they know what they're doing, they've got a system, they've got one passing and one stacking. They've had the bread, they've had the bananas, they've had a dozen eggs and they did not break one. And there's a baby one sat on the roof with a yoghurt. And he's stood there with the camera. He's got some lovely pictures. And they've gone. And there's just a lettuce, in the middle of the boot, on its own. They'd smelled it and they'd put it back."
 SUBJECT = "Chacma baboons raiding the open boot of a car for shopping, bread and bananas, one passing and one stacking"
-PARTS = {"nucleus": "Rootball", "membrane": "Roots", "cytoplasm": ("Orchard", "even"), "sky": "Itranatme"}
+PARTS = {"nucleus": "Itisdeceptivelyspacious", "membrane": "Roots", "cytoplasm": ("Orchard", "even"), "sky": "Itranatme"}
 ORIGIN = {
     "maker": "three living baboons, and a big shop",
     "today": "a man with some lovely pictures",

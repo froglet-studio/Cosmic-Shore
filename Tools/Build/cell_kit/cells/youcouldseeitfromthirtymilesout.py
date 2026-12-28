@@ -239,7 +239,7 @@ SHOTS = {
     "donkeys": eye([-450, -350, -1750], [-100, -680, -300], 46),
     "above": eye([1000, 800, -1200], [0, -200, 0], 60),
 }
-PARTS = {"nucleus": "Campfires", "membrane": "Signals", "cytoplasm": ("Star", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Campfires", "membrane": "Signals", "cytoplasm": ("Star", "even"), "sky": "Coal"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

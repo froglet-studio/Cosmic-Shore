@@ -236,7 +236,7 @@ SHOTS = {
     "face": eye([260, 660, -1600], [0, 660, -80], 44),
     "match": eye([-100, -300, -1950], [0, -520, -700], 46),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Bunting", "cytoplasm": ("Leaf", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Druse", "membrane": "Bunting", "cytoplasm": ("Leaf", "even"), "sky": "Bounceandagain"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

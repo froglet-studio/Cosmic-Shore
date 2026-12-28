@@ -636,6 +636,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Heathasgonein | a tortoise with the chimney going, and his windows in | tortoises, shells, houses, smoke |
 | Onthecountofthree | an elephant on a sledge, with penguins on behind | snow, slopes, speed, elephants |
 | Anddonotbreathein | a porcupine helping the dressmaker, who wants another pin | spines, thorns, needles, cloth |
+| Andhold | an ant with a barbell, and three mice with the marks | ants, weights, carrying, small strong things |
+| Itonlygoesuptohere | a giraffe in a shower that was made for somebody else | rain, soap, long necks, queues |
+| Hislipsmoved | a frog with a ventriloquist on his knee | voices, mouths, frogs, keeping quiet |
+| Threeyearsrunning | a tortoise who has won it again, and the hare, who is third | races, firsts, hares, shells |
+| Hesqueaks | a duck in the bath with a rubber man | ponds, ducks, bubbles, baths |
+| Helikesit | a dog whose turn it is to throw the stick | dogs, sticks, walks, trees |
+| Hesstillinit | a bear who has been found in somebody's bed | bears, beds, honey, sleep |
+| Onehumportwo | a camel laid for tea | deserts, camels, tea, sand |
+| Hecandoverbs | a seal with a professor on his nose | seals, schools, balance, books |
+| Itisdeceptivelyspacious | a hermit crab being shown round a teapot | shells, houses, moving, tight fits |
+| Lefthandsideup | an elephant hanging a picture, and a mouse who says left a bit | walls, pictures, elephants, mice |
+| Dotheycomeinones | a flamingo who only wants the one shoe | legs, feet, long birds, shoes |
 | Itislovelyout | a snowman in a deckchair with a tall drink | snow, ice, beaches, hot days |
 | Heisallours | a very big cuckoo in a small nest, and the two who feed it | nests, reeds, eggs, birds |
 | Whoiswalkingwho | one man being walked by eight dogs | dogs, parks, ropes, anything that pulls |
@@ -656,6 +668,12 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Butterflybush | a bush in flower, and its butterflies | gardens, flowers, moths |
 | Swifts | swifts round a church tower | towers, bells, summer |
 | Hareandtortoise | hares lapping tortoises | hares, anything slow, races |
+
+**Start with `cell_parts.py suggest <key>`** (three seconds, several keys with commas). With more than 1,600 parts nobody remembers
+them all, and a cell dressed from memory ends in the same few: on 2026-12-28, 441 of the 1,497 newest cells wore the plain
+Pinpricks sky, and 212 wore the same core, wall and sky as another. It reads the cell's name and the text at the top of its file,
+lists the cores, walls and skies whose lines share the most telling words, least worn first, and leaves out what the cell's own
+prisms hide. It only matches words, so look at the part before choosing it, and write the file's text about what is really there.
 
 **Where the middle is open, the nucleus is half the cell.** `cell_parts.py covered <key>` prints how much of the nucleus
 the cell's own prisms hide. Under 40% it is seen from everywhere: choose it with care and take a rare one. Over 65% only

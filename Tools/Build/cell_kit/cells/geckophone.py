@@ -17,7 +17,7 @@ SEED = 1763
 NAME = "It Has Rung Everybody and Not Said a Word"
 DESCRIPTION = "There's a hospital in Hawaii and it's for seals. And the vet's having her dinner and the phone's gone. And there's nobody there. And it's gone again, it's gone nine times, and it's her own hospital ringing her up. And she's thought, there's a seal in trouble. So she's come running in. And everybody's ringing now, they're all saying, did you want me. And she's rung the phone people, and they've said, it's coming from the one line, love, it's the one in the lab. And she's gone in the lab. And there's a gecko sat on the telephone. He's got his little feet on the glass. And he's put one down, and he's rung somebody up, he's rung the last man who called. And he's looked at her. So she's taken him outside and put him on a leaf. She's kept the number."
 SUBJECT = "a gecko sitting on a touchscreen telephone making calls at a monk seal hospital in Hawaii"
-PARTS = {"nucleus": "Ladder", "membrane": "Youcantseehim", "cytoplasm": ("Spark", "even"), "sky": "Vigil"}
+PARTS = {"nucleus": "Hislipsmoved", "membrane": "Youcantseehim", "cytoplasm": ("Spark", "even"), "sky": "Vigil"}
 ORIGIN = {
     "maker": "a living gecko on a telephone",
     "today": "a vet who thought it was a seal",

@@ -17,7 +17,7 @@ SEED = 1695
 NAME = "He Has Had a Lie Down on the Red One"
 DESCRIPTION = "He's called Homer. He's two tons. He's come up out of the sea at Gisborne, and they've all said, ah, look. And there's a car park. It's warm, is a car park. And there's a nice red car there, and he's put his chin on it. And then he's put the rest of himself on it. And it's gone down. It's gone down on all four of its tyres, and the horn's going. He likes the horn. So he's had the trailer, and he's had a boat that was on the trailer, and he's had a bit of a tree. And he's been in the electricity, he rubbed on that, and that was the restaurant out. And the man from the insurance has come. And he's got a form, and it says, was the other vehicle moving. And it says, please draw what happened. And he's looked at the seal, and the seal's looked at him, and it's breathed out. He's had to do that suit twice."
 SUBJECT = "Homer the southern elephant seal, Mirounga leonina, who crushed parked cars, a trailer and a tree in Gisborne, New Zealand, in 2000."
-PARTS = {"nucleus": "Secondverse", "membrane": "Cilia", "cytoplasm": ("Scallop", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Hecandoverbs", "membrane": "Cilia", "cytoplasm": ("Scallop", "even"), "sky": "Shallows"}
 ORIGIN = {
     "maker": "a living elephant seal, and a car park near the sea",
     "today": "a man from the insurance",

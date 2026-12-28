@@ -240,7 +240,7 @@ SHOTS = {
     "bazalgette": eye([-250, -500, -1750], [-60, -700, -500], 42),
     "street": eye([600, 1150, -1350], [0, 720, -150], 46),
 }
-PARTS = {"nucleus": "Paddlesteamer", "membrane": "Gaslights", "cytoplasm": ("Drop", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Paddlesteamer", "membrane": "Gaslights", "cytoplasm": ("Drop", "streams"), "sky": "Trench"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

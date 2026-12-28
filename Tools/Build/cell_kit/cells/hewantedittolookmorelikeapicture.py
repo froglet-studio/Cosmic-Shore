@@ -248,7 +248,7 @@ SHOTS = {
     "grizzle": eye([450, -350, -1750], [400, -640, -440], 44),
     "picture": eye([0, 120, -1900], [0, 60, 0], 66),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Rainclouds", "cytoplasm": ("Leaf", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Druse", "membrane": "Rainclouds", "cytoplasm": ("Leaf", "even"), "sky": "Backwards"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

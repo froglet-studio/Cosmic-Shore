@@ -4,6 +4,7 @@ The CELL PARTS: nuclei, membranes and cytoplasm any cell can wear, drawn in Pyth
 
     python3 Tools/Build/cell_kit/cell_parts.py list                    # every part, one line each, and how many cells wear it
     python3 Tools/Build/cell_kit/cell_parts.py covered [key,key]       # how much of the nucleus, then of the wall and sky, each cell's own prisms hide
+    python3 Tools/Build/cell_kit/cell_parts.py suggest key[,key]       # the cores, walls and skies that suit a cell by its own words, least worn first
     python3 Tools/Build/cell_kit/cell_parts.py twins                   # cells that wear the same nucleus, wall and sky as another
     python3 Tools/Build/cell_kit/cell_parts.py look [Name,Name] [dir]  # pictures: a nucleus or membrane from outside and in
     python3 Tools/Build/cell_kit/cell_parts.py write                   # author the game's files
@@ -551,6 +552,18 @@ ABOUT = {
     "Heathasgonein": "a tortoise with the chimney going, and his windows in",
     "Onthecountofthree": "an elephant on a sledge, with penguins on behind",
     "Anddonotbreathein": "a porcupine helping the dressmaker, who wants another pin",
+    "Andhold": "an ant with a barbell, and three mice with the marks",
+    "Itonlygoesuptohere": "a giraffe in a shower that was made for somebody else",
+    "Hislipsmoved": "a frog with a ventriloquist on his knee",
+    "Threeyearsrunning": "a tortoise who has won it again, and the hare, who is third",
+    "Hesqueaks": "a duck in the bath with a rubber man",
+    "Helikesit": "a dog whose turn it is to throw the stick",
+    "Hesstillinit": "a bear who has been found in somebody's bed",
+    "Onehumportwo": "a camel laid for tea",
+    "Hecandoverbs": "a seal with a professor on his nose",
+    "Itisdeceptivelyspacious": "a hermit crab being shown round a teapot",
+    "Lefthandsideup": "an elephant hanging a picture, and a mouse who says left a bit",
+    "Dotheycomeinones": "a flamingo who only wants the one shoe",
     "Itislovelyout": "a snowman in a deckchair with a tall drink",
     "Heisallours": "a very big cuckoo in a small nest, and the two who feed it",
     "Whoiswalkingwho": "one man being walked by eight dogs",
@@ -2849,6 +2862,22 @@ def main(argv):
         for look_, keys in twins:
             print(f"  {' / '.join(look_):<40}{' '.join(keys)}")
         print(f"{sum(len(keys) - 1 for _, keys in twins)} cells wear what another cell wears")
+        return 0
+    if argv[:1] == ["suggest"] and argv[1:]:
+        import cell
+        import dressing
+        import world
+        tables = {"nucleus": NU.NUCLEI, "membrane": MB.MEMBRANES, "sky": SK.SKIES}
+        kinds = {slot: dressing.tables(os.path.join(REPO, "Docs", "CELL_PARTS.md"), {n: ABOUT.get((slot, n)) or ABOUT[n] for n in table})
+                 for slot, table in tables.items()}
+        worn, tells = wearers(), dressing.telling(os.path.join(HERE, "cells"))
+        for m in cell.cells(argv[1].split(",")):
+            path, hidden = os.path.join(cell.REPO, f"Assets/_SO_Assets/Cell Configs/{m.NAME} Cell/{m.KEY}.bytes"), None
+            if os.path.exists(path):
+                with open(path, "rb") as fh:
+                    layout = world.decode(fh.read())
+                hidden = covered(layout), sky_hidden(layout)
+            print("\n".join(dressing.suggest(m, hidden, kinds, worn, tells)))
         return 0
     if argv[:1] == ["list"]:
         worn = wearers()
