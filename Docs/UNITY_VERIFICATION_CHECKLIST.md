@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Do Not Drop Any Crumbs, Only a Stone's Throw From the Sea, Your Uncle Had That Coat Then, It Needs a Signature on the Bow, Try It the Other Way Up, They Are Both Quite Loud (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Do Not Drop Any Crumbs, Only a Stone's Throw From the Sea, Your Uncle Had That Coat Then, It Needs a Signature on the Bow, Try It the Other Way Up, They Are Both Quite Loud". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Do Not Drop Any Crumbs**: Round the skirt, up past the cake, and be very quiet by the telephone.
+2. **Only a Stone's Throw From the Sea**: Follow any stone back to where they threw it from, it is not far.
+3. **Your Uncle Had That Coat Then**: Go to the big dot first, and work your way back to the gate.
+4. **It Needs a Signature on the Bow**: Pick a tape and stay on it until you are back at the bow.
+5. **Try It the Other Way Up**: Round behind the pegs, and in at any hole you like, you are not square.
+6. **They Are Both Quite Loud**: Keep to the road, and wave to both of them.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 There Is Some in the Corners, Yes, Yes, Mm, She Is at It Again, The Milk Has Not Come Yet, Mind the Mop Bucket, I Heard It Was a Horse (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "There Is Some in the Corners, Yes, Yes, Mm, She Is at It Again, The Milk Has Not Come Yet, Mind the Mop Bucket, I Heard It Was a Horse". Never run in Unity. Toy Box, Cell Selector.

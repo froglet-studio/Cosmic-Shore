@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Do Not Drop Any Crumbs, Only a Stone's Throw From the Sea, Your Uncle Had That Coat Then, It Needs a Signature on the Bow, Try It the Other Way Up, They Are Both Quite Loud** (2026-12-25), six cells:
+
+- **Do Not Drop Any Crumbs**: This is the lap of luxury. It is a very big lap, in a good skirt, and it has a rug on it and a tray and a whole town with gold taps. They have everything there. Nobody has told them about the telephone. If it rings she will have to get up.
+- **Only a Stone's Throw From the Sea**: Everything is a stone's throw away from here. That is because this is where the stone comes down. There have been a good many. The shops are only a stone's throw. The station is only a stone's throw. They all wear tin hats.
+- **Your Uncle Had That Coat Then**: This is the year dot. It is only small. It is where they have been doing it since. Everything is in here that anybody has had since the year dot, your uncle's coat, and that joke, and the lino, and they are all waiting for the year one to open.
+- **It Needs a Signature on the Bow**: It is all red tape here. It goes over the bridge and round the church and through the letterbox and out of the back. They tried to cut it once. There was a ribbon round the scissors, and a form.
+- **Try It the Other Way Up**: There is a wall of round holes going right round, and this morning they delivered the pegs, and the pegs are square. Nobody has said anything. They are all being very positive. A man is holding one up to a hole and turning it a little bit, and then a little bit back.
+- **They Are Both Quite Loud**: We live between the devil and the deep blue sea. It is a nice road, considering. The devil is on that side, he has his radio on. The sea is on the other side and it comes in the garden. The rent is very reasonable.
+
 **There Is Some in the Corners, Yes, Yes, Mm, She Is at It Again, The Milk Has Not Come Yet, Mind the Mop Bucket, I Heard It Was a Horse** (2026-12-25), six cells:
 
 - **There Is Some in the Corners**: They have got to the bottom of the barrel. There are nine of them down here with spoons, scraping. You can see right up the sides to a little round piece of sky, and somebody looking over the edge up there, asking if there is any more.
