@@ -4461,6 +4461,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Thought There Was a Pizza In It, They Did Not Think Much of the Monet, The New One Squeaks, That Is Her Ninth, She Keeps Growing, It Is January and Somebody Has Left the Hot Tap On, It Is the Same Grass, There Was Nothing on the Telly Anyway, It Has Been Told Somebody Will Be With It Shortly, It Has Never Been on a Pavement in Its Life, They Are Barred and They Know They Are (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Thought There Was a Pizza In It**: does it read as a boar, and do you see the bag?
+2. **They Did Not Think Much of the Monet**: do they read as penguins, and do you see the painting?
+3. **The New One Squeaks**: does it read as a duck, and do you see that one foot is new?
+4. **That Is Her Ninth, She Keeps Growing**: does it read as an elephant, and do you see the made leg?
+5. **It Is January and Somebody Has Left the Hot Tap On**: do they read as manatees, and do you see the warm pipe?
+6. **It Is the Same Grass**: does it read as a goat, and do you see the fence?
+7. **There Was Nothing on the Telly Anyway**: does it read as a cow, and do you see the roof?
+8. **It Has Been Told Somebody Will Be With It Shortly**: does it read as a deer, and do you see the corridor?
+9. **It Has Never Been on a Pavement in Its Life**: does it read as a small dog, and do you see the handbag?
+10. **They Are Barred and They Know They Are**: do they read as emus, and do you see the bar?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Could Hear It Trickling and It Had to Do Something, It Went Under the Line and the Line Came With It, It Had Been Told It Was Going Somewhere Nice, That Is a Nest, It Has Counted Them, It Weighs the Same as a Pound and It Stopped a Motorway, New Zealand Is Round the Other Side, It Is a Pig and It Does Not Like Mud, It Has Been Cleared for Take-Off, It Thinks, It Was Stood Up When He Started, It Has Got a Fortnight and It Is Not Wasting Any (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

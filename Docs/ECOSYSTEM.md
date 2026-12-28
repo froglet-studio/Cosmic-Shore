@@ -18296,6 +18296,21 @@ And ten more, from a beaver damming a road to a pit pony on holiday:
 
 They ask for a road that floods, a garden on a good drying day, a harbour with a big ship in, a tree, the place where a road is going to go, a field with a fence, a yard after rain, an airport in Italy, a zoo before it opens, and a pit in the last week of July.
 
+And ten more, from a boar with a laptop bag to two emus barred from a pub:
+
+- **It Thought There Was a Pizza In It**: a wild boar going over the core with a bag in its mouth, two small ones behind and a man after them.
+- **They Did Not Think Much of the Monet**: seven penguins looking at a round painting in a gold frame, with the core for the painting.
+- **The New One Squeaks**: a duck coming at you over the core with one yellow foot and one new one.
+- **That Is Her Ninth, She Keeps Growing**: an elephant stood over the core on three legs and one that somebody made.
+- **It Is January and Somebody Has Left the Hot Tap On**: looking straight down on nine manatees with their noses in to the core, which is where the hot water comes out.
+- **It Is the Same Grass**: a goat with its head through a fence, eating the grass on your side.
+- **There Was Nothing on the Telly Anyway**: a cow stood on a roof with the water right up, and the core for the house.
+- **It Has Been Told Somebody Will Be With It Shortly**: a deer in a hospital corridor with its legs going four ways, over the core.
+- **It Has Never Been on a Pavement in Its Life**: a very small dog looking out of a very big handbag, with the core in the bag.
+- **They Are Barred and They Know They Are**: two emus at a bar with their heads together over the core, and a rope across.
+
+They ask for a lake in a wood on a hot day, a gallery with nobody in, a yard after rain, a hospital for elephants, a warm outfall in January, a field with a wire fence, a farm in a flood, a hospital corridor, a train, and a pub in a very small town.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
