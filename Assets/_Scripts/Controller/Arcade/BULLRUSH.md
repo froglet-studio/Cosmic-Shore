@@ -118,7 +118,7 @@ then a confirm on seeds 101-103 with shipped as the control. Nothing below is a 
 
 Shipped's seed-to-seed swing on the composite: **0.04** (3 seeds). A candidate flown on one seed only was not above shipped's mean on that seed and was dropped.
 
-60 matches scored; 0 reached the gore target.
+63 matches scored; 0 reached the gore target.
 <!-- bullrush-search:end -->
 
 **To continue on a bigger machine** (32 GB or more lets `REGATTA_JUDGE_WORKERS` rise by one a 10 GB):
