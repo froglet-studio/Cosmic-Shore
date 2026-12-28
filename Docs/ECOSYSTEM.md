@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Has Asked if They Are Nearly There, It Has Gone Up to the Knee, You Could Hear a Pin Drop, You Can Have Them Back, They Have All Come to Say Thank You, Do Not Shake His Hand** (2026-12-25), six cells:
+
+- **It Has Asked if They Are Nearly There**: He is bringing home the bacon. It is a very long rasher, it goes back over two hills. He has got one end over his shoulder. There is a dog on every corner and they have all taken their hats off. He says I am nearly home, love, and she says where is the other end, and he says Denmark.
+- **It Has Gone Up to the Knee**: He has put his foot in it. It was a trifle. It was for ninety. It was the only thing on the floor. He has gone in up to the knee and there is a cherry on his bootlace. Nobody has said a word. They have all got a spoon, and he has said how is your mother.
+- **You Could Hear a Pin Drop**: They are watching the paint dry. It is a very big wall. They have sold out. There are two thousand of them with scarves on. It is nearly there. There is just that bit, in the corner, by the skirting. Nobody is breathing. There is a man with his hands over his eyes, and he says tell me, tell me.
+- **You Can Have Them Back**: This is where they keep all the corners that people have cut. There is a mountain. They are off tables and carpets and there is one off a church. There is a man who sorts them. A builder has come in with his cap in his hands. He says have you got one about so big. It has started to lean.
+- **They Have All Come to Say Thank You**: There was a tear in the afternoon, at about ten past two. She put a stitch in it. It is a good one, you can hardly see the join. And there are nine other stitches stood in the hall in their coats, with their cases, and they have come to say thank you, they are going to go to the sea.
+- **Do Not Shake His Hand**: They said he was a live wire. He is. He has got his hair stood up and there is a blue light coming off him. All the lamps come on when he walks past the shop. He would love a hug. He has got his arms out. They have all got one step back and one of them has put his wellingtons on.
+
 **He Has Got Them Over His Ears, The Nooks Are Very Expensive Now, It Has Only Got the Two, It Has Got a Postman in the Sleeve, It Is Mostly Cooks Now, They Have Got It in the Nest** (2026-12-25), six cells:
 
 - **He Has Got Them Over His Ears**: He was told to pull his socks up. He has. They are very good socks. He has got them up over his knees and past his belt and he has got them over his ears, and there is a bit left. He is looking out of the top. He says is that better. And she says, well, it is a start.

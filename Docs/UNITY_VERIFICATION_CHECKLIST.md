@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Has Asked if They Are Nearly There, It Has Gone Up to the Knee, You Could Hear a Pin Drop, You Can Have Them Back, They Have All Come to Say Thank You, Do Not Shake His Hand (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Has Asked if They Are Nearly There, It Has Gone Up to the Knee, You Could Hear a Pin Drop, You Can Have Them Back, They Have All Come to Say Thank You, Do Not Shake His Hand". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Has Asked if They Are Nearly There**: Start at his shoulder and stay on the rasher over both hills until you run out of it
+2. **It Has Gone Up to the Knee**: Down his trouser leg into the cream, round under the custard, and come out by the boot
+3. **You Could Hear a Pin Drop**: Once round the front row holding your breath, then along the wall to the corner that is still wet
+4. **You Can Have Them Back**: Up the mountain on the side that is carpets, then over the counter to see the one that has started to lean
+5. **They Have All Come to Say Thank You**: In along the needle, under the stitch, and look at the evening through the gap
+6. **Do Not Shake His Hand**: Start at one hand, go round his hair, and finish at the other hand, quickly
+7. Frame rate in each with the plants grown.
+
 ## 🔴 He Has Got Them Over His Ears, The Nooks Are Very Expensive Now, It Has Only Got the Two, It Has Got a Postman in the Sleeve, It Is Mostly Cooks Now, They Have Got It in the Nest (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "He Has Got Them Over His Ears, The Nooks Are Very Expensive Now, It Has Only Got the Two, It Has Got a Postman in the Sleeve, It Is Mostly Cooks Now, They Have Got It in the Nest". Never run in Unity. Toy Box, Cell Selector.
