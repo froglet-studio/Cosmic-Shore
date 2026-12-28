@@ -45,12 +45,14 @@ human weighted by `aiHumanFocus`), swung 35 degrees to one side, at the rung's `
 under `aiRefuelBelowMissiles` it flies to the nearest omni crystal instead. Its ladders key on the seat's AI
 difficulty, never the intensity.
 
-## AI (step 3), 2026-12-28: one setting confirmed (`aiRefuelBelowMissiles` 2), NOT written; the level order is Yash's call
+## AI (step 3), 2026-12-28: the refuel threshold is a per-level ladder; Pod Hunt is 1, 1, 1, 2 (written, not promoted)
 
-Elemental loop step 3 for the Orca's Charge (AI plan step `charge-arcade`), in Yash's session, on a hard clock
-(about 40 minutes). Mode settings only: no Orca file is read or changed by the search. **Nothing was written into
-`PodHuntSettings.asset`: the shipped ladder stands.** Only the shipped baseline was flown (one seed), no candidate, so
-there is no shipped-against-winner table, and step 3 is not marked `built`.
+Elemental loop step 3 for the Orca's Charge (AI plan step `charge-arcade`), in Yash's session. Mode settings only: no
+Orca file is read or changed by the search. **One change is written:** `aiRefuelBelowMissiles` is now a ladder by AI
+level (Easy, Medium, Hard, Legendary) in `OrcaArcadeSettingsSO`, read by `OrcaArcadeHelm` like the other `ai*` ladders.
+Pod Hunt holds 1, 1, 1, 2 (`author_pod_hunt_assets.AI_LADDERS`); Depth Charge and Ice Shelf hold 1 on every level, the
+number they had, so they fly as before (not flown; their assets differ only in the field's shape). Step 3 is not
+marked `built`: promotion is Yash's.
 
 **The judge.** Amoebius headless, the race judge's combat path (`"mode": "PodHunt"`), four Orcas 2v2 (Jade against
 Ruby), every seat the mode's own helm at one AI level. `podhunt_judge.py` now passes the AI level (`--difficulty`,
@@ -121,9 +123,10 @@ game's own rule and nothing here changes it.
 composite of 2.711 against the shipped control's 0.790 on the same seeds: a margin of 1.92 against the bar of 0.40,
 with every rung higher (1.55 / 2.35 / 1.80 / 2.05 against 0.58 / 0.73 / 0.55 / 0.43) and 11 matches of 12 reaching
 the target of 15 (shipped: 1 of 12). Both rows are in the table above. `aiRefuelBelowMissiles` 3 scores 3.189 on
-seeds 1, 2, 3 against 2's 2.868: inside the swing, so not a better value on this evidence.
+seeds 1, 2, 3 against 2's 2.868 (inside the swing) and 4.021 on seeds 101, 102, 103 against 2's 2.711 (outside it).
+So 3 may be better than 2 at Legendary, but it has had no level-order check and is not written.
 
-**The level-order check, and why nothing is written.** `aiRefuelBelowMissiles` is one number for all four AI levels,
+**The level-order check with one number for every level (before the ladder).** `aiRefuelBelowMissiles` was one number for all four AI levels,
 so the same change was flown at Easy, Medium and Hard (I2 and I4, seeds 1 and 2, 300 s; Legendary is the same cells
 from the search). Blasts a seat a minute, I2 / I4, then their mean:
 
@@ -136,10 +139,23 @@ from the search). Blasts a seat a minute, I2 / I4, then their mean:
 
 Shipped keeps the order Easy < Medium < Hard < Legendary. With 2 the order does not hold (Medium, Hard and Legendary
 are level, two seeds), and Easy with 2 (1.35) is well above shipped Legendary (0.85): every level becomes stronger
-than today's hardest. So `PodHuntSettings.asset` is unchanged. Making it hold needs either a ladder for this field
-(a C# change to `OrcaArcadeSettingsSO`, shared with Depth Charge and Ice Shelf) or accepting a stronger AI at every
-level; that is Yash's decision. In the generator the value is shared by the three Orca games
-(`orca_games_common.SHARED_AI`); a write for Pod Hunt alone needs a Pod Hunt-only override there.
+than today's hardest. One number for every level therefore could not be written.
+
+**The ladder, flown from the real asset (no override).** Yash chose a ladder for the field. With
+`PodHuntSettings.asset` holding 1, 1, 1, 2 and the player rebuilt from commit `bb15fb4a6c8`, the same cells again
+(I2 and I4, seeds 1 and 2, 300 s). Blasts a seat a minute, I2 / I4, then their mean:
+
+| AI level | Refuel below | Ladder in the asset | Matches reaching 15 |
+|---|---|---|---|
+| Easy | 1 | 0.40 / 0.35, mean 0.38 | 0 of 4 |
+| Medium | 1 | 0.58 / 0.28, mean 0.43 | 0 of 4 |
+| Hard | 1 | 0.85 / 0.48, mean 0.66 | 0 of 4 |
+| Legendary | 2 | 1.81 / 1.79, mean 1.80 | 3 of 4 |
+
+The order Easy < Medium < Hard < Legendary holds on the mean and on I2. On I4 alone Easy (0.35) is above Medium
+(0.28): three blasts over two matches, inside the seed swing. Easy, Medium and Hard are at the shipped level and
+Legendary is where 2 put it (1.83 with the override). The same seed does not give the same match twice (Easy here
+0.38, in the earlier flight 0.50), so these are two-seed readings, not exact repeats.
 
 **The first three runs, before those settings** (a 4-core, 16 GB cloud machine, one player process at a time, engine built from this branch):
 
@@ -179,14 +195,19 @@ python3 Tools/Compute/evaluators/podhunt_search.py --report s.jsonl
 
 **Not done**
 
-- Nothing is written to `PodHuntSettings.asset`: the confirmed value breaks the level order (above).
-- The level-order check is two seeds on two rungs; Medium, Hard and Legendary with 2 are not told apart by it.
+- Not promoted: no `elemental_loop.py set`, step 3 is not marked `built`.
+- The level-order check is two seeds on two rungs (I2, I4); I1 and I3 below Legendary were not flown.
+- `aiRefuelBelowMissiles` 3 at Legendary, and 2 with `aiRetargetSeconds` 1.6 (3.446) or `aiStandoff` 120 (3.451) on
+  seeds 1, 2, 3, score above 2. None has both a fresh-seed confirm and a level-order check, so none replaces the ladder.
+- `aiScanRange` 600's row counts one match that never ran (the machine ran out of memory) as zero; it is to be reflown.
+  `aiStandoff` 240 is not flown.
+- Rows in the table before the ladder were flown with 1 at every level; a `{}` flight now means 1, 1, 1, 2.
 - Why 2 helps is read, not measured: the helm refuels only when every magazine is under the number, so at 1 a hull
   flies on with empty or near-empty magazines. No per-blast or per-reload times are logged.
-- The random walk (`--walk`) has not been run.
-- Depth Charge and Ice Shelf share the field and were not flown with 2.
+- The random walk (`--walk`) was run by hand from 2 for two steps only.
+- Depth Charge and Ice Shelf were not flown: their values are unchanged (1 on every level).
 - The out-of-memory failure in `SceneInstantiator` on `Menu_Main` is not diagnosed (the three heap settings avoid it).
-- Not flown in Unity.
+- Not opened in Unity: four checks are in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
 
 ## Platform changes (all additive)
 
