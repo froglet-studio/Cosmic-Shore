@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**There Is Some in the Corners, Yes, Yes, Mm, She Is at It Again, The Milk Has Not Come Yet, Mind the Mop Bucket, I Heard It Was a Horse** (2026-12-25), six cells:
+
+- **There Is Some in the Corners**: They have got to the bottom of the barrel. There are nine of them down here with spoons, scraping. You can see right up the sides to a little round piece of sky, and somebody looking over the edge up there, asking if there is any more.
+- **Yes, Yes, Mm**: In the land of nod they all nod. You tell them something and they nod. The trees go, and the church tower goes, very slowly. A man there has been told eleven different things about the drains and he has agreed with every one.
+- **She Is at It Again**: Wit's End is right at the end of the lane. It is not a big house. There are four hundred and six mothers in it. They have all come about the state of somebody's bedroom, and they stand at the windows and say what did I say, what did I say to you.
+- **The Milk Has Not Come Yet**: This is the middle of next week. People come in through the calendar, head first, with one shoe on, because somebody has knocked them into it. It is a Wednesday. There is nobody else here yet. The milk has not come.
+- **Mind the Mop Bucket**: Everybody goes on about the beyond. This is the back of it. There is a step and some bins and a door propped open with a chair, and the stars are all unplugged and leaning on the wall. A lad in an apron comes out for five minutes and looks at a hedge.
+- **I Heard It Was a Horse**: It is a long vine and it goes all round. You say something in at one end, very quietly, about Mrs Pell and a hose. By the third bend it is a horse. By the church it is two horses, and Mrs Pell is in Portugal. There is an ear at every leaf, and a mouth at the next one.
+
 **It Does Start Off Very Small, Room for One More, Breathe In, He Was All Right Until Lunch, And Everything Is Shut, Go On, Just This Once, Number Nine Is Upside Down** (2026-12-25), six cells:
 
 - **It Does Start Off Very Small**: This is the thin end of the wedge. You can step over it. There is a nice little path up it with a handrail and a tea room, and it gets a tiny bit steeper, and then a tiny bit steeper, and by the thick end you can see three counties and nobody can remember agreeing to any of it.

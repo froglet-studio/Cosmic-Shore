@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 There Is Some in the Corners, Yes, Yes, Mm, She Is at It Again, The Milk Has Not Come Yet, Mind the Mop Bucket, I Heard It Was a Horse (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "There Is Some in the Corners, Yes, Yes, Mm, She Is at It Again, The Milk Has Not Come Yet, Mind the Mop Bucket, I Heard It Was a Horse". Never run in Unity. Toy Box, Cell Selector.
+
+1. **There Is Some in the Corners**: Round the staves behind the spoons, and straight up when somebody shouts down.
+2. **Yes, Yes, Mm**: Go from one to the next and agree with whoever you get to.
+3. **She Is at It Again**: Along the windows, quickly, and do not catch anybody's eye.
+4. **The Milk Has Not Come Yet**: Out past the fist the way they all came in, and mind the shoes.
+5. **Mind the Mop Bucket**: Under the stars that are not on, and in at the lit door if nobody is looking.
+6. **I Heard It Was a Horse**: Start at the top where it is a hose, and follow it down.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Does Start Off Very Small, Room for One More, Breathe In, He Was All Right Until Lunch, And Everything Is Shut, Go On, Just This Once, Number Nine Is Upside Down (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Does Start Off Very Small, Room for One More, Breathe In, He Was All Right Until Lunch, And Everything Is Shut, Go On, Just This Once, Number Nine Is Upside Down". Never run in Unity. Toy Box, Cell Selector.
