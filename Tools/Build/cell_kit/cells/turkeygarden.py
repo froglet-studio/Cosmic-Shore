@@ -17,7 +17,7 @@ SEED = 1790
 NAME = "He Goes for the Slow Ones"
 DESCRIPTION = "There's a rose garden in California and people get married in it. And there's a turkey. He's called Gerald. He was no trouble, he was there for years, and then he had some chicks to think about, and he went for a lady with a pushchair. He went for a man reading. He'd come out from behind a rose with his neck out and there's nowhere to go, it's all prickles. So they shut the garden. They had the experts in, and they'd a net, and they'd a plan, and he had them all up on a wall. And one of them's thought about it. He goes for the slow ones. So she's put a shawl on, and she's bent over, and she's walked ever so slowly with some blueberries. And here he comes. And she's let him get right up. And she's stood up straight and got him by the neck, very nicely, and put him in the van. He's got some hills now. He's got nobody to go for but he's keeping it up."
 SUBJECT = "Gerald the wild turkey who charged visitors in the Oakland rose garden and was caught by somebody dressed as a frail old lady"
-PARTS = {"nucleus": "Moths", "membrane": "Fronds", "cytoplasm": ("Feather", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Shutthatdoor", "membrane": "Upperiscope", "cytoplasm": ("Feather", "even"), "sky": "Afterglow"}
 ORIGIN = {
     "maker": "a living wild turkey who goes for the slow ones",
     "today": "somebody in a shawl with some blueberries",

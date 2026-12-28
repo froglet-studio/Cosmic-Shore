@@ -17,7 +17,7 @@ SEED = 1893
 NAME = "The Tall Ones Are Not to Lean"
 DESCRIPTION = "There's a lake in Kenya and it's come up. It's been coming up for years. And there's eight giraffes on a bit of land in the middle and it's got to be an island, and then it's got to be a small one. So they've built a raft. It's oil drums with a floor on, and a fence, because they don't like to see over. They can see over. They're giraffes. And they've had it tied up for a month with mangoes on it, so they'd get to like it. And they've got the first one on, and they've put a hood on her, and they've pushed it out with a little boat. And it's a mile. And there's crocodiles. And there's a man on the corner, he's told them, nobody lean. And she's looked round. She's leaned. And they've all gone to the other side. And they got there. And she's got off, and she's had a leaf, as if she'd come on the bus."
 SUBJECT = "giraffes moved off a flooding island on a raft with a fence, lake Baringo Kenya"
-PARTS = {"nucleus": "Suds", "membrane": "Cilia", "cytoplasm": ("Leaf", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Pleasedonotgetup", "membrane": "Sitattheback", "cytoplasm": ("Leaf", "even"), "sky": "Alongwaydown"}
 ORIGIN = {
     "maker": "a living giraffe who has looked round",
     "today": "a man on the corner who has told them not to",

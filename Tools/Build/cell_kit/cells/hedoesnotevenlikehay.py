@@ -221,7 +221,7 @@ SHOTS = {
     "cows": eye([160, 60, -1420], [200, 140, 0], 78),
     "above": eye([-300, 860, -1080], [0, -160, 0], 84),
 }
-PARTS = {"nucleus": "Sheaves", "membrane": "Pawprints", "cytoplasm": ("Threshing", "even"), "sky": "Stillwater"}
+PARTS = {"nucleus": "Meetinthemiddle", "membrane": "Pawprints", "cytoplasm": ("Threshing", "even"), "sky": "Stillwater"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

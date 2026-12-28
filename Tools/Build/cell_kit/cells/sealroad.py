@@ -17,7 +17,7 @@ SEED = 1983
 NAME = "It Took a Left at the Beach"
 DESCRIPTION = "A seal in the middle of the road, sat up round the core, and all the traffic behind it. It's four miles from the sea. There was a very high tide, and there was a ditch, and it's gone along the ditch, and that's gone past the garden centre. And now it's on the A road. And there's forty cars. And there's a man got out to have a word with it, and it's barked at him, and he's got back in. So there's a policeman come, and he's put cones round it. He didn't know what else you did. And it's having a look at the cones. It thinks they've brought it something to play with. It's got one on."
 SUBJECT = "A lost grey seal pup on a road miles inland after a storm surge, with police and traffic cones."
-PARTS = {"nucleus": "Splash", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Twilight"}
+PARTS = {"nucleus": "Allofyou", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Donotletgo"}
 ORIGIN = {
     "maker": "a living seal who went along a ditch",
     "today": "a policeman with some cones",

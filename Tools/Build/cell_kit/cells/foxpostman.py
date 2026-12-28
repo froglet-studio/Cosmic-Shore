@@ -17,7 +17,7 @@ SEED = 1834
 NAME = "She Has Done the Even Numbers"
 DESCRIPTION = "There's a postman and he's got a fox. It isn't his. It was sat at the end of a road one morning and it's got up and gone with him. And it's been every day since. It meets him at the depot at five and it goes round, and it waits at the gate. And he's not fed it, he said, he's not daft. He's only give it a bit of his sandwich. And a bit of his pie. And it's learnt it. It'll go on ahead and it'll sit down outside where there's a parcel. And there's a dog at fourteen, and it doesn't do fourteen. And he had a week off, he went to his sister's. And there was another feller did it, and he got to the end of the road and he'd got a fox looking at him. And he's gone wrong at the church, and it's sat down. It wouldn't have it. He had to go back and do Mill Lane."
 SUBJECT = "fox that follows a postman on his round, a fox carrying a letter down a street"
-PARTS = {"nucleus": "Peel", "membrane": "Veins", "cytoplasm": ("Leaf", "even"), "sky": "Streetlamps"}
+PARTS = {"nucleus": "Oneofthegirls", "membrane": "Signforhim", "cytoplasm": ("Leaf", "even"), "sky": "Streetlamps"}
 ORIGIN = {
     "maker": "a living fox who doesn't do fourteen",
     "today": "a postman who isn't daft",

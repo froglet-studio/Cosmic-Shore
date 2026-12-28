@@ -17,7 +17,7 @@ SEED = 1717
 NAME = "They Have Been Behind Her Since the Shops"
 DESCRIPTION = "She's parked in the town, she's only gone for some cards. And she's come back, and there's bees on her car. There's twenty thousand of them. They're all over the back, it looks like it's got a coat on. So they've rung the beekeepers, and there's three of them come, and they've got them off with a box. And she's gone home. And the next day she's looked out. And they're there. They've followed her. It's the queen, they think, she's got in somewhere, she's gone in after something sticky. And they won't leave her. They'd rung up and asked, the whole twenty thousand of them. So the men have come out again and they've done it again. And they never found her. They'd had the seats out. She said, I'd have given her a lift, I'd only have liked to be asked."
 SUBJECT = "A swarm of twenty thousand honey bees following a car because the queen bee is trapped inside the boot"
-PARTS = {"nucleus": "SeedHead", "membrane": "Geese", "cytoplasm": ("Bee", "streams"), "sky": "Horizon"}
+PARTS = {"nucleus": "Buzzhesaid", "membrane": "Ithasmymoney", "cytoplasm": ("Bee", "streams"), "sky": "Hehasntgotalicence"}
 ORIGIN = {
     "maker": "twenty thousand living bees, and a queen in the wrong place",
     "today": "three men with a box",

@@ -17,7 +17,7 @@ SEED = 1931
 NAME = "It Went In All Right So It Will Come Out All Right"
 DESCRIPTION = "There's a cow and there was a ladder leant on a wall. And there was a bit of grass on the other side of the ladder. And it went in all right. And now it's got a ladder on. It's sixteen foot. And it's gone for a walk with it. It's had the washing down, and it's had the wing mirror off the post van. And it's tried to go in the shed, and it can't, and it doesn't know why. So there's a man on one end and there's a man on the other. And one's said, push. And they've both pushed. And the cow's just stood there in the middle, chewing. And the lad's come out, he's eleven. And he's said, turn its head sideways. And nobody's spoke to him since."
 SUBJECT = "cow with its head stuck through a ladder and two farmers pushing, animal wearing a ladder"
-PARTS = {"nucleus": "Scaffold", "membrane": "Cilia", "cytoplasm": ("Grain", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Itisgreener", "membrane": "Straightfromthesheep", "cytoplasm": ("Grain", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "a living cow with a ladder on",
     "today": "two farmers, both pushing",

@@ -17,7 +17,7 @@ SEED = 1955
 NAME = "It Does Its Own First and Then It Does Everybody's"
 DESCRIPTION = "There's a stables and they lock up of a night. And in the morning they've come down and they're all out. There's eleven of them, they're all over the garden, and there's one looking in at the kitchen window. And they've said, who left the doors. And nobody has. So they've put a camera up. And it's half past two, and there's one put its head over, and it's had a look. And it's got hold of the bolt with its lips. And it's gone, wiggle, wiggle, clunk. And it's come out. And it's not gone off. It's gone next door and it's done that one. And it's gone all the way down, it's done every one. And there's one at the end that bites. And it's stood there and it's thought about it. And it's done that one and gone quite quick."
 SUBJECT = "A clever horse undoing its stable door bolt with its lips and letting the other horses out at night."
-PARTS = {"nucleus": "Swings", "membrane": "Cilia", "cytoplasm": ("Barb", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Pagefour", "membrane": "Threemoretogo", "cytoplasm": ("Barb", "even"), "sky": "Tophalfopen"}
 ORIGIN = {
     "maker": "a living horse who can do bolts",
     "today": "ten more, watching",

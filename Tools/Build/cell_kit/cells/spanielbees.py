@@ -17,7 +17,7 @@ SEED = 1649
 NAME = "He Has Found Them and He Has Stopped"
 DESCRIPTION = "There's a lady wants to know how many bumblebees there are. You can't count them, they go in a hole. You can sit in a field all day with a sandwich and find one. So she's borrowed a dog. He's from a rescue, he'd been sent back twice for being too much. He's got two ears and he's got a nose, and the rest of him's just to carry it. And she gives him a bit of old nest in a pot to have a sniff at, and he goes. He goes up and down like somebody doing a lawn, he's got his whole back end going. And then he stops. You've never seen him stop. He's put his chin right down and he's gone flat, and he's looking at her out of the tops of his eyes. And there's nothing there, it's a bit of moss. And there's a hum. So she gets down in the wet with him and they both have a listen. She writes it on her hand. A hundred and fourteen. And he gets his tennis ball. It's all he ever wanted out of it."
 SUBJECT = "A living spaniel detection dog sniffing out a bumblebee nest for a survey."
-PARTS = {"nucleus": "Whoiswalkingwho", "membrane": "Roots", "cytoplasm": ("Bee", "even"), "sky": "Countingonit"}
+PARTS = {"nucleus": "Itsabottletop", "membrane": "Itisallhers", "cytoplasm": ("Bee", "even"), "sky": "Countingonit"}
 ORIGIN = {
     "maker": "a living spaniel, and a tennis ball",
     "today": "a lady who wants to know how many",

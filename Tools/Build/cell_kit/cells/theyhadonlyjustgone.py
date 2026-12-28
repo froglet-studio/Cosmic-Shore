@@ -229,7 +229,7 @@ SHOTS = {
     "camels": eye([900, 560, -1100], [380, 220, 0], 82),
     "side": eye([-1080, 0, -900], [-100, -80, 0], 84),
 }
-PARTS = {"nucleus": "Pumice", "membrane": "Contours", "cytoplasm": ("Digging", "even"), "sky": "Starfield"}
+PARTS = {"nucleus": "Pumice", "membrane": "Contours", "cytoplasm": ("Digging", "even"), "sky": "Nothingbutcoppers"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

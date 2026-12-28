@@ -453,7 +453,7 @@ SHOTS = {
     "over": look(F * 520 + UP * (BASE_ + 660) - S * 200, UP * (BASE_ + 430), 104, UP),
     "tuesday": look(at_(1.75, -170, 210)[0], at_(1.2, 0, 60)[0], 106, at_(1.5)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Lace", "cytoplasm": ("Midnight", "layers"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Peel", "membrane": "Lace", "cytoplasm": ("Midnight", "layers"), "sky": "Fifteenlove"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

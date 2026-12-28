@@ -219,7 +219,7 @@ SHOTS = {
     "bags": eye([760, -460, -1000], [220, -560, 0], 84),
     "train": eye([-960, -340, -560], [-60, -340, 0], 90),
 }
-PARTS = {"nucleus": "Toytrain", "membrane": "Signals", "cytoplasm": ("Envelope", "even"), "sky": "Longviaduct"}
+PARTS = {"nucleus": "Thecoral", "membrane": "Signals", "cytoplasm": ("Envelope", "even"), "sky": "Longviaduct"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

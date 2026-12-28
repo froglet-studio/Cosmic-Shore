@@ -16,7 +16,7 @@ KEY = "manedwolf"
 SEED = 1259
 NAME = "It Has Somebody Else's Legs On"
 DESCRIPTION = "It looks like a fox that has been out in the rain and dried on a hanger. The legs are so that it can see over the grass, and the black stockings came with them. It walks both feet on one side and then both feet on the other. For half the year it lives mostly on a fruit like a tomato, which it plants again wherever it happens to be, and it barks once at bedtime so that everybody knows where not to stand."
-PARTS = {"nucleus": "Wolfpack", "membrane": "Justthefringe", "cytoplasm": ("Boxingmatch", "even"), "sky": "Somewhereelse"}
+PARTS = {"nucleus": "Allthebettertohear", "membrane": "Justthefringe", "cytoplasm": ("Boxingmatch", "even"), "sky": "Backbackhesaid"}
 ORIGIN = {
     "maker": "a living maned wolf on open grassland",
     "today": "a creature that lives in tall grass",

@@ -17,7 +17,7 @@ SEED = 1735
 NAME = "The Good Bit Is Where It Tries to Eat It"
 DESCRIPTION = "There's a man and he's put a little camera down with a bit of bread on it. And he's gone behind a tree. And there's a squirrel. It's had the bread. And then it's thought, what's this, and it's had the camera as well. It's gone up the tree with it. And it's still going. So you've got the whole thing. You've got the ground going away, and you've got the branches, and it's running along the top of them, and it's jumped, and you've gone, oh, and it's landed. It's better than anything on the telly. And then it's sat down and it's had a proper look. It's just a nose. It's a nose, and then it's teeth. And it's gone off it. It's dropped it. And he's stood underneath and he's caught it. Forty million people have seen up that squirrel's nose."
 SUBJECT = "A squirrel that ran off up a tree with a small action camera baited with bread and filmed itself"
-PARTS = {"nucleus": "Iris", "membrane": "Fronds", "cytoplasm": ("Acorn", "even"), "sky": "Gauze"}
+PARTS = {"nucleus": "Lastoneleft", "membrane": "Fronds", "cytoplasm": ("Acorn", "even"), "sky": "Gauze"}
 ORIGIN = {
     "maker": "a living squirrel who thought it was a nut",
     "today": "a man behind a tree",

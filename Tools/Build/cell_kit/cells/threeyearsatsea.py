@@ -210,7 +210,7 @@ SHOTS = {
     "needle": eye([-640, 260, -960], [-160, 40, -330], 96),
     "inside": eye([820, -240, 700], [0, 40, 0], 108),
 }
-PARTS = {"nucleus": "Runcible", "membrane": "Fathoms", "cytoplasm": ("Catacomb", "even"), "sky": "Flukes"}
+PARTS = {"nucleus": "Halfanhourround", "membrane": "Fathoms", "cytoplasm": ("Catacomb", "even"), "sky": "Flukes"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "WaterHyacinth", "element": "Mass", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.6},

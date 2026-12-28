@@ -17,7 +17,7 @@ SEED = 1817
 NAME = "It Is Going Through to His Voicemail"
 DESCRIPTION = "There's a feller on the pier and he's took his phone out to do a picture of a pelican. And it's had it. It didn't even chew. It's gone down in one. And he's stood there with his hand still up. So he's borrowed his wife's phone and he's rung it. And everybody's gone quiet. And the pelican's rung. It was the theme off a cowboy film. And it's looked down at itself. And it's looked at him, like it might be for him. And it's gone on ringing. And then it's stopped, and it's gone to the message, and you could just hear him, from inside, saying he can't get to the phone right now. And they rang the vet. He said, it'll come out by itself, give it a day. And the feller said, what do I do till then. And the vet said, well, have you anything important on."
 SUBJECT = "a pelican that swallowed a mobile phone which is ringing inside it"
-PARTS = {"nucleus": "MusicBox", "membrane": "Geese", "cytoplasm": ("Fishbone", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Otherwayround", "membrane": "Geese", "cytoplasm": ("Fishbone", "even"), "sky": "Shallows"}
 ORIGIN = {
     "maker": "a living pelican that thinks it might be for you",
     "today": "a feller with his hand still up",

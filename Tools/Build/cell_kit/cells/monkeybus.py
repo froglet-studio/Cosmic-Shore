@@ -17,7 +17,7 @@ SEED = 1705
 NAME = "He Has Gone Straight Past My Stop"
 DESCRIPTION = "It's a bus in India, and it's having its break. And the driver's had a lie down on the back seat, and he's left the key in. And there's a monkey. It's always round the bus station, that one, it does windows. And it's got in, and it's sat down, and it's had a look at everything. And it's turned the key. It'd been watching, you see. It'd been watching for years. And it's got it in second. And it's off. It's gone out of the bus station and it's had two parked cars. And the driver's woken up. He's woken up because it's moving, and he's thought, well, if I'm on the back seat. And he's gone running down the inside. And there's a lady sat there with her shopping, she hadn't got off. And she's got her ticket out. She's holding it up. And it jumped out of the window in the end. They never got it. It had the inspector's hat on."
 SUBJECT = "A macaque monkey that stole a bus and drove it, hands on the steering wheel, passengers in their seats"
-PARTS = {"nucleus": "Armillary", "membrane": "Veins", "cytoplasm": ("Leaf", "streams"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Parksanywhere", "membrane": "Walkingthedog", "cytoplasm": ("Leaf", "streams"), "sky": "Notrealatall"}
 ORIGIN = {
     "maker": "a living macaque, and a bus with the key left in",
     "today": "a lady with her ticket out",

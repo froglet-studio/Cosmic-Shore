@@ -17,7 +17,7 @@ SEED = 1990
 NAME = "They Have Tried It With Cabbages"
 DESCRIPTION = "Looking straight down on a sewage works, and a hippo in it, going round the core. It got out of a park at the weekend. And it could've gone anywhere. There's a river. There's a lake with a cafe. And it's picked this. And there's two men with a lorry of cabbages, and they've made a line of them, up the bank and into a big crate. And it's come up, and it's looked at the cabbages. And it's gone back under. And one's said to the other, would you, though. If you'd got that. And he's looked at it. It's warm, he's said. It's the size of a football pitch and there's nobody else wants it. And it's blown a bubble."
 SUBJECT = "A hippopotamus that escaped from a game reserve and lived in a sewage works pond near Cape Town."
-PARTS = {"nucleus": "Splash", "membrane": "Cilia", "cytoplasm": ("Bubbles", "even"), "sky": "Murk"}
+PARTS = {"nucleus": "Eyesopenplease", "membrane": "Dontclapyet", "cytoplasm": ("Bubbles", "even"), "sky": "Donotletgo"}
 ORIGIN = {
     "maker": "a living hippo who's very happy where it is",
     "today": "two men with a lorry of cabbages",

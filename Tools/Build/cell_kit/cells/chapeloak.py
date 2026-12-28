@@ -229,7 +229,7 @@ SHOTS = {
     "above": {"pos": P(420, 860, 560).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(560, -420, 840).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Belfry", "membrane": "Clocktower", "cytoplasm": ("Ringing", "even"), "sky": "Hollowtree"}
+PARTS = {"nucleus": "Belfry", "membrane": "Clocktower", "cytoplasm": ("Ringing", "even"), "sky": "Itisforthewinter"}
 FLORA = [
     {"species": "OakSprig", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "Muguet", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

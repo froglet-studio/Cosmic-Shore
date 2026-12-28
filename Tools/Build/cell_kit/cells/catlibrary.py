@@ -17,7 +17,7 @@ SEED = 1769
 NAME = "He Is Not Overdue, He Lives Here"
 DESCRIPTION = "There's a library in Iowa, and it's January, it's the coldest night there's been. And they've come in to open up. And there's a slot in the wall for the books, you post them through, and there's a noise coming out of it. And the lady's lifted the lid. And there's a kitten at the bottom, under a book about cars. Somebody's posted him. His feet were frozen. And he's stood up, and he's gone round and thanked them all, one at a time, with his head. So they've had a meeting, it went to the council, and he's on the staff. He's got a job, it's written down. He's to sit on people. And he did it nineteen years. He'd know who wanted it. You'd come in on your own and you'd get your paper, and you'd sit down. And there'd be a cat on the paper. And you'd not got to the crossword, and you didn't mind."
 SUBJECT = "Dewey, the library cat of Spencer, Iowa, found as a kitten in the book returns box"
-PARTS = {"nucleus": "Windings", "membrane": "Roots", "cytoplasm": ("Paw", "even"), "sky": "Vigil"}
+PARTS = {"nucleus": "Dontwakehim", "membrane": "Thisoneisoverdue", "cytoplasm": ("Paw", "even"), "sky": "Inorderoftail"}
 ORIGIN = {
     "maker": "a living cat on the staff",
     "today": "a lady who heard a noise in the box",

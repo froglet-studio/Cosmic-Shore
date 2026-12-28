@@ -485,7 +485,7 @@ SHOTS = {
     "sunset": look(at_(1.55, -40, 270)[0], at_(0.85, 0, 60)[0], 106, at_(1.2)[1]),
     "top": look(P(-260, 200, 760), P(0, -30, 560), 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Woodgrain", "cytoplasm": ("Birdsong", "clumps"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Peel", "membrane": "Ithasmymoney", "cytoplasm": ("Birdsong", "clumps"), "sky": "Afterglow"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

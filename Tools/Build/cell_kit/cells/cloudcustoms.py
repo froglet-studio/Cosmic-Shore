@@ -510,7 +510,7 @@ SHOTS = {
     "gate": look(P(330, 0, 170), W.unit(F * math.sin(1.22) + UP * math.cos(1.22)) * (R + 240), 108, UP),
     "back": look(W.unit(-UP * 0.75 - S * 0.62) * (R + 250), W.unit(-UP + S * 0.45) * (R + 60), 110, -UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Rails", "cytoplasm": ("Puddle", "layers"), "sky": "Beacon"}
+PARTS = {"nucleus": "Peel", "membrane": "Blowintothisend", "cytoplasm": ("Puddle", "layers"), "sky": "Beacon"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

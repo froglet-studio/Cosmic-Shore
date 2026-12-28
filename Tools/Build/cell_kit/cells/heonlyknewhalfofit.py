@@ -234,7 +234,7 @@ SHOTS = {
     "blondel": eye([-420, -260, -1700], [-60, -260, -80], 66),
     "window": eye([820, 340, -1450], [240, 60, -40], 68),
 }
-PARTS = {"nucleus": "Castle", "membrane": "Score", "cytoplasm": ("Note", "even"), "sky": "Moonroad"}
+PARTS = {"nucleus": "Secondverse", "membrane": "Score", "cytoplasm": ("Note", "even"), "sky": "Moonroad"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

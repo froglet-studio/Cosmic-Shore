@@ -549,7 +549,7 @@ SHOTS = {
     "behind": look(P(-520, -330, 420), P(60, 60, 130), 106, UP),
     "low": look(P(470, 210, 60), P(40, 40, 170), 108, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "CityLights", "cytoplasm": ("Midnight", "even"), "sky": "Marbling"}
+PARTS = {"nucleus": "Peel", "membrane": "Heneedstogo", "cytoplasm": ("Midnight", "even"), "sky": "Marbling"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

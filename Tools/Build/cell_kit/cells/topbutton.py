@@ -496,7 +496,7 @@ SHOTS = {
     "up": look(P(330, 20, 130), P(110, 0, 330), 108, UP),
     "bride": look(P(560, -520, 200), P(300, -140, 60), 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Lace", "cytoplasm": ("Parade", "even"), "sky": "Pleats"}
+PARTS = {"nucleus": "Peel", "membrane": "Ithasmymoney", "cytoplasm": ("Parade", "even"), "sky": "Pleats"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

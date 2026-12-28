@@ -17,7 +17,7 @@ SEED = 1799
 NAME = "It Did Not Think Much of the Trees"
 DESCRIPTION = "There was a beaver walked into a shop in Maryland, a couple of weeks before Christmas. It was a pound shop, like. It came in by the doors, they opened for it. And it's gone down past the wrapping paper, and it's found the trees. And you could see it was pleased. It's a whole row of trees and nobody there. And it's had a feel of one. And it's had a sniff. And it's had a little bite of one, and it's stopped. It's plastic. It's gone to the next one, that's plastic. It's gone all along the row. And there was a policeman came, with a crate. He put it on the internet, he said, the suspect tried to flee the area by vehicle, it was a mobility scooter. It never took anything. They'd only got the white ones left in the end, and it didn't even stop for those."
 SUBJECT = "a beaver in a shop looking at artificial Christmas trees"
-PARTS = {"nucleus": "PuzzleBall", "membrane": "Foam", "cytoplasm": ("Snowflake", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Itwaspeckish", "membrane": "Ithasmymoney", "cytoplasm": ("Snowflake", "even"), "sky": "Justcameinformilk"}
 ORIGIN = {
     "maker": "a living beaver who came in by the doors",
     "today": "a policeman with a crate",

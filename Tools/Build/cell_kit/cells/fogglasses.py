@@ -505,7 +505,7 @@ SHOTS = {
     "lens": look(at_(1.55, -110, 170)[0], at_(0.9, -110, 110)[0], 106, at_(1.2)[1]),
     "street": look(at_(-0.62, 0, 90)[0], at_(0.3, 0, 100)[0], 106, at_(-0.2)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Lampions", "cytoplasm": ("Seafront", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Peel", "membrane": "Thebottomline", "cytoplasm": ("Seafront", "streams"), "sky": "Murk"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -17,7 +17,7 @@ SEED = 1692
 NAME = "People Had Been Saying It for Years"
 DESCRIPTION = "People say it, don't they. They say, he'll buy a round, and pigs might fly. And there's a man with an aeroplane. It's 1909, there's only about six of them, it's all string and bedsheets. And he's got to thinking about it. So he's gone to a farm. And he's come back with a little one, a clean one, and he's got a waste paper basket, a wicker one, and he's tied it on the strut. And he's put the pig in it. And he's made it a sign. And off they've gone, over the mud, bump bump bump, and then there wasn't any bump. And the pig's got its ears straight out behind. It's got its nose up. It's looking at Kent. They went about three and a half miles. And they've come down, and everybody's run over. And nobody could say it any more. The whole way home, on the train, all the people who'd said it were sat there thinking what they'd promised."
 SUBJECT = "Icarus II, the first pig to fly, taken up in a wicker basket on a biplane by J. T. C. Moore-Brabazon at Leysdown in November 1909, pigs might fly."
-PARTS = {"nucleus": "Turbine", "membrane": "Geese", "cytoplasm": ("Pappus", "streams"), "sky": "Dawn"}
+PARTS = {"nucleus": "Turbine", "membrane": "Fairsfair", "cytoplasm": ("Pappus", "streams"), "sky": "Notoverinthestalls"}
 ORIGIN = {
     "maker": "a living piglet, and a man with an aeroplane and a sense of humour",
     "today": "everybody who ever said it",

@@ -17,7 +17,7 @@ SEED = 1900
 NAME = "This Bus Is Being Held to Even Out the Bees"
 DESCRIPTION = "There's a man drives a bus, it's the forty-three. And he's at the stop, and there's a bee on the step. And it's not moving. It's sort of rowing. And he's put his handbrake on. He's got a flask, he has two sugars, he's got them in a twist of paper. And he's done it in the spoon with a drop of water, and he's got down on his knees, on the step. And he's held it. And everybody's come down the bus to have a look. And it's done nothing. And it's put its tongue out. It's got a long one. And you could see its back end going, like that. And there's a lady said, I've got a hospital appointment. And she said, no, leave it, let it finish. And it's had a wipe of its face. And it's gone up, and it's gone round the bus once, and it's gone out of the skylight. And they all clapped. And he wrote on the sheet, delayed, bee."
 SUBJECT = "tired bumblebee drinking sugar water from a teaspoon held by a bus driver"
-PARTS = {"nucleus": "Splash", "membrane": "Fronds", "cytoplasm": ("Bee", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Splash", "membrane": "Itisquitesafe", "cytoplasm": ("Bee", "even"), "sky": "Notinservice"}
 ORIGIN = {
     "maker": "a living bee who was sort of rowing",
     "today": "a man who has two sugars",

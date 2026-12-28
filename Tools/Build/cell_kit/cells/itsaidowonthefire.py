@@ -250,7 +250,7 @@ SHOTS = {
     "tail": eye([980, 340, -720], [260, 100, 0], 92),
     "crowd": eye([260, -760, -1160], [0, -200, 0], 90),
 }
-PARTS = {"nucleus": "Crockery", "membrane": "Brollies", "cytoplasm": ("Paw", "even"), "sky": "Nearlycalm"}
+PARTS = {"nucleus": "Crockery", "membrane": "Heisnothim", "cytoplasm": ("Paw", "even"), "sky": "Nearlycalm"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

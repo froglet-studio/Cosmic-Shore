@@ -521,7 +521,7 @@ SHOTS = {
     "jury": look(P(-40, 130, 230), P(50, 380, 90), 108, UP),
     "coming": look(at_(1.6, 60, 190)[0], at_(0.8, 100, 60)[0], 110, at_(1.2)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Lilypads", "cytoplasm": ("Pond", "streams"), "sky": "Shafts"}
+PARTS = {"nucleus": "Peel", "membrane": "Lilypads", "cytoplasm": ("Pond", "streams"), "sky": "Fifteenlove"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

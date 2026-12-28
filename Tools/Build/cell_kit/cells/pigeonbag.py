@@ -17,7 +17,7 @@ SEED = 1747
 NAME = "It Has Signed for It"
 DESCRIPTION = "It's a big wall, there's wire on the top. And there's a man in a tower and he's got a flask. And there's a pigeon come over. Well, there's always pigeons. And there's another one come over, and it's walking a bit funny. And he's got his glasses on. It's got a rucksack. It's got a little rucksack on, with straps. And he's rung down, and he's said, there's a pigeon with a bag on. And they've said, how big a bag. And they've gone out to it with a bit of bread, and it's come over like it's done nothing. And they've undone it. There's a telephone in there. There's a whole telephone, and the wire to charge it. And somebody's sewn that. Somebody's sat and sewn a bag for a pigeon. It had a zip. And they've let it go, and it's gone straight back for another one."
 SUBJECT = "A carrier pigeon smuggling a mobile phone in a tiny backpack over a prison wall"
-PARTS = {"nucleus": "Tumblers", "membrane": "Geese", "cytoplasm": ("Feather", "even"), "sky": "Beacon"}
+PARTS = {"nucleus": "Notthroughthedoor", "membrane": "Geese", "cytoplasm": ("Feather", "even"), "sky": "Thelastoneup"}
 ORIGIN = {
     "maker": "a living pigeon with a job",
     "today": "a man in a tower with a flask",

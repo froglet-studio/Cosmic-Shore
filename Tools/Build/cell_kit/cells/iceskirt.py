@@ -470,7 +470,7 @@ SHOTS = {
     "comfortable": look(P(300, 60, 290), P(110, 130, 230), 98, UP),
     "range": look(at_(2.35, -20, 340)[0], at_(1.9, 0, 80)[0], 108, at_(2.1)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Lace", "cytoplasm": ("Pinewood", "streams"), "sky": "Upwelling"}
+PARTS = {"nucleus": "Peel", "membrane": "Lace", "cytoplasm": ("Pinewood", "streams"), "sky": "Thelastoneup"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

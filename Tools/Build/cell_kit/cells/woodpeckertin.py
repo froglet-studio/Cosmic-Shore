@@ -17,7 +17,7 @@ SEED = 1815
 NAME = "A Tree Does Not Carry Like That"
 DESCRIPTION = "There's a woodpecker, and what he does, he knocks on a tree to tell everybody he's there. It isn't for food, it's like ringing a bell. And you want one that's got a nice sound to it. And he's tried all the trees. And he's found this lady's chimney. It's got a tin cowl on the top. And he's gone up at half past four in the morning and he's given it one go. And he's stopped. He couldn't believe it. They heard that in Kettering. And he's gone at it, he does twenty a second, and she's come out of bed, she thought it was the boiler. She thought it was a machine gun. And she's stood on the lawn in her nightie, and he's had a look at her, and done it again. And every lady woodpecker for nine mile's heard it. He's had to turn some of them down."
 SUBJECT = "a woodpecker drumming on a metal chimney cowl at dawn"
-PARTS = {"nucleus": "Windcups", "membrane": "Geese", "cytoplasm": ("Spark", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Dontwakehim", "membrane": "Geese", "cytoplasm": ("Spark", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "a living woodpecker who has tried all the trees",
     "today": "a lady on a lawn in her nightie",

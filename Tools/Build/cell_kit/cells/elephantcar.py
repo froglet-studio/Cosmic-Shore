@@ -17,7 +17,7 @@ SEED = 2002
 NAME = "It Only Wanted a Scratch"
 DESCRIPTION = "An elephant sat on a very small car, with the core in its lap. They'd stopped to let it cross. And it's not crossed. It's had a look at the car, and it's turned round, and it's leant on it, and it's had a rub. And then it's sat down. It's got four tons of it to sit down. And all the windows have gone. And they were in it, they'd got a flask. And they've had to ring up the insurance. And she's said what sort of vehicle was it."
 SUBJECT = "An elephant in a South African game park that rubbed itself on a small car and sat on it, flattening it."
-PARTS = {"nucleus": "Pumice", "membrane": "Roots", "cytoplasm": ("Grain", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Roomforonemore", "membrane": "Isitstillthere", "cytoplasm": ("Grain", "even"), "sky": "Betteruphere"}
 ORIGIN = {
     "maker": "a living elephant with an itch",
     "today": "a man who has got out of the car",

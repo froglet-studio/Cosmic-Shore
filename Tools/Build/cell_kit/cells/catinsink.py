@@ -17,7 +17,7 @@ SEED = 1982
 NAME = "He Has Been to Work With One Side Done"
 DESCRIPTION = "Looking straight down on a cat asleep in the bathroom sink, right round the core, and it's the plughole. It's got a bed. It was forty pounds. It's got its name on it. But it's got in there, and it fits. It fits exactly, that's what's annoying, it's like it came with it. And he's come in to have a shave. And he's done one side, before it got in. He only went to answer the phone. And he's looked at it, and it's looked at him, with the one eye. And he's thought about the taps. He's had his hand on the cold one. And it's just put its foot out, very slowly, and put it on his hand."
 SUBJECT = "A cat that sleeps curled up in the bathroom wash basin, filling it exactly, while its owner is trying to shave."
-PARTS = {"nucleus": "Peel", "membrane": "Foam", "cytoplasm": ("Bubbles", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Onlylooking", "membrane": "Shewentupherself", "cytoplasm": ("Bubbles", "even"), "sky": "Everyothersunday"}
 ORIGIN = {
     "maker": "a living cat who's got a bed of its own",
     "today": "a man with half a beard",

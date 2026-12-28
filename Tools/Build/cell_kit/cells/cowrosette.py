@@ -17,7 +17,7 @@ SEED = 2001
 NAME = "It Was the Only One in Its Class"
 DESCRIPTION = "A cow that's come first, stood behind the core, and the core's the middle of the rosette. It's had a bath. It's had its tail done with a hairdryer. And it's walked round a field behind a man in a white coat, and a judge has had hold of its leg, and he's stood back, and he's gone like that with his stick. And it's first. There was only it. And they've put this thing on it, it's as big as a dinner plate, it's got two tails on. And it's had a look down. And it's got its tongue out as far as it'll go. It's had one tail already. And he's stood there with the cup, and he's crying."
 SUBJECT = "A prize winning cow at an agricultural show wearing a first prize rosette and trying to eat it."
-PARTS = {"nucleus": "Kusudama", "membrane": "Cilia", "cytoplasm": ("Petal", "even"), "sky": "Pleats"}
+PARTS = {"nucleus": "Pagefour", "membrane": "Agoodlikeness", "cytoplasm": ("Petal", "even"), "sky": "Notinservice"}
 ORIGIN = {
     "maker": "a living cow who's come first",
     "today": "a man in a white coat, crying",

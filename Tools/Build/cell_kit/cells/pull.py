@@ -322,7 +322,7 @@ SHOTS = {
     "pigeon": look(off(3, HALF * 1.02, 0.24) * 660, off(3, HALF, 0.0) * 640, 104, SITES[3]),
     "far": look(S2 * 1080 + UP * 420, UP * 60, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Popped", "cytoplasm": ("Personalbest", "even"), "sky": "Asagreed"}
+PARTS = {"nucleus": "Peel", "membrane": "Itiscoming", "cytoplasm": ("Personalbest", "even"), "sky": "Asagreed"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -17,7 +17,7 @@ SEED = 1581
 NAME = "They Built It in the Way"
 DESCRIPTION = "There was a tree. It's a wild mango, and they come for it every November when they drop. Her mother came. Her grandmother came. And then one year somebody had put a hotel there. Well, that's not going to stop anybody. She had a look at it. And there's a front door, and there's a back door, so. She ducks. She comes up the two steps and she goes past the desk, and there's a visitors' book. She puts her feet down as if she's in church. There's nine of them, there's little ones, and one always stops and has a look at the leaflets. And the girl on the desk just goes on writing. She doesn't look up. She's got good at it. They go out the other side, and there's the mangoes. They'll have an hour of that, and they'll come back the same way. They've never broken a thing. There's a couple from Leicester with their key out."
 SUBJECT = "Elephants walking through the lobby of Mfuwe Lodge in Zambia to reach a wild mango tree, reception desk."
-PARTS = {"nucleus": "Behindtheears", "membrane": "Grandhotel", "cytoplasm": ("Cleanandjerk", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Itusedtobecolder", "membrane": "Grandhotel", "cytoplasm": ("Cleanandjerk", "even"), "sky": "Readyornotthen"}
 ORIGIN = {
     "maker": "living elephants, and a hotel",
     "today": "somebody whose grandmother came this way",

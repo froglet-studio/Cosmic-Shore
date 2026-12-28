@@ -17,7 +17,7 @@ SEED = 1754
 NAME = "We Apologise for the Delay, It Is Doing Its Best"
 DESCRIPTION = "There's an express, it's gone through six stations with its nose in the air, and it's stopped. It's in a field. And they're all looking up from their papers. And there's a tortoise on the line. It's got over the one rail, it's took it twenty minutes, it had to have a think about it, and there's another one now, just the same. And the driver's got down. He's got his hat in his hand. And you can't push it, it pulls its legs in, and then you've not got a tortoise, you've got a stone. So he's gone round the front where it can see him, and he's walking backwards with a bit of lettuce. And there's a man put his head out at coach C, and he says, how long. And the driver's had a look at it. And he's said, well, he says, how long have you got. And it's looked up."
 SUBJECT = "a tortoise on a railway line holding up an express steam train"
-PARTS = {"nucleus": "Turbine", "membrane": "Geese", "cytoplasm": ("Ash", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Turbine", "membrane": "Firstclasspost", "cytoplasm": ("Ash", "even"), "sky": "Horizon"}
 ORIGIN = {
     "maker": "a living tortoise with a train to stop",
     "today": "a driver with a bit of lettuce",

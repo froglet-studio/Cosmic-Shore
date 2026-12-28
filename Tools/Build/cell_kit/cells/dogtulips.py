@@ -17,7 +17,7 @@ SEED = 1821
 NAME = "She Had Watched Him Bury Every One"
 DESCRIPTION = "He'd put sixty tulips in. He was out there all of a Saturday on his knees, and the dog's sat on the path and she's watched him. She's watched him dig every hole and she's watched him put something in it and cover it up. And she's seen where. And he's gone in for his tea and he's said, that's them done till April. And in the morning he's come down and there's a tulip on the mat. And there's one on the stairs. And there's fifty-eight of them on the kitchen floor in a row and she's sat behind them. She's got a face like a coal man. And she's that pleased. Because she thought he'd forgot where they were. And his wife said, well you can't be cross with her. And he wasn't. He went and put them all in again. And she's gone and sat on the path."
 SUBJECT = "a dog digging tulip bulbs up out of a flower bed"
-PARTS = {"nucleus": "Rootball", "membrane": "Roots", "cytoplasm": ("Petal", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Itsabottletop", "membrane": "Itwasbyatree", "cytoplasm": ("Petal", "even"), "sky": "Nothingbutcoppers"}
 ORIGIN = {
     "maker": "a living dog who thought he'd forgot",
     "today": "a man who did it all on his knees",

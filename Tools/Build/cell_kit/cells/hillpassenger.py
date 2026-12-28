@@ -531,7 +531,7 @@ SHOTS = {
     "driver": look(P(170, 10, 310), P(400, 60, 220), 112, UP),
     "road": look(at_(1.0, 60, 260)[0], at_(1.9, 0, 40)[0], 110, at_(1.0)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "CityLights", "cytoplasm": ("Pockets", "streams"), "sky": "Horizon"}
+PARTS = {"nucleus": "Peel", "membrane": "CityLights", "cytoplasm": ("Pockets", "streams"), "sky": "Itwasntverysteep"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
