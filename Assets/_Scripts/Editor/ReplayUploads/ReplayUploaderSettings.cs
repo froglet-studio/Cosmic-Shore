@@ -46,6 +46,9 @@ namespace CosmicShore.Editor
         [SerializeField, Tooltip("Record a real MP4 of each match while you play it (Unity Recorder, the camera you see). The editor's frame rate drops while it records. Only once the server and key are set; on a PC with built-in graphics the video is rendered after Play instead.")]
         bool recordVideoWhilePlaying = true;
 
+        [SerializeField, Range(0, 60), Tooltip("While a match is filmed live, stop the film when the game runs under this many frames a second for 3 seconds; the replay is rendered after Play instead. Filming reads a picture back from the GPU every frame, and on 2026-12-22 a slow match froze for over a minute in that step and lost its online session (Docs/PartySystem/BUGS.md B45). 0: never stop.")]
+        int liveVideoMinFps = 20;
+
         [SerializeField, Tooltip("Render an MP4 of each new replay after Play mode ends (the replay plays back on the chase camera while Unity Recorder records it).")]
         bool renderVideoAfterPlay = true;
 
@@ -76,6 +79,7 @@ namespace CosmicShore.Editor
         public bool UploadAllAfterEachPlay { get => uploadAllAfterEachPlay; set => uploadAllAfterEachPlay = value; }
         public bool UploadInBackground { get => uploadInBackground; set => uploadInBackground = value; }
         public bool RecordVideoWhilePlaying { get => recordVideoWhilePlaying; set => recordVideoWhilePlaying = value; }
+        public int LiveVideoMinFps { get => liveVideoMinFps; set => liveVideoMinFps = Mathf.Clamp(value, 0, 60); }
         public bool ShowUploaded { get => showUploaded; set => showUploaded = value; }
         public bool TickNewReplays { get => tickNewReplays; set => tickNewReplays = value; }
         public bool UploadWhilePlaying { get => uploadWhilePlaying; set => uploadWhilePlaying = value; }
