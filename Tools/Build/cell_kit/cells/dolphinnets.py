@@ -17,7 +17,7 @@ SEED = 1840
 NAME = "You Throw When She Tells You"
 DESCRIPTION = "There's a place in Brazil and the men go out in the water with a net, up to their middles, and they stand in a line. And they can't see anything, it's like tea. And they wait. And there's dolphins, and they know them all, they've got names. And the dolphin's gone out and she's fetched the fish. She's brought them in towards the men, there's hundreds of them. And she's stopped, and she's looked at them, and she's smacked her tail. And that's it. That's now. And they've all thrown. And the fish that get missed turn round, and she's sat there. She's had her share. And they've done it a hundred and fifty years, it was their grandads. And there's a young one there, he's new, and he's thrown it when he thought. And there was nothing in it. And she's looked at him. And his uncle said, you weren't asked."
 SUBJECT = "dolphins helping fishermen in Laguna Brazil, a dolphin driving fish to men who cast nets"
-PARTS = {"nucleus": "Dontletgo", "membrane": "Eitherendofit", "cytoplasm": ("Minnow", "even"), "sky": "Theyallwenthome"}
+PARTS = {"nucleus": "Dontletgo", "membrane": "Eitherendofit", "cytoplasm": ("Minnow", "even"), "sky": "Seehowyoulikeit"}
 ORIGIN = {
     "maker": "a living dolphin who fetches the fish",
     "today": "three men up to their middles",

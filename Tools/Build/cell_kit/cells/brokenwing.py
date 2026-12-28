@@ -16,7 +16,7 @@ KEY = "brokenwing"
 SEED = 1266
 NAME = "There Is Nothing the Matter With Her Wing"
 DESCRIPTION = "She laid them on the bare stones with nothing round them, because they look like stones. That has always been enough. But this one was going to tread on them. So she has let one wing fall over and is dragging herself away with a dreadful noise, a little slower than a fox can walk, and she'll go on dying in front of him for as far as the gate."
-PARTS = {"nucleus": "Henhouse", "membrane": "Therightwayup", "cytoplasm": ("Sweethearts", "even"), "sky": "Wolves"}
+PARTS = {"nucleus": "Henhouse", "membrane": "Therightwayup", "cytoplasm": ("Sweethearts", "even"), "sky": "Seehowyoulikeit"}
 ORIGIN = {
     "maker": "a living plover on a bank of shingle",
     "today": "a creature that nests on open ground",

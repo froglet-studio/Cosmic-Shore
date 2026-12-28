@@ -2054,6 +2054,16 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Nearlygotone | a machine with a claw, and a bear who has nearly got one | claws, bears, prizes, things in boxes |
 | Fortymorepages | somebody reading in the street, by the light of a fish | deep water, lamps, fish, books |
 | Hehasseenyou | a wolf up on a hill, howling at a street lamp, and the moon, which has seen | wolves, dogs, moons, hills |
+| Lastcollection | a crocodile who is standing in for the letterbox, and somebody with a letter | crocodiles, letters, teeth, parcels |
+| Itsaideverytenminutes | a whale at the bus stop, and an old lady who was there before him | whales, waiting, queues, being late |
+| Itisnotaboutsize | a tug of war between an elephant and a mouse, and the mouse has got it | elephants, mice, ropes, being small |
+| Itwilltakethetuba | a crocodile who is being the bridge, and the band going over | bridges, music, drums, dances |
+| Seehowyoulikeit | a butterfly with a net, and a man with nowhere to go | butterflies, moths, flowers, being caught |
+| Allinone | penguins stood up like skittles, and an armadillo who is on his way | balls, games, rolling, knocking things down |
+| Hecameoverfaint | a hippopotamus who came over faint, and the two mice with the stretcher | bones, beds, being unwell, being carried |
+| Hassomebodyseenit | an elephant who has sat down on it, and somebody who is asking if anyone has seen his hat | elephants, hats, things lost, questions |
+| Ifyouwouldntmind | a gorilla who is holding the wool, and a grandmother who is getting through it | wool, threads, apes, knitting |
+| Weleftonmonday | somebody taking a snail out for a walk, and not being hurried | snails, dogs, slow things, gardens |
 | Blackboard | sums and drawings in chalk | puzzles, physics, chance |
 | Blueprint | a drawing office's sheet | inventions, bridges, machines, anything about to be built |
 | Circuitboard | tracks, pads and chips | computers, tape, telephones, rules that run by themselves |
@@ -2089,7 +2099,7 @@ sisters over a Horizon, or shafts through a Murk. Kept from trying them in the g
 - **A long chain of `else if` in a shader breaks without a word.** Each one is an `if` inside an `else`. With 86 outlines in one chain every sky from the
   78th on came out blank and washed over in the game, though it compiled and the offline pictures were right. The outlines now stand sixteen to a function
   (`standPart0` on); when the last is full, start another, 2026-12-27.
-- **A row along the horizon names the country.** Three hundred and thirty-four outlines (`_Stand...`, `_StandKind` picks one) stand dark against a band of light, a near row and
+- **A row along the horizon names the country.** Three hundred and forty-four outlines (`_Stand...`, `_StandKind` picks one) stand dark against a band of light, a near row and
   a far one. An outline is read at once, from any distance, through prisms and a line wall, and says where the cell is without taking room from it. The best
   value of anything in the sky so far. To draw another, add its shape to the last `standPart` as distances to a few lines and ovals: ten lines, no new number,
   2026-12-27. Things a pilot could hold (a teapot, a chessman, a candle) read as well as trees do, and make the pilot small. Write a comparison and never `step()`:

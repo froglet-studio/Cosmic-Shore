@@ -748,6 +748,16 @@ SKIES.update({
     "Nearlygotone": {**OUT, "_StandKind": 331.0, "_StandCount": 6, "_StandTall": 0.8, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
     "Fortymorepages": {**OUT, "_StandKind": 332.0, "_StandCount": 6, "_StandTall": 0.76, "_StandWarm": 0.3, "_StandLamps": 1.0, "_StandFull": 1.0},
     "Hehasseenyou": {**OUT, "_StandKind": 333.0, "_StandCount": 6, "_StandTall": 0.78, "_StandWarm": 0.4, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Lastcollection": {**OUT, "_StandKind": 334.0, "_StandCount": 6, "_StandTall": 0.78, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Itsaideverytenminutes": {**OUT, "_StandKind": 335.0, "_StandCount": 6, "_StandTall": 0.74, "_StandWarm": 0.4, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Itisnotaboutsize": {**OUT, "_StandKind": 336.0, "_StandCount": 6, "_StandTall": 0.72, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Itwilltakethetuba": {**OUT, "_StandKind": 337.0, "_StandCount": 6, "_StandTall": 0.72, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Seehowyoulikeit": {**OUT, "_StandKind": 338.0, "_StandCount": 6, "_StandTall": 0.76, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Allinone": {**OUT, "_StandKind": 339.0, "_StandCount": 6, "_StandTall": 0.76, "_StandWarm": 0.4, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Hecameoverfaint": {**OUT, "_StandKind": 340.0, "_StandCount": 6, "_StandTall": 0.74, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Hassomebodyseenit": {**OUT, "_StandKind": 341.0, "_StandCount": 6, "_StandTall": 0.78, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Ifyouwouldntmind": {**OUT, "_StandKind": 342.0, "_StandCount": 6, "_StandTall": 0.76, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Weleftonmonday": {**OUT, "_StandKind": 343.0, "_StandCount": 6, "_StandTall": 0.76, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
 })
 
 

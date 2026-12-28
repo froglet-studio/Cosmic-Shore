@@ -16,7 +16,7 @@ KEY = "frogmouth"
 SEED = 1207
 NAME = "Nobody Here but Us Branches"
 DESCRIPTION = "In the daytime a frogmouth shuts its eyes, points its beak at the sky and goes stiff, and after that it is a broken branch and nobody can prove otherwise. There are two of them here and a small one, and somebody round who has just joined and is doing its best. Do not laugh. Come in along the bough, go under the core and up between the round one and the bird on the left, over the tip of its beak, and down past the little one, who is peeping."
-PARTS = {"nucleus": "Saysonesize", "membrane": "Nearlyhadit", "cytoplasm": ("Lilypond", "even"), "sky": "Reedtip"}
+PARTS = {"nucleus": "Saysonesize", "membrane": "Nearlyhadit", "cytoplasm": ("Lilypond", "even"), "sky": "Lastcollection"}
 ORIGIN = {
     "maker": "a living bough with a family of frogmouths on it",
     "today": "a creature hides behind things",

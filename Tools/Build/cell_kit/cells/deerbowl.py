@@ -17,7 +17,7 @@ SEED = 1697
 NAME = "Nobody Told Her About the Shoes"
 DESCRIPTION = "It's half past nine at the bowling, it's nearly empty. There's a birthday on two and there's a man on his own on nine. And the door goes, and nobody comes in. And then there's this noise. It's a deer. She's come in at the side because it was open and it was warm, and she's got on to lane six. Well, they polish it. They do it twice a day, there's a machine. And she's put one foot on, and that's gone. And she's put another one on to help, and that's gone and all. So she's stood there with one leg in Leeds and one leg in Hull, and she's not falling over and she's not standing up. And she's looking at the pins. And there's a ball coming back. It comes up out of the hole and it goes rumble rumble rumble, and she's looked at that. And she's gone, all four at once, like a table. She slid the whole way down. She got nine. The man on his own put his hand up. He said, she's got another go."
 SUBJECT = "A roe deer, Capreolus capreolus, that has wandered into a ten-pin bowling alley, slipping with its legs splayed on the polished lane in front of the pins."
-PARTS = {"nucleus": "Whoturnsthemoff", "membrane": "Topfloorfront", "cytoplasm": ("Star", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Whoturnsthemoff", "membrane": "Topfloorfront", "cytoplasm": ("Star", "even"), "sky": "Allinone"}
 ORIGIN = {
     "maker": "a living roe deer, and a floor that gets polished twice a day",
     "today": "a man on his own on lane nine",
