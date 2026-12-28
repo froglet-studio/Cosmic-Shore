@@ -19597,6 +19597,16 @@ And six more, from a kangaroo in a boxing ring to a moose on skis:
 
 They ask for a hall with a light on, a barber's by a harbour, a gentlemen's outfitters, a river bank at five in the morning, a wood with a hedge round it, and a hill with a café at the top.
 
+And five more, from a tiger in a paper hoop to an elephant at a window:
+
+- **It Has Stopped Half Way to See Who Is Clapping**: the whole face of a tiger coming through a paper hoop, and the core's its nose.
+- **It Has Got a Flap and It Has Got a Key**: a cat's arm come in through the letter box as far as it goes, and the core's what it's after.
+- **You Were Four Minutes and He Has Told Everybody**: the whole face of a bulldog pressed flat on a glass door, and the core's his nose.
+- **There Is a Gate and It Is Open and It Knows**: the whole face of a horse come through a hedge, and the core's the star on its forehead.
+- **It Wants to Know If You Have Finished with That Apple**: an elephant's eye as big as the bedroom window, and the core's the middle of it.
+
+They ask for a big tent, a hall with a mat in it, a house with a glass door, a hedge with a gate in it, and a bedroom at the front.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

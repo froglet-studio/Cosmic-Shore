@@ -5293,6 +5293,17 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Has Stopped Half Way to See Who Is Clapping, It Has Got a Flap and It Has Got a Key, You Were Four Minutes and He Has Told Everybody, There Is a Gate and It Is Open and It Knows, It Wants to Know If You Have Finished with That Apple (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Stopped Half Way to See Who Is Clapping**: does it read as a tiger's face, and do you see the hoop with the torn paper round it?
+2. **It Has Got a Flap and It Has Got a Key**: does it read as a cat's arm, and do you see that it comes out of a letter box?
+3. **You Were Four Minutes and He Has Told Everybody**: does it read as a bulldog's face, and do you see his tongue on the glass?
+4. **There Is a Gate and It Is Open and It Knows**: does it read as a horse's face, and do you see the hedge that it's come through?
+5. **It Wants to Know If You Have Finished with That Apple**: does it read as an eye, and do you see the window and the trunk?
+6. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Nobody Has Told It There Is Going to Be Another One, He Has Asked It Not to Laugh Till He Has Done the Top, Do You Have This One in a Thirty Four, They Have Not Said Anything and It Is Doing Quite Well, It Has Got You Down as a Common One, It Was Told to Bend Its Knees and It Has Got Eight (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
