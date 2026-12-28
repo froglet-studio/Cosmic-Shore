@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Does Twenty Before Work and Then It Has the Biscuit Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Does Twenty Before Work and Then It Has the Biscuit
+  Description: A big round cup on a saucer, looking straight down in, with the tea going round the core, and a mouse swimming in it on its back with its tail out behind, and half a biscuit floating. She makes it at seven and she goes off to find her glasses. It's ever so warm by quarter past. It gets in off the handle. It does twenty round, and a float. It's got a bad hip. And she's come back early, she'd had them on her head. And she's looked in and it's looked up. And it's not stopped, it was on eighteen. And she's sat down and she's counted the last two for it. And she's held the spoon out, for a way up. She has coffee now. She still makes the tea. She puts the biscuit in a bit after, so it's not gone soft. There's two more started coming, they do a sort of a class. She's knitted three towels, you wouldn't know they were towels, you'd think that they were stamps.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9406a77679509d39345fd740f7776096, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: c89e16ceb59d277d50e4e943205c615e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 75cc0a4013e0aab415e7b6f50bae2e01, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 37f3a0734e2fc7662b17b2c1e2ec3aa7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 15500
+    FrenzyExit: 14900
+    RestlessEnterVolume: 27060200
+    RestlessExitVolume: 27057000
+    FrenzyEnterVolume: 27109600
+    FrenzyExitVolume: 27100000
