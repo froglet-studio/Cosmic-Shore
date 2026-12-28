@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Can You Just Stand on This While I Get a Nail Cell Config
+  m_EditorClassIdentifier:
+  CellName: Can You Just Stand on This While I Get a Nail
+  Description: The core is his boot. It was only a loose board. He was going past, he had some fish. And a man called Phillip said, can you just stand on this while I get a nail. So he put his foot on it. It was a Tuesday. You can not take your foot off, that is the trouble, because there was a lamp post on the other end, and then there was a shop. And then they needed somebody for the next one. There are fourteen of them now. It is a nice little town, it has got a church. They get their dinners brought. They have been told that they must not all sneeze. Phillip has got as far as the shop. They only had the wrong size, and he has got talking.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 10ecc27a1c2930b95107d35887d8fd56, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 344c7056f301935a45b4d209d717be6b, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d3ae3f4a8eed295805bf6516da92f3fb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ff172c4907ac04063ffd69987420e6ec, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 20200
+    FrenzyExit: 19600
+    RestlessEnterVolume: 326679200
+    RestlessExitVolume: 326676000
+    FrenzyEnterVolume: 326732600
+    FrenzyExitVolume: 326723000

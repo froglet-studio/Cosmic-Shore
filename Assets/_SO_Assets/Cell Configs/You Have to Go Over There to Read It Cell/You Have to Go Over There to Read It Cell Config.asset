@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have to Go Over There to Read It Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have to Go Over There to Read It
+  Description: The core is the sign. It is a big sign, but it is small writing. You can not read it from the path. So you go a bit nearer, and you still can not, and there is nobody about, so you go right up to it. It says keep off the grass. There are eleven paths now, they have all been made by people going to have a look. Mr Tansley has been the keeper for forty years. He put up another sign, by the gate, and it says please read the sign. That was a mistake. On a Sunday there is a queue. He has got a whistle, and he blows it, and they come over to see what it is that he wants.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c1fef4264ee5b3cfadeb56428ae74afa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: dfcbe34ad6d7c0597e3797dcb45ae3a0, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5e5c5bb3034f971816901b731189b417, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 32c39f5d90b39d1f2a259484a83b21c5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 23200
+    FrenzyExit: 22600
+    RestlessEnterVolume: 301945200
+    RestlessExitVolume: 301942000
+    FrenzyEnterVolume: 301999600
+    FrenzyExitVolume: 301990000
