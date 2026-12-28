@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, Everything He Has Got Goes Up at Once to They Threw a Log Off the Back and They Wrote It in a Book (2026-12-27, `claude/forest-cells-222`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{jumpingjackwood,oropendolawood,pygmyhippowood,orangeboxwood,crowberrywood,ginkgowood,mulberrywood,margaywood,chequerwood,wickerchairwood,chipboardwood,logbookwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] Everything He Has Got Goes Up at Once: in between his knees, up past the string, round the core, under his arms, and give it a pull.
+- [ ] He Falls Off the Branch Every Time He Gets to That Bit: in under the boughs, down between the long socks, round the core, in at a door, and look in the toe.
+- [ ] She Is Not the Baby of Anything, This Is Her Full Size: in through the leaves, down on to the water, under her chin, round the core, and say good evening.
+- [ ] It Has Been a Boat, a Bed, a Bookcase and a Box: in through the slats, past the lady, over the oranges, round the core, and take one for the journey.
+- [ ] It Is a Tree and It Is as High as Your Ankle: in low, under the wind, along the trunk that is lying down, round the core, and mind the sandwiches.
+- [ ] It Lets Go of All of Them on the Same Afternoon: in up the stalk, out along the pleats, through the nick, round the core, and stand under it.
+- [ ] You Can Not Buy One Because Nobody Has Ever Got One Home: in between the beads, down where the juice runs, round the core, and hold out your hands.
+- [ ] She Comes Down Head First With Her Back Feet on Backwards: in past the tail, down the front of the tree, between the paws, round the core, and mind the candles.
+- [ ] It Is No Good Until It Has Gone Off: in under the sign, along the squares, down between the bunches, round the core, and mind the step.
+- [ ] It Goes On Creaking After You Have Got Up: in over the arm, up the back, through the holes, round the core, and shift over.
+- [ ] Everybody Here Used to Be Something Else: in at the edge, in through the layers, between the bits, round the core, and hold on to somebody.
+- [ ] They Threw a Log Off the Back and They Wrote It in a Book: in off the stern, along the string, knot by knot, between the pages, round the core, and write it down.
+
 ## 🔴 Twelve forests, He Only Had the One Match and He Had Not Told Anybody Yet to She Has Got All Her Toes and She Counts Them Every Night (2026-12-27, `claude/forest-cells-221`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{kindlingwood,woodsmokewood,palmwinewood,leafrubbingwood,hollowwaywood,woodennickelwood,charredwood,shutterwood,mantelwood,heartwood,palisadewood,adzewood}.py`.

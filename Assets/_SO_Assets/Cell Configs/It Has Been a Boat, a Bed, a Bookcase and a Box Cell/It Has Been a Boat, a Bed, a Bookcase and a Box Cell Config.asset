@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been a Boat, a Bed, a Bookcase and a Box Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been a Boat, a Bed, a Bookcase and a Box
+  Description: There was a box and it was only for the oranges. It was thin, you could see the light through it, and there was a picture on the end of a lady with a basket. And it was only to do the one trip. And it had gone out with the rubbish. And there was a girl called Win had got it before the men did. And it was a boat, it was on the landing, it went to Africa. And then it was a bed, it was for a rabbit. And she had stood it on its end and it had got a shelf in it, it had come like that, and she had put a book in. She had got one book. And they had moved, and they had moved again, and there was a war, and it had always gone last on to the cart with the kettle in it. And there was a man had come to the house and he was somebody, he had come to give her a prize. And there were books in it by then, she had written eleven of them. And he had said, you will be able to buy a proper one. And she had looked at him. And there was a lady on it with a basket. She had gone ever so pale. And Win had said, it is only on the one trip, it has not got there yet. Fly in through the slats, past the lady, over the oranges, round the core, and take one for the journey.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 304bbc0cccad85b693cb091282100be5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 97121e98216bd05ba9174f20e087b331, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ff90c706d5d59c526bd78fc18adcfb43, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 95d48870bbca929fe8b0c0e51ef20b29, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 70931200
+    RestlessExitVolume: 70928000
+    FrenzyEnterVolume: 70979600
+    FrenzyExitVolume: 70970000

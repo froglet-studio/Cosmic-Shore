@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Comes Down Head First With Her Back Feet on Backwards Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Comes Down Head First With Her Back Feet on Backwards
+  Description: There was a cat lived up a tree and she had been up it since the March. She had got feet that went right round. And she did not come down for anybody. And she could do voices. She could do a baby monkey, it was ever so good, it was for her dinner. And she had been doing it on the Thursday, she had sat there on the bough and she had gone, oh, oh, I am lost, where is my mum. And there was somebody had come. He was about as big as a glove. He had got a white moustache. And he had come right along to the end where it was thin, and he had said, do not cry, where did you see her last. And she had looked at him. And she had got her mouth open. And he had said, you can have mine. And he had said, I have got a gran as well, she does a thing with figs. And she did not know what to do with her face. And he had held out his hand. It was a very small one. And she had put her claws in. And she has got a chair there now, it is a big one. And every year when it is his birthday she comes down the front of the tree head first, with a cake on her tail, and they all scream. Fly in past the tail, down the front of the tree, between the paws, round the core, and mind the candles.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c2656d314f41ccb1dc4b27b8201e4218, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 78817d4413ba9512d785d76c65783629, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5aa88c31467a950a3c8f64916200044a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 17849200
+    RestlessExitVolume: 17846000
+    FrenzyEnterVolume: 17897600
+    FrenzyExitVolume: 17888000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is No Good Until It Has Gone Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is No Good Until It Has Gone Off
+  Description: There was a pub and it was called The Chequers and nobody knew what for. There was a sign up with squares on. And there was a tree at the back, by the bins, it had got a bark like a bit of old toast. And the man from the brewery had come and he was going to have it all out. He was going to have a car park and a machine. And the landlord was a badger, he had been there for thirty years and he had got one jacket. And he had said, would you like something. And the man had said that he did not, on duty. And it was a little glass, it was about as big as a thumb, it was brown. And he had smelt it. And he had sat down. And he had said, my nan had a string of those. They were hung up in the kitchen. He had said, they were on the string until they went soft, and you were not allowed. And he had been quiet for a good bit. And he had said, what is it off. And they had gone out and he had taken his hat off to it, it was raining. And there is not a car park. He comes on a Thursday. And there is a boy asked him last week what it was called for, and he had said, get your coat on, I will show you. Fly in under the sign, along the squares, down between the bunches, round the core, and mind the step.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9ac98a76d18031d7371dc5a9c6951224, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bd3b4515a7d1da11c180b79b5d71e328, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 48258200
+    RestlessExitVolume: 48255000
+    FrenzyEnterVolume: 48306600
+    FrenzyExitVolume: 48297000

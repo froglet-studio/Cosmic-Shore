@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Is Not the Baby of Anything, This Is Her Full Size Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Is Not the Baby of Anything, This Is Her Full Size
+  Description: There was a hippopotamus and she was as big as a sofa. And people said, oh, look, a baby one. And she was thirty four. She had got a mortgage. And she used to be very polite about it. She had said, no, it is my full size, thank you, a hundred times. And there was a big one came through, he was from the river, he had got lost, he was as big as a van. And he had looked down at her and he had said, are your mum and dad in. And she had not said a thing. She had gone off into the leaves. And he had gone after her to say sorry, and there was a path, it was only as wide as a sofa. And he had got to the bit with the two trees. And he was in it like a cork. And it had got dark. And there were things in there that went off like a door. And he had called out, he had said, is anybody there, he did not half sound small. And she had come. And she had walked right underneath him and out at the other side, she had got a torch. And she had said, breathe in. And they had got him out at ten. And she had taken him back to the river, he had held on to her tail. And he had said to them all there, this is Constance. And he had said, she is the big one. Fly in through the leaves, down on to the water, under her chin, round the core, and say good evening.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0842c4fc5e553b7af4140d8f5806e238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 048aa2dcb846594c7747a017fb26020b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8bfdf7b77565e6610ac9cca2db78ae7d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 11000
+    FrenzyExit: 10400
+    RestlessEnterVolume: 18468200
+    RestlessExitVolume: 18465000
+    FrenzyEnterVolume: 18515600
+    FrenzyExitVolume: 18506000

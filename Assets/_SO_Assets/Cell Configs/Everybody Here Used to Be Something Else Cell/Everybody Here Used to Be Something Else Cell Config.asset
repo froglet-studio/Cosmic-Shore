@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Here Used to Be Something Else Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Here Used to Be Something Else
+  Description: There was a board and there was nobody in it who had meant to be. They were all bits. They had been swept up off the floor and there was glue and somebody had sat on them. And they did not talk. And there was a bit of oak and it had been in a cathedral, and it would not look at anybody. And there was some pine and it had been a box for fish. And there was a very small bit right down at the bottom and it was off a piano, it was from the end, it was a note that nobody ever plays. And they were a shelf. It was in a hostel, it was over a bed. And there was a boy put his things on it. It was not a lot, there was a photograph and a comb, and he had put a jar of plum jam on it that had come all the way from home, and he used to look at that. And it was heavy, was that jar. And the board had started to go. And there was a voice, it was very high, it had said, everybody hold on to somebody. And the oak had looked round. There was a bit of fish box. And it had put its hand out. And he was there for two winters and it never let go, and he has got a house now, he builds them. And he took one thing with him. It has got one end all swelled up from the kettle. Fly in at the edge, in through the layers, between the bits, round the core, and hold on to somebody.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a5bbe936e135d59a21dd543ef7e33188, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d993b516500a08c683924b878ba2361c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 09b930d0de1cf607b7a225c0874b4540, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 33965200
+    RestlessExitVolume: 33962000
+    FrenzyEnterVolume: 34020600
+    FrenzyExitVolume: 34011000

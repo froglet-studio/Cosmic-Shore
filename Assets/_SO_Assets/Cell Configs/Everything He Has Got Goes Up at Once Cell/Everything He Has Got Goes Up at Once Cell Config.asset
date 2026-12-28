@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everything He Has Got Goes Up at Once Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everything He Has Got Goes Up at Once
+  Description: There was a man made of plywood and he hung on a nail in the hall, and he was called Mister Pim. And there was a string came down between his legs with a bead on it. And you pulled it. And his arms went up and his legs went up, it was all of them at once, it was as if you had told him something marvellous. And you let go and he had come down again. And he used to be pulled by everybody, the postman did it. And he had been very pleased about ever such a lot of things that were nothing to do with him. And there was a morning and nobody pulled it. There were boxes in the hall. And there was a kitten got left behind by accident, there had been a muddle about who had got her. And it was dark by four. And she had sat down in the middle of the hall and she had opened her mouth. And there was a bit of string, and it had a bead on. And she had given it one. And there was somebody up there and he had put both his arms up, and both his legs, and he was so glad to see her. And she had done it again. She was at it when they came back for her, it was gone nine. They could hear him clapping from the road. Fly in between his knees, up past the string, round the core, under his arms, and give it a pull.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 309b428a34f51c34a28ce71786daab3a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cc0245335cf2bcd5a56cf6262c6f19a9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f9c8968f3be4bf92280d45e28879b459, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 12400
+    FrenzyExit: 11800
+    RestlessEnterVolume: 16372200
+    RestlessExitVolume: 16369000
+    FrenzyEnterVolume: 16422600
+    FrenzyExitVolume: 16413000

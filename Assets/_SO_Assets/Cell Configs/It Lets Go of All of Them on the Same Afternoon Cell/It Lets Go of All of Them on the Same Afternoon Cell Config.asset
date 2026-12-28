@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Lets Go of All of Them on the Same Afternoon Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Lets Go of All of Them on the Same Afternoon
+  Description: There was a tree that had been about for two hundred million years. And it had had cousins. And it had liked a thing to be done properly. And the other trees do it a bit at a time, one leaf and then another one, they are at it until Christmas. And it did not care for that. It would hold on to every one of them and they had gone yellow, it was as if somebody had left the light on. And there was a boy and he had to go in the ambulance. And his bed was by the window, on the second floor. And he was not doing very well. And he had said, I will go when that one goes. And his mum did not know what to say, and there was a frost coming. And it was the Tuesday, all of the others in the street were bare. And it had heard, it had heard that. And it had held on. And it was a week, and it was two, it was the third of December and it had got snow on it and it was yellow. People came and stood. And there was an afternoon and he had got his coat on. He was going home. And he had looked up at it from the path and he had said, all right. And it had let go of the lot. It took a minute and a half. You could not see the ambulance. Fly in up the stalk, out along the pleats, through the nick, round the core, and stand under it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d7f1e57ed73192eae60d88b5ec9bd42b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b4e8615dbf8475734f3a20637329f080, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 12900
+    FrenzyExit: 12300
+    RestlessEnterVolume: 14359200
+    RestlessExitVolume: 14356000
+    FrenzyEnterVolume: 14407600
+    FrenzyExitVolume: 14398000

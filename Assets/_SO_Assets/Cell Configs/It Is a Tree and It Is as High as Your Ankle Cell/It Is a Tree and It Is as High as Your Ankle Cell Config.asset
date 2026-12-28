@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is a Tree and It Is as High as Your Ankle Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is a Tree and It Is as High as Your Ankle
+  Description: There is a tree on the top of the hill and nobody knows. They are sitting on it. They have got their sandwiches out. It has got needles and a trunk, the trunk is as thick as a shoelace and it is fifty six years old. And it had been told by a gull that there were some of them down there as big as a church. And it had said, whatever for. And there was one of those had come up, it was a pine, it was only a seed, it had come on somebody's sock. And it had got going. It was going to be ever so tall. And it had got to a foot, and there was the wind. And there was a morning, it was blowing eighty, and there was the pine and it was hanging on by one root. And it had said, how do you do it. And there was a voice right down by the ground. And it had said, well, I lie down, dear. And the pine had said, what, all the time. And it had said, it is lovely down here, you can hear the stones. And the pine had lain down. It is up there now. It is ninety, it is as high as your knee and it has been right the way round a rock. And they do go on a bit, in the evening, about church. Fly in low, under the wind, along the trunk that is lying down, round the core, and mind the sandwiches.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fb5f02ec30b575fb354b90de8d53c30f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9dc73d57703631390bd4f3997907cdce, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 12200
+    FrenzyExit: 11600
+    RestlessEnterVolume: 18442200
+    RestlessExitVolume: 18439000
+    FrenzyEnterVolume: 18492600
+    FrenzyExitVolume: 18483000
