@@ -1145,6 +1145,10 @@ Each of these was wrong in the first picture and right after the change named.
 * **Two pieces that touch need a dark seam**: draw each at 0.86 of its size, or the fitted one melts into its holder.
 * **A rabbit is two ears apart.** Joined in one point they made a hen of it.
 * **A row on a shelf, each shelf shorter than the one below**, is a pyramid of the living: both judges, sure 5.
+* **With and without, side by side, tells what a thing is for**: an otter over tall kelp, no otter over urchins. Both judges, sure 4 and 5.
+* **Show an animal in its best-known pose, not the one the story needs.** The otter diving read as nothing; afloat on its back with an urchin on its belly it was named at once.
+* **One ancestor over its descendants needs only arrows**: a wolf over a dachshund, a poodle and a bulldog. Take the breeds with the least alike outlines.
+* **Neck and head belong in the same outline as the body.** A camel with its neck set on as a chain was a camel and a swan.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

@@ -27105,6 +27105,90 @@ MonoBehaviour:
     - shelf: GoBetweenFlora
       config: GoBetween Flora Time
       id: 88315839f87ff1396907387b1f07c239
+  - Name: FromOneWolf
+    configs:
+    - shelf: FromOneWolfFlora
+      config: FromOneWolf Flora Charge
+      id: 5869ba813ed4f198e4b31f372c373bd8
+    - shelf: FromOneWolfFlora
+      config: FromOneWolf Flora Mass
+      id: 62eaa7472d0c08704e1ca7e684d06b7f
+    - shelf: FromOneWolfFlora
+      config: FromOneWolf Flora Space
+      id: 056c34c4b41bfb49de6f99fe5e5c98c7
+    - shelf: FromOneWolfFlora
+      config: FromOneWolf Flora Time
+      id: c4d973d280531d9311c4f5a0b6e1a6c5
+  - Name: BackEndFirst
+    configs:
+    - shelf: BackEndFirstFlora
+      config: BackEndFirst Flora Charge
+      id: 4bea17ba429fd1c26ca131c6fd40518f
+    - shelf: BackEndFirstFlora
+      config: BackEndFirst Flora Mass
+      id: a0eba442bd0540259e82a2549e33145c
+    - shelf: BackEndFirstFlora
+      config: BackEndFirst Flora Space
+      id: 0c6a40324d33f0658485ac5eb83eb7b4
+    - shelf: BackEndFirstFlora
+      config: BackEndFirst Flora Time
+      id: 7782b5e434685f50f9ae3b0ffc9d314e
+  - Name: OneOtter
+    configs:
+    - shelf: OneOtterFlora
+      config: OneOtter Flora Charge
+      id: 21e2c6bbd644e771367a6a6125e4925c
+    - shelf: OneOtterFlora
+      config: OneOtter Flora Mass
+      id: 9cd59332c990bdfc9c268490e8c6d2e4
+    - shelf: OneOtterFlora
+      config: OneOtter Flora Space
+      id: 1886b3256812370608dca172e0921cc8
+    - shelf: OneOtterFlora
+      config: OneOtter Flora Time
+      id: 239dd045e57525779e1bf06897db0a2e
+  - Name: LastGoodDay
+    configs:
+    - shelf: LastGoodDayFlora
+      config: LastGoodDay Flora Charge
+      id: efa3fdd55b0a7af4e65aa2b51bfd02f7
+    - shelf: LastGoodDayFlora
+      config: LastGoodDay Flora Mass
+      id: bf66c77c046c3bf18c3f2a1308b17cbc
+    - shelf: LastGoodDayFlora
+      config: LastGoodDay Flora Space
+      id: 8be654f5053732eaf3ec65a5865fc6a6
+    - shelf: LastGoodDayFlora
+      config: LastGoodDay Flora Time
+      id: a3d03be308d5f6f73cd1cd28ca7445f8
+  - Name: OutOfACrash
+    configs:
+    - shelf: OutOfACrashFlora
+      config: OutOfACrash Flora Charge
+      id: cb5374b7032fe45530925d08a7422ef6
+    - shelf: OutOfACrashFlora
+      config: OutOfACrash Flora Mass
+      id: a31322c04c04c992bc12f2922cd3bfd9
+    - shelf: OutOfACrashFlora
+      config: OutOfACrash Flora Space
+      id: 4faa5445583bd4062f8218216df39c9e
+    - shelf: OutOfACrashFlora
+      config: OutOfACrash Flora Time
+      id: e3d1f8dd29d06f7e2f2552060a38d502
+  - Name: GoneInABlink
+    configs:
+    - shelf: GoneInABlinkFlora
+      config: GoneInABlink Flora Charge
+      id: 1eafc11edc42f44afc111b1e663268cd
+    - shelf: GoneInABlinkFlora
+      config: GoneInABlink Flora Mass
+      id: b602d0117496319ebfdc35787c8ffc7a
+    - shelf: GoneInABlinkFlora
+      config: GoneInABlink Flora Space
+      id: a78f3bb236c8ff3bfc85ceaad1af8b06
+    - shelf: GoneInABlinkFlora
+      config: GoneInABlink Flora Time
+      id: 64553a12cc0ce916f550405b99684c61
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -31036,6 +31120,18 @@ MonoBehaviour:
     Description: "It is always morning somewhere. Each element is its own plant."
   - Species: GoBetween
     Description: "Paid in sugar. Each element is its own plant."
+  - Species: FromOneWolf
+    Description: "They all still turn round before lying down. Each element is its own plant."
+  - Species: BackEndFirst
+    Description: "Hold on, and lean the other way. Each element is its own plant."
+  - Species: OneOtter
+    Description: "Count the urchins. Each element is its own plant."
+  - Species: LastGoodDay
+    Description: "A fine evening. What is that? Each element is its own plant."
+  - Species: OutOfACrash
+    Description: "The best thing that ever came of an accident. Each element is its own plant."
+  - Species: GoneInABlink
+    Description: "It swallows with its eyes. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
