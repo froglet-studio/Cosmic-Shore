@@ -46298,3 +46298,40 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **They Called It the Ark and It Was Only a House in Lambeth**: does the great bird read as a dodo?
 31. **She Had a Sip Between the Sets and Then She Flew**: does she look as if she is in the air?
 32. **He Would Not Tell Them How He Was Going to Do It**: does it read as a dome, open at the front, with an egg on the table?
+
+## 🔴 Thirty-two more small worlds: two boats that sank to a library on a donkey (2026-12-28, `claude/small-worlds-65`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **They Were Both Winning and Then They Were Both Underneath**: can you see that both boats are going under?
+2. **He Was the First One on It and He Had Nothing to Say**: does he read as Felix on a turntable?
+3. **He Said It Would Cheer Him Up and He Drew a Picture of It**: can you count the cats along the keys?
+4. **There Was a Mat on the Floor for Her and She Looked at It**: can you see who is sitting on what?
+5. **She Had Got a Skirt On and a Newspaper and Some Nails**: can you read VOTES?
+6. **He Pushed Him Off and They Wore Black Hats to the Office**: does the water read as a waterfall?
+7. **They Were Pulling It Down and He Said I Will Have It**: does it read as a village on a hill?
+8. **She Said Sorry to the Prayers When She Had Finished**: does it read as a room with a moon and a lake?
+9. **You Must Not Ask and You Must Not Tell Your Mum**: do the wheels read as a machine, with people in front?
+10. **He Wanted a Bigger One and Now There Is a Football Pitch**: does it look as if somebody stopped?
+11. **They Went Under the Top of the World and Had Chops**: can you see the ice above and the bottom below?
+12. **He Lay on His Back and He Put Up a Little Sail**: does he read as a man floating on his back?
+13. **He Went Up on the Horse and the Horse Looked at the View**: can you find the horse and its rider?
+14. **They Were on the Ladder and She Was Doing the Soup**: do the pot and the ladder read at once?
+15. **It Was Buried by Itself and It Had Its Own Band**: does it read as a leg on a stand?
+16. **It Is Raining and It Is Only Some Peas in a Tray**: can you see the two halves in his hands?
+17. **It Had a Seat by the Window and It Did Not Say Anything**: does it read as a cabbage, open at the front?
+18. **He Leaned Right Over and He Did Not Fall Down**: does he look as if he is leaning too far?
+19. **They Cut the Pie and a Very Small Knight Got Out**: do the pie, its lid and the small knight read?
+20. **It Was So You Could Get Off and Then Nobody Went Away**: can you look down between the planks?
+21. **You Pulled Up Your Dinner in a Basket and It Was a Chicken**: can you see the dinners going up on ropes?
+22. **He Said I Will Have the One on the Left**: do the two drops look as if they are racing?
+23. **They All Wanted to Be the First One to Do Something**: does it read as the bridge, full of people?
+24. **It Was Only Meant to Go in a Straight Line**: does it look as if it is coming towards the generals?
+25. **He Had Been Mending the Road and He Had Kept the Bits**: does it feel like a crowd looking at you?
+26. **They Came Sixteen Thousand Miles and It Was Twelve Minutes**: do the two ships look side by side?
+27. **They Were Only Stamping and Somebody Shouted for a Doctor**: can you see the dancers and the fight?
+28. **He Knew How Many Times You Had to Blow the Whistle**: does the hat read at once?
+29. **You Had to Be Careful Because the Whole Valley Could Hear**: do the lines go from one man to the other?
+30. **They Had Only Got It Until Eleven and Nobody Said So**: does everybody look at the pineapple?
+31. **It Was All the Wrong Way Round and a Man on a Train Saw**: can you find the crab and the two fishes?
+32. **He Had Bought Every Trunk in the Town and It Was All Books**: do the donkey and the trunks read?
