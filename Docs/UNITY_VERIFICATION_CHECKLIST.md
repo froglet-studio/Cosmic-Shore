@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 There's a Pound Here, There Is Somebody Coming Back, Shut It, You're Letting It All Out, The Bell Went, Nobody Else Wanted To, It'll Come Back to Me (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "There's a Pound Here, There Is Somebody Coming Back, Shut It, You're Letting It All Out, The Bell Went, Nobody Else Wanted To, It'll Come Back to Me". Never run in Unity. Toy Box, Cell Selector.
+
+1. **There's a Pound Here**: Down the back, there's room if you breathe in
+2. **There Is Somebody Coming Back**: Go round, there's one at the back, there's always one at the back
+3. **Shut It, You're Letting It All Out**: In along the light, and leave the cheese
+4. **The Bell Went**: Along the pier, while it's not looking
+5. **Nobody Else Wanted To**: In at the top corner, it'll never get there
+6. **It'll Come Back to Me**: Up its stairs, and see if you can remember
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Run It under the Hot Tap, Is It All Your Friends, Don't Flap, It Can Smell It, I Can See Right Through You, I've Brought Your Shed, It Was Only Resting (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Run It under the Hot Tap, Is It All Your Friends, Don't Flap, It Can Smell It, I Can See Right Through You, I've Brought Your Shed, It Was Only Resting". Never run in Unity. Toy Box, Cell Selector.

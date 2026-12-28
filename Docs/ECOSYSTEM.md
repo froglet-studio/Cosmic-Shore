@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**There's a Pound Here, There Is Somebody Coming Back, Shut It, You're Letting It All Out, The Bell Went, Nobody Else Wanted To, It'll Come Back to Me** (2026-12-25), six cells:
+
+- **There's a Pound Here**: It was only looking for the remote. It's had all the cushions off. It's got up to the elbow down the back of the big dune and it's gone ever so quiet. There's a Pharaoh. There's nineteen camels and a comb, and it's just got its finger on something with an edge.
+- **There Is Somebody Coming Back**: It's put its coat on it. It's put its bag on it and one foot. It's a lovely flat bit of coast with a view. The hotels have all come up with their trays, one at a time, and it's gone red every time and said yes, sorry, there is. That was in the Jurassic.
+- **Shut It, You're Letting It All Out**: There's a line of light down the middle of it as tall as the sky. There's a hill stood there in its pyjamas with the door in its hand, just looking. It doesn't want anything. It's seeing if anything's changed since ten o'clock. There's half a moon with a plate on it.
+- **The Bell Went**: It wasn't expecting anybody till June. It's got the sea on inside out and one flip flop. It's holding itself shut. It says come in, come in, don't look at the pier. There's last year's ice creams all down the front of it.
+- **Nobody Else Wanted To**: It's stood between two church spires with its arms out. It's got somebody's gloves on. It doesn't know which way it's meant to jump, and it hasn't jumped since the ice went. The moon has gone all the way back to about Mars to take a run up.
+- **It'll Come Back to Me**: It's come all the way down the stairs from Norway. It's stood in the middle of the kitchen with its hands out. It's looked at the lake. It's looked at the hills. It was something beginning with buh. It's going to have to go all the way back up and start again.
+
 **Run It under the Hot Tap, Is It All Your Friends, Don't Flap, It Can Smell It, I Can See Right Through You, I've Brought Your Shed, It Was Only Resting** (2026-12-25), six cells:
 
 - **Run It under the Hot Tap**: It froze over in November and nobody can get it off. They've all had a go. There's one mountain got it held against its chest with a tea towel round it, and it's gone purple. The fish can hear them. The fish loosened it for you.

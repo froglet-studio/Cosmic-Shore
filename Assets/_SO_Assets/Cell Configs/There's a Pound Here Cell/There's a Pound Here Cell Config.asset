@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There's a Pound Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: There's a Pound Here
+  Description: It was only looking for the remote. It's had all the cushions off. It's got up to the elbow down the back of the big dune and it's gone ever so quiet. There's a Pharaoh. There's nineteen camels and a comb, and it's just got its finger on something with an edge.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 431834444ef021db30383edb831c7412, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 604e6cdbe2aec8465ac0e599aaf7a43e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d4f36b401f9fed4e41f8499aec26bbd3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 18000
+    FrenzyExit: 17400
+    RestlessEnterVolume: 44477200
+    RestlessExitVolume: 44474000
+    FrenzyEnterVolume: 44524600
+    FrenzyExitVolume: 44515000
