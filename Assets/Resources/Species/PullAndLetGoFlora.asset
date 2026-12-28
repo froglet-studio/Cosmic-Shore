@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: PullAndLetGoFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 0c620ad806758b0632a95d3805835eec, type: 2}
+  - {fileID: 11400000, guid: 5913fe8768007cc6ca5e5e42ad673bac, type: 2}
+  - {fileID: 11400000, guid: 71206436a174fdc2cb5c3251d4ffa767, type: 2}
+  - {fileID: 11400000, guid: 794ffe1083d1b97e85e47c83b8b979f2, type: 2}

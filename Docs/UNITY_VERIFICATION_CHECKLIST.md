@@ -5562,6 +5562,16 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 PullAndLetGo, OnlySheBites, ThreeInALine, OnceOneLand, FarAndNear (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **PullAndLetGo**: does the short fat muscle show on the front of the bent arm and on the back of the straight one?
+2. **OnlySheBites**: does the needle show apart from the front legs?
+3. **ThreeInALine**: does the moon show inside the barred shadow?
+4. **OnceOneLand**: do the lands of the lower map read at once?
+5. **FarAndNear**: do the thin and the fat lens show?
+
 ## 🔴 HeCarriesThem, BackwardsVeryFast, AlwaysAway, UpsideDownSupper (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

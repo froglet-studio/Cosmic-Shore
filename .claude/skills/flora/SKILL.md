@@ -1136,6 +1136,10 @@ Each of these was wrong in the first picture and right after the change named.
 * **Loose blocks for water read as eggs.** A squid's jet was named by both judges only once it was drawn as arrows.
 * **One thing at six places on one path** teaches a rule by itself: a comet's tail always away from the sun, both judges sure 5.
 * **Read the whole list the index gives, not the first few lines.** A lizard leaving its tail was drawn and judged before `PaysWithItsTail` was seen under "tail".
+* **One idea in two states, one over the other**, is the surest classroom picture there is: solar and lunar, then and now, far and near, each named by both judges, sure 5.
+* **Coast lines in tiles of 4 units read at once**, even squeezed: a world map needs nothing else.
+* **Search by what a thing looks like before drawing.** The planets in a row were drawn a second time; `EightWorlds` says "worlds", not "planets".
+* **A contracted muscle is short as well as fat**, with a long cord at each end.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

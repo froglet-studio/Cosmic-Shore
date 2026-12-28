@@ -26951,6 +26951,76 @@ MonoBehaviour:
     - shelf: BackwardsVeryFastFlora
       config: BackwardsVeryFast Flora Time
       id: 3d6d3a59a2fe98e517d674bcb3f5d0bd
+  - Name: PullAndLetGo
+    configs:
+    - shelf: PullAndLetGoFlora
+      config: PullAndLetGo Flora Charge
+      id: 71206436a174fdc2cb5c3251d4ffa767
+    - shelf: PullAndLetGoFlora
+      config: PullAndLetGo Flora Mass
+      id: 5913fe8768007cc6ca5e5e42ad673bac
+    - shelf: PullAndLetGoFlora
+      config: PullAndLetGo Flora Space
+      id: 794ffe1083d1b97e85e47c83b8b979f2
+    - shelf: PullAndLetGoFlora
+      config: PullAndLetGo Flora Time
+      id: 0c620ad806758b0632a95d3805835eec
+  - Name: OnlySheBites
+    configs:
+    - shelf: OnlySheBitesFlora
+      config: OnlySheBites Flora Charge
+      id: 7687e197ec58227836ca0f65e79b5b71
+    - shelf: OnlySheBitesFlora
+      config: OnlySheBites Flora Mass
+      id: f05695a1d707b769f91c7ef98968ac49
+    - shelf: OnlySheBitesFlora
+      config: OnlySheBites Flora Space
+      id: 03bc48dd79416bdd3dedf850b31db491
+    - shelf: OnlySheBitesFlora
+      config: OnlySheBites Flora Time
+      id: 74cdf12d3a46fe1b366ae9eb36cd754f
+  - Name: ThreeInALine
+    configs:
+    - shelf: ThreeInALineFlora
+      config: ThreeInALine Flora Charge
+      id: 264c8cf68b64a70d70b0a225ce769d8a
+    - shelf: ThreeInALineFlora
+      config: ThreeInALine Flora Mass
+      id: 550d209e441dd54823f707e69c1c054b
+    - shelf: ThreeInALineFlora
+      config: ThreeInALine Flora Space
+      id: ebcc750a5eff7515c63b6d8b25c6c8b3
+    - shelf: ThreeInALineFlora
+      config: ThreeInALine Flora Time
+      id: 0c531a6b0d6724dd7f72131b4dbf6fcd
+  - Name: OnceOneLand
+    configs:
+    - shelf: OnceOneLandFlora
+      config: OnceOneLand Flora Charge
+      id: 33bad74e26c5bb798f1152fee24d5a48
+    - shelf: OnceOneLandFlora
+      config: OnceOneLand Flora Mass
+      id: 6e5129b113f877e4ea89813d5e6418ea
+    - shelf: OnceOneLandFlora
+      config: OnceOneLand Flora Space
+      id: d5f7fa7edee6ee6f4655a9203a56130f
+    - shelf: OnceOneLandFlora
+      config: OnceOneLand Flora Time
+      id: f91467389813dd5b293086b6cdd4b4b3
+  - Name: FarAndNear
+    configs:
+    - shelf: FarAndNearFlora
+      config: FarAndNear Flora Charge
+      id: 31ef47d4eba7e7473902a7b2844cd938
+    - shelf: FarAndNearFlora
+      config: FarAndNear Flora Mass
+      id: a0e8e418e83810c5258435e6a131b7ee
+    - shelf: FarAndNearFlora
+      config: FarAndNear Flora Space
+      id: 6c094f3b903e22c78b05bf6230b5cb29
+    - shelf: FarAndNearFlora
+      config: FarAndNear Flora Time
+      id: 12b48d040558f9d4fd2667968b53fe2d
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -30860,6 +30930,16 @@ MonoBehaviour:
     Description: "Ask him how his day was. Each element is its own plant."
   - Species: BackwardsVeryFast
     Description: "It never sees where it is going, and it is always leaving. Each element is its own plant."
+  - Species: PullAndLetGo
+    Description: "Neither of them can push, so there have to be two. Each element is its own plant."
+  - Species: OnlySheBites
+    Description: "He drinks nectar. Each element is its own plant."
+  - Species: ThreeInALine
+    Description: "It only happens when nobody steps aside. Each element is its own plant."
+  - Species: OnceOneLand
+    Description: "They are still moving. So are you. Each element is its own plant."
+  - Species: FarAndNear
+    Description: "You did it just now, to read this. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
