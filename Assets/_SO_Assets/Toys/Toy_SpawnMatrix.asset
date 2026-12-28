@@ -33097,6 +33097,90 @@ MonoBehaviour:
     - shelf: NobodyIsWinningFlora
       config: NobodyIsWinning Flora Time
       id: 6fcbb07beaf03108d29742fc3595e19e
+  - Name: SingsWithoutAVoice
+    configs:
+    - shelf: SingsWithoutAVoiceFlora
+      config: SingsWithoutAVoice Flora Charge
+      id: 5f8d84e4a081043a15ce4d8b69a23b60
+    - shelf: SingsWithoutAVoiceFlora
+      config: SingsWithoutAVoice Flora Mass
+      id: 47fae8e72f0467243cf5bfe3a00da1cb
+    - shelf: SingsWithoutAVoiceFlora
+      config: SingsWithoutAVoice Flora Space
+      id: 94e9acbed5fac48288f593bff9b2a5c5
+    - shelf: SingsWithoutAVoiceFlora
+      config: SingsWithoutAVoice Flora Time
+      id: 9af0dc6cc2a843750c00c73fdede4703
+  - Name: NobodyUsesAFork
+    configs:
+    - shelf: NobodyUsesAForkFlora
+      config: NobodyUsesAFork Flora Charge
+      id: a9f97305163eadccfba02cf5bddfe3fc
+    - shelf: NobodyUsesAForkFlora
+      config: NobodyUsesAFork Flora Mass
+      id: 4e4d8701847a38a1b35311aba7969088
+    - shelf: NobodyUsesAForkFlora
+      config: NobodyUsesAFork Flora Space
+      id: a18d3e79ff58c0463ff971fb5e867d42
+    - shelf: NobodyUsesAForkFlora
+      config: NobodyUsesAFork Flora Time
+      id: f5e56c27be11bdeea283c2d26cf9b579
+  - Name: StayForDinner
+    configs:
+    - shelf: StayForDinnerFlora
+      config: StayForDinner Flora Charge
+      id: 6b22dfbb9d3d4d41f47240f354828170
+    - shelf: StayForDinnerFlora
+      config: StayForDinner Flora Mass
+      id: c1ac6ffd04c69765e741f6a5b2e10195
+    - shelf: StayForDinnerFlora
+      config: StayForDinner Flora Space
+      id: f2f73dbf13406f9081c1ec795e59d795
+    - shelf: StayForDinnerFlora
+      config: StayForDinner Flora Time
+      id: 6c61c79e50c87737aa95fd2e5113571e
+  - Name: UpsideDownClub
+    configs:
+    - shelf: UpsideDownClubFlora
+      config: UpsideDownClub Flora Charge
+      id: 3c608798a28abacaf57a90f1f2b91db2
+    - shelf: UpsideDownClubFlora
+      config: UpsideDownClub Flora Mass
+      id: a95e7d7369708b7f57ff4721c02ae277
+    - shelf: UpsideDownClubFlora
+      config: UpsideDownClub Flora Space
+      id: e6996cc6987f6df09542351f353c1482
+    - shelf: UpsideDownClubFlora
+      config: UpsideDownClub Flora Time
+      id: 1051683c23c8019a1938e5985c2d8bc6
+  - Name: OctopusSays
+    configs:
+    - shelf: OctopusSaysFlora
+      config: OctopusSays Flora Charge
+      id: af14a57c3db50ad55ecbd94e39a86de8
+    - shelf: OctopusSaysFlora
+      config: OctopusSays Flora Mass
+      id: 81183a154389b5b7ca9d594fb9d9d0c0
+    - shelf: OctopusSaysFlora
+      config: OctopusSays Flora Space
+      id: de07b8cd1a3c49738a0707c274923034
+    - shelf: OctopusSaysFlora
+      config: OctopusSays Flora Time
+      id: f0f1f58a09824d9eb489cbfa00ad9dfc
+  - Name: FourWaysThrough
+    configs:
+    - shelf: FourWaysThroughFlora
+      config: FourWaysThrough Flora Charge
+      id: 03d637f0abe8e08a414c77bcc469189b
+    - shelf: FourWaysThroughFlora
+      config: FourWaysThrough Flora Mass
+      id: 491ffc4576c9b73124d4c2af7e831be7
+    - shelf: FourWaysThroughFlora
+      config: FourWaysThrough Flora Space
+      id: 8122996813bc819b33646a8f82a2cde9
+    - shelf: FourWaysThroughFlora
+      config: FourWaysThrough Flora Time
+      id: 623fed5e53206a562338a1307c8a5d68
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -37884,6 +37968,18 @@ MonoBehaviour:
     Description: "The worms are still alive. Sorry. Each element is its own plant."
   - Species: NobodyIsWinning
     Description: "It is practice for something, they say. Each element is its own plant."
+  - Species: SingsWithoutAVoice
+    Description: "Percussion and strings. Each element is its own plant."
+  - Species: NobodyUsesAFork
+    Description: "The washing up is nothing. Each element is its own plant."
+  - Species: StayForDinner
+    Description: "The flowers are held well out of the way. Each element is its own plant."
+  - Species: UpsideDownClub
+    Description: "Only the bat minds being the right way up. Each element is its own plant."
+  - Species: OctopusSays
+    Description: "Eight arms and no bones: it can be anything but still. Each element is its own plant."
+  - Species: FourWaysThrough
+    Description: "None of them had lessons. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
