@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Got In Three Times and After That They Built a Wall Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Got In Three Times and After That They Built a Wall
+  Description: It is a sofa and it is a queen's one, and there is a boy under it. And he was fourteen and he was all over soot. And he got over the wall of the palace, and nobody saw, and he went up a chimney and he lived there. And he came out at night. And he ate the potatoes and the cheese, and he read the books, and he sat on the throne. And he said that he had heard the baby crying. And the queen's nurse heard a noise, and they looked under the sofa. And they said, what are you doing. And he said, I want to write a book. And they let him go. And he did it again. And they let him go. And he did it again and he was having some cold meat. And so they put him on a boat and he kept on getting off it. And in the end he went to Australia and he sold pies. And there were three more policemen after that.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5bfd184ea9e39b641be154238483e1d9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 56ee98b22585a470aa4cdb7c324045cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 32ff5c14346a9622c13d7850dbd0f143, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 61acc882b78b66fdc0a7c305e76c7bac, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 8400
+    FrenzyExit: 7800
+    RestlessEnterVolume: 60026200
+    RestlessExitVolume: 60023000
+    FrenzyEnterVolume: 60073600
+    FrenzyExitVolume: 60064000
