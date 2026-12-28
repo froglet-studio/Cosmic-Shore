@@ -14186,6 +14186,627 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**He Was Waving at His Wife, Are You Still On, It Will All Come Out at Once, And That Is the Hotel From the Back, He Did Ask When He Moved In, It Is Doing the Limit** (2026-12-25), six cells:
+
+- **He Was Waving at His Wife**: A wave has come in and a man on the beach has put his hand up. So it waved back. He was waving at his wife. It has turned round and it is pretending that it was only stretching.
+- **Are You Still On**: Two mountains have been on the telephone since the spring. It is about one of their knees. There is a man in the valley and it is the same line, and he only wants the vet. He has got a cow with him. He picks it up every ten minutes and they say, are you still on.
+- **It Will All Come Out at Once**: The sunset has nearly run out of red. It has got the bottle upside down and it is hitting the bottom. It has had a go with a knife. It is all going to come out at once, and it will be all over Wales.
+- **And That Is the Hotel From the Back**: A storm called round for five minutes and they have got the projector out. There are four hundred. That is the hotel, and that is the hotel from the back. It has rained a bit, in its chair. It has not been able to get to the door.
+- **He Did Ask When He Moved In**: There is a man who lives on a cloud. It is only a small one. He did ask when he moved in and they said that it did not move much. He has been to Norway four times this week and he has not had the milk.
+- **It Is Doing the Limit**: A glacier is out for a drive and there are nine miles of people behind it. It is doing the limit. It has got its hat on and there is a tin of sweets. It has had its indicator on since the Bronze Age.
+
+**Somebody Ought to Say, Very Funny, It Is Only In for the Night, It Was the Bottom One, It Got There First, That Is the Third One This Week** (2026-12-25), six cells:
+
+- **Somebody Ought to Say**: The sky has come out this morning with its zip undone and you can see right through to Tuesday. Everybody has looked at their shoes. Somebody ought to say. There is a vicar.
+- **Very Funny**: A mountain fell asleep on the beach and its children have buried it up to its neck. They have given it a tail. It has woken up and it says very funny, and the tide is coming in.
+- **It Is Only In for the Night**: The sun is in the bathroom sink with a drop of water. It is where you put things that you have found on the beach. It is going back in the morning. Nobody can do their teeth.
+- **It Was the Bottom One**: Somebody said that there was a step, and it was too late. The mountain has missed it. It has got one foot down and its arms are out, and it has said a word, and there is some snow that is pretending it was going that way anyway.
+- **It Got There First**: The sea and the sky have got seats next to each other and there is only the one armrest. That is what the horizon is. The sky has got its elbow on it. The sea is not looking. It is moving over a bit at a time.
+- **That Is the Third One This Week**: The moon has got its face over the fence. Its ball has come down in somebody's garden and it is a planet. There is a man with a hose. He says that is the third one this week.
+
+**It Has Gone for a Table, It Is More from the Elbow, It Has Trodden on Everybody, It Has Taken Its Shoes Off, There Is Plenty of Room, It Did Not Use to Snore** (2026-12-25), six cells:
+
+- **It Has Gone for a Table**: Somebody told the cloud that it could be anything. It could be a dragon. It has had a long think about it and it has gone for a table. It is a very good table. Everybody has come out to look and nobody likes to say.
+- **It Is More from the Elbow**: The lake is meeting the Queen on Thursday and it is practising its wave. It is only a small lake. It has been told it is more from the elbow. It has got all the ducks wet.
+- **It Has Trodden on Everybody**: The fog has come in late to the pictures and it cannot see its seat. It has trodden on the whole row. It has said sorry to a coat. Everybody has missed who did it.
+- **It Has Taken Its Shoes Off**: The people downstairs have been banging on the ceiling and it is the sea that they are banging at. It has been asked to keep it down. It has taken its shoes off. It is going up and down the beach in its socks and it has still found the one floorboard.
+- **There Is Plenty of Room**: The desert is having a party and nobody has come yet. It has got four hundred chairs out. It has got a camel doing the coats. It has gone to have another look at the road.
+- **It Did Not Use to Snore**: There is a hill that is pretending to be asleep because somebody has come about the rates. It is snoring, and it did not use to snore. It has got one eye open and there is a man in a bowler hat looking right at it.
+
+**Again, Again, It Will Only Go Like That Again, Has Anybody Got Any Butter, It Has Slammed the Door, Does It Suit You, It Has Gone Very Quiet** (2026-12-25), six cells:
+
+- **Again, Again**: The mountain is being a horse. It is on its hands and knees and there are four little hills on its back and one of them has got hold of its ears. It said once round the valley, and that was in March.
+- **It Will Only Go Like That Again**: Somebody has slept on the sea and it is all creases. There is a big flat iron going over it and the steam is coming up, and there is a boat in the pocket.
+- **Has Anybody Got Any Butter**: A cloud has got its head stuck in the railings outside the town hall. It only wanted to look. There are two firemen and a lady with some butter. It says that it can breathe in but that only makes it rain.
+- **It Has Slammed the Door**: The volcano has been sent to its room and it has slammed the door. All the pictures have come down in the next valley. It says it is not sorry. There is some smoke coming out from under.
+- **Does It Suit You**: The sea is trying on an island. It is only a small one with a palm tree on. It has had four on and it has got its head on one side. The man in the shop says it is very her.
+- **It Has Gone Very Quiet**: Five mountains are in the barber's in a row and they have all got the sheet on. The first one only wanted a tidy up and it has gone very quiet. The other four are looking at each other in the mirror.
+
+**Do Not Wake It Up, Can You See the Sea Yet, Do Not Bite It, It Goes All the Way to Leeds, It Has Asked How Far It Is to Holland, It Is Not Decent Yet, It Pulls** (2026-12-25), six cells:
+
+- **Do Not Wake It Up**: The moon is sleepwalking. It has got its nightshirt on and its arms out and it is going along the tops of the houses, one after another. Everybody is at the window in case it gets to the end.
+- **Can You See the Sea Yet**: A small hill has got up on a big hill's shoulders to see if it can see the sea. It says it can see a bit of blue. The big hill has said that it will be the sky again.
+- **Do Not Bite It, It Goes All the Way to Leeds**: A giant is eating a road. He has got it round a fork, and he is sucking up the end, and the white lines are going in one at a time. There is a man in a van on it who has started waving.
+- **It Has Asked How Far It Is to Holland**: The pier was only going to go as far as the end. It has kept going. There is a lady at the front of it selling tea and every morning the shore is a bit smaller, and she has not mentioned it.
+- **It Is Not Decent Yet**: The horizon has got a sign hung on the handle. The day is behind there getting changed. A cleaner has come with a trolley and knocked, and a voice has said not yet, and a bit of orange got out under the door.
+- **It Pulls**: The tug has to take the iceberg out twice a day. It pulls. It has seen another iceberg over there and it has sat down, and it is no good, you cannot make it.
+
+**It Is Only Hanging On by a Bit, It Is Fragile, It Says, Mind the Camels, Turn It Down a Bit, That Was In, No, No, We're Just Off** (2026-12-25), six cells:
+
+- **It Is Only Hanging On by a Bit**: The glacier has got a wobbly bit at the front and it has been wobbling it with its tongue since breakfast. All the seals have come to watch. Somebody has offered to tie it to a ship.
+- **It Is Fragile, It Says**: A storm has got a parcel to send and it is very big and it is ticking. It has written fragile on it. It has been to the front once and it had not filled in the form.
+- **Mind the Camels**: The desert has had a go on a trampoline and it is all up in the air, every bit of it, and the camels. It says that it can see the sea from up here.
+- **Turn It Down a Bit**: Somebody has put the evening on and gone out. It has come up to the top and it is going over the side, all orange, and down the front of the hill. It was only meant to simmer.
+- **That Was In**: Two hills are playing tennis over a river, and they are using the moon. It has been on the line. The church is the umpire and it cannot turn its head, so it has asked everybody who they think.
+- **No, No, We're Just Off**: The village has had a word with the volcano and it was very nice about it. They have all got their bags packed. The volcano is waving, and it does not know why everybody goes on holiday the same day.
+
+**Night Night, Sunshine, It Says It Is Nice to Sit in Something, No, Honestly, I'm Fine, Not That Way, the Other Way, It Is Casting On, It Said Cool Wash** (2026-12-25), six cells:
+
+- **Night Night, Sunshine**: At night somebody has to put the cloth over the sun or it will not stop talking. It is a big cloth and it takes four of them. It has said night night twice and it wants to know who is there.
+- **It Says It Is Nice to Sit in Something**: The sea has got the day off and it is sitting in a paddling pool in somebody's garden with its trousers rolled up. It has got a paper hat on. There is a boat that has come with it and does not know where to look.
+- **No, Honestly, I'm Fine**: Another ship has come to rescue the island. It has told them and told them. It wrote GO AWAY on the beach and from the air you can only read the first bit.
+- **Not That Way, the Other Way**: The sun has cricked its neck. It can only look over there. Wales has had it since Friday and they have all gone a funny colour.
+- **It Is Casting On**: A mountain is knitting its own snow this year. It has got two pine trees for needles and it has done as far as the shoulder. The clouds are holding the wool and one of them has got bored.
+- **It Said Cool Wash**: They put the cloud in on hot. It went in the size of a county and it has come out as a small one, all fluffed up, and it is stood there with its arms out. It will not cover the village any more.
+
+**There Was Room In It Last Year, It Has Been On Four Times, We Will Have the Hill, Then, It Did Not Look Either Way, Is This Your Church, They Are Meant to Be in Bed by Seven** (2026-12-25), six cells:
+
+- **There Was Room In It Last Year**: The night is trying to do itself up at the back and the zip has stuck half way. There is a bit of daylight showing. Two people on a ladder have got hold of it and somebody is fetching some soap.
+- **It Has Been On Four Times**: A cloud did a shower and it went very well. It is on the stage with its arms out and somebody is throwing flowers. It has come back on four times and people have got trains.
+- **We Will Have the Hill, Then**: They are picking teams and there is only a hill left. It has got its shorts on. One of the captains is looking at the sky and the other one says it can go in goal, and nobody has scored since.
+- **It Did Not Look Either Way**: A river is taking its driving test and there is a man in it with a clipboard holding on to his hat. It has got L plates on. It went the wrong way round an island and it has never once stopped at the bottom.
+- **Is This Your Church**: A fog is doing the magic at a birthday party. It made the church go, and everybody clapped, and it does not know where it put it. It has got a hat with a town in and it is feeling about.
+- **They Are Meant to Be in Bed by Seven**: A thunderstorm is babysitting. There are five small clouds and none of them are in bed. One is on its head and one has rained on the carpet. It has read them the one about the drought twice.
+
+**It Has Not Been an Hour, Leave It to Soak, Mine, Mine, Mine, It Is Behind the Coats, It Says Ten, It Says It Is Very Blue There** (2026-12-25), six cells:
+
+- **It Has Not Been an Hour**: The sun and the rain have to share the sky and they have got a sand timer. It has not been an hour, says the rain. The sand is stuck. The sun has got its fingers through the gate. There is a man on the grass with his chairs under his arm, and he has been out and in again eleven times.
+- **Leave It to Soak**: The sea is doing the washing up. It has got a very big plate and it goes round it and round it, and it has got bubbles up to its elbows. There is a stack of islands on the rack to dry. Leave it to soak, says the moon, who has got the tea towel and is not drying anything.
+- **Mine, Mine, Mine**: Two harbours have been put in the same bath and they have both got hold of the boat. Mine, says one. There is water all up the walls. The boat has got eleven men on it and a cook, and the cook would like to know which way up it is going to be, because it is soup.
+- **It Is Behind the Coats**: The wind has started school and it has its name sewn in and its hair combed. Every time somebody opens the register it turns the pages over. It has been put by the window, which was a mistake.
+- **It Says Ten**: The moon has got eleven things in the queue for ten and everybody behind it has counted. It says the tides are a multipack.
+- **It Says It Is Very Blue There**: The desert has got a pen friend and it is the sea. It writes on the back of a dune and it puts a bit of sand in every one. Today there is a photograph and it is all wet.
+
+**Oh, It Is All Little People, It Is No Trouble, It Is on My Way, We Are Happy as We Are, It Is Ever So Quiet Usually, Have You Tried the Fuse, It Started Off as Bring a Jumper** (2026-12-25), six cells:
+
+- **Oh, It Is All Little People**: The sky has got glasses. It had no idea. It thought that it was all a sort of green, and it is leaning right down with its nose nearly in the high street, saying oh, there are doors. It has just seen a dog. It wants to know who all of these are and how long they have been here.
+- **It Is No Trouble, It Is on My Way**: A man has finished with a road and he is taking it back. He has rolled it up behind him as he came along and he has got it under his arm, with the white line on the outside and a lorry still in it. There is a queue of cars where it used to be. He said that he would only want it for the weekend.
+- **We Are Happy as We Are**: The cloud and the chimney have been going out for eleven years. It comes over every evening. Is there any news, says the church, every single time, and they both look at something else. The cloud has gone pink all down one side.
+- **It Is Ever So Quiet Usually**: They have let the spare room to a thundercloud. It pays on Fridays. It is ever so quiet usually, says the lady, and the wallpaper is coming off. It has got a small suitcase and a picture of its mother, and every time that it turns over in bed next door has to go and get the washing in.
+- **Have You Tried the Fuse**: There is a man up a ladder doing the stars and he has got one that will not go. He has tapped it. He has blown on it. He has got a spare from the box and the end is the wrong shape. Down in the garden there is a couple holding hands, saying is that one a planet.
+- **It Started Off as Bring a Jumper**: The first mountain whispered it to the second one. It has gone all along the row behind their hands, and it takes about a week each. It started off as bring a jumper. The last one has just stood up and told everybody that the king is a plumber, and a very small village at the bottom has got the flags out.
+
+**There Is Another Forty at Two, Mind, There Are Fields in It, Stop, Children, Where Has It Gone, Is That Too Hot for You, Do Not Turn Round** (2026-12-25), six cells:
+
+- **There Is Another Forty at Two**: These are the sheep that people count. They have been over it nine hundred times and they are having ten minutes. One has got its foot in a bucket. The fence is being mended, and a man in Leeds is lying there wide awake with his eyes shut, saying hello, hello, is anybody coming.
+- **Mind, There Are Fields in It**: The sky has come down and is having its picnic on the ground, on a rug made of fields. It has got cloud sandwiches, with the crusts off. It is very nice down here, it says, you do not get the people. And then it sees that there is something crawling on the rug, and it is a bus.
+- **Stop, Children**: A beaver has got a round sign on a pole and it has stopped the river. It has got its arm out. The river has piled right up behind it and has got its toes on the line, and a duck is going across, and eleven more ducks. The beaver is not in any hurry at all.
+- **Where Has It Gone**: The sun has got a cloud and it is holding it up in front of its face. Where has it gone, it says. The island is quite new and it does not know. And then it is there, and the island laughs so much that all its coconuts come off, and it wants it again.
+- **Is That Too Hot for You**: A tornado has got a Saturday job at the hairdresser's. It does the drying. Is that all right for you, it says, and four ladies go past the window still in their chairs with the magazines. It has only been told once about the budgie. Everybody comes out with the very same hair, straight up.
+- **Do Not Turn Round**: There is a wedding on the beach and they are having the photograph. The wave behind them has put two fingers up behind the bride's head. It has crossed its eyes. Do not turn round, says the photographer, and they all turn round, and it is just the sea, it is looking the other way and whistling.
+
+**Is It Much Further, It Was Going for the Church, It Is All Hand Luggage, I Think That Is Me, It Still Rocks a Bit, I Am Not Stopping** (2026-12-25), six cells:
+
+- **Is It Much Further**: The moon gets sick going round. It has got its window down and its head between its knees and a bag, and the earth keeps saying look at something a long way off. They have only just gone past the end of the road, and it is every single month.
+- **It Was Going for the Church**: The lightning is in the darts team. It has got its tongue out and one eye shut and a very small run up. There are scorch marks all the way round the wall, and the board has not got a mark on it. The thunder is keeping the score, and keeps shouting.
+- **It Is All Hand Luggage**: The sea is going on its holidays. It has got one bag and it is sitting on it, and there is a tentacle sticking out of the zip. The lady says that it has to fit in the little cage. It has put on two coats and a lighthouse so as not to have to pay for them.
+- **I Think That Is Me**: The fog is trying to do up its coat and it cannot find where it stops. It has buttoned in a bus shelter and a horse. There is one button left over at the top and one hole left over at the bottom, and it is going to have to start again.
+- **It Still Rocks a Bit**: The night has got one leg shorter than the others and it rocks. All the stars slide down to one end and then all the way back. A man is underneath on his hands and knees with a mountain folded over twice, and he is telling everybody to try it now.
+- **I Am Not Stopping**: The tide has come in and it has brought its own chair. It is not stopping. It will just sit here by the door with its coat on, and it does not want anything, and it has had something before it came out. It is in the way of everybody, and in six hours it is going to say well, and slap its knees.
+
+**I Will Do Them, I Do Not Mind, To Me, To You, To Me, I Come Here Every Year, Next Drop, Please, Has Anybody Seen My Climber, It Has Only Just Gone Off** (2026-12-25), six cells:
+
+- **I Will Do Them, I Do Not Mind**: A volcano went camping with the other hills and offered to do the marshmallows. It holds a stick as long as a street with one marshmallow on it the size of a house, and it is trying so hard to be gentle. There is a black one in the grass from before, nobody has said anything.
+- **To Me, To You, To Me**: A glacier is moving house and it has got the sofa stuck on the stairs. It has been there eleven thousand years. It is at the bottom end, walking backwards, a mountain has the top end, and a cat has gone to live on the sofa.
+- **I Come Here Every Year**: A star slipped and fell in the sea in front of everybody. It has put sunglasses on, and it is lying on its back as if it had meant to. All the starfish have come up to have a look, and one of them has asked it what it did before.
+- **Next Drop, Please**: The rain has formed a queue. It goes right round the sky between ropes, every drop holding a ticket, and they jump off the end of a cloud one at a time when a man says next. Down below somebody has opened an umbrella and closed it again nine times.
+- **Has Anybody Seen My Climber**: A mountain has set off on its first day at school with a climber on its back like a satchel. It has got its socks pulled up. The climber has got the packed lunch, the tent is a pencil case, and a small hill at the gate is waving a hanky.
+- **It Has Only Just Gone Off**: The sea has been patting the beach on the back since seven o'clock. Shh, it says, shh. It has only just gone off. Now the sea has got to get its arm out from underneath without waking it, and there is a gull coming.
+
+**Leave Them By the Door, You All Go On, I Have Got It, I Have Got It, It Has Gone in Stripes, I Was Here at Six, I Have Got My Own Bucket** (2026-12-25), six cells:
+
+- **Leave Them By the Door**: It's got a whole farm on them. It's stood on the mat and it's trying to do it without sitting down. It's hopping, and it's knocked the coats off. It's got one off. There's a cow in it.
+- **You All Go On**: They were all going past. It's down on the one knee, right in the middle, and they're all having to go round. It's still on fire. There's a girl on a roof, and she's got her eyes shut, and she's halfway through what she wants.
+- **I Have Got It, I Have Got It**: It's all the way out by the lighthouse and it's got the lot. It's got a boat on each finger, and it's got the shells in its teeth. It's got to do the door with its elbow. There goes a pier.
+- **It Has Gone in Stripes**: It only shut its eyes for a minute, and it was nine thousand years. It's all gone the one colour, and there's a white bit where the hat was. It can't have anything touching it. A camel's just sat down.
+- **I Was Here at Six**: They've both put a towel on it. One's got the crab to say it saw it. They've been not looking at each other since breakfast, and they've both got their sunglasses on. The bit of sea's gone and had a swim somewhere else.
+- **I Have Got My Own Bucket**: It's got a picture of one on its wall. It's stood up very straight, for a hole. It's got a cone at each end, and it's got a mule, it's a small one. A man's come with some tar, and it's asking him what he did at school.
+
+**Does Somebody Else Want a Go, And Then There Was Another One, Oh, Get Away, Do Not Tell Me How High It Is, I Will Only Be a Second, Has He Taken It Yet** (2026-12-25), six cells:
+
+- **Does Somebody Else Want a Go**: It's stood in the one place, everybody else is going round. It's got a bad hip. If it sits down all the boats'll go to Belgium. There's a stool behind it, it's got it ready. It's just going to lean.
+- **And Then There Was Another One**: It only did it to be nice. It got to the beach and it held it, and there was one behind, and there was one behind that. It's been there since the Romans. They all say thank you. It can't let go now, it'd hit somebody.
+- **Oh, Get Away**: It's never had anybody say anything. It's very dark, it's never seen them. A little fish came down with a lamp on its head, and it had a look, and it said it. It's gone all warm. There's a new volcano.
+- **Do Not Tell Me How High It Is**: It's never looked down before. It's got hold of a church. It says it's fine, it's just going to stay here. All the others are going on to Norway. Somebody's fetching a ladder, and it says no, no, no ladders.
+- **I Will Only Be a Second**: It got nearly to the sea. It's had to stop, and it's gone back up past everybody with its head down. They've all said, forgot something. There's boats going the wrong way. It's at the top now, and it can't think what it was.
+- **Has He Taken It Yet**: It's gone all the way up. The birds have had to go up with it. It's gone a funny colour, and it's smiling. He says he just needs to change the film. And one of its buttons has gone, and it's gone through a barn.
+
+**How Was Your Day, Has Anybody Seen the Other Sock, It Is Always on the Other Side, I Can Nearly Get It, Where Do You Want It, I Am Sure There Was More of It** (2026-12-25), six cells:
+
+- **How Was Your Day**: It's stood at the gate and the other mums are all lakes. It's had to breathe right in. The puddle's come out with one shoe and a painting, and it's a boat. It says it's its best one ever. It's gone all salty.
+- **Has Anybody Seen the Other Sock**: It's been a valley all day. It's got its shoes off, and there's steam, and it's gone ooh. The river's not to come past yet. There's one sock on the church, and it's only got the one church.
+- **It Is Always on the Other Side**: It comes in every night and it's never once found it. It's patting along the wall. It's found a picture, it's found a coat, it's found somebody's face. It says sorry. They've all gone very quiet in the houses, they want to see how long it takes.
+- **I Can Nearly Get It**: It's been stretching out since the sea came in. It's got one lighthouse at the end of it, and that's its finger. The island's only just there. It's going aah. It could get up, but it's got the cat on it.
+- **Where Do You Want It**: It's got its brown coat on. It's got the one end, and everybody's shouting left, left. It's only trying to be careful. There goes a church. It says, is that how you had it, and it wasn't.
+- **I Am Sure There Was More of It**: It was only for the weekend. They've brought it back in a different dish. It's got a tide mark, and it's got somebody else's duck in it. She's looking at it. She's not going to say anything. She's going to say it to her sister.
+
+**Which One of You Was It, Eighty-One, It Is Lovely Here, You Must Come, No, Not the Blue One, Am I Early, Do Not Look Now** (2026-12-25), six cells:
+
+- **Which One of You Was It**: It was one a minute ago. They're looking at each other, and they've both got half a hat. They both say they were here first. There's a very small one gone off over the church, and nobody's noticed yet.
+- **Eighty-One**: It's never waited for anything. It's got eighty-one, and they're on sixty-four, and there's an old lady who wants to try the olives. All its hair's stood up. Every light in the shop's gone out twice.
+- **It Is Lovely Here, You Must Come**: It's only gone next door. It's got all its boxes, and it's got a lampshade on its head because there wasn't a box. There's a postman stood where it was with a parcel, and he's looking at the ground.
+- **No, Not the Blue One**: It's only ever about the ice age. It says no, not the blue one, and it says put it back, Susan. There's a village on it that's written it all down for four hundred years, and they still don't know who Susan is. It's turned over once.
+- **Am I Early**: It's got the invitation, it's got it with it, it says Thursday. Everybody's in their trunks. It's stood by the paddling pool with its coat on, and a man's gone to find somebody. It says it'll just wait here.
+- **Do Not Look Now**: There's a man coming to draw a map. It's forgotten what it does with its trees. It's got one road crossed over the other, and now it's leaning, and it's never leaned. It's whistling. All the other hills have started whistling.
+
+**It's the One Off the Advert, And What Do We Say, It Is the Thought That Counts, I Meant to Do That, It Was a Very Bright Room, No, No, It Is Lovely** (2026-12-25), six cells:
+
+- **It's the One Off the Advert**: It's had it in its head since Tuesday. It goes round the top, and along by the church, and it only knows the one bit. The hills either side have got pillows on. It doesn't know it's doing it. If you say, it says doing what, and it stops, and then it goes hm.
+- **And What Do We Say**: It is Saturday and the night has got its purse out. The little stars have made a line along the ridge with their hands out, and there is a penny each. The big one says it has always been two. The smallest has spent it already.
+- **It Is the Thought That Counts**: The desert clubbed together. It came in a long flat box with a bow on, and the dust storm has opened it in front of everybody. It has gone very quiet and very still, and there is sand settling on a town that has not seen its own roofs for a year.
+- **I Meant to Do That**: It caught its foot on a river. It's done a little run after, to make it look like it was running. It's looked back at the river, like it's the river's fault. There's forty sheep, they've all seen, and one of them clapped.
+- **It Was a Very Bright Room**: It's had to show it, and everybody's had a look. It's got its eyes shut. You can't see its chin. It says it was a bright room. It was the only thing in the room.
+- **No, No, It Is Lovely**: It was a wood this morning. It's got the gown on, and there's a man holding a mirror up behind it, and it's nodding. It says it's lovely. There's one tree left, at the front. It's going to cry when it gets round the corner.
+
+**It Is Only Walking Fast, I've Got Two Left Valleys, It'll Be Under the Stairs, Do Not Lean on the Sky, I'm Through, Is This the Neck, Who Shall I Make It Out To** (2026-12-25), six cells:
+
+- **It Is Only Walking Fast**: It's got its arms straight down by its sides. It's going ever so quickly with stiff legs. It's got a verruca sock on. There's a lighthouse blowing a whistle at it and pointing at the sign, and the sign's got a picture of it on with a line through.
+- **I've Got Two Left Valleys**: It was quite happy by the wall. It had a sausage roll. There's a big wide plain come right across the floor with its hand out, in front of everybody, and it's looked behind it to see who that's for. It's put its sausage roll in a lake.
+- **It'll Be Under the Stairs**: It's got a card with its face on. It's wiped its feet. It's got a little torch and it's gone in under the hill with its bottom sticking out, and it's reading out the numbers. There's rain going all down the hall. It says you've had a lot of weather.
+- **Do Not Lean on the Sky**: There's a sign up. There's always one. It's a hill, it was only seeing if it was dry, and it's got it all down one side now, and there's the shape of a hill left up there with the stars showing through. It's stood with its back to the wall when anybody comes.
+- **I'm Through, Is This the Neck**: It was putting its jumper on. It's found a hole and it's put its head out of it, and that's the arm. It's walking about over the harbour with both sleeves up in the air. It's knocked a crane over. It says don't help, and then it says help.
+- **Who Shall I Make It Out To**: It's a small one, it isn't on many maps. It thinks they want the one behind. They've all come up in a coach, and they've got the wrong lake, and nobody's liked to say. It's signing a canoe. It's got its tongue out, and it's doing a little fish over the i.
+
+**There's a Pound Here, There Is Somebody Coming Back, Shut It, You're Letting It All Out, The Bell Went, Nobody Else Wanted To, It'll Come Back to Me** (2026-12-25), six cells:
+
+- **There's a Pound Here**: It was only looking for the remote. It's had all the cushions off. It's got up to the elbow down the back of the big dune and it's gone ever so quiet. There's a Pharaoh. There's nineteen camels and a comb, and it's just got its finger on something with an edge.
+- **There Is Somebody Coming Back**: It's put its coat on it. It's put its bag on it and one foot. It's a lovely flat bit of coast with a view. The hotels have all come up with their trays, one at a time, and it's gone red every time and said yes, sorry, there is. That was in the Jurassic.
+- **Shut It, You're Letting It All Out**: There's a line of light down the middle of it as tall as the sky. There's a hill stood there in its pyjamas with the door in its hand, just looking. It doesn't want anything. It's seeing if anything's changed since ten o'clock. There's half a moon with a plate on it.
+- **The Bell Went**: It wasn't expecting anybody till June. It's got the sea on inside out and one flip flop. It's holding itself shut. It says come in, come in, don't look at the pier. There's last year's ice creams all down the front of it.
+- **Nobody Else Wanted To**: It's stood between two church spires with its arms out. It's got somebody's gloves on. It doesn't know which way it's meant to jump, and it hasn't jumped since the ice went. The moon has gone all the way back to about Mars to take a run up.
+- **It'll Come Back to Me**: It's come all the way down the stairs from Norway. It's stood in the middle of the kitchen with its hands out. It's looked at the lake. It's looked at the hills. It was something beginning with buh. It's going to have to go all the way back up and start again.
+
+**Run It under the Hot Tap, Is It All Your Friends, Don't Flap, It Can Smell It, I Can See Right Through You, I've Brought Your Shed, It Was Only Resting** (2026-12-25), six cells:
+
+- **Run It under the Hot Tap**: It froze over in November and nobody can get it off. They've all had a go. There's one mountain got it held against its chest with a tea towel round it, and it's gone purple. The fish can hear them. The fish loosened it for you.
+- **Is It All Your Friends**: They've come all this way to look at it. It's got one eye round the edge. It's holding on to the frame with about forty branches. The hills say it's never normally like this, it's usually ever so chatty, go on, show them your bluebells.
+- **Don't Flap, It Can Smell It**: It's stood dead still with its arms up. It's got a picnic all down its front. Everybody's telling it something different. It went under the hat. The wasp's as big as a church and it's only after the jam, and it's having a walk about on the top of the hill's nose.
+- **I Can See Right Through You**: It's picked up the lake's by mistake. Everything's ever so close and it's all got fish in. It's holding on to a wood. It's waved at Norway for ten minutes and it was a gasworks. And the lake's got the mountain's on, and it's been looking at one ant since lunch.
+- **I've Brought Your Shed**: It's stood on the step with its hat in its hands. It's got a bunch of flowers, they're ours, they were out the front. It's got the shed under its arm. It's not all there. It says it doesn't know what came over it. It's trying ever so hard not to breathe.
+- **It Was Only Resting**: Its grandmother's come. It's gone dead straight from the hills to the sea with its elbows in, and it's got a parting. You can hear it breathing. It's had to put all of its bends in the cupboard, and the cupboard is starting to open.
+
+**It's Only Till You're Dry, There Was Nobody Driving, Two Minutes, Down in Front, Give Us a Hand, It Was in Here a Minute Ago** (2026-12-25), six cells:
+
+- **It's Only Till You're Dry**: It got caught out in it with no coat on. It's got one of Wales's on. It comes down over its hands and there's a dragon on the front. It's sat by the volcano with its feet in a lake, and its own snow is going round and round on the line.
+- **There Was Nobody Driving**: It wasn't doing anything. It was only stood there being a field. It's got a rock in it, and it's still hot, and it's got a number plate. It's put a rug over the worst bit and it's stood in front of it with its hands behind its back.
+- **Two Minutes**: It got caught in that shower. It's been stood in the doorway of the valley with its head over ever since. There's sheep going past. It can't hear you. It says WHAT, and it turns round to look, and there goes the bandstand.
+- **Down in Front**: They've all come up the hill for it. They've paid. It's a good one and it's got the pink in. And there's a great big hill come in late and sat down right in the middle with its hat on, and it's got a bag of something.
+- **Give Us a Hand**: It's ever so comfortable. You sit down for one minute with your cup of tea, and your knees come up round your ears. There's a whole wedding in there from June. They're all quite happy. They've each got a hand up.
+- **It Was in Here a Minute Ago**: It had all that rain when it set out. It was for Leeds. It's patting itself down. There's a wet line all the way back over the hills, and a very green stripe, and there's a man stood in the one bit of it in the whole of Yorkshire.
+
+**Is This One Taken, It Was a Field, She Only Wants to See Where I Work, Go On, You Can Walk on It, Well, This Is Nice, You Could Bounce a Boat Off It, It Doesn't Even Look Like Me** (2026-12-25), six cells:
+
+- **Is This One Taken, It Was a Field**: There was one more lake to get in. They've all moved up. They've had to breathe in and put their elbows down, and there's one on the end that's half on the grass. The little one's ever so pleased. It's got its bucket.
+- **She Only Wants to See Where I Work**: It said she could come the once. She's sat on the back of the tail with a bag on her knee. She's told it to slow down and she's told it to sit up, and she's waved at every single planet. It's gone bright red. It isn't going past the observatory.
+- **Go On, You Can Walk on It**: It's got itself all green and flat. It's got a sundial. It's put out two deck chairs and a jug. There's one croquet hoop left that you can still see the top of, and there's a hat, and it says come on, come on, take your shoes off.
+- **Well, This Is Nice**: They've known each other for two hundred million years. They've done the weather. They've done the sheep. There's a clock on the church, and that's ever so loud all of a sudden. One of them has started to say so, and stopped, because the other one did.
+- **You Could Bounce a Boat Off It**: It got up at five and it did it properly. It's turned the blanket down along the one side. It's plumped the island. It's stood out in the field now in its nightshirt, with nowhere to go, and it doesn't like to get back in and crease it.
+- **It Doesn't Even Look Like Me**: They said don't smile, so it didn't. It had just had some weather. It's gone on the front of the map now, and that's it for ten years. It's got the lighthouse held up over the bit it doesn't like.
+
+**You Did Not Say When, It Is Right Back Up at the Top, I Thought That They Were Pinching, I Have Not Said a Word, It Was All Right When I Looked, I Did Not Know That It Was Shut** (2026-12-25), six cells:
+
+- **You Did Not Say When**: They were pouring the lake into it and they said say when. It was looking out of the window. It's as big as a county now and it's gone black, and there's a drip on the end of its chin, and nobody dares to touch it.
+- **It Is Right Back Up at the Top**: It came down ever so well. Everybody clapped. Now it's stood at the bottom getting its breath and it's put its hand up to its head, and it's not there. It can see it. It's on the top. It's a very small hat from here.
+- **I Thought That They Were Pinching**: It's been on tiptoe over two counties since the shower and it's killing it. They're on the wrong feet. It's sat down on a hill to have a look, and all the colours have slid down into its ankles.
+- **I Have Not Said a Word**: The mountain knows. It was there when they hid it. It's got its lips pressed together and it's gone a funny colour, and there's a bit of ribbon sticking out from under it. It says what? It says nothing. It says why, who said anything?
+- **It Was All Right When I Looked**: It said twenty minutes. She only went to the door. Now it's gone black all round the edge and it's sunk in the middle, and there are people coming. She says that if you cut off the outside and put some stars on, nobody's going to know.
+- **I Did Not Know That It Was Shut**: It went straight into it. There's the whole shape of it on the glass, with its hands up. It says it's fine. It's sat on the step holding its nose, and somebody's fetched it a bag of peas.
+
+**That's Far Enough, In or Out, It Has Been Stood, It Did Not Say That Yesterday, It Has Come Off That Corner Again, Hang On a Minute** (2026-12-25), six cells:
+
+- **That's Far Enough**: There's a line, and it's been told. That's where the snow stops. It's got one foot over it. When you look round it's stopped and it's looking at the sky, and when you look back again there's a bench gone.
+- **In or Out**: It's not day and it's not night. It's stood in the doorway with one foot in and it's letting the bats in. They've said in or out. It says it's just looking. It does this every single evening.
+- **It Has Been Stood**: It's been stood there since before supper and it's got a skin on it. Nobody wants the skin. She's come out with a spoon as long as a street and she's lifting it off by the one corner, and there are stars all stuck to the underneath.
+- **It Did Not Say That Yesterday**: He's got the map up and he's putting a cloud on it. There's a real one looking over his shoulder. It says it wasn't going to do that. It had something else planned. He says could it possibly do it anyway, he's already told everybody.
+- **It Has Come Off That Corner Again**: It goes on that side and then it comes off this side. There aren't any corners. It's got the one end held under its chin and it's reaching right round the back. There's an old man who lives on it who's been wrapped up in it twice.
+- **Hang On a Minute**: It came ninety-three million miles and it was fine. It's got something in its shoe now, right at the end. It's leaning on the church. It's got the shoe off and it's shaking it, and half of the village has gone dark and come back again.
+
+**It Is All Gap, I Could Not Eat Another Ship, Breathe Out Normally, No, No, Carry On, Carry On, I Only Turned Round for a Minute, Are You Using This One** (2026-12-25), six cells:
+
+- **It Is All Gap**: It says mind the gap. It's got it painted all the way along the edge. The canyon's been minding it for eleven million years, and nobody's ever said what happens if it doesn't.
+- **I Could Not Eat Another Ship**: It's had the pier, it's had two helpings of the beach and it's had the cheese. It's sat back. It's undone one harbour. They're asking if it's got room for a small island, and it's thinking about it.
+- **Breathe Out Normally**: There's a man with a tape round the middle of it. It's holding it all in. He's asked if it always stands like that and it's said yes. He's writing it down, and all the little hills that it's been hiding have started to come out over the top of the tape.
+- **No, No, Carry On, Carry On**: It's only popped in. It's sat against the front door and it's got its elbows on the window sill. It doesn't want anything. It says carry on, carry on, and they've had to climb out of the bathroom to go to work.
+- **I Only Turned Round for a Minute**: They asked it to hold a coat. It's a nice black hole, it wants to help. It hasn't got the coat now. It hasn't got the hat stand either, and it's looking at everybody with its hands behind its back.
+- **Are You Using This One**: The waterspout's got eleven chairs going round in it. A man's come over from the next table and he's asked if anybody's using that one. It doesn't know which one he means. It's trying to slow down to have a look.
+
+**It Has Been Holding It Since the Slow Bit, It Was That One Back There, That Will Leave a Ring, No, Honestly, I Am Fine, It Was Only One Sock, I Thought That You Were a Sarah** (2026-12-25), six cells:
+
+- **It Has Been Holding It Since the Slow Bit**: There's a concert on and the thunder's got a tickle in its throat. It's gone purple. It's waiting for a loud bit and it's all flutes. The whole row has turned round, and an old lady is passing it a mint the size of a house.
+- **It Was That One Back There**: It wants to go to the sea. It was left at the oak and it's talking, and now it's gone past it again. It's been round the hill four times. There's a big sign. The bridge has started waving.
+- **That Will Leave a Ring**: It's put itself down on the plain with nothing under it. There's a ring a mile across now. She's come out with a cloth and a coaster with a picture of a castle on it, and she's not cross. She only said there was one there.
+- **No, Honestly, I Am Fine**: They've brought it a glass of water. It's a very big glass. It says no, no, it's fine, it had some in March. It's looking at it, though. Everybody has stopped talking, and the whole of one side of it has started to lean over.
+- **It Was Only One Sock**: It went in white. There was one sock in there with it, a little one, and nobody saw. Now it's come out pink and it's got to go to work like that, over the cricket, and the sock's still stuck on the back.
+- **I Thought That You Were a Sarah**: It's been here an hour. It's had some cake, it's blown the candles out for them, a bit hard, and it's danced with the uncle. Now it's read the banner. It's brought a very nice present and it doesn't know anybody called Neil.
+
+**Anyway, We Must Let You Get On, Is That Everybody, I Have Put It in Writing, Up a Bit on Your Side, It Will Not Go With You All Standing There, My Feet Are Out** (2026-12-25), six cells:
+
+- **Anyway, We Must Let You Get On**: Two hills are saying goodbye on a doorstep and have been for an hour and a half. One has its coat on. The other is holding the door. Every time that one of them turns to go the other one remembers something about its sister, and a small car has been waiting with its lamps on since ten.
+- **Is That Everybody**: It's just a rope. There's a man with a stool and a flask. He's got a clicker. He says you can look but don't lean, and somebody has left a pushchair.
+- **I Have Put It in Writing**: The mountain has given a month's notice. It's been holding the snow up since before anybody, and it's never once been asked if it wanted to sit down. There's a letter on the mat as big as a field. They're having a whip-round, and somebody's sawing a very large cake.
+- **Up a Bit on Your Side**: The horizon's gone up crooked. There's a man on a ladder at one end and he can't see, so there's a lady standing right back with her head on one side. She says up a bit. All the boats have slid down into the corner.
+- **It Will Not Go With You All Standing There**: It goes every forty minutes, it's in the leaflet. But they've all come and sat round it with their cameras up and now it can't. They've been asked to turn their backs and hum. Somebody's running a tap.
+- **My Feet Are Out**: It's an ice sheet and it's been on since the winter and it's shrunk. The north's got a cold back. If it pulls it up its feet are out at the bottom, and there's a mountain on the other side who has got most of it and says it hasn't.
+
+**Do Not Go Round There, Can You Reach, It Was Like That When I Got Here, It Is My Turn to Be Up, You Blinked, It Was Looking at You** (2026-12-25), six cells:
+
+- **Do Not Go Round There**: There's an ironing board. There's a rowing machine, with washing on it. It has only ever shown us the front, it says it's just a bit of a tip round there.
+- **Can You Reach**: They have been sat there since the ice. One's got its arm right out. There's a river in the way, and a village, and it's got its sleeve in the church.
+- **It Was Like That When I Got Here**: They have got most of it. There's a bit missing by the trees. He's got the glue, and she's got a bit of blue, and she says does that go up or down.
+- **It Is My Turn to Be Up**: South's never been at the top. It has asked nicely. West says it isn't bothered, and it's got its coat on it, and North has gone and sat on the pole.
+- **You Blinked**: It was a duck. It says that it was a duck, that doesn't count. They've been at it since the ice went, and one of them's eyes are watering.
+- **It Was Looking at You**: It comes round every eleven seconds and every time it's this one. They've never spoken. The post box has said that it'll say something.
+
+**I Will Get You There When I Get You There, Look at the Length of Him, Can You Hear That, It Has Got to Be Three Before We Can Go In, Do You Mind If I Climb Over, And It Is All Bills Included** (2026-12-25), six cells:
+
+- **I Will Get You There When I Get You There**: They got in when they were nineteen. The meter's still going. He's got his arm out of the window, and he's just had to stop for a goat.
+- **Look at the Length of Him**: It's six o'clock and they've all got them stood against the door frame. There's a man with a pencil. A gatepost's one has done the length of the field.
+- **Can You Hear That**: It's lower than it was. There's a man with a bowl of water, looking for bubbles, and one with his ear on it. It's sat on the pub.
+- **It Has Got to Be Three Before We Can Go In**: It's two in the morning. The whole town's out in its pyjamas with its shoulder to the big hand. It has got to be three before anybody can go to bed.
+- **Do You Mind If I Climb Over**: It got the window seat. It's never seen the top of the clouds from the top. It has got its forehead on the glass, and there's a man in the middle with one armrest.
+- **And It Is All Bills Included**: It says that's the kitchen, and that's also the bathroom. There's a crab in the lounge, it's a sitting tenant. It gets the sea twice a day, that's not extra.
+
+**Hold the Door, I Did Not Know That It Was Today, Could You Leave One On, I Only Had the One Sandcastle, I Am Only Soft If You Get to Know Me, Is It This One** (2026-12-25), six cells:
+
+- **Hold the Door**: It's got its tail over one arm. It only comes the once in seventy six years. The guard has seen it. He's got the whistle in his mouth and he's pretending that he hasn't.
+- **I Did Not Know That It Was Today**: It's brought a towel. It's stood well back. There's a wet cake, and an uncle under a table, and it says shall I go, or shall I just finish.
+- **Could You Leave One On**: It is all right in the day. It's only in the middle bit. They've left it a train with the light on, and it's asked if the train could just say something.
+- **I Only Had the One Sandcastle**: The sea has got the bill. It says call it half each. The beach says well, no, because who had the pier?
+- **I Am Only Soft If You Get to Know Me**: It has had its hair done. It's come down very slowly. There's a man at the desk with a list, and he's holding out a car roof.
+- **Is It This One**: It's got eleven of them. It's holding one up. She's stood on one leg, in a sock, and she says no, mine was a left.
+
+**Anything I Should Know About, I Hope That We Are Not Too Loud, It Is Trying Not To, You Have Got Loads of Room That End, It Is Only Going in Up to the Fence, You Are Number Four in the Queue** (2026-12-25), six cells:
+
+- **Anything I Should Know About**: It is ten to six. One's got its coat on and the other's got its coat off. There's a list. There's an owl it couldn't get to go in.
+- **I Hope That We Are Not Too Loud**: He's been on his own for nine years. There's another one come up on the left, it's the same, it's got one tree. They've brought him a coconut.
+- **It Is Trying Not To**: Somebody has shouted hello. It's gone all quiet. You can see it's going red. It's got both hands over its mouth, and it's been eleven days.
+- **You Have Got Loads of Room That End**: It's a very long rainbow, and it's a small gap. There's a man waving it back with both arms. It has touched the church. It says it can't see out of the back.
+- **It Is Only Going in Up to the Fence**: It has tested it with one foot. It's put the lake on, and it's gone all steamy. The sheep are going to have to go round the back, and it's got a duck.
+- **You Are Number Four in the Queue**: It's got the phone under its chin. It's been there since the ice went. They play it a tune. It only wants to ask whose the flag is.
+
+**How Long Has It Been Like That, No, No, I Insist, Lift Your Feet, Yours Is in the Oven, Ooh, They Are Like Ice, Sit Down, Love** (2026-12-25), six cells:
+
+- **How Long Has It Been Like That**: It's up on the couch. The doctor's having a feel of it. It's only when it rains, and has it been lifting anything, and there's a barge says ooh, careful.
+- **No, No, I Insist**: It's stopped. It's got its hat off. He says no, no, you first, and it says no, please, and there's eleven thousand tons of it stood on one foot.
+- **Lift Your Feet**: It's got the hoover out. It's doing under the village. They've all got their feet up, and there's a cow, and it's had one of somebody's socks.
+- **Yours Is in the Oven**: There's a plate on top of it. It's gone a bit dry round the edge. She's kept it back for him. It's ten to nine, and there's still some of the pink.
+- **Ooh, They Are Like Ice**: It only wants to hold hands. He's had mittens knitted for it, on a string. It's holding a tree. The tree says it's fine, it's fine, just warn me.
+- **Sit Down, Love**: They've sent somebody he knows. She's got his hand. There's a kettle on, she's had to move that. He says he feels fine, and there's a carrot on the floor.
+
+**It Has Come in Its Nightie, It Says Out Here, It Is Quarter to Five, Just the Landing One, You Do Not Want to Start From Here, They Have Left a Note About the Boiler** (2026-12-25), six cells:
+
+- **It Has Come in Its Nightie**: It's put the daffodils out. It's half past January. There's lambs stood in the snow looking at it, and it's got the calendar the wrong way up.
+- **It Says Out Here**: It's been in once. It's back. It says ten past six and it's nine at night, that's how you're holding it, and everybody's got their deckchairs on the roof.
+- **It Is Quarter to Five**: It's come all the way up in its good dress. It's trailing it over the hedges. There's nobody up, only a cat, and it's gone back down before the milk.
+- **Just the Landing One**: It's got the covers up. It's enormous. It's only got its eyes out, and there's a little lamp on shaped like a mushroom, and don't shut the door right to.
+- **You Do Not Want to Start From Here**: It's got its window down. It wants the Plough. He says left at the church, and she says no, no, that's shut, and it's melting the road a bit.
+- **They Have Left a Note About the Boiler**: There's a penguin reading how you do the boiler. There's a bear got the wrong bedding. They've left them some milk, and it's all exactly the same.
+
+**Best of Three, Number Forty-One, Do Not Look at Me, It Has Applied for a Lighthouse, You Are Nearly There, Shut That Pass** (2026-12-25), six cells:
+
+- **Best of Three**: They said it couldn't. It's got its tongue out. It's missed by a shed, it's missed by a duck, and there's an old tree stood there saying left a bit.
+- **Number Forty-One**: They've all took a ticket. There's a board. You can't just come in when you like, there's a gull on the desk, and forty-one's gone to the toilet and they're all backing up.
+- **Do Not Look at Me**: It's at the back. It's got its hanky in. It was all right till he dropped the ring, and it's gone red right up, and there's a bit coming out of the top.
+- **It Has Applied for a Lighthouse**: It's outside the post office. It's got a pier. It's got a lighthouse about so high, it does a tide if a bus goes past, and Saturday there was a wreck.
+- **You Are Nearly There**: It's got it all smooth but the corner. It goes flat there and it comes up here. There's a man with a level in a boat, and don't breathe, and then a duck.
+- **Shut That Pass**: It comes straight up from the coast. It gets you round the ankles. They've put a long hill across the bottom, stuffed, with ears on.
+
+**Eyes on Your Own Sky, It Said Back in Ten Minutes, You Will Be Finding It in August, They Will Be Held Up, With a Big Loop on the F, Is That Where We Are Going** (2026-12-25), six cells:
+
+- **Eyes on Your Own Sky**: There's forty of them in rows. They've to do a sheep. There's one's looking at the next one's, and it's done a rabbit, and now they've both done a rabbit.
+- **It Said Back in Ten Minutes**: It's lovely as far as the church. Then it just stops, and there's a ladder, and four pots with the lids off, and a note.
+- **You Will Be Finding It in August**: It only came for the weekend. It's in the bed. It's in the butter. There's a camel in the bath, and you shake your shoe out, and there's another one.
+- **They Will Be Held Up**: It's done sandwiches. It's got nine chairs out. It keeps going to look at the sea, and then the tide comes, and it's brought everybody.
+- **With a Big Loop on the F**: It's done the whole street. It wants a big loop. It's not happy with it. It breathes on that one and has another go, and there's a baker's where it's got it right.
+- **Is That Where We Are Going**: It was coming down lovely. It's stopped level with the chimneys. It's had a look, and there's some of it going back up, and there's one says well I've got my coat on now.
+
+**And Once More for Luck, It Shut Its Eyes and Everything, It Is Only Eleven Yards, Can Anybody Swap Me Tuesday, Swallow First, There Is One Going Mm** (2026-12-25), six cells:
+
+- **And Once More for Luck**: It's having its picture taken. It's stood lovely, it's been stood lovely since the ice went. And it blinks. That's the twelfth one. There's cloud in its eyes in all of them.
+- **It Shut Its Eyes and Everything**: It saw one. It went right across the field with a torch, ever so quick. You've to wish before it goes in the house, and it won't say what for.
+- **It Is Only Eleven Yards**: They know each other. They were at school together. They're both looking up the river, ever so interested, and there's a ferry goes across twenty times a day and nobody will say.
+- **Can Anybody Swap Me Tuesday**: There's a rota on the back of the door. It's half off by Monday. There's a new one started and it's only thin, it's on afternoons till it fills out.
+- **Swallow First**: It's the estuary. It's got half the hills in there. It's trying to tell the sea something, and there's sandbanks going everywhere, and the sea's got a napkin up.
+- **There Is One Going Mm**: It's told them this one. It's told them every day for nine hundred years. They've got their eyes shut, and there's one going mm, and there's one that's worn right away.
+
+**I Saw You Move, They All Look the Same on the Bed, You Were On About the Sea, It Will Grow Into It, It Fell Out in the Gale, It Does Not Know What Came Over It** (2026-12-25), six cells:
+
+- **I Saw You Move**: They all stop when you look. That's why. And there's one was on one leg. It's gone right across, it's knocked two over, and nobody's saying anything.
+- **They All Look the Same on the Bed**: They were all on the bed. It's got snow in the pockets. It's gone all the way up the hill in it, and there's lambs, and December's stood in the hall in a little cardigan with daisies on.
+- **You Were On About the Sea**: It was going along lovely. It got to the flat bit and it's stopped. It's spread out. It's gone round and round, there's reeds, and somebody says you were on about the sea.
+- **It Will Grow Into It**: It was its brother's. It's come right down over its hands. It's raining in the next field, that's how big it is, and they've turned the cuffs up.
+- **It Fell Out in the Gale**: It's all rocks, right round, like teeth. There's one gone. It whistles when the wind's in the west, and they've put the rock under a pillow, and that's the headland.
+- **It Does Not Know What Came Over It**: It's ever so sorry. It's going round with a dustpan. It's got everybody's pictures straight, and then it hiccups.
+
+**It Was Outside When I Went to Bed, Not That Stair, If That Is the Sea I Am Not In, Get Down Off That, The Other Left, No Shoes** (2026-12-25), six cells:
+
+- **It Was Outside When I Went to Bed**: It all goes there. There's a man come about a shed. There's nine hundred hats, and half a caravan, and a cow that nobody's asked for, and she's got a ticket on.
+- **Not That Stair**: It's got its boots in its hand. It's come home at four. It knows which one creaks, it's the third one, and there's a tray on the landing.
+- **If That Is the Sea I Am Not In**: It's only just sat down. It's got a biscuit. It's been ringing since ten to six, it'll be the sea, it's always the sea, and it's let it ring.
+- **Get Down Off That**: It's only supposed to fall the once. It's going up and down. It's day, it's night, it's day, and all the chickens are on their feet.
+- **The Other Left**: It's got to go right up to the bridge and it's all mud. It's got the one on. It's hopping. There's a whole estuary holding on to the wall.
+- **No Shoes**: They've got them against the door. There's a pencil. There's one been up on its toes for four hundred thousand years, and there's one's got a book.
+
+**Get a Cloth, All Those in Favour of Drizzle, It Has Never Been This Far, It Has Brought Some Flowers, You Have Got a Bit of Snow On You, It Was Going to Give Them Back** (2026-12-25), six cells:
+
+- **Get a Cloth**: It was on the side. It's gone everywhere. It's right across the lino with the stars in it, and it's got as far as the cat, and they're picking them out.
+- **All Those in Favour of Drizzle**: They've all come. There's hands up everywhere. It's nine for drizzle and nine for not, and there's one little one hasn't put its hand up, and they've all turned round.
+- **It Has Never Been This Far**: It's stopped at the edge with its case. You can see right across. It's sent a postcard, and it's got hold of the last gatepost with one hand.
+- **It Has Brought Some Flowers**: It's wiped its feet. It's sat on the edge of the settee with its knees together. It's trying not to rumble, and there's a cup and saucer going.
+- **You Have Got a Bit of Snow On You**: It didn't know. Somebody's told it. It's trying to look, it's going cross-eyed, and there's a goat with a mirror.
+- **It Was Going to Give Them Back**: It's got it all laid out. There's four hundred and six sixpences and a set of teeth. It's put them in order. It's kept a glass eye because it likes it.
+
+**It Only Had Something in Its Eye, That Was Supposed to Last Till Sunday, One of Us Will Have to Go Home and Change, It Was Meant for Number Nine, And Who Has Not Brushed Their Keel, It Has Been Saying Four Miles for Years** (2026-12-25), six cells:
+
+- **It Only Had Something in Its Eye**: It didn't mean anything by it. It's been coming past every night since, with flags on, and there's a brass band.
+- **That Was Supposed to Last Till Sunday**: It gets a bag of leaves on a Friday. It's done the whole lot in one go, up by the church, it was lovely. And now it's Saturday and it's pushing one crisp packet.
+- **One of Us Will Have to Go Home and Change**: They've got the same tree on. The very same. They've been put next to each other as well, and there's a boat going between and nobody's looking at anybody.
+- **It Was Meant for Number Nine**: It's come to the wrong house. It's signed for and everything. She's stood in it with the card, and number nine's out the back with his watering can looking at the sky.
+- **And Who Has Not Brushed Their Keel**: It does it every night. It's got its two arms round them. There's one wants a drink of water, and there's one says there's something under the pier.
+- **It Has Been Saying Four Miles for Years**: It's never been. It's told everybody how to get there, and it's never been itself. It's gone on Sunday, on its one leg, and now nobody knows where anything is.
+
+**It Was in Her Hand, And You Are, It Was There a Minute Ago, It Has Pressed All the Buttons, It Only Wants to Dunk It, It Has Only Had It Out Since Tuesday** (2026-12-25), six cells:
+
+- **It Was in Her Hand**: It's Thursday's. She had it. She's been through all the drawers, and it's raining in one of them, and it's in her other hand.
+- **And You Are**: It's only a field gate. It wants a name. There's forty cows and a tractor and a vicar, and it's gone to see if you're on the list.
+- **It Was There a Minute Ago**: He only went in for a paper. It's off. It's going down past the school, ever so quiet, and there's a man running with one hand out, and a cow stood looking.
+- **It Has Pressed All the Buttons**: It got in at two. It's taking up all the room. There's a man with a cake who can't see his cake, and it's pressed all the buttons, very sorry, it was only looking.
+- **It Only Wants to Dunk It**: It's the sea. It's got the whole cliff by one corner. It's been in and out since the tide turned, and there's a bit gone soft with a hotel on it.
+- **It Has Only Had It Out Since Tuesday**: It borrowed it. It's got it all wet, and there's a date stamped inside. It's going up the steps with it under a towel.
+
+**Not There, Turning Colder Later in the North, It Has Got Its Shoes in Its Hand, It Is in the Wrong Lane, That Is Not What the Mountain Looks Like, Nobody Wants to Go First** (2026-12-25), six cells:
+
+- **Not There**: It's the third pylon that does it. It can't help it. They all go up in the air and come down again, and the man says would they please hold the rail.
+- **Turning Colder Later in the North**: It's all real, that. He's got snow up to his knees at that end. He's got one arm in the sunny bit, and there's a bit coming in off the left that he hasn't seen.
+- **It Has Got Its Shoes in Its Hand**: He's fast asleep in a deckchair. It's coming in ever so careful. It's gone round one side and round the other side, and it's got his sandwiches.
+- **It Is in the Wrong Lane**: They go round. They all go round, every night. And there's one been trying to come off since the year dot, and nobody will let it over.
+- **That Is Not What the Mountain Looks Like**: It does the mountain, upside down. It's added a bit. It's given it a big nose, and the mountain's leaning over to have a look, and it changes it back.
+- **Nobody Wants to Go First**: It's perfect. There's not a mark on it. They've all come out with their boots on and they're stood right round the edge, and there's a dog coming.
+
+**You Can See Them Sticking Out, You'll Never Notice Once the Boats Are Back, It Said It Would Be All Right in the Shade, You Come to Me, Oh, I'm Fine, How Are You, It Will Not Drink It Now** (2026-12-25), six cells:
+
+- **You Can See Them Sticking Out**: It's got into the sea, and it's got its feet out at the other end. They're bed socks. There's a man in a rowing boat with a hot water bottle, and he's not sure which end to put it.
+- **You'll Never Notice Once the Boats Are Back**: They've hung it. It's lovely, it matches at the join. Then there's a bubble, out by the lighthouse, and he's after it with a brush, and it's gone round the headland.
+- **It Said It Would Be All Right in the Shade**: It's gone red all down one side. It would not put anything on. There's a lot of clouds now, with calamine, dabbing, and it says ooh every time.
+- **You Come to Me**: You take that end. No, that end. You come to me, and then you go back. It's got to be put away damp, and there's a bit of green caught on the hedge.
+- **Oh, I'm Fine, How Are You**: It's ever so nice. It says it's fine. It's got a paper hat on. And if you go round the back and down a bit, it goes on, and on, and it's all down there.
+- **It Will Not Drink It Now**: It's gone cold. It's got a skin on. It won't have it. There's a heron been told to lift it off with a spoon, all in one piece.
+
+**Just Jump in, It's Lovely Once You're In, Nobody Move, This One Is Only Going as Far as Leeds, They Are on Its Head, It Carries On, on the Back, Leave the Door, It Has Only Just Got In** (2026-12-25), six cells:
+
+- **Just Jump in, It's Lovely Once You're In**: It's got its toes over. It's been there four million years. There's a bit of it gone in already and that says it's lovely, and it isn't.
+- **Nobody Move**: It's dropped it. It was only small. They've all had to stand still where they are, the camels as well, and it's going through the lot with a sieve.
+- **This One Is Only Going as Far as Leeds**: They're all stood on the platform, with their collars up. It's the same ones every day. There's a big dark one, and they've all left a bit of a space round it.
+- **They Are on Its Head**: It's had everything out. It's had the barn up to look underneath. It can't see a thing without them, and nobody likes to say, and they're on its head.
+- **It Carries On, on the Back**: He was doing ever so well. Then he got to the edge. There's half a hill, and there's a village with no other side, and you've to turn over.
+- **Leave the Door, It Has Only Just Got In**: It's come in by the fire. It's trying ever so hard to sit still. Everything on the mantelpiece is holding on, and it's got its hands round a mug.
+
+**It Will Come to Me, Have You Tried Asking Somebody, It Would Not Dream of Just Rolling In, It Goes On After the Picnic, One More Chapter, It Was Up Half the Night** (2026-12-25), six cells:
+
+- **It Will Come to Me**: It got all the way up. It's stood there. It goes back down to where it was when it thought of it, and then it comes up again, and it's been doing that all day.
+- **Have You Tried Asking Somebody**: It's a road and it's lost. It's got the map out. It's been round the church three times and there's a queue of cars behind it, and it won't ask.
+- **It Would Not Dream of Just Rolling In**: It knocks. It's got a card. It does up one side of the street and down the other, and there's a mat worn right through at number nine.
+- **It Goes On After the Picnic**: It's all behind the curtain, in its costume. It can hear them unpacking the sandwiches. There's one drop gone on early and it's stood there, on its own, in the light.
+- **One More Chapter**: It's gone half past nine and it's still up. It's a good one, it's nearly at the end. There's a whole town sat on the edge of the bed, waiting to go off.
+- **It Was Up Half the Night**: It was nearly up. It'd got one arm out, over the hill, all pink. Then it's gone back under. There's a cockerel stood by the bed with a face on it.
+
+**Do Not Wake It, It Has Had a Long Day, It Knows What You Said, It Is Everybody Looking at the View, And the Washing, It Will Not Do It While You Are Watching, It Only Wants to Sniff the Others** (2026-12-25), six cells:
+
+- **Do Not Wake It, It Has Had a Long Day**: It goes up, and it goes down. There's a caravan trying to get across on tiptoe. They've all got their bells in socks.
+- **It Knows What You Said**: It's gone right out. It's sat with its back to everybody, past the pier. They've sent the mayor out with a bunch of flowers, and all the boats are lying on their sides.
+- **It Is Everybody Looking at the View**: It sags. It's everybody leaning on it, looking at the view. There's ships sliding down to the middle, and there's a man with a prop.
+- **And the Washing**: It's got to put it all back. It's got a list. There's eleven hats and a tent, and it doesn't know whose the ladder is, and there's a woman stood there with her arms folded.
+- **It Will Not Do It While You Are Watching**: You've to turn round. It's behind the shed. It's done a lovely one, just then, you missed it. There's a whole field of people with their backs to it.
+- **It Only Wants to Sniff the Others**: It's on a long lead. There's a man at the other end on a stool. It goes round and round the peg, and it's got a palm tree and a tail, sort of.
+
+**It Holds On to the Side, Please Use the Other Horizon, Put It Back On, You Will Catch Your Death, It Does Not Know It Is Doing It, Does This One Make Me Look Like a Dog, Who Left That There** (2026-12-25), six cells:
+
+- **It Holds On to the Side**: It's a waterfall. It's frightened of heights. It goes down backwards, a step at a time, with its eyes shut, and there's canoes stuck behind it all the way to the lake.
+- **Please Use the Other Horizon**: It's a little door. It's right at the back where the sky comes down. There's a mat, and there's a bottle of milk, and you can hear somebody's got the wireless on in there.
+- **Put It Back On, You Will Catch Your Death**: It's only the top. It's got it over its arm. There's climbers on it who'd very nearly got there, and there's sheep looking.
+- **It Does Not Know It Is Doing It**: It's only the one note. It's been doing it for a billion years. They've all moved up a bit, and there's a gap round it, and it thinks they're being kind.
+- **Does This One Make Me Look Like a Dog**: It's been in there an hour. It's done a sheep and a ship and somebody's uncle. There's a heap of them on the floor, and the assistant says it's very nice, that one.
+- **Who Left That There**: It used to have a top. Something's sat on it. There's a dent, and it's warm. They've put a cafe on it and nobody mentions it.
+
+**It Will Not Say Aah, There Is Always One Missing, It Is On Till Ten, It Does Not Say Anything About Snow, It Breaks Every Morning, And No Getting Up** (2026-12-25), six cells:
+
+- **It Will Not Say Aah**: It's the front of a row of houses and it's all icicles. There's a man with a mirror on a stick. One of them's a milk one.
+- **There Is Always One Missing**: It's windsocks. They're all orange. There's never a pair. There's a pilot looking for one with a hole in the other end.
+- **It Is On Till Ten**: It's got to punch its card. There's two of them, there's the one coming in and the one going out, and they pass in the corridor. They don't say much.
+- **It Does Not Say Anything About Snow**: They put flakes. It should've been drops. There's a counter, and there's a cloud at it with a pen on a string, and it's all still coming down behind it, white.
+- **It Breaks Every Morning**: It goes about ten to six. There's a man comes with a tin of glue. He's got all the bits on a sheet of newspaper, and there's a bit of Tuesday that won't go anywhere.
+- **And No Getting Up**: It does them all the way along. It's got a blanket of its own for each one and it's only mist. There's one that wants a drink of water and it's on a reservoir.
+
+**Nobody Goes Round There, He Won't Hurt You, Has Anybody Seen a Cloud, It Used to Fit It, They Go Quiet If There Is a Tractor, It Is Half Past, I Said Half Past** (2026-12-25), six cells:
+
+- **Nobody Goes Round There**: It looks lovely from the front. It's all round the back, there's a mangle and somebody's bicycle and a bath. It's got one foot against the cupboard door.
+- **He Won't Hurt You**: It's where people bring their breezes. They let them off the lead, and there's hats going everywhere. A very small one has gone for a big man's scarf.
+- **Has Anybody Seen a Cloud**: It's only the shadow. It's been over this field twice. It keeps stopping at gates. There's a farmer pointing at the sky for it.
+- **It Used to Fit It**: It's shrunk. It doesn't come down to the ground. You can see the afternoon all along the bottom, and its wrists.
+- **They Go Quiet If There Is a Tractor**: They lean over at the top. That's not the wind. They're talking about the gatepost. They go quiet if there's a tractor.
+- **It Is Half Past, I Said Half Past**: They're all over the yard. There's a big one that's winning. Somebody's mother is shouting it's half past, and there's a drain that they're all trying not to look at.
+
+**Who Was in Last, It's Got a Name in It, It's Got a Lovely View, Do Not Look, It Will Stop, It Is Meant to Be the Other Way About, It Has Been Going to Since Tuesday** (2026-12-25), six cells:
+
+- **Who Was in Last**: Somebody has let the sea out and gone. There's a ring. It goes all the way round. She's down there with a cloth, and she's only done as far as Wales.
+- **It's Got a Name in It**: The sky's second hand. It's got somebody's stars on. There's a constellation of a hat stand. There's a patch, and there's a name in the collar.
+- **It's Got a Lovely View**: They've put a window in the fog. It's got curtains and a geranium. There's a man in a flat cap with a saw, and he's going to do a door.
+- **Do Not Look, It Will Stop**: It's practising. It goes up, and it does the curly bit, and it falls over sideways. The big ones do it on the front. This one's round the back of the harbour wall.
+- **It Is Meant to Be the Other Way About**: It's islands. They're waiting for the ferry. They've got a palm tree each and a small bag. They want to go and look at the mainland.
+- **It Has Been Going to Since Tuesday**: It's going to. It's got its eyes shut. They've put a finger under its nose, and it's a barge. Everybody's got hold of a tree.
+
+**There Is Room for a Little One, It Goes Two, and Then It's Four, It's Nearly Ready to Go Off, It's Wet, Don't Touch, You Can See Its Vest, It's You** (2026-12-25), six cells:
+
+- **There Is Room for a Little One**: There's five hills on one bench. There's another one come. They've all got to budge up, and the one on the end has a river in its lap.
+- **It Goes Two, and Then It's Four**: It's a street with no three o'clock in it. There's just a hole. You've got to jump. There's a man lowering a sandwich down on a string.
+- **It's Nearly Ready to Go Off**: There's a cloud sat on a nest. There's four of them under there and they're humming. One has got a crack in it. Everybody's gone in.
+- **It's Wet, Don't Touch**: It's a pole. It's stripy. There's a man painting it and he has got a rope on, and the whole world's going round underneath him.
+- **You Can See Its Vest**: The sky does up down the front. There's one gone, and it's gaping, and you can see its vest. There's a woman going up with a needle.
+- **It's You**: It's the dawn. The birds have done their bit. They've done it twice. It's meant to come up now, and it's stood behind the hill, and somebody's whispering.
+
+**Hospital Corners, It Only Dropped a Stone, It Won't All Go In, Not All at Once, You'll Frighten the Hens, It Was There When We Went to Bed, It's Only a Couple of Hundred Miles** (2026-12-25), six cells:
+
+- **Hospital Corners**: The sea bed, and it wants changing. They've got the sea folded back over the end. There's a whale waiting on the landing in its dressing gown.
+- **It Only Dropped a Stone**: A ripple, and it's been going since Easter. It gets to the side and it comes back. It would like to sit down. Somebody has put it a chair out.
+- **It Won't All Go In**: They're putting the sea back in the bottle. It came in a bottle. There's a funnel and nine men, and there's a ship going round and round.
+- **Not All at Once, You'll Frighten the Hens**: There's a knob for the evening. You turn it down slowly. He has gone past it once and everybody went to bed at four.
+- **It Was There When We Went to Bed**: The island came undone in the night. It's off Portugal. The milkman has gone out of his door and there's a different sea.
+- **It's Only a Couple of Hundred Miles**: The moon missed the last one. So it's walking, along the A road, with its shoes in its hand, and all the hedges have gone silver.
+
+**Better With, or Without, It'll Have to Let Go Sometime, It Said It Would Save Ten Minutes, This Isn't Scarborough, Shoulders Back, There's Only One Machine** (2026-12-25), six cells:
+
+- **Better With, or Without**: A lighthouse at the optician's. It's been waving at a cow. There's a ship held up at the far end and it's to say when it goes blurry.
+- **It'll Have to Let Go Sometime**: A bay, and it's breathed in. It did it on Tuesday. All the boats have gone up one end and everybody's wedged something under the pier.
+- **It Said It Would Save Ten Minutes**: This is where the short cuts come out. All of them. It is a very small yard. There is a hole in the hedge, and a gap, and the back of a chip shop. They keep coming in, ever so pleased with themselves. There is a man with a wardrobe. There are nine postmen. There is no way out. It is only a short cut to here. And somebody has said I know a way.
+- **This Isn't Scarborough**: The tide's come in, and it's the wrong beach. It's got its towel down. Somebody has got to tell it, and there's two hundred miles of it.
+- **Shoulders Back**: A mountain that slouches. It's got a book on its head and there's a woman with a ruler, and every time she looks away it goes.
+- **There's Only One Machine**: There's one clock and there's a lot of stars. They come through the gate with a tin under one arm and it goes ching, and up they go.
+
+**Which One's Your Red, It's Only Tacked, It Tickles, It Wakes Everybody Up Before It's There, Nobody Touch That, There's One Bit Left Over** (2026-12-25), six cells:
+
+- **Which One's Your Red**: Two rainbows came down in the same field and now they're knitted. Each one says it was there first. There's a man with a comb.
+- **It's Only Tacked**: The sea has come away from the beach, all down one side. She's sewing it back on. You can see the thread, and there's a crab stopping her place.
+- **It Tickles**: Two hills, holding their breath. There's a man going through with a cow, and it tickles. They've gone a bit red. He's stopped to do his boot up.
+- **It Wakes Everybody Up Before It's There**: The sun comes up in a cage lift, and it squeaks. There are eleven men with an oil can. It's on the third floor and it's stopped.
+- **Nobody Touch That**: The night's hung up on one nail. It goes round on it. It's worked a bit loose, and there's a man on another man with a hammer.
+- **There's One Bit Left Over**: The sky came flat, in a box. They've put it together from the picture and it looks all right, but there's a piece left over, and it's quite a big one.
+
+**It Went Out Without Its Snow On, It Was Only There Five Minutes, That's Not What I Said, You Go Up, and Then You Go Down, It Had Them a Minute Ago, They Always Come Up Long in the Evening** (2026-12-25), six cells:
+
+- **It Went Out Without Its Snow On**: A hill with a cold. It's in bed with the covers up to its tree line and everybody has been told to walk quietly on it.
+- **It Was Only There Five Minutes**: A cloud that was left over a wedding too long has been towed. It's in the pound, with a big yellow boot on and a sticker.
+- **That's Not What I Said**: You shout hello and it says it's half past nine. They've got each other's echoes, two valleys, and somebody has got to carry them back.
+- **You Go Up, and Then You Go Down**: A little wave, first day. The big one is showing it the up part. It's all right at that. It isn't keen on the other.
+- **It Had Them a Minute Ago**: The wind has lost its keys. It's turned out every pocket and lifted every hat, and it's tried the same door twice in case.
+- **They Always Come Up Long in the Evening**: A tailor who does shadows. He's got them all over the floor with chalk on, and there's a boy on a box who has grown out of his.
+
+**You Have Not Changed, Tell Him to Pass the Salt, It Has Lost Its Elastic, It Can't Quite Reach, Anywhere Warm, You Have to Screw It Right Down** (2026-12-25), six cells:
+
+- **You Have Not Changed**: They have not seen each other for sixty million years. That is the mountain. And that is the hole that it came out of. They have met at a station. They have both brought flowers. It says you have not changed, and the hole says you have got so tall. They have tried it, just to see. It does not fit any more. It has got a cafe on. And they are both looking at the floor.
+- **Tell Him to Pass the Salt**: It is a river, and it has got two mouths. And they are not speaking. It was about a ferry. That one goes to the sea on that side, and that one goes to the sea on that side, and there is a very quiet bit with ducks. It says tell him, and the duck goes over. And it has started to rain up at the top, and they have both got their mouths full.
+- **It Has Lost Its Elastic**: It has gone in the middle. Sunday. It has been round and round, every week, it has lost its elastic. It goes right down. There is everybody in the bottom of it, about ten past three. They cannot get up the other side. There is a roast, there is somebody asleep with a hat on. You can see Monday, up there, on the edge. And it is looking at its watch.
+- **It Can't Quite Reach**: The moon, standing on a kitchen chair on tiptoe, feeling about for something on the top shelf of the sky, and everybody holding the chair.
+- **Anywhere Warm**: An island with its thumb out. It's got a cardboard sign and a palm tree in a bag, and ships keep slowing down and then thinking better of it.
+- **You Have to Screw It Right Down**: Somebody left the lid off the lake and it's gone flat. There used to be ripples. There's a very big lid and everybody is rolling it back.
+
+**We Said the Post Office, Somebody Has Got to Point at Something, It Has Left Its Key, It Is Across Two Bays, Half Past Four Until Six, You Can See All the Stitching** (2026-12-25), six cells:
+
+- **We Said the Post Office**: They started one from each side. They were going to meet in the middle. It was all worked out. And they have missed. That one is up there, and that one is down there, and there is a man on each. They are both looking at the plan. It has been held up the wrong way. And they have shaken hands anyway, he had to lie down, and somebody has gone to get a ladder.
+- **Somebody Has Got to Point at Something**: It is north's day off. It has not had one before. So all the compasses are just going round. The geese have come down in a car park. There is a man in a big coat at the top, with a flag, and he says well where is it then. And it is at the swimming baths. It has got a little rubber hat on, and everything in there keeps drifting up its end.
+- **It Has Left Its Key**: The tide has gone out, and it has shut the door behind it. It has left its key. It is on the side. It is stood outside now, it is ringing the bell. All the boats are lying down. There is a crab looking through the letterbox. And there is a lady in a dressing gown, and she says who is it, and it says it is only me, and it has come under the door.
+- **It Is Across Two Bays**: Somebody has parked the evening. It is across two bays. It has got one wheel up on the afternoon. There is a man with a little machine, and he is writing it down. He has had to do it with a torch. There is a lady wants to get her morning out. And all the lights have come on, one after the other, and it has gone beep, beep, and nobody knows whose it is.
+- **Half Past Four Until Six**: The rain has stopped. It has come in. It has hung its coat up, it is a very big coat, and it is dripping. It has got its feet in a bowl. It has been all over. It did three counties and a cricket match. She says did you get wet. And it has got the paper, and it is doing the crossword, and seven down is umbrella, and it cannot think what that is.
+- **You Can See All the Stitching**: It got dressed in a hurry. The night. It has gone on inside out. You can see all the stitching. All the stars have got little knots on the back, and there are threads hanging down. There is a label. It says do not iron. The moon is a sort of a lump. And the owls have noticed, but nobody likes to say, and it says what, what is it, have I got something on me.
+
+**I Never Asked for Salt, It Is Two Pounds a Go, They Want It in Writing, It Is Mostly From March, It Will Be Back by Tea, It Has Got All Its Arms In** (2026-12-25), six cells:
+
+- **I Never Asked for Salt**: She has sent it back. The sea. She says I never asked for salt. It is on the counter. It is ever such a big one, it is over the edges, there is a boat in it. He has tasted it, and he has gone and got the manager. And they have got two men with tweezers, and they are getting it out a grain at a time, and there is a fish holding the torch.
+- **It Is Two Pounds a Go**: This is where you have your second thoughts. You go in one side with the first one. It is a big swing door. There is a bride been round eleven times. There is a man with a tattoo half done. They come out ever so pale, and they say do you know, I do not think I will. And there is a lady on the desk, and she never wanted this job.
+- **They Want It in Writing**: The shadows have come out. They have had enough of being trodden on. They are all stood at the gates with a brazier. They have got placards, you cannot read them, they are black. Everybody else has gone ever so bright. There is a tall one, he only does evenings, and he is doing the talking. And there is a little boy, and he has brought his a cup of tea.
+- **It Is Mostly From March**: They have been saving it. An hour at a time, every March. It is all in here. It is in jars. You have got to put your dark glasses on. There is nineteen seventy one, that was a good one. And they are supposed to give it back in October, and there is one missing, and there is a cat asleep in a very bright patch on the floor.
+- **It Will Be Back by Tea**: It has gone for a walk. The village. It has picked its skirts up and it has gone. It has got forty legs. They have all had to sit down in the pub. The postman has come and there is just the pond, and a note. It is over there, look, it is going up that hill. It has stopped to get its breath. It has got its hand on the church.
+- **It Has Got All Its Arms In**: It is asleep. It is the only time it gets. It has curled right up, with its slip roads in. You can hear it breathing. All the cones are stood round it, going shh. There is a lorry come, and he has got his shoes off, he is pushing it. And it has turned over, and there is a man in a tent, and he was in Leicester, and now he is not.
+
+**Can I Just Have the Kettle, That Is the Turning Up, It Was Only a Joke, It Said Two Hills and Some Milk, It Said Cold, They Are Having It Raised** (2026-12-25), six cells:
+
+- **Can I Just Have the Kettle**: It has got all the bells and whistles. There are four hundred bells. There is a man just for the whistles. It goes right up to the ceiling and it has got a flag that comes out. You cannot hear yourself think. And right in the middle, down there, that is it, that is what it is. It is a kettle. And she says does it come without.
+- **That Is the Turning Up**: Turning up is half the battle. So this half have turned up. They have got the flags, and the drums, and a very nice tent. There is nobody opposite. They have been stood here since nine. They have had a go at charging, and then they had to walk back. And there is a man come over the hill with a bicycle, and he says has it finished.
+- **It Was Only a Joke**: Somebody has pulled his leg. It was only a bit of fun. And it came. It went right round the bandstand. They have all had a go now, there are forty of them on the rope. He is sat there with his tea, and he says are you having me on. The other one is still the right length. It has got the same sock.
+- **It Said Two Hills and Some Milk**: They were ever so clear on the telephone. A valley, they said, with a mist in it. It has come with custard. It is right up to the church. It is still warm. The sheep have got a skin on. They have rung up, and he says is it lumpy, and she says that is not the point. And there is a rowing boat, and he has got a spoon.
+- **It Said Cold**: It has gone in with the hots. It has shrunk. The moon. It was that big, it is like a pea. She has got it on the line with a peg. The sea does not know what to do, it has gone up to have a look and it cannot see it. There is a wolf, and he has gone ow, and then he has gone oh. And they have got it by two corners, and they are pulling.
+- **They Are Having It Raised**: It is a very low sky here. You have got to mind your head. Everybody goes about like that. The church has got a kink in it. The birds walk. It has got scuffs on. There is a tall man, he has got his head through, he says it is lovely up here, there is a tea room. And they have got some jacks from the garage, and they are all going one, two, three.
+
+**And That Is the Collar, Going Round Again, It Has Lost a Contact Lens, You Have to Breathe In, They Said They Would Be Back by Six, It Comes Up a Bit Big** (2026-12-25), six cells:
+
+- **And That Is the Collar**: We do not get many of you round this neck of the woods. It is a very long neck. It goes up and up, there are trees all the way round it, and an owl. That is the collar. You can hear it swallow. There is a cottage about half way, and a lady says do not go any further, that is the chin, it has not been shaved since Sunday.
+- **Going Round Again**: They said is there room to swing a cat. So they have built one. It is a very big room, it is round. The cat is on a swing. It is a lovely swing, it has got a cushion. She goes right out over the town and back again. She has got a hat on. And there is a queue, and they are all cats, and one of them has brought sandwiches.
+- **It Has Lost a Contact Lens**: You are in the eye of the storm. It is ever so quiet. It goes right round you, all the way up, there are roofs in it. And it is looking at you. It is a very big eye. It has got something in it. It is a cow. It says would you mind, and it has knelt down, and you have got to be very quick with the corner of a hanky.
+- **You Have to Breathe In**: They run a tight ship. It is ever so tight. You go in sideways. There are ninety of them, and they all have to breathe in when he says. The cook is in the bath with the potatoes. If anybody sneezes the front comes off. And the captain has had a second helping, and nobody has said anything, but there has been a creak.
+- **They Said They Would Be Back by Six**: The stairs have gone out. They have been in that house for ninety years, up and down, up and down. So they have gone to the seaside. They have got their feet in. There is a lady upstairs, and she is ringing a bell. He has put a mattress. And there are some children on the beach, and they have started going up them, and they are being ever so good about it.
+- **It Comes Up a Bit Big**: He has got a cloud, and it is the wrong size. It said medium. It is a county. He only wanted it for over the garden. He has tried it with a belt. There are cows under it. So he is taking it back to the shop, on a string, down the high street, and it has got caught on the clock, and she says have you got the receipt.
+
+**They Are All Lefts, It Only Has the Two Buttons, It Has Got Hold of the Hedge, It Has Borrowed Some Snow, Nine Million and Six Has Not Turned Up, It Is Everybody at Once** (2026-12-25), six cells:
+
+- **They Are All Lefts**: This is where the odd socks go. They have got a town. It is very nice, there is no pressure. Nobody asks where the other one is. There are forty thousand. There is a choir. And once a year there is a dance, and you are not allowed to match, and there are always two who are sorry.
+- **It Only Has the Two Buttons**: It is a very small country, so they have only got the one machine. It has got two buttons. One is drizzle. Nobody will say what the other one is. The minister has got the key, and it is his birthday, and everybody has come outside in a cardigan to see. He says are we all ready, and it has made a pinging noise.
+- **It Has Got Hold of the Hedge**: There is a house right on the edge of the map. It is the last one. It has got hold of the hedge, and the hedge has got hold of the road, and so on. If it let go it would all go. It has had an itch since nineteen sixty two. And a man has come up the path and he says, would you like to come out for the day.
+- **It Has Borrowed Some Snow**: It is a hill. It has been standing on tiptoe since breakfast. It has borrowed some snow, and it has got a flag, and it has asked two men with beards if they would mind looking tired. A lady has come up with a pushchair. She says is there a cafe. And it has held its breath, and it has gone up another foot.
+- **Nine Million and Six Has Not Turned Up**: Every wave has got a number. They do it here. They come up to the window, and they get a stamp, and off they go. There is a big one, being told that he cannot go on Sunday, they have got a regatta. Nine million and six has not turned up. He was a bit nervous. They have found him in the toilets, he is only a ripple.
+- **It Is Everybody at Once**: It is a blue moon. So it is tonight. Everybody who only does a thing once in a blue moon has come out to do it. He has rung his brother. She is cleaning behind the cooker. There is a man in a bath. There are eleven people all going to the gym, and they do not know where the door is.
+
+**They Go South, One of Them Has Got to Go Home, It Is Only a Breeze Now, They Have Sent for a River, There Is a Whole Shelf of Little Ones, He Said Come at Once** (2026-12-25), six cells:
+
+- **They Go South**: They were not left on trains. They were going south. They go in October, all in a big black line, you can hear them flapping. They winter on a lake. There are a million on the lake with their feet up. And there is a golf one that thinks it is in charge, and it has got them going the wrong way.
+- **One of Them Has Got to Go Home**: They have both turned up. It says Dave on the rota, but it is a different Dave. So there are two, and it is ever so bright, and nobody has got a shadow, or they have got two and they are arguing. The birds have gone round twice. They are both being very nice about it. No, no, you go. I have got my hat on now.
+- **It Is Only a Breeze Now**: They have downgraded the storm. It was a hurricane on Monday. It had a name and a uniform. Now it is a light breeze, and it has had to hand in its hat. It is on the front desk at the library. It does the pages. Now and then it does a door, a bit hard, and everybody looks up.
+- **They Have Sent for a River**: They built the bridge first. It is a lovely bridge. There is nothing to go over. It stands there in a field, being ever so good about it. So they have sent for a river. It has come on eleven lorries, in lengths. A man has got one end of it, and he says left a bit, and the bridge has gone up on its toes to let it under.
+- **There Is a Whole Shelf of Little Ones**: When you fill in a hole, it has got to go somewhere. It is here. They are all stacked up, big ones at the bottom. There is a rack for buttonholes. There is one from the middle of a road in Leeds, they are very proud of that. You have got to watch where you put your feet. He went to get a small one down in March.
+- **He Said Come at Once**: Drop everything, he said. So they have. It was all at the same time, about ten past two. There is a wedding cake on its way down. There is a surgeon says oops. There are nine pianos. They have all come running, they are out of breath, they say what is it, what is it, and he says look, there is a rainbow.
+
+**They Have Put a Net Round It, It Has Gone Over Next Door, Lift Your Foot Up, They Have Not Brought It, It Wants Another Five Minutes, It Did Look Like It Went Through** (2026-12-25), six cells:
+
+- **They Have Put a Net Round It**: It has raised a few eyebrows. They are on ropes. It takes six men to an eyebrow. They have got the vicar one up as far as the clock, and he still has not finished reading it. There is one that will not go. It belongs to a lady in the second row, and she says I have seen worse than that, dear.
+- **It Has Gone Over Next Door**: Keep your eye on the ball, they said. So he has. It went forty yards. It went over the wall and through a greenhouse, and it has all been very interesting. He has seen a swan from underneath. And now it is in the long grass at number nine, and he says I can see a boot.
+- **Lift Your Foot Up**: Time has stood still. It was about twenty to four. The milk is half way into the cup and it is stopping there. There is a dog in the air. And there is a lady with a cloth, she comes round every time it does it. She dusts the dog. She has just turned a man round, so he is facing the right way.
+- **They Have Not Brought It**: They have brought everything but the kitchen sink. It has taken nine lorries. There is a piano, and a stuffed bear, and all the doors. They have got it all up on the hill in a pile. And he has got the sleeves rolled up, and the bowl of dirty cups, and he is looking down the road.
+- **It Wants Another Five Minutes**: There is trouble brewing. It is in the big brown pot. You can hear it. There was a bit of a row about the hedge, and they put that in, and then the money, and what she said at the wedding. She has given it a stir. He says is it ready, and she says no, leave it, it wants to be nice and strong.
+- **It Did Look Like It Went Through**: It is a blind alley. They come up it at a fair old pace, with their cases, and there is a wall. So they stand and have a look at the wall. There are ninety now. There is a man does teas. One of them says well somebody must have come in the other way, and they all look at the wall again.
+
+**It Closed on the Wednesday, Dave Has Landed on the Wrong One, It Came Away in One Piece, The Chin Is in the Next Village, There Is a Family in the Left One, They Have Got Until Ten Past** (2026-12-25), six cells:
+
+- **It Closed on the Wednesday**: The business has folded. It went in half on the Wednesday, and then in half again. He has got it down to about the size of a tea towel. There were three hundred people worked there. They are all standing on the grass. He says it might open up again in the spring, if you give it a shake.
+- **Dave Has Landed on the Wrong One**: They are jumping to conclusions. They are quite a long way off, the conclusions, they are on posts. You take a good run at it. She has cleared the evidence altogether. Dave has landed on the butler. There was no butler. And he will not come down.
+- **It Came Away in One Piece**: They have made a clean break. It went right across, about eleven o clock, and half the town went that way, and half the town went this way. It is a lovely break, there are no crumbs. He is on this side, and his dinner is on that side. They have asked if they can have the clock back.
+- **The Chin Is in the Next Village**: It is a long face. It has been long since the results came in. You go down past his eyes, that is about ten minutes, and then there is the nose, and you want to take sandwiches for the nose. The chin is in the next village. They have hung some bunting on it, and he says no, it is nice of you.
+- **There Is a Family in the Left One**: He has got too big for his boots. It was the promotion. He went straight out of the top of them. He is up there now with his head in the weather, talking about himself. So they have let the boots. There is a family in the left one, with curtains, and the right one is a dentist.
+- **They Have Got Until Ten Past**: It is the calm before the storm. Somebody has to put it out. They have ironed the sea, and they have asked the trees to hold still, and there is a man going round with a feather checking. It is lovely. And over the hill the storm is sitting on a chair with its hat on its knees, looking at its watch.
+
+**He Only Wanted a Table by the Window, It Was Something About Marmalade, She Has Got a Leaf Now, They Are Only at the Ears, It Is on the Hook by the Door, They Went Up on the Friday** (2026-12-25), six cells:
+
+- **He Only Wanted a Table by the Window**: He has pulled a few strings. There are about four hundred of them, they come down out of the dark, and he did not like to ask. The first one put the lights on in Norway. The second one was a goose. And he has just given the red one a little tug, and somewhere a long way up, somebody said what.
+- **It Was Something About Marmalade**: He has lost his train of thought. It has got eleven carriages. It went past the end of the garden with all its lights on, and there was something about marmalade, and his mother, and a very good idea in the last one. He is standing on the platform. He says it will come back to me, and they have looked it up, and it is Thursdays.
+- **She Has Got a Leaf Now**: She is the apple of his eye. She is in there now, she has got a little chair. It is ever so nice, you can see right out. When he laughs you have to hold on. She has asked if he would mind not reading in bed, because of the light, and he says anything for you.
+- **They Are Only at the Ears**: They have gone the whole hog. It is a long way. It is nine miles from the tail to the snout, and there is nowhere to sit. Most people only do the leg. They have got a flask, and proper boots on. She says shall we just go back, and he says we have done the bacon now.
+- **It Is on the Hook by the Door**: Take the weight off your feet, she said. So he has. He has hung it up. It is on the hook by the door, and the hook is not happy. And he has gone up. He is on the ceiling with his cup of tea, and he says that is better, and there are nine others up there already.
+- **They Went Up on the Friday**: The prices have gone through the roof. You can see where. There are eleven holes. There was a nine, and two fours, and they went straight up through the tins. She has got a bucket under it. The man from upstairs has come down, and he says is this your seven.
+
+**It Was a Bath, It Is in a Fit at the Moment, That Must Be What It Was For, There Is Nobody Else in the Bakery, It Is Mostly Uncle Derek, They Are Going Like Umbrellas** (2026-12-25), six cells:
+
+- **It Was a Bath**: Any port in a storm. There is a very bad storm, and there is a lady with the door open, and it is a bath. There are eleven boats in it. They have got a tug. She says does anybody want a towel. The biggest one is sat with the tap in its ear, and it says no no, this is lovely, this is ideal.
+- **It Is in a Fit at the Moment**: It goes in fits and starts. That is a start. It has gone eleven feet. And that is a fit, you want to stand back when it has one of those, it goes up at the back. They have all got their tea in their laps. It says on the board fits at ten past and starts at quarter to.
+- **That Must Be What It Was For**: He has put a bit by for a rainy day. It is in the shed. It is raining. So he has gone and got it, and they have all come out to see what it is, and it is a sunny one. It is folded up, it is a good one, it is from nineteen fifty nine. He has got one corner of it over the road already.
+- **There Is Nobody Else in the Bakery**: He has got a finger in every pie. There are two hundred, on racks, right up to the ceiling. He has had to lie down. He has got his toes in the custards. The baker has come in and put the light on, and he says before you say anything, these are very good.
+- **It Is Mostly Uncle Derek**: They are skating on thin ice. It has gone a bit see through. You can look down and see everything that they are not to mention, it is all under there, going past, it is mostly Uncle Derek. They have got ever such fixed smiles on. She says so how is work, and it has made a noise.
+- **They Are Going Like Umbrellas**: They are going like hot cakes. It is umbrellas. There is a queue right round the hill. And next door there is a man who sells hot cakes, and he has got forty left. He has got his chin on his hand. A lady stops, and he sits up, and she says do you know where they are doing the umbrellas.
+
+**Mind the Lights, They Put It by the Shed, It Is a Very Nice Foot, That One Is Not One of Mine, It Is a Drop, He Has Only Got a Small Rake** (2026-12-25), six cells:
+
+- **Mind the Lights**: It is a tall order. He did read it back. It is soup and then it is another soup and then it is a chicken on the chicken. It goes up through the chandelier. He has got it on one hand. He is going very slowly and he is smiling, and it is table nine, and somebody has asked if it comes with peas.
+- **They Put It by the Shed**: They have buried the hatchet. They shook hands. They put it down by the shed, about so deep, and she watered round it. It has come up. It is a lovely thing. It is forty feet, it has got little ones all over it, and they are nearly ripe. They are both stood there with a basket and they have started on about the hedge.
+- **It Is a Very Nice Foot**: He has got a foot in the door. They were just having their tea. It is a size four hundred. It is as far as the piano. She has gone round it with the hoover. She says will you be long, and there is a voice, a very long way up, and it says have you ever thought about windows.
+- **That One Is Not One of Mine**: He has got all his ducks in a row. It has taken him since the spring. It goes right round the lake and over the bridge. They are beautiful. He has gone along it with a ruler. And there is one, near the end, and it is facing the other way, and he has gone very quiet, and it is eating a chip.
+- **It Is a Drop**: He has got out of bed on the wrong side. He always goes the other side. There is a mat, that side. This side there is a cliff, and a sort of a sea, and a man in a boat who looks up and says oh, not again. He has got one slipper on. His toes are feeling about for the other one.
+- **He Has Only Got a Small Rake**: It does grow on trees. He was told it did not. It is a big one, it is in the back garden, and it is October, and it is coming down like anything. He has got it in piles. It has blocked the gutter. The man next door is leaning on the fence and he says you want to burn that.
+
+**It Has Asked if They Are Nearly There, It Has Gone Up to the Knee, You Could Hear a Pin Drop, You Can Have Them Back, They Have All Come to Say Thank You, Do Not Shake His Hand** (2026-12-25), six cells:
+
+- **It Has Asked if They Are Nearly There**: He is bringing home the bacon. It is a very long rasher, it goes back over two hills. He has got one end over his shoulder. There is a dog on every corner and they have all taken their hats off. He says I am nearly home, love, and she says where is the other end, and he says Denmark.
+- **It Has Gone Up to the Knee**: He has put his foot in it. It was a trifle. It was for ninety. It was the only thing on the floor. He has gone in up to the knee and there is a cherry on his bootlace. Nobody has said a word. They have all got a spoon, and he has said how is your mother.
+- **You Could Hear a Pin Drop**: They are watching the paint dry. It is a very big wall. They have sold out. There are two thousand of them with scarves on. It is nearly there. There is just that bit, in the corner, by the skirting. Nobody is breathing. There is a man with his hands over his eyes, and he says tell me, tell me.
+- **You Can Have Them Back**: This is where they keep all the corners that people have cut. There is a mountain. They are off tables and carpets and there is one off a church. There is a man who sorts them. A builder has come in with his cap in his hands. He says have you got one about so big. It has started to lean.
+- **They Have All Come to Say Thank You**: There was a tear in the afternoon, at about ten past two. She put a stitch in it. It is a good one, you can hardly see the join. And there are nine other stitches stood in the hall in their coats, with their cases, and they have come to say thank you, they are going to go to the sea.
+- **Do Not Shake His Hand**: They said he was a live wire. He is. He has got his hair stood up and there is a blue light coming off him. All the lamps come on when he walks past the shop. He would love a hug. He has got his arms out. They have all got one step back and one of them has put his wellingtons on.
+
 **He Has Got Them Over His Ears, The Nooks Are Very Expensive Now, It Has Only Got the Two, It Has Got a Postman in the Sleeve, It Is Mostly Cooks Now, They Have Got It in the Nest** (2026-12-25), six cells:
 
 - **He Has Got Them Over His Ears**: He was told to pull his socks up. He has. They are very good socks. He has got them up over his knees and past his belt and he has got them over his ears, and there is a bit left. He is looking out of the top. He says is that better. And she says, well, it is a start.

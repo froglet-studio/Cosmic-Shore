@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is on the Note About the Notes Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is on the Note About the Notes
+  Description: The core is the egg. It says so on it. He is very organised. It began with one on the wall, and that one said eggs. Then he needed one to say where that one was. There is one on the cat that says cat. There is one on the door that says shut the door. And this morning it was a man about the drains, and there was a bit of a wind, and they all went up. It takes about three days to get them back on. Last time he had cat on the kettle and kettle on the cat, and he was very polite to both of them. There is one on his back. Everybody else can see it. It says, tell him that he has got a note on his back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90a63a222deab3bdab0298c78598f563, type: 3}
+  Sky: {fileID: 2100000, guid: 659c53e132cfeb830cbff004b31438a3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a5c107111515c4982efdd7e48cd9c985, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 23df4ff61b428111ebe34d6b2f5e1fdb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 19900
+    FrenzyExit: 19300
+    RestlessEnterVolume: 267795200
+    RestlessExitVolume: 267792000
+    FrenzyEnterVolume: 267850600
+    FrenzyExitVolume: 267841000

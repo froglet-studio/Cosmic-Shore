@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Has to Stay Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Has to Stay Up
+  Description: The core is Old Tallow, and he is asleep. They all go out at ten. It is only that there was the one match, and that was in sixteen forty-four, and so there has got to be somebody who stays up. They have a list. And tonight it was Dot. She came off a cake. She is pink, with a stripe, and she had never done it before. And they had all said, you just stand still, and do not laugh. And then they went out. It was very dark, it was a good deal darker than she had thought. And at three in the morning the door creaked. And it came in underneath. It was a draught. Everybody has told you about them. It came all the way across the floor, and she leaned right over, and she went very small and blue. And it stopped. It said, I beg your pardon, I only came in to get warm. And she thought about that. She said that he could come as near as that stone. So he sat down. He has been up a lot of chimneys, and he has turned over a page for a king. And she told him about the cake. And they never noticed that it was the morning. And that is when she got the hiccups. It went up, and it went down, and it was nearly out. And he picked it up. He did it as gently as anything. And he took it along, and he put it on the next one, and he went right round, all the way up to the top. And when they woke up they were all lit. There were four hundred of them, and nobody had struck a thing. He has got his own chair now. You do have to put a book on the paper.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 143cff35a7affae17b44ceed9cc9561d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9044f69fc5c2fce37538fd4506bdf534, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ddbee266e19185e06202f733ef132dcc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f8f75c0eaba51e0251a59a1c06a720b4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 16100
+    RestlessExit: 15900
+    FrenzyEnter: 27600
+    FrenzyExit: 27000
+    RestlessEnterVolume: 168470200
+    RestlessExitVolume: 168467000
+    FrenzyEnterVolume: 168532600
+    FrenzyExitVolume: 168523000
