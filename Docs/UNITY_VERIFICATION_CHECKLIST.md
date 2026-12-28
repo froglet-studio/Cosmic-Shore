@@ -5293,6 +5293,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Has Had the Gas Bill and It Is on to Number Nine, It Has Lost the Top Octave but the Rest Is Hazelnuts, He Has Asked It Nicely and He Has Asked It With an Oar, There Are Four Hundred and They Are All of the Cat, They Had Lost One, but It Goes in Straight Lines, All His Shirts Are on the Floor and It Wants the Wood One, It Is Not Going Anywhere Nice, It Just Wants to See, It Was Hers to Start With and She Would Like It Back, She Is a Good Listener and She Has Not Said No, It Only Knows the Slow One but It Knows All of It (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Had the Gas Bill and It Is on to Number Nine**: does it read as a goat, and do you see the letter in its mouth?
+2. **It Has Lost the Top Octave but the Rest Is Hazelnuts**: does it read as a squirrel, and do you see that it is sat in a piano?
+3. **He Has Asked It Nicely and He Has Asked It With an Oar**: does it read as a seal, and do you see the boat round it?
+4. **There Are Four Hundred and They Are All of the Cat**: does it read as a cat, and do you see that the sheets of paper have the cat on them?
+5. **They Had Lost One, but It Goes in Straight Lines**: does it read as a rook, and do you see the chess board and the pieces?
+6. **All His Shirts Are on the Floor and It Wants the Wood One**: does it read as a crow, and do you see that the nest is coat hangers?
+7. **It Is Not Going Anywhere Nice, It Just Wants to See**: does it read as a llama, and do you see the barber and the chair?
+8. **It Was Hers to Start With and She Would Like It Back**: does it read as a sheep, and do you see the jumper coming undone?
+9. **She Is a Good Listener and She Has Not Said No**: does it read as a hedgehog, and do you see that the other one is a brush?
+10. **It Only Knows the Slow One but It Knows All of It**: does it read as a walrus, and do you see the accordion?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Has Got In and It Is Waiting to Be Taken Somewhere, Matters Arising, and It Has Come In at the Window, He Has Had to Go On the Bus Since Monday, One of Them Dug It and the Other One Found It Empty, It Is in the Scorebook As Bees Stopped Play, Everybody Else Has Come to Stand Underneath, It Has Got Some In, in Case It Is a Hard Winter, It Was Meant to Look Like a Lump of Snow, The Number Fourteen Will Have to Wait for the Little One (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

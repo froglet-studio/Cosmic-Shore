@@ -19474,6 +19474,21 @@ And nine more, from a bear in somebody's canoe to otters crossing a city street:
 
 They ask for a misty lake, a village hall, a farmyard, a cliff top, a cricket ground, dry open country, a round room under a lawn, sea ice, and a city crossing at night.
 
+And ten more, from a goat in the postman's bag to a walrus with an accordion:
+
+- **It Has Had the Gas Bill and It Is on to Number Nine**: a goat with its feet up on the postman's bag, which is the core, eating somebody's letter.
+- **It Has Lost the Top Octave but the Rest Is Hazelnuts**: a red squirrel in a grand piano that's full of hazelnuts, and the core's the big one.
+- **He Has Asked It Nicely and He Has Asked It With an Oar**: a grey seal asleep in a rowing boat, right round the core, seen from above.
+- **There Are Four Hundred and They Are All of the Cat**: a cat asleep on a photocopier, round the core, which is the light, and copies of it coming out all round.
+- **They Had Lost One, but It Goes in Straight Lines**: a rook standing where the castle goes on a chess board, and the core's the middle of the piece.
+- **All His Shirts Are on the Floor and It Wants the Wood One**: a crow on a nest made of wire coat hangers, and the core's the egg.
+- **It Is Not Going Anywhere Nice, It Just Wants to See**: a llama under the sheet in a barber's chair, with the core in its lap.
+- **It Was Hers to Start With and She Would Like It Back**: a sheep pulling a jumper off a washing line by the thread, and the core's in the front of it.
+- **She Is a Good Listener and She Has Not Said No**: a hedgehog courting a scrubbing brush, and the core's the saucer he's brought her.
+- **It Only Knows the Slow One but It Knows All of It**: a walrus with an accordion pulled out right round underneath the core.
+
+They ask for a lane with a gate, a church hall, a shallow harbour, an office, a park bench, a balcony, a barber's shop, a yard, a back step at night, and a quayside.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
