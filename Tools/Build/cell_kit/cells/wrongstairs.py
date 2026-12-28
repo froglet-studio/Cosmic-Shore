@@ -316,10 +316,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Hats", "membrane": "Puzzle", "cytoplasm": ("Studio", "streams"), "sky": "Leadlight"}
 FLORA = [
-    {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
-    {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
-    {"species": "SeaHolly", "element": "Mass", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.26},
+    {"species": "Hydrangea", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.5},
+    {"species": "Cherry", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.49},
+    {"species": "Monstera", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.7},
+    {"species": "Cyclamen", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
-    ("Silkmoth", "Charge", 4), ("Swallow", "Space", 4), ("Hare", "Time", 3), ("Beetle", "Mass", 3))]
+    ("Badger", "Space", 4), ("WeaverBird", "Time", 4), ("Pachycephalosaurus", "Mass", 2), ("Tyrannosaurus", "Charge", 2), ("Hedgehog", "Charge", 2))]
 HIVES = []
