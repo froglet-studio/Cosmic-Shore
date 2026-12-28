@@ -2092,6 +2092,16 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Hassomebodyseenit | an elephant who has sat down on it, and somebody who is asking if anyone has seen his hat | elephants, hats, things lost, questions |
 | Ifyouwouldntmind | a gorilla who is holding the wool, and a grandmother who is getting through it | wool, threads, apes, knitting |
 | Weleftonmonday | somebody taking a snail out for a walk, and not being hurried | snails, dogs, slow things, gardens |
+| Heonlynodded | a giraffe at the auction, who only nodded, and the vase he has bought | long necks, vases, towns, mistakes |
+| Thepoolisclosed | a hippopotamus on the diving board, and those who are getting out | water, pools, large things, jumping |
+| Therearepeoplewaiting | a rhinoceros outside a very small hut, and somebody in no hurry | horns, huts, waiting, moons |
+| Hewasupitatthetime | a snake who has swallowed a ladder, and the man who was up it | snakes, ladders, orchards, swallowing |
+| Fiveontheway | a hen on a motorcycle, and the eggs in the sidecar | eggs, wheels, roads, nests |
+| Theysaiditwasfair | the sack race, and the kangaroo, who was told that it would be fair | jumping, races, sacks, sports |
+| Itcountsasone | a duck in the egg and spoon race, and the egg, which has hatched | eggs, ducks, races, hatching |
+| Mindthepaintwork | a duck who has taken the liner in tow | ducks, ships, harbours, seas |
+| Justthechimneyplease | an elephant on the end of a crane, for knocking down one small house | cranes, ruins, elephants, building |
+| Maybejustholdhands | a hedgehog and a cactus on a bench, who would like to sit closer | spines, thorns, deserts, evenings |
 | Blackboard | sums and drawings in chalk | puzzles, physics, chance |
 | Blueprint | a drawing office's sheet | inventions, bridges, machines, anything about to be built |
 | Circuitboard | tracks, pads and chips | computers, tape, telephones, rules that run by themselves |
@@ -2127,7 +2137,7 @@ sisters over a Horizon, or shafts through a Murk. Kept from trying them in the g
 - **A long chain of `else if` in a shader breaks without a word.** Each one is an `if` inside an `else`. With 86 outlines in one chain every sky from the
   78th on came out blank and washed over in the game, though it compiled and the offline pictures were right. The outlines now stand sixteen to a function
   (`standPart0` on); when the last is full, start another, 2026-12-27.
-- **A row along the horizon names the country.** Three hundred and forty-four outlines (`_Stand...`, `_StandKind` picks one) stand dark against a band of light, a near row and
+- **A row along the horizon names the country.** Three hundred and fifty-four outlines (`_Stand...`, `_StandKind` picks one) stand dark against a band of light, a near row and
   a far one. An outline is read at once, from any distance, through prisms and a line wall, and says where the cell is without taking room from it. The best
   value of anything in the sky so far. To draw another, add its shape to the last `standPart` as distances to a few lines and ovals: ten lines, no new number,
   2026-12-27. Things a pilot could hold (a teapot, a chessman, a candle) read as well as trees do, and make the pilot small. Write a comparison and never `step()`:
@@ -2195,6 +2205,8 @@ minute, one boot for all of them. New numbers in `parts/skies.py` need no asset 
   beanstalk, the whole depth of the sea, a gorilla on a tower. It stands still and has one subject, so give it to a cell with open sky (`covered` under 60%).
 - **The tall pictures told soonest hold one big thing** a person can name, floor to roof (a kraken, an owl, a hand), with small people doing something to it. A busy
   scene with no big shape turns to texture. Between 60% and 78% `covered` it shows in part; over 78% it is lost. Never put a line wall in front of a line sky.
+  The same goes for a drawn horizon behind a tall drawn wall: both want the middle of the view, and the eye gets neither. Two cells flown both ways were each
+  better with a quiet sky behind the wall (2026-12-28). Keep the drawn horizon for a cell whose wall is open work (a net, ribs, rings).
 - **Look at a new part in the cells that hide it least**, in two of them. Cells chosen by story alone hid about a dozen walls of one set (2026-12-27).
 - **A thing cut open is the best tall picture**: flats with the front off, a mountain cut in half, a clock tower with one wall gone. Every room or shelf
   is a small scene, so the wall goes on giving from near as well as far. Leave the middle of a net or a web open for whoever lives there, and leave out

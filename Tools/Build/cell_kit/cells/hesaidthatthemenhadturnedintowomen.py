@@ -239,7 +239,7 @@ SHOTS = {
     "xerxes": eye([-300, 800, -1500], [40, 600, 0], 40),
     "salamis": eye([0, 250, -1950], [0, 20, 0], 64),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Signals", "cytoplasm": ("Drop", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Signals", "cytoplasm": ("Drop", "even"), "sky": "Therearepeoplewaiting"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

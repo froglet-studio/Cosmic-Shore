@@ -758,6 +758,16 @@ SKIES.update({
     "Hassomebodyseenit": {**OUT, "_StandKind": 341.0, "_StandCount": 6, "_StandTall": 0.78, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
     "Ifyouwouldntmind": {**OUT, "_StandKind": 342.0, "_StandCount": 6, "_StandTall": 0.76, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
     "Weleftonmonday": {**OUT, "_StandKind": 343.0, "_StandCount": 6, "_StandTall": 0.76, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Heonlynodded": {**OUT, "_StandKind": 344.0, "_StandCount": 6, "_StandTall": 0.78, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Thepoolisclosed": {**OUT, "_StandKind": 345.0, "_StandCount": 6, "_StandTall": 0.78, "_StandWarm": 0.4, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Therearepeoplewaiting": {**OUT, "_StandKind": 346.0, "_StandCount": 6, "_StandTall": 0.76, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Hewasupitatthetime": {**OUT, "_StandKind": 347.0, "_StandCount": 6, "_StandTall": 0.78, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Fiveontheway": {**OUT, "_StandKind": 348.0, "_StandCount": 6, "_StandTall": 0.74, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Theysaiditwasfair": {**OUT, "_StandKind": 349.0, "_StandCount": 6, "_StandTall": 0.76, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Itcountsasone": {**OUT, "_StandKind": 350.0, "_StandCount": 6, "_StandTall": 0.76, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Mindthepaintwork": {**OUT, "_StandKind": 351.0, "_StandCount": 6, "_StandTall": 0.74, "_StandWarm": 0.4, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Justthechimneyplease": {**OUT, "_StandKind": 352.0, "_StandCount": 6, "_StandTall": 0.78, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Maybejustholdhands": {**OUT, "_StandKind": 353.0, "_StandCount": 6, "_StandTall": 0.74, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
 })
 
 

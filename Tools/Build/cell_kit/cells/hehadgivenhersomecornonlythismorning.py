@@ -237,7 +237,7 @@ SHOTS = {
     "emperor": eye([-150, -450, -1700], [-200, -640, -640], 46),
     "side": eye([-1500, 200, -1500], [-50, 0, 0], 60),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Tracery", "cytoplasm": ("Feather", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Druse", "membrane": "Tracery", "cytoplasm": ("Feather", "even"), "sky": "Theysaiditwasfair"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

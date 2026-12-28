@@ -242,7 +242,7 @@ SHOTS = {
     "band": eye([450, -250, -1700], [420, -600, -560], 46),
     "horn": eye([1300, 500, -1500], [0, -20, 0], 60),
 }
-PARTS = {"nucleus": "Tumblers", "membrane": "Gaslights", "cytoplasm": ("Note", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Tumblers", "membrane": "Gaslights", "cytoplasm": ("Note", "streams"), "sky": "Mindthepaintwork"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
