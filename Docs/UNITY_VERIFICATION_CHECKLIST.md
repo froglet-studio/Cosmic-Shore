@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 HangsOnTheWind, TwoAtATime, TheReefStays, SeaOnTheSummit, ABillionEach, NewsByFoot (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **HangsOnTheWind**: does the fan behind the bird read as its tail?
+2. **TwoAtATime**: is it seen that the two pictures lift opposite feet?
+3. **TheReefStays**: do the flat tiles read as the surface of the sea?
+4. **SeaOnTheSummit**: can the bones be told from the rock round them in one colour?
+5. **ABillionEach**: do both heartbeats fit in the view at once?
+6. **NewsByFoot**: do the rings read as going through the ground?
+
 ## 🔴 HardHeaded, WholeValleyKnows, StripedForTheWoods, EverybodyUp, PullsItselfUp (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

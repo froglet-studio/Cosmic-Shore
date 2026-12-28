@@ -1246,6 +1246,10 @@ Each of these was wrong in the first picture and right after the change named.
 * **Stripes in one colour are bands standing proud of a plain body**, never a body built of separate bands, which is a brick hut.
 * **The time of day can be drawn**: half a disc with rays on the edge of the ground is sunrise, and with a cockerel it was sure 5.
 * **A voice is a cloud at an open mouth with the neck stretched up.**
+* **Earth lessons draw themselves in two or three pictures one under the other**, each a block of ground cut across, the same width every time: an atoll was sure 5 with both judges.
+* **Something small proves a story as big as a mountain**: shells on a peak were specks, one fish above and its bones below was named at once. Break the rock away round the bones, or one colour hides them.
+* **A heartbeat line says fast or slow without a word**: put the animal above its own line, and give both lines the same length.
+* **Two riddles that tell the same joke are the same plant**: a valley cut by ice was drawn a second time and only the riddle gave it away. Read the riddles as well as the names.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

@@ -28953,6 +28953,90 @@ MonoBehaviour:
     - shelf: PullsItselfUpFlora
       config: PullsItselfUp Flora Time
       id: 48d72fcdfd43544db86862649f849987
+  - Name: HangsOnTheWind
+    configs:
+    - shelf: HangsOnTheWindFlora
+      config: HangsOnTheWind Flora Charge
+      id: 726992da9bdc1f330606d96d7a0ef748
+    - shelf: HangsOnTheWindFlora
+      config: HangsOnTheWind Flora Mass
+      id: 20e3adf1e1cf46048785f70ee5052289
+    - shelf: HangsOnTheWindFlora
+      config: HangsOnTheWind Flora Space
+      id: ae2cffc049eaffeba5c57d2760e1f06b
+    - shelf: HangsOnTheWindFlora
+      config: HangsOnTheWind Flora Time
+      id: 46302c62fa8d941c6bda77e986b4f8b2
+  - Name: ABillionEach
+    configs:
+    - shelf: ABillionEachFlora
+      config: ABillionEach Flora Charge
+      id: 346dd06c7026cd5228ad3e447392050c
+    - shelf: ABillionEachFlora
+      config: ABillionEach Flora Mass
+      id: 0ac8743cb1bdfb49c73d23e014f853e9
+    - shelf: ABillionEachFlora
+      config: ABillionEach Flora Space
+      id: a2896cb01fb580629806dae5969ebd7c
+    - shelf: ABillionEachFlora
+      config: ABillionEach Flora Time
+      id: 180a041d42ccc40b427d8cb4fbdb5089
+  - Name: NewsByFoot
+    configs:
+    - shelf: NewsByFootFlora
+      config: NewsByFoot Flora Charge
+      id: 6303f452e1bb6911400123bb005706f8
+    - shelf: NewsByFootFlora
+      config: NewsByFoot Flora Mass
+      id: db1ad7b82ed198023dabbb0cd9d5c3cb
+    - shelf: NewsByFootFlora
+      config: NewsByFoot Flora Space
+      id: bcaf74523cb47d836eac813f2a9c21c0
+    - shelf: NewsByFootFlora
+      config: NewsByFoot Flora Time
+      id: 8eb83fd4cbe9d9dfa07ba0fa436d03b7
+  - Name: TheReefStays
+    configs:
+    - shelf: TheReefStaysFlora
+      config: TheReefStays Flora Charge
+      id: 39f3b9f8af88a7025a8056d6dc246802
+    - shelf: TheReefStaysFlora
+      config: TheReefStays Flora Mass
+      id: 988139110275d9e0568bd18ff2efcc33
+    - shelf: TheReefStaysFlora
+      config: TheReefStays Flora Space
+      id: 43dad53be976e3d3a2c31cb03dc6e5b3
+    - shelf: TheReefStaysFlora
+      config: TheReefStays Flora Time
+      id: c08622892b28ad548f889fb2eeb3369e
+  - Name: SeaOnTheSummit
+    configs:
+    - shelf: SeaOnTheSummitFlora
+      config: SeaOnTheSummit Flora Charge
+      id: 4eff650ca52281f814fdd52da8e2fe9a
+    - shelf: SeaOnTheSummitFlora
+      config: SeaOnTheSummit Flora Mass
+      id: 79cbbb8dc5b74958e845e0fe8af31f8f
+    - shelf: SeaOnTheSummitFlora
+      config: SeaOnTheSummit Flora Space
+      id: 2f996aa0acb0bcea557df966bb6442d7
+    - shelf: SeaOnTheSummitFlora
+      config: SeaOnTheSummit Flora Time
+      id: 160f42511b6c9fa59f0ca1b53b1cf474
+  - Name: TwoAtATime
+    configs:
+    - shelf: TwoAtATimeFlora
+      config: TwoAtATime Flora Charge
+      id: 8f84e0cdc54f88c8b707023036e51acf
+    - shelf: TwoAtATimeFlora
+      config: TwoAtATime Flora Mass
+      id: affb1d520aa846ac3050b1d2e9373cf3
+    - shelf: TwoAtATimeFlora
+      config: TwoAtATime Flora Space
+      id: e4dac37f4f2fd76e69164b782af9b302
+    - shelf: TwoAtATimeFlora
+      config: TwoAtATime Flora Time
+      id: 723788ebb35235ca1bd6f6a653aab4bb
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -33148,6 +33232,18 @@ MonoBehaviour:
     Description: "He would like a word with everybody. Each element is its own plant."
   - Species: PullsItselfUp
     Description: "One end cannot turn, and nor can the other, so the middle changes its mind. Each element is its own plant."
+  - Species: HangsOnTheWind
+    Description: "Everything moves but its eyes. Each element is its own plant."
+  - Species: ABillionEach
+    Description: "Everybody gets about a billion. What differs is the hurry. Each element is its own plant."
+  - Species: NewsByFoot
+    Description: "The news came in through the feet. Each element is its own plant."
+  - Species: TheReefStays
+    Description: "The mountain left, and the garden round it did not notice. Each element is its own plant."
+  - Species: SeaOnTheSummit
+    Description: "There are fish near the top of the highest mountain. Nobody carried them up. Each element is its own plant."
+  - Species: TwoAtATime
+    Description: "The floor is far too hot to stand on, so it does not. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
