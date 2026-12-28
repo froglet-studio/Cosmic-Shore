@@ -53,6 +53,80 @@ seat's AI difficulty, never the intensity. The Rhino's numbers: a longer hunt ra
 (it rams from behind rather than swinging ahead) and a longer overshoot (a gore is a ram through the rival). Silenced
 hunters refuel at the clearings' crystals. Nothing presses the plough steer (it has no AI policy yet).
 
+## Why the AI stops goring (2026-12-28, diagnosis): the hull is pinned at 1400 u/s, and the hunter cannot slow it
+
+Yash's session, branch `claude/ai-bullrush-hunter-1228`, AI plan step `charge-arcade`. **Nothing in the game was
+changed**: the cause is in the Rhino's own kit, not in the hunter, so this stops at the diagnosis.
+
+**The cause.** Since the 2026-12-15 rework the Rhino has a set-and-hold throttle and no ramp. The vessel pins every
+AI at full throttle (`RhinoVesselTransformer.cs` lines 146-150: "An AI or the autopilot: full throttle"), and top speed
+is 1400 u/s (line 34) in a heap 680 u across. `JackstrawHunter` only hands `AIPilot` a point to fly at, so it cannot
+slow the hull. The hunter and `BullrushSettings.asset` were written for a 50 u/s cruise with a ramp wind-up, which the
+Rhino no longer has (`RHINO_REWORK.md` section 8, order 6, open: "the AI flies full throttle and never rushes until
+its genes are rewritten").
+
+**Measured.** Three traced 300 s matches, Legendary, four Rhinos 2v2, shipped settings: I2 seed 1, I1 seed 1, I4
+seed 2. Every seat sampled each 0.25 s (position, speed, the hunter's rival and phase) and every skimmer contact the
+gore reporter decided was logged, with instrumentation that was not committed. After second 30:
+
+| | I2 seed 1 | I1 seed 1 | I4 seed 2 |
+|---|---|---|---|
+| gores in the match (all at 2-3 s) | 0 | 1 | 1 |
+| petals taken | 0 | 0 | 0 |
+| samples at 1400 u/s | 100% | 100% | 100% |
+| time more than 700 u from the heap's centre | 91% | 91% | 91% |
+| median distance from the centre | 3206 u | 3202 u | 3071 u |
+| hunter has no rival inside its 1700 u hunt range | 71% | 71% | 71% |
+| hunter running out / charging a rival / refuelling | 15 / 14 / 0% | 17 / 13 / 0% | 15 / 14 / 0% |
+| passes of two rivals within 100 u / within 30 u | 0 / 0 | 2 / 0 | 0 / 0 |
+| contacts the gore reporter decided | 7 (5 "not faster", 2 off the horn) | 0 | 0 |
+| contacts scored | 0 | 0 | 0 |
+
+- The hull reaches 1400 u/s 12.7 s after the start and never comes off it, turning included (lowest sample: 1400).
+- Its loops reach 6000 to 10000 u from the centre; it dives through the heap about 5.8 times a minute, for about a
+  second each time.
+- Over the three matches the hunters started 258 charges (4.8 a seat a minute). 2 came within 100 u of the prey and
+  none within 30 u (the horn reaches 20 u). The hunter was faster than its prey at any moment in 7 of the 258.
+- The opening gores land at 2-3 s, while the four hulls leave the spawn side by side at 270-350 u/s. That is the
+  "204 of 214 gores in the first 30 s" of the search below.
+- A second lock sits behind the first: the gore asks the striker to be strictly faster than its victim
+  (`VesselCombatHitByGore.asset` line 19, `requireFasterThanVictim: 1`; `VesselCombatHitBySkimmerEffectSO.cs` line 112,
+  `>` at lines 161-162), and two hulls at the same top speed tie. One match with that rule switched off in memory only
+  (I2 seed 1) still had 0 contacts and 0 gores after second 30, so the tie is not what stops the gores today: the
+  hulls do not meet.
+
+**Gores at Charge 0: the code is right, the text above is stale.** The gore has had no speed floor since the rework
+(`RhinoGoreBySkimmerEffectSO.cs` lines 13-16, and `AdmitsContact` at lines 54-63 asks only that the rival is ahead of
+the hull and within `hornReach`, 20 u, of the horn tip; `RhinoGoreSpeed` is retired). So a gore at I1 (Charge 0) is
+the rule as built. "The loop" section of this file (the gore speed, 150 u/s at Charge 0, the Ramp Spool) and the
+summary comment of `BullrushController.cs` (lines 8-10) still describe the old kit; neither was rewritten here, because
+what the game's loop is now is its owner's to say.
+
+**What would bring the gores back (a prototype, not committed).** With the AI allowed a throttle (the vessel reading
+the replicated throttle channel for an AI as it does for a person) and the hunter setting it (0.2, about 280 u/s,
+while turning, running out or without a rival; 1.0 once the nose is within 15 degrees of its run point on a charge),
+shipped settings otherwise, the faster-than-victim rule on:
+
+| Match | ended at | gores by seat | gores after second 30 | petals taken |
+|---|---|---|---|---|
+| I2 seed 1 | 107.7 s, at the gore target | 3, 1, 2, 0 | 5 | 3 |
+| I4 seed 2 | 88.3 s, at the gore target | 2, 0, 3, 1 | 2 | 4 |
+
+Both reached the target of 5; no match of the 236 in the search did. Two matches show the direction, not a rate: the
+numbers 0.2 and 15 were first picks and were not searched, and Easy to Hard were not flown.
+
+**Whose it is.** The throttle pin and the gore rule belong to the Rhino rework (`rw-rhino-ubcxqh`, Garrett,
+2026-12-14). `who_works_where.py query` on these files, after `git fetch origin`, lists nothing landed in its window and
+only `claude/ai-train-bullrush-1227` in flight. Three ways out, each its owner's decision:
+
+1. The vessel lets an AI set the throttle; the hunter then governs speed (the AI owner's work, and the prototype
+   above says it is enough). It changes a vessel file, so it needs the rework's owner.
+2. The strict faster-than-victim rule: two hulls at the same top speed can never satisfy it.
+3. An arena sized for a 1400 u/s hull, as "Why Jackstraw's heap" above already expects.
+
+**Not done.** No fix, no search and no confirm: steps 3 and 4 of the job wait on a decision above. The shared
+`JackstrawHunter` is unchanged, so the Thresher's Jackstraw was not re-flown. Nothing was flown in the Unity editor.
+
 ## AI (step 3), 2026-12-28: a day of search found no AI setting that beats shipped; nothing was written
 
 Elemental loop step 3 for the Rhino's Charge (AI plan step `charge-arcade`), in Yash's session, on a 4-core 16 GB
@@ -113,7 +187,8 @@ at Legendary, 6 s, 6 s). The search overrode them in memory: longer run-outs (50
 no run-out and a 12 s charge were inside the swing.
 
 **Gores at Charge 0.** A gore scored at I1 (Charge starts at 0) in 45 of the 59 I1 matches, though section
-"The loop" says a gore at Charge 0 should not score. Not looked into here; it is in the editor checklist.
+"The loop" says a gore at Charge 0 should not score. Settled in the diagnosis above: the code is right, "The loop"
+is stale.
 
 **The search (2026-12-27 to 28, on Yash's go-ahead relayed by his planning session).**
 `Tools/Compute/evaluators/bullrush_campaign.py` ran it and can be restarted at any point: shipped on seeds 1-3 (its
