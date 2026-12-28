@@ -17,7 +17,7 @@ SEED = 1404
 NAME = "It Will Not Go Without the Goat"
 DESCRIPTION = "He's worth four million pounds and he's frightened of a paper bag. He can do a mile and a half in two and a half minutes, and he used to walk round his box all night and kick the door. So they got him a goat. It's a small brown one with a bad eye. It eats his hay and it sleeps on his feet, and it's never run anywhere in its life. He won't go in the lorry without it, he won't eat until it's come back. When he won at Ascot it was standing in the car park, eating somebody's hat. There were people once who'd creep in the night before a race and steal the goat, that's where it comes from, getting your goat. He's got his chin on its back. It isn't doing anything. It's very good at that."
 SUBJECT = "A nervous racehorse with its companion goat in a stable."
-PARTS = {"nucleus": "Highstriker", "membrane": "Colosseum", "cytoplasm": ("Threshing", "even"), "sky": "Windmills"}
+PARTS = {"nucleus": "Itisagiant", "membrane": "Colosseum", "cytoplasm": ("Threshing", "even"), "sky": "Windmills"}
 ORIGIN = {
     "maker": "living horses, and somebody small to stand next to them",
     "today": "a nervous giant and the friend who isn't impressed",

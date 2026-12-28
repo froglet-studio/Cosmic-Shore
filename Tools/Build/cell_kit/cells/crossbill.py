@@ -16,7 +16,7 @@ KEY = "crossbill"
 SEED = 1280
 NAME = "It Does Not Shut, It Is Not Meant To"
 DESCRIPTION = "The top half goes one way and the bottom half goes the other. The first time you see it you think that somebody ought to be told. Then it hangs upside down off a cone that's locked tight, puts its beak in between two scales, and bites, and because the ends cross it opens the door instead of shutting it. Out comes the seed. Everybody else has to wait until spring. It has its babies in the snow, since there's always something in."
-PARTS = {"nucleus": "Birdcage", "membrane": "Squirrels", "cytoplasm": ("Firwood", "streams"), "sky": "Nextcounty"}
+PARTS = {"nucleus": "Anyonein", "membrane": "Squirrels", "cytoplasm": ("Firwood", "streams"), "sky": "Nextcounty"}
 ORIGIN = {
     "maker": "a living crossbill on a spruce in January",
     "today": "a creature with a tool for one door",

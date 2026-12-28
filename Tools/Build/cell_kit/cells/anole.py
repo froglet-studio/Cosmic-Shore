@@ -17,7 +17,7 @@ SEED = 1331
 NAME = "It Does the Press-Ups First"
 DESCRIPTION = "It owns this branch, and that one, and about half of a fence. Every morning it goes round them. It climbs up to the end where it can be seen, and does some press-ups, about eight, quite fast, and then it lets down a great big coloured flag from under its chin and holds it out in the sun. Then it puts it away again and looks round. A bit further along somebody else does nine. That is the whole of the argument, and it's been going since the trees. Nobody gets hurt. You can join in. It'll answer a thumb."
 SUBJECT = "An anole lizard on a branch doing press-ups and extending its dewlap to claim territory."
-PARTS = {"nucleus": "Chameleon", "membrane": "Ivy", "cytoplasm": ("Longstare", "even"), "sky": "Bothways"}
+PARTS = {"nucleus": "Holdverystill", "membrane": "Ivy", "cytoplasm": ("Longstare", "even"), "sky": "Bothways"}
 ORIGIN = {
     "maker": "living anoles, one to a branch",
     "today": "a creature that says whose branch it is by holding up a colour",

@@ -495,6 +495,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Almosthamlet | an ape at a typewriter, nearly there | letters, paper, books, keys |
 | Abitofftheside | a hedge being cut into a swan | hedges, gardens, leaves |
 | Higherplease | a hippopotamus on a swing | swings, ropes, heavy things |
+| Catinfront | a witch on a broom with the cat steering, over a roof | cats, bats, the moon, twigs, roofs |
+| Nowtherace | a tortoise going through the tape, and the hare asleep | shells, slow things, races |
+| Holdmyscarf | a biplane with somebody standing on the top wing | wings, wind, anything that flies |
+| Thereistheboat | a whale with a rowing boat on its spout | the sea, fountains, boats, whales |
+| Nearlyon | a camel, and somebody most of the way on to it | deserts, sand, ladders, humps |
+| Anyonein | a white bear at the door of an igloo with a bottle | ice, snow, domes, doors |
+| Mindyournose | somebody bent right back under a burning pole, and the band | low places, dancing, parrots, flames |
+| Itisagiant | a thin knight on a thin horse, and a windmill | mills, blades, turning things, horses |
+| Holdverystill | a man with a bow, and somebody with an apple on her head | trees, fruit, bows, thorns |
+| Itislovelyout | a snowman in a deckchair with a tall drink | snow, ice, beaches, hot days |
+| Heisallours | a very big cuckoo in a small nest, and the two who feed it | nests, reeds, eggs, birds |
+| Whoiswalkingwho | one man being walked by eight dogs | dogs, parks, ropes, anything that pulls |
 | Cranes | a building site with lorries going round it | building, machines |
 | Derby | a horse race, riders up | horses, racing |
 | Velodrome | cyclists on a banked track | bicycles, laps |

@@ -17,7 +17,7 @@ SEED = 1476
 NAME = "It Is Not Lost"
 DESCRIPTION = "You've found a baby hare. It's about as big as your hand, it's got its eyes open and its fur on, and it's on its own in the middle of a field with its ears flat, and it's looking at you, and it isn't breathing. You think, oh dear. Don't. It isn't lost. Its brother's over there, and its sister's by the gate, she's put them all in different places so that nobody can find the lot. It hasn't got a smell. She's three fields off, eating, and not looking this way, so as not to give it away. She'll come at sunset. She'll come once, she'll be five minutes. That's all it gets, the milk's like cream. So you go backwards the way you came. It doesn't blink. It's one day old, and it's extremely good at this."
 SUBJECT = "A leveret (baby hare) alone in its form in long grass."
-PARTS = {"nucleus": "Conjuror", "membrane": "Thistles", "cytoplasm": ("Hedgerow", "even"), "sky": "Somewhereelse"}
+PARTS = {"nucleus": "Nowtherace", "membrane": "Thistles", "cytoplasm": ("Hedgerow", "even"), "sky": "Somewhereelse"}
 ORIGIN = {
     "maker": "living hares with small ones, and somewhere to put them",
     "today": "somebody hiding who's only just been born",

@@ -17,7 +17,7 @@ SEED = 1510
 NAME = "Everybody Take a Direction"
 DESCRIPTION = "It's got cold and there's thirteen of them, and they've gone round and round in the long grass until it's a bed. Then one of them backs in. Then the next one backs in next to it, and there's a lot of excuse me, and they go on backing in till it's a ring, shoulder to shoulder, with all the tails in the middle and all the heads out. It's warm in there. And whoever comes, from wherever he comes, there's somebody already looking at him. The last one can't find a gap. It walks round on top of everybody. It gets in in the end, it always does, you see the whole ring go out a bit and come in again. If you tread on it, it's like treading on a firework. There's one who isn't asleep. It's that one's turn."
 SUBJECT = "Bobwhite quail roosting in a ring with their tails together."
-PARTS = {"nucleus": "Fourposter", "membrane": "Weddingday", "cytoplasm": ("Snowflake", "even"), "sky": "Frost"}
+PARTS = {"nucleus": "Anyonein", "membrane": "Weddingday", "cytoplasm": ("Snowflake", "even"), "sky": "Frost"}
 ORIGIN = {
     "maker": "living quail, and grass long enough to sleep in",
     "today": "thirteen of them, who've done this before",

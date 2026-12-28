@@ -17,7 +17,7 @@ SEED = 1345
 NAME = "You Would Never Have Known"
 DESCRIPTION = "On the outside it looks like something that somebody has trodden on. It is brown and it's got weed on it and it holds on to its rock, and that's all it does, and the harder you pull the harder it holds. There is a row of holes along one side for the breath to go out of, and when it needs a new one at the front it fills in an old one at the back. And the whole of the inside, that it never shows to anybody, that it can't see itself, because it's in the way, is green and pink and silver and blue, all moving. It has been doing it a bit at a time for thirty years. It never said."
 SUBJECT = "An abalone, an ear shell or ormer, upside down, with mother of pearl inside and a row of breathing holes."
-PARTS = {"nucleus": "Hermitcrab", "membrane": "Starfish", "cytoplasm": ("Tideline", "even"), "sky": "Stillgoing"}
+PARTS = {"nucleus": "Nowtherace", "membrane": "Starfish", "cytoplasm": ("Tideline", "even"), "sky": "Stillgoing"}
 ORIGIN = {
     "maker": "living abalone, on rocks with weed to eat",
     "today": "a creature that fills in an old door whenever it makes a new one",
