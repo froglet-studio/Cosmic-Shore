@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 I Will Do Them, I Do Not Mind, To Me, To You, To Me, I Come Here Every Year, Next Drop, Please, Has Anybody Seen My Climber, It Has Only Just Gone Off (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "I Will Do Them, I Do Not Mind, To Me, To You, To Me, I Come Here Every Year, Next Drop, Please, Has Anybody Seen My Climber, It Has Only Just Gone Off". Never run in Unity. Toy Box, Cell Selector.
+
+1. **I Will Do Them, I Do Not Mind**: Up the stick, round the marshmallow, and don't jog it
+2. **To Me, To You, To Me**: Up the stairs, under the sofa if you breathe in
+3. **I Come Here Every Year**: Over its toes, and tell it that it looks well
+4. **Next Drop, Please**: All the way round with them, and don't push in
+5. **Has Anybody Seen My Climber**: Over the cap and down behind Trevor
+6. **It Has Only Just Gone Off**: Under its arm, and quietly
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Leave Them By the Door, You All Go On, I Have Got It, I Have Got It, It Has Gone in Stripes, I Was Here at Six, I Have Got My Own Bucket (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Leave Them By the Door, You All Go On, I Have Got It, I Have Got It, It Has Gone in Stripes, I Was Here at Six, I Have Got My Own Bucket". Never run in Unity. Toy Box, Cell Selector.

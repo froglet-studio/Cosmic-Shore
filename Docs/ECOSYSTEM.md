@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**I Will Do Them, I Do Not Mind, To Me, To You, To Me, I Come Here Every Year, Next Drop, Please, Has Anybody Seen My Climber, It Has Only Just Gone Off** (2026-12-25), six cells:
+
+- **I Will Do Them, I Do Not Mind**: A volcano went camping with the other hills and offered to do the marshmallows. It holds a stick as long as a street with one marshmallow on it the size of a house, and it is trying so hard to be gentle. There is a black one in the grass from before, nobody has said anything.
+- **To Me, To You, To Me**: A glacier is moving house and it has got the sofa stuck on the stairs. It has been there eleven thousand years. It is at the bottom end, walking backwards, a mountain has the top end, and a cat has gone to live on the sofa.
+- **I Come Here Every Year**: A star slipped and fell in the sea in front of everybody. It has put sunglasses on, and it is lying on its back as if it had meant to. All the starfish have come up to have a look, and one of them has asked it what it did before.
+- **Next Drop, Please**: The rain has formed a queue. It goes right round the sky between ropes, every drop holding a ticket, and they jump off the end of a cloud one at a time when a man says next. Down below somebody has opened an umbrella and closed it again nine times.
+- **Has Anybody Seen My Climber**: A mountain has set off on its first day at school with a climber on its back like a satchel. It has got its socks pulled up. The climber has got the packed lunch, the tent is a pencil case, and a small hill at the gate is waving a hanky.
+- **It Has Only Just Gone Off**: The sea has been patting the beach on the back since seven o'clock. Shh, it says, shh. It has only just gone off. Now the sea has got to get its arm out from underneath without waking it, and there is a gull coming.
+
 **Leave Them By the Door, You All Go On, I Have Got It, I Have Got It, It Has Gone in Stripes, I Was Here at Six, I Have Got My Own Bucket** (2026-12-25), six cells:
 
 - **Leave Them By the Door**: It's got a whole farm on them. It's stood on the mat and it's trying to do it without sitting down. It's hopping, and it's knocked the coats off. It's got one off. There's a cow in it.
