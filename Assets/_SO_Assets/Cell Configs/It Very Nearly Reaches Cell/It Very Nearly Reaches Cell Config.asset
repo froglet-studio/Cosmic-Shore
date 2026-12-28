@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Very Nearly Reaches Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Very Nearly Reaches
+  Description: The core is the plug. It is in the hall, at number nine, behind the coats. He has only got the one mower and it has got a short lead. So he joined on another one. And there was a bit by the shed that he could not get to. He has got four hundred and six of them now, they are all plugged into each other. It goes along the shops, and it goes over the roofs, and up round the clock, and twice through the library. They have been very good, they lift it up for prams. And he has done his own lawn, and he has done next door, and he did the park because he was going past. And he has got to the very last corner. There is a bit left there, it is about as big as a rug, it has got a daisy in it. And it is a foot short. He has pulled, and all the lights went out in the library. He has asked them if they could all move the town along a bit.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3631420a37d7f8cf5e2bf3a91ecaf510, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e666a057188d0dbb597b8a9a3075c2ea, type: 3}
+  Sky: {fileID: 2100000, guid: 6b415a39143a6efb7562bc36d3cb6a4a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a37c429bcbfa3afba55d186521da350a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e908d2d23bd2c21ed5a8eabe8ea4e9f2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 20800
+    FrenzyExit: 20200
+    RestlessEnterVolume: 338199200
+    RestlessExitVolume: 338196000
+    FrenzyEnterVolume: 338252600
+    FrenzyExitVolume: 338243000

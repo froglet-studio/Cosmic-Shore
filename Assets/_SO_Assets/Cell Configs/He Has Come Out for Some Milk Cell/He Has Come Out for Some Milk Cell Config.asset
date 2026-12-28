@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Come Out for Some Milk Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Come Out for Some Milk
+  Description: The core is the jug. He has been sitting at that table since sixteen fifty eight and he has just poured the last of it. So he had a look, there was nobody about, and he got one leg over the frame. It is a bit of a drop. He has got a clean cloth over his arm. He has asked at the shipwreck, and they said that it was not a good time. The bowl of fruit could do him a lemon. The lady with the pearl had not got any but she did ask him to stay and talk. There are nine paintings in here with a field in, and there is not a cow in one of them, there is just a gate, and somebody has left it open. And then he found one, round by the door. It is a modern one. It is all triangles, he had to ask it if it was a cow. It was very nice about it. He is back in there now with his feet under the table. It does come out of the jug in triangles. It is all right in tea.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3668dac9ded7bb4768f60ae1d8fe0f1e, type: 3}
+  Sky: {fileID: 2100000, guid: cdf1e3f16521e0ae28c3506fcfc51e93, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7ea36057268b4ca557d30e6bd1026039, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dbd7f8d7c2c0552ab7e27bdd144a2c14, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10000
+    RestlessExit: 9800
+    FrenzyEnter: 21300
+    FrenzyExit: 20700
+    RestlessEnterVolume: 362698200
+    RestlessExitVolume: 362695000
+    FrenzyEnterVolume: 362756600
+    FrenzyExitVolume: 362747000

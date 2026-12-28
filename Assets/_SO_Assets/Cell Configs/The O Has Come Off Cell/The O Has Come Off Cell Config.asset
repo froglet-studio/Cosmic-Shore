@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The O Has Come Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: The O Has Come Off
+  Description: The core is where the wind goes through. It says HTEL now. The O was only ever held on by the one nail, and at ten past nine it went. It is eleven feet high, and it has got forty bulbs in it, and they were all lit. It went through the hedge. It went through Mrs Pascoe's washing, and it came out of there in a vest. It went through the wall at the bottom of the allotments, look, you can see just where, it was very neat. The band stopped. The vicar was coming up the hill, and it went over him, and he was in the middle, so he is fine, he only lifted his hat. Then it went in the pond. It has been there since. It is still lit, nobody knows how. The duck has moved in. She has asked if she can have the T.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d5732cdc6447e1b948a447baa78a2ea4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ef14449657cf659822d7d1dd8db02b00, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ffee0a4c201964204e7334ed69260e73, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b91bd210bd623e3207a6224b010fc3a0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9d8e35eb8c3e8e57183a2b4767c90bde, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 20800
+    FrenzyExit: 20200
+    RestlessEnterVolume: 314232200
+    RestlessExitVolume: 314229000
+    FrenzyEnterVolume: 314292600
+    FrenzyExitVolume: 314283000

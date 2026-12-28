@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Got Everybody Else Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Got Everybody Else
+  Description: The core is the sheep. She was told to go in the pen, and she said no, and she sat down. Well, he is a good dog. He was told to fill the pen, and he does not like to go home with nothing. So he has got the picnic. He has got the band, that was easy, they walk in a line. He has got a man who was up a ladder. He has got the vicar, and two people who were only asking the way. He goes round behind you very low, and he looks at you, and you find that you have got up. There are a hundred and twenty in there now, and they have all moved up a bit. Nobody has made a fuss. It is a relief, to be honest, to be told. He has gone back for the other sheep, and he has looked at her, and she has looked at him. And she has gone over to have a look at the picnic. There is nobody at it. There is a whole trifle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 435fee683185892a3591d2f12cfc88b3, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c1fef4264ee5b3cfadeb56428ae74afa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 021cadef1a851554d991f4e096f0eb60, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b505b950131bbfd5694aae1b5300fddc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 93ead191373fd078d16fdb2dd7f6f44f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12400
+    RestlessExit: 12200
+    FrenzyEnter: 25400
+    FrenzyExit: 24800
+    RestlessEnterVolume: 350154200
+    RestlessExitVolume: 350151000
+    FrenzyEnterVolume: 350208600
+    FrenzyExitVolume: 350199000

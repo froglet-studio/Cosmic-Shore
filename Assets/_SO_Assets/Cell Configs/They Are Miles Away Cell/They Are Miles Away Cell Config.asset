@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Miles Away Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Miles Away
+  Description: The core is the end of the telescope. The admiral has looked down it every morning, and he says that there is nothing to worry about, they are miles away, he can hardly see them. He has got it the wrong way round. They are alongside. They have been alongside since Tuesday. They put a plank across, and nobody said anything, so they came over. They have been very civil. They have mended the pump. One of them has borrowed a pen. There is a dance on Friday, on theirs, it is a bigger deck. The captain did go up to him about it, and he said, sir, and the admiral said, not now, and he gave him a go, and the captain had a look, and he said, oh yes, miles away, sir. It did seem kinder. They have all got to be quiet when he comes down for his tea.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 47551c9463cf5465018740cb01f08b7c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 348af441008fae57934845fb37fe9e12, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8ded924bacdc206091435e5c0e59e157, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e40bc1eed9148f40a92eab410ffeea98, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 17900
+    FrenzyExit: 17300
+    RestlessEnterVolume: 316740200
+    RestlessExitVolume: 316737000
+    FrenzyEnterVolume: 316803600
+    FrenzyExitVolume: 316794000

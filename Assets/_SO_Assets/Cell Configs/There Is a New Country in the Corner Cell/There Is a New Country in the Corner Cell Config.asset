@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is a New Country in the Corner Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is a New Country in the Corner
+  Description: The core is the sneeze. He has been on his back up here for four years. He has done the angels, and he has done the clouds for the angels, and there was one corner left, and he had the big brush full, and it was the dust. It went everywhere. He lay there and he looked at it. It has got a coast. It has got a sort of a long bit at the bottom with islands off it, and there is a bay. So he did not say anything, he only put in a very small boat. Then he put in a road. It has got a railway now, and eleven sheep, and a king, and they are having a bit of trouble with the people on the other side of the river. Nobody looks at the angels any more. They come in, and they lie down on the floor in rows with their hats on their chests, and they pick out where they would live. One of the angels has been looking down at it as well. She has asked him if there is anything by the sea.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e2de6b479e2e817b244293fd4170bd5b, type: 3}
+  Sky: {fileID: 2100000, guid: e13523de815331c012243dfaf0f3bb75, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5350542630ef5b89b39fe3a310148f1c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 363555a528e376546013f32554987b91, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11200
+    RestlessExit: 11000
+    FrenzyEnter: 24700
+    FrenzyExit: 24100
+    RestlessEnterVolume: 301039200
+    RestlessExitVolume: 301036000
+    FrenzyEnterVolume: 301099600
+    FrenzyExitVolume: 301090000

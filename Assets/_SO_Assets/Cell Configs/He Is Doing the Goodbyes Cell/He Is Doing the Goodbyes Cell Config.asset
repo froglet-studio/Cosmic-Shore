@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Doing the Goodbyes Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Doing the Goodbyes
+  Description: The core is the cactus. He has had a lovely time. He does not get asked to many of these. He played all of the games, and he had two goes of the jelly, and he went rather quiet when they lit the candles. There were ninety balloons to begin with. There is one, and it has been put up as high as it will go, and it is keeping very still. And now it is time to go home. And he is a hugger. He says that he can not help it, it is how he was brought up. He has got both of his arms out. He is going all round the room, so that nobody gets left out, and he always gives a little squeeze at the end. He has done eleven. They are the ones who are standing up. They all said that it was lovely to see him, in rather a high voice. The rest have got cushions up their jumpers. And the small boy whose birthday it was went straight up to him, with nothing on but his vest, and hugged him right round the middle. He did not feel a thing. He has asked if he can come tomorrow.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 309b428a34f51c34a28ce71786daab3a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e636b9a1818b5025e150fb64a9313dd1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d289ead73e5a35517115529a2805dc9e, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 082edf32389c691377c3f40e5c6ac84d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 78d9786748d754cec6bcab1c2783782a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11200
+    RestlessExit: 11000
+    FrenzyEnter: 23400
+    FrenzyExit: 22800
+    RestlessEnterVolume: 327313200
+    RestlessExitVolume: 327310000
+    FrenzyEnterVolume: 327377600
+    FrenzyExitVolume: 327368000

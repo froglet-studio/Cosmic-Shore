@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Would Not Swap It for the World Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Would Not Swap It for the World
+  Description: The core is the big round bit on the post. It holds up the roof. There are nine hundred seats in here, and you can see from every one of them but his. It is row G, number fourteen, and it is half price. He came with his aunt in the first place. He has had it every Saturday now for thirty one years. He has never seen anybody on the stage, he has seen an elbow. But he knows that post. There is a ring round it, and a crack, and then there is a very good leaf. He has seen it in a blue light, in the storm. In the last act they put a red one on it. He laughs in different places from everybody else. Last week they found that they had one going at the front, and the lady came along with a torch, and she whispered, would he like to have it. And he did not look round. He said, do you mind, it is just getting to the good bit.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26b758daf9fdeb37a08af735f9dc91af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fbb94814db82e6e77bbc4ea2847b81fc, type: 3}
+  Sky: {fileID: 2100000, guid: 9592d3e28c5bbdb9765ace7b49f2a5c7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 36c9966be3b3e971368ad47e30050b02, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 345dd294ad118e4397d6b37389f0f760, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11400
+    RestlessExit: 11200
+    FrenzyEnter: 23900
+    FrenzyExit: 23300
+    RestlessEnterVolume: 351682200
+    RestlessExitVolume: 351679000
+    FrenzyEnterVolume: 351743600
+    FrenzyExitVolume: 351734000

@@ -195,3 +195,22 @@ More of the same (2026-12-28, batches 826 to 833), and what each one taught:
 - **Check the plain noun as well as the story.** Three finished drawings (a dog with a tree, a heap of coats, a road that rocks) were doubles that the story search had let through.
 - **"TAKEN" beside a key means the key is in use**, not only the joke. Choose another key before drawing.
 - **Nothing may cross the way in**: a road or a ribbon that goes all round leaves a gap in front, or passes high or low there.
+
+## What the batches 937 to 1025 taught
+
+- **A flat front over the round core makes it into something else**: the front of a bus, a box with a picture on it, a sign, a gate between two towers. Put its plates at z 510 to 546. Further out, a start place takes the middle away.
+- **Let the building finish what the core begins.** The core is the main course and the cave is the restaurant with the tide in; the core is a cat and the whole floor is the record it sleeps on; the core is the hole of an ear trumpet and the bell of it fills the front.
+- **Leave the cave out of the round now and then.** Four square floors with no front, a frame right across the cave with a man on each side, a shaft from the floor to the top beside a rock: these stand out at once among a hundred rings of ledges.
+- **Two halves that differ** give the pilot a reason to fly round: a bedroom in front of a sign and a street behind it, a trumpet in front and the palace at the other end of the pipe.
+- **Four quarters that differ** do the same for a journey: a car park, a golf course, a village and a harbour, with one line of tracks through them all.
+- **A slope of cloth, sand or water** drawn from one height function, with lumps in it where somebody is, reads better than any flat floor.
+- **A thing that must be read from the way in stands flat to Z**, a clamp or a clock as much as a letter. Turned to the middle of the cave it is seen on edge.
+- **Things beside the core** at z 0 are hidden up to about 590 from the middle. Put them at z 170 to 390, and further out than they look.
+- **Leave a gap of 0.4 to 0.7 either side of the way in** in every ring of houses, seats, stands and rails. The first house belongs at 0.7 or so, or its roof fills the picture.
+- **When the check says that the teams differ**, change the back of the core and every other plate of the floor. The front keeps its colours.
+- **Read the whole story of the three nearest cells before drawing.** Two finished pictures were doubles of a story whose name gave nothing away. A good picture can often be kept with a new story: a song that would not leave a head became a note that was held so long that it had to have a hotel room.
+- **Nest one shape inside another and end each a little further back**: five tents, each front 170 units behind the last, make a tunnel that reads at once. The inner one must stop first, or it hides the rest.
+- **Something tilted across the whole cave** is worth more than another ring of floor: a pizza on a slope round its cheese covers a town, and the town is there to be found underneath.
+- **A pit with steps** works when the top ring is at the height of the way in or lower, with a gap of 0.6 in front. With the top ring above the way in, all that the pilot sees is its underside.
+- **Shelves, books and window panes crush each other quietly.** Work out the width of one bay (angle times radius) and draw everything in it 6 to 8 units narrower than that.
+- **A big figure beside the core** needs its arm measured as well as its feet: an elbow with a nest on it was inside the core, and the nest was simply missing.

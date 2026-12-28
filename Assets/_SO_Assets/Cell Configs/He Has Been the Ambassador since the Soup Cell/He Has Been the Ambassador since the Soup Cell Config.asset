@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Been the Ambassador since the Soup Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Been the Ambassador since the Soup
+  Description: The core is the flowers. Nobody can see over them. There was a little card at every place, with a name on it, and then somebody opened the big door, and all of the little cards went up in the air. And they came down again. And nobody wanted to make a fuss. So everybody is whoever it says. Mr. Price does the drains. He only came in to look at a sink. He has been the ambassador since the soup, and he stopped a war during the fish. He just said, well, how about you have it on a Tuesday. The ambassador is under the sink. He has got his sleeves rolled up, and he has sent word that it was a spoon. The bishop is a Miss Dora Wells, and she is dancing. There are two generals who have turned out to be married to each other, and it is going very well. There is only one gentleman who is sat by the card that he came with. He has asked about it. He has asked if there is going to be any more wind.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: deeb31c205de14f443b39515387ede69, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d78b68567262c4a611ad650dffd74770, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57904862ee81b64a55302f57728d785f, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8baa28add4d5a0270fb4ca4a3d6cf732, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 79ba5bb30016e942c1105d774367d9fa, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12400
+    RestlessExit: 12200
+    FrenzyEnter: 25900
+    FrenzyExit: 25300
+    RestlessEnterVolume: 347195200
+    RestlessExitVolume: 347192000
+    FrenzyEnterVolume: 347258600
+    FrenzyExitVolume: 347249000

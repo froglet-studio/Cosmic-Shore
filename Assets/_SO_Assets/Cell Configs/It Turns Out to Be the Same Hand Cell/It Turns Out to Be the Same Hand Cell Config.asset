@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Turns Out to Be the Same Hand Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Turns Out to Be the Same Hand
+  Description: The core is the hand. There was a conductor, and he was late, and his taxi stopped at the crossroads. So he got out, and he put his hand up. And everything stopped. He has never had a brass section do that. The policeman said that he had better go in and tell them that he was held up. And he went in, and there were ninety people looking at him. So he put his hand up. He let the violins go first, because they were small. Then he held the violins, and he waved the trombones across, and there was not one bump. They all got to the end at the same time, and that is new. And out in the road the conductor has got a lorry to come in very softly behind a milk float. A bus has been going round since two o'clock. Nobody has asked to get off. It is only for this afternoon, and they have both said that there is no hurry.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c63830ae9715dffa5f1dd7db5bfd490c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2a43d177ec1ddd572ab12f655c73bbd0, type: 3}
+  Sky: {fileID: 2100000, guid: f0d370629b44fc34e43c9b98b3d70a17, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c643bb1111c129fb37dc4eeea47c166f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1947104df0b523e399f86b41fdc3d4b6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 21300
+    FrenzyExit: 20700
+    RestlessEnterVolume: 321942200
+    RestlessExitVolume: 321939000
+    FrenzyEnterVolume: 321999600
+    FrenzyExitVolume: 321990000
