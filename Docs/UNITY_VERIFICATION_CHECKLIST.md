@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 OneIsEnough, HurriesItsOwnWaves, HoldsHands, WashesItself, LungsThenEverywhere, BuiltOfUs (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **OneIsEnough**: do the clusters read as splitting, and the small balls as flying on?
+2. **HurriesItsOwnWaves**: does the duck read as a duck from above?
+3. **HoldsHands**: do the dotted lines read as weaker than the balls that touch?
+4. **WashesItself**: does the ball read as water on a rough leaf?
+5. **LungsThenEverywhere**: do the lungs and the heart read, and do the arrows go round?
+6. **BuiltOfUs**: does the hanging bag read as ants, not as roots?
+
 ## 🔴 SaysItWithLight, TwoClawsToAWing, TwoSummersAYear, StayThere, NewGround, TwoWaysToBend (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

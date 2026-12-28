@@ -31501,6 +31501,90 @@ MonoBehaviour:
     - shelf: NewGroundFlora
       config: NewGround Flora Time
       id: 2d041f99ac15dbe482d068b3dbbab192
+  - Name: BuiltOfUs
+    configs:
+    - shelf: BuiltOfUsFlora
+      config: BuiltOfUs Flora Charge
+      id: 7fb4629d2997ae235f7da2d3843829df
+    - shelf: BuiltOfUsFlora
+      config: BuiltOfUs Flora Mass
+      id: c0de467dc588f99796ca60f450a20bb9
+    - shelf: BuiltOfUsFlora
+      config: BuiltOfUs Flora Space
+      id: 7ccefa7108066d672230d0224956364d
+    - shelf: BuiltOfUsFlora
+      config: BuiltOfUs Flora Time
+      id: cb0f1b2cf3bf26f97ac4db307f010850
+  - Name: LungsThenEverywhere
+    configs:
+    - shelf: LungsThenEverywhereFlora
+      config: LungsThenEverywhere Flora Charge
+      id: 80145c044fc386ba92b37b95a55c2fff
+    - shelf: LungsThenEverywhereFlora
+      config: LungsThenEverywhere Flora Mass
+      id: 7f119cfe75107c84df6b1290d6281476
+    - shelf: LungsThenEverywhereFlora
+      config: LungsThenEverywhere Flora Space
+      id: 66591b9df0bdc83a703dc094b56d55b5
+    - shelf: LungsThenEverywhereFlora
+      config: LungsThenEverywhere Flora Time
+      id: c80b21fee614f59d26c6dd117a068a69
+  - Name: OneIsEnough
+    configs:
+    - shelf: OneIsEnoughFlora
+      config: OneIsEnough Flora Charge
+      id: d2e0ae9a0b012cfeb5c8037ee1204701
+    - shelf: OneIsEnoughFlora
+      config: OneIsEnough Flora Mass
+      id: a2bc192c62a8d9fc2fd53aa4e50c47bc
+    - shelf: OneIsEnoughFlora
+      config: OneIsEnough Flora Space
+      id: 1670fc53497a49e7ec9629aad68ac2b6
+    - shelf: OneIsEnoughFlora
+      config: OneIsEnough Flora Time
+      id: b8828cf2477c7ef39dfa32159d78a4c8
+  - Name: HurriesItsOwnWaves
+    configs:
+    - shelf: HurriesItsOwnWavesFlora
+      config: HurriesItsOwnWaves Flora Charge
+      id: 996224b3b6d73f08403ee45eb7c4093a
+    - shelf: HurriesItsOwnWavesFlora
+      config: HurriesItsOwnWaves Flora Mass
+      id: fac3846afd005e957414a5c6d7754df2
+    - shelf: HurriesItsOwnWavesFlora
+      config: HurriesItsOwnWaves Flora Space
+      id: b35a5087cc6e2d5c66930486a1f68d09
+    - shelf: HurriesItsOwnWavesFlora
+      config: HurriesItsOwnWaves Flora Time
+      id: 7111df067965149c9ca50f027111e8db
+  - Name: WashesItself
+    configs:
+    - shelf: WashesItselfFlora
+      config: WashesItself Flora Charge
+      id: 4bde99891f6daa6b48e2242001625d13
+    - shelf: WashesItselfFlora
+      config: WashesItself Flora Mass
+      id: 5e10295ce7fb4eb12da2ed218bc7053e
+    - shelf: WashesItselfFlora
+      config: WashesItself Flora Space
+      id: b801b569f678114ee2cca923d4c74207
+    - shelf: WashesItselfFlora
+      config: WashesItself Flora Time
+      id: 9527a3fc399e6c071d855d2c1e3cde0f
+  - Name: HoldsHands
+    configs:
+    - shelf: HoldsHandsFlora
+      config: HoldsHands Flora Charge
+      id: 42117b5b869a1906cd3ef295996b8f2a
+    - shelf: HoldsHandsFlora
+      config: HoldsHands Flora Mass
+      id: 9a08866fef31bbd118b6ba473f5c2753
+    - shelf: HoldsHandsFlora
+      config: HoldsHands Flora Space
+      id: b36042b2ffcf16c1f21e1f6a4c64c97d
+    - shelf: HoldsHandsFlora
+      config: HoldsHands Flora Time
+      id: c2aafbc4226928e424e869f824a01353
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -36060,6 +36144,18 @@ MonoBehaviour:
     Description: "One goes anywhere, one goes back and forth, and walking takes both. Each element is its own plant."
   - Species: NewGround
     Description: "As fast as a fingernail grows, and it has moved the continents. Each element is its own plant."
+  - Species: BuiltOfUs
+    Description: "Walls, roof and stairs, and all of it gets up in the morning. Each element is its own plant."
+  - Species: LungsThenEverywhere
+    Description: "Once round takes about a minute. Each element is its own plant."
+  - Species: OneIsEnough
+    Description: "One, then three, then nine, then there is no more counting. Each element is its own plant."
+  - Species: HurriesItsOwnWaves
+    Description: "The same reason a train sings lower once it has passed. Each element is its own plant."
+  - Species: WashesItself
+    Description: "Too rough to get wet, so it is always clean. Each element is its own plant."
+  - Species: HoldsHands
+    Description: "Every drop there is holds together by this. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
