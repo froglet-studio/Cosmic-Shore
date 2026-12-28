@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Is Only Hanging On by a Bit, It Is Fragile, It Says, Mind the Camels, Turn It Down a Bit, That Was In, No, No, We're Just Off (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is Only Hanging On by a Bit, It Is Fragile, It Says, Mind the Camels, Turn It Down a Bit, That Was In, No, No, We're Just Off". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is Only Hanging On by a Bit**: Along the string, but don't pull it
+2. **It Is Fragile, It Says**: There's a queue, start at the back like everybody else
+3. **Mind the Camels**: In between the mat and the desert, quick, it's coming down
+4. **Turn It Down a Bit**: Round the pan and under the handle, mind, it's hot
+5. **That Was In**: Over the net, and don't touch it, they'll have to play it again
+6. **No, No, We're Just Off**: Down the road with everybody else, no need to run
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Night Night, Sunshine, It Says It Is Nice to Sit in Something, No, Honestly, I'm Fine, Not That Way, the Other Way, It Is Casting On, It Said Cool Wash (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Night Night, Sunshine, It Says It Is Nice to Sit in Something, No, Honestly, I'm Fine, Not That Way, the Other Way, It Is Casting On, It Said Cool Wash". Never run in Unity. Toy Box, Cell Selector.

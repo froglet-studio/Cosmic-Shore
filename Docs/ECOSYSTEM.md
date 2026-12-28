@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Is Only Hanging On by a Bit, It Is Fragile, It Says, Mind the Camels, Turn It Down a Bit, That Was In, No, No, We're Just Off** (2026-12-25), six cells:
+
+- **It Is Only Hanging On by a Bit**: The glacier has got a wobbly bit at the front and it has been wobbling it with its tongue since breakfast. All the seals have come to watch. Somebody has offered to tie it to a ship.
+- **It Is Fragile, It Says**: A storm has got a parcel to send and it is very big and it is ticking. It has written fragile on it. It has been to the front once and it had not filled in the form.
+- **Mind the Camels**: The desert has had a go on a trampoline and it is all up in the air, every bit of it, and the camels. It says that it can see the sea from up here.
+- **Turn It Down a Bit**: Somebody has put the evening on and gone out. It has come up to the top and it is going over the side, all orange, and down the front of the hill. It was only meant to simmer.
+- **That Was In**: Two hills are playing tennis over a river, and they are using the moon. It has been on the line. The church is the umpire and it cannot turn its head, so it has asked everybody who they think.
+- **No, No, We're Just Off**: The village has had a word with the volcano and it was very nice about it. They have all got their bags packed. The volcano is waving, and it does not know why everybody goes on holiday the same day.
+
 **Night Night, Sunshine, It Says It Is Nice to Sit in Something, No, Honestly, I'm Fine, Not That Way, the Other Way, It Is Casting On, It Said Cool Wash** (2026-12-25), six cells:
 
 - **Night Night, Sunshine**: At night somebody has to put the cloth over the sun or it will not stop talking. It is a big cloth and it takes four of them. It has said night night twice and it wants to know who is there.
