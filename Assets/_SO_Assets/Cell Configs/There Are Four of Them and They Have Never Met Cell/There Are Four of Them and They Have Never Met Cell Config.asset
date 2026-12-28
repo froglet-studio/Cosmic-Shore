@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Are Four of Them and They Have Never Met Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Are Four of Them and They Have Never Met
+  Description: It comes in a box, with a pot, and it is an onion. And you do what it says. And it sits there. And you say, that is dead. And then there is a sort of a tongue comes out, and by the weekend it wants a bigger window. It goes up like a drainpipe. And at the top there is a fat bud, and it goes pop, and there are four of them. And they are enormous. They are red, they have got a stripe, you can hear them. And one of them has got the garden. And one of them has got the fridge. And one of them has got the back of a chair and has made the best of it. And one has got a wall, a foot away, with a bit of paint off it that looks like a man in a hat. And they have never met. They are joined on at the back. And they have each of them been told that there is something behind them. And the one with the garden says, there is a robin. And there is a silence. And the one with the wall says, there is a man here in a hat. And they all think about that. And somebody comes and gives the pot a quarter of a turn. And oh. Fly in at the front of one, past the stripes, down to where it is green, and out, and round to the next one, and tell it what you saw, and do that all day.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 304bbc0cccad85b693cb091282100be5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8f3d37c91db92df10e41ffe68b25d1dd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d0c5a09214ca5240d49c0c0df2be2079, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 16108200
+    RestlessExitVolume: 16105000
+    FrenzyEnterVolume: 16156600
+    FrenzyExitVolume: 16147000

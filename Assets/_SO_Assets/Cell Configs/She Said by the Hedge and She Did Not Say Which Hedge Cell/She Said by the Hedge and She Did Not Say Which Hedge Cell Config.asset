@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Said by the Hedge and She Did Not Say Which Hedge Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Said by the Hedge and She Did Not Say Which Hedge
+  Description: He has got his good hat on. He has been there since half past six. She said, I will see you by the hedge, she was going by on a cart and she shouted it. And he went red, and he ran home, and he had a wash. And he had some garlic, he has it with everything. And he got there. And it is a very long hedge. It goes to the sea. And he thought about walking up and down, but then she might come when he was at the other end. So he has leaned on it. He has tried leaning on it with his left arm and he has tried it with his right, he is trying to look as if he just happened to be there. And it has grown round him a bit. There is a wren in it. And everybody that goes by says, hello Jack. They say, there is Jack, by the hedge. And about four miles down, there is a Jill. She has got a new ribbon. She is looking at her feet. Fly along the hedge the whole way round, over the white flowers, and tell him to try the other end.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 52666acbbdf7b4e0b885ec537cd3f47d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 34c8c11dbf6b31231fef67c7e2fab676, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e8009758e1b374dd3cd135e6cec72ce2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 13655200
+    RestlessExitVolume: 13652000
+    FrenzyEnterVolume: 13702600
+    FrenzyExitVolume: 13693000

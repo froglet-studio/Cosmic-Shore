@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Who Would Put a Fringe on a Thing That Lives in a Bog Cell Config
+  m_EditorClassIdentifier:
+  CellName: Who Would Put a Fringe on a Thing That Lives in a Bog
+  Description: It is mud. It is mud all the way, there is nothing there for a mile but mud, and a post. And nobody goes. There was a cow went, but nobody goes there on purpose. And you have got your boots on, and you are holding on to the post. And there it is. And it is all dressed up. It has got lace on. It is not just at the edges, either, it has got it all over, inside, every one of the petals has got a fringe, somebody has been and done that by hand. It is like finding a chandelier in a shed. And you say, who is it for. And it says, I beg your pardon. And you say, there is nobody here. And it looks round. And there is the mud, and there is the post, and there is a duck with its head under. And it says, well, there is me. And you do not know what to say to that. You go home. You have your tea. And you put your good shoes on. Fly up the stars, from the bottom one, round and round, and in at the last, and mind the fringe.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0842c4fc5e553b7af4140d8f5806e238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7ff0640a6150a916549e92729cc2ad96, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8e378bb5a61b504c7835c6adbee8173e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1494de08b6fcd7f8db14bde041ff55ab, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 7700
+    FrenzyExit: 7100
+    RestlessEnterVolume: 14478200
+    RestlessExitVolume: 14475000
+    FrenzyEnterVolume: 14525600
+    FrenzyExitVolume: 14516000
