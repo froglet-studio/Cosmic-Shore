@@ -27931,6 +27931,90 @@ MonoBehaviour:
     - shelf: ShutsTheDoorFlora
       config: ShutsTheDoor Flora Time
       id: 6f721c402032292061e5c509ed6e1e85
+  - Name: LetsItselfOut
+    configs:
+    - shelf: LetsItselfOutFlora
+      config: LetsItselfOut Flora Charge
+      id: 94edcbaca33e8d9472e849f8cdf78fb5
+    - shelf: LetsItselfOutFlora
+      config: LetsItselfOut Flora Mass
+      id: 4912a77fb1a14a2fd9d0390c6db66265
+    - shelf: LetsItselfOutFlora
+      config: LetsItselfOut Flora Space
+      id: 9088ce81e6ec0488fcd8fa4a1c856b34
+    - shelf: LetsItselfOutFlora
+      config: LetsItselfOut Flora Time
+      id: 583c23bdc8fbe51a07ed59e2a2321e07
+  - Name: SeventeenYearsDown
+    configs:
+    - shelf: SeventeenYearsDownFlora
+      config: SeventeenYearsDown Flora Charge
+      id: df3da8b903d68413e284a14cd5d1e577
+    - shelf: SeventeenYearsDownFlora
+      config: SeventeenYearsDown Flora Mass
+      id: 9b4edef3e1f0a5fb20113c90ba96c476
+    - shelf: SeventeenYearsDownFlora
+      config: SeventeenYearsDown Flora Space
+      id: 8bc6bc2accede75f817a68723f5b2d57
+    - shelf: SeventeenYearsDownFlora
+      config: SeventeenYearsDown Flora Time
+      id: 53d3764318965475dd9a239123457d70
+  - Name: ThrowsItsInsides
+    configs:
+    - shelf: ThrowsItsInsidesFlora
+      config: ThrowsItsInsides Flora Charge
+      id: 574832110fe2feae064d43bf5c18ee06
+    - shelf: ThrowsItsInsidesFlora
+      config: ThrowsItsInsides Flora Mass
+      id: a3ae903bcd889a08e14e8ffcb444b3bb
+    - shelf: ThrowsItsInsidesFlora
+      config: ThrowsItsInsides Flora Space
+      id: cb4cb12d2bd387f4d28337a805ac1038
+    - shelf: ThrowsItsInsidesFlora
+      config: ThrowsItsInsides Flora Time
+      id: eef9a81a245ef56835affe3710a4d00e
+  - Name: GoneWithTheWind
+    configs:
+    - shelf: GoneWithTheWindFlora
+      config: GoneWithTheWind Flora Charge
+      id: bafd03fe14c944e6f3391664e8952999
+    - shelf: GoneWithTheWindFlora
+      config: GoneWithTheWind Flora Mass
+      id: 2b196dbf6bbe909ec19b8da4ef5f6b7f
+    - shelf: GoneWithTheWindFlora
+      config: GoneWithTheWind Flora Space
+      id: 4e070c700bd1f0006497f8b63b14d6c3
+    - shelf: GoneWithTheWindFlora
+      config: GoneWithTheWind Flora Time
+      id: c5cd800fa42d158c51b1c992f63aba70
+  - Name: PaidByTheDrop
+    configs:
+    - shelf: PaidByTheDropFlora
+      config: PaidByTheDrop Flora Charge
+      id: 98f1fcc872b42ce37f2626d45b59f602
+    - shelf: PaidByTheDropFlora
+      config: PaidByTheDrop Flora Mass
+      id: 1cbc0466c767389a852056083759db01
+    - shelf: PaidByTheDropFlora
+      config: PaidByTheDrop Flora Space
+      id: 3caf8643305710fbf6e19cfb053d0605
+    - shelf: PaidByTheDropFlora
+      config: PaidByTheDrop Flora Time
+      id: f864c51a6288a03d7edae734d61e7118
+  - Name: OneGoodSwing
+    configs:
+    - shelf: OneGoodSwingFlora
+      config: OneGoodSwing Flora Charge
+      id: e72a0070d18c7da08b77da5e08144bbc
+    - shelf: OneGoodSwingFlora
+      config: OneGoodSwing Flora Mass
+      id: a48098779e75739edf3e7e3d04d74062
+    - shelf: OneGoodSwingFlora
+      config: OneGoodSwing Flora Space
+      id: 288cbca1f0f49695f609fac3c091fc5c
+    - shelf: OneGoodSwingFlora
+      config: OneGoodSwing Flora Time
+      id: d1c8746070e0088ec84846d554ed5b57
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -31980,6 +32064,18 @@ MonoBehaviour:
     Description: "The cold ones are let in. Each element is its own plant."
   - Species: ShutsTheDoor
     Description: "It was let go, kindly and on time. Each element is its own plant."
+  - Species: LetsItselfOut
+    Description: "Nobody helped, and nobody should. Each element is its own plant."
+  - Species: SeventeenYearsDown
+    Description: "It counted every winter, in the dark. Each element is its own plant."
+  - Species: ThrowsItsInsides
+    Description: "It will grow another set by spring. Each element is its own plant."
+  - Species: GoneWithTheWind
+    Description: "She does not steer, and she has crossed oceans. Each element is its own plant."
+  - Species: PaidByTheDrop
+    Description: "A herd, a herder, and milk. Each element is its own plant."
+  - Species: OneGoodSwing
+    Description: "The invitation is in handwriting he knows. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

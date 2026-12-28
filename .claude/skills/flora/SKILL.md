@@ -1195,6 +1195,10 @@ Each of these was wrong in the first picture and right after the change named.
 * **Snow has six arms** drawn as six short pieces round an empty middle; three crossed bars are one lump.
 * **Two things hanging side by side under a body are its legs.** Tadpoles under a frog made a walking person; frog at one end, eggs at the other, and it was sure 5.
 * **A shell or a fish in strips across its length** is solid, and its pattern is the strips cut short or left out.
+* **Upright strips with staggered ends are a cracked egg.** No crack has to be drawn; the broken edge is where the strips stop.
+* **Few and large beats a whole tree.** A cicada on a full tree was a speck; on the foot of a trunk that leaves the frame it was named at once.
+* **A thin slab of ground with roots under it is a table.** Break it where things pass through, and put a round room below.
+* **All the feet of a thing on tiptoe meet at one point.** Spread out, the same legs were a net held between them.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
