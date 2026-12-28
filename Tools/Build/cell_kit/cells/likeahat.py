@@ -192,7 +192,7 @@ SHOTS = {
     "river": eye([-560, -500, 900], [100, -560, 200], 108),
     "ducks": eye([660, -660, -640], [-60, -420, 200], 112),
 }
-PARTS = {"nucleus": "Ark", "membrane": "Bulrushes", "cytoplasm": ("Allfools", "even"), "sky": "Notwhereitwasput"}
+PARTS = {"nucleus": "Ark", "membrane": "Thisisyourcard", "cytoplasm": ("Allfools", "even"), "sky": "Notwhereitwasput"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

@@ -16,7 +16,7 @@ KEY = "betta"
 SEED = 257
 NAME = "The Rival"
 DESCRIPTION = "A fighting fish has met its own reflection. Weave along the folds of the great fins, burst through the ripples where the glass is, and come out on the other side, where everything is the same and the other way round."
-PARTS = {"nucleus": "Afteryou", "membrane": "Alwaysabigger", "cytoplasm": ("Reef", "layers"), "sky": "Rightout"}
+PARTS = {"nucleus": "Afteryou", "membrane": "Fishofthedayagain", "cytoplasm": ("Reef", "layers"), "sky": "Rightout"}
 ORIGIN = {
     "maker": "a living fighting fish, and still water that shows it itself",
     "today": "a creature sees prey, danger and its own kind, and never itself",

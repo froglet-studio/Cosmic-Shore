@@ -17,7 +17,7 @@ SEED = 1481
 NAME = "It Does Not Want to Get Its Feet Wet"
 DESCRIPTION = "It lives in the sea. It's a seal. It's been in there since Tuesday and it's come out for a lie down, and it's got the good rock, and now the water's coming up round the edge of it. So it lifts up its feet. Then a bit more comes, and it lifts up its head. It's like a banana. It'd be the easiest thing in the world to get in, it's got to in a minute, it's what it's for. It's dry on top and it's warm and it likes it. The one on the next rock's had to go and it shouted. It'll hold that till it shakes. Every now and then a wave gets it right in the middle and it looks at you as if you'd done that. There's about ten minutes left in this rock."
 SUBJECT = "A grey seal on a rock in the banana pose with head and tail flippers up out of the tide."
-PARTS = {"nucleus": "Walrus", "membrane": "Breach", "cytoplasm": ("Tropics", "even"), "sky": "Everybodysball"}
+PARTS = {"nucleus": "Walrus", "membrane": "Fishofthedayagain", "cytoplasm": ("Tropics", "even"), "sky": "Everybodysball"}
 ORIGIN = {
     "maker": "living seals, and a tide to come in under them",
     "today": "somebody who's not getting up",

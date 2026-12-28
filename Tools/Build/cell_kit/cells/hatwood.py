@@ -218,7 +218,7 @@ SHOTS = {
     "above": {"pos": P(420, 980, 420).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(640, -300, 840).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Tophat", "membrane": "Bighat", "cytoplasm": ("Button", "even"), "sky": "Notwhereitwasput"}
+PARTS = {"nucleus": "Tophat", "membrane": "Thisisyourcard", "cytoplasm": ("Button", "even"), "sky": "Notwhereitwasput"}
 FLORA = [
     {"species": "Rose", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "Allium", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

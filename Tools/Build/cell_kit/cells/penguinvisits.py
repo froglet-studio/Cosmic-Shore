@@ -17,7 +17,7 @@ SEED = 1593
 NAME = "He Is Back, Put the Sardines Out"
 DESCRIPTION = "He found it on the rocks behind his house. It was all over oil, it couldn't stand up. He's a retired bricklayer. He got it clean, it took him a week, and he gave it sardines, and when it was better he rowed it out to the island and put it in the sea. And he rowed home, and it was on the beach. It'd beaten him. So it stopped with him for eleven months, and then it got its new coat and it went. People said, well, that's that. And in June he's sat outside and somebody comes up the beach. It walked straight up to him. It made a noise like a donkey. It's done it every year, it comes in June and it goes in February, and nobody knows where, it might be Argentina. Nobody else can touch it, it has their finger. He's allowed. He's allowed to pick it up. It lies on his lap and he gives it a shower. His wife says it's always been the same, she's only got to turn her back and there's two of them out there not saying anything."
 SUBJECT = "Dindim the Magellanic penguin who comes back every year to visit the old man in Brazil who cleaned oil off him."
-PARTS = {"nucleus": "Penguinmarch", "membrane": "Cilia", "cytoplasm": ("Onthestoop", "even"), "sky": "Billfull"}
+PARTS = {"nucleus": "Penguinmarch", "membrane": "Fishofthedayagain", "cytoplasm": ("Onthestoop", "even"), "sky": "Billfull"}
 ORIGIN = {
     "maker": "a living penguin, and a man called Joao",
     "today": "somebody he rowed home",

@@ -976,6 +976,16 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Cleanover | the cow going over the moon, and the dish and the spoon on their way | still | the moon, cows, fields, nursery things |
 | Matsatthebottom | a helter-skelter, and the pile at the bottom | still | spirals, towers, coils, the seaside |
 | Throughtheeye | a camel half way through the eye of a needle | still | needles, thread, deserts, narrow places |
+| Onlyashower | a watering can tipped over a town, with cats and dogs in the rain | still | rain, gardens, water, umbrellas |
+| Thisisyourcard | a rabbit pulling a magician out of a hat | still | rabbits, hats, cards, tricks |
+| Mindthepiano | a kangaroo moving house, with the sofa and the lamp in her pocket | still | pouches, houses, things that carry |
+| Middleoftheroad | a guitar with a road up its neck and a crowd at its foot | still | strings, music, roads |
+| Ithasbeenfed | a plant with teeth, a boot, and the gardener's hat | still | jaws, traps, pots, flies |
+| Fishofthedayagain | a penguin waiting at table, with fish for everybody | still | ice, fish, seals, cold water |
+| Justthefringe | a lion at the hairdresser with his mane in rollers | still | manes, hair, curls, combs |
+| Stilldrawingit | a pencil drawing the rest of itself, as far as the feet | still | lines, wood, things that bend |
+| Itisforyou | a giraffe in a telephone box, and the queue for it | still | long necks, calls, tall things, spots |
+| Elevenofthem | a man asleep under eleven hats, with monkeys in the rest | still | monkeys, sleep, stacks, trees |
 | Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
 | Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
 | Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |

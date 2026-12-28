@@ -220,7 +220,7 @@ SHOTS = {
     "dog": eye([-60, 100, -900], [-800, 40, 160], 92),
     "over": eye([-60, -330, -1000], [120, 640, 260], 100),
 }
-PARTS = {"nucleus": "Whoiswalkingwho", "membrane": "Moons", "cytoplasm": ("Warren", "even"), "sky": "Longears"}
+PARTS = {"nucleus": "Whoiswalkingwho", "membrane": "Thisisyourcard", "cytoplasm": ("Warren", "even"), "sky": "Longears"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},
     {"species": "Ocotillo", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},
