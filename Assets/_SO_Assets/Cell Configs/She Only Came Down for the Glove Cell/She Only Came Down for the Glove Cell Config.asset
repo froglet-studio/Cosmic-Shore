@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Only Came Down for the Glove Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Only Came Down for the Glove
+  Description: The core is a beach ball. There is a hole in Long Field, just by the stile, you would not know that it was there. And anything that you put down in the grass has gone by tea time. They all say it. And there is a mole down there called Mr. Orlando Fisk, and he hears it land, and he goes and picks it up, and he gives it a wipe, and he puts it on the shelf. He has got the gloves with the gloves. He has got two hundred keys. It is all in there with a label on. It says what it is, and it says what the weather was like. He has never had anybody come down for one. He keeps the book ready, for them to sign. And on the Sunday there was a ladder, and there was a pair of boots, and there was a lady in the boots. She is called Miss Corrie, and she is seventy one. She said, I am so sorry, I have dropped a glove. He said, left or right. She said, left. He said, wool? And he had it for her in under a minute. He was so proud that he had to have a sit down. And she signed the book. And he looked at the name, and he looked at it again, and he got the steps out. He went right up to the top shelf, at the back. He said, I think that this may be yours as well. It said on the label, ball. It said, sunny, bit of a wind, somebody was crying. She had to let some of the air out to get it up the ladder.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c1fef4264ee5b3cfadeb56428ae74afa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c8f520ccd0fd640b7a722b154238d102, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c9757503a9e1db978b5f7f8abdd9db65, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4c384c017f7e031c1d671921b1d1e2f8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 135550200
+    RestlessExitVolume: 135547000
+    FrenzyEnterVolume: 135605600
+    FrenzyExitVolume: 135596000

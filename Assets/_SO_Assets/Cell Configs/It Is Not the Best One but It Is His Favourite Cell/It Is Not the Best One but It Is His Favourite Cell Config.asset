@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not the Best One but It Is His Favourite Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not the Best One but It Is His Favourite
+  Description: The core is the famous one. There is a cave in the Low Fells, and it is all jewels, it is right up the walls and over the top. And nobody is let dig them out, because they are too nice. So they have a dwarf to dust them. He is called Tam Larkin, and his dad did it, and it takes eleven years to get round, and then he does it again. He has a cloth for the red ones and a cloth for the rest. And people come from all over the world, and what they come for is the big one, with the stripes. There is no other like it. There was a professor who cried. They have got it down in a book for nine million, and it has got a rope round it. And Tam does not say anything. He was seven. It was his first day with his dad, and he had a sweet, it was a humbug, and he had taken it out to talk. And he put it down for one minute. He could not get it off. So he polished it. He was sixty years polishing it, he did not know what else to do, and it did come up lovely. And it was last Friday, and his granddaughter came up to see him at work. She is four. She looked at all of them. She looked at the rubies, and she looked at the big one for a good long time. And she got under the rope. He said, Nell. She had stuck to it by the tongue.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cf5ee72445ad4091ffdc02172b7363c7, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 722ebe48713ff6984b4eed410c99d4b7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 593da72575697ac4d1d9d0d2f384050f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 20700
+    FrenzyExit: 20100
+    RestlessEnterVolume: 165575200
+    RestlessExitVolume: 165572000
+    FrenzyEnterVolume: 165634600
+    FrenzyExitVolume: 165625000

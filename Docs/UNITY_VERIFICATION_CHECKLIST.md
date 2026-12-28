@@ -65,6 +65,61 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Fifty more caves, from It Is the Last Place They Would Look to That Is Uncle Mossop, and That Is a Rock (2026-12-28)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **It Is the Last Place They Would Look**: is the core plainly a round squeak?
+2. **She Had Crossed the Road for Thirty Years**: is the core plainly a round ink pad?
+3. **There Is Not One Orange in It**: is the core plainly a round clementine who is pretending?
+4. **There Is a Bit It Always Misses**: is the core plainly a round rain drop?
+5. **He Knocks on the Ceiling in Time**: is the core plainly a round tune that was shut in a box?
+6. **She Is Only Warm**: is the core plainly a round pin that a fan turns on?
+7. **You Cannot Throw Just One Away**: is the core plainly a round stone in an ear ring?
+8. **There Is Somebody Knocking on the Roof**: is the core plainly a round bead with a hole in it?
+9. **It Was Only the One Goal**: is the core plainly a wooden wheel with teeth?
+10. **He Said That He Was Going to Unpack**: is the core plainly a coconut?
+11. **It Is Seven Minutes Fast and She Knows**: is the core plainly a cut jewel in a watch?
+12. **He Had Only Meant Lunch**: is the core plainly the lamp in a signal light?
+13. **She Does the Bits He Says When They Have Gone**: is the core plainly a round stone like a pudding?
+14. **Nobody Is to Move or It Goes Off**: is the core plainly a television with a girl singing on it?
+15. **Can We Have One with a Window**: is the core plainly a window with the sea in it?
+16. **She Only Came Down for the Glove**: is the core plainly a beach ball?
+17. **She Finds It Quiet Down There**: is the core plainly a round stone with a number in chalk on it?
+18. **Nobody Has Ever Come to Steal Anything**: is the core plainly a gold piece with a one on it?
+19. **One Strip of It Is Upside Down**: is the core plainly a rose on the wall paper?
+20. **She Said That She Had Never Seen Him Get Wet**: is the core plainly a swimming badge for ten metres?
+21. **Just a Tidy Up, He Said, and Mind the Ears**: is the core plainly a great big ball of cut hair?
+22. **Is That All That It Was**: is the core plainly the stone that was in a giant's boot?
+23. **It Is Only When He Is on His Back**: is the core plainly somebody very large who is asleep?
+24. **Oh, Look, a Castle**: is the core plainly a gold fish as big as a church?
+25. **They Were Asked to Practise Somewhere Else**: is the core plainly the big drum of a village band?
+26. **Everybody Was to Bring One Candle**: is the core plainly the biggest crystal of all with a flame in it?
+27. **It Is the Same Hand Every Fifty Years**: is the core plainly a very old tortoise?
+28. **He Is Playing the Back of the Cave**: is the core plainly a star made out of card?
+29. **He Had Always Played Both Sides**: is the core plainly a hermit who plays chess with somebody he has never met?
+30. **He Has Only Come to Feed the Cat**: is the core plainly a very large cat that is nobody's?
+31. **It Has to Go Back Up Before Lunch**: is the core plainly a round stone that rolls after people?
+32. **You Have to Go Out through the Shop**: is the core plainly a very large badge with a hand on it?
+33. **He Has Just Gone to Get a Part**: is the core plainly a hob that has never been connected?
+34. **It Is Not the Best One but It Is His Favourite**: is the core plainly a striped sweet that everybody thinks is a jewel?
+35. **It Is All Beige, It Is Very Restful**: is the core plainly a lamp shade with no lamp in it?
+36. **Everybody Says That It Must Be the Oven**: is the core plainly a very large pie?
+37. **After You, No, I Insist, After You**: is the core plainly a stone that is in the way?
+38. **It Is a Very Good Dark, It Will Not Fade**: is the core plainly a roll of dark?
+39. **It Was Always Said That He Had a Wonderful Line**: is the core plainly a bison that somebody drew round?
+40. **Somebody Ought to See to That Sign**: is the core plainly a Christmas pudding?
+41. **She Started at the Gate and She Has Not Looked Up**: is the core plainly a round lump of salt that is being licked?
+42. **It Will Not Need to Be a Very Big One**: is the core plainly a letter?
+43. **He Is Only Here until Thursday**: is the core plainly the shadow of a very small monster?
+44. **He Put It Back and He Said That He Was Sorry**: is the core plainly the toadstool from number nine?
+45. **He Put That Sign Up Himself**: is the core plainly a bump on the head?
+46. **They Have Both Had the Letter**: is the core plainly a rock that is half in one country and half in another?
+47. **She Rang for Tea in 1911**: is the core plainly a bell on a spring?
+48. **Is It Paying In or Taking Out**: is the core plainly the door of a safe?
+49. **You May Turn Over Your Papers Now**: is the core plainly an ink blot?
+50. **That Is Uncle Mossop, and That Is a Rock**: is the core plainly a boulder that may be somebody?
+
 ### 🔴 Fifty more caves, from Would Room Eleven Please Keep Still to Check Out Is at Seven (2026-12-27)
 
 Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and

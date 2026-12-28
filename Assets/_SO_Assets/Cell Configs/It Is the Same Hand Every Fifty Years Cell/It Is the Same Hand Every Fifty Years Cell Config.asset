@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is the Same Hand Every Fifty Years Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is the Same Hand Every Fifty Years
+  Description: The core is him. You are not meant to write on it, but they have, there is not a bit of that wall without a name on. And there is a lady who looks after it, she is called Iris, she is a Miss Pomfret, and she has written them all down in a book. It has taken her most of her life. And there was one that she kept coming to. It said, A. Fenn, 1704. And round the corner it said, A. Fenn, 1754. And there was an 1804. It was the same hand. It had got the same funny F. It was on the ninth of June, every time, and there was one for every fifty years. She thought, well, that cannot be. And she counted it up, and it was this year. It was a week on Thursday. So she took a chair, and a flask. She sat there all day. And at ten to five there was a sort of a scraping, and she got up, and there was nobody there. And she looked down. It was a tortoise. He had got a nail in his mouth. He said, afternoon. It is his walk. He goes round the hill. He had stopped to look at some flowers in about 1870. He did his name, and he did it very neat, and she gave him the lettuce out of her sandwich. He said, same time again? And she said that she did not think that she would be here. He looked at her for a good long while. And then he turned round, and he did another one, underneath. He did not hurry it. It was dark when he had done. It says, and Iris.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3118f8282d8ccaea87a3c648bec92b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c1d62647309a68f5a3c352db4a68a12, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dd3012fc517c451512d69d8c0a881fc3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 86d095aad1debaeb529ddfc5f67e9724, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 20900
+    FrenzyExit: 20300
+    RestlessEnterVolume: 148820200
+    RestlessExitVolume: 148817000
+    FrenzyEnterVolume: 148872600
+    FrenzyExitVolume: 148863000

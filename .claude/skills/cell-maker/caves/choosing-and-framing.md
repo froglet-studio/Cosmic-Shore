@@ -344,3 +344,12 @@ After three or four animal faces in a row, change the use of the core: a water t
 - **A round roof is easier along the way the cloth runs.** Count the rows up the curve, not by height, and there are no steps and no gaps at the top.
 - **Petals and letters:** petals want to be nearly as wide as the gap between them, in rows of two colours. A word can be nineteen squares wide, no more.
 - **Read the whole story of every cell in the same place, not only its name.** A stapler, a salon hair dryer, a globe, a snooker pocket, a wind sock and a duck were all given up because one was there. The search score of the worst of them was 0.21.
+
+## Fifty more caves (2026-12-28, batches 707 to 731)
+
+- **A real cave with one human joke in it is the best subject so far.** Take somebody who has a job or a habit (a man who feeds the cat, a troll with a new kitchen, a queue that is too polite), and put it in a cave. Rock closes in all round the core, also near the way in; the resident stands at the front left with their back to you; one thing that explains the joke stands at the front right, and one small thing between them.
+- **Fill the walls with one kind of thing that belongs to the joke, repeated more than a hundred times:** portraits in gold frames, pigeon holes of letters, pies with steam, bunks, deposit boxes, the ends of rolls, scallops that a cow has licked. That is what makes the cave intricate; a plain rock wall with a few extras looks empty.
+- **A picture on the core is drawn in filled squares, about seventeen across, over the middle half of the ball.** Wider and it runs off the sides, scattered strokes cannot be read, and anything above y 0.45 is cut off from the way in.
+- **A word on a board is four or five letters, on a board of another team's colour.** DUCK and BEIGE can be read. Three lines of small letters cannot. The viewer sees +x on the left, so letters run from +x to -x.
+- **If the three teams come out uneven, recolour a few tiles of the floor and roof, never the subject.** `cell.py write` refuses an uneven cell and writes nothing.
+- **Read a finished cell against the others once more before it is written.** Painted animals that get down at night were given up at that point, because a cave had them already; the search of the idea alone had let it through.
