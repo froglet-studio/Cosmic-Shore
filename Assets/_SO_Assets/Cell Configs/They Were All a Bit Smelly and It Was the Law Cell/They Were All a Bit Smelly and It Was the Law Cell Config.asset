@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were All a Bit Smelly and It Was the Law Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were All a Bit Smelly and It Was the Law
+  Description: There was a tax, and it was on the soap. And so soap was ever so dear, and one bit was the same as your dinner. And the soap man was not allowed to make it at night, because he might not say. And so every evening a man came with a hat and a very big key, and he put a lid on the soap pan, and he locked it. And in the morning he came back and he undid it. And there was a boy and he had a neck, and you could have grown a cabbage on it. And there was a posh lady, and she smelled of roses, and under the roses she smelled of lady. And people got it from over the sea, in the dark, in a barrel that said herrings. And you washed with it and then the cats came. And there was a man who made speeches, and he said, let us have it off. And everybody said, hear hear, from the other side of the room. And it was a hundred and fifty years. And then they stopped it. And everybody bought a bit on the same day. And the whole town had a bath, and the river went white, and the bubbles came up over the bridge. And the boy looked in the mirror. And he said, who is that.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 889a02cde610022a2d4e5fabf5b4850c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 04548cddb61f2b5758ac7b2c59b78147, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1b3f7c668bc98dc23c9c2b05775da833, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 12600
+    FrenzyExit: 12000
+    RestlessEnterVolume: 41144200
+    RestlessExitVolume: 41141000
+    FrenzyEnterVolume: 41190600
+    FrenzyExitVolume: 41181000

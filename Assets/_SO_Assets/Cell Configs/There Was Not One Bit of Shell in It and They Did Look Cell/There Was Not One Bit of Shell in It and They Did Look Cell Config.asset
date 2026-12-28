@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was Not One Bit of Shell in It and They Did Look Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was Not One Bit of Shell in It and They Did Look
+  Description: He has got a white hat on and he is standing at a table, and there is a mountain, and it is eggs. And there is a man with a stop watch. And they say, go. And he does two in that hand and two in that hand, and he does not look, he looks at the wall. And it goes crack crack crack crack crack, and it is like rain on a caravan. And it was an hour. And it was more than two thousand. And he did it with only one hand as well, another day. And you are not allowed any shell. And there is a lady with tweezers, and she is looking in the bowl for shell. And if you find a bit, it is a hundred off. And he had done it since he was a boy in the hotel, and there was a wedding, and the big man said, you, eggs. And he dreams about it. And in his dream he drops one. And there was a bowl and it was as big as a paddling pool, and it was all yellow, and it was looking back at him with two thousand eyes. And he shook his hands at the end and they would not open. And somebody said, what are you going to do with them all. And nobody had thought. And they all had omelette. And they had it again on the Tuesday. And he had toast.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 054e97cbf5d677d31bd395f93b3ae639, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0f71aed1e5c9866ee23d440bb64d01c3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fea2a174d033a794cffd2bf66a7afacf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 25733200
+    RestlessExitVolume: 25730000
+    FrenzyEnterVolume: 25780600
+    FrenzyExitVolume: 25771000
