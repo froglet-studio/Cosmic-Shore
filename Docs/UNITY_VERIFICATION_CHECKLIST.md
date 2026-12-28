@@ -4461,6 +4461,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Did Not Want It but It Is Not Having It Back, It Went Down There Thinner Than That, It Is Not Visiting Time and It Has Not Brought Anything, They Have Let It a Ladder Down and They Have All Run, She Has Found One and She Is Not Saying What It Was, It Has Had All the White Ones and It Is on the Greenery, It Has Seen This One but It Likes the Dog in It, He Always Had His Head Out of the Window Anyway, It Is Number Four in the Queue and It Is Not Hanging Up, It Can Do Up and Nobody Has Told It About Down (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Did Not Want It but It Is Not Having It Back**: does it read as a crocodile, and do you see the mower?
+2. **It Went Down There Thinner Than That**: does it read as a raccoon, and do you see that it is stuck?
+3. **It Is Not Visiting Time and It Has Not Brought Anything**: does it read as a moose, and do you see its antlers?
+4. **They Have Let It a Ladder Down and They Have All Run**: does it read as a leopard, and do you see that you are looking down a well?
+5. **She Has Found One and She Is Not Saying What It Was**: does it read as a monkey, and do you see that it is sitting on a man?
+6. **It Has Had All the White Ones and It Is on the Greenery**: does it read as a goat, and do you see the flowers?
+7. **It Has Seen This One but It Likes the Dog in It**: does it read as a horse, and do you see that it is on a sofa?
+8. **He Always Had His Head Out of the Window Anyway**: does it read as a dog, and do you see the aeroplane?
+9. **It Is Number Four in the Queue and It Is Not Hanging Up**: does it read as a frog, and do you see the telephone?
+10. **It Can Do Up and Nobody Has Told It About Down**: does it read as a pig, and do you see the stairs?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Went In All Right So It Will Come Out All Right, He Got Up Once and It Counted Everybody, The Other Half of the Window Is Open, It Has Been Locking Itself Back In Again After, They Hold On So That They Are Both Still There, They Thought It Looked Cold and It Has a Coat On, It Is a White One, Underneath, It Says, A Major Thought of It and He Wrote to Everybody, It Has Done the Stairs and It Wanted the Next Bit, It Is Not Theirs and They Have Left It On for It (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

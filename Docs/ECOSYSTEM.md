@@ -18251,6 +18251,21 @@ And ten more, from a cow wearing a ladder to an emu in a lawn sprinkler:
 
 They ask for a farmyard, a stable in Kenya at night, a window on a sunny day, a door at a zoo, some water with seaweed in it, a park in America, a front room on a Sunday night, a pit under a road in Shropshire, a building site in the dinner hour, and a lawn on a very hot day.
 
+And ten more, from a crocodile with a lawnmower in its mouth to a pig at the top of the stairs:
+
+- **It Did Not Want It but It Is Not Having It Back**: a crocodile side on with its jaws open round the core and a lawnmower in them, and a man with a rake.
+- **It Went Down There Thinner Than That**: a raccoon half way up out of a drain cover in the road, with the core for its tummy, and firemen all round.
+- **It Is Not Visiting Time and It Has Not Brought Anything**: a moose with its head in at a window over the core, its antlers wider than the window, and a lady in bed.
+- **They Have Let It a Ladder Down and They Have All Run**: looking straight down a well with a leopard going round the core to the foot of a ladder, and faces all round the top.
+- **She Has Found One and She Is Not Saying What It Was**: a man's head with the core for his face and glasses on it, and a monkey on top going through his hair.
+- **It Has Had All the White Ones and It Is on the Greenery**: a goat with its feet up either side of the core, eating a bunch of flowers, and a bride holding what is left.
+- **It Has Seen This One but It Likes the Dog in It**: a very small horse lying on a sofa, seen over the back of the television, with the core for the television.
+- **He Always Had His Head Out of the Window Anyway**: a dog in goggles flying an aeroplane straight at you, with the core for the middle of the propeller.
+- **It Is Number Four in the Queue and It Is Not Hanging Up**: a frog on top of an old telephone with the receiver up by its ear, and the core for the dial.
+- **It Can Do Up and Nobody Has Told It About Down**: a pig at the top of the stairs with one foot out, and a man at the bottom with an apple.
+
+They ask for a crocodile park in Australia, a road with street lamps, a hospital in Alaska, a well in India, a wall with a view, a wedding at a farm, a front room with the television on, a field with a hedge, a hall in Queensland, and a house with thirteen stairs.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
