@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 PreferToWalk, GlassHouses, TeethThatGotAway, HowManyRooms, HoldsItselfUp, DoNotHug (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **PreferToWalk**: is the cassowary's helmet a helmet, or a second head?
+2. **GlassHouses**: does the round diatom read as a shell of glass, or a wheel?
+3. **TeethThatGotAway**: do the warthog's tusks read as tusks, or arms?
+4. **HowManyRooms**: is the star fruit a fruit, or a starfish?
+5. **HoldsItselfUp**: do the breathing roots read as roots, or a fence?
+6. **DoNotHug**: echidna, or hedgehog?
+
 ## 🔴 NobodyHereButSand, SameRoof, DressedForTheCold, FourWaysToSaveUp, WhoWhoWhoWho, SixIsEnough (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

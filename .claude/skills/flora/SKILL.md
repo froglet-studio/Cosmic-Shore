@@ -1437,6 +1437,9 @@ Each of these was wrong in the first picture and right after the change named.
 * A bubble carried at the tail is taken for the head: draw the real head with feelers at the other end and make the bubble smaller.
 * When both judges name something truer than what was meant (an anemone with a clownfish for an urchin with a fish), draw that properly and say so.
 * A thing in a hole needs the hole beside it, not round it: a wall above and below, the neck through the gap.
+* Four fruits cut across are named by how many rooms they have; round the apple off, or it is an okra.
+* A tusk that curls out to the side and back is an arm on a hip: keep it close to the face and stop it early.
+* Four things of one kind name each other: a spiky ball alone is a virus, beside a thistle and a lionfish it is a sea urchin.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

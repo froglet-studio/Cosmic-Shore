@@ -34189,6 +34189,90 @@ MonoBehaviour:
     - shelf: SixIsEnoughFlora
       config: SixIsEnough Flora Time
       id: 72cb21da9913c4d90ef4bbec8bfa8ffe
+  - Name: GlassHouses
+    configs:
+    - shelf: GlassHousesFlora
+      config: GlassHouses Flora Charge
+      id: 623c5ecaded4ba3861901d43e9a7c820
+    - shelf: GlassHousesFlora
+      config: GlassHouses Flora Mass
+      id: f7b3834d59b40d76ebd3a999228d55c1
+    - shelf: GlassHousesFlora
+      config: GlassHouses Flora Space
+      id: 0054a0c3a72fdb60941575c9e511c91d
+    - shelf: GlassHousesFlora
+      config: GlassHouses Flora Time
+      id: 15e33df275dccdafce11fa6dbb7969d8
+  - Name: PreferToWalk
+    configs:
+    - shelf: PreferToWalkFlora
+      config: PreferToWalk Flora Charge
+      id: 75e21eee1f40130352bfe9c04ecf31df
+    - shelf: PreferToWalkFlora
+      config: PreferToWalk Flora Mass
+      id: b7a49fb28e02b9a61c5f3274831c1ca3
+    - shelf: PreferToWalkFlora
+      config: PreferToWalk Flora Space
+      id: 6880c945cfda70c458f900c3010be076
+    - shelf: PreferToWalkFlora
+      config: PreferToWalk Flora Time
+      id: 4dd01e3575959d616b821f70f5b17853
+  - Name: DoNotHug
+    configs:
+    - shelf: DoNotHugFlora
+      config: DoNotHug Flora Charge
+      id: f70d54496f7be0aec2444bbd107f846e
+    - shelf: DoNotHugFlora
+      config: DoNotHug Flora Mass
+      id: 6024359e2bf417f6bace324c674d84ea
+    - shelf: DoNotHugFlora
+      config: DoNotHug Flora Space
+      id: 7f056dc4a969ab0d3d5e1fbc189a010a
+    - shelf: DoNotHugFlora
+      config: DoNotHug Flora Time
+      id: 8902e9c3b0ead2b4036371f51a9156e1
+  - Name: HoldsItselfUp
+    configs:
+    - shelf: HoldsItselfUpFlora
+      config: HoldsItselfUp Flora Charge
+      id: 5a7bb3739d6e2ce1a3f59123afcd7704
+    - shelf: HoldsItselfUpFlora
+      config: HoldsItselfUp Flora Mass
+      id: fe32bba53b387d26c0636ae009c473ab
+    - shelf: HoldsItselfUpFlora
+      config: HoldsItselfUp Flora Space
+      id: 6078d7cf0c09d618eaec18ef49b6fb47
+    - shelf: HoldsItselfUpFlora
+      config: HoldsItselfUp Flora Time
+      id: 44d5ac5724be4301fea400943ef5f696
+  - Name: HowManyRooms
+    configs:
+    - shelf: HowManyRoomsFlora
+      config: HowManyRooms Flora Charge
+      id: 96a879d0b1b70eb2fbaee2a37330acc6
+    - shelf: HowManyRoomsFlora
+      config: HowManyRooms Flora Mass
+      id: 08aa09bcf9b31483f55a346d9d612c2b
+    - shelf: HowManyRoomsFlora
+      config: HowManyRooms Flora Space
+      id: a0e0ef06c3f9bacda4ad0964f26dec2f
+    - shelf: HowManyRoomsFlora
+      config: HowManyRooms Flora Time
+      id: 769993bbc3ddb8634a5a9cff8276b9b0
+  - Name: TeethThatGotAway
+    configs:
+    - shelf: TeethThatGotAwayFlora
+      config: TeethThatGotAway Flora Charge
+      id: c274bd5f592460b7cc51abbf65037e0a
+    - shelf: TeethThatGotAwayFlora
+      config: TeethThatGotAway Flora Mass
+      id: 6235539facf6c4986d3a1d1f5bc0d1bd
+    - shelf: TeethThatGotAwayFlora
+      config: TeethThatGotAway Flora Space
+      id: 716dad8948a50abed41d7123c8a59f99
+    - shelf: TeethThatGotAwayFlora
+      config: TeethThatGotAway Flora Time
+      id: b53f6605ada0d2e6a342ea538edfdb7e
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -39132,6 +39216,18 @@ MonoBehaviour:
     Description: "Everyone comes up for air sooner or later. Each element is its own plant."
   - Species: SixIsEnough
     Description: "Five leaves gaps. Each element is its own plant."
+  - Species: GlassHouses
+    Description: "They made one breath in five of yours. Each element is its own plant."
+  - Species: PreferToWalk
+    Description: "They have looked into it. Each element is its own plant."
+  - Species: DoNotHug
+    Description: "They do not mind being alone. Each element is its own plant."
+  - Species: HoldsItselfUp
+    Description: "Each has met the ground and has doubts. Each element is its own plant."
+  - Species: HowManyRooms
+    Description: "Somebody in every one. Each element is its own plant."
+  - Species: TeethThatGotAway
+    Description: "Brushing takes all morning. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
