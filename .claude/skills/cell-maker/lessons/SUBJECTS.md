@@ -82,6 +82,8 @@ Most cells need three or four rounds. Show the person the pictures, not a descri
 - **Give a landscape one plain human trouble.** A mountain that is in the way of the view (`abittotheleft`), a sea that has been asked to wait until four (`onlyuntilfouroclock`). One great simple shape does it,
   and one or two small people beside it are being nice about it. The trouble says what to draw, and the size of the people says how big the shape is.
 - **One line to `near` is a sieve, not an answer.** Birnam Wood and Hannibal's elephants came back free on one line and were doubles once the whole story was in. Run the finished text again before the first prism is drawn.
+- **`near` reads your own folder too** (since 2026-12-28). Before that it read bleeding-edge and the open pull requests only, and the man who cracked one hand for sixty years was
+  drawn twice in two days. Put a finished draft into `cells/` as soon as it is drawn, so that the next search finds it.
 - **Sayings taken literally are nearly all free** (the nick of time, the bottom of the barrel, the land of nod, square pegs), where nine in ten real buildings
   and trades are taken.
 - **Weather, sky and land that behave like shy, tired or polite people are the richest vein** (a cloud trying on a dog in a mirror, fog that wipes its feet at

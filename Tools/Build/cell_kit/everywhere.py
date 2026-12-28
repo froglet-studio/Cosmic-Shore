@@ -54,7 +54,7 @@ def texts(ref, paths):
 
 
 def cells():
-    """(where, [(path, text)]) for bleeding-edge, then for each open pull request with a cell that nothing before it had."""
+    """(where, [(path, text)]) for bleeding-edge, then for each open pull request with a cell that nothing before it had, then for this folder."""
     def listed(ref):
         return [p for p in out("git", "ls-tree", "--name-only", ref, HERE + "/").split("\n") if p.endswith(".py")]
 
@@ -79,6 +79,9 @@ def cells():
         told_of.update(new)
         if new:
             yield f"#{number} {title}", texts(ref, new)
+    mine = [p for p in sorted(os.listdir(os.path.join(REPO, HERE))) if p.endswith(".py") and f"{HERE}/{p}" not in told_of]
+    if mine:                                                                 # drawn here and not in a pull request yet: one story was drawn twice in two days because nothing read these
+        yield "in this folder only", [(f"{HERE}/{p}", open(os.path.join(REPO, HERE, p), encoding="utf-8").read()) for p in mine]
 
 
 def older():
