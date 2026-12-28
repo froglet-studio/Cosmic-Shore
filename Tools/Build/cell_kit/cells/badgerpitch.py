@@ -17,7 +17,7 @@ SEED = 1810
 NAME = "The Match Has Been Put Back to Never"
 DESCRIPTION = "There's a village in Shropshire and they've got a football pitch, and they've got a feller who does the grass. He's done it thirty year. You could've played snooker on it. And he's come down of a Saturday morning with his flask, and he's opened the gate. And it's like the moon. There's turf rolled back, there's holes you could stand a bucket in. And it's all been done very carefully. It's done the one end first and then it's changed round. It was after the leatherjackets, a badger will do that. And you can't touch them, they've got more rights than you have. So he sat up, in his car. And it came out at ten past eleven. And it's gone straight to the penalty spot. And he watched it. And he said, do you know, he said, it's got a better touch than our number nine."
 SUBJECT = "a badger digging up a football pitch for grubs"
-PARTS = {"nucleus": "Hemeanttodothat", "membrane": "Itgoesonlikethat", "cytoplasm": ("Leaf", "even"), "sky": "Theyallwenthome"}
+PARTS = {"nucleus": "Hemeanttodothat", "membrane": "Itgoesonlikethat", "cytoplasm": ("Leaf", "even"), "sky": "Nearlygotone"}
 ORIGIN = {
     "maker": "a living badger who starts at one end and then changes round",
     "today": "a feller who has done the grass for thirty years",

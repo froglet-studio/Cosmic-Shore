@@ -232,7 +232,7 @@ SHOTS = {
     "zebra": eye([-160, -260, -1700], [-90, -470, -300], 54),
     "side": eye([1150, 520, -1200], [0, 0, 0], 78),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Climbers", "cytoplasm": ("Leaf", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Canyouseetheboard", "membrane": "Climbers", "cytoplasm": ("Leaf", "even"), "sky": "Therearepeoplewaiting"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

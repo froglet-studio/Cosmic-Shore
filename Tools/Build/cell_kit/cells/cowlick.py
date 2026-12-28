@@ -17,7 +17,7 @@ SEED = 2042
 NAME = "She Is Trying to Get It to Lie Down"
 DESCRIPTION = "A cow licking a man's head, and the core's the head. There's no hair on it. He'd only bent down to do his boot. And it's come over the gate, and it's warm, and it's like being sanded. She does the calves like that. She does the back of the neck and then she does the crown. And she's got to the top and she's stopped, and she's thought, there's something wrong with this one. So she's gone round again. She'll get it to come through. And he's stood there. He's got his eyes shut. His mother used to do it with a hanky."
 SUBJECT = "A cow licking a bald man's head over a gate, cattle tongue, hair growth folk remedy"
-PARTS = {"nucleus": "Suds", "membrane": "Geese", "cytoplasm": ("Petal", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Halfasizeup", "membrane": "Sheisnotdoingit", "cytoplasm": ("Petal", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "a living cow with a tongue on her",
     "today": "a man who had only bent down",

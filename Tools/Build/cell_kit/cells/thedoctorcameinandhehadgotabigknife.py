@@ -232,7 +232,7 @@ SHOTS = {
     "knife": eye([200, -200, -1700], [400, -420, -560], 46),
     "cow": eye([-300, 600, -1800], [-50, 700, 200], 50),
 }
-PARTS = {"nucleus": "Cauldron", "membrane": "Tracery", "cytoplasm": ("Leaf", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Cauldron", "membrane": "Tracery", "cytoplasm": ("Leaf", "even"), "sky": "Maybejustholdhands"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

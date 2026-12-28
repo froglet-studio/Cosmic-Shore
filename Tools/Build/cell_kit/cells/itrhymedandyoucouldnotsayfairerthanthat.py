@@ -227,7 +227,7 @@ SHOTS = {
     "herring": eye([-900, 200, -1450], [-300, 40, -160], 68),
     "him": eye([260, -420, -1650], [40, -260, -80], 68),
 }
-PARTS = {"nucleus": "Bigparade", "membrane": "Festmasks", "cytoplasm": ("Fishbone", "streams"), "sky": "Bigtop"}
+PARTS = {"nucleus": "Bigparade", "membrane": "Donotlookdown", "cytoplasm": ("Fishbone", "streams"), "sky": "Bigtop"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

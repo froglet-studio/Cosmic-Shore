@@ -16,7 +16,7 @@ KEY = "kea"
 SEED = 1274
 NAME = "You Left It at the Bottom of the Mountain"
 DESCRIPTION = "It is a parrot that lives in the snow, and there's nothing to do in the snow. So it is always so pleased when somebody comes. You went off up the path with your sandwiches. It has had the wipers, and the rubber from round the window, and the aerial, and it has let down one of the tyres to hear the noise. It doesn't want any of it. When you come back it'll be on the roof, looking after things."
-PARTS = {"nucleus": "Somebodysin", "membrane": "Whatkeptyou", "cytoplasm": ("Snowflake", "even"), "sky": "Pumpjacks"}
+PARTS = {"nucleus": "Onthecountofthree", "membrane": "Whatkeptyou", "cytoplasm": ("Snowflake", "even"), "sky": "Pumpjacks"}
 ORIGIN = {
     "maker": "a living kea at a car park in the mountains",
     "today": "a creature that lives where it is cold and empty",

@@ -17,7 +17,7 @@ SEED = 2090
 NAME = "It Was Meant to Look Like a Lump of Snow"
 DESCRIPTION = "A polar bear with its nose right on a camera, and the core's the lens. It was meant to look like a lump of snow. It took a man two years. It's got fur on it, it can go along on its own, it's got a little heater. And it's been out there since March getting some lovely stuff, a fox, and some weather. And she's come over a ridge from a mile off, and she's walked straight up to it. And she's breathed on it. And it's gone all white in the van. And then there was an eye. And then there was mostly tongue. And they've got nineteen minutes of the inside of a bear, and it's the best thing they've ever had."
 SUBJECT = "A polar bear investigating a hidden remote camera disguised as snow."
-PARTS = {"nucleus": "Iris", "membrane": "Roots", "cytoplasm": ("Snowflake", "even"), "sky": "Frost"}
+PARTS = {"nucleus": "Iris", "membrane": "Maybetheshallowend", "cytoplasm": ("Snowflake", "even"), "sky": "Frost"}
 ORIGIN = {
     "maker": "a living polar bear with a good nose",
     "today": "a camera with fur on, and a man in a van",

@@ -242,7 +242,7 @@ SHOTS = {
     "cart": eye([350, -300, -1950], [250, -620, -680], 42),
     "town": eye([-900, 900, -1400], [0, -350, 0], 58),
 }
-PARTS = {"nucleus": "Lightship", "membrane": "Compasses", "cytoplasm": ("Feather", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Lightship", "membrane": "Compasses", "cytoplasm": ("Feather", "streams"), "sky": "Theycantseeme"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

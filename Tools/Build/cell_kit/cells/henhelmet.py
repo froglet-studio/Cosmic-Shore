@@ -17,7 +17,7 @@ SEED = 2085
 NAME = "He Has Had to Go On the Bus Since Monday"
 DESCRIPTION = "A hen sat in a motorbike helmet, over the core, which is her egg. He'd left it upside down on the seat. It's just the right size. It's lined. And she'd looked at the nest box, and it's nice enough, she's had it four years, and then she'd looked at that. And she's got in, and she's gone round twice. And he's come out with his gloves on. He's said come on. And she's gone up like a cushion. And he's been on the bus since Monday. And there's six now. And his mum's said well it's only three weeks. And she's got a view of the whole yard. And if she leans on it, it goes beep."
 SUBJECT = "A hen nesting in a motorcycle crash helmet on a motorbike."
-PARTS = {"nucleus": "Bud", "membrane": "Cilia", "cytoplasm": ("Petal", "even"), "sky": "Tulips"}
+PARTS = {"nucleus": "Bud", "membrane": "Cilia", "cytoplasm": ("Petal", "even"), "sky": "Fiveontheway"}
 ORIGIN = {
     "maker": "a living hen who's found somewhere better",
     "today": "a motorbike, and a boy with his gloves on",

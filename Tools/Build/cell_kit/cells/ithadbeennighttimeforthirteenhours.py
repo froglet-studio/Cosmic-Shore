@@ -239,7 +239,7 @@ SHOTS = {
     "moon": eye([-500, -300, -1650], [-420, -520, -500], 44),
     "dukes": eye([0, 500, -1700], [0, -200, 400], 70),
 }
-PARTS = {"nucleus": "Candles", "membrane": "Festmasks", "cytoplasm": ("Star", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Candles", "membrane": "Festmasks", "cytoplasm": ("Star", "even"), "sky": "Theysaiditwasfair"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

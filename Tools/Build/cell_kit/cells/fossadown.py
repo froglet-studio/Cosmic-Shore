@@ -17,7 +17,7 @@ SEED = 2075
 NAME = "It Has Got Its Feet On the Wrong Way Round"
 DESCRIPTION = "A fossa coming down a tree head first, over the core. You'd think that was a cat. It isn't a cat, it's nearer a mongoose, somebody's stretched it. And most things that go up a tree have got to come down it backwards and think about it. And it's turned its back feet right round, the way you'd turn a sock. And it's walking down. It's walking down like that's the floor. And the one it was after's gone along to the end of the branch, where it's thin, because nothing comes down that fast. And it's looked. And it's got all the time in the world, and a tail as long as the rest of it for steering."
 SUBJECT = "A fossa of Madagascar climbing head first down a tree while hunting a lemur."
-PARTS = {"nucleus": "Rootball", "membrane": "Fronds", "cytoplasm": ("Leaf", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Halfasizeup", "membrane": "Fronds", "cytoplasm": ("Leaf", "even"), "sky": "Moonrise"}
 ORIGIN = {
     "maker": "a living fossa who's just had a look",
     "today": "a lemur at the thin end",

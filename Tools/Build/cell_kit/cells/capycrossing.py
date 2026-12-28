@@ -17,7 +17,7 @@ SEED = 1776
 NAME = "They Were Here Before the Houses Were"
 DESCRIPTION = "There's a very nice estate outside Buenos Aires, it's got a gate and a man on it. And they built it on a marsh. And it was some capybaras' marsh. They're like a guinea pig that's been left in the wash. And they've come back. There's four hundred of them. They're on the lawns, they've had all of the begonias, there's one been in a paddling pool since Tuesday. And they go over the road on the crossing. There's a sign been put up. There's the big one at the front, and then her sister, and then all of the little ones in a line, and an uncle. And there's a man in a very expensive car, he's late, he's got his hand over the horn. And he's not pressed it. You can't. They don't hurry and they don't look at you. They've got to the middle and one of them's sat down."
 SUBJECT = "capybaras crossing a zebra crossing in a gated estate, Nordelta"
-PARTS = {"nucleus": "Theymatch", "membrane": "Fronds", "cytoplasm": ("Petal", "even"), "sky": "Noneofyourbusiness"}
+PARTS = {"nucleus": "Theymatch", "membrane": "Topfloorfront", "cytoplasm": ("Petal", "even"), "sky": "Noneofyourbusiness"}
 ORIGIN = {
     "maker": "a living capybara family who were there first",
     "today": "a man on a gate",

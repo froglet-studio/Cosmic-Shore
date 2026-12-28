@@ -17,7 +17,7 @@ SEED = 1308
 NAME = "This Way, Do Keep Up"
 DESCRIPTION = "It knows where the bees are, but it can't get in. You can get in, but you don't know where the bees are. So you go out and call it, a sort of purr and then a hum, the way that your father did, and it comes. It goes on to the next tree and looks back to see if you're coming. It does that for about a mile. When you've smoked them out and had the honey you leave it the wax, on a clean leaf. You have to leave it something. Everybody knows somebody who didn't."
 SUBJECT = "A greater honeyguide, a wild bird that leads honey hunters to bees' nests, Hadza and Yao people, honeycomb and beeswax."
-PARTS = {"nucleus": "Honeybear", "membrane": "Beehivecut", "cytoplasm": ("Bee", "even"), "sky": "Skeps"}
+PARTS = {"nucleus": "Hesstillinit", "membrane": "Beehivecut", "cytoplasm": ("Bee", "even"), "sky": "Skeps"}
 ORIGIN = {
     "maker": "living bees with a comb in the open air",
     "today": "a creature that shows you the way to a thing it can't open",

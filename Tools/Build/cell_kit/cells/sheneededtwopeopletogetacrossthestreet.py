@@ -237,7 +237,7 @@ SHOTS = {
     "servant": eye([-500, 100, -1700], [-600, 60, -340], 46),
     "lady": eye([150, 800, -1700], [0, 740, 0], 52),
 }
-PARTS = {"nucleus": "Weddingcake", "membrane": "Tracery", "cytoplasm": ("Button", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Weddingcake", "membrane": "Tracery", "cytoplasm": ("Button", "even"), "sky": "Window"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

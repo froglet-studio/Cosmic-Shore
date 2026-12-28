@@ -236,7 +236,7 @@ SHOTS = {
     "wrestlers": eye([-150, 100, -1900], [0, -330, -560], 46),
     "referee": eye([200, -350, -1950], [440, -600, -720], 38),
 }
-PARTS = {"nucleus": "Cauldron", "membrane": "Bunting", "cytoplasm": ("Drop", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Cauldron", "membrane": "Tryingnotto", "cytoplasm": ("Drop", "even"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

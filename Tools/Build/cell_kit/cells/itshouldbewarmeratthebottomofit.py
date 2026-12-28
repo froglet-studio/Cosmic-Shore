@@ -227,7 +227,7 @@ SHOTS = {
     "him": eye([-600, -150, -1800], [-60, -480, -580], 44),
     "above": eye([500, 1500, -1300], [0, 0, 0], 60),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Climbers", "cytoplasm": ("Drop", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Druse", "membrane": "Climbers", "cytoplasm": ("Drop", "streams"), "sky": "Parasols"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

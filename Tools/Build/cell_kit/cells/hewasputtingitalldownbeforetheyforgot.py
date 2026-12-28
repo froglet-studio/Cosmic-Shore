@@ -234,7 +234,7 @@ SHOTS = {
     "lights": eye([0, -250, -1750], [0, 350, 200], 70),
     "squirrel": eye([500, -100, -1300], [720, -120, 280], 44),
 }
-PARTS = {"nucleus": "Cauldron", "membrane": "Icicles", "cytoplasm": ("Snowflake", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Cauldron", "membrane": "Icicles", "cytoplasm": ("Snowflake", "even"), "sky": "Thepoolisclosed"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

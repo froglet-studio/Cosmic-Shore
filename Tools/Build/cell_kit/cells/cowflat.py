@@ -17,7 +17,7 @@ SEED = 1741
 NAME = "She Came Up for the View"
 DESCRIPTION = "It's a block of flats, and there's a lady on the ground floor hanging her washing out, and there's something dripped on her. And she's looked up. And there's a cow. It's on the third floor, on the balcony, it's got its chin on the rail. And she's gone in and she's come out again and it's still there. And it's got out of a field, and there's a door been left open, and it's gone up the stairs. They can do up. It's down they can't do. Their knees don't go that way. And there's a man lives there, and he's opened his door for the paper, and she's walked past him, she's gone through the front room, and out. She's had a look at the park. And there's forty people underneath now, and a fireman. And he's rung in, and he's said, you'll want the big one."
 SUBJECT = "A cow that climbed the stairs of a block of flats and stood on a third floor balcony, fire brigade rescue"
-PARTS = {"nucleus": "Notthroughthedoor", "membrane": "Geese", "cytoplasm": ("Petal", "even"), "sky": "Sheissittingstill"}
+PARTS = {"nucleus": "Notthroughthedoor", "membrane": "Nobodysawathing", "cytoplasm": ("Petal", "even"), "sky": "Sheissittingstill"}
 ORIGIN = {
     "maker": "a living cow who can do up",
     "today": "everybody who lives there",

@@ -245,7 +245,7 @@ SHOTS = {
     "lord": eye([80, -200, -1850], [-230, -480, -680], 44),
     "queue": eye([1500, 500, -1100], [250, -320, 0], 56),
 }
-PARTS = {"nucleus": "Bells", "membrane": "Tracery", "cytoplasm": ("Button", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Bells", "membrane": "Tracery", "cytoplasm": ("Button", "even"), "sky": "Blackboard"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

@@ -254,7 +254,7 @@ SHOTS = {
     "theatre": eye([-200, 0, -500], [60, 60, 620], 84),
     "carried": eye([-800, -300, -1600], [-560, -500, -520], 48),
 }
-PARTS = {"nucleus": "Paddlesteamer", "membrane": "Buoys", "cytoplasm": ("Drop", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Paddlesteamer", "membrane": "Buoys", "cytoplasm": ("Drop", "even"), "sky": "Moonwalkers"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

@@ -232,7 +232,7 @@ SHOTS = {
     "plank": eye([350, -100, -1650], [-180, -330, -600], 42),
     "above": eye([-900, 1500, -1100], [0, 0, 0], 60),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Planets", "cytoplasm": ("Grain", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Planets", "cytoplasm": ("Grain", "streams"), "sky": "Allpoints"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

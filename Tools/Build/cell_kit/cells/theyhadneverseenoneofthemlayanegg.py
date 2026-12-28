@@ -248,7 +248,7 @@ SHOTS = {
     "sea": eye([-100, -300, -1750], [30, -560, -400], 46),
     "tree": eye([0, 100, -1950], [0, 60, 0], 66),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Buoys", "cytoplasm": ("Feather", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Buoys", "cytoplasm": ("Feather", "even"), "sky": "Fiveontheway"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

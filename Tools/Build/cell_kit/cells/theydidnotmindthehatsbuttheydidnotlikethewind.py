@@ -239,7 +239,7 @@ SHOTS = {
     "deer": eye([-150, -500, -1650], [0, -540, -400], 64),
     "tea": eye([-700, -200, 1500], [-100, -350, 0], 76),
 }
-PARTS = {"nucleus": "Fruitbowl", "membrane": "Birdcages", "cytoplasm": ("Leaf", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Fruitbowl", "membrane": "Birdcages", "cytoplasm": ("Leaf", "even"), "sky": "Stagline"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

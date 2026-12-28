@@ -17,7 +17,7 @@ SEED = 2106
 NAME = "It Has Been Told the Moon Is in There"
 DESCRIPTION = "A hare on top of a big telescope, leaning over, looking in the front of it, and the core's the glass. It's the astronomy club, it's a hill, it's the first clear night since October. And Dennis has set it up. It took him an hour and a half. And he's put his eye to it, and he's got his hand out for his cocoa. And he's not said anything. He's not said anything for a bit. And then he's said, it's got a nose. And it's got its ears up and it's looking right down there. It's been told the moon's in there. It's got an interest in the moon, it's family. And what it can see's an eye. It's a very big one, and it's watering."
 SUBJECT = "A hare sitting on top of an astronomer's telescope"
-PARTS = {"nucleus": "Iris", "membrane": "Veins", "cytoplasm": ("Star", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Iris", "membrane": "Sheisnotdoingit", "cytoplasm": ("Star", "even"), "sky": "Moonrise"}
 ORIGIN = {
     "maker": "a living hare with family up there",
     "today": "Dennis, and a flask of cocoa",
