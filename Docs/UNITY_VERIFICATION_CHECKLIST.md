@@ -4461,6 +4461,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 She Has Been Up There Since June and Nothing Happened, He Won Something, but I Could Not Tell You What, The Driver Did Look, but He Did Not Stop, It Went Round Everything and Then It Had the Salmon, It Says It Came the Pretty Way, It Does Its Own Neck Afterwards, He Did Not Say It Could and He Did Not Say It Could Not, It Goes All the Way Round and Then There He Is, It Can Read the Bottom Line and Who Printed It, It Is Only the Last Foot and a Half It Cannot Do (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **She Has Been Up There Since June and Nothing Happened**: does it read as a cow, and do you see the flowers?
+2. **He Won Something, but I Could Not Tell You What**: does it read as a gull, and do you see the statue?
+3. **The Driver Did Look, but He Did Not Stop**: does it read as a moose, and do you see the shelter?
+4. **It Went Round Everything and Then It Had the Salmon**: does it read as an otter, and do you see the fish?
+5. **It Says It Came the Pretty Way**: does it read as a pigeon, and do you see the loft?
+6. **It Does Its Own Neck Afterwards**: does it read as a swan, and do you see that it is a harp?
+7. **He Did Not Say It Could and He Did Not Say It Could Not**: does it read as a bear, and do you see the snowman?
+8. **It Goes All the Way Round and Then There He Is**: does it read as a dog, and do you see the footprints?
+9. **It Can Read the Bottom Line and Who Printed It**: does it read as an owl, and do you see the glasses?
+10. **It Is Only the Last Foot and a Half It Cannot Do**: does it read as a puffin, and do you see that it is upside down?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Only Wanted a Scratch, It Has Got the Right Money and Everything, That Is Not the One We Came Out With, He Has Had to Leave the Door Up Since May, It Has Had the Sponge and It Is Looking at the Scourer, I Do Not Think He Has Seen Us, There Is a Queue and It Is Mostly Them, He Had Only Put It Down for a Second, It Is Nearly Happy Birthday, It Comes In on the Second Verse (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

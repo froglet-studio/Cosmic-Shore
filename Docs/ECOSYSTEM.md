@@ -18356,6 +18356,21 @@ And ten more, from an elephant sat on a small car to a dog in a ruff at the oper
 
 They ask for a road through a game park, a town bus, a garden path, a garage with the door up, a farmhouse kitchen, a waiting room, a park with a drinking fountain, a field with a marquee, a pool with seats round it, and an opera house.
 
+And ten more, from a cow in a flower crown to a puffin that landed on its face:
+
+- **She Has Been Up There Since June and Nothing Happened**: a cow in a tall hat of flowers, with the core for her bell.
+- **He Won Something, but I Could Not Tell You What**: a gull stood on a statue, with the core for the statue's head.
+- **The Driver Did Look, but He Did Not Stop**: a moose stood over the core in a bus shelter, with its antlers out of both sides.
+- **It Went Round Everything and Then It Had the Salmon**: an otter bent right over the core on a fishmonger's slab, with a salmon in its mouth.
+- **It Says It Came the Pretty Way**: a pigeon coming in to land over the core, with its wings out, at a pigeon loft.
+- **It Does Its Own Neck Afterwards**: a swan whose neck and back are a harp, with the strings going down past the core.
+- **He Did Not Say It Could and He Did Not Say It Could Not**: a bear and a snowman nose to nose, with the core for the snowman's middle.
+- **It Goes All the Way Round and Then There He Is**: a bloodhound with its nose down over the core, and an ear hanging down each side.
+- **It Can Read the Bottom Line and Who Printed It**: an owl's face as wide as the cell, in big glasses, with the core for its beak.
+- **It Is Only the Last Foot and a Half It Cannot Do**: a puffin on its face with its feet in the air, curved round the core.
+
+They ask for a road down from an alp, a square by a harbour, a bus shelter on a wet road, a fishmonger, a pigeon loft, an orchestra pit, a back garden in the snow, a muddy field, an optician, and a clifftop.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
