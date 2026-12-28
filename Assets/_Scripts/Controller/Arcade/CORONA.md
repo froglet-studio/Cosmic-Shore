@@ -149,13 +149,14 @@ and was not touched.
   them unarmed.
 
 <!-- ai-step3-table:start -->
-Search seeds 1, 2, 3; 20 matches flown so far. I1-I4 are points a seat a minute; petals are taken a seat a minute.
+Search seeds 1, 2, 3; 24 matches flown so far. I1-I4 are points a seat a minute; petals are taken a seat a minute.
 
 | Candidate | Seeds | Composite | Shipped, same seeds | I1 | I2 | I3 | I4 | Petals I1-I4 | Mean match s | Ended on target | Result |
 |---|---|---:|---:|---:|---:|---:|---:|---|---:|---:|---|
 | `shipped` | 1,2,3 | 0.06 | 0.06 | 0.05 | 0.02 | 0.12 | 0.02 | 0.00 / 0.00 / 0.00 / 0.00 | 300 | 0 of 12 | the bar: single seeds 0.06, 0.04, 0.05, swing 0.02 |
 | `aiHuntRange=425` | 1 | 0.14 | 0.06 | 0.25 | 0.05 | 0.05 | 0.10 | 0.00 / 0.00 / 0.00 / 0.00 | 300 | 0 of 4 | every rung inside shipped's single-match range (0 to 0.25); flown no further |
 | `platform-steering` | 1 | 5.13 | 0.06 | 2.99 | 3.62 | 3.87 | 4.05 | 0.83 / 0.00 / 0.84 / 0.00 | 97 | 4 of 4 | in flight |
+| `aiCashAtBombs=1` | 1 | 0.04 | 0.06 | 0.00 | 0.05 | 0.10 | 0.00 | 0.00 / 0.00 / 0.00 / 0.00 | 300 | 0 of 4 | dropped after its first seed |
 <!-- ai-step3-table:end -->
 
 ## Known limits, to confirm in the editor
