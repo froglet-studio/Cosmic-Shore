@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, Every Island Had Its Own and He Only Wanted One of Each to It Was to Keep the Deer Away and Now It Comes to Listen (2026-12-27, `claude/forest-cells-174`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{treesnailwood,fairydoorwood,barkboatwood,cartwheelwood,ninepinwood,barkletterwood,shinglewood,seatreewood,leafmaskwood,windsorwood,slingwood,bonkwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] Every Island Had Its Own and He Only Wanted One of Each: in at the door, up round the stairs, past the green line, round the core, and do not knock.
+- [ ] It Was Only Screwed on and Somebody Has Left It Open: in at the door, wipe your feet, round the core, and shut it behind you.
+- [ ] He Only Meant It to Go as Far as the Bridge: in under the leaf, round the mast, round the core, and out to sea.
+- [ ] The Hub Is Elm and the Spokes Are Oak and They Fell Out: in between the spokes, round the hub, round the core, and out along the road.
+- [ ] There Are Nine of Them and They Have Seen the Ball: in between two of them, round the back, round the core, and go over with a clatter.
+- [ ] He Was Meant to Be Doing His Letters and He Did a Horse: in round the edge of it, along the lines, round the core, and mind the spear.
+- [ ] Thirty Thousand of Them and No Two of Them the Same: in where a bit is left off, up inside to the point, round the core, and out over the water.
+- [ ] It Was Told to Stay Where It Was and It Has Seen Japan: in between the roots, round the barnacles, round the core, and hold on.
+- [ ] She Was Not There Because She Had a Leaf on Her Face: in at the mouth, round the core, out at an eye, and say that you have not seen anybody.
+- [ ] He Did the Legs for Forty Years and He Never Sat Down: in over the arm, between the sticks, round the core, and sit down.
+- [ ] He Had It Pulled Right Back and Then He Saw Who It Was: in between the forks, along the rubber, round the core, and let go.
+- [ ] It Was to Keep the Deer Away and Now It Comes to Listen: in along the bamboo, under the water, round the core, and wait for it.
+
 ## 🔴 Twelve forests, They Filled in the Whole Door and Left a Hole for One Bee to He Had a Curry on Tuesday and the Whole Bus Wants Pancakes (2026-12-27, `claude/forest-cells-173`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{propoliswood,shipbottlewood,clogdancewood,lenticelwood,blowpipewood,chainsawowlwood,decoywood,coinwood,stickracewood,woodtypewood,tonguewood,fenugreekwood}.py`.
