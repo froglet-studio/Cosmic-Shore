@@ -19677,6 +19677,19 @@ And eight more, from a mouse in a banjo to a moth on a fan:
 
 They ask for a cupboard under the stairs with a bit of carpet, a back step with a light on, a sandy bottom under a pier, a table with a chair to spare, a kitchen at quarter past seven, a school with a hedge, a waistcoat with a leaf on it, and a window sill in January.
 
+And eight more, from a finch on a loudspeaker to an octopus on a diving helmet:
+
+- **It Did Not Know That It Knew That One**: the front of a loudspeaker with a finch being bounced on it, and the core's in the middle of the cone.
+- **He Is Only Doing It Till They Find the Proper One**: a round shield with a hedgehog curled up in the middle for the boss, and the core's in the middle of the hedgehog.
+- **It Goes Round and It Gets a Look at Everything Twice**: a cartwheel with a goat's head stuck through the spokes, and the core's the hub.
+- **There Were Nine in the Bag and He Had Paid for Eight**: a liquorice wheel whose outside turn is a caterpillar, and the core's the sweet in the middle.
+- **Nobody Has Hit It Yet and They Have Stopped Trying To**: an archery target with a fox asleep on it, curled right round the gold, and the core's the gold.
+- **There Has Been a King All Along and He Goes Sideways**: a crown from above with a crab sat in it, and the core's the crab's shell.
+- **They All Thought It Was Part of It and They Clapped**: a chandelier from underneath with a squirrel swinging on it, and the core's the glass ball.
+- **He Can Tell It Is Friday Because It Changes Hands**: the front of a brass diving helmet with an octopus round it, and the core's the window.
+
+They ask for a field with a stage on it, a beach with a village behind it, a barn with a thistle by it, a shop with a jar and a wall outside, a field with a hedge and a tea tent, a lot of wet sand with the tide out, a big house with a bowl of nuts on the piano, and a wreck with a boat over it.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

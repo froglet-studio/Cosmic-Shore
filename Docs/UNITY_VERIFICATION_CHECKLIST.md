@@ -5293,6 +5293,20 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Did Not Know That It Knew That One, He Is Only Doing It Till They Find the Proper One, It Goes Round and It Gets a Look at Everything Twice, There Were Nine in the Bag and He Had Paid for Eight, Nobody Has Hit It Yet and They Have Stopped Trying To, There Has Been a King All Along and He Goes Sideways, They All Thought It Was Part of It and They Clapped, He Can Tell It Is Friday Because It Changes Hands (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Did Not Know That It Knew That One**: does it read as a loudspeaker, and do you see the finch with its wings up?
+2. **He Is Only Doing It Till They Find the Proper One**: does it read as a shield, and do you see that the spikes are a hedgehog, and find its face?
+3. **It Goes Round and It Gets a Look at Everything Twice**: does it read as a cartwheel, and do you see the goat and its horns?
+4. **There Were Nine in the Bag and He Had Paid for Eight**: does it read as a liquorice wheel, and do you see that the outside turn has got feet and a face?
+5. **Nobody Has Hit It Yet and They Have Stopped Trying To**: does it read as a target, and do you see the fox's head and its tail?
+6. **There Has Been a King All Along and He Goes Sideways**: does it read as a crown, and do you see the crab and both its claws?
+7. **They All Thought It Was Part of It and They Clapped**: does it read as a chandelier, and do you see the squirrel and which hand it's hanging by?
+8. **He Can Tell It Is Friday Because It Changes Hands**: does it read as a diving helmet, and do you see the octopus's arms down both sides?
+9. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Do Not Fix It, They Have Only Just Got to Sleep, It Would Like You to Put the Other Half Back, It Has Done Four Thousand Miles and One Careful Owner, It Has Had Its Hand on That Slice Since Ten Past Eight, It Does Twenty Before Work and Then It Has the Biscuit, Everybody Else Had to Take Theirs Out, It Loses Four Minutes Whenever He Has a Sit Down, It Is on Number One and It Would Like to Try Number Two (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
