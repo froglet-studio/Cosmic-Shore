@@ -5293,6 +5293,21 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Has Had the Speeches and It Has Had the Middle One, They Are on the Pudding and It Is Nearly Through, It Does Keep the Draught Out, You Have to Say That, It Does the Whole Road and It Has Never Sent a Bill, It Has Been Told the Moon Is in There, It Takes Longer Than Walking but She Gets a Seat, They Came In to Land and They Are Still Coming In, One of Them Has Not Got a Tap on the End, He Has Got the Other One On and He Is Looking for It (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Had the Speeches and It Has Had the Middle One**: does it read as a bear, and do you see the cake it's holding?
+2. **They Are on the Pudding and It Is Nearly Through**: does it read as a beaver, and do you see the table over it?
+3. **It Does Keep the Draught Out, You Have to Say That**: does it read as a crocodile, and do you see the door behind it?
+4. **It Does the Whole Road and It Has Never Sent a Bill**: does it read as a giraffe, and do you see its tongue round the lamp?
+5. **It Has Been Told the Moon Is in There**: does it read as a hare, and do you see the telescope?
+6. **It Takes Longer Than Walking but She Gets a Seat**: does it read as a hen, and do you see the tortoise's head at the side?
+7. **They Came In to Land and They Are Still Coming In**: do they read as ducks, and do you see the reeds round the ice?
+8. **One of Them Has Not Got a Tap on the End**: do you see that one end of it is a snake?
+9. **He Has Got the Other One On and He Is Looking for It**: does it read as a mouse, and do you see the slipper?
+10. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Has Had the Gas Bill and It Is on to Number Nine, It Has Lost the Top Octave but the Rest Is Hazelnuts, He Has Asked It Nicely and He Has Asked It With an Oar, There Are Four Hundred and They Are All of the Cat, They Had Lost One, but It Goes in Straight Lines, All His Shirts Are on the Floor and It Wants the Wood One, It Is Not Going Anywhere Nice, It Just Wants to See, It Was Hers to Start With and She Would Like It Back, She Is a Good Listener and She Has Not Said No, It Only Knows the Slow One but It Knows All of It (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

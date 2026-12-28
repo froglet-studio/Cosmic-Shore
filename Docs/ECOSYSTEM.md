@@ -19489,6 +19489,20 @@ And ten more, from a goat in the postman's bag to a walrus with an accordion:
 
 They ask for a lane with a gate, a church hall, a shallow harbour, an office, a park bench, a balcony, a barber's shop, a yard, a back step at night, and a quayside.
 
+And nine more, from a bear with a wedding cake to a mouse in a slipper:
+
+- **It Has Had the Speeches and It Has Had the Middle One**: a bear with both arms round a wedding cake, and the core's the middle layer.
+- **They Are on the Pudding and It Is Nearly Through**: a beaver at the one leg of a dinner table, and the core's the bit that's left.
+- **It Does Keep the Draught Out, You Have to Say That**: a crocodile lying right across a front doorstep, and the core's the hall light.
+- **It Does the Whole Road and It Has Never Sent a Bill**: a giraffe with its tongue round a street lamp, and the core's the lamp.
+- **It Has Been Told the Moon Is in There**: a hare on top of a telescope, looking in the front of it, and the core's the glass.
+- **It Takes Longer Than Walking but She Gets a Seat**: a hen riding on a tortoise, and the core's under his lid.
+- **They Came In to Land and They Are Still Coming In**: five ducks sliding on a frozen pond, seen from above, and the core's the bread.
+- **One of Them Has Not Got a Tap on the End**: a snake wound up with the garden hose, and the core's the reel.
+- **He Has Got the Other One On and He Is Looking for It**: a mouse asleep in a slipper, and the core's the bobble on the front.
+
+They ask for a marquee, a dining room, a front hall, a road at night, a hill at night, a yard with a wall, a frozen pond, a garden wall, and a hearth rug.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
