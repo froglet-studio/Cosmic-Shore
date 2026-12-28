@@ -1108,6 +1108,9 @@ Each of these was wrong in the first picture and right after the change named.
 * **The same animal keeps the same measures in every picture.** A giraffe whose neck is shorter in the second picture is read as a younger giraffe.
 * **A flipper or a wing on the near side vanishes against the body**: stand it off to one side, where there is sky behind it.
 * **Water needs rings.** A flat strip is ground until something makes a ring in it.
+* **A head drawn as a flat outline with thickness** (`shape`) beats a head made of a ball with parts stuck on: ears, brow and muzzle all join.
+* **An ear or a tuft is wide where it starts.** Two equal sticks on a round head are an insect's feelers.
+* **A bear is as wide as half its height**, even standing. Slim, with a long muzzle, it is a meerkat.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

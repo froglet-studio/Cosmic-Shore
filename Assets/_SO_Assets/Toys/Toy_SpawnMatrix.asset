@@ -26447,6 +26447,48 @@ MonoBehaviour:
     - shelf: StoodSoStillFlora
       config: StoodSoStill Flora Time
       id: 440e927b62df081e1eec1d5d5ac3b80a
+  - Name: BiggerThanItLooked
+    configs:
+    - shelf: BiggerThanItLookedFlora
+      config: BiggerThanItLooked Flora Charge
+      id: 0f83871cec30262d10f9925eb68e03ea
+    - shelf: BiggerThanItLookedFlora
+      config: BiggerThanItLooked Flora Mass
+      id: 84dc09c9970737548526f4018438c0f2
+    - shelf: BiggerThanItLookedFlora
+      config: BiggerThanItLooked Flora Space
+      id: 7c298c4b705cc91584cbbaf146b46f4f
+    - shelf: BiggerThanItLookedFlora
+      config: BiggerThanItLooked Flora Time
+      id: 98a98c5337bcc7ea584d41f3c5f0c9f9
+  - Name: TwiceForADrink
+    configs:
+    - shelf: TwiceForADrinkFlora
+      config: TwiceForADrink Flora Charge
+      id: 8a4b1928bcdf57c5ed54a7e02d589feb
+    - shelf: TwiceForADrinkFlora
+      config: TwiceForADrink Flora Mass
+      id: 27e7130423856a65ef918c23e7a42bd4
+    - shelf: TwiceForADrinkFlora
+      config: TwiceForADrink Flora Space
+      id: c0fbdf814f4ce851f57a5b22fd7ea314
+    - shelf: TwiceForADrinkFlora
+      config: TwiceForADrink Flora Time
+      id: 6066c9c698fd32611eac56729c06ff2b
+  - Name: AllTheWayRound
+    configs:
+    - shelf: AllTheWayRoundFlora
+      config: AllTheWayRound Flora Charge
+      id: 9df0798d22a14c25dee725058ab25486
+    - shelf: AllTheWayRoundFlora
+      config: AllTheWayRound Flora Mass
+      id: 696a1b6fc7995432f046fd88b1bf554b
+    - shelf: AllTheWayRoundFlora
+      config: AllTheWayRound Flora Space
+      id: 914b581405d6472c24a2375a7f2b29c0
+    - shelf: AllTheWayRoundFlora
+      config: AllTheWayRound Flora Time
+      id: a5a572d78f2453203a9282e59a16e4c0
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -30284,6 +30326,12 @@ MonoBehaviour:
     Description: "It has the longest neck there is, and the ground is still too far. Each element is its own plant."
   - Species: StoodSoStill
     Description: "Everybody thought it was a stick. That was the plan. Each element is its own plant."
+  - Species: BiggerThanItLooked
+    Description: "It only wants a better look at you. Each element is its own plant."
+  - Species: TwiceForADrink
+    Description: "Every mouthful is carried upstairs. Each element is its own plant."
+  - Species: AllTheWayRound
+    Description: "You may walk behind it if you like. It will not make any difference. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
