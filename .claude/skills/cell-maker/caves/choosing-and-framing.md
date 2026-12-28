@@ -353,3 +353,14 @@ After three or four animal faces in a row, change the use of the core: a water t
 - **A word on a board is four or five letters, on a board of another team's colour.** DUCK and BEIGE can be read. Three lines of small letters cannot. The viewer sees +x on the left, so letters run from +x to -x.
 - **If the three teams come out uneven, recolour a few tiles of the floor and roof, never the subject.** `cell.py write` refuses an uneven cell and writes nothing.
 - **Read a finished cell against the others once more before it is written.** Painted animals that get down at night were given up at that point, because a cave had them already; the search of the idea alone had let it through.
+
+## Fifty-one more caves (2026-12-28, batches 732 to 757)
+
+- **Leave 134 to 160 units between the things on the ledges.** Closer than that, or smaller than about 100 units, a hundred and fifty things read as litter. At that spacing you can tell a wolf from a bridge from a parcel all the way to the back of the cave.
+- **Walls need not be shelves.** Shields on hooks, notices with one short word, tracks of feet that walk right round, music on a wavy stave, flames in rows, honeycomb that grows in patches: each of these gives the cave a pattern of its own. Honeycomb with bare rock left between the patches, and shields in five patterns, were the best of the batch.
+- **A wall word is curved letter by letter.** Give each letter its own direction from the middle. One flat plane wider than about 300 units cuts through the rock behind it and leaves holes.
+- **A shape made of flat pieces needs a real taper.** Flames drawn as six even pieces read as bacon; at 66, 90, 82, 58, 35 and 15 wide they read as fire.
+- **The things on the wall take the three team colours, never the rock's blue.** A blue wolf on blue rock is not there. The same goes for the resident: if the wall is blue, the person at the front is not.
+- **A mark on the core needs the other team, not a darker shade.** Gold on violet, violet on gold and gold on cyan read from the way in. Blue on cyan does not.
+- **A belt or a waistcoat drawn as a ring over a body ring is crushed and refused.** Recolour a ring of the body, or put flat plates on the front.
+- **When the search gives a cave with the same place or the same animal, read its whole story.** The score says little: a double can score 0.21 and a harmless neighbour 0.36. Compare the joke and the last line.

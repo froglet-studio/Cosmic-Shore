@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Both Losing Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Both Losing
+  Description: The core is the top. It is where the drip lands. It is a standing stone and it grows, it goes up by the width of a finger nail in ten years or so, and that is not much, but it does not stop for lunch. And there are two snails who are having a race up it. Desmond is in front by a shell. They set off in the spring, there was a flag, and everybody turned out, all the wood lice have got a day off for it, and they have brought rugs. And it has been going very well. Only there is an old mole who keeps the time, and he is a careful sort of mole, and he measured it on the Monday and he measured it on the Friday. He did it again. He has not told anybody. They have gone four inches, the both of them, and the top is four and a bit inches further off than it was. They are going to have to go a good deal faster than that. And he watched them for a bit. They had stopped for a breather. They had got level, and there was a nice bit of a view from there, and Desmond had said something, and the other one had laughed so much that he had to hold on. And the mole looked at his stop watch. He rubbed it on his waistcoat, and he put it in his pocket, and he sat down with the others. Somebody passed him a sandwich. He thought that it might go on for years.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e69db768d1177cbf9530716b71300f70, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3118f8282d8ccaea87a3c648bec92b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 35185a1c2725eefc10647e53f7efcac3, type: 3}
+  Sky: {fileID: 2100000, guid: 195b42d1112ecd37cf22d56a221f0299, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5830af8af170935d3e47140af4e86415, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 324038c992af4f0e0e0440012d69c5e3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11400
+    RestlessExit: 11200
+    FrenzyEnter: 22100
+    FrenzyExit: 21500
+    RestlessEnterVolume: 199426200
+    RestlessExitVolume: 199423000
+    FrenzyEnterVolume: 199485600
+    FrenzyExitVolume: 199476000

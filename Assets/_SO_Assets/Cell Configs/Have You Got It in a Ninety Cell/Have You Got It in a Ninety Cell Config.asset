@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Have You Got It in a Ninety Cell Config
+  m_EditorClassIdentifier:
+  CellName: Have You Got It in a Ninety
+  Description: The core is the boot. It is the biggest one in the shop, it was only ever for the window. There was a tap at the glass, and Mr Thackery looked round, and somebody was stooping. He was very polite. He wiped his feet. He said that he was looking for something in a shoe. He is out in all weathers and he has never had a pair, and it is not the cold, he does not mind the cold. It is the feet. Everywhere he goes he leaves them behind him in the snow, and they are so big, and there are people come from all over the world to put a ruler next to them. They wait up for him with lamps. He would only like to pop out. Well, they got everything down. They had all the boxes off all of the shelves. Mr Thackery had to go and get the other half of the measure. And at a quarter to nine he said, you wait there, sir, and he went out to the shed, and he had two rowing boats in there. He put laces in them. And the yeti walked up and down in front of the glass, and he turned his foot, and he did not say a word, and then he had to borrow a hanky. Nobody has seen him since. There was a picture in the paper, though, from the spring. It is two long marks going up over the top of a mountain, and it says, who is rowing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 55185312d35cd46aad23347ff2bb96e7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
+  Sky: {fileID: 2100000, guid: 99ae0b7cfab12a71019c8d0e61041acf, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8c27b001b39ecf3ea453875548b9135d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 383d5d4e32f0ec9f9437534d3499b189, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 22500
+    FrenzyExit: 21900
+    RestlessEnterVolume: 219159200
+    RestlessExitVolume: 219156000
+    FrenzyEnterVolume: 219210600
+    FrenzyExitVolume: 219201000

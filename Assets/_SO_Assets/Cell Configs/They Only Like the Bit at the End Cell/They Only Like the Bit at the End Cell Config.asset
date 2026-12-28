@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Only Like the Bit at the End Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Only Like the Bit at the End
+  Description: The core is the prize one. It is for the show on Saturday. Mr. Ormerod grows mushrooms, he has four thousand of them, and somebody told him once that a plant does better if you play it something nice. So he carried the gramophone down, and he has tried them on all sorts. They got the brass bands, and they got a man who laughs, and they got all of the slow movements twice. He writes down in a book how they have come on. And they do not care for any of it. A mushroom is not a plant and it has not got an ear for a tune. But then it stops, and there is that bit at the end, where the needle goes round and round, and it goes crackle, and it goes hush, and it goes crackle. They think that it is rain. They think that it is a wood, and it has been raining in it, and it has just left off. They all lean over. And he always gets up and he lifts the needle off, and he says, there now, was that not lovely, and they all go down a bit. And tonight it was warm, and he had had his supper, and he dropped off in his chair with his mouth open. It has been going round since half past ten. By the morning they were over the arms. He could not get out. He won the cup, and they asked him what he played, and he has told everybody that it was the slow movement.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: afdc4faae220c5ac5037b656cbabd667, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1fbea537dd97147f88301f74df96a825, type: 3}
+  Sky: {fileID: 2100000, guid: e35c37bd7c014f746f3c390682d0be25, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6900f39223fc57be51f2fcfac5a328db, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 16ce704fb7bbf9a0c731ff60fc4c71ca, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14600
+    RestlessExit: 14400
+    FrenzyEnter: 25300
+    FrenzyExit: 24700
+    RestlessEnterVolume: 187608200
+    RestlessExitVolume: 187605000
+    FrenzyEnterVolume: 187663600
+    FrenzyExitVolume: 187654000

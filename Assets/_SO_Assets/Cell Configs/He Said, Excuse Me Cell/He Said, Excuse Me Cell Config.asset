@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said, Excuse Me Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said, Excuse Me
+  Description: The core is his mirror. That is him in it. He has been a ghost for four hundred years and he has not started yet. He does not like to make a fuss. You have to go up there in the middle of the night and come out of a wall and shout at people, and he has seen them, and they look tired. So he has been getting ready. He has done it in the mirror, and he has written it on the wall, over and over, so as to get the feel of it. He has done it in capitals. And there is a girl called Lettice who is staying at the castle with an uncle, and she could not sleep, and she went for a look round, and she took the wrong stairs. She came round the corner in her night dress with a candle. She said, boo. He went straight through the floor. She had to wait for him to come back up. She was very nice about it. She said that you have to mean it, that is all, and you should not say sorry first. She showed him with her arms. They went on until four, and by then he could do it to a chair. And so it was the Saturday, and there were ninety people at dinner in the great hall, and there were candles. And he came up through the middle of the table, by the trifle, and they all stopped. He could not remember any of it. He said, excuse me. They have never got over it. Two of them have moved to Portugal.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8b593c8318fc9b2df0d73abbcc14b4c8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0a9d6aaf4d3c7063846b9325c06f20ee, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2450f3ea798f1fc90dadf0a157b8b835, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: afe66d3449fd0f1a9820f370f7860a4a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 24000
+    FrenzyExit: 23400
+    RestlessEnterVolume: 154661200
+    RestlessExitVolume: 154658000
+    FrenzyEnterVolume: 154721600
+    FrenzyExitVolume: 154712000

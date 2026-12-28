@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Does Not Look at All Like a Bishop Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Does Not Look at All Like a Bishop
+  Description: The core is The Fried Egg. It is very hurt. They have all got a little brass plate, all the big stones, and it has got a name on it, and there is a lamp so that you can see. There is The Bishop, and The Wedding Cake, and The Organ, and there are The Two Old Ladies. They have been here for two hundred thousand years, and they had never known what was on the plates. They had supposed that it was something nice. And then there was a school party, and one of them read every one of them out, with her finger under it. Well, it was a dreadful evening. The Bishop is a lady. The Two Old Ladies are brothers. The Fried Egg said that it had always thought of itself as more of a sunrise, and then it did not say anything. And the cave shuts at six, and there was a lot of scraping in the night. In the morning Mrs. Tuckwell came round with her torch and her nine o'clock party, and she says it all by heart, she does not look. She said, and here on your left we have The Handsome Brothers. And here we have The Sunrise. And there is a small one at the back, he is only as high as your knee, and he had never had a plate at all, because he does not look like anything. She put her torch on him. He had got one. It was in very wobbly writing. It said, Clifford.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8b593c8318fc9b2df0d73abbcc14b4c8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 97121e98216bd05ba9174f20e087b331, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fea7b07aea7ad2ad7465615c77f53b5b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 81de8595d2af0604e2d73c6eae420f40, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13000
+    RestlessExit: 12800
+    FrenzyEnter: 23700
+    FrenzyExit: 23100
+    RestlessEnterVolume: 182002200
+    RestlessExitVolume: 181999000
+    FrenzyEnterVolume: 182063600
+    FrenzyExitVolume: 182054000
