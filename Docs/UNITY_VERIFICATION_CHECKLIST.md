@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, They Have Called It After Him So He Has Put It On to They All Bowed and She Looked Behind Her to See Who It Was (2026-12-27, `claude/forest-cells-159`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{sumacwood,privetwood,myrrhwood,weigelawood,kerriawood,plumbagowood,tuberosewood,wintergreenwood,boxwoodwood,skimmiawood,waterlettucewood,hemlockwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] They Have Called It After Him So He Has Put It On: up one side and down the other, from flame to flame, and follow him home.
+- [ ] They Have Not Spoken Since the Hedge and It Has a Hole In: through the hole, and round the end, and through it again, and say good morning.
+- [ ] The Other Two Did Gold and Something Nice and He Did Myrrh: in along the boughs, zig and then zag, and mind your ear.
+- [ ] It Has Been All Trumpets Since Six O Clock This Morning: in at any of the mouths, and out by another one, and come in on the third beat.
+- [ ] Nobody Has Said Who Is Playing but They Are All For It: up between the arms, over the top, and shake whatever you have got.
+- [ ] He Went Through the Plumbago and He Says That It Is a Coat: round the tail from the tip to the cat, in and out of the flowers, and do not say a word.
+- [ ] At Nine O Clock It Got Him by the Nose and Off He Went: along the ribbons with your nose up, right round, and mind the nun.
+- [ ] He Has Been Told Two Minutes and He Has Got a Lot of Teeth: up the stripes, round and round, right to the curl, and spit.
+- [ ] He Only Went Out to Take a Bit off the Side of It: up the ramp, round and round, and do not touch anything.
+- [ ] There Is Him on the Left and Her on the Right and a Bee: from his side to hers, and back again, and take something with you.
+- [ ] All of You Hold Hands and Nobody Is to Let Go of Anybody: along the line from the big one to the cup, and hold on, and wave.
+- [ ] They All Bowed and She Looked Behind Her to See Who It Was: round behind them, over the bent tops, and go down as low as you can in front.
+
 ## 🔴 Twelve forests, He Has Licked All of Them and It Is Not Any Flavour to It Is So Blue That He Has Had to Get Off His Bicycle (2026-12-27, `claude/forest-cells-158`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{burnetwood,lemongrasswood,cardamomwood,ironwoodwood,caperwood,figwortwood,lisianthuswood,galangalwood,sealavenderwood,jarrahwood,pieriswood,ceanothuswood}.py`.

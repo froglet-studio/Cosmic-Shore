@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: All of You Hold Hands and Nobody Is to Let Go of Anybody Cell Config
+  m_EditorClassIdentifier:
+  CellName: All of You Hold Hands and Nobody Is to Let Go of Anybody
+  Description: She had only got the one, and then she looked round and there were eleven. It is how they are. They come out on a bit of string. And they had got to get across to the other side, there was sun there. And there was a main road down the middle, it was all pike. And she said, hold hands. And she counted them. And she said, who is that. And it was a leaf, and he had joined on because it looked nice. And there was a frog with a hat on, and a sign. And he walked out into the middle of it. And he held it up. And there was a pike coming down like a train, and he had not had any breakfast. And he saw the hat. And he stopped. He stopped so hard that his tail came round the front. And they all went over. And the last one was so small that he could not see where he was going, and he waved at the pike. And the pike did not know what to do. Nobody ever had. And he put up one fin. And he has been there every morning since at ten to nine, and he brings his own hat. Fly along the line from the big one to the cup, and hold on, and wave.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0842c4fc5e553b7af4140d8f5806e238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 47551c9463cf5465018740cb01f08b7c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1b5d57c35467bc9cfcc41280be0a6eff, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ddcce1389bad11aa11e535f9af475f27, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 7800
+    FrenzyExit: 7200
+    RestlessEnterVolume: 23257200
+    RestlessExitVolume: 23254000
+    FrenzyEnterVolume: 23305600
+    FrenzyExitVolume: 23296000
