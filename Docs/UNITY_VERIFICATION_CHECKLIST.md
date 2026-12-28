@@ -5293,6 +5293,21 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 There Is Only the One That Keeps It Warm, It Is Not Coming Out of There Now It Has Got a Handle, It Has Let Go Twice and Come Straight Back for Another Go, It Has Come to See If He Would Mind Turning It Down, She Was Told It Is a Boy and She Is Doing It in Yellow, There Is a Boat in It and It Is Not in the Other End, It Has Not Got Any Money and He Is Not Bringing It Up, It Has Gone Through Four Gardens and It Has Got a Sheet, It Has Knocked Them All Over and It Is Walking Up and Down (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **There Is Only the One That Keeps It Warm**: does it read as an otter curled round, and do you see the spout and the handle?
+2. **It Is Not Coming Out of There Now It Has Got a Handle**: does it read as a crab, and do you see the bucket under it?
+3. **It Has Let Go Twice and Come Straight Back for Another Go**: do you see an umbrella, and that the crow is the wrong way up?
+4. **It Has Come to See If He Would Mind Turning It Down**: does it read as a giraffe, and do you see the lighthouse?
+5. **She Was Told It Is a Boy and She Is Doing It in Yellow**: does it read as a gorilla, and do you see the needles and the scarf?
+6. **There Is a Boat in It and It Is Not in the Other End**: does it read as a monkey, and do you see that it's looking down a telescope?
+7. **It Has Not Got Any Money and He Is Not Bringing It Up**: does it read as a bear, and do you see the van?
+8. **It Has Gone Through Four Gardens and It Has Got a Sheet**: does it read as a rhinoceros, and do you see the sheet and the shirt?
+9. **It Has Knocked Them All Over and It Is Walking Up and Down**: does it read as a pigeon, and do you see the board and the pieces?
+10. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Was There Before the Towels and It Has Not Got One, She Has Done Four Pages and He Has Done the Title, You Can Come Across When It Has Finished Being on It, It Has Got to the Thirty First Floor and Had a Plant, He Has Never Been Late and He Does Not Take Chickens, It Has Asked Him to Go Round by the Park, She Wants It the Same as It Was but on Purpose, He Thinks It Is a Bigger Dog a Long Way Off, It Has Been Past That Lamp Two Hundred Times, It Is Lying on Half Past Two and Nobody Has Had Their Tea (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

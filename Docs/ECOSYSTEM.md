@@ -19533,6 +19533,20 @@ And ten more, from a seal on a sun lounger to a lizard on a sundial:
 
 They ask for a beach by a hotel, a writer's desk, a village with a river, a tall front of glass, a street before it is light, a town in the rain, a hairdresser's, a shed, a front room, and a garden with one warm stone.
 
+And nine more, from an otter in a teapot to a pigeon on a chess board:
+
+- **There Is Only the One That Keeps It Warm**: an otter pup asleep in a teapot, wrapped right round the core.
+- **It Is Not Coming Out of There Now It Has Got a Handle**: a crab on the rim of a child's bucket, and the core's in there with a bit of water.
+- **It Has Let Go Twice and Come Straight Back for Another Go**: a crow hanging upside down off an umbrella in the wind, and the core's where the ribs all meet.
+- **It Has Come to See If He Would Mind Turning It Down**: a giraffe looking in at the top of a lighthouse, and the core's the lamp.
+- **She Was Told It Is a Boy and She Is Doing It in Yellow**: a gorilla sat knitting a very long scarf, and the core's the ball of wool in her lap.
+- **There Is a Boat in It and It Is Not in the Other End**: a monkey at a telescope on the sea front, and the core's in the barrel of it.
+- **It Has Not Got Any Money and He Is Not Bringing It Up**: a polar bear leaning on the counter of an ice cream van, and the core's the big scoop.
+- **It Has Gone Through Four Gardens and It Has Got a Sheet**: a rhinoceros going right over the core at a run, with somebody's washing on its horn.
+- **It Has Knocked Them All Over and It Is Walking Up and Down**: a pigeon walking over a chess board with the pieces all down, and the core's where the king was.
+
+They ask for a kitchen with a stove, a harbour wall, a street with a wind down it, a rock with a light on it, a house with a pane of glass, a sea front with railings, the last road before the ice, four gardens in a row, and a park with a table.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
