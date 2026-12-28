@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Which One of You Was It, Eighty-One, It Is Lovely Here, You Must Come, No, Not the Blue One, Am I Early, Do Not Look Now** (2026-12-25), six cells:
+
+- **Which One of You Was It**: It was one a minute ago. They're looking at each other, and they've both got half a hat. They both say they were here first. There's a very small one gone off over the church, and nobody's noticed yet.
+- **Eighty-One**: It's never waited for anything. It's got eighty-one, and they're on sixty-four, and there's an old lady who wants to try the olives. All its hair's stood up. Every light in the shop's gone out twice.
+- **It Is Lovely Here, You Must Come**: It's only gone next door. It's got all its boxes, and it's got a lampshade on its head because there wasn't a box. There's a postman stood where it was with a parcel, and he's looking at the ground.
+- **No, Not the Blue One**: It's only ever about the ice age. It says no, not the blue one, and it says put it back, Susan. There's a village on it that's written it all down for four hundred years, and they still don't know who Susan is. It's turned over once.
+- **Am I Early**: It's got the invitation, it's got it with it, it says Thursday. Everybody's in their trunks. It's stood by the paddling pool with its coat on, and a man's gone to find somebody. It says it'll just wait here.
+- **Do Not Look Now**: There's a man coming to draw a map. It's forgotten what it does with its trees. It's got one road crossed over the other, and now it's leaning, and it's never leaned. It's whistling. All the other hills have started whistling.
+
 **It's the One Off the Advert, And What Do We Say, It Is the Thought That Counts, I Meant to Do That, It Was a Very Bright Room, No, No, It Is Lovely** (2026-12-25), six cells:
 
 - **It's the One Off the Advert**: It's had it in its head since Tuesday. It goes round the top, and along by the church, and it only knows the one bit. The hills either side have got pillows on. It doesn't know it's doing it. If you say, it says doing what, and it stops, and then it goes hm.

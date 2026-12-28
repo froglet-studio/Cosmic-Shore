@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Which One of You Was It, Eighty-One, It Is Lovely Here, You Must Come, No, Not the Blue One, Am I Early, Do Not Look Now (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Which One of You Was It, Eighty-One, It Is Lovely Here, You Must Come, No, Not the Blue One, Am I Early, Do Not Look Now". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Which One of You Was It**: Between the two of them, and don't take sides
+2. **Eighty-One**: Along the counter, and take a ticket first
+3. **It Is Lovely Here, You Must Come**: Round the boxes to the door, it's not the old door
+4. **No, Not the Blue One**: Up past its mouth, and don't wake it
+5. **Am I Early**: Through its arms, it's holding them out
+6. **Do Not Look Now**: Between it and the man, and whistle
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It's the One Off the Advert, And What Do We Say, It Is the Thought That Counts, I Meant to Do That, It Was a Very Bright Room, No, No, It Is Lovely (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It's the One Off the Advert, And What Do We Say, It Is the Thought That Counts, I Meant to Do That, It Was a Very Bright Room, No, No, It Is Lovely". Never run in Unity. Toy Box, Cell Selector.
