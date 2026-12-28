@@ -46004,3 +46004,40 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **They All Looked for an Hour Before Anybody Asked Him**: can you find the key in the dark doorway?
 31. **Nobody Could Hear What He Was Saying and They Drew Him**: does the core look as if it is shouting inside the helmet?
 32. **He Built It to Be by Himself and They All Came to Lunch**: does the lunch table go round the front, full of guests?
+
+## 🔴 Thirty-two more small worlds: a hut with a frog in it to a zebra in the wrong wood (2026-12-28, `claude/small-worlds-63`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **He Told the Burglars to Have Anything but Not to Move It**: is the hut plain to see, with its roof on?
+2. **He Said I Am the Company and He Got His Spoon**: does the core look like a face in a great wig?
+3. **It Was Windy and Then It Rained a Bit and Then They Left**: do the hoops go back like the inside of a barn?
+4. **They Said if He Stopped Throwing Them Out Throw Him Out**: can you see the pages falling and the four men below?
+5. **He Asked for Four Weeks and It Was Four Months**: do the pipes stand up behind the core as an organ?
+6. **He Would Not Have Another One and You Can Hear It Squeak**: can you find the four legs of the chair round the core?
+7. **He Did It All With the Two That Still Worked**: does it read as a guitar with the core in the hole?
+8. **They Shut the Door and Nobody Could Tell When It Stopped**: do the rings go away from you to a door?
+9. **He Had Some of What They Were Having and He Joined In**: do they read as goats, up on their back legs?
+10. **They Heard It Through the Floor While It Was Rising**: does it read as a croissant with its points down?
+11. **She Dropped It and She Said That Is How We Do It Here**: are the apples in rings, with the pan in the air above?
+12. **It Went In by Itself and He Did Not Take It Out**: does the pot look big enough to swim in?
+13. **They Had a Clear Out and Somebody Had to Try It**: do you look in at the end of a barrel, with a web at the top?
+14. **He Said Come Quickly and I Am Drinking the Stars**: do the bubbles rise from the bottle on both sides of the core?
+15. **He Did It to Be Rude and They Asked Him for Some More**: do the thin things in the air read as crisps?
+16. **She Could Not Eat Any of It and It Was Named After Her**: from outside, can you see her head and arms above the skirt?
+17. **You Turn This One and That One Turns All by Itself**: can you read the row of numbers in the little windows?
+18. **They All Fell Out While Everybody Was Standing Up**: do the squares of paper look as if they are falling?
+19. **He Did Not Look Up He Only Held His Hand Out**: does it read as two slices with something between?
+20. **He Rolled One Up and He Held It Out Over the Counter**: is the core the ice cream, with drips over the edge?
+21. **He Had Swallowed a Pin and He Had Been Under a Cow**: can you follow the stairs all the way round?
+22. **He Said No Husband and She Thought About It for a Bit**: does the core sit in a cup, with the tune going up as steam?
+23. **They Had All Had a Big Dinner and It Was the Slow One**: does it feel like a bang, with the drum below?
+24. **He Was Eleven and He Did Not Tell Anybody Till Later**: does it read as a lolly with a stick, and is the core easy to see inside it?
+25. **It Came Open on the Steps of the Opera House**: does it read as a zip that has opened round the core?
+26. **They All Had a Hole in Them and It Was Near the Point**: can you see the hole near each point?
+27. **Come Here I Want You and He Had Spilt It on His Trousers**: do the rings go from one cup to the other past the core?
+28. **She Thought It Would All Melt and She Shut the Oven Door**: does it read as one biscuit broken in half?
+29. **It Had Learned All of Them From Him and It Did Them All**: is the parrot plain to see on top of the cage?
+30. **He Said If There Are More Then They Have Got Visitors**: do they read as birds, and is there room to fly among them?
+31. **He Did It in the Bath with His Boots On**: can you see that he is running in the bath, and does he look as if he stands on the shirts?
+32. **There Was a Queue to See It and It Bit the Man in Front**: does it read as a zebra from the first view?
