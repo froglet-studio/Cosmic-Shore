@@ -1232,6 +1232,12 @@ Each of these was wrong in the first picture and right after the change named.
 * **A small wild animal needs its own odd part made plain**: the water bear was a sow until its body was cut into four rolls, each with a pair of clawed legs joined to it.
 * **Loose tiles near the feet are read as more animals**: four legs drawn a little apart from the body became piglets.
 * **Two states need the cause in the picture**: a grasshopper on the stem tells why the leaf has folded, sun and rain tell why the barrel became an animal.
+* **An object everybody knows names the animal that uses it**: the knobbed bone made a plain cigar of a bird a bearded vulture, sure 5, and the pellet with its row of ribs did the same for the owl.
+* **Raised wings side on: two fans of long parallel feathers**, the near one leaning back and the far one forward, each feather two or three tiles long, lengths following the outline of the wing.
+* **Jaws are a wedge, never a bracket**: a deep square gap between two long bars is a digging machine; the upper jaw starts low at the hinge and thins towards the nose.
+* **The young wear their mother's shape**: low lumps in a crocodile's jaws were plovers to both judges; given long jaws, a tail and bent legs they were her young.
+* **Young ones on or beside their parent: few and big.** Nine tiny seahorses joined into three chains; six with space round each read at once.
+* **The crystal can hang clear above a low, long subject**, which then keeps every tile of its own.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

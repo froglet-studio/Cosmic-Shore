@@ -28715,6 +28715,104 @@ MonoBehaviour:
     - shelf: BringsItsOwnSpringFlora
       config: BringsItsOwnSpring Flora Time
       id: 036552418a54160b520babbef49edba8
+  - Name: HisTurn
+    configs:
+    - shelf: HisTurnFlora
+      config: HisTurn Flora Charge
+      id: 22610b2256907965bc626a89b9fbfcff
+    - shelf: HisTurnFlora
+      config: HisTurn Flora Mass
+      id: b4f05e24cf91f989fc43814c4a67fba6
+    - shelf: HisTurnFlora
+      config: HisTurn Flora Space
+      id: cb0d5645b05315ed41f67b70727f58b3
+    - shelf: HisTurnFlora
+      config: HisTurn Flora Time
+      id: a89f5689a4987cc01f92db2d53f5b11b
+  - Name: SoftestTeeth
+    configs:
+    - shelf: SoftestTeethFlora
+      config: SoftestTeeth Flora Charge
+      id: 2fd564ea0048923c1c9dfff060225c9f
+    - shelf: SoftestTeethFlora
+      config: SoftestTeeth Flora Mass
+      id: 7959d248ab73ed068ed1f61973c6f128
+    - shelf: SoftestTeethFlora
+      config: SoftestTeeth Flora Space
+      id: ef4099d42d86770e0531c281ac7c1f37
+    - shelf: SoftestTeethFlora
+      config: SoftestTeeth Flora Time
+      id: 6b0f0c126bfffca1563f9e5830c9e32b
+  - Name: ThrowsAwayAFeather
+    configs:
+    - shelf: ThrowsAwayAFeatherFlora
+      config: ThrowsAwayAFeather Flora Charge
+      id: fb2c370530a6356b669534a70b26d6df
+    - shelf: ThrowsAwayAFeatherFlora
+      config: ThrowsAwayAFeather Flora Mass
+      id: fb1425a8adbd2a888d663ebf84153226
+    - shelf: ThrowsAwayAFeatherFlora
+      config: ThrowsAwayAFeather Flora Space
+      id: ee961a5236cb111332230f6e9fcc4d78
+    - shelf: ThrowsAwayAFeatherFlora
+      config: ThrowsAwayAFeather Flora Time
+      id: c1dc5530b8000f275359533281bb7f22
+  - Name: LastNightsDinner
+    configs:
+    - shelf: LastNightsDinnerFlora
+      config: LastNightsDinner Flora Charge
+      id: 7b68ea02549087b51c5bdf1b84c11c34
+    - shelf: LastNightsDinnerFlora
+      config: LastNightsDinner Flora Mass
+      id: 7b2fd60dcc5cb081980313f36d626d6c
+    - shelf: LastNightsDinnerFlora
+      config: LastNightsDinner Flora Space
+      id: 29be794ab9ef65505476dc23473387e6
+    - shelf: LastNightsDinnerFlora
+      config: LastNightsDinner Flora Time
+      id: 0c052be87149a40305172bc488c1d267
+  - Name: FliesWithoutWings
+    configs:
+    - shelf: FliesWithoutWingsFlora
+      config: FliesWithoutWings Flora Charge
+      id: ac8a843c54ecf54be22e269da6fc863e
+    - shelf: FliesWithoutWingsFlora
+      config: FliesWithoutWings Flora Mass
+      id: cfc3798b0be09618c0274dd9a9c1dc83
+    - shelf: FliesWithoutWingsFlora
+      config: FliesWithoutWings Flora Space
+      id: dea84e7a1e9580ad0c549fcf75098048
+    - shelf: FliesWithoutWingsFlora
+      config: FliesWithoutWings Flora Time
+      id: c5bf565c5e4c25dcaf3e307abdc06657
+  - Name: CrackAndSupper
+    configs:
+    - shelf: CrackAndSupperFlora
+      config: CrackAndSupper Flora Charge
+      id: e7e1b5fe76ebe841f7dead65f5e6775d
+    - shelf: CrackAndSupperFlora
+      config: CrackAndSupper Flora Mass
+      id: 78338ce7e41f81753030cd5c7281d6fe
+    - shelf: CrackAndSupperFlora
+      config: CrackAndSupper Flora Space
+      id: 31fbb23b1ea194170a50fd286f0fc596
+    - shelf: CrackAndSupperFlora
+      config: CrackAndSupper Flora Time
+      id: db592963380b348e67041d8744ab30d1
+  - Name: LetGravityDoIt
+    configs:
+    - shelf: LetGravityDoItFlora
+      config: LetGravityDoIt Flora Charge
+      id: a4317c390073cf38853416b9b9991fad
+    - shelf: LetGravityDoItFlora
+      config: LetGravityDoIt Flora Mass
+      id: 523aa8a3c8cba47c1cd1956cef28bfb5
+    - shelf: LetGravityDoItFlora
+      config: LetGravityDoIt Flora Space
+      id: 5db1748163aa446d1b9de0d1447b0de6
+    - shelf: LetGravityDoItFlora
+      config: LetGravityDoIt Flora Time
+      id: c15e867bd8f262efc0e5e9cd888043ec
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -32876,6 +32974,20 @@ MonoBehaviour:
     Description: "It is over it in ten minutes. Each element is its own plant."
   - Species: BringsItsOwnSpring
     Description: "The only stove in the wood. Each element is its own plant."
+  - Species: HisTurn
+    Description: "She laid them. He did the rest. Each element is its own plant."
+  - Species: SoftestTeeth
+    Description: "She can feel an egg crack with these. Each element is its own plant."
+  - Species: ThrowsAwayAFeather
+    Description: "Patience, and one good feather. Each element is its own plant."
+  - Species: LastNightsDinner
+    Description: "It keeps the good part and hands back the rest. Each element is its own plant."
+  - Species: FliesWithoutWings
+    Description: "It has crossed oceans this way. Each element is its own plant."
+  - Species: CrackAndSupper
+    Description: "Her mother took seven years to teach her. Each element is its own plant."
+  - Species: LetGravityDoIt
+    Description: "It has no teeth, so it uses a mountain. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

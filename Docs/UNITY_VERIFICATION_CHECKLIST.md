@@ -5562,6 +5562,18 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 CrackAndSupper, LetGravityDoIt, ThrowsAwayAFeather, LastNightsDinner, FliesWithoutWings, HisTurn, SoftestTeeth (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **CrackAndSupper**: does the great domed back read as a chimpanzee, not a bear, and the stone as a stone?
+2. **LetGravityDoIt**: do the splinters over the lower bone read as splinters, not a little bridge?
+3. **ThrowsAwayAFeather**: does the thing on the water read as a feather, and the same bird in both pictures?
+4. **LastNightsDinner**: do the skull, leg bones and ribs below read as bones, not a hut and posts?
+5. **FliesWithoutWings**: do the threads read as silk, not as more legs?
+6. **HisTurn**: do the small ones read as seahorses leaving the big one's belly?
+7. **SoftestTeeth**: do the two small ones read as riding in the jaws, not as teeth?
+
 ## 🔴 OneMakesTwo, SewnShut, JustAddWater, RightTool, SaysSorry, BringsItsOwnSpring (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
