@@ -1411,6 +1411,9 @@ Each of these was wrong in the first picture and right after the change named.
 * Stripes work as an outline with some bands filled and dark between; the whole animal must be the outline.
 * One shape in four different things (a curl, a fork) is named at once by the set, and carries its weakest panel.
 * A river standing upright is a tree: draw it from above and let it run sideways into three wavy lines.
+* Classroom sets (insect mouths, insect legs, leaves on a stem, young and grown) are named by theme AND by every item: the best six in a row so far.
+* A ring of leaves seen level is a clump: tip each ring so the near leaves hang low and the far ones stand high.
+* An animal at a flower needs both its wings; the bat with one wing was a rabbit.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

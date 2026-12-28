@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 LeftByTheTide, NothingLikeTheirMother, TableForOne, KnifeForkStraw, OneLegFourJobs, NotADinosaurAmongThem (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **LeftByTheTide**: does the sand dollar's star still show?
+2. **NothingLikeTheirMother**: is the jellyfish's stalked young seen as an animal?
+3. **TableForOne**: is the bat a bat?
+4. **KnifeForkStraw**: is the butterfly's rolled tongue taken for a snail?
+5. **OneLegFourJobs**: are these legs, with no body beside them?
+6. **NotADinosaurAmongThem**: is the mosasaur a reptile, or a fish?
+
 ## 🔴 BadWeather, NothingToSneezeAt, WearingStripes, OverTheHump, RoundItGoes, SameIdea (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
