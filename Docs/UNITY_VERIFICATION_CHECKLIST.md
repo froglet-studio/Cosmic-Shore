@@ -5562,6 +5562,16 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 MindTheIce, PaysItsRent, EveryoneLeads, BestShadeThereIs, BentForTheJob (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **MindTheIce**: does the thing between the two penguins read as an egg, not a chick?
+2. **PaysItsRent**: does the big ring read as one root knob enlarged and cut open?
+3. **EveryoneLeads**: do the seven read as one V of geese from far away?
+4. **BestShadeThereIs**: is the calf seen under its mother, with its own ear and trunk?
+5. **BentForTheJob**: do the two halves of the bill cross, and does the hanging thing read as a cone?
+
 ## 🔴 CrackAndSupper, LetGravityDoIt, ThrowsAwayAFeather, LastNightsDinner, FliesWithoutWings, HisTurn, SoftestTeeth (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

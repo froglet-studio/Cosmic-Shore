@@ -1238,6 +1238,10 @@ Each of these was wrong in the first picture and right after the change named.
 * **The young wear their mother's shape**: low lumps in a crocodile's jaws were plovers to both judges; given long jaws, a tail and bent legs they were her young.
 * **Young ones on or beside their parent: few and big.** Nine tiny seahorses joined into three chains; six with space round each read at once.
 * **The crystal can hang clear above a low, long subject**, which then keeps every tile of its own.
+* **An egg shows its round underside**: the first one stood on the ice behind loose toes and was a chick to both judges; lifted clear, with one end rounder, it was an egg.
+* **A flock is few and spaced**: nine geese wingtip to wingtip were a zigzag, seven with air between them a skein at first sight.
+* **Something shown larger needs a ring round it and a pointer to where it came from**: both judges read the cut root knob as a magnified view.
+* **The crystal must not sit inside a big body**: lower the whole animal until the crystal hangs over its back.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
