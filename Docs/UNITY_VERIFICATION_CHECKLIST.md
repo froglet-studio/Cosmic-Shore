@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Eyes on Your Own Sky, It Said Back in Ten Minutes, You Will Be Finding It in August, They Will Be Held Up, With a Big Loop on the F, Is That Where We Are Going (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Eyes on Your Own Sky, It Said Back in Ten Minutes, You Will Be Finding It in August, They Will Be Held Up, With a Big Loop on the F, Is That Where We Are Going". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Eyes on Your Own Sky**: Between the desks, and do not look at anybody else's
+2. **It Said Back in Ten Minutes**: Along the rainbow to where it stops, then down the ladder
+3. **You Will Be Finding It in August**: Under the shoe while it is pouring, then round by the bath
+4. **They Will Be Held Up**: Round the table, then out to meet everybody coming up the beach
+5. **With a Big Loop on the F**: Down the street with a window on each side, and find the one it likes
+6. **Is That Where We Are Going**: Between the chimneys and the snow, and see which way it is going
+7. Frame rate in each with the plants grown.
+
 ## 🔴 And Once More for Luck, It Shut Its Eyes and Everything, It Is Only Eleven Yards, Can Anybody Swap Me Tuesday, Swallow First, There Is One Going Mm (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "And Once More for Luck, It Shut Its Eyes and Everything, It Is Only Eleven Yards, Can Anybody Swap Me Tuesday, Swallow First, There Is One Going Mm". Never run in Unity. Toy Box, Cell Selector.

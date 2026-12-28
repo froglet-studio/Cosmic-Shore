@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Eyes on Your Own Sky, It Said Back in Ten Minutes, You Will Be Finding It in August, They Will Be Held Up, With a Big Loop on the F, Is That Where We Are Going** (2026-12-25), six cells:
+
+- **Eyes on Your Own Sky**: There's forty of them in rows. They've to do a sheep. There's one's looking at the next one's, and it's done a rabbit, and now they've both done a rabbit.
+- **It Said Back in Ten Minutes**: It's lovely as far as the church. Then it just stops, and there's a ladder, and four pots with the lids off, and a note.
+- **You Will Be Finding It in August**: It only came for the weekend. It's in the bed. It's in the butter. There's a camel in the bath, and you shake your shoe out, and there's another one.
+- **They Will Be Held Up**: It's done sandwiches. It's got nine chairs out. It keeps going to look at the sea, and then the tide comes, and it's brought everybody.
+- **With a Big Loop on the F**: It's done the whole street. It wants a big loop. It's not happy with it. It breathes on that one and has another go, and there's a baker's where it's got it right.
+- **Is That Where We Are Going**: It was coming down lovely. It's stopped level with the chimneys. It's had a look, and there's some of it going back up, and there's one says well I've got my coat on now.
+
 **And Once More for Luck, It Shut Its Eyes and Everything, It Is Only Eleven Yards, Can Anybody Swap Me Tuesday, Swallow First, There Is One Going Mm** (2026-12-25), six cells:
 
 - **And Once More for Luck**: It's having its picture taken. It's stood lovely, it's been stood lovely since the ice went. And it blinks. That's the twelfth one. There's cloud in its eyes in all of them.
