@@ -1166,6 +1166,9 @@ Each of these was wrong in the first picture and right after the change named.
 * **Nose to nose needs a gap you can see.** Two heads that overlap are one lump.
 * **An ear on a tiled body must stand out at its back edge**, or it is part of the wall.
 * **Small animals in a row all face the same way and do not touch.** Beak to beak they were one shape.
+* **A curled-up animal is a thick C, a head and a tail, each with a dark line round it.** A filled disc was nothing.
+* **Small things on a big one: leave the big one hollow and set them in ONE layer** against the sky. Over a filled body they were scribble.
+* **A trick told in two pictures** (the wing dragged, the wing whole) names the bird, though the bird alone would not be named.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

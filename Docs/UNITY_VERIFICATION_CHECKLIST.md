@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 NeverFarFromHer, UntilTheNutsAreRipe, NotReallyBroken, AllAboard, AFreeRide, SlowlyThenAtOnce (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NeverFarFromHer**: do the long flippers read as flippers, not legs?
+2. **UntilTheNutsAreRipe**: does the dormouse read as one curled animal with a tail?
+3. **NotReallyBroken**: does the wing on the ground show, and which picture comes first?
+4. **AllAboard**: do the young read as riding on her, not inside her?
+5. **AFreeRide**: do the remoras touch the shark?
+6. **SlowlyThenAtOnce**: does the white cloud read as snow, not as a bush?
+
 ## 🔴 AllInARow, AnHourOld, UnderHerWing, HoldsOnBehind, ByTheScruff (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
