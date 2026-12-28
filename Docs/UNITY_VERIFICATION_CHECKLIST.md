@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 NeverGetsQuiet, ShortOfBreath, NobodyPutTheLightOn, FourWaysToBeALizard, FeetOnTheHead, EightLegsFourTrades (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NeverGetsQuiet**: is the jaguar spotted enough?
+2. **ShortOfBreath**: does the marmot read as a marmot, or a bird?
+3. **NobodyPutTheLightOn**: is the gulper eel's tail understood?
+4. **FourWaysToBeALizard**: does the frill read as a frill, or a tail fan?
+5. **FeetOnTheHead**: a nautilus, or an ammonite?
+6. **EightLegsFourTrades**: are the four told apart at a glance?
+
 ## 🔴 NeverHeardOfRain, UpBeforeTheSun, EverybodySeesEverybody, RoomInFront, NotComingBack, WhiteMostOfTheYear (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

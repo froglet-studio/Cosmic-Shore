@@ -1448,6 +1448,10 @@ Each of these was wrong in the first picture and right after the change named.
 * A curled-up animal is a loaf and an owl from in front at this size is a person in a hood: use the side view.
 * Two horns side by side say cow; one long horn says antelope. A beak drawn as a filled shape touching the face beats a chain of tiles, which floats away.
 * Stripes may be gaps between bars, but a body made only of bars is a rib cage: keep the shoulders solid.
+* Four spiders or four squid-kin from above or side on are told apart by leg thickness and outline alone: exaggerate the one difference.
+* Ridged horns must bend back over the body in one half circle; a horn that sweeps up is read as a trunk or a tail.
+* Two animals with fins like ears in one set are read as the same animal twice: a hatchetfish replaced the vampire squid beside the dumbo octopus.
+* A frill all round a face from in front is a lion. Side on, with the frill behind an open jaw, it is a lizard.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
