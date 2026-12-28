@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: GrowsItsSupperFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 0e46d62f561386f6a3ffe6d119a634c0, type: 2}
+  - {fileID: 11400000, guid: 31194dc88ce51ab3776ba7c2317a6a98, type: 2}
+  - {fileID: 11400000, guid: 376b062e1f9be1d71b0e04012decb427, type: 2}
+  - {fileID: 11400000, guid: f26c4231d560ac3ce8d1d4d1b0049c9d, type: 2}

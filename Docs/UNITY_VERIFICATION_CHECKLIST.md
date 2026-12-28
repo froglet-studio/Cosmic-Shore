@@ -5562,6 +5562,18 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 BringsItsOwnShade, BreathesAllDay, SunTime, GrowsItsSupper, SeatsForThree, SecondsOut, GoodBigLeaf (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **BringsItsOwnShade**: does the dome read as wings, with the legs under it?
+2. **BreathesAllDay**: does the hill read as earth, not as towers? Can the four arrows be read?
+3. **SunTime**: does the lower lizard show under its ledge?
+4. **GrowsItsSupper**: do the held-up pieces read as leaves?
+5. **SeatsForThree**: do the three chicks read as chicks?
+6. **SecondsOut**: do the two read as kangaroos boxing?
+7. **GoodBigLeaf**: does the roof read as a leaf held up?
+
 ## 🔴 EverybodyOn, BackInTheBank, OpensAfterTheFire, BackInEverybody, SaysAh, JustAnotherReed (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

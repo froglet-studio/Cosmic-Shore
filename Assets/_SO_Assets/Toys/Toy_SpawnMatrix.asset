@@ -28421,6 +28421,104 @@ MonoBehaviour:
     - shelf: BackInEverybodyFlora
       config: BackInEverybody Flora Time
       id: a16d6c5348fd20de28038f2c1bf8b332
+  - Name: SunTime
+    configs:
+    - shelf: SunTimeFlora
+      config: SunTime Flora Charge
+      id: faedb3fa1d1a12ee8d4e379361238a1c
+    - shelf: SunTimeFlora
+      config: SunTime Flora Mass
+      id: 7ebbb08caff7459c5f65964ca7fb97ac
+    - shelf: SunTimeFlora
+      config: SunTime Flora Space
+      id: 00f69e45f1f37a121a7b03047d98c0eb
+    - shelf: SunTimeFlora
+      config: SunTime Flora Time
+      id: 4a42c97a50777cd3f701c6d6f2d10737
+  - Name: GrowsItsSupper
+    configs:
+    - shelf: GrowsItsSupperFlora
+      config: GrowsItsSupper Flora Charge
+      id: 376b062e1f9be1d71b0e04012decb427
+    - shelf: GrowsItsSupperFlora
+      config: GrowsItsSupper Flora Mass
+      id: 0e46d62f561386f6a3ffe6d119a634c0
+    - shelf: GrowsItsSupperFlora
+      config: GrowsItsSupper Flora Space
+      id: f26c4231d560ac3ce8d1d4d1b0049c9d
+    - shelf: GrowsItsSupperFlora
+      config: GrowsItsSupper Flora Time
+      id: 31194dc88ce51ab3776ba7c2317a6a98
+  - Name: SeatsForThree
+    configs:
+    - shelf: SeatsForThreeFlora
+      config: SeatsForThree Flora Charge
+      id: b2589ccc2cff505c38b60476069366ed
+    - shelf: SeatsForThreeFlora
+      config: SeatsForThree Flora Mass
+      id: ac7649890d94e0feb0c25aa6fa293c69
+    - shelf: SeatsForThreeFlora
+      config: SeatsForThree Flora Space
+      id: 1cf8181ad7380094b702e915982f2ecb
+    - shelf: SeatsForThreeFlora
+      config: SeatsForThree Flora Time
+      id: b0b4280e4c7ad432789e1389876b451a
+  - Name: SecondsOut
+    configs:
+    - shelf: SecondsOutFlora
+      config: SecondsOut Flora Charge
+      id: 20a63d065235cbed6f0a2b2a4fe4850a
+    - shelf: SecondsOutFlora
+      config: SecondsOut Flora Mass
+      id: e8460f7ef2fcb9ca3f2fa7286872ce57
+    - shelf: SecondsOutFlora
+      config: SecondsOut Flora Space
+      id: 06a17d3c98fde34d15a430a0dc5877a2
+    - shelf: SecondsOutFlora
+      config: SecondsOut Flora Time
+      id: 11eba2bf3f52abf20072611fcee6025f
+  - Name: GoodBigLeaf
+    configs:
+    - shelf: GoodBigLeafFlora
+      config: GoodBigLeaf Flora Charge
+      id: 6aecea723e5c499cee9a951c8f3f6e53
+    - shelf: GoodBigLeafFlora
+      config: GoodBigLeaf Flora Mass
+      id: 0a5c91ccc66fde115093b82408de286f
+    - shelf: GoodBigLeafFlora
+      config: GoodBigLeaf Flora Space
+      id: 427787efcc1ba931ba98f2358fdece49
+    - shelf: GoodBigLeafFlora
+      config: GoodBigLeaf Flora Time
+      id: bd578442d7e79b60de8f41d65ff1bc93
+  - Name: BringsItsOwnShade
+    configs:
+    - shelf: BringsItsOwnShadeFlora
+      config: BringsItsOwnShade Flora Charge
+      id: d3144eba75777f58ce45eafbefd71f5e
+    - shelf: BringsItsOwnShadeFlora
+      config: BringsItsOwnShade Flora Mass
+      id: f269c4e9fe1ec7c4e34ef5da03cd9db5
+    - shelf: BringsItsOwnShadeFlora
+      config: BringsItsOwnShade Flora Space
+      id: ecfb95f258c75b5f66af2f4a6780b897
+    - shelf: BringsItsOwnShadeFlora
+      config: BringsItsOwnShade Flora Time
+      id: a3bc66aa3ca7309c5ec61903ae13d6a2
+  - Name: BreathesAllDay
+    configs:
+    - shelf: BreathesAllDayFlora
+      config: BreathesAllDay Flora Charge
+      id: 879831939b9f2c4d9377bbbf57a0af9c
+    - shelf: BreathesAllDayFlora
+      config: BreathesAllDay Flora Mass
+      id: 15ff089fdbd4d452f21cf6fb49db90cc
+    - shelf: BreathesAllDayFlora
+      config: BreathesAllDay Flora Space
+      id: fe018806b56ac8736ad8f72451574796
+    - shelf: BreathesAllDayFlora
+      config: BreathesAllDay Flora Time
+      id: 7bc7f3e09eb3b078e210d4919ae382d6
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -32540,6 +32638,20 @@ MonoBehaviour:
     Description: "Some doors only open that way. Each element is its own plant."
   - Species: BackInEverybody
     Description: "Nobody is late twice. Each element is its own plant."
+  - Species: SunTime
+    Description: "A clock with four legs. Each element is its own plant."
+  - Species: GrowsItsSupper
+    Description: "They have never eaten a leaf. Each element is its own plant."
+  - Species: SeatsForThree
+    Description: "Boarding from the stern only. Each element is its own plant."
+  - Species: SecondsOut
+    Description: "The tail does most of the standing. Each element is its own plant."
+  - Species: GoodBigLeaf
+    Description: "It keeps the good ones. Each element is its own plant."
+  - Species: BringsItsOwnShade
+    Description: "Fish like a shady spot. Each element is its own plant."
+  - Species: BreathesAllDay
+    Description: "Built by a million who have never seen it. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

@@ -1218,6 +1218,11 @@ Each of these was wrong in the first picture and right after the change named.
 * **An animal in a burrow must not be cut in the same slabs as the bank**: keep it clear of the floor on a bed of thin tilted leaves, and give it its odd parts at both ends (bill, flat tail).
 * **The crystal eats what is nearest to it**: move the scene until the crystal hangs in a real gap, an open mouth or the air beside a neck.
 * **A clay dome cut open beside two birds is a bowerbird to everybody**, and the game has two bowers. The ovenbird was dropped.
+* **An arrow is a shaft and two long barbs running back from the very tip.** Barbs that stand clear of the shaft are a bird; a stepped head is a cross.
+* **Earth is upright flutes of uneven height, never courses**: courses are a castle.
+* **A piece of leaf is five strips side by side making a pointed oval**, never rows stacked up.
+* **Show the trick beside the plain animal**: a heron standing, then the same legs under a dome of wings. Alone, the dome is an igloo.
+* **An ape or any broad face wants its front nearly flat to you** (lean the halves 0.2, not 0.6), or it splits down the middle.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
