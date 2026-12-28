@@ -17,7 +17,7 @@ SEED = 1674
 NAME = "Nobody Pushed Her, She Just Went"
 DESCRIPTION = "There's a pier, and there's a tower on the end of it, and there's a ramp, and there's a horse walks up the ramp by itself. It goes four times a day. And there's a girl up there, she's sat on the rail in a bathing suit and a helmet, and it comes past and she gets on it. And it has a look. It puts its feet down over the edge on the slopey bit, and it thinks. It'd stand there sometimes for five minutes. You couldn't make it. And there's all these people with their hats on, eating things, nobody's breathing. And it goes. It's forty feet. It goes in head first and it's a tank, it's not even a big tank. And up it comes and it gets a carrot. There was a girl, she hit it wrong and it did her eyes, and she couldn't see, and she did it for another eleven years. She said it was the only bit where it didn't matter. They stopped all that. They were right to. The horse got a field."
 SUBJECT = "diving horse of the Steel Pier, Atlantic City, Sonora Webster Carver, high platform into a tank"
-PARTS = {"nucleus": "Dontletgo", "membrane": "Neverputmuchin", "cytoplasm": ("Drop", "streams"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Dontletgo", "membrane": "Neverputmuchin", "cytoplasm": ("Drop", "streams"), "sky": "Downabitleftabit"}
 ORIGIN = {
     "maker": "a living white horse, and four thousand people eating things",
     "today": "a girl on a rail, in a helmet",

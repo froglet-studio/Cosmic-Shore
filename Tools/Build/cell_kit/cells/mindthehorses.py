@@ -496,7 +496,7 @@ SHOTS = {
     "hay": look(lane(-1.95, 40, 180)[0], lane(-1.2, 0, 90)[0], 104, lane(-1.6)[1]),
     "far": look(S * 820 - F * 660 + UP * 480, UP * 180, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Flames", "cytoplasm": ("Cinders", "streams"), "sky": "Errantry"}
+PARTS = {"nucleus": "Peel", "membrane": "Flames", "cytoplasm": ("Cinders", "streams"), "sky": "Downabitleftabit"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

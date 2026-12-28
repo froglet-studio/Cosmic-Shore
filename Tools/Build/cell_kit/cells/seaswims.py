@@ -508,7 +508,7 @@ SHOTS = {
     "board": look(at_(0.30, 130, 200)[0], at_(1.08, 0, 230)[0], 106, at_(0.7)[1]),
     "bottom": look(at_(-0.2, 100, 60)[0], at_(-0.7, -20, 230)[0], 108, at_(-0.4)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Neverputmuchin", "cytoplasm": ("Puddle", "streams"), "sky": "Frost"}
+PARTS = {"nucleus": "Peel", "membrane": "Neverputmuchin", "cytoplasm": ("Puddle", "streams"), "sky": "Onlyuptoyourknees"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

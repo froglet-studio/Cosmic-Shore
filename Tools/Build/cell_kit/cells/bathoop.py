@@ -17,7 +17,7 @@ SEED = 1658
 NAME = "There Are Six on the Court"
 DESCRIPTION = "It's the third quarter, there's eighteen thousand people, and there's a bat. It's come down off the roof for the moths, they've got very good lights. It goes the length of the court in about a second. And there's ten of the biggest men in the world, they're seven foot, and they've all sat down on the floor with their shirts over their heads. The referee's blown his whistle. He's blown it at the bat. They've turned the lights off, and that's worse. They've put the lights on. There's a mascot come out with a net, he can't see out of his head. And it's done another lap. It went through the hoop. It did, it went clean through, from underneath, and it's all gone up, everybody's on their feet. And there was one of them stood there, a tall thin one, and he just put his hand up as it went by. He'd got it. He walked off with it. He'd to have eleven injections. He got a bigger cheer than the winners."
 SUBJECT = "A living bat flying round a basketball court and stopping the game."
-PARTS = {"nucleus": "Torchlady", "membrane": "Cupfinal", "cytoplasm": ("Bat", "even"), "sky": "Untildark"}
+PARTS = {"nucleus": "Torchlady", "membrane": "Cupfinal", "cytoplasm": ("Bat", "even"), "sky": "Onlyuptoyourknees"}
 ORIGIN = {
     "maker": "a living bat, and some very good lights",
     "today": "eighteen thousand people",

@@ -17,7 +17,7 @@ SEED = 1706
 NAME = "They Are All Watching the Wrong End"
 DESCRIPTION = "It's the interval, and the conductor's gone for a sandwich, and he's left the dog. It's a good dog. It sits under the box, usually, all through the Brahms. And they've all come back and sat down, and he's not there. And the dog's got up on the box. It's having a look for him. And it's seen a lady it knows, she's third cello, she gives it a biscuit. And its tail's gone. It's gone one two three four. And there's a man on the drums, he's not got his glasses on. He's come in. So they've all had to come in. And the dog's thought, oh, this is nice. And the more they play, the more it goes, and the more it goes. They did that whole slow movement in fifty eight seconds. And he's come back, the conductor, he's got a bit of cress on him. And they've all stood up. They weren't standing up for him. It said in the paper, a reading of great warmth."
 SUBJECT = "A dog standing on the podium conducting an orchestra by wagging its tail, cellos and players watching"
-PARTS = {"nucleus": "Lowerthanthat", "membrane": "Fronds", "cytoplasm": ("Ring", "streams"), "sky": "Theyallwenthome"}
+PARTS = {"nucleus": "Lowerthanthat", "membrane": "Fronds", "cytoplasm": ("Ring", "streams"), "sky": "Heisverygoodreally"}
 ORIGIN = {
     "maker": "a living dog, and a third cello with a biscuit",
     "today": "a conductor with a bit of cress on him",

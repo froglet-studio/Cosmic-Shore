@@ -17,7 +17,7 @@ SEED = 1393
 NAME = "She Used to Know Where the Water Was"
 DESCRIPTION = "They were on their way to the river. It's forty miles, and they've been walking since it was dark, and one of them stopped, and then they'd all stopped. There are some bones here in the grass. There are lots of bones in the grass, and they walk past those. They've gone quiet, and they've got the ends of their trunks on her, very lightly, along the jaw, where you'd touch somebody to say hello. The oldest one has put her foot under and rocked it a bit. The smallest never met her. It does what the others are doing, and it's got it nearly right. They'll stay for about a quarter of an hour. Then somebody will move off, and it'll be in the right direction, because she'd shown them."
 SUBJECT = "Elephants touching the bones of a dead elephant with their trunks."
-PARTS = {"nucleus": "Itsabottletop", "membrane": "Roundandup", "cytoplasm": ("Dig", "even"), "sky": "Savanna"}
+PARTS = {"nucleus": "Itsabottletop", "membrane": "Roundandup", "cytoplasm": ("Dig", "even"), "sky": "Readyornotthen"}
 ORIGIN = {
     "maker": "living elephants, and dry grass with a path through it",
     "today": "a family that stops for somebody who isn't there",

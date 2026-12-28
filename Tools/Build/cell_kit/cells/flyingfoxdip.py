@@ -17,7 +17,7 @@ SEED = 1447
 NAME = "Just the Front, Then Home"
 DESCRIPTION = "She's thirsty. It's forty-two degrees and she's been hanging in a tree all day in a fur coat. She can't stand on the bank, she can't stand. So she comes down over the water with her arms out, a yard across, and drags her front through it, and goes up, and lands, and licks her front. It's about a teaspoon. There's a crocodile who knows all this. There are two hundred thousand bats and they each want a go, and there's just the one crocodile, so you've got to work it out and then try not to think about it. She's got a face like a small dog who's been told that there might be a walk. She plants trees. Nobody ever says thank you, they say what's that smell."
 SUBJECT = "A flying fox (fruit bat) belly-dipping in a river to drink."
-PARTS = {"nucleus": "Crocbird", "membrane": "Templesteps", "cytoplasm": ("Cavern", "even"), "sky": "Sundown"}
+PARTS = {"nucleus": "Crocbird", "membrane": "Templesteps", "cytoplasm": ("Cavern", "even"), "sky": "Hebroughtflowers"}
 ORIGIN = {
     "maker": "living flying foxes, and a living crocodile who's worked it out",
     "today": "a drink you have to put on and take home",

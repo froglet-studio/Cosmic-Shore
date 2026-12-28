@@ -17,7 +17,7 @@ SEED = 1785
 NAME = "It Has Been Told to Go Round the Garden Twice"
 DESCRIPTION = "There's a hospital for hedgehogs in Somerset and they've had one brought in, he's called Roly Poly, he's twice what he ought to be. He's been going round four different houses. They'd all been putting a bit out. They'd each got a different name for him. And he can't curl up. He goes to do it and his feet stick out. It's like shutting a suitcase. Well, that's all he's got, a hedgehog, if he can't do that he's just a cushion. So they've had him on the scales. He's lying on his back, he's not bothered, he thinks it's a massage. And they've put him on half a tin and a run in the garden. He'd to go round it twice. And he went round it twice, and he'd found where they keep the tins."
 SUBJECT = "an obese hedgehog on kitchen scales, too round to curl up"
-PARTS = {"nucleus": "Pumice", "membrane": "Fairsfair", "cytoplasm": ("Leaf", "even"), "sky": "Smoke"}
+PARTS = {"nucleus": "Pumice", "membrane": "Fairsfair", "cytoplasm": ("Leaf", "even"), "sky": "Dontreaditout"}
 ORIGIN = {
     "maker": "a living hedgehog with four addresses",
     "today": "a lady at a hedgehog hospital with the scales out",

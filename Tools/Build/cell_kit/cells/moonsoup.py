@@ -485,7 +485,7 @@ SHOTS = {
     "steam": look(P(63, -245, 305), P(10, 60, 430), 110, UP),
     "table": look(F * 720 - S * 700 + UP * 60, F * 300 - S * 260 + UP * 260, 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Onemorespoonful", "cytoplasm": ("Kitchen", "layers"), "sky": "Hearth"}
+PARTS = {"nucleus": "Peel", "membrane": "Onemorespoonful", "cytoplasm": ("Kitchen", "layers"), "sky": "Theywillallwantone"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

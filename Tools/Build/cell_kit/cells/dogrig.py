@@ -17,7 +17,7 @@ SEED = 1731
 NAME = "He Swam Up and Asked If They Were Open"
 DESCRIPTION = "It's the sea, and there's nothing in it. It's a hundred and thirty five miles from anywhere. And there's a big iron thing on legs, they get oil out of it, and there's a man on it having a cup of tea and looking at the water. And there's a head. And he's thought, that's a seal. And it's got ears. It's a dog. It's swimming. It's come up to the leg and it's got its arms round it, and it's not barked, it's not made a fuss. It's just looked at him. And they've got a rope round it, and they've had it up in the lift thing. And it's drunk all their water. And they've built it a little kennel, and it's had steak. And nobody knows. They've rung round. Nobody's lost one. So one of them's taken it home, and it won't go near the bath."
 SUBJECT = "A brown dog rescued from the open sea by workers on an oil rig in the Gulf of Thailand, 135 miles offshore"
-PARTS = {"nucleus": "Goodboy", "membrane": "Geese", "cytoplasm": ("Bubbles", "even"), "sky": "Well"}
+PARTS = {"nucleus": "Goodboy", "membrane": "Geese", "cytoplasm": ("Bubbles", "even"), "sky": "Heisverygoodreally"}
 ORIGIN = {
     "maker": "a living dog, brown, who had been going a while",
     "today": "a man with a cup of tea",

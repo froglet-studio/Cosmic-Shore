@@ -17,7 +17,7 @@ SEED = 1673
 NAME = "He Comes In a Bit Early"
 DESCRIPTION = "There's an elephant hospital, and there's a chap from New York, he's a musician, he plays the violin so you'd leave. And he says to the man, they like music, they come and stand near the radio. So let's get them some instruments. And they've made them big ones. There's a gong off a sawmill. There's a harmonica, they do that with the end of the trunk. There's a thing like a xylophone, it's as long as a bus, it's made of iron pipes so they don't eat it. And nobody told them what to play. So there's one starts. It's got a stick in its trunk, it goes bong, and it shuts its eyes, and it goes bong. It keeps time better than he does. It's got very slightly quicker by the end. And there's one at the back with a tambourine. And he put a wrong note on the xylophone, he did it on purpose, and she tried it once and she wouldn't touch it. And then one day she wouldn't stop. They've done three records."
 SUBJECT = "Thai Elephant Orchestra playing gongs and drums at Lampang"
-PARTS = {"nucleus": "Allthecreases", "membrane": "Roots", "cytoplasm": ("Ring", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Allthecreases", "membrane": "Roots", "cytoplasm": ("Ring", "even"), "sky": "Readyornotthen"}
 ORIGIN = {
     "maker": "a living elephant, and a gong off a sawmill",
     "today": "a violinist from New York",

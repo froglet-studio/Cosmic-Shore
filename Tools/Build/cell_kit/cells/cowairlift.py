@@ -17,7 +17,7 @@ SEED = 1588
 NAME = "She Has Hurt Her Ankle"
 DESCRIPTION = "They go up in the summer, all of them, they walk up with bells on, and in the autumn they walk down again with flowers on their heads, and there's a band. And this one's hurt her ankle. It's four hours down, it's all stones. So somebody rang somebody. And she's standing in the field having her breakfast, and a thing comes out of the sky and it blows everybody's hat off, and they put a sort of a nappy on her. And up she goes. She's never been up. She stops chewing. She's got her legs hanging down and she's going round very slowly, there's her field, there's the hut, there's all the others looking up with their mouths open. There's the lake. It's got a boat on it. She starts chewing again. She'll come down in the car park behind the church, ahead of everybody. They've put the flowers on her. They said, well, she's one of them, she's got to come in with her flowers on."
 SUBJECT = "Injured cow airlifted by helicopter in a sling from an alpine meadow in Switzerland, Almabtrieb, flower garland."
-PARTS = {"nucleus": "Notanotherstep", "membrane": "Airport", "cytoplasm": ("Nonet", "even"), "sky": "Borrowedcow"}
+PARTS = {"nucleus": "Notanotherstep", "membrane": "Airport", "cytoplasm": ("Nonet", "even"), "sky": "Downabitleftabit"}
 ORIGIN = {
     "maker": "a living cow, and a helicopter",
     "today": "somebody who'd stopped chewing",

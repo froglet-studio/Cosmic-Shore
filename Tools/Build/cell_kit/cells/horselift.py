@@ -17,7 +17,7 @@ SEED = 1633
 NAME = "It Pressed the Button with Its Nose"
 DESCRIPTION = "The doors open and there's a horse. There's two people got in at the fourth floor and nobody's said anything. It's a lift, you don't. You look at the numbers. It's got a very clean mane. There's a man holding it, he's in a hat, he's looking at the numbers too. And there's a lady at the side with her handbag up like this, and she's a bit against it, it's very warm, and it breathes. It goes, ground, going down. No, up. It turns out there's a do on at the top, there's a photograph, and there's no other way of getting a horse up nine floors. They'd measured it. They'd measured it with a stick. And at the sixth the doors open, and there's a man there with a tea trolley, and he looked at it, and he said, I'll get the next one. And it shuts. And somebody did a very small cough. And the horse sighed. Well, they all did, then, they were all right after that. They got off at nine. It let the lady go first."
 SUBJECT = "A living horse standing in a hotel lift with two people."
-PARTS = {"nucleus": "Movealongplease", "membrane": "Grandhotel", "cytoplasm": ("Eightseconds", "even"), "sky": "Merrygorounds"}
+PARTS = {"nucleus": "Movealongplease", "membrane": "Grandhotel", "cytoplasm": ("Eightseconds", "even"), "sky": "Downabitleftabit"}
 ORIGIN = {
     "maker": "a living horse, and nine floors",
     "today": "a lady with a handbag",

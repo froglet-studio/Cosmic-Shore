@@ -17,7 +17,7 @@ SEED = 1729
 NAME = "He Had Only Bought the Four"
 DESCRIPTION = "There's a man in Colombia, he's got more money than he knows what to do with, and it's best not to ask. And he's bought himself a zoo. He's got giraffes. He's got four hippos, he's put them in the lake at the bottom of the garden. And then there's been some bother, and he's gone, and they've come and taken all the animals to proper places. And they've got to the hippos. And there's one man's gone in with a rope, and he's come out. And they've had a talk, and they've said, we'll leave the hippos. They'll not manage. And it's lovely there, for a hippo. There's no lions. There's no dry season. They've thought they've died and gone to heaven. And there's a hundred and sixty of them now. They go down the high street. There's one got as far as the petrol station."
 SUBJECT = "Hippos living wild in a lake in Colombia, descended from four in a private zoo, a pod with only backs and heads showing"
-PARTS = {"nucleus": "Dontletgo", "membrane": "Fairsfair", "cytoplasm": ("Bubbles", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Dontletgo", "membrane": "Fairsfair", "cytoplasm": ("Bubbles", "even"), "sky": "Dontreaditout"}
 ORIGIN = {
     "maker": "five living hippos, who like it here",
     "today": "a man with a rope, who came out again",
