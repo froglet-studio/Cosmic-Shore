@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -317,6 +318,7 @@ def build(w):
     grazers(w)
     country(w)
     core(w)
+    air.fill(w, "barrel", "trail", (W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]), SHOTS, SEED, second="cup")
     land.first(w, "face", "man", "great", "giant", "rim", "lid", "tree", "cow", "jar", "grass", "core")
     room.open_starts(w)
 

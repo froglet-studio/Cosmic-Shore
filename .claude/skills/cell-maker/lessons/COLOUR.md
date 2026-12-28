@@ -98,3 +98,4 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
   to its hem, with its face at right angles to that line; after that the same plates were cloth.
 - **What evening out can and cannot do.** The kit thins the heavy teams to a fifth of what they weigh and no further, so a team that weighs more than five times the lightest one fails.
   Make the lightest team heavier first (more plates, or thicker ones), then thin the heavy one, and recolour last. A wall, a floor or a road usually is the heavy one: 9 to 13 thick is enough.
+- **Rings round one point make the strongest wall.** Colour the inside of a globe in bands that spread from ONE place in the story (where the gong was hit, the hinge, the plug hole), four or five courses to a band. `moonbell`, `clockspring` and `iceballroom` read at once from every camera; the same tiles mixed at random read as confetti.

@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -372,6 +373,7 @@ def build(w):
     palms(w)
     country(w)
     core(w)
+    air.fill(w, "plane", "fence", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="palm")
     land.first(w, "man", "coconut", "pane", "binding", "wheel", "engine", "wing", "pole", "straw", "tail", "stick", "tower", "fire", "real", "hut", "frond", "trunk", "runway", "grass", "core")
     room.open_starts(w)
 

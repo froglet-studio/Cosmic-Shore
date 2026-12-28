@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -307,6 +308,7 @@ def build(w):
     turntable(w)
     bay(w)
     core(w)
+    air.fill(w, "bell", "road", (W.TEAMS[1], W.TEAMS[2], W.TEAMS[0]), SHOTS, SEED, second="case")
     land.first(w, "bell", "lamp", "rider", "pusher", "wheel", "car", "carroof", "carstep", "post", "bay", "gable", "house", "table", "queue", "street", "kerb", "boat", "hill", "sea", "core")
     room.open_starts(w)
 

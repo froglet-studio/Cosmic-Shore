@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -304,6 +305,7 @@ def build(w):
     gantry(w)
     city(w)
     core(w)
+    air.fill(w, "wheel", "washing", (W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]), SHOTS, SEED, second="house")
     land.first(w, "eye", "face", "hair", "hand", "neck", "shoe", "jumper", "arm", "leg", "dress", "rope", "gantry", "person", "window", "house", "roof", "street", "yard", "core")
     room.open_starts(w)
 

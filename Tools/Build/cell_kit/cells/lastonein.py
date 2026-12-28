@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -468,6 +469,7 @@ def build(w):
     deck(w)
     city(w)
     core(w)
+    air.fill(w, "chair", "flags", (W.TEAMS[0], W.TEAMS[1], W.TEAMS[2]), SHOTS, SEED, second="duck")
     land.first(w, "skateboard", "hat", "arm", "man", "jug", "drain", "step", "board", "blind", "pane", "villa", "coping", "floor", "wall", "fence", "deck", "bank", "palm", "water", "window", "house", "roof", "under", "land", "core", "core")
     room.open_starts(w)
 

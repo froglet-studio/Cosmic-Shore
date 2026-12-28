@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -213,6 +214,7 @@ def build(w):
     cones(w)
     mud(w)
     core(w)
+    air.fill(w, "pot", "river", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="drop")
     land.first(w, "people", "umbrella", "rug", "bubble", "blob", "run", "cone", "mud", "core")
     room.open_starts(w)
 

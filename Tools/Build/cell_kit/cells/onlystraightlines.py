@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -421,6 +422,7 @@ def build(w):
     pond(w)
     garden(w)
     core(w)
+    air.fill(w, "flower", "river", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="fish")
     land.first(w, "tea", "hat", "arm", "man", "ghost", "lily", "bridge", "roof_", "house_", "leg", "lantern", "willow", "pad", "water", "moss", "core", "core")
     room.open_starts(w)
 

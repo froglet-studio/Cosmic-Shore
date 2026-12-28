@@ -43,3 +43,4 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **A plate laid along a bend must be no longer than its step along the bend**, or every second one is removed.
 - **"111 of the 148 prisms clip what was laid before them"**: when the count is a small multiple of what you meant to lay,
   the line stands inside a loop and lays the part again on top of itself. Look there before you move anything.
+- **The `hoop` helper copied from cell to cell takes (tall, thick), and works out the length along the ring itself.** Give it the length and it makes blocks that clip each other. To lay a ring flat (a clock face, a table, a hat brim) pass `tilt=99`; its `flat` squashes the ring and does not lay it down.

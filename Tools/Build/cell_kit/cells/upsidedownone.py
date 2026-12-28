@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -337,6 +338,7 @@ def build(w):
     belt(w)
     floor_(w)
     core(w)
+    air.fill(w, "bottle", "road", (W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]), SHOTS, SEED, second="drop")
     land.first(w, "wrong", "person", "stool", "lamp", "tap", "steam", "carousel", "middle", "tank", "machine", "crate", "bottle", "rail", "belt", "leg", "table", "floor", "core")
     room.open_starts(w)
 

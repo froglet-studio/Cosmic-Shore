@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -466,6 +467,7 @@ def build(w):
     pushers(w)
     country(w)
     core(w)
+    air.fill(w, "chair", "road", (W.TEAMS[0], W.TEAMS[1], W.TEAMS[2]), SHOTS, SEED, second="bucket")
     land.first(w, "climber", "train", "railway", "flagman", "rope", "wheel", "axle", "elephant", "pusher", "lady", "window", "snow", "rock", "deck", "hotel", "rut", "house", "roof", "tree", "hole", "land", "core", "core")
     room.open_starts(w)
 

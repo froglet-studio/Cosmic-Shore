@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -437,6 +438,7 @@ def build(w):
     studio(w)
     lot(w)
     core(w)
+    air.fill(w, "lamp", "steps", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="hat")
     land.first(w, "hat", "arm", "man", "skirt", "plume", "trim", "step", "side", "top", "table", "fringe", "curtain", "camera", "beam", "crane", "track", "palm", "shed", "roof", "land", "core", "core")
     room.open_starts(w)
 

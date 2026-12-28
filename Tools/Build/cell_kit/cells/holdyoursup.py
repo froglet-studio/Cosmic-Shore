@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -278,6 +279,7 @@ def build(w):
     stand(w)
     outside(w)
     core(w)
+    air.fill(w, "page", "flags", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="drum")
     land.first(w, "wrong", "boss", "card", "head", "body", "flag", "box", "step", "rib", "leg", "pile", "helper", "coach", "yard", "core")
     room.open_starts(w)
 
