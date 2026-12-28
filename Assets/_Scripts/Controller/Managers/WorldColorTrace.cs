@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using CosmicShore.Core;
 using CosmicShore.ScriptableObjects;
 using CosmicShore.Utility;
 using TMPro;
@@ -128,6 +129,8 @@ namespace CosmicShore.Gameplay
             foreach (var t in Resources.FindObjectsOfTypeAll<TextMeshPro>()) changed += PaintWorldText(t);
             foreach (var v in Resources.FindObjectsOfTypeAll<VolumeProfile>()) changed += PaintProfile(v);
             changed += PaintRenderSettings();
+            // A sky drawn once (SkyCubeBake) hides the material just painted: show that one again, live.
+            PlatformRenderApplier.ApplySkybox();
             var sky = RenderSettings.skybox;
             if (sky && Painted.Contains(sky)) DynamicGI.UpdateEnvironment();
             Repainted?.Invoke(changed);

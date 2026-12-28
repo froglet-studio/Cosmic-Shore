@@ -153,9 +153,10 @@ namespace CosmicShore.Utility
         {
             if (World != null) return World;
             var library = WorldLibrarySO.Load();
-            World = !library || IsMaelstromMode || IsWeeklyChallenge || WorldPickFor != GameMode
-                ? string.Empty
-                : library.Draw(GameMode, WorldPick, UnityEngine.Random.value);
+            // A watched replay is played where it was recorded, whatever was picked last.
+            string pick = WorldOverride.Forced ??
+                          (IsMaelstromMode || IsWeeklyChallenge || WorldPickFor != GameMode ? string.Empty : WorldPick);
+            World = library ? library.Draw(GameMode, pick, UnityEngine.Random.value) : string.Empty;
             return World;
         }
 

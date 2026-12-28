@@ -354,6 +354,23 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void PresenceRead_WithoutOurOwnEntry_IsALostMembership()
+        {
+            // B66: beautiful B froze for 1110 s, the service dropped it from the presence lobby, and the read went on
+            // succeeding with one player (the guest) and no entry of ours for 270 s.
+            Assert.IsTrue(PresenceLobbyService.LocalPlayerMissing(rosterCount: 1, localPlayerInRoster: false),
+                "a read that lists others and not us");
+            Assert.IsFalse(PresenceLobbyService.LocalPlayerMissing(rosterCount: 2, localPlayerInRoster: true),
+                "the ordinary read (negative control)");
+            Assert.IsFalse(PresenceLobbyService.LocalPlayerMissing(rosterCount: 0, localPlayerInRoster: false),
+                "an empty roster says nothing about us");
+
+            // What the read then throws is a lobby that is gone for us, so the refresh rejoins on the first one.
+            var thrown = new SessionException("The presence lobby read no longer lists this player.", SessionError.NotInLobby, null);
+            Assert.IsTrue(HostConnectionService.PresenceErrorForcesRejoin(UgsRequestPolicy.Classify(thrown), 1));
+        }
+
+        [Test]
         public void PresenceRejoin_LeavesReconnecting_ForWhereThePartyIs()
         {
             Assert.AreEqual(PartyState.InParty, HostConnectionService.StateAfterPresenceRejoin(partySessionLive: true),

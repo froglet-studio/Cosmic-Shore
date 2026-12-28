@@ -145,7 +145,7 @@ and triages its "Top exceptions / errors" like ledger issues (they have no id: r
 no play test at all (2026-11-20: "Scene 'MinigameElimination' couldn't be loaded" showed in a build's console and was
 on no ledger branch).
 
-`collect` → fix what you can on `Ys-bleeding-edge` (§2-§3) → import bugs filed on the Team Bug Board
+`collect` → fix what you can on `Ys-work` (§2-§3) → import bugs filed on the Team Bug Board
 (`ArtifactData list` of `filed`, rows with `status == "new"`: `bug_ledger.py file --title … --notes …
 --severity … --reporter "Team Bug Board"`, commit, then mark the row `imported` with `importedAs`) →
 mirror into the board (https://claude.ai/artifact/5zNw9wDjMrxvZVjGD7KBno) with `ArtifactData`

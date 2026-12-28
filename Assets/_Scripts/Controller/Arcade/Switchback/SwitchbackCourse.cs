@@ -66,7 +66,7 @@ namespace CosmicShore.Gameplay
         /// <item><b>I1, learn to fly:</b> a flowing arc of wide gates, gentle corners (40 degrees at most), no hairpins.</item>
         /// <item><b>I2, carve:</b> every second corner is a HAIRPIN (90-150 degrees) that only a drift makes - the
         /// gate faces the leg you arrive on, so you thread it straight and carve the turn after it.</item>
-        /// <item><b>I3, charge economy:</b> long legs and a hairpin every third corner.</item>
+        /// <item><b>I3, charge economy:</b> the longest legs, a hairpin every second corner (90-150) and a field one step denser.</item>
         /// <item><b>I4, gauntlet:</b> short legs, a hairpin every second corner (110-150) and the tightest mouths.</item>
         /// </list>
         /// What sits on the course at every intensity is Blast Run's doors and block fields
@@ -83,13 +83,14 @@ namespace CosmicShore.Gameplay
                 // the straights a banked charge is spent down. I4's are the shortest.
                 MinStep = new[] { 420f, 400f, 460f, 360f }[i - 1],
                 MaxStep = new[] { 620f, 650f, 720f, 520f }[i - 1],
-                // The ordinary corners. Hairpins are their own band, below.
+                // The ordinary corners. Hairpins are their own band, below. I3 carves a hairpin every second corner, as I2
+                // and I4 do (every third until 2026-12-27: I3 then raced no slower than I2 in the real game, SWITCHBACK.md).
                 MaxTurnDegrees = new[] { 40f, 45f, 50f, 55f }[i - 1],
                 AxisJitterDegrees = new[] { 15f, 25f, 30f, 40f }[i - 1],
                 MaxPresentDegrees = new[] { 40f, 50f, 55f, 60f }[i - 1],
-                HairpinEvery = new[] { 0, 2, 3, 2 }[i - 1],
+                HairpinEvery = new[] { 0, 2, 2, 2 }[i - 1],
                 HairpinMinDegrees = new[] { 0f, 90f, 90f, 110f }[i - 1],
-                HairpinMaxDegrees = new[] { 0f, 150f, 130f, 150f }[i - 1],
+                HairpinMaxDegrees = new[] { 0f, 150f, 150f, 150f }[i - 1],
                 // A drift cannot be steered, so the ring a hairpin's sling is aimed at shows its whole mouth.
                 SlingRingFacesArrival = true,
                 RingRadius = RingRadiusForIntensity(i),
