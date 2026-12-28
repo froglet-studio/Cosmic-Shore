@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Who Was in Last, It's Got a Name in It, It's Got a Lovely View, Do Not Look, It Will Stop, It Is Meant to Be the Other Way About, It Has Been Going to Since Tuesday (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Who Was in Last, It's Got a Name in It, It's Got a Lovely View, Do Not Look, It Will Stop, It Is Meant to Be the Other Way About, It Has Been Going to Since Tuesday". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Who Was in Last**: Round the ring, under the taps and over the duck
+2. **It's Got a Name in It**: Up past the hat stand and the kettle to the name in the collar
+3. **It's Got a Lovely View**: Out by the sash window and back in by the door
+4. **Do Not Look, It Will Stop**: In under the curl, and out past the mirror
+5. **It Is Meant to Be the Other Way About**: Down the queue from the ferry to the one that's late
+6. **It Has Been Going to Since Tuesday**: Up past the barge, under the nose and round the back
+7. Frame rate in each with the plants grown.
+
 ## 🔴 There Is Room for a Little One, It Goes Two, and Then It's Four, It's Nearly Ready to Go Off, It's Wet, Don't Touch, You Can See Its Vest, It's You (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "There Is Room for a Little One, It Goes Two, and Then It's Four, It's Nearly Ready to Go Off, It's Wet, Don't Touch, You Can See Its Vest, It's You". Never run in Unity. Toy Box, Cell Selector.

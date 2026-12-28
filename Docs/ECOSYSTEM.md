@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Who Was in Last, It's Got a Name in It, It's Got a Lovely View, Do Not Look, It Will Stop, It Is Meant to Be the Other Way About, It Has Been Going to Since Tuesday** (2026-12-25), six cells:
+
+- **Who Was in Last**: Somebody has let the sea out and gone. There's a ring. It goes all the way round. She's down there with a cloth, and she's only done as far as Wales.
+- **It's Got a Name in It**: The sky's second hand. It's got somebody's stars on. There's a constellation of a hat stand. There's a patch, and there's a name in the collar.
+- **It's Got a Lovely View**: They've put a window in the fog. It's got curtains and a geranium. There's a man in a flat cap with a saw, and he's going to do a door.
+- **Do Not Look, It Will Stop**: It's practising. It goes up, and it does the curly bit, and it falls over sideways. The big ones do it on the front. This one's round the back of the harbour wall.
+- **It Is Meant to Be the Other Way About**: It's islands. They're waiting for the ferry. They've got a palm tree each and a small bag. They want to go and look at the mainland.
+- **It Has Been Going to Since Tuesday**: It's going to. It's got its eyes shut. They've put a finger under its nose, and it's a barge. Everybody's got hold of a tree.
+
 **There Is Room for a Little One, It Goes Two, and Then It's Four, It's Nearly Ready to Go Off, It's Wet, Don't Touch, You Can See Its Vest, It's You** (2026-12-25), six cells:
 
 - **There Is Room for a Little One**: There's five hills on one bench. There's another one come. They've all got to budge up, and the one on the end has a river in its lap.
