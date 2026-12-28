@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 How Was Your Day, Has Anybody Seen the Other Sock, It Is Always on the Other Side, I Can Nearly Get It, Where Do You Want It, I Am Sure There Was More of It (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "How Was Your Day, Has Anybody Seen the Other Sock, It Is Always on the Other Side, I Can Nearly Get It, Where Do You Want It, I Am Sure There Was More of It". Never run in Unity. Toy Box, Cell Selector.
+
+1. **How Was Your Day**: In at the gate, and say what a lovely boat
+2. **Has Anybody Seen the Other Sock**: Between its knees, it's quite warm
+3. **It Is Always on the Other Side**: Along the wall with it, and don't you tell it
+4. **I Can Nearly Get It**: Out along its arm, and pass it the remote
+5. **Where Do You Want It**: Under the piano, and say left
+6. **I Am Sure There Was More of It**: Over the dish, and look at him
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Which One of You Was It, Eighty-One, It Is Lovely Here, You Must Come, No, Not the Blue One, Am I Early, Do Not Look Now (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Which One of You Was It, Eighty-One, It Is Lovely Here, You Must Come, No, Not the Blue One, Am I Early, Do Not Look Now". Never run in Unity. Toy Box, Cell Selector.

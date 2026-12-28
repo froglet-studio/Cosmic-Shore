@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**How Was Your Day, Has Anybody Seen the Other Sock, It Is Always on the Other Side, I Can Nearly Get It, Where Do You Want It, I Am Sure There Was More of It** (2026-12-25), six cells:
+
+- **How Was Your Day**: It's stood at the gate and the other mums are all lakes. It's had to breathe right in. The puddle's come out with one shoe and a painting, and it's a boat. It says it's its best one ever. It's gone all salty.
+- **Has Anybody Seen the Other Sock**: It's been a valley all day. It's got its shoes off, and there's steam, and it's gone ooh. The river's not to come past yet. There's one sock on the church, and it's only got the one church.
+- **It Is Always on the Other Side**: It comes in every night and it's never once found it. It's patting along the wall. It's found a picture, it's found a coat, it's found somebody's face. It says sorry. They've all gone very quiet in the houses, they want to see how long it takes.
+- **I Can Nearly Get It**: It's been stretching out since the sea came in. It's got one lighthouse at the end of it, and that's its finger. The island's only just there. It's going aah. It could get up, but it's got the cat on it.
+- **Where Do You Want It**: It's got its brown coat on. It's got the one end, and everybody's shouting left, left. It's only trying to be careful. There goes a church. It says, is that how you had it, and it wasn't.
+- **I Am Sure There Was More of It**: It was only for the weekend. They've brought it back in a different dish. It's got a tide mark, and it's got somebody else's duck in it. She's looking at it. She's not going to say anything. She's going to say it to her sister.
+
 **Which One of You Was It, Eighty-One, It Is Lovely Here, You Must Come, No, Not the Blue One, Am I Early, Do Not Look Now** (2026-12-25), six cells:
 
 - **Which One of You Was It**: It was one a minute ago. They're looking at each other, and they've both got half a hat. They both say they were here first. There's a very small one gone off over the church, and nobody's noticed yet.
