@@ -61,11 +61,13 @@ Silenced hunters refuel at the clearings' crystals. Nothing presses Rush.
 <!-- bullrush-throttle:begin -->
 **Confirm, 300 s matches or to the gore target (5), four Rhinos 2v2** (gores a seat a minute, petals taken a seat a
 minute in brackets; composite = mean of the four rungs plus half the worst). "Full throttle (control)" is this build
-with `aiGovernsThrottle` off in memory: the hunter as it shipped. In progress: seeds 1-3 are in; the fresh seeds and the levels are flying.
+with `aiGovernsThrottle` off in memory: the hunter as it shipped. In progress: Legendary on seeds 1-3 and on fresh seeds 101-103 (with the full-throttle control on the same fresh seeds) is flown; the Easy, Medium and Hard rows are still flying.
 
 | AI | seeds | I1 | I2 | I3 | I4 | gores by second 30 / after | matches ended at the target | composite, per seed | composite, mean |
 |---|---|---|---|---|---|---|---|---|---|
 | throttle hunter | 1, 2, 3 | 0.58 (0.02) | 0.51 (0.28) | 0.58 (0.53) | 0.74 (0.55) | 20 / 63 | 10 of 12, median 188 s | 0.57 / 0.92 / 0.74 | 0.74 |
+| throttle hunter | 101, 102, 103 | 0.73 (0.03) | 0.99 (0.58) | 0.71 (0.51) | 0.67 (0.51) | 20 / 70 | 12 of 12, median 157 s | 0.97 / 1.21 / 0.96 | 1.05 |
+| full throttle (control) | 101, 102, 103 | 0.07 (0.00) | 0.03 (0.00) | 0.03 (0.00) | 0.05 (0.00) | 11 / 0 | 0 of 12 | 0.04 / 0.06 / 0.04 | 0.05 |
 
 **The levels, I2 and I4, seeds 1 and 2:**
 
@@ -73,7 +75,7 @@ with `aiGovernsThrottle` off in memory: the hunter as it shipped. In progress: s
 |---|---|---|---|---|---|
 | Legendary | 0.66 (0.37) | 0.78 (0.64) | 0.72 | 8 / 22 | 4 of 4, median 181 s |
 
-12 matches scored so far.
+36 matches scored so far.
 <!-- bullrush-throttle:end -->
 
 ## Why the AI stops goring (2026-12-28, diagnosis): the hull is pinned at 1400 u/s, and the hunter cannot slow it
