@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were as Big as a House and They Did Not Like the Pigs Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were as Big as a House and They Did Not Like the Pigs
+  Description: It is some elephants and they are all going backwards. And there was a town, and a king had come with his army to knock it down, and he had got elephants, and they had towers on with men in. And nobody could stop them. And somebody in the town said, well, they do not like pigs. And so they got all of the pigs, and they opened the gate, and they let them out, and they were all squealing. And the elephants put their ears out. And then they turned round, and they went straight back over the top of their own army. And after that the king said that every baby elephant had to grow up with a pig, so that it would get used to it. And I bet they were friends.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 28b4caa0a7c76be2900de11d91c3545e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6360977ae1e47067218742bab3e536d7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 27085200
+    RestlessExitVolume: 27082000
+    FrenzyEnterVolume: 27131600
+    FrenzyExitVolume: 27122000

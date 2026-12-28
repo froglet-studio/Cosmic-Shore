@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Went for a Walk Round the Zoo and Looked at the Others Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Went for a Walk Round the Zoo and Looked at the Others
+  Description: It is an orangutan and he has gone out. And when he was a baby he undid all of the bolts on his cot, every night, and then he did them back up again before they came. And when he was big he climbed over the wall, and he had a walk round, and he looked at all of the other animals. And he was not cross. He only threw stones at one, he did not like him. And they made the wall higher. And he did it again. And so they had people dressed up as visitors, to see how he did it, and he knew, he could tell by their shoes. And they got some rock climbers in to find all of the places where you could put your fingers. And then his lady friends started doing it. And he had T shirts, and a song. And they said that he was the hairy Houdini.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 345e3b8ee3fb3f101d621060c19f2edd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1bc6b72a563992bb7b34f5c3ce287cb1, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 59ff693f774c4014450014b4203ff76e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0b07f51e2d339ebb272d724975a4f930, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 47293200
+    RestlessExitVolume: 47290000
+    FrenzyEnterVolume: 47339600
+    FrenzyExitVolume: 47330000

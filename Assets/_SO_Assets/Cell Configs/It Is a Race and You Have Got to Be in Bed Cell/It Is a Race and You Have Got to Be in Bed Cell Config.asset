@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is a Race and You Have Got to Be in Bed Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is a Race and You Have Got to Be in Bed
+  Description: It is a bed and it is going down a hill, and there is a girl in it, and six people are running along with it. And there are ninety of them. And they are all dressed up, that one is a cake. And you go down through the town and up a very steep bit and all round, and then there is the river. And the river has not got a bridge, you have to go in. And so your bed has got to be able to float, and it has got to have a horn, and it has got to have four wheels. And the first time it was only soldiers. And it is freezing, and everybody goes under. And the girl has to stay in bed, she is not allowed to get out. And it is every year, in June.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99f77f1b25fb7727ec00dea93cebeb48, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3fb9c018d8ce7c894dd4d3b89482a723, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 84a60c7f5ef5be79f8a7104a8a72e6be, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 88347200
+    RestlessExitVolume: 88344000
+    FrenzyEnterVolume: 88393600
+    FrenzyExitVolume: 88384000

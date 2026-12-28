@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Wrote a Poem About His Cat in the Back of His Homework Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Wrote a Poem About His Cat in the Back of His Homework
+  Description: It is a little room and there is a monk in it and there is a white cat. And it was a very long time ago, and he was a long way from home. And he was meant to be copying out his grammar. And he looked up, and the cat was looking at the wall, at a mouse hole. And he thought, he is doing his job and I am doing mine. He is after a mouse, and I am after a word. And when he gets one he is ever so pleased, and when I get one so am I. And neither of us minds. And he wrote it down, in the back, next to some sums. And that is the only reason that anybody knows. And his name was Pangur, and it means that he was white. And nobody put what the monk was called.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: fc7efb050b88b921aa7cc4ac88055abc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 89f06a29cb8475f0ae4599c12338bcc5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cc1436483a1a85f6c2bee809871816c3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 8500
+    FrenzyExit: 7900
+    RestlessEnterVolume: 38874200
+    RestlessExitVolume: 38871000
+    FrenzyEnterVolume: 38920600
+    FrenzyExitVolume: 38911000
