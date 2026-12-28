@@ -31585,6 +31585,90 @@ MonoBehaviour:
     - shelf: HoldsHandsFlora
       config: HoldsHands Flora Time
       id: c2aafbc4226928e424e869f824a01353
+  - Name: ZipsItselfUp
+    configs:
+    - shelf: ZipsItselfUpFlora
+      config: ZipsItselfUp Flora Charge
+      id: f49958ad86dfa65c6382d1766061919f
+    - shelf: ZipsItselfUpFlora
+      config: ZipsItselfUp Flora Mass
+      id: 3437edf15dbbd054c2d9cd1085797aae
+    - shelf: ZipsItselfUpFlora
+      config: ZipsItselfUp Flora Space
+      id: 4cf6c880b846d93df6f1c3e0aa994ce1
+    - shelf: ZipsItselfUpFlora
+      config: ZipsItselfUp Flora Time
+      id: 033502e9fdf9a24425d2f516aed54074
+  - Name: InAtTheFront
+    configs:
+    - shelf: InAtTheFrontFlora
+      config: InAtTheFront Flora Charge
+      id: 96892b873eb65609301741f5f89ad69d
+    - shelf: InAtTheFrontFlora
+      config: InAtTheFront Flora Mass
+      id: ec76accf40057d81bca5802fc6cd56e4
+    - shelf: InAtTheFrontFlora
+      config: InAtTheFront Flora Space
+      id: dcb850524b2477591705c55dcec91971
+    - shelf: InAtTheFrontFlora
+      config: InAtTheFront Flora Time
+      id: 091e09f1ddb2e99c84bbd52f33f56b38
+  - Name: OldestAtTheBottom
+    configs:
+    - shelf: OldestAtTheBottomFlora
+      config: OldestAtTheBottom Flora Charge
+      id: 52d18614978b22d8bed1c5d720fb0f53
+    - shelf: OldestAtTheBottomFlora
+      config: OldestAtTheBottom Flora Mass
+      id: 07689e08e479c0b8f29690f49078d350
+    - shelf: OldestAtTheBottomFlora
+      config: OldestAtTheBottom Flora Space
+      id: 4a4e51fc7ac9b75bfb3bdf3e1e79b406
+    - shelf: OldestAtTheBottomFlora
+      config: OldestAtTheBottom Flora Time
+      id: 5b1fafc86228031d4732dfa49e5c29dc
+  - Name: OnlyOneFits
+    configs:
+    - shelf: OnlyOneFitsFlora
+      config: OnlyOneFits Flora Charge
+      id: 8a1b09b2ec31de026437447751f711b7
+    - shelf: OnlyOneFitsFlora
+      config: OnlyOneFits Flora Mass
+      id: 0ed6c3b61e9e8ae4e6207b9d17613c18
+    - shelf: OnlyOneFitsFlora
+      config: OnlyOneFits Flora Space
+      id: 27a56d75a7b25182c7a63e07943d363e
+    - shelf: OnlyOneFitsFlora
+      config: OnlyOneFits Flora Time
+      id: 09cff79146f7c55dcd5df5ba93b3ff76
+  - Name: SmellsLeftAndRight
+    configs:
+    - shelf: SmellsLeftAndRightFlora
+      config: SmellsLeftAndRight Flora Charge
+      id: fe9421a75085944f85e406e51a6dd0d6
+    - shelf: SmellsLeftAndRightFlora
+      config: SmellsLeftAndRight Flora Mass
+      id: 1f50a2d405bf5f5277b1aa2d75f6523e
+    - shelf: SmellsLeftAndRightFlora
+      config: SmellsLeftAndRight Flora Space
+      id: f0364389b6e5de9dda449ce46d272d14
+    - shelf: SmellsLeftAndRightFlora
+      config: SmellsLeftAndRight Flora Time
+      id: 89dba7bf7d7d0eb44d5295f5425ff669
+  - Name: SmallOrLarge
+    configs:
+    - shelf: SmallOrLargeFlora
+      config: SmallOrLarge Flora Charge
+      id: c148850dd0c344e15f139d218ecfc55e
+    - shelf: SmallOrLargeFlora
+      config: SmallOrLarge Flora Mass
+      id: 1fa8c811e578f261d40708109e139535
+    - shelf: SmallOrLargeFlora
+      config: SmallOrLarge Flora Space
+      id: e3165e5af392ecb9c3631636c7ad6328
+    - shelf: SmallOrLargeFlora
+      config: SmallOrLarge Flora Time
+      id: e4cd5751fa1632c99b5ddad345b848b2
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -36156,6 +36240,18 @@ MonoBehaviour:
     Description: "Too rough to get wet, so it is always clean. Each element is its own plant."
   - Species: HoldsHands
     Description: "Every drop there is holds together by this. Each element is its own plant."
+  - Species: ZipsItselfUp
+    Description: "Torn in a storm, mended with one stroke of the beak. Each element is its own plant."
+  - Species: InAtTheFront
+    Description: "It never has to breathe out through its nose. Each element is its own plant."
+  - Species: OldestAtTheBottom
+    Description: "Dig one hand deeper and lose ten thousand years. Each element is its own plant."
+  - Species: OnlyOneFits
+    Description: "Same lock, a thousand keys a second. Each element is its own plant."
+  - Species: SmellsLeftAndRight
+    Description: "Two tips, two answers, and it turns toward the louder one. Each element is its own plant."
+  - Species: SmallOrLarge
+    Description: "The heavier it starts, the sooner it is over. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

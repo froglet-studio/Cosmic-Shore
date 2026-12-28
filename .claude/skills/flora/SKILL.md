@@ -1350,6 +1350,9 @@ Each of these was wrong in the first picture and right after the change named.
 * Dashes between balls are chemical bonds to everybody: a thing in flight needs an arrow of its own, clear of whatever it left.
 * Lungs that are narrow above a heart with two round holes are a rabbit's face: give them a windpipe and a broad foot, and the heart one wall down the middle.
 * Rings round a swimmer explain it only if the swimmer is clear of the first ring; its head must not touch them.
+* A small picture inside a tile wall can't be cut out of it, the tiles are too big: open a dark hollow in the wall and draw the thing standing in it.
+* A round glass beside the whole thing says 'the same, larger' to everybody; two lines from one to the other are enough.
+* Any mark inside a ring is read as a letter or a clock: a thing that is only meant to be round must be a plain ball.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

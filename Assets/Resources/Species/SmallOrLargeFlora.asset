@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: SmallOrLargeFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 1fa8c811e578f261d40708109e139535, type: 2}
+  - {fileID: 11400000, guid: c148850dd0c344e15f139d218ecfc55e, type: 2}
+  - {fileID: 11400000, guid: e3165e5af392ecb9c3631636c7ad6328, type: 2}
+  - {fileID: 11400000, guid: e4cd5751fa1632c99b5ddad345b848b2, type: 2}

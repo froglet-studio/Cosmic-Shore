@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 OnlyOneFits, SmallOrLarge, OldestAtTheBottom, InAtTheFront, ZipsItselfUp, SmellsLeftAndRight (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **OnlyOneFits**: do the three steps read from left to right?
+2. **SmallOrLarge**: does the tilted ring at the end read as a black hole?
+3. **OldestAtTheBottom**: does the third bed read as a dinosaur's footprint?
+4. **InAtTheFront**: does it read as a fish's head from above, not as a skeleton?
+5. **ZipsItselfUp**: do the small hooks in the glass show at all?
+6. **SmellsLeftAndRight**: does the small animal at the end of the trail read as a mouse?
+
 ## 🔴 OneIsEnough, HurriesItsOwnWaves, HoldsHands, WashesItself, LungsThenEverywhere, BuiltOfUs (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
