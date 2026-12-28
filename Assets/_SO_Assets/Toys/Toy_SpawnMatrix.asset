@@ -30129,6 +30129,90 @@ MonoBehaviour:
     - shelf: CannotLookAwayFlora
       config: CannotLookAway Flora Time
       id: 9b9a66c6e455531fa820b6ca36edc0f1
+  - Name: TheWholeTownKnows
+    configs:
+    - shelf: TheWholeTownKnowsFlora
+      config: TheWholeTownKnows Flora Charge
+      id: 8d2b88fb728763e42f70eb1ae292021a
+    - shelf: TheWholeTownKnowsFlora
+      config: TheWholeTownKnows Flora Mass
+      id: 2528dc2509f80221f9bbb182744a14c9
+    - shelf: TheWholeTownKnowsFlora
+      config: TheWholeTownKnows Flora Space
+      id: 1744bb9bf714b47ef47feae7c6a71593
+    - shelf: TheWholeTownKnowsFlora
+      config: TheWholeTownKnows Flora Time
+      id: b0863e0c5816ecbe7d9acb42a209fecb
+  - Name: GardenInside
+    configs:
+    - shelf: GardenInsideFlora
+      config: GardenInside Flora Charge
+      id: 9324e0597115af6036989b3b17256c7b
+    - shelf: GardenInsideFlora
+      config: GardenInside Flora Mass
+      id: fb1cbb483fb24bb4f95a5e9a50df46c2
+    - shelf: GardenInsideFlora
+      config: GardenInside Flora Space
+      id: 37057eebc264e3cd23a26aad0e8b4d20
+    - shelf: GardenInsideFlora
+      config: GardenInside Flora Time
+      id: d1e62044b7e025184c310b9033381b1a
+  - Name: RakesThePond
+    configs:
+    - shelf: RakesThePondFlora
+      config: RakesThePond Flora Charge
+      id: 352912cb7b32dc923a20878b34c2eda7
+    - shelf: RakesThePondFlora
+      config: RakesThePond Flora Mass
+      id: 704604bd5643cbe3d496f7165134c919
+    - shelf: RakesThePondFlora
+      config: RakesThePond Flora Space
+      id: 82bfabadf4fd77fb6a275b01641c20da
+    - shelf: RakesThePondFlora
+      config: RakesThePond Flora Time
+      id: 8b6205734b835a31b3babb8cf019b5f4
+  - Name: StartsAtTheToes
+    configs:
+    - shelf: StartsAtTheToesFlora
+      config: StartsAtTheToes Flora Charge
+      id: ab8c2c8922b304a9db8f059c36b486d4
+    - shelf: StartsAtTheToesFlora
+      config: StartsAtTheToes Flora Mass
+      id: 0a7a07ddd8d0cc18998cb24265362a6d
+    - shelf: StartsAtTheToesFlora
+      config: StartsAtTheToes Flora Space
+      id: dece0423ca61a22f540f5fc66d7fb43e
+    - shelf: StartsAtTheToesFlora
+      config: StartsAtTheToes Flora Time
+      id: 7b236831a6bb6c0ad333ebe3f76f4d01
+  - Name: SaltedByAccident
+    configs:
+    - shelf: SaltedByAccidentFlora
+      config: SaltedByAccident Flora Charge
+      id: dcabfaf4fcd1d95a1dfc1f987b4d81f7
+    - shelf: SaltedByAccidentFlora
+      config: SaltedByAccident Flora Mass
+      id: 81d77248891b1bc1c8ee5cc598d17fd3
+    - shelf: SaltedByAccidentFlora
+      config: SaltedByAccident Flora Space
+      id: dc0248e5dbd3e3fc71a7bdcd33f1e7d6
+    - shelf: SaltedByAccidentFlora
+      config: SaltedByAccident Flora Time
+      id: c870980105fbb159090304c28f02de80
+  - Name: DrinksWithItsFeet
+    configs:
+    - shelf: DrinksWithItsFeetFlora
+      config: DrinksWithItsFeet Flora Charge
+      id: 2926e6e238e143b559e9a19310bb22c3
+    - shelf: DrinksWithItsFeetFlora
+      config: DrinksWithItsFeet Flora Mass
+      id: 5104522714820f88669977d11e70252c
+    - shelf: DrinksWithItsFeetFlora
+      config: DrinksWithItsFeet Flora Space
+      id: 642e67b032b504b2a8603920712a91a8
+    - shelf: DrinksWithItsFeetFlora
+      config: DrinksWithItsFeet Flora Time
+      id: c732dea99f1c39cfac1f1e44f9d3a49e
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -34492,6 +34576,18 @@ MonoBehaviour:
     Description: "It breathes out a bubble, breathes it in again, and knows who is there. Each element is its own plant."
   - Species: CannotLookAway
     Description: "It was the best dance the rabbit had ever seen, and it kept getting nearer. Each element is its own plant."
+  - Species: TheWholeTownKnows
+    Description: "One shout, and the street is empty. It even says what colour coat the stranger wore. Each element is its own plant."
+  - Species: GardenInside
+    Description: "It keeps its flowers indoors. The door is so narrow that the guest leaves her wings on the step. Each element is its own plant."
+  - Species: RakesThePond
+    Description: "It cannot see the fish. It hears where the water is not flat. Each element is its own plant."
+  - Species: StartsAtTheToes
+    Description: "It is no bigger than your thumb and it has all week. It starts at the toes. Each element is its own plant."
+  - Species: SaltedByAccident
+    Description: "One washed the sand off. Another liked the salt. Now it is how things are done. Each element is its own plant."
+  - Species: DrinksWithItsFeet
+    Description: "It steps in a puddle and waits. The drink walks up by itself. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 RakesThePond, GardenInside, DrinksWithItsFeet, SaltedByAccident, StartsAtTheToes, TheWholeTownKnows (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **RakesThePond**: do the claws close on the fish, with the rings on the water under it?
+2. **GardenInside**: do the flowers inside point to the middle, and is one wasp at the door?
+3. **DrinksWithItsFeet**: does it read as a thorny devil in a pool, not a small dinosaur on a stand?
+4. **SaltedByAccident**: is the sweet potato in the water, and is the young one watching?
+5. **StartsAtTheToes**: does the shrimp hold up one arm of the star?
+6. **TheWholeTownKnows**: is the right-hand one diving into its hole?
+
 ## 🔴 TiesItself, OneDigsOneWatches, CannotLookAway, SmellsUnderwater, OneLeafCradle, TreeThatFliesAway (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

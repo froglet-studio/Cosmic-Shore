@@ -1300,6 +1300,9 @@ Each of these was wrong in the first picture and right after the change named.
 * An animal and the thing it makes: the work in small steps along the top, the maker large underneath. Drawn at the same size, the leaf-rolling weevil was lost behind its own leaf.
 * A knot drawn upright and even is a pretzel: lean it, and give the two ends different shapes.
 * A small butterfly's wing is four wedges with dark lines between them; a closed outline at that size is a scribble.
+* Rings on water under two separate feet are the wheels of a cart: draw one pool under all four.
+* An animal's tail drawn as an outline is a paddle (a mongoose was a beaver to both judges); draw it as one tapering row.
+* Before drawing, search for the animal by its plain name in the index as it stands today, not in yesterday's copy: three doubles were drawn from an old copy, one down to the same riddle.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
