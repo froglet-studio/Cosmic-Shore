@@ -18326,6 +18326,21 @@ And ten more, from a cat in the bathroom sink to a big horse pulling the beer:
 
 They ask for a bathroom at ten to eight, a road near the sea, a big tree in a quiet place, a lift in a big shop, a farmhouse hall, a railway bank in a wood, a bank in the high street, a sandwich shop, a sewage works, and a brewery yard.
 
+And ten more, from a horse stuck in a bath to a cow wearing its first prize:
+
+- **It Only Bent Down for a Drink**: a horse sat in an old bath in a field, with the core in its lap.
+- **They Have Given It a Name So That Is That**: a carp jumping right out of the bath, over the core.
+- **It Has Potted Itself**: looking straight down on a snooker table with a python going in and out of the pockets, and the core for the white ball.
+- **It Has Had a Look at the Racing**: a pig stood over the core with a newspaper in its mouth.
+- **It Never Forgets a Face and It Has Not Forgotten Yours**: a sheep stood over the core, with a picture of a person on each side.
+- **Left a Bit, and Down, and Stop There**: two porcupines leaning over the core, one each side, nose to nose.
+- **It Has Cut the Crusts Off**: a black bear sat at a picnic table with the core on it.
+- **She Has Done Four Shirts and It Has Done Them Again**: a cat with its back up, stretching over the core on an ironing board.
+- **It Says It Has Been Washed**: a tree frog with its arms round the core in a heap of salad.
+- **It Was the Only One in Its Class**: a cow stood behind the core, which is the middle of its rosette.
+
+They ask for a field with an old bath in it, a bathroom in a flat, a snooker hall, a front path, a laboratory with a pen in it, a wood in the snow, a picnic place, a warm room with an ironing board, a kitchen table, and a showground.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

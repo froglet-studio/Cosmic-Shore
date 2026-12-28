@@ -4461,6 +4461,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Only Bent Down for a Drink, They Have Given It a Name So That Is That, It Has Potted Itself, It Has Had a Look at the Racing, It Never Forgets a Face and It Has Not Forgotten Yours, Left a Bit, and Down, and Stop There, It Has Cut the Crusts Off, She Has Done Four Shirts and It Has Done Them Again, It Says It Has Been Washed, It Was the Only One in Its Class (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Only Bent Down for a Drink**: does it read as a horse, and do you see the bath?
+2. **They Have Given It a Name So That Is That**: does it read as a fish, and do you see the bath?
+3. **It Has Potted Itself**: does it read as a snake, and do you see the table?
+4. **It Has Had a Look at the Racing**: does it read as a pig, and do you see the newspaper?
+5. **It Never Forgets a Face and It Has Not Forgotten Yours**: does it read as a sheep, and do you see the two faces?
+6. **Left a Bit, and Down, and Stop There**: do they read as porcupines?
+7. **It Has Cut the Crusts Off**: does it read as a bear, and do you see the table?
+8. **She Has Done Four Shirts and It Has Done Them Again**: does it read as a cat, and do you see the ironing board?
+9. **It Says It Has Been Washed**: does it read as a frog, and do you see the salad?
+10. **It Was the Only One in Its Class**: does it read as a cow, and do you see the rosette?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 He Has Been to Work With One Side Done, It Took a Left at the Beach, It Has Got Nothing Against Anybody, It Has Not Pressed Anything, They Wiped Their Feet, He Was Here Before the Railway and He Will Tell You, Is There Somebody It Can Speak To, It Went In With the Lemonade, They Have Tried It With Cabbages, He Knows All the Pubs and They Know Him (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
