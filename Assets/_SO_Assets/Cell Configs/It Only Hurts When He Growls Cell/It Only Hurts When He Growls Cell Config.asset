@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Only Hurts When He Growls Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Only Hurts When He Growls
+  Description: The core is what it looks like when he says ah. Dr. Pilbeam is only four foot eleven, she has got a step ladder. She does Mondays. They all sit round the wall with their knees together, and they are ever so quiet, and every one of them has told his mother that it is nothing. There is one who has swallowed a bell. There is one with nine heads, and you have to do them all, and it is always the last one. And Fenwick has got a bad paw. He said that it only hurts when he growls. She said, well, do not growl, then. He said that it was his job. She got up to the top step and she had a good look with a light, and she did not say anything for a bit, and he went as white as a sheet, all three of his eyes filled up. And she said, there you are. It was a thorn. It was about as long as your finger nail. He had been carrying that about since the harvest. He wanted to know if he could keep it, for in a jar. And she gives them a lolly if they have been brave. She gets them in specially, they are the size of a dinner plate. He took two. He said that the other one was for his friend. There is no friend. She has written it on his card, she has put, very brave, and has got a friend.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 42bbd212958efb65347413dc921aa089, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dd937528b686c54b41b0e8882c8d015a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ca4a724b417859242b8f9eb769841e5b, type: 3}
+  Sky: {fileID: 2100000, guid: e13523de815331c012243dfaf0f3bb75, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 132a5eb448887d1552c0d3e07568c473, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: eb87a9b4adf0d12f9c51d1643fa4e46e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 22800
+    FrenzyExit: 22200
+    RestlessEnterVolume: 175371200
+    RestlessExitVolume: 175368000
+    FrenzyEnterVolume: 175426600
+    FrenzyExitVolume: 175417000

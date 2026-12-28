@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Were Two Straws in the One Glass Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Were Two Straws in the One Glass
+  Description: The core is a bubble, and it is on the way up. Miss Pruett can hear it. She is an ant, she has got the top floor, by the bend, and there are red stripes on the wall that go round and round all the way down, and it makes a person giddy to look. It is strawberry on Saturdays. She stands on a chair. It comes past with a terrible noise and it goes up through the ceiling, and it is quiet, and then there is somebody talking about the weather. It is always the same two. They have been coming in since March. He has never said it, and she has never said that he has never said it. And on this Saturday it was a very hot day, and they had only had the money for the one glass, and Miss Pruett looked out of the top. And there was another one. It was a blue one. It was leaning up against hers. And there was somebody stood on a chair in it, with his hat in his hand. He was a Mr. Lamb. He said that it was very noisy, was it not. She said that you got used to it. And they had just got on to where he was from, and it got to the bottom. It made that awful noise. And nobody moved, none of the four of them. And he said, shall we have another?
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: dfc59788aa492c565ec4caefae16d9db, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e0647d745027c8afde232400d8feee39, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8d01e4f651c938e71c8129e085c3800f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 19300
+    FrenzyExit: 18700
+    RestlessEnterVolume: 124112200
+    RestlessExitVolume: 124109000
+    FrenzyEnterVolume: 124173600
+    FrenzyExitVolume: 124164000

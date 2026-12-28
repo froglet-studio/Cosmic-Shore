@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Asked for the Bubbles Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Asked for the Bubbles
+  Description: The core is the pot. Prudence has had it on since the morning. It is a very old recipe, it was her grandmother's, and it wants a gentleman from a coach. And there he was, he had come up the path in a dressing gown with a towel round his neck. He said, is it through here. She had not said a word. He hung it up on the hook and he got in by himself. He is called Mr Fairbrother, he has booked it for his back. She did not like to say. She put the parsley in, and he said, oh, is that extra. She put in an onion. He said that they do not do that at the other place. And it says in the book, simmer until tender. Well, it got to half past four, and he did go tender, he told her all about his mother. She had to sit down. She had never known what became of anybody afterwards, they do not generally say. She got him a biscuit. He has been every week since, he has brought his sister, and there are nine pots now and a book to write it down in. She has had to get a rail for the towels. And nobody has ever asked her what the big spoon is for. She does the shoulders with it. She has got ever such good hands, they all say so, and it is lovely to see something come out again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: afdc4faae220c5ac5037b656cbabd667, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 10ecc27a1c2930b95107d35887d8fd56, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69ea21160d2a5965a324dfdd9a85592e, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ed1ff9a96a2ddf3461aa4240bc1d149b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 106858edc475f50f16aad79ac2f995ad, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 23300
+    FrenzyExit: 22700
+    RestlessEnterVolume: 193995200
+    RestlessExitVolume: 193992000
+    FrenzyEnterVolume: 194057600
+    FrenzyExitVolume: 194048000

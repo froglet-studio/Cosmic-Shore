@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Said That It Was Being Used Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Said That It Was Being Used
+  Description: The core is the snow ball. Somebody put it down there for a joke. It is a very good hood, it is tartan, and it has got fur all round the edge like a sort of a window. She is a robin, and she had a look at eleven places, and this was the only one with a person in it who kept still. He never turned round once. He had a coat on because there was a girl who thought that he would be cold. She did it up for him, she put all of the toggles through. And the robin got some moss, and there was some hair from a dog. She told him what it was like out. He was a big man, in January. And then it was the end of February and he was not eating. She did mention it. He had a lean. And one morning she woke up and the front of the hood was down on the grass, and there was a carrot, and there were two bits of coal, and he had gone and he had not said. And there were some boots, and it was the girl. She had come for her coat. She got it by the hood, and she stopped. She had a look, and there were five of them and they were blue. She put it down again just the way that it was. And she went to school without it until the middle of April. Her mother said, where on earth is your coat?
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
+  Sky: {fileID: 2100000, guid: 9e480a544232303944ba6d6f6977a968, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b24f1ab3b8e0a71093e6ea9efe32ce4b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cb016b7264d7e1c23d5887999b793f96, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 21500
+    FrenzyExit: 20900
+    RestlessEnterVolume: 114008200
+    RestlessExitVolume: 114005000
+    FrenzyEnterVolume: 114060600
+    FrenzyExitVolume: 114051000

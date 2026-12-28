@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Got Very Dark for the Time of Year Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Got Very Dark for the Time of Year
+  Description: The core is the balloon, and it is going for the record. It is Mr Pym, and a Mr Tuttle. Nobody has ever been above seven miles. They went up at breakfast, and there was a good bit of cloud, and there was a hole in the side of a mountain, and they went in at that. And it got dark. Well, they had been told that it would. And there were the stars. Mr Tuttle has never seen so many, and he has drawn them all, there is one like a hat, and there is one like a duck. They are glow worms. They have been stuck at the same height since nine o'clock. So they have been throwing things out. They began with the sand, and then it was the table. It was the long clock, and it was the chairs, and it was the bath, Mr Pym has a bad back. And there is a family who live at the bottom. They have never had very much. They sat down there in the dark, on a stone, and there was a sort of a whistle, and there was a chair. They have got it lovely now. They have a rug down. Mrs Bott has only got to look at a corner and think. And they were ever so nearly straight, and she did not like to ask, but she put her hands round her mouth, and she called up. It took Mr Tuttle a good while to write it down, his hand was shaking. It is in the book. Eleven fifteen, it says, seven miles. We are not alone. They want to know if we have got a kettle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ef14449657cf659822d7d1dd8db02b00, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b24c9921a76b95103738ad29d50c9033, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 90bf05732b51e6d5b8b9199a415f1b9c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a1c33810af4d2bbaedf49aee6319833d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 19800
+    FrenzyExit: 19200
+    RestlessEnterVolume: 204048200
+    RestlessExitVolume: 204045000
+    FrenzyEnterVolume: 204102600
+    FrenzyExitVolume: 204093000

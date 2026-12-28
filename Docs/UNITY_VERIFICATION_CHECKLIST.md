@@ -65,6 +65,371 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Eighty more caves, from She Has Lost Her Voice and They Are All Very Worried to They Were All Facing the Other Way (2026-12-28)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what the core is, can you fly right round between the core and the walls, and are the plants and creatures alive?
+
+- [ ] **She Has Lost Her Voice and They Are All Very Worried**: is the core plainly a school bell?
+- [ ] **Which of Them Gets the Belt**: is the core plainly a pair of trousers with four legs?
+- [ ] **He Has Come to Bring Some Back**: is the core plainly a plaster with a cross on it?
+- [ ] **He Has Asked If It Is Louder on His Back**: is the core plainly a very large letter Z, and two smaller ones?
+- [ ] **One Star, the Porridge Was Hot**: is the core plainly a very large star, with four small empty ones under it?
+- [ ] **None of Them Is Quite Tall Enough**: is the core plainly a dwarf in a hat beside a ruler, a long way under the line?
+- [ ] **Somebody Has Shut Her in the Door**: is the core plainly the face of a mummy, all done up in bandages?
+- [ ] **He Does Not Use His Thumbs**: is the core plainly a very large pair of notes, joined at the top?
+- [ ] **None of Them Has Ever Scared Anybody**: is the core plainly the face of a cross scarecrow on a board?
+- [ ] **Somebody Has Had the Heating On**: is the core plainly a round knob with a pointer and numbers round it?
+- [ ] **It Only Has to Be Round**: is the core plainly a very large button with four holes in it?
+- [ ] **The Left Side Does Not Eat Fish**: is the core plainly the face of a lady in dark glasses, with snakes for hair?
+- [ ] **There Is a Bird in It**: is the core plainly a broom standing on its end, with a small bird in it?
+- [ ] **They Have All Asked for the Saturday**: is the core plainly a pumpkin with wheels and a window, that is a coach?
+- [ ] **It Depends Which End You Look At**: is the core plainly a gryphon, the front half bird and the back half lion?
+- [ ] **The Blood Goes to Their Feet**: is the core plainly a bat sitting up straight with a book on her head?
+- [ ] **His Left Hand Plays the Piano**: is the core plainly a very large hand with stitches at the wrist?
+- [ ] **They Have Come Out and It Has Gone Dark**: is the core plainly a firefly with its lamp switched off?
+- [ ] **That One Is a Log**: is the core plainly a photograph of a long neck and a small head in the water?
+- [ ] **It Will Be a Mountain by the Time You Get It Home**: is the core plainly a small mountain in a flower pot?
+- [ ] **She Has Only Had Them since Tuesday**: is the core plainly the soles of two feet, with ten toes?
+- [ ] **They Are All Holding On to the Grass**: is the core plainly a kangaroo, upside down?
+- [ ] **He Can Take Two on Each Horn**: is the core plainly a minotaur's head, with a hat on each horn?
+- [ ] **Whoever Is Doing the Twit, Could They Not**: is the core plainly an owl with her mouth open, singing?
+- [ ] **He Has Taken Off Fifteen Million Years**: is the core plainly an ammonite, curled up, with his arms out?
+- [ ] **Up the Trouser Leg, and Do Not Giggle**: is the core plainly a door with a draught coming in under it?
+- [ ] **He Is Not to Point at the Pond**: is the core plainly a will-o'-the-wisp in a council vest?
+- [ ] **Everybody Else Has Done Ferns**: is the core plainly a bus, drawn in frost, with somebody waving?
+- [ ] **He Has Brought His Own Chair**: is the core plainly the face of a man made of lava, in a party hat?
+- [ ] **Eggs, Milk, Something Nice for Thursday**: is the core plainly a shopping list, with two ticks on it?
+- [ ] **My Aunt Has Lost Her Umbrella**: is the core plainly a speech bubble with an umbrella in it?
+- [ ] **A Pinch in the Morning, It Says**: is the core plainly a goldfish in a bowl?
+- [ ] **Somebody Has Sat on Mr Bellweather**: is the core plainly a wizard who has turned himself into an armchair?
+- [ ] **Nobody Has Owned Up to Number Nine**: is the core plainly a big jar with a number nine on it?
+- [ ] **He Has Got As Far as the Ah**: is the core plainly a troll with his eyes shut and his mouth open, about to sneeze?
+- [ ] **They Only Do It for Their Hips**: is the core plainly a big toadstool with spots?
+- [ ] **They Have Not Liked to Say**: is the core plainly a racing pigeon with his chest out?
+- [ ] **Nobody Is to Put a Foot Down**: is the core plainly a giant's face with one eye shut?
+- [ ] **They Said That It Was Very Round**: is the core plainly an electric light bulb, on?
+- [ ] **It Caught on a Nail by the Door**: is the core plainly a very big ball of bandage, with a kitten asleep on it?
+- [ ] **He Goes from Low to High as a Rule**: is the core plainly a skeleton from the front, whose ribs are the bars of a xylophone?
+- [ ] **It Is Two Plain, Two Purl, and No Neck**: is the core plainly a knight with no head, who has wound up scarves until there is something to put a hat on?
+- [ ] **They Are All Going to the Dentist**: is the core plainly two dwarves whose beards have been plaited into one?
+- [ ] **It Is a Very Nice One, but It Is Not His**: is the core plainly a mirror with a dentist in it, who is waving?
+- [ ] **They Only Put Him Down for a Minute**: is the core plainly a pebble in a bonnet, asleep?
+- [ ] **You Have Missed It, It Is October**: is the core plainly a tortoise with a cup of tea on his back?
+- [ ] **She Had Told Them That It Was Wet**: is the core plainly a painting of a mammoth with somebody's hand in the middle of it?
+- [ ] **It Was His Turn to Bring the Biscuits**: is the core plainly a robber in a mask, with a policeman's helmet on?
+- [ ] **One, Please, He Said, in a Very Deep Voice**: is the core plainly three mice in one long coat and a hat?
+- [ ] **He Has Only Got the One Card**: is the core plainly an old frog in a rubber hat, on her way down, holding her nose?
+- [ ] **It Goes Straight through Him**: is the core plainly a ghost with a cold, with a red nose and a thermometer?
+- [ ] **This Is Your Stop, Mrs Allardyce**: is the core plainly a broom with witches sitting all along it?
+- [ ] **She Only Wanted Five Minutes**: is the core plainly the first door that there ever was, with a question on it?
+- [ ] **She Said That He Was a Very Good Boy**: is the core plainly a large hairy dog with a rosette, who is somebody called Clarence?
+- [ ] **He Does Not Remember Doing That One**: is the core plainly a snowman of a mountaineer, with goggles and a beard?
+- [ ] **It Is One of the Two at the Front**: is the core plainly a walrus with tooth ache, with his face tied up in a bandage?
+- [ ] **He Goes the Other Way**: is the core plainly a crab in a bow tie?
+- [ ] **She Has Not Rained Yet**: is the core plainly a very small cloud with one drop of rain?
+- [ ] **He Has Got As Far As Dear Mabel**: is the core plainly a squid with a nib and a blot?
+- [ ] **Her Head Has Got There, the Rest Is Coming**: is the core plainly a giraffe with a helmet and a lamp?
+- [ ] **Mirror, Mirror, Mirror, Mirror, Signal**: is the core plainly a spider with eight eyes and a letter for a learner?
+- [ ] **So That Is What You Look Like**: is the core plainly a yak with her hair blown up off her eyes?
+- [ ] **She Thought That It Was for the Tea**: is the core plainly a dreadful beast in a frilly cap?
+- [ ] **He Has Put Out a Towel**: is the core plainly a crocodile with a bib and a bathing cap?
+- [ ] **He Has Put the Other One Down**: is the core plainly the body of a very large flamingo, with his neck and both of his legs?
+- [ ] **She Is a Very Good Listener, He Says**: is the core plainly a heart in the ground?
+- [ ] **After You, He Said, Again**: is the core plainly a drop of rain who is not sure about it?
+- [ ] **It Has Got Another Toe**: is the core plainly a very large ball of wool with two needles in it?
+- [ ] **It Shines Dark**: is the core plainly the lamp of a lighthouse that hangs from the roof?
+- [ ] **The Man from the Library Has Been**: is the core plainly a ball of paper with the first page of a story on it?
+- [ ] **They Have Got It Down to Nine Minutes**: is the core plainly a very large buoy with a bell on it?
+- [ ] **He Thought of It Himself**: is the core plainly a cat asleep in a ball with one ear up?
+- [ ] **They Have Got As Far As the Handle**: is the core plainly a sloth with a robber's mask on?
+- [ ] **He Only Came in Out of the Rain**: is the core plainly an armadillo rolled up in a ball?
+- [ ] **Thank You, They Say, and He Says Not at All**: is the core plainly a very large octopus in a bowler hat?
+- [ ] **You Must Not Open Them Indoors**: is the core plainly a very large umbrella that has opened?
+- [ ] **It Has Got Very Dark for the Time of Year**: is the core plainly a very large striped balloon?
+- [ ] **He Has Already Bought the Hat**: is the core plainly the head of a very long caterpillar in a lift man's hat?
+- [ ] **Somebody Has Parked**: is the core plainly a round town hall with a very large anchor hooked round it?
+- [ ] **They Were All Facing the Other Way**: is the core plainly a very large roundabout with a sheet over it?
+
+### 🔴 Fifty-four more caves, from It Only Hurts When He Growls to He Is Only Qualified for Drizzle (2026-12-28)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what the core is, can you fly right round between the core and the walls, and are the plants and creatures alive?
+
+- [ ] **It Only Hurts When He Growls**: is the core plainly the mouth of a monster who is saying ah?
+- [ ] **He Has Nothing to Hang It On**: is the core plainly a skeleton in a very good hat?
+- [ ] **He Has Put On Factor Nine Hundred**: is the core plainly an ice cream?
+- [ ] **Everybody Sing the One about the Cabbage**: is the core plainly the eye of a baby who will not go to sleep?
+- [ ] **He Has Come Second Again**: is the core plainly a rosette for coming second?
+- [ ] **He Has Gone Home in the Bishop's Hat**: is the core plainly a hedgehog in somebody else's hat?
+- [ ] **It Will Not Go through the Wall**: is the core plainly a sofa which will not go in?
+- [ ] **She Has Seen That He Has Got a Watch On**: is the core plainly a man who is being a man made of wax?
+- [ ] **He Likes It at Four Minutes**: is the core plainly a village that gets the tea bag out?
+- [ ] **She Opened It and It Flew Off**: is the core plainly an umbrella which has got ears?
+- [ ] **He Had Only Breathed Out**: is the core plainly a smoke alarm in a dragon's cave?
+- [ ] **He Only Wants the Left Ones**: is the core plainly a sock with a patch on the heel?
+- [ ] **He Has Lit Them Again**: is the core plainly a birthday badge?
+- [ ] **They Have All Put Their Names on Little Cards**: is the core plainly a wand which goes off?
+- [ ] **It Was Not the Drains**: is the core plainly the horn that you can hear in the sink?
+- [ ] **He Has Got a Hundred and Forty and a Half**: is the core plainly the number of ghosts in a cave?
+- [ ] **He Thinks That It Is a Cough**: is the core plainly a small front door in the back of a giant?
+- [ ] **There Is Not a Sheep in It**: is the core plainly a sheep with rather a lot of teeth?
+- [ ] **It Has Stopped, and So Have They**: is the core plainly the stop sign on a moving staircase?
+- [ ] **They Were to Be Asleep by Eight**: is the core plainly an egg with somebody looking out?
+- [ ] **They Have Only Come for the Crunch**: is the core plainly a box of pop corn?
+- [ ] **It Is Only the Light**: is the core plainly the sun, looking over the edge of a blanket?
+- [ ] **Everybody Is Standing on Something**: is the core plainly a glass and a post card with a spider in it?
+- [ ] **It Takes an Hour and a Half to Get Out Of**: is the core plainly the sign on a door, with a knight on it?
+- [ ] **He Can Only Say Three Things**: is the core plainly a parrot in a pirate's hat?
+- [ ] **They Think That He Has Come to Do the Brass**: is the core plainly a lamp with a genie in it?
+- [ ] **That Makes a Hundred and Twenty-Seven**: is the core plainly a wheel with a wedge under it?
+- [ ] **It Is Only Until Hers Are Ready**: is the core plainly a pair of fairy's wings on a hook?
+- [ ] **Nobody Has Turned Round Yet**: is the core plainly the skull of a very large dinosaur?
+- [ ] **The One by the Door Says Ow**: is the core plainly a map that only says ow?
+- [ ] **The Egg Is Included**: is the core plainly a nest with a very large egg in it?
+- [ ] **He Went In on Monday with a Rope**: is the core plainly a wizard with a very long beard?
+- [ ] **It Just Needs a Little Something**: is the core plainly a pizza with a slice taken out?
+- [ ] **Nobody Has Ever Checked Out**: is the core plainly the key to a hotel room?
+- [ ] **It Is Too Quiet for Them**: is the core plainly a young ghost in a night cap?
+- [ ] **They Do Not Like to Be Left**: is the core plainly a very large moustache?
+- [ ] **Hers Has Come Out as a Sponge**: is the core plainly a cake with a cherry on the top?
+- [ ] **He Has Put On Four Stone and They All Clapped**: is the core plainly weights that are made out of doughnuts?
+- [ ] **She Keeps Looking for the Other Six**: is the core plainly a heart with the word mum in it?
+- [ ] **She Can See Right through Him**: is the core plainly a picture of the inside of a chest?
+- [ ] **He Is Doing Very Well in Accounts**: is the core plainly a picture of a bear in a round hat?
+- [ ] **He Was Told Not to Lean on Anything**: is the core plainly a round notice that says wet?
+- [ ] **It Is Only When You Do His Feet**: is the core plainly the bottom of a dragon's foot?
+- [ ] **They Would Like It in Triplicate**: is the core plainly a picture of a mammoth on a house?
+- [ ] **They Have All Got to Be Back by Six**: is the core plainly a clock at ten past six?
+- [ ] **She Has Run Out of Goat**: is the core plainly a ball of wool with two needles in it?
+- [ ] **They Have Written Back to Say Yes**: is the core plainly a letter with a heart on it?
+- [ ] **They Do Not Make Them in Ones**: is the core plainly a letter E at the top of a card?
+- [ ] **She Said a Trim**: is the core plainly a pair of scissors?
+- [ ] **He Knew Where Everything Was**: is the core plainly a crown that has just been polished?
+- [ ] **Seven of Them Like the Blue**: is the core plainly a tall hat with a ribbon and a flower?
+- [ ] **It Is Only for Indoors**: is the core plainly a doughnut with sprinkles?
+- [ ] **It Was Like That When He Woke Up**: is the core plainly a rope tied in a knot?
+- [ ] **He Is Only Qualified for Drizzle**: is the core plainly a small cloud with a face, and rain coming out of it?
+
+### 🔴 Fifty-one more caves, from They Have Got a Towel Down on That One to He Took a Wrong Turning at the Clover (2026-12-28)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **They Have Got a Towel Down on That One**: is the core plainly a very large seal in sun glasses?
+2. **He Has Been Turned Up to Six**: is the core plainly a dial that goes up to six?
+3. **It Is Not for the Ships**: is the core plainly the lamp out of a lighthouse?
+4. **It Goes Beautifully**: is the core plainly a paper boat that is made out of a map?
+5. **He Has Been Awake Since November**: is the core plainly the eye of a bear who ought to be asleep?
+6. **She Does Not Look at All Like a Bishop**: is the core plainly a stone that is called The Fried Egg?
+7. **It Has Brought It Back**: is the core plainly a ball that the sea has fetched?
+8. **They Only Like the Bit at the End**: is the core plainly a mushroom that is going in for a prize?
+9. **He Has a Very Big Voice in There**: is the core plainly a very big frog, as a very small frog imagines it?
+10. **He Said, Excuse Me**: is the core plainly a mirror with a shy ghost in it?
+11. **It Is Not to Go on the Furs**: is the core plainly a bone that was going to be soup?
+12. **She Says That He Has Got Thin**: is the core plainly a dragon's head that is made out of saucepans?
+13. **They Are Both Losing**: is the core plainly the top of a stone that is still growing?
+14. **The Bell Has Got a Sock on It**: is the core plainly a church bell with a sock on it?
+15. **Is There Anything without Mammoth in It**: is the core plainly a menu with one thing on it?
+16. **They Have Struck Buttons**: is the core plainly the biggest button that has ever been dug up?
+17. **He Is Always a Bit Late with the Left**: is the core plainly a glitter ball?
+18. **It Says Exti**: is the core plainly an arrow made of glow worms?
+19. **It Is for His Teeth**: is the core plainly a pint of milk?
+20. **Has Anybody Tried the Handle**: is the core plainly a great stone door that was never locked?
+21. **It Has Only Got the Alto**: is the core plainly one note of a tune?
+22. **There Is Only an Inch in It**: is the core plainly one drip?
+23. **She Has Read Every One of Them**: is the core plainly the shell of a very old tortoise?
+24. **A Good Deal of It Is Chocolate**: is the core plainly a chocolate coin with the foil coming off?
+25. **It Says That We Are Here**: is the core plainly the sign at the station?
+26. **He Only Does the Inside**: is the core plainly a window in the ice?
+27. **She Did Not Want Finding**: is the core plainly a ball of wool?
+28. **The Echo Has Got a Cold**: is the core plainly a parrot who is standing in?
+29. **Have You Got It in a Ninety**: is the core plainly the biggest boot in the shop?
+30. **It Is Not His String**: is the core plainly two halves of a map?
+31. **He Has Asked for the Bubbles**: is the core plainly a cauldron with somebody in it?
+32. **He Is Very Good about the Toast**: is the core plainly the helmet of a knight who is a stove?
+33. **Can We Have Our Ball Back**: is the core plainly a football?
+34. **It Is a Lovely Name**: is the core plainly the best mug of a dragon?
+35. **He Can Only Do Pleased**: is the core plainly a mirror for practising in?
+36. **He Has Eaten the Bridge**: is the core plainly the dinner plate of a troll?
+37. **He Is Only Pretending Now**: is the core plainly a page of music with a snore on it?
+38. **He Has Got His Father's Drip**: is the core plainly a small stone on its birthday?
+39. **He Can Not Do It with Anybody Looking**: is the core plainly a moon with a small cough in it?
+40. **He Is Teething**: is the core plainly the first tooth of a baby troll?
+41. **In Four Hundred Yards, Bear Left**: is the core plainly an arrow which turns round?
+42. **He Has Found One**: is the core plainly a star at the end of a telescope?
+43. **Nobody Is Going to Lift Him**: is the core plainly the ballet shoe of an ogre?
+44. **He Has Left Them a List**: is the core plainly a shopping list?
+45. **It Is Another One from the King**: is the core plainly a stamp with a knight on it?
+46. **They Do Not Believe in Lionel**: is the core plainly a unicorn who takes the register?
+47. **He Is Such a Good Listener**: is the core plainly the face of a scarecrow?
+48. **They Do It Again for Him in April**: is the core plainly a dormouse asleep?
+49. **Nobody Is to Touch the Pie**: is the core plainly the last pie?
+50. **It Is Only on a Low Light**: is the core plainly an egg in a pan?
+51. **He Took a Wrong Turning at the Clover**: is the core plainly a bee hanging up by his feet?
+
+### 🔴 Fifty more caves, from It Is the Last Place They Would Look to That Is Uncle Mossop, and That Is a Rock (2026-12-28)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **It Is the Last Place They Would Look**: is the core plainly a round squeak?
+2. **She Had Crossed the Road for Thirty Years**: is the core plainly a round ink pad?
+3. **There Is Not One Orange in It**: is the core plainly a round clementine who is pretending?
+4. **There Is a Bit It Always Misses**: is the core plainly a round rain drop?
+5. **He Knocks on the Ceiling in Time**: is the core plainly a round tune that was shut in a box?
+6. **She Is Only Warm**: is the core plainly a round pin that a fan turns on?
+7. **You Cannot Throw Just One Away**: is the core plainly a round stone in an ear ring?
+8. **There Is Somebody Knocking on the Roof**: is the core plainly a round bead with a hole in it?
+9. **It Was Only the One Goal**: is the core plainly a wooden wheel with teeth?
+10. **He Said That He Was Going to Unpack**: is the core plainly a coconut?
+11. **It Is Seven Minutes Fast and She Knows**: is the core plainly a cut jewel in a watch?
+12. **He Had Only Meant Lunch**: is the core plainly the lamp in a signal light?
+13. **She Does the Bits He Says When They Have Gone**: is the core plainly a round stone like a pudding?
+14. **Nobody Is to Move or It Goes Off**: is the core plainly a television with a girl singing on it?
+15. **Can We Have One with a Window**: is the core plainly a window with the sea in it?
+16. **She Only Came Down for the Glove**: is the core plainly a beach ball?
+17. **She Finds It Quiet Down There**: is the core plainly a round stone with a number in chalk on it?
+18. **Nobody Has Ever Come to Steal Anything**: is the core plainly a gold piece with a one on it?
+19. **One Strip of It Is Upside Down**: is the core plainly a rose on the wall paper?
+20. **She Said That She Had Never Seen Him Get Wet**: is the core plainly a swimming badge for ten metres?
+21. **Just a Tidy Up, He Said, and Mind the Ears**: is the core plainly a great big ball of cut hair?
+22. **Is That All That It Was**: is the core plainly the stone that was in a giant's boot?
+23. **It Is Only When He Is on His Back**: is the core plainly somebody very large who is asleep?
+24. **Oh, Look, a Castle**: is the core plainly a gold fish as big as a church?
+25. **They Were Asked to Practise Somewhere Else**: is the core plainly the big drum of a village band?
+26. **Everybody Was to Bring One Candle**: is the core plainly the biggest crystal of all with a flame in it?
+27. **It Is the Same Hand Every Fifty Years**: is the core plainly a very old tortoise?
+28. **He Is Playing the Back of the Cave**: is the core plainly a star made out of card?
+29. **He Had Always Played Both Sides**: is the core plainly a hermit who plays chess with somebody he has never met?
+30. **He Has Only Come to Feed the Cat**: is the core plainly a very large cat that is nobody's?
+31. **It Has to Go Back Up Before Lunch**: is the core plainly a round stone that rolls after people?
+32. **You Have to Go Out through the Shop**: is the core plainly a very large badge with a hand on it?
+33. **He Has Just Gone to Get a Part**: is the core plainly a hob that has never been connected?
+34. **It Is Not the Best One but It Is His Favourite**: is the core plainly a striped sweet that everybody thinks is a jewel?
+35. **It Is All Beige, It Is Very Restful**: is the core plainly a lamp shade with no lamp in it?
+36. **Everybody Says That It Must Be the Oven**: is the core plainly a very large pie?
+37. **After You, No, I Insist, After You**: is the core plainly a stone that is in the way?
+38. **It Is a Very Good Dark, It Will Not Fade**: is the core plainly a roll of dark?
+39. **It Was Always Said That He Had a Wonderful Line**: is the core plainly a bison that somebody drew round?
+40. **Somebody Ought to See to That Sign**: is the core plainly a Christmas pudding?
+41. **She Started at the Gate and She Has Not Looked Up**: is the core plainly a round lump of salt that is being licked?
+42. **It Will Not Need to Be a Very Big One**: is the core plainly a letter?
+43. **He Is Only Here until Thursday**: is the core plainly the shadow of a very small monster?
+44. **He Put It Back and He Said That He Was Sorry**: is the core plainly the toadstool from number nine?
+45. **He Put That Sign Up Himself**: is the core plainly a bump on the head?
+46. **They Have Both Had the Letter**: is the core plainly a rock that is half in one country and half in another?
+47. **She Rang for Tea in 1911**: is the core plainly a bell on a spring?
+48. **Is It Paying In or Taking Out**: is the core plainly the door of a safe?
+49. **You May Turn Over Your Papers Now**: is the core plainly an ink blot?
+50. **That Is Uncle Mossop, and That Is a Rock**: is the core plainly a boulder that may be somebody?
+
+### 🔴 Fifty more caves, from Would Room Eleven Please Keep Still to Check Out Is at Seven (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **Would Room Eleven Please Keep Still**: do the deep square rooms read as an ice tray?
+2. **She Puts It Down to Practice**: does the sheet of paper come over from the roof?
+3. **There Were Two Straws in the One Glass**: do the red stripes wind round the walls?
+4. **They Are Waiting for Miss C**: is MISC the right way round?
+5. **He Thinks That It Is a Race**: does it look like a boat you are sitting in?
+6. **It Is Still August in Here**: do the wide stripes meet at the stopper?
+7. **Would He Mind Going Round Just the Once**: does the lime hang and stand like a real cave?
+8. **She Had the Right Money**: can you see the cough sweet and what is lost round it?
+9. **There Is No Polite Way to Do It**: do the folds of pastry wind round and round?
+10. **The Wind Does Not Like to Make a Fuss**: does the fan of tail feathers show behind the compass?
+11. **Do Not Spend It All at Once**: is the 7 on the badge the right way round?
+12. **That Is How She Likes Him**: do the rings get smaller and smaller?
+13. **He Has Been Told to Be a Castle**: do the flutes read as copper?
+14. **Is There Room for Another One**: does the shaft go up and up with small lit doors?
+15. **He Passes On What He Thinks They Said**: does the drum read as the end of the ear?
+16. **It Was Wool and They Have Not Touched It**: do the walls go in at a waist and out at the shoulders?
+17. **He Is Only a Wood Worm**: can you follow the round tunnels through the wall?
+18. **Somebody Had Got There First**: do the thick plates of chocolate close over the top?
+19. **She Closes at Six**: do the six petals meet at the top?
+20. **It Is the Wettest Village in the Country**: do the lines and numbers read as a gauge?
+21. **He Has Got a Kind Sort of a Cough**: does the tube run away from you to a small light?
+22. **It Is a Very Quiet Regiment**: does the zig zag of rope go all the way round?
+23. **It Is Signed by His Mum**: do the walls look like cloth in folds?
+24. **Nobody Had Said So All Day**: does the tall mirror show behind the puff?
+25. **You Get Three Visitors and One of Them Is a Thumb**: is it plain that the core is a thumb?
+26. **It Was a Long Sermon and a Warm Day**: does the slot of light show at the top?
+27. **Somebody Is Eleven Pence Over**: do the ranks of levers climb all round?
+28. **Auntie Vi Makes It Go Dark**: do the bars stand clear of the cloth?
+29. **It Went Bang at One, More or Less**: do the grooves wind away down the barrel?
+30. **He Held It until She Had Turned the Page**: do bars of light come in at the holes?
+31. **It Has Been Nearly Twelve Since 1987**: does the net read as string in diamonds?
+32. **He Is the Last One in the Scuttle**: do the lines on the lump join up into faces?
+33. **There Was Only Enough for One More Letter**: do the ribbons of icing twist up the walls?
+34. **Nobody Wants the Bus Station**: can you tell the pictures apart?
+35. **It Is Only Its First Day**: does the leg run away from you and fill with wind?
+36. **They Only Ever Meet Very Briefly**: do you see one shell on each side?
+37. **Nobody Has Told Them What the Party Is For**: do the beans look as though they are dancing?
+38. **It Is for Umbrellas**: does the dragon wind along the wall?
+39. **It Is July and She Moved**: do the four slots of light end in round holes?
+40. **They Tap on Him Every Morning**: are the letters on the boards the right way round?
+41. **She Has Got Twenty Two Feet**: do the hoops and the feet show all the way round?
+42. **Everybody Has Got Their Hands over Their Ears**: do the creases make flat faces, like blown up paper?
+43. **It Unscrews**: can you tell the things on the shelves apart?
+44. **She Tells the Lion Everything**: do the teeth and the mane show round the way in?
+45. **He Has Been Telling Everybody It Is Chicken**: do the layers look like thin pastry?
+46. **There Is Only the One Corridor**: does the wall wind round more than two times?
+47. **She Was Taken Home before the End**: do the scoops stand out in rings?
+48. **It Takes Two and You Have to Be Quick**: are the bubbles round, with bright rims, and is MIND the right way round?
+49. **The Dot Is Always the Last to Go**: do the rings of light go in to the middle?
+50. **Check Out Is at Seven**: do the walls go up to a round hole?
+
+### 🔴 Fifty more caves, from They Can Hear the Band to Mr. Frobisher Has Never Been to the Top (2026-12-27)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and
+
+1. **They Can Hear the Band**: is it a rolled up carpet with a button in the middle?
+2. **Is It Meant to Do That**: do the panels close over you like a canopy?
+3. **It Has Gone a Bit Blue**: does it feel like the inside of a mountain?
+4. **It Has Packed a Sun Hat**: do the walls close in like a bottle?
+5. **He Is a Sixty-Fiver**: is it round and padded, with a string?
+6. **He Has Shot Up**: do you see how small he is beside the rest?
+7. **They Always Cry at These**: do the skins go round you in layers?
+8. **The Judge Knocked on It**: do you find the pump and the hose?
+9. **He Thinks That They Have Gone Home**: are the panels plain from inside?
+10. **It Is Only in There for Luck**: is it padded all round, with a thumb?
+11. **It Is the One That Holds the Door Open**: do the pages stand up all round you?
+12. **The Sky Was Already Black**: do you see the zip and the pencils?
+13. **He Has Put It Up Inside Out**: do the poles and pockets look the wrong way in?
+14. **He Has Got Used to Having It Done for Him**: do the leather folds close in?
+15. **He Has Got as Far as You**: is it a mop, or a willow, or both?
+16. **They Have Given Them All Names**: do the holes read as stars?
+17. **He Says That He Is Eight**: does the 8 read on the core?
+18. **They Still Go South**: do the feathers all point one way?
+19. **This Is Keith**: do they read as gloves?
+20. **He Has Been Told about the Tops**: do the stems come down round you?
+21. **It Was Asked to Take Its Hat Off**: does the wall read as knitting?
+22. **It Goes Down Every Sunday**: is it a duck from the inside?
+23. **They Do Not Agree about Left**: do the two sides read as legs?
+24. **She Was Told That There Would Be a Buffet**: do the paper and the ribs glow round you?
+25. **They Lean on Each Other at Night**: are the two brushes plain?
+26. **Everybody Asks Him What Was in It**: do the ribs of the can read?
+27. **It Is a Very Good Address**: do the holes run right through the wall?
+28. **She Said That There Was Nothing in It**: do you find the ring?
+29. **They Are All Very Nice about It**: do the mints with holes stand in a row round it?
+30. **Would You Mind Standing to One Side**: do you find the hand?
+31. **She Has Got a Corner Off**: does the clock say four?
+32. **They Do Not Do That One Any More**: do the drips come down the wall?
+33. **That One Is Edward, 1911**: do the marks of teeth read?
+34. **She Said That It Was Being Used**: do the fur edge and the toggles read?
+35. **There Are Nine Sea Views**: do the paper, the string and the globe read?
+36. **It Is the Last Place That She Would Look**: do two shells close with a gap between them?
+37. **There Was Nothing on the Floor at All**: do you stand in a wood of bristles?
+38. **He Squeezes It in the Middle**: do the stripes run down the wall?
+39. **Thursday Is the Fox**: do the fish bone and the list read?
+40. **He Has Been Told Not to Flap**: does the net close round a face with a moustache?
+41. **Nobody Has Ever Heard What the Parrot Said**: does the horn open round HA?
+42. **She Is Saving It**: does the wafer go down to a point?
+43. **You Want to See Him When It Rains**: do the folds and the ribs read as an umbrella?
+44. **He Has Never Seen Next Door**: do you find the second nut in the far room?
+45. **He Named That One after His Mother**: do you find the small lights at the end of the spout?
+46. **They Wanted to Know about the Dog**: does the silver bowl open out round a yellow bulb?
+47. **It Was a Very Big Bird**: do the holes in the bread read?
+48. **The Whole Street Was Waiting for Her**: do the cables climb the iron walls round the meter?
+49. **The Burglar Asked If It Was Due**: does the dome close over the egg?
+50. **Mr. Frobisher Has Never Been to the Top**: does the groove wind up the wall like a stair?
+
 ### 🔴 Fifty more caves, from He Took the Scenic Route to It Is His Turn with the Glasses (2026-12-27)
 
 Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what it is, and

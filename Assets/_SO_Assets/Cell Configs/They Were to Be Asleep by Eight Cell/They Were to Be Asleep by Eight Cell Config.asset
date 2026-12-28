@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were to Be Asleep by Eight Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were to Be Asleep by Eight
+  Description: The core is the first of them. It was a card in the window of the paper shop. It said, somebody kind, Saturdays, seven until late, must like children. And Tabitha is twelve, and she has got a first aid badge, and she did next door's twins. So she went up. It was further than she had thought. And there was a very nice lady with a great deal of necklace on, who was all in a rush, and she said, there is a pie, and the number is by the phone, and they will not be any trouble, they never even stir. And then she went off the edge of the cliff. And there is a father, he waved. And it was all quite quiet. There are a hundred and forty eggs. She sat down with her book, and she put her feet up. That was at ten past seven. And at about twenty to nine there was a sort of a tap. It was only the one. And she put her finger on her page, and she looked up, and it had got an eye. And it looked at her. And then all the way round the room there was tap, and tap, tap, tap. She has not panicked. She has washed her hands. She has put the pie in, for a hundred and forty. She has got to the bit in the book where he finds the door, and she has turned back, to page one, and she is going to do all of the voices.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 142395c2e6a958a64483cd62638e7a8c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5f88fbadf79f87505b374b2642930136, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 181fd8204c4b0877ab7585e2ef4f5cfa, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: da10d4b80fbaea001f49d57dc6f72056, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: db27cec241f29baf3e74e9e3e7bd1e94, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 193549200
+    RestlessExitVolume: 193546000
+    FrenzyEnterVolume: 193604600
+    FrenzyExitVolume: 193595000

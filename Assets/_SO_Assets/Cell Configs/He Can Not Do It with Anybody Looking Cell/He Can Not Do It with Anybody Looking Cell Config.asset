@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Can Not Do It with Anybody Looking Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Can Not Do It with Anybody Looking
+  Description: The core is the moon, and it is waiting. They have all been. They sit up, and they put their noses in the air, and it comes right up from the feet, it goes on for miles, there are people in town who get up and check the back door. And then it gets round to Wendell. And they all turn and look. He has got it. He knows that he has, he can feel it in there. He does it lovely when he is on his own. And he shuts his eyes, and he gets his chin up, and what comes out is, hem. It is a little cough. It is the sort of a noise that you make in a library. Somebody shuffled. He said that he had had a biscuit. Oona is the oldest, and she has got a shawl, and she has heard nine hundred moons, and she said, everybody turn round. And they did, all of them, they looked at the wall. She said, nobody is listening, dear, we are all thinking about our dinners. And it was ever so quiet. And then it started. It went up, and it went over, and it went right round the inside of that moon like a finger on a glass. There was not a dry nose in the place. Not one of them looked. Oona said, did anybody hear anything, and they all said no.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 896f3a11ba7b8757042d2efbe864881e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 524b1035ae979ec5ba0da23dffe2d37b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fb47b19a23aca15d7ae64bbc4543d306, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4ec0a25b97c34c042ed9f567e2e13ff1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 41877a23697372ddfac5a5ffa41d73c0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11500
+    RestlessExit: 11300
+    FrenzyEnter: 24900
+    FrenzyExit: 24300
+    RestlessEnterVolume: 194386200
+    RestlessExitVolume: 194383000
+    FrenzyEnterVolume: 194439600
+    FrenzyExitVolume: 194430000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Whole Street Was Waiting for Her Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Whole Street Was Waiting for Her
+  Description: The core is the meter. It says that it is nearly time. There is a small iron door at the bottom of every lamp post, and nobody ever asks. This one is Mrs. Tansley's. She is a hedgehog. There is a key in there on the wall, a big one, and every night when it gets dark she turns it, and the lamp comes on, and then the next one comes on, and it goes all the way down Alma Street to the station. She has got a stool to reach it. She has never had a night off. And a man came from the council, he had a van, and he opened the door, and there she was on the stool with both hands on the key. He looked at it. It did not go to anything. They had all been on a clock since 1974, it was in a box in Leeds. He looked at her. He wrote down, in order. He shut the door again and he did it quietly. He sat in the van for some time. And then he went back to the depot, and he asked for forty yards of wire. And it was in the autumn that she was late. It was a slug, it had been a very large slug. She came up Alma Street as fast as she could, and it was pitch dark, and all of the people were stood out on their steps. Nobody said a word. She went in at the door. And it came on, and they clapped.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3631420a37d7f8cf5e2bf3a91ecaf510, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d64b40ffc8a6447b3fe8b11f88bb4f80, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a9bd40fcc765ac7b157bc6136d8f7fc7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 78d813b3a50566df1b320e5f3269939a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 21500
+    FrenzyExit: 20900
+    RestlessEnterVolume: 154515200
+    RestlessExitVolume: 154512000
+    FrenzyEnterVolume: 154567600
+    FrenzyExitVolume: 154558000

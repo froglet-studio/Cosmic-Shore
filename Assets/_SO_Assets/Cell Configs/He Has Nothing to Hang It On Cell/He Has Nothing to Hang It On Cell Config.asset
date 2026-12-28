@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Nothing to Hang It On Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Nothing to Hang It On
+  Description: The core is the customer. He has been asked to a do, and he wants to look nice. And Augustin has been a tailor for forty years, he did the mayor, and he got his tape out, and he went round the waist and he met himself coming back. It is two inches. He wrote it down. He said, and which side does sir, and he stopped. He cut it, and it was beautiful, it was a dark blue with a stripe in it. And he put it on him and it went straight down. It was on the floor. He took it in. He took it in again. He has done him a belt, and the belt went down, and he has done him braces, and they came off over the end of his shoulders, one, two. They had a think. He has pinned the waistcoat to the back of itself. The customer has been no trouble, he stands ever so still. He did cough once and they were on their hands and knees until three. And it was the ties that did it. He has got four hundred ties. He tied the shirt on at the neck, and he tied the sleeves at the elbow, and he went on down, he used a hundred and six. Well, you never saw anything like it. He came down the stairs at that do and it all went quiet. He rattled a bit. There is a waiting list. People have been leaving off the pudding.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dc3397bb74bc3892000109a30b94d36d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8fc4cf674e77ef824dcccb7be8418b3c, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 971a1968f56ea04f7b769c6bd60edbfe, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a06c3496f66bdb62738516ed2e053089, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12100
+    RestlessExit: 11900
+    FrenzyEnter: 25800
+    FrenzyExit: 25200
+    RestlessEnterVolume: 154509200
+    RestlessExitVolume: 154506000
+    FrenzyEnterVolume: 154569600
+    FrenzyExitVolume: 154560000

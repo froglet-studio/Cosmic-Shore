@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is a Very Good Address Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is a Very Good Address
+  Description: The core is the drip. There is always one that will not go. It is all rooms in here. It is a very good address, you have got water laid on, and you can see into everybody else's. There is Mr. Tranter at fourteen, he has got his arm chair in, and there are the Misses Pell, and there is a man who plays the flute. And at seven there is a squeeze. It is every night. A bell goes, and Mr. Tranter will say, now then, everybody breathe in. And they pick up their feet. And it comes in at all of the walls, and you are very close to people that you have only nodded to. The flute goes up the stairs. And it all lets go, and there you are, you have got one of the Misses Pell's cushions. They have been engaged twice in here because of it. Well, and last night it was seven, and the bell went, and they had all got hold of something. And it was the wrong sort of a squeeze. It was only two fingers. It was hardly wet. There was somebody new in the bath, and she was three days old. She had got hold of the side of the sponge and she would not let go. It was ever so quiet. Mr. Tranter had his hand up to say it. He put it down again. And everybody breathed out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ff3c93b689969cfb53eeb2d56ea668ac, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: ed38a53bb694d4035757e8bfc0cd4a5e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f2f2d99add2b4a1e6cecf157a33197f5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ad57fe814f10e4ac390158253ee9a788, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 23700
+    FrenzyExit: 23100
+    RestlessEnterVolume: 53335200
+    RestlessExitVolume: 53332000
+    FrenzyEnterVolume: 53394600
+    FrenzyExitVolume: 53385000

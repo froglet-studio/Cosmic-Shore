@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Said That She Had Never Seen Him Get Wet Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Said That She Had Never Seen Him Get Wet
+  Description: The core is the badge. You sew it on. It is for ten metres. It is a proper swimming bath, it is only that it is in a cave, and the water comes in warm. And there is a high chair, with a life guard in it, and he is called Mr. Duffield. He has got the whistle and he has got the shorts. He has been up there for nineteen years. And he cannot swim. He has never told anybody. Nobody has ever asked him. He just says, do not run, and he hopes. And on the Tuesday it was the infants, there were twenty two of them, all in arm bands, and there was one called Winnie. She had stopped in the shallow end and she was looking at him. She said, I have never seen you get wet. Well, he went a funny colour. She did not say it loud. She had a think, and she said that she used to not like it either. She said that the first bit is the worst. So on the Thursday, when it was shut, they all came back. They had told their mums that it was a play. She lent him her arm bands. They only went on his wrists. And there were twenty two of them along the side with their toes over, saying, kick, kick, kick, and it took him a quarter of an hour, and he drank a good deal of it. He got to the end. He held on to the rail and he could not speak. They gave him the badge. He has got it on his shorts. And he runs, now. He forgets.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0842c4fc5e553b7af4140d8f5806e238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 542d3f7357a384012e1bc9f704a484e4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: c3729d0a65e045d09c0c23f1d0e6820e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 24cd68b5d12e41b41630c87c609e6c2b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 65bcf7dd8375aa4b22769a1c03b41be2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 21700
+    FrenzyExit: 21100
+    RestlessEnterVolume: 150574200
+    RestlessExitVolume: 150571000
+    FrenzyEnterVolume: 150633600
+    FrenzyExitVolume: 150624000

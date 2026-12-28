@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Only a Wood Worm Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Only a Wood Worm
+  Description: The core is the cat. She is called Duchess, and nobody knows where she is. Mr. Boyle does. He is a wood worm, he has been in the saint since he was an egg, and he has got a gallery and a landing and a small study up in the hat. And an old lady comes in. She comes at four, she has got a bag with fish in it, and she looks right up, and she says it to him. She has been to the police. She only wants her back. And she says, I know that you are listening. And he is. He feels dreadful. He can hear that cat. She is in behind the organ, she went in after a moth and the door swung to, and she has got a tap that drips and she has got the mice, and she is asleep on the bellows. He has thought about shouting. He is only a wood worm. So he went. It was down through the foot, it was under eleven pews, and he had never been out of the saint in his life. It took him until Easter. And there is a peg in that door, it is oak. And it was in the middle of the sermon. There was a click. And she came out and she walked up the aisle with her tail up. And they all looked round at the saint. There was a bit of dust came down. He was having a lie down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 24bcdae24fea30f0b1637bcaefd959ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 87a941112f5991a1c5d08c0b9e8e3c59, type: 3}
+  Sky: {fileID: 2100000, guid: 9592d3e28c5bbdb9765ace7b49f2a5c7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dad602489138279d26e78a875677151e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0ef0a3741871c310c09183125e4ecdd9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 23100
+    FrenzyExit: 22500
+    RestlessEnterVolume: 118939200
+    RestlessExitVolume: 118936000
+    FrenzyEnterVolume: 118991600
+    FrenzyExitVolume: 118982000

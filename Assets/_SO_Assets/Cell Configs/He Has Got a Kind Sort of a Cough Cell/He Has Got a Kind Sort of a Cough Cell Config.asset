@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Got a Kind Sort of a Cough Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Got a Kind Sort of a Cough
+  Description: The core is the whistle. You blow down the tube, it goes off at the other end, and somebody takes it out and says yes. The Captain is at the top. Mr. Bolland is at the bottom, he does the engine. It has been twenty-two years, and they have never met. One of them is never down and one of them is never up. It was all slow ahead for the first six. And then there was a fog, it was four days, and the Captain said, are you there? And he was. After that it was most nights. He knows about the knee. He held the tube over the kettle, so that he could hear that it was a new kettle. They did a whole crossword, and Mr. Bolland had to have the picture of it described. There is a mouse half way up, in the bend, and she has got a chair. She has heard it all, she has had to put her knitting down. And then they sold the ship. It was in the rain, and it was two old men at a bus stop with a bag each, and they had not looked at each other. And one of them coughed. It was only a small one. And the other one put down his bag. He got hold of the drain pipe, by the bus stop, and he bent down. He said, are you there?
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4456f1a780c160dac6fbaf0f1d845d73, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 76252d0fe409d5818c4197eb8f158c1a, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d1c3bf3cc7aa6d98aa6aee7f01891d54, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: baf70f326984e1aaccf9e9a883018953, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 23000
+    FrenzyExit: 22400
+    RestlessEnterVolume: 95175200
+    RestlessExitVolume: 95172000
+    FrenzyEnterVolume: 95229600
+    FrenzyExitVolume: 95220000

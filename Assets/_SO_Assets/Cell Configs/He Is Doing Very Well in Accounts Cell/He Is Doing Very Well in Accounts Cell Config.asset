@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Doing Very Well in Accounts Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Doing Very Well in Accounts
+  Description: The core is the picture that they have put up of him in the front hall. He is the best that they have had all month. It was only meant to be for the winter. Mister Merriman was very tired, and he said to the bear, I would give anything to go to sleep and not get up until the spring. And the bear said that he had always wondered what it is like. So they swapped. Mister Merriman went down in November, he did his teeth, and he has not moved. He is in his striped pyjamas and he has got the good blanket. And the bear put on the hat. He gets the ten to eight. He always gets a seat. He has not said one word at that office since he came, he only looks at people, and they go away and they do it again properly. They have found nine thousand pounds. There are a hundred and forty jars of honey on the ledges, and all of them are from the people that he works with. They do not know why they did it, they only felt that they would like to. He has been asked if he would stay on. And he hangs up the hat, and he wipes his feet, and he tucks the blanket back in round Mister Merriman. He has got to tell him some time. It is not the job. It is that they had the bear round to tea with Mister Merriman's mother, and she said how well he looked.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4a17f5c204e17568157b25f3b27f2917, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f9e5777bcea4279abba99e6276496219, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a2ebea63eb8d58c151fe7d012000c318, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ff7a5f29fd972965110bd2c52ce2a4d3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10300
+    RestlessExit: 10100
+    FrenzyEnter: 23700
+    FrenzyExit: 23100
+    RestlessEnterVolume: 216846200
+    RestlessExitVolume: 216843000
+    FrenzyEnterVolume: 216897600
+    FrenzyExitVolume: 216888000

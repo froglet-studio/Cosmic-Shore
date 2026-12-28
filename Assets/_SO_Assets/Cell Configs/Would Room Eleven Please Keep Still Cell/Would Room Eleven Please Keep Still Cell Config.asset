@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Would Room Eleven Please Keep Still Cell Config
+  m_EditorClassIdentifier:
+  CellName: Would Room Eleven Please Keep Still
+  Description: The core is a blackberry. Somebody put it in to be fancy. It has got a room of its own. There are twelve rooms, and they have all got a very low wall, and when they first came in off the tap there was a lot of slopping about. Miss Hale is in number eleven. She has never lived by herself before. She was in a river. And it says on the door, please keep still, and she could not, she kept looking over the wall. And then it was the cold. It comes in from the outside. She found that she had got corners. There was a man in number ten, he had got corners too, he said that it did not suit him, and they had a very good talk about rivers, he had been in the same one, he had been further down. And they were like that until August. And then somebody took hold of the whole street and gave it a twist. It made a noise like the end of the world. And they were in a jug. It was hot out there, there was grass, there was a band. She said, I am going to lose my corners. He said, so am I, give me your hand. And by four o'clock you could not have said which of them was number eleven.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 538794c67392390926d3ba8dd7f58ad1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c50ccdc2c6f46f408ed47012a3745af, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c8e2a6501785e2de55c695aebb9ebcaa, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5c53902cf3bab48338623e89d28852e8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 21700
+    FrenzyExit: 21100
+    RestlessEnterVolume: 171079200
+    RestlessExitVolume: 171076000
+    FrenzyEnterVolume: 171137600
+    FrenzyExitVolume: 171128000
