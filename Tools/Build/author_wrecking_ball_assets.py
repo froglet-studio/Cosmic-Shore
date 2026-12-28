@@ -319,7 +319,7 @@ g.emit_asset("Assets/_SO_Assets/Games/ArcadeGameWreckingBall.asset", G_ASSET["Ar
   DisplayName: Wrecking Ball
   Description: Scarabs only, in a walled court grown full of cacti and coral. Fly through
     a bright crystal and it becomes your ball - bowl it into the thickest stand and every
-    prism it plows through is yours; flick a dash beside the forest and the cavitation
+    prism it plows through is yours; flick a dash beside the forest and the shove
     plate shreds the rest. Balls bounce off the wall and come back for more. First team
     to the wrecking target wins.
   IconActive: {{fileID: 21300000, guid: {EXISTING['IconActive']}, type: 3}}

@@ -102,10 +102,16 @@ namespace CosmicShore.Gameplay
             ReportDiagnostic(status, $"laid {offset:F0}u ahead");
 
             // TIME -> cooldown: the boost-ring recharge shortens as the vessel's live Time level
-            // rises (atFull authored on the SO). Deficit Time lengthens it. Moved off Mass
-            // 2026-12-11 (canon finding:tempo-leaks): how OFTEN is Time's verb; Mass owns how MUCH
-            // each ring lays (RingSegments).
-            float cooldown = so.Cooldown * ElementalScaling.Multiplier(
+            // rises (atFull authored on the SO). Moved off Mass 2026-12-11 (canon
+            // finding:tempo-leaks): how OFTEN is Time's verb; Mass owns how MUCH each ring lays
+            // (RingSegments).
+            // Read at the REPLICATED level (2026-12-27), as RingSegments is: a press is replicated
+            // by re-execution, so every peer runs this gate for itself, and element levels never
+            // replicate. With the live level a replica that sat at a lower Time level kept a longer
+            // cooldown and refused a ring its owner had laid (Skim Race starts I2-I4 at Time 5: the
+            // owner's 15 s against a replica's 20 s), leaving danger prisms on one machine only.
+            // The cost is ReplicatedMultiplier's: whole levels, and a Time deficit reads as rest.
+            float cooldown = so.Cooldown * ElementalScaling.ReplicatedMultiplier(
                 status, Element.Time, so.CooldownMultiplierAtFullTime, so.MinCooldownMultiplier);
             _activeCooldown = cooldown;
             _cooldownEndTime = Time.time + cooldown;

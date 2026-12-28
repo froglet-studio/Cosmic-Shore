@@ -74,6 +74,7 @@ Statuses: 🔴 open · 🟡 investigating · 🟢 fixed (commit) · ⚪ deferred
 | B63 | An invite pressed in the seconds a party session is being replaced (the party the pilot was in ended 3.7 s earlier and the solo session was not up yet): two errors (`[INVITE-SEND] ABORT - party session creation failed`, `[INVITE-SEND] ERROR: Party session unavailable.`, E-b61b021245, E-30eeaa1351; Yash, 3 Dec) and on screen the invite row just reset, with no word | Fixed 2026-12-08 (`claude/angry-lehmann-80850d`): that state is warned once (`PartySessionNotReadyException`), and the friends panel shows its authored "not ready" line, as it does for a missing presence lobby (B37). Not compiled in Unity, not played | 🟡 |
 | B64 | A crystal hit in the menu while the host restarted its NetworkManager after its party session ended: `Rpc methods can only be invoked after starting the NetworkManager!` from `NetworkCrystalManager.RespawnCrystal` (E-b616bf230d; Caleb, 3 Dec, 0.4 s after `InParty->HostingParty`) | Fixed 2026-12-08 (`claude/angry-lehmann-80850d`): `RespawnCrystal` and `RelocateCrystal` do nothing with no session, the split `ExplodeCrystal` already made. Nothing on the wire changed. Not compiled in Unity, not played | 🟡 |
 | B65 | The host is removed from its own party (and the presence lobby) mid-match, 120 s after its lobby websocket died, while the game link on Relay was fine: both players are sent to the menu (`gradi-20261207_225232`, twice in five minutes, in Undertow) | Fixed 2026-12-08 (`claude/lobby-socket-reconnect-1208`): `LobbySocketRecovery` reads the websocket's failure line and sends the lobby service's Reconnect for the party and the presence lobby at 5, 40 and 80 s. That Reconnect stops the removal is NOT proven (it needs a live drop); a socket the server closes cleanly logs nothing and is not covered. Compiled with Unity's Roslyn, not compiled in Unity, not played. Played 11 Dec (`gradi+belac+will-20261211_231425`): Kyoki's websocket failed twice; each time the three Reconnects answered ok and nobody was removed (the first time Kyoki was a guest and stayed in the party 590 s more). Not yet seen on a host mid-match | 🟢 |
+| B66 | One-way invite after a long freeze: the pilot who froze still lists the other pilot with Invite, every Invite press fails (`[INVITE-SEND] ERROR: Object reference not set`), and the other pilot does not list them at all (`bidipta-20261227_223018`, `Ys-work` `027b047861`: beautiful B frozen 1110 s unfocused, then 5 failed invites and 24 `PublishPartyState error` in 270 s) | Fixed 2026-12-28, not compiled in Unity, not played: the service had removed the frozen pilot from the presence lobby and the websocket that carries that news was dead, but the lobby is public so the 10 s read kept succeeding as a non-member. The presence read now checks that it still lists us and, if not, reports `NotInLobby`, which the refresh already answers by rejoining at once (`PresenceLobbyService.LocalPlayerMissing`) | 🟡 |
 
 *(The table used to list only seven of these. B8 and B11–B16 had entries below
 but no index row, so the index read as "seven bugs, two of them red" while the
@@ -3851,3 +3852,51 @@ and no delays do nothing; a refused call does not stop the next try; "not in the
 switch Wi-Fi off and on) so the websocket fails, then play on for three minutes. Expect: the host's console has the
 `[LobbySocketRecovery]` warning, `net_logs.py show` has `lobbySocketLost` and `lobbyReconnect party ok`, and nobody is
 sent to the menu.
+
+## B66 - a pilot removed from the presence lobby during a freeze never notices: one-way invite (2026-12-28, fixed, not compiled in Unity, not played)
+
+**Seen in:** `bidipta-20261227_223018` (`Ys-work` `027b047861`, the editor signed in as beautiful B; the second instance on the
+same PC, Zendria_Guest1, sent no log). Yash's report: beautiful B shows Invite for the guest, the guest shows none for beautiful B.
+
+**Symptom.** One side lists the other with a live Invite that does nothing; the other side does not list the first at all.
+
+**Timeline (beautiful B).** 136 s `onlineAdd Zendria_Guest1`. About 685 s to 1796 s: one frame of 1110.9 s, the editor not
+focused. 1796.2 s the lobby websocket is already closed; 1797.4 s the Relay drops, bounce, re-host by 1814 s. From 1799 s
+`PublishPartyState error: Object reference not set` on every tick (24 times). 1854 s to 1938 s five Invite presses, each
+`[INVITE-SEND] ERROR` at `PublishInvitePayloadsToCurrentPlayer` (`CurrentPlayer` is null). 2068 s the read at last answers
+`SessionNotFound` (most likely the guest closed and the lobby went with it) and the presence layer rejoins.
+
+**Root cause.** The service removes a player it has not heard from. The news comes by push (`RemovedFromSession`,
+`HandlePresenceMembershipLost`), and the websocket was dead. The presence lobby is public, so the safety read of a lobby we
+are no longer in still succeeds: `Players` holds the others, `ISession.CurrentPlayer` (a lookup of our id in `Players`) is
+null. `RefreshAsync` never compared the roster with ourselves, so the online list stayed live, every write threw, and the
+other pilot, reading the same lobby, had no entry for us. Not a guest-account rule, not the Friends service, not the
+load-on-demand merge (it touches no party file and no party object in `Menu_Main.unity`).
+
+**Fix.** `PresenceLobbyService.RefreshAsync`: after a server read, a roster with players and no entry of ours
+(`LocalPlayerMissing`) throws a `SessionException` with `NotInLobby`, what the service would have said. The refresh
+classifies it Gone and runs the recovery it already has (forget the lobby, rejoin, republish through
+`LivePropertySource`). The window drops from "until the lobby is deleted" to one safety read.
+
+**Held by:** `PartyRefreshRecoveryTests.PresenceRead_WithoutOurOwnEntry_IsALostMembership`. In a log: after a long `stall`,
+one `Refresh error (SessionException)` naming `NotInLobby`, then `Presence lobby is gone - rejoining at once`, and no `PublishPartyState error` / `[INVITE-SEND] ERROR` after it.
+
+**The 1110 s frame (read 2026-12-28, not proven).** Most likely the laptop went to sleep; nothing in the record points at
+the game. The record is from a laptop (Ryzen 5 7530U, 16 GB, plugged in, Balanced plan), Windows user Bidipta, at 04:11
+local time, with a scripted performance capture running and nobody at the keyboard. Its own capture 90 s before the freeze
+(`diag_Menu_Main_S2_20261228_041008`) shows 59 fps, the CPU at full speed, 11.8 GB of commit free, no second game among the
+busiest processes, and `DirectorUpdateAnimationBegin` at 0.25 ms a frame. No C# of ours runs in that phase (no animation
+job, playable or animator callback in `Assets/_Scripts`). The freeze ended by itself with the editor still unfocused, and
+the first press came 57 s later. Of the 37 stalls in every shared record it is the only one in that phase; the next longest
+unfocused one is 27 s. That phase is where the main thread first waits on worker threads, which is where a process being
+suspended stops. Proof is on that laptop only: Windows Event Viewer, System log, `Kernel-Power` and `Power-Troubleshooter`
+events at 04:11:44 and 04:30:15 IST on 28 Dec. 
+
+**Kept awake while played (2026-12-28, Yash: "PC / laptop should always be awake when the game is played"; not compiled in
+Unity, not played).** `PartyStayAwake` holds the PC and its display awake on Windows from the first scene until Play ends,
+alone in the menu included, so the freeze of this record (a solo host whose laptop slept) is covered too. The first version
+held it only in a party with others; that rule and its test are gone.
+
+**Hand test.** Two instances on one PC, both in the menu and listing each other. Leave one unfocused until it has frozen for
+over two minutes, then click back into it. Expect: within about 15 s each lists the other again with Invite, and the Invite
+arrives. Before the fix: Invite on the frozen side fails silently and the other side has no row.

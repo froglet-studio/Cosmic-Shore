@@ -49,10 +49,10 @@ axis and made the tube read as exiting the top; that was removed.
 - **Elementals** — the wall is **danger** prisms: they slam any vessel body that touches them
   (friendly fire included — locked design, danger effects never gate on domain), and a skimmer that
   grazes them gets **10× boost energy** (`SkimmerBoostPrismEffect.dangerEnergyMultiplier`) — the 10×
-  bonus is gated behind the vessel's **Charge level-5 upgrade ("Live Wire")**; below it danger skims
+  bonus is gated behind the vessel's **Time level-5 upgrade ("Live Wire")** (`dangerBonusElement: 4`; it was on Charge until the re-cut); below it danger skims
   pay base energy. **Time** shortens the deploy cooldown (`cooldownMultiplierAtFullTime`, ×0.5 at
   level 10; on Mass from the 2026-09-24 re-cut until 2026-12-11, back on Time by canon
-  `finding:tempo-leaks`), **Mass** adds prisms to each ring (`segmentsMultiplierAtFullMass`, 8 → 12
+  `finding:tempo-leaks`; read at the replicated level since 2026-12-27, see below), **Mass** adds prisms to each ring (`segmentsMultiplierAtFullMass`, 8 → 12
   at level 10, read at the replicated level because every peer lays the ring) and at **Mass level 5
   ("Twin Rings")** each deploy lays an extra ring (baseline is ONE ring; `upgradeExtraRings`). A level-0
   Space Skimmer reaches the ring from the centre; the vessel body flies clear of it. Tune `radius`
@@ -100,6 +100,19 @@ Tube-specific flow: rings are laid a few per frame (`spawnPerFrame / segments` r
 avoid a spike, and on teardown (turn end via `OnMiniGameTurnEnd`, or vessel despawn via `OnDisable`)
 the tracked prisms are **returned to the pool** — `PrismKinds.Clear` first, then `Prism.ReturnToPool`
 (self-unsubscribing, safe on an already-recycled prism). Scene reloads release the whole pool anyway.
+
+## The cooldown is the same on every machine (2026-12-27)
+
+A press is replicated by re-execution, so the owner's machine and every remote copy run the cooldown gate for
+themselves. Until 2026-12-27 the cooldown was scaled by the LIVE Time level, and element levels never replicate: a
+remote copy sitting at a lower Time level than its owner kept a longer cooldown and refused a ring the owner had laid
+(Skim Race starts I2 to I4 at Time 5, so 15 s on the owner against up to 20 s on a copy). The danger prisms then stood
+on one machine only. The cooldown now reads `ElementalScaling.ReplicatedMultiplier`, as the prism count already did.
+What that costs: whole levels only, and a Time deficit no longer lengthens the cooldown (it reads as rest).
+
+Still open: a press right at the end of the cooldown can arrive at a remote copy a few milliseconds early by network
+jitter and be refused there. Closing that needs the owner to send "ring laid" instead of the press, a change to how
+this ability replicates. Not run on two machines.
 
 ## Cooldown HUD
 

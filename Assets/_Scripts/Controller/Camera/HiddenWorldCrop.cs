@@ -104,6 +104,47 @@ namespace CosmicShore.Gameplay
         public static bool Hides(Graphic graphic) =>
             TryGetScreenRect(graphic, out var rect) && VisibleStrip(rect, Screen.width, Screen.height).height < 1f;
 
+        /// <summary>
+        /// True when an open window's solid backing is drawn over all of <paramref name="screenRect"/> (screen pixels), the
+        /// area <paramref name="element"/> draws in on the same overlay canvas: nobody can see it. An element inside the
+        /// window that owns the backing, or in a layer above it, is never behind it.
+        /// </summary>
+        public static bool IsBehindCover(Transform element, Rect screenRect)
+        {
+            for (int i = 0; i < s_covers.Count; i++)
+            {
+                var cover = s_covers[i];
+                if (TryGetScreenRect(cover, out var solid) && Contains(solid, screenRect)
+                    && !cover.canvas.overrideSorting && IsDrawnAfter(cover.transform, element))
+                    return true;
+            }
+            return false;
+        }
+
+        /// <summary>True when <paramref name="outer"/> holds all of <paramref name="inner"/>, to half a pixel. Pure; unit-tested.</summary>
+        public static bool Contains(Rect outer, Rect inner) =>
+            inner.xMin >= outer.xMin - PixelSlack && inner.xMax <= outer.xMax + PixelSlack
+            && inner.yMin >= outer.yMin - PixelSlack && inner.yMax <= outer.yMax + PixelSlack;
+
+        /// <summary>
+        /// True when <paramref name="later"/> sits on a branch after <paramref name="earlier"/>'s under their nearest common
+        /// parent, which is what draws it on top inside one canvas. False when one holds the other. Unit-tested.
+        /// </summary>
+        public static bool IsDrawnAfter(Transform later, Transform earlier)
+        {
+            Transform earlierBranch = null, common = earlier;
+            while (common && !later.IsChildOf(common))
+            {
+                earlierBranch = common;
+                common = common.parent;
+            }
+            if (!common || !earlierBranch || later == common) return false;
+
+            Transform laterBranch = later;
+            while (laterBranch.parent != common) laterBranch = laterBranch.parent;
+            return laterBranch.GetSiblingIndex() > earlierBranch.GetSiblingIndex();
+        }
+
         static bool TryGetScreenRect(Graphic graphic, out Rect rect)
         {
             rect = default;

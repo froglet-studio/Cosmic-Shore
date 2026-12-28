@@ -6,13 +6,20 @@ Docs/ECOSYSTEM_NETWORK_SYNC.md §3.3).
 
     Assets/_SO_Assets/Lifeforms/EcologySpeciesCatalog.asset   EcologySpeciesCatalog: faunas[], floras[]
 
+THE FAUNAS ARE NAMED BY KEY, NOT BY REFERENCE (Docs/ON_DEMAND_ASSETS.md). Every scene holds this catalog, and a
+reference to a fauna config loads its prefab and every mesh of its body, so a list of references loaded every creature
+in the game with every scene. The fauna list is two lists of strings, slot for slot: `keys` (the config's guid) and
+`names` (its file name, which finds a config's slot without loading anything). Tools/Build/on_demand.py writes the
+handle each key is loaded through; this script runs it. The floras stay references: a flora config is small.
+
 STABILITY IS THE WHOLE CONTRACT. An index is what a host writes and a guest reads, so the same index must name the
 same species in every build that has it:
 
   * APPEND, never reorder: entries already in the asset keep their slot; new configs are appended in asset-path
     order (so two sessions that add the same configs get the same indices).
-  * NEVER remove: a config that was deleted keeps its slot (its reference then reads as None in Unity, and the
-    runtime treats it as "no species"). The run prints it as RETIRED, so it is visible, not silent.
+  * NEVER remove: a config that was deleted keeps its slot (a flora reference then reads as None in Unity; a fauna
+    slot keeps its key and loses its name; the runtime treats either as "no species"). The run prints it as RETIRED,
+    so it is visible, not silent.
   * The order the configs sit on disk does not matter: moving or renaming a config keeps its guid and its slot.
 
     python3 Tools/Build/author_ecology_species_catalog.py              # write (append the new configs)
@@ -36,12 +43,15 @@ import tempfile
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.append(os.path.join(REPO, "Tools", "Build", "cell_kit"))
+sys.path.append(os.path.join(REPO, "Tools", "Build"))
 import waiting  # noqa: E402
+import on_demand  # noqa: E402
 CATALOG = "Assets/_SO_Assets/Lifeforms/EcologySpeciesCatalog.asset"
 CATALOG_GUID = "d2b31f49d7077d251814f7542ed8dae9"
 SCRIPT_GUID = "7a3e8d8c4ca4f2ba481f5bf18acc17d1"          # EcologySpeciesCatalog.cs.meta
 FAUNA_SCRIPT = "c778cfbe4dfc4c5c8401e40c17802311"          # FaunaConfigurationSO.cs.meta
 FLORA_SCRIPT = "a32a297a7606432885f4d3e1f83bea9a"          # FloraConfigurationSO.cs.meta
+MENU_CATALOG = "Assets/_SO_Assets/Cell Catalogs/Menu Cell Catalog.asset"   # author_cell_catalog.py
 MAX_ENTRIES = 0xFFFF                                       # EcologySpeciesCatalog.None is ushort.MaxValue
 
 REF_RE = re.compile(r"\{fileID: (-?\d+), guid: ([0-9a-f]{32}), type: 2\}")
@@ -93,8 +103,13 @@ def scan(root):
 
 
 def parse_catalog(text):
-    """The catalog's current lists as [(fileID, guid) or None] in slot order."""
+    """The catalog's current lists as [(fileID, guid) or None] in slot order. Reads the faunas as keys (how they are
+    written now) and as references (how the trunk's catalog held them before, which --check compares against)."""
     lists = {"fauna": [], "flora": []}
+    by_key = re.search(r"^  faunas:\n    keys:", text, re.M)
+    if by_key:
+        keys, _names = on_demand.on_demand_lists(text[by_key.start():])[0]
+        lists["fauna"] = [("11400000", k) if k else None for k in keys]
     current = None
     for line in text.splitlines():
         s = line.strip()
@@ -132,7 +147,9 @@ def merge(existing, scanned):
     return slots, appended, retired
 
 
-def render(slots):
+def render(slots, names=None):
+    """The catalog's text. `names` is {guid: file name} for every fauna config on disk; a slot with no name is retired."""
+    names = names or {}
     out = [
         "%YAML 1.1",
         "%TAG !u! tag:unity3d.com,2011:",
@@ -149,13 +166,21 @@ def render(slots):
         "  m_Name: EcologySpeciesCatalog",
         "  m_EditorClassIdentifier: ",
     ]
-    for key, kind in (("faunas", "fauna"), ("floras", "flora")):
-        entries = slots[kind]
-        if not entries:
-            out.append(f"  {key}: []")
-            continue
-        out.append(f"  {key}:")
-        for e in entries:
+    faunas = slots["fauna"]
+    out.append("  faunas:")
+    if not faunas:
+        out += ["    keys: []", "    names: []"]
+    else:
+        out.append("    keys:")
+        out += [f"    - {e[1]}" if e else "    - " for e in faunas]
+        out.append("    names:")
+        out += [("    - " + on_demand.yaml_str(names.get(e[1], ""))) if e else "    - " for e in faunas]
+    floras = slots["flora"]
+    if not floras:
+        out.append("  floras: []")
+    else:
+        out.append("  floras:")
+        for e in floras:
             out.append(f"  - {{fileID: {e[0]}, guid: {e[1]}, type: 2}}" if e else f"  - {NULL_REF}")
     return "\n".join(out) + "\n"
 
@@ -186,7 +211,8 @@ def build(root):
             raise SystemExit(f"{kind}: {len(s)} entries exceed the wire's ushort index")
         slots[kind] = s
         report[kind] = (len(s), appended, retired)
-    return render(slots), report
+    names = {guid: os.path.basename(p)[:-len(".asset")] for p, guid, _fid in scanned["fauna"]}
+    return render(slots, names), report
 
 
 def prefix_problems(base_text, text):
@@ -260,15 +286,20 @@ def run(root, check, base_text=None):
         with open(meta_path, "w", encoding="utf-8", newline="\n") as f:
             f.write(META)
         print(f"wrote {CATALOG}.meta")
+    on_demand.sync(root)   # one handle per fauna key, so the runtime can load it
     return 0
 
 
 def cell_is_listed(root, path):
-    """True when the cell whose folder holds the config at `path` is already in the menu's cell list."""
+    """True when the cell whose folder holds the config at `path` is already in the menu's cell list (its catalog;
+    the scene itself, for a checkout from before the list moved there)."""
     folder = os.path.dirname(path)
     config = os.path.join(root, folder, os.path.basename(folder) + " Config.asset")
-    menu = os.path.join(root, "Assets/_Scenes/Menu_Main.unity")
-    return os.path.exists(config + ".meta") and os.path.exists(menu) and asset_guid(config) in read(menu)
+    if not os.path.exists(config + ".meta"):
+        return False
+    guid = asset_guid(config)
+    lists = [os.path.join(root, MENU_CATALOG), os.path.join(root, "Assets/_Scenes/Menu_Main.unity")]
+    return any(os.path.exists(p) and guid in read(p) for p in lists)
 
 
 def wait(root, base_text):
@@ -346,7 +377,16 @@ def self_test():
             # Deleting a config keeps its slot (retired), so the later indices keep their meaning.
             os.remove(os.path.join(tmp, "Assets/B/Shark.asset"))
             os.remove(os.path.join(tmp, "Assets/B/Shark.asset.meta"))
-            expect(run(tmp, check=True) == 0, "deleting a config changed the catalog (a slot was removed)")
+            # (A fauna slot is a key and a name: the name goes with the config, so the catalog is written again.)
+            expect(run(tmp, check=True) == 1, "a deleted fauna config's slot still carries its name")
+            run(tmp, check=False)
+            expect(run(tmp, check=True) == 0, "a catalog rewritten after a delete fails --check")
+            after = parse_catalog(read(os.path.join(tmp, CATALOG)))["fauna"]
+            expect(len(after) == 3 and after[1] and after[1][1] == g(1), "deleting a config removed or moved its slot")
+            expect(on_demand.on_demand_lists(read(os.path.join(tmp, CATALOG)))[0][1] == ["Quad", "", "Brittle"],
+                   "a retired slot kept its name, or a live one lost it")
+            expect(not os.path.exists(os.path.join(tmp, on_demand.FOLDER, g(1) + ".asset")), "a retired slot kept its handle")
+            expect(os.path.exists(os.path.join(tmp, on_demand.FOLDER, g(5) + ".asset")), "a live fauna has no handle")
             _t, report = build(tmp)
             expect(report["fauna"][2] == [1], "a deleted config is not reported as retired")
 
@@ -354,7 +394,7 @@ def self_test():
             path = os.path.join(tmp, CATALOG)
             text = read(path)
             committed = text
-            a, b = f"guid: {g(2)}", f"guid: {g(5)}"
+            a, b = g(2), g(5)                                                   # the keys trade places; the names stay
             with open(path, "w") as f:
                 f.write(text.replace(a, "@@").replace(b, a).replace("@@", b))
             expect(run(tmp, check=True, base_text=committed) == 1, "a hand-reordered catalog passes --check")

@@ -44,7 +44,7 @@ namespace CosmicShore.UI
         void TickPendingDomainPick()
         {
             if (!_hasPendingDomainPick) return;
-            if (_selectedGame != _pendingDomainPickGame || _weeklyChallengeLocked)
+            if (_selectedGame != _pendingDomainPickGame || DomainSetByChallenge)
             {
                 _hasPendingDomainPick = false;
                 return;

@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 CS = os.path.join(REPO, "Assets", "_Scripts", "Controller", "Arcade", "Slingshot", "SlingshotOrrery.cs")
 
-PRESS_AHEAD, PRESS_SIDE = 150.0, 45.0
+PRESS_AHEAD, PRESS_SIDE = 85.0, 35.0
 MOON_RIM_GAP, LINE_CLEARANCE, MIN_TURN = 8.0, 40.0, 15.0
 MOUTH_CLEARANCE = 30.0
 MOON_CUBE, BELT_PITCH, TAIL_PITCH, TAIL_SPOKES, TAIL_CUBE = 5.0, 13.0, 22.0, 12, 7.0
