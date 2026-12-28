@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Only Had Something in Its Eye, That Was Supposed to Last Till Sunday, One of Us Will Have to Go Home and Change, It Was Meant for Number Nine, And Who Has Not Brushed Their Keel, It Has Been Saying Four Miles for Years** (2026-12-25), six cells:
+
+- **It Only Had Something in Its Eye**: It didn't mean anything by it. It's been coming past every night since, with flags on, and there's a brass band.
+- **That Was Supposed to Last Till Sunday**: It gets a bag of leaves on a Friday. It's done the whole lot in one go, up by the church, it was lovely. And now it's Saturday and it's pushing one crisp packet.
+- **One of Us Will Have to Go Home and Change**: They've got the same tree on. The very same. They've been put next to each other as well, and there's a boat going between and nobody's looking at anybody.
+- **It Was Meant for Number Nine**: It's come to the wrong house. It's signed for and everything. She's stood in it with the card, and number nine's out the back with his watering can looking at the sky.
+- **And Who Has Not Brushed Their Keel**: It does it every night. It's got its two arms round them. There's one wants a drink of water, and there's one says there's something under the pier.
+- **It Has Been Saying Four Miles for Years**: It's never been. It's told everybody how to get there, and it's never been itself. It's gone on Sunday, on its one leg, and now nobody knows where anything is.
+
 **It Was in Her Hand, And You Are, It Was There a Minute Ago, It Has Pressed All the Buttons, It Only Wants to Dunk It, It Has Only Had It Out Since Tuesday** (2026-12-25), six cells:
 
 - **It Was in Her Hand**: It's Thursday's. She had it. She's been through all the drawers, and it's raining in one of them, and it's in her other hand.

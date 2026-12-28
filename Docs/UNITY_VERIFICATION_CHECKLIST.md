@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Only Had Something in Its Eye, That Was Supposed to Last Till Sunday, One of Us Will Have to Go Home and Change, It Was Meant for Number Nine, And Who Has Not Brushed Their Keel, It Has Been Saying Four Miles for Years (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Only Had Something in Its Eye, That Was Supposed to Last Till Sunday, One of Us Will Have to Go Home and Change, It Was Meant for Number Nine, And Who Has Not Brushed Their Keel, It Has Been Saying Four Miles for Years". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Only Had Something in Its Eye**: Round the lighthouse with the beam, and along the ship while the band is playing
+2. **That Was Supposed to Last Till Sunday**: Up with the leaves, round the steeple, and down to Saturday
+3. **One of Us Will Have to Go Home and Change**: Between the two of them, under both trees, and do not say a word
+4. **It Was Meant for Number Nine**: Through the rain at number seven, and next door to see if he minds
+5. **And Who Has Not Brushed Their Keel**: Over the harbour, quietly, between the masts and round the head
+6. **It Has Been Saying Four Miles for Years**: Follow the footprints from the hole, and catch it up
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Was in Her Hand, And You Are, It Was There a Minute Ago, It Has Pressed All the Buttons, It Only Wants to Dunk It, It Has Only Had It Out Since Tuesday (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Was in Her Hand, And You Are, It Was There a Minute Ago, It Has Pressed All the Buttons, It Only Wants to Dunk It, It Has Only Had It Out Since Tuesday". Never run in Unity. Toy Box, Cell Selector.
