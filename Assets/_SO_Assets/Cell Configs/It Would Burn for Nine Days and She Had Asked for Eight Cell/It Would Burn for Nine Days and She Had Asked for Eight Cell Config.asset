@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Would Burn for Nine Days and She Had Asked for Eight Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Would Burn for Nine Days and She Had Asked for Eight
+  Description: There was a tree and it was well, and it smelled of nothing. It was only wood. And there was a beetle had got in it and there was a mould came in after, and the tree had fought it, it had made a black stuff to stop up the holes. And that was the end of the tree nearly. And it was the black stuff they had wanted. It is the dearest wood there is, it is more than gold, and you would only get it from one that has been hurt. And they had ground it up and rolled it out in a string and it was wound round and round, and it was hung on a hook in the roof of the temple and it hung down like a bell. And you light the bottom. And it goes up round it as slow as anything, it is nine days. And there was a red paper on it with a name. And there was a grandmother had got on a ladder. And there was a boy in a hospital and he was having an operation, and it was the eighth day. And there was a bit of ash came down on her hat. And there was the smoke going up and it was not in any hurry. And there was a phone in her bag, it did a tune. And she had listened to it and she had put it back. And there was one more turn of it to go. And the man had said, do you want it put out. And she had said, let it finish. It was only polite. Fly in under the coil, up round the turns, past the core, and mind the ash.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4456f1a780c160dac6fbaf0f1d845d73, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 01343faaac59b7ea74430974365749fd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9e6bf01bdbbda7f01f66686b8a6b4fcb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 15485200
+    RestlessExitVolume: 15482000
+    FrenzyEnterVolume: 15532600
+    FrenzyExitVolume: 15523000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Got as Far as My Toe Hurts and Then It Stopped Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Got as Far as My Toe Hurts and Then It Stopped
+  Description: There was a bird and it was grey and pink and it was the shape of a cushion, and it had got on a branch that was not for it. And it had gone down like a fishing rod. And it did not mind. And it had started. It says the same thing. It says, my toe hurts, Betty. And it says it five times, and it does it from ten to five, and it was right outside of the window. And there was a man in the bed and he had only just gone off. And it said, my toe hurts, Betty. It said, my toe hurts, Betty. And he had the pillow on his ears. And there is the bit at the end. It does it every time, it gets as far as the last one and it stops on the first word. It says, my. And that is it. And you lie there. And you are waiting for it. And it was four summers of this, and he had been out there in his pyjamas and he had waved a towel, and it had looked at him, and it had gone up with a noise like somebody clapping, and it had come round and sat down on the same branch. And then there was a morning and it was quiet. It was ten past seven. And he had lain there. And he had gone to the window, and he had looked, and there was the branch and it was straight. And he had said it himself. He had only said it quietly. And there was something in the ivy, and it had said, my. Fly in along the branch, mind the ivy, round the core, and finish it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f553e3181e45541ed39ba41a0045cda7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a89ff69112b26102ea50a7ebeb000f84, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 8500
+    FrenzyExit: 7900
+    RestlessEnterVolume: 10227200
+    RestlessExitVolume: 10224000
+    FrenzyEnterVolume: 10275600
+    FrenzyExitVolume: 10266000

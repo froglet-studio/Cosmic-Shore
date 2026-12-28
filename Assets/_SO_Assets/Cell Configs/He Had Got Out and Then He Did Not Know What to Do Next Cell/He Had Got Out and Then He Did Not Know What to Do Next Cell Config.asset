@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Got Out and Then He Did Not Know What to Do Next Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Got Out and Then He Did Not Know What to Do Next
+  Description: There was a hutch and it was at the bottom of the garden, and it was a tea chest once. And there was a day room and it had wire, and there was a bedroom and it had a door of its own. And there was a rabbit in it and he was called Mister Biscuits. And he had looked out through the wire for two years. There was a lawn. It was right there, it was eleven feet, and he had looked at it. And he had a plan. It was quite a detailed plan. And there was a girl who did him before school. And she was late and there was a shoe. And it had not clicked. And it was about a quarter past eight, and the wind had come, and the door had gone open all by itself, and there was no wire. And he was very still. And he had put a foot out. And it was on the grass. And there was such a lot of it. It went on in all directions, there was no edge to it and there was no bowl, and there was sky all over the top. And he had eaten one bit. And it tasted the same. And they had come home and there was the door, and she had screamed, and they had all gone up the road with a torch. And her small brother had only gone to look in the hutch. And he was in bed. He had pulled the door to. And there was one dandelion in there with him, for the morning. Fly in at the door, through the bedroom, round the core, and see that it clicks.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c2656d314f41ccb1dc4b27b8201e4218, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8657e5617d168da39e1e8070c2523738, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6e8d0a0aaa6341acd3a68aa81cf1c5df, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 30245200
+    RestlessExitVolume: 30242000
+    FrenzyEnterVolume: 30291600
+    FrenzyExitVolume: 30282000

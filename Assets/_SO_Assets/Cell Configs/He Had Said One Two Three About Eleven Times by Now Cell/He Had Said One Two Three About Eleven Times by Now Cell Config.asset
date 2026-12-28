@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Said One Two Three About Eleven Times by Now Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Said One Two Three About Eleven Times by Now
+  Description: There was a barn and it had an upstairs, and the upstairs was hay. And it had a door in the end that opened on nothing. It was for the hay to come in at, there was a hook. And it was hot in there and it was gold, and there was dust going up and down in the light and it was in no hurry. And there was an owl on the beam and he had his eyes shut. And there were five of them on a wet day and they had got a rope. And you went along the beam and you held on and you went off. And the first had gone and he yelled, and the second one, and there was a girl who had gone upside down. And there was a boy up on the beam and he had said, I am just looking at it. And he had said one two three. And they had all gone in for their tea. And he was still up there, and it had gone a bit dark, and he could hear the rain. And there was the owl. And it had opened one eye at him. And it got up, it did not say one two three, it only leaned forward and there was nothing under it, and it had gone right across without a sound. And he had thought, oh. You just lean. And there was a great soft thump. And they had looked up from their toast. And there was a boy at the door with hay in his ears and he had said, I am going again. Fly in at the high door, along the beam, round the core, and just lean.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a5bbe936e135d59a21dd543ef7e33188, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 221d2b6558642890f85cd75202c7ae16, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 075ae0bd5b4c2f0b808ef9b543b40f5d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 68045200
+    RestlessExitVolume: 68042000
+    FrenzyEnterVolume: 68092600
+    FrenzyExitVolume: 68083000

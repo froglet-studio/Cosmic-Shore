@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Called Break the Axe and He Had Laughed Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Called Break the Axe and He Had Laughed
+  Description: There was a tree and it was in the Chaco, where it is all thorns and there is no shade, and it was called break the axe. It is not a nickname. That is what it is called. And there was a man had come from the north where it is pine, and he had an axe that had been his father's. And he had said, how hard can it be. And they had none of them said anything. And there was a sort of a cough. And he had swung, and it went ting, and there was a bit of his axe had gone off over the thorns and a bird had shouted. And the tree had a mark on it like you had leaned a bicycle. And that was the first. And he was there for thirty years. And they had wanted it for the railway, there are trains that are still going along on it, and it goes to the bottom if you drop it in a river and it stays there and it does not care. And they had boiled it up and it was for boots. And there was the one, it was behind the hut. And he would go out on a Sunday when nobody was about. And it was all handles. And his grandson had come out from the town. And he had looked at it and he looked at the old man and he had said, why do you not leave it alone. And he had thought about it. And he said, we are talking. Fly in past the axes, along the log, round the core, and how hard can it be.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 03c46dd319430fb8831cabde28c59e06, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d8ec8791df08d0095ba7dd331db6fa03, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 133eff36a4035a8e725d737dc38a3c89, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3349772a4cf073a1d4b2e49416c37dff, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 23974200
+    RestlessExitVolume: 23971000
+    FrenzyEnterVolume: 24021600
+    FrenzyExitVolume: 24012000

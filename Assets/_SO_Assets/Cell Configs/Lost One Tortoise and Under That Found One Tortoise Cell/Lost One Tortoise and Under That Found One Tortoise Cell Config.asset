@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Lost One Tortoise and Under That Found One Tortoise Cell Config
+  m_EditorClassIdentifier:
+  CellName: Lost One Tortoise and Under That Found One Tortoise
+  Description: There was a board and it was oak and it was by the pond, and it had a little roof on to keep the news dry. And there was the parish council and it was behind glass, and nobody had read that. And there was everything else. There was a piano, buyer collects. There was yoga. There was a man who would do your gutters. There was a table for sale and someone had written on it, still wobbly. And there was one in felt pen and it said LOST and there was a drawing, and it was a pie with legs. And it was a tortoise. He was called Gerald. And the next week there was another one and it was typed and it was right at the other end. It said that there had been a tortoise found and would the owner please ring. And they were up there eleven weeks. And everybody in the village had read them both, and they had each of them thought that somebody must have said. And there was the postman had thought it, and there was the vicar. And there was a girl on her way to the swings and she was looking at the bottom because that is where she came up to. And she had taken out the pin. And she had walked along to the other end and she had pinned it on top. And there was a phone went in two houses. And there is one up now, it is behind the glass. It says, Gerald is back. Fly in under the little roof, along the pins, round the core, and tell somebody.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a958f3ce1cdce8cd2aaa376de7aafd59, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e4ff1b90603c86d369a0161e4fc3367c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f60655bdce560aef40cfc92e86501af3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2800
+    RestlessExit: 2600
+    FrenzyEnter: 7300
+    FrenzyExit: 6700
+    RestlessEnterVolume: 20582200
+    RestlessExitVolume: 20579000
+    FrenzyEnterVolume: 20628600
+    FrenzyExitVolume: 20619000

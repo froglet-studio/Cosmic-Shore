@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Four Hundred Feet Up and There Was a Bee on It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Four Hundred Feet Up and There Was a Bee on It
+  Description: There was a flat and it was on the fortieth floor, and it had a window and the window had a box on. It had come with the flat. And there was a woman had moved in, and she had had a garden once, it was down to a river. And she did not say about it. And she had got a bag of earth and she had taken it up in the lift, and there was a man in the lift with a tie on and he had looked at it. And she had put in what they had in the garage. And it was a wind up there that would have your hat, and she had tied them all to lollipop sticks. And they had come up. There was a sunflower had come up and nobody had asked it. And she had sat in the window with her tea and there was the whole of the city going about, and she was thinking, nothing will find it. It is too high. And there was a noise. And it was a bee. He was going from one to the next one as if it was anywhere. And she had held on to her cup. And he had got quite heavy. And he had gone off the edge and he went down, and he went down, past thirty nine kitchens, and she had watched him the whole way. And she had gone in, and she had got on the telephone to her sister. And she had said, I have had a visitor. Fly in over the edge, up through the stalks, round the core, and mind the wind.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a33e6ab900bdb75cab9ce90d9ac6cf21, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 439acb5f0a785fce588cdecbdb8f7ce4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4538b0b71e8c96a6ce516bb19b915852, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e21e7b897e85dce8aad06df769d13ce9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 8200
+    FrenzyExit: 7600
+    RestlessEnterVolume: 15664200
+    RestlessExitVolume: 15661000
+    FrenzyEnterVolume: 15711600
+    FrenzyExitVolume: 15702000

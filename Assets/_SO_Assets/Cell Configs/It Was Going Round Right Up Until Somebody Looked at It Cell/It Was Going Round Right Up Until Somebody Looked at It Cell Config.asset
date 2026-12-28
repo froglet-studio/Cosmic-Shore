@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Going Round Right Up Until Somebody Looked at It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Going Round Right Up Until Somebody Looked at It
+  Description: There was a flower and it was blue and it had five petals, and they were each cut off crooked on the one side, so that it looked as if it was going round. And it did not go round. And there was a hole in the middle and it had five corners, and there was a white star. And it went along the ground under the trees, and it ran, it put down a root wherever it stopped, and it had gone all over the churchyard and nobody could get it to come back. And they called it the sorcerer's violet. And if a man and his wife had it in their dinner then they would never fall out. It says so. It was with worms. And there was a wedding and there was an aunt, and she did not hold with worms. And so she had put it in his shoe. And he was standing there and he had not slept, and he had looked down, and they were all along the bottom of the wall in the shade. And they had all of them just stopped. He would have sworn to it. And he had looked away and he had looked back quick. And there was one still going. And there was a hand had got hold of his. And she had said, have you got something in your shoe. And he said yes. And she had said, so have I. Fly in past the petals, through the five corners, round the core, and do not look straight at it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 294a66f52226959ef7483703b1d2703b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 61294b90fe56aa42b4ef7c498f75a396, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 8100
+    FrenzyExit: 7500
+    RestlessEnterVolume: 24836200
+    RestlessExitVolume: 24833000
+    FrenzyEnterVolume: 24883600
+    FrenzyExitVolume: 24874000
