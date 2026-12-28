@@ -4461,6 +4461,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Gets On at the Same Place Every Day, He Said He Would Do the Top on Thursday, They Have Done Very Well With What There Is, It Has Had Eleven Missed Calls, There Was Not a Window There Before, It Has Seen Him Do It a Hundred Times, It Only Goes Off When They All Breathe In, They Can Go Up but They Can Not Come Down, She Counted the Feet and There Were Too Many, It Has Got the Half Past Ten (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Gets On at the Same Place Every Day**: does it read as an octopus, and do you see the shark underneath?
+2. **He Said He Would Do the Top on Thursday**: does it read as an alpaca, and do you see that only its head has hair?
+3. **They Have Done Very Well With What There Is**: do they read as swans, and do you see what the nest is made of?
+4. **It Has Had Eleven Missed Calls**: does it read as a beluga, and do you see the phone?
+5. **There Was Not a Window There Before**: does it read as an elephant, and do you see the bread?
+6. **It Has Seen Him Do It a Hundred Times**: does it read as a dog, and do you see the tractor?
+7. **It Only Goes Off When They All Breathe In**: do they read as cats, and do you see the dish?
+8. **They Can Go Up but They Can Not Come Down**: does it read as a horse, and do you see the house?
+9. **She Counted the Feet and There Were Too Many**: does it read as a leopard, and do you see the bed?
+10. **It Has Got the Half Past Ten**: does it read as a warthog, and do you see the mongooses?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 She Is Trying to Get It to Lie Down, She Had One Called Captain, He Said Yes Before She Said What It Was, It Is Not Sure Whose Idea This Was, It Has Left Him the Umbrella, It Was Only Going to Be for the One Night, They Come Out Every Day at About This Time, It Has Asked for His Number, It Has Been in There Since Ten to Four, They Were Only Meant to Be in the Film (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
