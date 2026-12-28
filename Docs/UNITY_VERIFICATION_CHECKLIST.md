@@ -46372,3 +46372,40 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **He Told Him to Smell Them and Then He Would Know**: does the plate look as if somebody threw it?
 31. **He Only Put a Stick In and He Said How Much It Was**: does it read as a barrel cut in slices?
 32. **He Said That People Would Come if It Had a Nice Name**: does the ice feel like a wall all round?
+
+## 🔴 Thirty-two more small worlds: a balloon with a house to a ship in some hair (2026-12-28, `claude/small-worlds-67`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **He Said It Was to Show Them That Balloons Were No Good**: does it read as a balloon with a house?
+2. **He Fell Down Five Times and They Were All Shouting**: can you see that the great thing is a cup?
+3. **She Thought of It on the Tram and Nobody Wanted One**: do you feel you are looking out through the glass?
+4. **It Had Two Peacocks on It and It Had a Tree With Rubies**: do the two peacocks on the roof read?
+5. **They Rolled It and It All Came Out in Separate Bits**: do the rollers and the flakes read?
+6. **He Sent It in a Little Silk Bag and They Did It Wrong**: does it read as a bag in a cup?
+7. **They Had Eaten the Pie and It Was a Good Shape**: does it read as a tin in flight?
+8. **They Thought That People Would Like It on the Wall**: can you find the sofa?
+9. **He Only Twisted It Because He Was Worrying**: does the pin at the front read as a pin?
+10. **He Cut Round All of Them and They Had to Put It Back**: do the pieces read, and can you find the last one?
+11. **She Wanted to Show Them That It Was Not Fair**: does it read as a board with houses on?
+12. **They Had Tied It to a Tree for Him and He Would Not**: is it a bear, and does it look as if it is going to cry?
+13. **They Sent Some to Everybody and They Said It Was Lovely**: can you see that two people are pulling it?
+14. **He Wrote It All Down and He Gave It Away for Nothing**: does it read as a very wide man?
+15. **She Needed Two People to Get Across the Street**: do the shoes read under the frock?
+16. **He Had Rats on His Belt and He Bred the Pretty Ones**: does the great band read as a belt with rats on?
+17. **He Knelt Down Three Times and Then He Did the Cardinals**: does the elephant read from the front?
+18. **She Had Her Eyes Shut and She Had Some Beer**: can you find her beside the coach?
+19. **He Said Theirs Were Small and He Sent Him One of Ours**: do the antlers hold the core?
+20. **They Pulled It All Up the Hill So They Went on the Top**: can you see the oxen looking out?
+21. **He Said Please and He Left Them a Poem in the Box**: does it read as a man with a sack on his head?
+22. **She Was Twelve and She Had Done All the Sums for a Horse**: does it read as a horse with wings?
+23. **He Was Doing Eight and You Were Only Allowed to Do Two**: does the core read as the policeman with his mouth full?
+24. **They All Ran Into the Inn and They Would Not Let Him In**: does she read as jumping over the core?
+25. **She Would Not Say What Was in It and It Did Not Wear Out**: does it read as the face of a lion?
+26. **He Had Said That He Could Do Gold and He Could Not**: does it read as a teapot?
+27. **It Took Eighteen Minutes and Nobody Could Keep That Still**: do you feel you are in a tunnel?
+28. **It Was Always Engaged So He Made One With No Lady in It**: do the pins in rows read?
+29. **He Sent Them a Ship Full and They Did Not Know What It Was**: does it read as a ship full of ice?
+30. **He Said Take One Before It Comes and One When It Has Gone**: does the tail read?
+31. **He Had Only Got the Skin So He Blew It Up to Paint It**: does it read as a kangaroo?
+32. **She Had Got a Ship on Her Head and She Could Not Sit Up**: can you see the ship?
