@@ -48784,3 +48784,40 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **One of Them Picked It Up and He Put It in the Net Himself**: does the elephant read?
 31. **There Is a Hat in It and a Joke and Nobody Laughs at It**: does the cracker read?
 32. **You Kneel Down and You Whisper It and It Goes Up His Arm**: do the lions read?
+
+## 🔴 Thirty-two more small worlds: a tax on soap to a bottle that broke and stayed a bottle (2026-12-28, `claude/small-worlds-80`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **They Were All a Bit Smelly and It Was the Law**: does the locked soap pan read?
+2. **It Was So She Had Something to Hold Her Tummy In**: does the whale read, cut in two?
+3. **The Mayor Said So and Everybody Had to Try and Be Well**: does the gate read?
+4. **They Were All Awake and They Were All Holding On**: does the chain read?
+5. **If He Has Got a Cold Then Your Street Is a Bit Late**: does the lamp read, with its moth?
+6. **She Has Done It a Hundred Times and She Always Cries**: does the bridesmaid's face read?
+7. **There Was Not One Bit of Shell in It and They Did Look**: do the egg shells read?
+8. **She Had Her Apron On in Church and She Was Not Even Sorry**: does the bell read?
+9. **The One Who Wins Is the One Who Has Still Got a Stick**: does the dragon read as cardboard?
+10. **He Got Twenty-One and He Had to Stop and Scratch**: does the mosquito read?
+11. **There Were Three Rules and One Was You Must Not Run**: does the ant hill read?
+12. **They Got All the Eggs in the Village and Stirred with Oars**: does the pan read, with the soldier?
+13. **It Was as High as Six Giraffes and He Put a Flag on It**: do the towers read?
+14. **He Has Seen All of Them Except One and It Goes on Tuesdays**: does the train read?
+15. **He Is a Proper Doctor and He Did It on a Big Blackboard**: does the missing sock read?
+16. **It Was a Kiss and It Had a Crack in It and They Queued**: do the sparks read?
+17. **It Rained for Four Months and Somebody Burned the Fiddle**: does the string lean?
+18. **He Was Not Right and He Was Only a Bit Poorly**: do the germs read as commas?
+19. **He Was Already Old When They Took the First Photograph**: does his neck read, all the way out?
+20. **It Was Three and a Half Seconds and Then You Need a Spoon**: does the biscuit read?
+21. **First There Is None and Then There Is Your Shirt**: does the bottle read, upside down?
+22. **Nobody Tied It and It Was a Really Good One as Well**: does the knot read?
+23. **It Was Hard and They Said Sorry to It and It Went Runny**: does the egg read?
+24. **They Had a Party on the Beach and You Had to Swap**: do the shoes read?
+25. **It Was the Sea Ones That Fell In and Nobody Planned It**: does the octopus read?
+26. **It Was a Nice Tune and Then She Said the Numbers Again**: does the lady with the numbers read?
+27. **She Had a Sleep and She Was Very High Up and It Went Bang**: does the bear read, in her egg?
+28. **It Was Not Raining and It Was Not Even a Rainbow**: does the rainbow read as a smile?
+29. **They Came Every Night With a Flask and He Always Sneezed**: do the slices of sun read, with the green one on top?
+30. **It Was Not the Sky or the Bottom It Was the Actual Water**: does the bottle read, half full?
+31. **He Has Ruined the Best Glasses and Nobody Is Cross**: does the drop read, under its tube?
+32. **Somebody Did Not Wash It Up and It Was a Good Thing**: do the cracks read?
