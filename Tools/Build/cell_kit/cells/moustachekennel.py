@@ -267,16 +267,13 @@ def hanging(w, teams=((W.BLUE, JADE, W.BLUE), (W.BLUE, W.BLUE, GOLD)), low=0.80)
         if d[1] > low and math.hypot(d[0], d[2]) > 0.36 and not (d[2] > 0 and abs(d[0]) < 0.32): stone(w, d * 1085, -UP, 2 + (i * 7) % 4, 32 + 6 * (i % 3), 48, teams[i % 2], "stone that hangs")
 
 
+MAJOR = ("X.............X", "XX...XX.XX...XX", "XX..XXXXXXX..XX", "XXXXXXXXXXXXXXX", "XXXXXXXXXXXXXXX", ".XXXXXX.XXXXXX.", "..XXXX...XXXX..")
+
+
 def major(w):
-    w.part = "hair of Major"
-    for v in (-1, 1):
-        path = [(0.03, 0.10, 0.10), (0.11, 0.11, 0.20), (0.20, 0.08, 0.25), (0.30, 0.01, 0.25), (0.40, -0.05, 0.21), (0.495, -0.05, 0.16), (0.575, 0.01, 0.12), (0.62, 0.10, 0.09), (0.60, 0.19, 0.075), (0.535, 0.245, 0.065), (0.465, 0.225, 0.055)]
-        for i, (x, y, wide) in enumerate(path):
-            x2, y2, _ = path[min(i + 1, len(path) - 1)]; x1, y1, _ = path[max(i - 1, 0)]; h = math.atan2(y2 - y1, x2 - x1); n = max(1, round(wide / 0.062))
-            for q in range(n): u = (q - (n - 1) / 2) * wide / n; on(w, v * (x - u * math.sin(h)), y + u * math.cos(h), h * v, (wide / n * 460, 28 + 8 * (q % 2), 44 if i < 7 else 36), GOLD, 505)
-    w.part = "ribbon of Major"
-    for v in (-1, 1): [on(w, v * (0.12 + 0.066 * i), -0.27 + 0.065 * j, 0.0, (30, 32, 30), JADE, 505) for i in range(4) for j in range(-2, 3) if abs(j) <= 0.6 * i + 0.4]; [on(w, v * (0.05 + 0.028 * j), -0.38 - 0.066 * j, 0.0, (31, 28, 32), JADE, 505) for j in range(4)]
-    w.part = "knot of the ribbon"; [on(w, 0.033 * u, -0.27 + 0.033 * q, 0.0, (31, 38, 31), GOLD, 510) for u in (-1, 1) for q in (-1, 1)]
+    Q = 0.082; w.part = "hair of Major"; [on(w, (7 - i) * Q, 0.36 - Q * j, 0.12 * (1 if i < 7 else -1), (39, 26 + 9 * ((i + j) % 2), 39), GOLD, 501) for j, row in enumerate(MAJOR) for i, c in enumerate(row) if c == "X"]
+    w.part = "ribbon of Major"; [on(w, v * (0.12 + 0.066 * i), -0.36 + 0.065 * j, 0.0, (30, 32, 30), JADE, 505) for v in (-1, 1) for i in range(5) for j in range(-2, 3) if abs(j) <= 0.6 * i + 0.4]
+    w.part = "knot of the ribbon"; [on(w, 0.033 * u, -0.36 + 0.033 * q, 0.0, (31, 38, 31), GOLD, 510) for u in (-1, 1) for q in (-1, 1)]
     w.part = "dark behind Major"; shell(w, lambda d: RUBY, 27, 474.0, 56)
 
 
