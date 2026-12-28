@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Is All One Way Now, There Is a Man With a Clipboard, This One Has Got a Corner, He Is Going to Have a Look in a Minute, He Only Sowed a Handful, It Is From Nineteen Sixty One** (2026-12-25), six cells:
+
+- **It Is All One Way Now**: The worm has turned. It took eleven days, it is a very long worm. It was going that way, and they all used to stand on it, and one morning it stopped, and it thought, no. And it has come round. That is the front of it. And there is nobody on the road now at all, they have all gone in.
+- **There Is a Man With a Clipboard**: He said you cannot have your cake and eat it. She said watch me. She has got it there, and she is eating it, and it is still there. It is going round. There are men from the university, with ropes, and they have measured it twice, and one of them has sat down and asked could he have a bit.
+- **This One Has Got a Corner**: They are reinventing the wheel. They have got a grant. That is the first one, it is a square. That is the one with the handle. That is the one that only goes round if you ask it. They have been at it for thirty years, up and down that hill, in a van, on four wheels, bringing the sandwiches.
+- **He Is Going to Have a Look in a Minute**: He has bought a pig in a poke. That is the poke. It is a very big one and it is tied at the top. He gave six pound for it and he has not looked. It has got a shape. It has got more than one shape. Something in there has just asked him the time.
+- **He Only Sowed a Handful**: He sowed his wild oats when he was nineteen. He threw them over a wall and went home for his tea. And here they are. They have come right up over the house. They have got a band. He is on the path in his good coat, with his wife, and one of them has waved.
+- **It Is From Nineteen Sixty One**: He has got a chip on his shoulder. He has had it since nineteen sixty one. He will not have it moved. It is a big one, it has gone hard, there are gulls on it. Somebody goes past with some vinegar, just being friendly, and the whole hill turns round and looks at them.
+
 **They Have Not Asked the Cat, It Is About the Bins, It Is the Last Two Minutes, He Is Very Good at It, He Says It Will Rain on Thursday, It Is Only Round the Ankles** (2026-12-25), six cells:
 
 - **They Have Not Asked the Cat**: There is more than one way to do it, he says, and he has drawn them all on a wall, there are ninety. There are arrows. They have come from the university to see. And the cat is sat on top of the wall with his back to it, washing, and every so often he knocks a bit off.

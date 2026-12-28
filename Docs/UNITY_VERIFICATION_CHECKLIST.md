@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Is All One Way Now, There Is a Man With a Clipboard, This One Has Got a Corner, He Is Going to Have a Look in a Minute, He Only Sowed a Handful, It Is From Nineteen Sixty One (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is All One Way Now, There Is a Man With a Clipboard, This One Has Got a Corner, He Is Going to Have a Look in a Minute, He Only Sowed a Handful, It Is From Nineteen Sixty One". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is All One Way Now**: Out along the back of it, round the turn, and home with the face.
+2. **There Is a Man With a Clipboard**: In through the slice, round the plates, and see if it has come back.
+3. **This One Has Got a Corner**: Through every one of them, all the way round, and mind the corners.
+4. **He Is Going to Have a Look in a Minute**: Round the poke, slowly, and do not poke it.
+5. **He Only Sowed a Handful**: Through the crop, over the house, and wave back.
+6. **It Is From Nineteen Sixty One**: Past his ear, up the chip, and do not say anything.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 They Have Not Asked the Cat, It Is About the Bins, It Is the Last Two Minutes, He Is Very Good at It, He Says It Will Rain on Thursday, It Is Only Round the Ankles (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Have Not Asked the Cat, It Is About the Bins, It Is the Last Two Minutes, He Is Very Good at It, He Says It Will Rain on Thursday, It Is Only Round the Ankles". Never run in Unity. Toy Box, Cell Selector.
