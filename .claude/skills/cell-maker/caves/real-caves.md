@@ -65,3 +65,50 @@ rock at more than 0.60. Keep every corner inside 1176, and the whole cell under 
 2. `cell.py write` it (a sky with a wrong name fails here, not in the picture), then `cell.py --check` by name.
 3. Fly it. The things in the air are chosen from the story too, and in the game they can hide the picture.
 - A few floor tiles missing in front of the core are not a fault in your numbers: `room.open_starts` took them for a starting place, and it does not count them in `lost`. Stand something beside the gap, never over it.
+- **One line that goes round every ledge** (a bandage, a draught, a wire) ties a wall of small things together and is
+  the strongest thing in the wide view: plates 34 long at `r - 21`, height `y + 36 + 15 sin(i / 1.45)`, one bright team.
+  Models: `mummythread`, `draughtschool`.
+- An animal or a person on all fours: the upper arm and leg must stop under the body plate, or the kit takes them out.
+
+## A shape of its own (2026-12-28)
+
+Ledges all round and a picture in a ring is a good cave, and by the three hundredth it is the same cave. Before drawing,
+decide the ARCHITECTURE, and make the story's own body do the work of the walls:
+
+- the core as the body of somebody (a flamingo with a neck and two legs), not a picture of them;
+- one very long thing that goes back and forth round the core instead of shelves (a worm of fat rings, `tube`): rows
+  230 apart at 840 from the middle, U-bends at the front, both ends on the floor before you;
+- terraces of pools that step outward and upward and stop at the waist, with stone icicles and open sky above;
+- a second layer behind the first (small worms in holes at 1060 behind the big one at 840) gives depth in flight.
+
+Leave part of the sphere open. One team for the big body needs a stripe of another every sixth ring, or the three teams
+come out uneven ("TEAMS DIFFER"). `roof` lays large stones with the sky between them.
+
+More shapes that worked on the first or second try, each a different way to fill the same sphere:
+
+- a coil round the line of sight (radius 850, axis towards the way in): you look down a tunnel of turns with the core at
+  the end of it, and nothing stands before its face. A slide and a staircase can share one coil, half a turn apart.
+- a pair of worlds: a town on the ceiling the wrong way up and another on the floor, with fluted pillars between them.
+- six sided rooms on floors stepped like a bowl, and the same again overhead. Share the walls (three plates a room).
+- things on strings: draw the places with a seeded dice (`np.random.default_rng`). Golden-ratio steps for the angle AND
+  the distance fall into step with one another, and everything hangs on one side.
+- houses on legs with rope bridges that sag between them, over rings of curling waves.
+- the core as a whole animal curled up, with a tail laid round it on the floor. Draw the features with `on`, never by
+  colouring the tiles of the shell: they come out as a scatter of squares.
+
+A flight sheet of eight pictures shows sameness at once. If two of them could be exchanged, the next one needs another shape.
+
+And four more:
+
+- **A tall shaft.** The floor may lie at y -985 instead of -590 (its radius is then under 540), with folds of stone from
+  y 470 down to it. There is room under the core for a whole scene that hangs, falls and looks up (`balloonroof`).
+- **Something that has got hold of the core.** An anchor, an arm, a root: rings along lines on the front of the sphere at
+  radius 575, with the ends standing up at the sides. It reads from the way in when nothing else on the core has its
+  colour (`anchorroof`: gold anchor, no gold windows).
+- **The core as a hub**: a wheel of radius 850 in the plane that faces the way in, spokes from 562 (`fairasleep`).
+- **A body that people walk on**: a tube with a step on every ring, a rail on the side away from the core, and somebody on
+  every second step. Two boots on every second ring say that it is alive (`stairscater`).
+
+A head that looks out of the core reads from the side, not from the front: draw it in profile with squares 27 across and 52
+deep. A door, a handle and a hand in one place: write down which side each is on before the numbers, or the kit takes two
+of them out.

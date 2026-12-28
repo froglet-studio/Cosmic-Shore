@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Thought of It Himself Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Thought of It Himself
+  Description: The core is Marmaduke, and he is asleep. He thought of it himself. There was some talk, a long time ago, about putting a bell on the cat. It was the mice, they had a meeting. And he had thought about that. And he put a bell on everything else. There are ninety of them, and they hang from the roof on strings, and they are that close, and a mouse can not so much as scratch her ear without the whole place going off. And he lay down in the middle of it, and he shut his eyes, and he waited. That was nine years ago. He has never heard a thing. It works a treat, he thinks. Winifred comes through on a Tuesday, for the cheese. She did it a bit at a time. She has put a sock on every one, on the dangly bit, she did them in different colours. She goes right across on the strings, on her toes, with a small bag. And she stopped last night, on the way home, and she had a look at him. He had got one ear up. He was asleep, and he had still got it up. He has had it up like that for nine years. And she put her bag down, and she took off one sock, and it was the very smallest bell that there is, it is about as big as a thimble. And she gave it a tap. Ting. And he smiled all over his face. He put his ear down. She had never heard anybody purr before. You can feel it in the string.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9551d89d079da621aeb50b65a2e58d4e, type: 3}
+  Sky: {fileID: 2100000, guid: 0781795002ca59c11523af5e64a0d283, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e33886d12490695d21bbaca4d13c420f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1d71d2d5032d43814da396f7556e0a17, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 15000
+    RestlessExit: 14800
+    FrenzyEnter: 28400
+    FrenzyExit: 27800
+    RestlessEnterVolume: 83088200
+    RestlessExitVolume: 83085000
+    FrenzyEnterVolume: 83142600
+    FrenzyExitVolume: 83133000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have Missed It, It Is October Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have Missed It, It Is October
+  Description: The core is a cup of tea, and it is on its way. Somebody has to have the alarm clock, and it is Hubert. The others go in a box in October, with their names on the side, and they just go. But he has got to be up on the first of March, because there is everybody else to do. He puts the urn on. He does it properly, he knows who has sugar. And he gives them a little knock, on the lid, and he says, morning, Mrs Hartnoll, it is a lovely day. And she says, is it. And he goes on to the next one. And he is doing it as fast as he can. But it is three hundred, and there is a slope. By the time that he has got to Mr Pettifer it is the end of April. And by the time that he is round the corner it is hot, and Mrs Hartnoll has finished her tea, and it was very nice, and there is nothing going on, so she has put her head back in. So he has started again at the beginning. He has been round four times. There was one afternoon in July when there were nine of them awake at once, and they had a sing. And he got to the last box, and it was empty, and it had his name on. It was full of clean straw. He thought, I will just try it. And there was a knock on the lid, ever so soft, and there was a cup of tea. It was Mrs Hartnoll. She said, you have missed it, dear, it is October. She had put two sugars.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d380962abed5baf262560dc08f0686b4, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e80c665b71ef6e28d136191c1c932c9a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 633a515adb949d618885c6bc862faa19, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11000
+    RestlessExit: 10800
+    FrenzyEnter: 22500
+    FrenzyExit: 21900
+    RestlessEnterVolume: 206982200
+    RestlessExitVolume: 206979000
+    FrenzyEnterVolume: 207041600
+    FrenzyExitVolume: 207032000

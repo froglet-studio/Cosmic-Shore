@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Thought That It Was for the Tea Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Thought That It Was for the Tea
+  Description: The core is what was on the other end. Miss Pettifer had come down to look at the moss, and her lamp went out. She put her hand on the wall, and there was a rope, and it had a tassel. Well, she knows what that is. They had one at her aunt's. She gave it a good pull. And there was a sort of a silence. It is four thousand years old, and it is as big as a church, and it has been told to sit on the treasure and be dreadful. And people do come. They come with swords, and they shout, and they run off before you have so much as got up. Nobody had ever rung. It did not know what to do. It had a look at the treasure, and it was cups. It had never thought about it. It was nine hundred cups, with the saucers. So it was a little while. And there was a rattling noise, a long way off, getting nearer, and it was trying very hard not to spill. And she said, lovely, just there. She said, are you not having one. It has never been asked to sit down before. She did not see it at all, not until it lit the candle. She said, oh, you have got a kind face. She is at home now, in Dorking. There is one by the fire, it is only a bit of string, it does not go to anything. And on Tuesday she gave it a pull, for old times' sake. It came at ten past. It had brought the biscuits.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ae045741ab0277ea170bb9b9cd9ed3c2, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a04925befadbf4f0d0299107ff4ddae2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 964d81790957acce75bab439ecbcc36b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12000
+    RestlessExit: 11800
+    FrenzyEnter: 25800
+    FrenzyExit: 25200
+    RestlessEnterVolume: 208223200
+    RestlessExitVolume: 208220000
+    FrenzyEnterVolume: 208282600
+    FrenzyExitVolume: 208273000

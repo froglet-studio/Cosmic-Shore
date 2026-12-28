@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: His Left Hand Plays the Piano Cell Config
+  m_EditorClassIdentifier:
+  CellName: His Left Hand Plays the Piano
+  Description: The core is the left hand. It is a lovely hand. It used to be a pianist's. Delphine made him herself, over the winter, he is called Mortimer, and he is a dear. He is seven foot four. It is only that he can not get them all to agree. He will be having his soup, quite quietly, and the left hand goes off, and it is doing scales on the table cloth. The right hand was a baker. He went to bed on Sunday, and when he woke up there were eleven loaves. There is a leg that was a postman, it is up at four, and it is out of the door, and the rest of him has got to go along. The other leg only wants to dance. He has got one ear that likes a brass band, and there is one that has asked if it could possibly be turned down. They are very nice about him in the village. He can do the post, and there is a roll in it, and he goes round the corner like a waltz. And Delphine has been sewing on a button for him, and she has asked him something. She said, which bit is you, then, Mortimer. And he put his spoon down. And he looked at all of it, all the way along. He thought about it for such a long time that the soup went cold. And he said that he thought that he was the stitches.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dd937528b686c54b41b0e8882c8d015a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5503ecce4b9149a8c5041019f4b5b7f0, type: 3}
+  Sky: {fileID: 2100000, guid: 659c53e132cfeb830cbff004b31438a3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 00403c346056cdd86f20092a322e4558, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 045f6d241b837e07b3f1fba663e8d373, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11500
+    RestlessExit: 11300
+    FrenzyEnter: 25500
+    FrenzyExit: 24900
+    RestlessEnterVolume: 217837200
+    RestlessExitVolume: 217834000
+    FrenzyEnterVolume: 217891600
+    FrenzyExitVolume: 217882000
