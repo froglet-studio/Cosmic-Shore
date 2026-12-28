@@ -28631,6 +28631,90 @@ MonoBehaviour:
     - shelf: WellDugFlora
       config: WellDug Flora Time
       id: 4e0153d7cfa5b5dd0b5cf21added8b21
+  - Name: JustAddWater
+    configs:
+    - shelf: JustAddWaterFlora
+      config: JustAddWater Flora Charge
+      id: 3f22cceb1f5d7ec187c1097b5dcfd1b8
+    - shelf: JustAddWaterFlora
+      config: JustAddWater Flora Mass
+      id: eafb2cb4e258fa724f1ac18812b46592
+    - shelf: JustAddWaterFlora
+      config: JustAddWater Flora Space
+      id: 7d7c23e994f9678e4a2e8a44419e2b2f
+    - shelf: JustAddWaterFlora
+      config: JustAddWater Flora Time
+      id: c4dc3a2d449a81919d1c1c750095dfbd
+  - Name: RightTool
+    configs:
+    - shelf: RightToolFlora
+      config: RightTool Flora Charge
+      id: 761a495f185e6ae9d5c03217703c58b1
+    - shelf: RightToolFlora
+      config: RightTool Flora Mass
+      id: 42ce13e6d92a8fd871ab8164e39b7b13
+    - shelf: RightToolFlora
+      config: RightTool Flora Space
+      id: de5e5430f25adc35afdb8ac85b8a8ac4
+    - shelf: RightToolFlora
+      config: RightTool Flora Time
+      id: 9d33173123f6373087d11931317c7377
+  - Name: OneMakesTwo
+    configs:
+    - shelf: OneMakesTwoFlora
+      config: OneMakesTwo Flora Charge
+      id: df415d3cddce462038c1b485f7ab27b4
+    - shelf: OneMakesTwoFlora
+      config: OneMakesTwo Flora Mass
+      id: 157cb165682f0366cd409f7a070232b6
+    - shelf: OneMakesTwoFlora
+      config: OneMakesTwo Flora Space
+      id: d60afe943050eee9f852be4ffa9f3aa7
+    - shelf: OneMakesTwoFlora
+      config: OneMakesTwo Flora Time
+      id: 14ab75ed24aaa570c323faa2936f508a
+  - Name: SewnShut
+    configs:
+    - shelf: SewnShutFlora
+      config: SewnShut Flora Charge
+      id: 666e7eb6821056c4f07e1c6fe09dc186
+    - shelf: SewnShutFlora
+      config: SewnShut Flora Mass
+      id: e20b234a8e01f159ad0843eb76422a3a
+    - shelf: SewnShutFlora
+      config: SewnShut Flora Space
+      id: eade3aa8e448e111f8713eaaec655736
+    - shelf: SewnShutFlora
+      config: SewnShut Flora Time
+      id: a0e4ce4f8eaae3e77d17a11852aa7b3a
+  - Name: SaysSorry
+    configs:
+    - shelf: SaysSorryFlora
+      config: SaysSorry Flora Charge
+      id: 047f43fc3d24da91e9e3514ea7eb51c8
+    - shelf: SaysSorryFlora
+      config: SaysSorry Flora Mass
+      id: 1e6609979667f6eccdbe6e4190da5335
+    - shelf: SaysSorryFlora
+      config: SaysSorry Flora Space
+      id: fda908685dfa5a1cde509480e218c314
+    - shelf: SaysSorryFlora
+      config: SaysSorry Flora Time
+      id: 6fb2158638cc5b38f17e5fb177607823
+  - Name: BringsItsOwnSpring
+    configs:
+    - shelf: BringsItsOwnSpringFlora
+      config: BringsItsOwnSpring Flora Charge
+      id: e16d8d966de8577717e9f4b9237eaf32
+    - shelf: BringsItsOwnSpringFlora
+      config: BringsItsOwnSpring Flora Mass
+      id: b23a5b733fdf6e6ae7002d5553453057
+    - shelf: BringsItsOwnSpringFlora
+      config: BringsItsOwnSpring Flora Space
+      id: b68ef8f13582d675b22b292f59613c31
+    - shelf: BringsItsOwnSpringFlora
+      config: BringsItsOwnSpring Flora Time
+      id: 036552418a54160b520babbef49edba8
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -32780,6 +32864,18 @@ MonoBehaviour:
     Description: "It stands on its head and kicks its dinner in. Each element is its own plant."
   - Species: WellDug
     Description: "Everybody drinks from it afterwards. Each element is its own plant."
+  - Species: JustAddWater
+    Description: "It can wait thirty years for the kettle. Each element is its own plant."
+  - Species: RightTool
+    Description: "It trims them to length. Each element is its own plant."
+  - Species: OneMakesTwo
+    Description: "No second hydra was needed. Each element is its own plant."
+  - Species: SewnShut
+    Description: "The baby is the needle. Each element is its own plant."
+  - Species: SaysSorry
+    Description: "It is over it in ten minutes. Each element is its own plant."
+  - Species: BringsItsOwnSpring
+    Description: "The only stove in the wood. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

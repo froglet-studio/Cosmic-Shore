@@ -1228,6 +1228,10 @@ Each of these was wrong in the first picture and right after the change named.
 * **A life cycle needs no ring**: a mangrove reads left to right on one strip of mud, hang, fall, root, grow.
 * **Two broken limbs turn a drilled trunk from a house into a tree.**
 * **Animals in a row on snow were dropped**: five small walkers with their legs in the snow are a caravan of nobody.
+* **Something that hangs must hang from something**: a hydra standing up is a palm tree; hung from a leaf it was named at once.
+* **A small wild animal needs its own odd part made plain**: the water bear was a sow until its body was cut into four rolls, each with a pair of clawed legs joined to it.
+* **Loose tiles near the feet are read as more animals**: four legs drawn a little apart from the body became piglets.
+* **Two states need the cause in the picture**: a grasshopper on the stem tells why the leaf has folded, sun and rain tell why the barrel became an animal.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

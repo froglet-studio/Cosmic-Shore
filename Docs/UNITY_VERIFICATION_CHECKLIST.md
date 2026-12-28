@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 OneMakesTwo, SewnShut, JustAddWater, RightTool, SaysSorry, BringsItsOwnSpring (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **OneMakesTwo**: does it read as a hydra with a young one growing from its side, not a palm tree upside down?
+2. **SewnShut**: do the small bodies along the seam read as ants?
+3. **JustAddWater**: does the shrivelled barrel at the left read as the same animal as the water bear?
+4. **RightTool**: does the crow's head join its neck, and is the grub seen at the end of the twig?
+5. **SaysSorry**: does the grasshopper sit on the stem, and the folded leaf read as folded, not dead?
+6. **BringsItsOwnSpring**: do the blocks read as snow, and the hood as a flower, not a flask?
+
 ## 🔴 LarderDoor, JustJump, SnorkelIncluded, EveryNinetyMinutes, DropsItsOwnDarts, ComesAndGoes, WellDug (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
