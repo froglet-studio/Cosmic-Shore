@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Made It for the Queen and She Said It Was Too Loud Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Made It for the Queen and She Said It Was Too Loud
+  Description: It is the first one in England and it has got a handle. Sir John Harington. The Queen was his godmother. She had a hundred and two of them, and she said that he was a saucy one, and she sent him home, because he had been writing something rude and the ladies had read it. And he was at home, near Bath, and there was not much to do. So he had a think, and he had a tank made for the top, and he had a pipe, and he had a bowl with a plug in it, and there was a handle, and there were some fish in the tank, but that was only in the drawing. And he pulled it. And it all went. And he wrote a book about it and it was called Ajax, because of a jakes, that is a joke. And the Queen came to see. It was in 1592. And she had a look at it, and she had a go. And she had one put in at the palace, at Richmond, and he hung a copy of the book up next to it, on a chain, so that you had something to read. But she would not use it. It was the noise. Everybody would know. They would hear it in the great hall and they would all look up. And so nobody else had one. It was two hundred years. And that is why it is called what it is called in America.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4f29d7a73c1b73266038fb4ec6c42743, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f7643292ff9bf031e4dc80c865d3e331, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 69b3703506f1ccece69e03812280d5d1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 26049200
+    RestlessExitVolume: 26046000
+    FrenzyEnterVolume: 26096600
+    FrenzyExitVolume: 26087000

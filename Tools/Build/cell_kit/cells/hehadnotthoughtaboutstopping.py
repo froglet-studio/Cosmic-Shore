@@ -207,7 +207,7 @@ def build(w):
     # it had a gold frame with curly bits
     for r in range(3):
         kk = 54
-        for n in range(kk): a = math.tau * n / kk; c = ov(a, 1.07 + 0.072 * r) + Z * (200 - 40 * (r == 1)); t_ = W.unit(ov(a + 0.03, 1.1) - ov(a - 0.03, 1.1)); d = W.unit(P(math.cos(a), math.sin(a), 0)); L = np.linalg.norm(ov(a + math.tau / kk, 1.07 + 0.072 * r) - ov(a, 1.07 + 0.072 * r)); (fill(w, c, W.unit(d * (r - 1) * 0.9 - Z), t_, (45, 24, L * 0.93), W.BLUE if r == 1 and n % 3 == 0 else FRAME, "it was five hundred pounds", 446, 1130) if np.linalg.norm(c) < 1110 else None)
+        for n in range(kk): a = math.tau * n / kk; c = ov(a, 1.07 + 0.072 * r) + Z * (200 - 40 * (r == 1)); t_ = W.unit(ov(a + 0.03, 1.1) - ov(a - 0.03, 1.1)); d = W.unit(P(math.cos(a), math.sin(a), 0)); L = np.linalg.norm(ov(a + math.tau / kk, 1.07 + 0.072 * r) - ov(a, 1.07 + 0.072 * r)); (fill(w, c, W.unit(d * (r - 1) * 0.9 - Z), t_, (45, 14, L * 0.93), W.BLUE if r == 1 and n % 3 == 0 else FRAME, "it was five hundred pounds", 446, 1130) if np.linalg.norm(c) < 1110 else None)
     for i in range(10):
         a = math.tau * (i + 0.5) / 10; c = ov(a, 1.30) + Z * 190; e = 1 if i % 2 else -1; d = W.unit(P(math.cos(a), math.sin(a), 0)); t_ = P(-d[1], d[0], 0) * e
         if np.linalg.norm(c) > 1010: continue
@@ -227,9 +227,9 @@ def build(w):
         for n in range(k):
             a = math.tau * (n + 0.5 * (r % 2)) / k; q = P(math.cos(a) * R, FY - 34, math.sin(a) * R - 130)
             if np.linalg.norm(q) > 1120 or np.linalg.norm(q) < 460: continue
-            fill(w, q, UP, P(-math.sin(a), 0, math.cos(a)), (98, 10, math.tau * R / k * 0.92), W.BLUE if abs(q[2] + 520 - 0.28 * q[0]) < 52 and q[0] < -120 else MERLIN if (n + r) % 2 else GLASS, "everybody was there", 446, 1130)
+            fill(w, q, UP, P(-math.sin(a), 0, math.cos(a)), (98, 7, math.tau * R / k * 0.92), W.BLUE if (n + r) % 5 == 0 or abs(q[2] + 520 - 0.28 * q[0]) < 52 and q[0] < -120 else GLASS, "everybody was there", 446, 1130)
     for i, (x, z) in enumerate(((-640, -240), (-520, -90), (-760, -20), (480, -420), (620, -300), (560, -130), (740, -100), (330, -600))):
-        c = P(x, FY - 26, z); f = W.unit(P(-x, 0, -300 - z)); C = (MERLIN, GLASS, FRAME)[i % 3]; man(w, c, UP, f, C, 1.12, ((0.5, 2.5) if i % 2 else (1.4, 1.6), (0.6, 2.3)), 0.1, part="it was a masked one"); h = c + UP * 220; hd(h, 32, f, W.BLUE, C, "it was a masked one", i % 2 == 0); s_ = W.unit(np.cross(UP, f)); [fill(w, h + f * 34 + s_ * e * 17 + UP * 8, f, s_, (17, 11, 30), C, "it was a masked one", 446, 1130) for e in (-1, 1)]
+        c = P(x, FY - 26, z); f = W.unit(P(-x, 0, -300 - z)); C = (MERLIN, FRAME)[i % 4 == 3]; man(w, c, UP, f, C, 1.12, ((0.5, 2.5) if i % 2 else (1.4, 1.6), (0.6, 2.3)), 0.1, part="it was a masked one"); h = c + UP * 220; hd(h, 32, f, W.BLUE, C, "it was a masked one", i % 2 == 0); s_ = W.unit(np.cross(UP, f)); [fill(w, h + f * 34 + s_ * e * 17 + UP * 8, f, s_, (17, 11, 30), C, "it was a masked one", 446, 1130) for e in (-1, 1)]
         if i % 2 == 0: [fill(w, c + UP * (28 + 38 * m) + P(math.cos(b), 0, math.sin(b)) * (92 - 22 * m), W.unit(P(math.cos(b), 0.5, math.sin(b))), UP, (math.tau * (92 - 22 * m) / 10 * 0.88, 9, 38), W.BLUE if m == 0 and n % 2 else C, "it was a masked one", 446, 1130) for m in range(3) for n in range(10) for b in [math.tau * n / 10]]
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])

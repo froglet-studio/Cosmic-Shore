@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Stood Up on a Horse and That Is Why It Is That Big Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Stood Up on a Horse and That Is Why It Is That Big
+  Description: It is a ring and there is a horse going round it. Philip Astley, in Lambeth, by the bridge. It was in 1768. He was a very big man with a very loud voice, he had been a sergeant, and when he came out they gave him a horse. And his horse could take its own saddle off, and it could make a cup of tea. And there were other people who stood up on a horse. But they went in a straight line. And you saw it, and then it was over there. So he put some rope down in a field, and it was in a circle. And everybody could see all of it. And then he found out something else. If you go round and round you lean in, and there is a sort of a push, and it holds you on. You can let go. You can stand on your head. And he tried it big and he tried it small. And if it was too big it did not push you, and if it was too small the horse fell over. And it was forty two feet. And it is still forty two feet, all of them are, everywhere in the world, because of how fast a horse goes. And there was a bit in between when he had to change his boots, so he got a man in to fall off on purpose, he was a tailor and he could not get on. And that was the first clown.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5bfd184ea9e39b641be154238483e1d9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9e02d08525f6a907af3c1cf17621ccff, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6603a1871dbb7cb9ff5de611ef7b719f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 29256200
+    RestlessExitVolume: 29253000
+    FrenzyEnterVolume: 29302600
+    FrenzyExitVolume: 29293000
