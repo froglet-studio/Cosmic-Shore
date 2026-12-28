@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**He Is Doing Very Well Considering, Nobody Is to Write on It, It Only Wants a Friend, Mind the Vests, He Will Have the Large, There Is Nowhere to Turn Round** (2026-12-25), six cells:
+
+- **He Is Doing Very Well Considering**: They threw him in at the deep end. It is deeper than they said. There are fish down here with their own lamps. He has still got his tie on and a list of everybody's names. He is doing very well, considering, and somebody up at the top has shouted down is he all right for a parking permit.
+- **Nobody Is to Write on It**: It is a clean slate. It has taken him nine years. He did it all with one sponge, and you can see all of it from here and there is nothing on it at all, it is lovely. He is stood back. Behind him there is a small girl, and she has got a piece of chalk.
+- **It Only Wants a Friend**: There is a loose cannon on the deck. It has been everywhere. It has been through the galley twice. The sailors are all up the rigging, and it rolls to one side and it rolls to the other side, and when it stops it is always next to the cat.
+- **Mind the Vests**: You are not to cast a clout until May is out. They have been very good about it. They have had them on since October. It is one minute past midnight now, and there it all goes, straight up, vests and long johns and a liberty bodice, and it has gone dark.
+- **He Will Have the Large**: Your first wind is just yours. The second one you have to come here for. They keep them on hooks, all blown up, along the back wall. A man has come in on his knees with a number on his chest. He cannot say what he wants. He is pointing. He will have the large.
+- **There Is Nowhere to Turn Round**: This is the point of no return. It is very sharp. There is a barrier and a man in a hut, and everybody gets here and they say, oh, and they pat their pockets. There is a row of cars going back over the hill, all facing this way, and every one of them has left the gas on.
+
 **Just Pop It on the Top, There Is Only Room for One, It Was Lovely, I Have Had It for Lunch, Can You See It From There, It Has Been Past Here Twice, He Cannot Say No, He Cannot Say Anything** (2026-12-25), six cells:
 
 - **Just Pop It on the Top**: She has got a lot on her plate. There is the roof, and there is her mother, and there is the choir. It goes up and up. It is leaning a bit. There is a man on a ladder with one more thing, it is only little, and he says, shall I just pop it on the top.

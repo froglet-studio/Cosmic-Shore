@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 He Is Doing Very Well Considering, Nobody Is to Write on It, It Only Wants a Friend, Mind the Vests, He Will Have the Large, There Is Nowhere to Turn Round (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "He Is Doing Very Well Considering, Nobody Is to Write on It, It Only Wants a Friend, Mind the Vests, He Will Have the Large, There Is Nowhere to Turn Round". Never run in Unity. Toy Box, Cell Selector.
+
+1. **He Is Doing Very Well Considering**: Down past Accounts, once round the man in the tie, and mind the lamps.
+2. **Nobody Is to Write on It**: Along the front of it, close, and touch nothing.
+3. **It Only Wants a Friend**: Follow the broken boards. It is at the end of them.
+4. **Mind the Vests**: Up with a vest, round the clock, and see where they all go.
+5. **He Will Have the Large**: Along the Smalls, under the Larges, and in at the counter.
+6. **There Is Nowhere to Turn Round**: Along the queue, past Clive, and off the end.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Just Pop It on the Top, There Is Only Room for One, It Was Lovely, I Have Had It for Lunch, Can You See It From There, It Has Been Past Here Twice, He Cannot Say No, He Cannot Say Anything (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Just Pop It on the Top, There Is Only Room for One, It Was Lovely, I Have Had It for Lunch, Can You See It From There, It Has Been Past Here Twice, He Cannot Say No, He Cannot Say Anything". Never run in Unity. Toy Box, Cell Selector.
