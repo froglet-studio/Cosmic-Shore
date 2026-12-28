@@ -306,7 +306,7 @@ SHOTS = {
     "herd": look(at(0.22 + math.tau / 5 + 0.20, -0.50, 620), at(0.22 + math.tau / 5, 0.1, 540), 104, at(1.48, -0.2)),
     "far": look(-UP * 560 - S2 * 960, UP * 0, 104, S1),
 }
-PARTS = {"nucleus": "Viaducts", "membrane": "Blowintothisend", "cytoplasm": ("Moosecall", "even"), "sky": "Pumpjacks"}
+PARTS = {"nucleus": "Viaducts", "membrane": "Blowintothisend", "cytoplasm": ("Moosecall", "even"), "sky": "Fillherup"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

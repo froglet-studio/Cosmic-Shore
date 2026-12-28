@@ -16,7 +16,7 @@ KEY = "cricket"
 SEED = 739
 NAME = "All Night, Every Night"
 DESCRIPTION = "A cricket has put up its wings and started, and the core is the note. It can be heard two fields away. Its feelers go right round the cell and back. Fly in through the clear panes of one wing and out through the other, over the knees, and along a feeler to the very end. It stops if you come too near, and then it starts again."
-PARTS = {"nucleus": "Everythingisfreshtoday", "membrane": "Symphony", "cytoplasm": ("Rally", "even"), "sky": "Wildflowers"}
+PARTS = {"nucleus": "Everythingisfreshtoday", "membrane": "Symphony", "cytoplasm": ("Rally", "even"), "sky": "Hehastakenhisshoesoff"}
 ORIGIN = {
     "maker": "a living cricket and a warm night",
     "today": "the cell has no sound that a creature makes on purpose",

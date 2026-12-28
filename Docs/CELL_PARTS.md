@@ -1218,16 +1218,19 @@ Bubbles, Rain (a handful of long threads), Jelly (a small jellyfish), Tadpole, R
 Butterfly, Key, Coin, Spoon, Bolt, Boat (a folded paper boat), Diatom, Needles (pine), Krill, Salt (three cubes), Sherd (a piece of a pot), Bone,
 Shaving (a curl of wood), Copepod, Acorn, Sprig (the end of a fern),
 Fly, Eggshell, Tooth, Fishbone, Toadcap, Ladybird, Dragonfly, Trio (a water molecule), Umbrella, Envelope, Balloon, Teacup, Paw (a print), Scallop, Duckling, Gingerbread, Mitten, Brick, Pawn, Cherries, Pip, Amphora, Candle, Seahorse, Sock, Emmet (an ant), Tumbleweed, Pumpkin, Snowman, Moth, Ghost, Bulb (a light bulb), Froglet, Cog, Chilli, Die, Phage, Antibody, Corpuscle (a red blood cell), Skyrocket, Pencil, Mouse, Bat, Peg, Nail, Fishhook, Shoe (a horseshoe), Cork, Arrow, Quill, Popcorn, Clover, Rose, Shuttlecock, Carrot, Lantern, Firefly, Ticket, Icicle, Iceskate, Bauble, Handbell, Welly, Bucket, Anchor, Lilypad, Lifebelt, Bowler, Saturn, Crown, Bugle, Screw, Spanner, Mallet, Match, Ammonite, Trilobite, Barley, Toast, Apple, Banana, Heart, Thunderbolt, Specs, Bottle, Sandglass, Fork, Comet, Book, Suitcase, Locomotive, Crab, Doughnut, Cheese, Icecream, Strawberry, Pinecone, Snail, Spider, Caterpillar, Chair, Scissors, Reel, Sword, Shield, Scroll, Flask, Magnet, Telescope, Nest, Cactus, Ladder, and `Dust` for the shared one.
-Layouts: `even`, `streams` (winding strands), `layers` (shells within shells), `clumps` (puffs), and fifteen that draw one
+Layouts: `even`, `streams` (winding strands), `layers` (shells within shells), `clumps` (puffs), and twenty-seven that draw one
 figure across the whole cell: `rings` (three leaning hoops), `rays` (beams from the core), `braid` (one great plaited ring),
 `whorl` (two arms winding out, like a galaxy's), `disc` (a flat ring with gaps, like a planet's),
 `globes` (eight hollow balls), `funnel` (three ribbons winding up a throat that opens), `pillars` (a wood of columns),
 `knot` (one fat rope tied in a trefoil), `twine` (two ropes winding round each other), `fountain` (six jets rising and falling away),
 `arches` (four bows, like a rainbow's), `hourglass` (two cones of rings meeting at the core), `swell` (sheets rolling like a sea),
-`beads` (ten balls on a string round the core). Those fifteen draw their motes 1.8 times
+`beads` (ten balls on a string round the core), and the twelve whole things of `parts/figures.py`: `stairs` (a post with two flights
+winding up it), `lotus` (three cups of petals), `comets` (six, each going round its own way with a tail), `spikes` (twelve points, a glass
+star), `ladder` (two ropes winding, and the rungs), `ripples` (a pond just disturbed), `bell` (a jellyfish), `shell` (a nautilus), `planet`
+(a ball with a flat ring), `propeller`, `heart` and `crown`. Those twenty-seven draw their motes 1.8 times
 the size (`SnowChanger.shardSize`; at the old size the figure was lost in the game), so give them to open cells: in a cell of
 broad walls the figure is hidden. The count of motes is the same
-in each, and the emptiest place still gets some. The last eleven are written only for the motes some cell strews that way
+in each, and the emptiest place still gets some. The last twenty-three are written only for the motes some cell strews that way
 (every mote every way would be a thousand files), so after giving one to a cell run `cell_parts.py write` before `cell.py write`.
 
 **Drawing a new layout.** Append it to `CytoplasmLayout` and to `shards.py` with the same numbers in both. Give it a hard edge
@@ -1235,6 +1238,9 @@ in each, and the emptiest place still gets some. The last eleven are written onl
 cell should be 0.05 or more, or the 48 tries run out and the rest falls as haze. A spider's web and the edges of a cage were
 drawn too thin for that and dropped. Seen in the game: `beads` and `hourglass` read best, `knot`, `twine` and `fountain` read as
 streams with a direction, `arches` and `swell` are the faintest.
+There are only some four thousand motes, so what reads is a few broad sheets or a rope a tenth of the cell thick (2026-12-28): a spring
+of twelve turns, a honeycomb, boxes within boxes and a band with one twist were all drawn and lost. Try a figure as four thousand dots from
+outside and from inside before writing any C#, and compare the two twins on the same twenty thousand places.
 
 **Two motes in one field.** A pair is named as a mote is, `"cytoplasm": ("Orchard", "streams")`. `SnowChanger.companion` is the
 second shard and `companionEvery` says how rare it is; the count, the places and the way they point do not change, and both
@@ -2014,6 +2020,16 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Andthenthemouse | an enormous turnip, and all of those who are pulling | roots, vegetables, gardens, pulling together |
 | Hehashadthecake | a tiger who came for tea, and the small girl who is pouring | tigers, cakes, tables, guests |
 | Atouchoffthetop | somebody in the chair, and a monkey with the scissors | monkeys, hair, barbers, chairs |
+| Allintogether | two mice with a rope, which is a snake, and a hen who is skipping | snakes, ropes, games, jumping |
+| Hehastakenhisshoesoff | an elephant on tiptoe, and a mouse who is asleep | beds, night, large quiet things, mice |
+| Justacheckup | a vampire at the dentist's | bats, teeth, fangs, chairs |
+| Rightoverleft | two giraffes who have got into a knot, and a sailor who is thinking | long necks, knots, ropes, vines |
+| Howmuchisthebigone | a hedgehog who would like a balloon, and the man who sells them, who has seen him | spines, thorns, balloons, fairs |
+| Ithastolookright | a bull at the ironing, with the cloth for tonight | cattle, cloth, horns, housework |
+| Fillherup | a snail at the pump, filling up | snails, shells, roads, spirals |
+| Nearlygotone | a machine with a claw, and a bear who has nearly got one | claws, bears, prizes, things in boxes |
+| Fortymorepages | somebody reading in the street, by the light of a fish | deep water, lamps, fish, books |
+| Hehasseenyou | a wolf up on a hill, howling at a street lamp, and the moon, which has seen | wolves, dogs, moons, hills |
 | Blackboard | sums and drawings in chalk | puzzles, physics, chance |
 | Blueprint | a drawing office's sheet | inventions, bridges, machines, anything about to be built |
 | Circuitboard | tracks, pads and chips | computers, tape, telephones, rules that run by themselves |
@@ -2049,7 +2065,7 @@ sisters over a Horizon, or shafts through a Murk. Kept from trying them in the g
 - **A long chain of `else if` in a shader breaks without a word.** Each one is an `if` inside an `else`. With 86 outlines in one chain every sky from the
   78th on came out blank and washed over in the game, though it compiled and the offline pictures were right. The outlines now stand sixteen to a function
   (`standPart0` on); when the last is full, start another, 2026-12-27.
-- **A row along the horizon names the country.** Three hundred and twenty-four outlines (`_Stand...`, `_StandKind` picks one) stand dark against a band of light, a near row and
+- **A row along the horizon names the country.** Three hundred and thirty-four outlines (`_Stand...`, `_StandKind` picks one) stand dark against a band of light, a near row and
   a far one. An outline is read at once, from any distance, through prisms and a line wall, and says where the cell is without taking room from it. The best
   value of anything in the sky so far. To draw another, add its shape to the last `standPart` as distances to a few lines and ovals: ten lines, no new number,
   2026-12-27. Things a pilot could hold (a teapot, a chessman, a candle) read as well as trees do, and make the pilot small. Write a comparison and never `step()`:

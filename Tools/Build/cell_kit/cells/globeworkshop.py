@@ -318,7 +318,7 @@ SHOTS = {
     "little": look(W.unit(X * math.cos(2.3) + EAST * math.sin(2.3) + Y * 0.2) * 760 + Y * 60, W.unit(X * math.cos(2.29) + EAST * math.sin(2.29) - Y * 0.46) * 960, 100, Y),
     "far": look(-X * 1000 - Y * 300 + EAST * 430, Y * 0, 108, Y),
 }
-PARTS = {"nucleus": "Peaks", "membrane": "Stitches", "cytoplasm": ("Leaf", "even"), "sky": "Attic"}
+PARTS = {"nucleus": "Peaks", "membrane": "Stitches", "cytoplasm": ("Leaf", "planet"), "sky": "Attic"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
