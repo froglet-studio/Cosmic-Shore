@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It's Only Till You're Dry, There Was Nobody Driving, Two Minutes, Down in Front, Give Us a Hand, It Was in Here a Minute Ago** (2026-12-25), six cells:
+
+- **It's Only Till You're Dry**: It got caught out in it with no coat on. It's got one of Wales's on. It comes down over its hands and there's a dragon on the front. It's sat by the volcano with its feet in a lake, and its own snow is going round and round on the line.
+- **There Was Nobody Driving**: It wasn't doing anything. It was only stood there being a field. It's got a rock in it, and it's still hot, and it's got a number plate. It's put a rug over the worst bit and it's stood in front of it with its hands behind its back.
+- **Two Minutes**: It got caught in that shower. It's been stood in the doorway of the valley with its head over ever since. There's sheep going past. It can't hear you. It says WHAT, and it turns round to look, and there goes the bandstand.
+- **Down in Front**: They've all come up the hill for it. They've paid. It's a good one and it's got the pink in. And there's a great big hill come in late and sat down right in the middle with its hat on, and it's got a bag of something.
+- **Give Us a Hand**: It's ever so comfortable. You sit down for one minute with your cup of tea, and your knees come up round your ears. There's a whole wedding in there from June. They're all quite happy. They've each got a hand up.
+- **It Was in Here a Minute Ago**: It had all that rain when it set out. It was for Leeds. It's patting itself down. There's a wet line all the way back over the hills, and a very green stripe, and there's a man stood in the one bit of it in the whole of Yorkshire.
+
 **Is This One Taken, It Was a Field, She Only Wants to See Where I Work, Go On, You Can Walk on It, Well, This Is Nice, You Could Bounce a Boat Off It, It Doesn't Even Look Like Me** (2026-12-25), six cells:
 
 - **Is This One Taken, It Was a Field**: There was one more lake to get in. They've all moved up. They've had to breathe in and put their elbows down, and there's one on the end that's half on the grass. The little one's ever so pleased. It's got its bucket.

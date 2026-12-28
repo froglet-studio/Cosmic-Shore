@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It's Only Till You're Dry, There Was Nobody Driving, Two Minutes, Down in Front, Give Us a Hand, It Was in Here a Minute Ago (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It's Only Till You're Dry, There Was Nobody Driving, Two Minutes, Down in Front, Give Us a Hand, It Was in Here a Minute Ago". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It's Only Till You're Dry**: Under the one sleeve and out of the other, and mind the volcano
+2. **There Was Nobody Driving**: Straight past it, and whatever it asks you, you saw nothing
+3. **Two Minutes**: In at the roots, and all the way out to the ends
+4. **Down in Front**: Up behind it, and lean, you can nearly see round
+5. **Give Us a Hand**: Along the front, low, and don't you dare sit down
+6. **It Was in Here a Minute Ago**: Back along the wet bit, and see if you can see where it went
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Is This One Taken, It Was a Field, She Only Wants to See Where I Work, Go On, You Can Walk on It, Well, This Is Nice, You Could Bounce a Boat Off It, It Doesn't Even Look Like Me (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Is This One Taken, It Was a Field, She Only Wants to See Where I Work, Go On, You Can Walk on It, Well, This Is Nice, You Could Bounce a Boat Off It, It Doesn't Even Look Like Me". Never run in Unity. Toy Box, Cell Selector.
