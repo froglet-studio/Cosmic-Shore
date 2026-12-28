@@ -199,3 +199,8 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **A coil or ring round the core crosses the front low**, at y -400 or less. Higher up it hides the core from the main camera.
 - **A map is clear spokes** (`hedrewitwithhisrulerandtheysaiditwastoomodern`, also in the next batch): straight lines that leave an eight-sided ring round the core at 45 degrees, a colour to a line, never two lines on top of one another.
 - **To scatter things, never use the golden angle with `(i * 0.618) % 1`**: they all land on one arm of a spiral and cut each other away. `(i * 0.7549) % 1` spreads them (the falling stones of `hehadhisdinnercookedanditfelldownafterwards` went from failing to passing).
+- **A room with a ceiling is cut away towards the camera** (`shewasdoingherscalesandthefloorgaveup`): end the ceiling at z -460, or whatever stands on the floor above is never seen.
+- **A tilted plate or wheel shows its face only when its lower rim goes back** (`theplatewentroundandtheblueonewenttwiceasfast`): a normal like (0.38, -0.40, -0.84). Tilted the other way it hides everybody under it.
+- **The big round thing goes round the core, not behind it.** A wheel, target or sun behind the core is hidden by whatever stands in front; put it at z 60 to 120 with its hole a little wider than the core.
+- **A head as large as a room is built in bands of latitude**, one row of plates to a band. Scattered plates leave it patchy, and the face disappears (`theywereonthepayrollandtheyweretoldtheywerelazy`).
+- **A true story told already can score only 0.20.** After `near` on the full story, read every line it marks `READ` and look for the same person, not only the same words.

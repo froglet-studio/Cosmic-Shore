@@ -46594,3 +46594,40 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **They Were at War for a Hundred Years and Nobody Said**: do the two arms read as a handshake?
 31. **They Got All of It Through a Hole as Big as a Dinner Plate**: does the piano read?
 32. **They Had Got Bells and Nobody Had Looked in Their Pockets**: do the two men in the capsule read?
+
+## 🔴 Thirty-two more small worlds: the Lutine Bell to a horse that made a king (2026-12-28, `claude/small-worlds-73`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **She Would Not Go Without Him and They Broke the Frame**: does the big picture read, and the table?
+2. **He Drew It Like Wires and They Gave Him Ten Guineas**: do the coloured lines read as the map?
+3. **They Did Not Want Any of Them and Then He Fell Over**: do the sweets read?
+4. **He Did Twenty Miles in Twenty Minutes and He Was Tiny**: does the plane frame the core, and can you find the pigeon?
+5. **He Had Caught Thirty Thousand and He Kept Them in a Tin**: does the big snake read?
+6. **He Had an Electric Horse and He Wore His Big Hat on It**: does the horse on its barrel read?
+7. **He Is Made of Little Stones and He Is Still Cross**: does the dog read on its floor of small tiles?
+8. **He Thought That They Had Come to Get Him and They Had**: does the curtain read, and his feet under it?
+9. **He Said He Would Climb In and the Duke Lost His Sword**: does the theatre read, with the bottle in it?
+10. **He Was the Cleverest Man There Was and He Was in the Pub**: does the great coin read?
+11. **There Was a Party and Two Goats Went Right Through It**: do the goats read?
+12. **He Was in the Navy and Then He Lived in the Roses**: does the shell over the core make it a tortoise?
+13. **If You Had a Piano You Had to Have a Cow**: is the joke of the piano and the cow clear?
+14. **It Was a Train With a Propeller and There Was Only One**: does it read as a carriage with a propeller?
+15. **It Was a Tram on Stilts and It Had Got a Lifeboat**: do the long legs read?
+16. **They Ring It Once if It Is Bad and Twice if It Is Good**: does the big bell stand out?
+17. **He Got Up at Seven and They Threw a Very Heavy Ball at Him**: does the ball read as heavy?
+18. **She Sawed the Bottom Off It and Then She Made a Sponge**: does the glass dish read?
+19. **The Tablecloth Was Electric and Somebody Spilt the Gravy**: do the lamps on the table read?
+20. **A Little Girl Threw Him a Badger and He Said Thank You**: does the end of the train read, and can you find the badger?
+21. **The Leg of the Piano Came Through and They Were Having Tea**: does the leg through the ceiling read?
+22. **They Were in a Sand Dune and They Looked Ever So Worried**: does the warder biting his shield read?
+23. **He Was Not Doing Any Work and Then Somebody Threw a Plate**: does the plate read as wobbling?
+24. **It Had Got First Class and Nobody Ever Asked for a Window**: is the quiet joke all right?
+25. **He Was Going to Have a War and He Stopped for the Summer**: does the horse in the water read?
+26. **There Was a Bedroom Under the Grass and It Had Shelves**: does the round stone room read?
+27. **It Was Three Thousand Years Old and It Had Got a Captain**: does the tube read?
+28. **It Was a Cotton Reel and It Was as Big as a House**: does the great reel read?
+29. **They Were Ever So Tiny and It Was a Quarter to Look**: is it told gently enough?
+30. **They Had Got a Job at the Post Office and They Had Paws**: does the big cat read?
+31. **It Was Going to Be Fair and Then He Told the Groom**: does the horse read against the rising sun?
+32. **He Is a Dog Made of Metal and His Nose Is Bright Gold**: does the dog read, with his shiny nose?
