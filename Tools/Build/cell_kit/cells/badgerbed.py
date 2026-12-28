@@ -17,7 +17,7 @@ SEED = 1779
 NAME = "The Cat Has Come to Fetch Somebody"
 DESCRIPTION = "There's a lady in Scotland come down in the morning to put the kettle on and there's something in the cat's bed. And she's thought, he's put some weight on. And it's rolled over, and it's got a stripe. It's a badger. It's come in through the cat flap, in the night, and it's had all of the cat's dinner, and it's had a drink of water, and it's got in, and it's pulled the blanket up. And the cat's sat on the stairs. The cat's not said anything. He's just looking at her. She's rung a man, and he's come, and he's never seen it before, and he's moved the back door a bit so there's a draught. It's opened one eye. It's looked at him, it's gone back under. It was another half an hour. The cat's got a lock on it now that knows who he is."
 SUBJECT = "a badger asleep in a cat's bed after coming in through the cat flap"
-PARTS = {"nucleus": "Husk", "membrane": "Roots", "cytoplasm": ("Paw", "even"), "sky": "Vigil"}
+PARTS = {"nucleus": "Itcanwait", "membrane": "Heneedstogo", "cytoplasm": ("Paw", "even"), "sky": "Hewentthatway"}
 ORIGIN = {
     "maker": "a living badger that had pulled the blanket up",
     "today": "a cat who'd been sat on the stairs",

@@ -17,7 +17,7 @@ SEED = 1882
 NAME = "They Have Had to Move Everybody Else Upstairs"
 DESCRIPTION = "There's a place does sleep. You go in with your pyjamas and they put wires on you. And somebody's sent them a pug. It snores, that's all it does wrong. So they've stuck the wires on it, with the little pads, and it's let them, it's quite enjoyed it. And it's turned round four times, and it's gone. And the pen's started. And it's gone right off the paper. And the man's turned it down, and it's gone off the paper again. And there's a lady down the corridor who's come about her own snoring, and she's rung the bell. And she's said, is somebody moving furniture. And it's stopped. And it's gone quiet. And they've all looked at it. The whole corridor's holding its breath. And it's gone, hup. And it's started again. And they've put on the form, nothing wrong with it. They've put, slept well. And nobody else has."
 SUBJECT = "pug snoring in a sleep laboratory with electrodes and wires on its head and a pen drawing the trace"
-PARTS = {"nucleus": "Suds", "membrane": "Foam", "cytoplasm": ("Bubbles", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Roomforonemore", "membrane": "Onemorechapter", "cytoplasm": ("Bubbles", "even"), "sky": "Heknowstheway"}
 ORIGIN = {
     "maker": "a living pug who has nothing wrong with it",
     "today": "a lady down the corridor who has rung the bell",

@@ -17,7 +17,7 @@ SEED = 1856
 NAME = "She Would Like It Done Before Lunch"
 DESCRIPTION = "Once a year at the zoo they weigh everybody. They do the lot. They do the stick insects in a jam jar. And the owls get on, they're used to it. And they've to do the penguins one at a time because they all want a go. And there's the walrus. She's a big girl and she knows what day it is. She's seen the scales come out. And there's a man there with a bucket, and he's put a herring on the scales, and she's looked at it. And she's put one flipper on. And he said, all of you. And she's got on. And it's gone round. And it's gone round again. And he's writing it down, and she's got her chin on his arm and she's having a look at what he's putting. And she's took the pencil. And he said, it's a kilo less than last year. And she's gone off with the whole bucket. She'd had one foot on the floor."
 SUBJECT = "walrus weighed on a big spring scale at the zoo on the annual weigh-in day, keeper with a bucket of herring"
-PARTS = {"nucleus": "Orrery", "membrane": "Foam", "cytoplasm": ("Bubbles", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Orrery", "membrane": "Foam", "cytoplasm": ("Bubbles", "even"), "sky": "Donotletgo"}
 ORIGIN = {
     "maker": "a living walrus who knows what day it is",
     "today": "a man with a bucket and a pencil",

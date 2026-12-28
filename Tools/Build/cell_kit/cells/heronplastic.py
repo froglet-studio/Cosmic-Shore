@@ -17,7 +17,7 @@ SEED = 1830
 NAME = "It Has Not Said a Word Against Him"
 DESCRIPTION = "There's a feller with a pond, and he's got koi carp in it, they're four hundred pound each. And there's a heron been coming. So he's got one of them plastic ones. Because they don't like each other, herons, if one sees another one there it'll go somewhere else. It said so on the box. So he's stood it by the pond. And the heron's come. And it's had a look at it. And it's thought, he's keeping still, he must be on to something. And it's gone and stood next to him. And it's stood there three days. And it's getting to like him. He doesn't talk with his mouth full. And it's had two of the koi, and it's left him one. It's put it by his foot. And the feller's come out in his dressing gown, and he can't tell which is which. And he's gone and told the wrong one off."
 SUBJECT = "a grey heron beside a plastic decoy heron at a garden koi pond"
-PARTS = {"nucleus": "Koi", "membrane": "Roots", "cytoplasm": ("Drop", "even"), "sky": "Waders"}
+PARTS = {"nucleus": "Koi", "membrane": "Iusuallycutitup", "cytoplasm": ("Drop", "even"), "sky": "Waders"}
 ORIGIN = {
     "maker": "a living heron who's getting to like him",
     "today": "a feller in a dressing gown",

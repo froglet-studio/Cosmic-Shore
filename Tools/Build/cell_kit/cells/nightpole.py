@@ -475,7 +475,7 @@ SHOTS = {
     "dip": look(DIP * (R + 420) + UP * 210 + F * 200, DIP * (R + 210), 106, UP),
     "brooms": look(dome(0.70, 2.0) * (R + 130), dome(1.0, 2.6) * (R + 130), 106, dome(0.85, 2.3)),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Trellis", "cytoplasm": ("Midnight", "streams"), "sky": "Upwelling"}
+PARTS = {"nucleus": "Peel", "membrane": "Thistimeanet", "cytoplasm": ("Midnight", "streams"), "sky": "Upwelling"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -16,7 +16,7 @@ KEY = "goslings"
 SEED = 1305
 NAME = "It Was the Boots They Followed"
 DESCRIPTION = "They come out of the egg and whatever is there is their mother. It takes about a day. He was there. So they went where he went, down the lane and into the river, and when he swam they swam, and if he got too far in front they cried. He slept with them outside his window. He found out in the end that it wasn't his face, it was the boots, and somebody else could put them on and off they'd go. They grew up and flew away and came back every spring to see the boots."
-PARTS = {"nucleus": "Shoehouse", "membrane": "Fronds", "cytoplasm": ("Splashing", "even"), "sky": "Mindyourheads"}
+PARTS = {"nucleus": "Wheresthelastone", "membrane": "Fronds", "cytoplasm": ("Splashing", "even"), "sky": "Mindyourheads"}
 ORIGIN = {
     "maker": "living goslings and somebody to walk behind",
     "today": "a creature that follows the first thing it sees",

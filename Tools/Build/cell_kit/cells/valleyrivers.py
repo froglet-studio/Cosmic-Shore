@@ -518,7 +518,7 @@ SHOTS = {
     "mirror": look(P(440, -90, 190), P(330, -330, 60), 106, UP),
     "tail": look(at_(1.7, 30, 330)[0], at_(0.9, 0, 40)[0], 108, at_(1.3)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Lace", "cytoplasm": ("Puddle", "streams"), "sky": "Pencil"}
+PARTS = {"nucleus": "Peel", "membrane": "Ithasmymoney", "cytoplasm": ("Puddle", "streams"), "sky": "Pencil"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

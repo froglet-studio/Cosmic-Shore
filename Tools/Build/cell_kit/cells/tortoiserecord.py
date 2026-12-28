@@ -17,7 +17,7 @@ SEED = 1728
 NAME = "She Had Only Got the One Record"
 DESCRIPTION = "It's Brazil, and they've lost the tortoise. She's called Manuela. And they've had the builders in, and somebody's left the door open, so that's that. They've cried. That's 1982. And the dad's a hoarder, he keeps everything, he's got a room upstairs you can't get in. And he's died, and it's thirty years, and they've gone up to clear it. And the son's gone out with a box, it's got an old record player in it, he's put it with the rubbish. And next door's said, are you not taking the tortoise. And he's looked. And she's in there. She's looking at him. She's been up there for thirty years, she'll have had termites, they think, and a drop of water if it came in. And he's gone white. And she's put her head out and she's had a look about, and she's walked off to where her dish was."
 SUBJECT = "Manuela, a tortoise lost for thirty years in a storeroom inside a box with a record player, vinyl record shell"
-PARTS = {"nucleus": "MusicBox", "membrane": "Veins", "cytoplasm": ("Ring", "even"), "sky": "Vigil"}
+PARTS = {"nucleus": "Homedelivery", "membrane": "Veins", "cytoplasm": ("Ring", "even"), "sky": "Ithoughtitwasfifty"}
 ORIGIN = {
     "maker": "a living tortoise called Manuela",
     "today": "a man putting the rubbish out",

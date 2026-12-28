@@ -17,7 +17,7 @@ SEED = 1687
 NAME = "It Is All Going to the Same Place"
 DESCRIPTION = "There's one snake. It's got one tail and one tummy and it goes along perfectly well until you get to about there, and then there's two of him. And they've each got their own ideas. That one wants to go left. He's always wanted to go left. And there's a mouse. And you'd think, well, that's one mouse and one tummy, it doesn't matter who has it. But he's got hold of the front end and he's got hold of the other end, and they're neither of them letting go, and it can take four hours, a mouse. The man that looks after them has to put a card in between. He puts a bit of cardboard, like in an exam. And that one has his, and that one has his, and then you take the card away and they've both had dinner. And they're ever so pleased. And then one of them smells mouse on the other one. So that's them off again. You can't have the back half of yourself eating your dinner."
 SUBJECT = "A two-headed snake, polycephaly, bicephalic snake with one stomach, both heads swallowing the same mouse, a keeper putting a card between them."
-PARTS = {"nucleus": "Linked", "membrane": "Roots", "cytoplasm": ("Leaf", "even"), "sky": "Elder"}
+PARTS = {"nucleus": "Rowsixtytwo", "membrane": "Roots", "cytoplasm": ("Leaf", "even"), "sky": "Elder"}
 ORIGIN = {
     "maker": "a living snake, twice at one end",
     "today": "a man with a bit of cardboard",

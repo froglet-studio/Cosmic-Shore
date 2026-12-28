@@ -17,7 +17,7 @@ SEED = 1580
 NAME = "It Can See You Perfectly Well"
 DESCRIPTION = "People say, how does it see where it's going. It can see where it's going. It's going over there, there's some hay. It's got a fringe because of the snow, and because of the wind, which comes off the sea with nothing in the way since Greenland, and in the summer it's because of the midges. It's got two coats. One's for the wet and it hangs down to its knees, and there's a woolly one under that. It's never been in a shed in its life. It's been offered. It's got horns as wide as a car and it scratches its back with them, and it uses them to get the snow off the grass. There's a man on the other side of the fence with a camera, and he's making a little clicking noise. He wants it to put its head up. It's going to stand here for a bit. It'll let him think it's asleep. It knows what he's got in his pocket."
 SUBJECT = "The face of a Highland cow, long fringe over its eyes, wide horns, shaggy coat in the snow on Mull."
-PARTS = {"nucleus": "Bullfighter", "membrane": "Veins", "cytoplasm": ("Rutting", "even"), "sky": "Borrowedcow"}
+PARTS = {"nucleus": "Itisgreener", "membrane": "Veins", "cytoplasm": ("Rutting", "even"), "sky": "Sheissittingstill"}
 ORIGIN = {
     "maker": "a living Highland cow, and a lot of weather",
     "today": "somebody who was offered a shed",

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Is Only Going to Lean on It Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Is Only Going to Lean on It
+  Description: An elephant with her front foot on a pumpkin as big as a car, and the core's inside. A man grew it. He came third. And there's nothing that you can do with one, after, you can't get it out of the van. So he's taken it to the zoo. And they've rolled it out, and she's walked round it, and she's put her trunk on it, and she's listened. And she's put the one foot up. She's not pushed. She's only let it know. And there's a line of people with their phones out, and a little boy in the front that's got his good coat on. And it's gone off like a door slamming. It's on the café. And she's picked out one seed, and she's given it to him over the wall. He's got it in a pot. It's got as far as the bathroom.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 348427b1b5ab801b0dff0ba273288d5c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9ec7a124a8ae7680661107cc19bae4ce, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 43d560ab35b2b47681e275c45b505bf2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 18800
+    FrenzyExit: 18200
+    RestlessEnterVolume: 104811200
+    RestlessExitVolume: 104808000
+    FrenzyEnterVolume: 104860600
+    FrenzyExitVolume: 104851000

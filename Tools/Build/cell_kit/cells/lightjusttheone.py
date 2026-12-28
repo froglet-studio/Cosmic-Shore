@@ -441,7 +441,7 @@ SHOTS = {
     "walk": look(place(0.39, 262, 120), place(1.4, 268, 170), 104, UP),
     "far": look(-F * 960 - S * 520 + UP * 420, UP * 420, 104, UP),
 }
-PARTS = {"nucleus": "Kusudama", "membrane": "Upforthewedding", "cytoplasm": ("Birthday", "even"), "sky": "Armsfolded"}
+PARTS = {"nucleus": "Kusudama", "membrane": "Heisstandingin", "cytoplasm": ("Birthday", "even"), "sky": "Armsfolded"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -20124,6 +20124,89 @@ And nine more, from a bear with a wedding cake to a mouse in a slipper:
 
 They ask for a marquee, a dining room, a front hall, a road at night, a hill at night, a yard with a wall, a frozen pond, a garden wall, and a hearth rug.
 
+And ten more, from a penguin in the fridge to a frog in a watering can:
+
+- **He Only Came Down for the Milk**: a penguin stood in an open fridge, and the core's its front.
+- **It Is Ten to Three and It Is Also an Owl**: an owl sat on the pendulum of a grandfather clock, and the core's the face of the clock.
+- **He Had Only Put Them Down to Do His Boot Up**: a raven going off with the keys to a prison, and the core's in the middle of the ring.
+- **It Is the Duck's Turn to Be Down**: an elephant and a duck on a see-saw, and the core's what the plank goes over.
+- **It Is for You, She Says Have You Got the Hay in**: a horse with its head in a telephone box, and the core's in there with it.
+- **He Has Been Told Not to Get Up and He Has Not Got Up**: a kitten asleep on somebody's flat cap, and the core's the grandad who's got it on.
+- **The Drummer Is Only in the Toilet**: a monkey at a drum kit, and the core's the big drum.
+- **The Wind Is from the Squirrel**: a squirrel sat on a weathervane, and the core's the ball in the middle.
+- **He Has Rung It and He Is Still on It**: a hedgehog sat on the bell at the desk of a hotel, and the core's the bell.
+- **She Will Only Want It if It Does Not Rain**: a frog sat in the top of a watering can, and the core's what's left in it.
+
+They ask for a kitchen at night, a hall with a stair, a prison wall, a park with swings, a field with a hedge, a front room, a stage, a church spire, the desk of a small hotel, and a kitchen garden.
+
+And ten more, from a seal on a sun lounger to a lizard on a sundial:
+
+- **It Was There Before the Towels and It Has Not Got One**: a seal on a sun lounger, and the core's its tummy.
+- **She Has Done Four Pages and He Has Done the Title**: a cat walking over a typewriter, and the core's the ball with the letters on.
+- **You Can Come Across When It Has Finished Being on It**: a swan sat on a hump-backed bridge, and the core's in the arch underneath.
+- **It Has Got to the Thirty First Floor and Had a Plant**: a goat in a window cleaner's cradle, and the core's in there for the bucket.
+- **He Has Never Been Late and He Does Not Take Chickens**: a fox driving a milk float, and the core's the big bottle on the back.
+- **It Has Asked Him to Go Round by the Park**: a llama in the back of a taxi with its neck up through the roof, and the core's on the seat with it.
+- **She Wants It the Same as It Was but on Purpose**: a sheep under the dryer at the hairdresser's, and the core's in the middle of all the wool.
+- **He Thinks It Is a Bigger Dog a Long Way Off**: a dog singing along behind a trumpet, and the core's down in the bell of it.
+- **It Has Been Past That Lamp Two Hundred Times**: a mouse running on a gramophone record, and the core's where the label goes.
+- **It Is Lying on Half Past Two and Nobody Has Had Their Tea**: a lizard asleep on a sundial, and the core's the middle of the dial.
+
+They ask for a beach by a hotel, a writer's desk, a village with a river, a tall front of glass, a street before it is light, a town in the rain, a hairdresser's, a shed, a front room, and a garden with one warm stone.
+
+And nine more, from an otter in a teapot to a pigeon on a chess board:
+
+- **There Is Only the One That Keeps It Warm**: an otter pup asleep in a teapot, wrapped right round the core.
+- **It Is Not Coming Out of There Now It Has Got a Handle**: a crab on the rim of a child's bucket, and the core's in there with a bit of water.
+- **It Has Let Go Twice and Come Straight Back for Another Go**: a crow hanging upside down off an umbrella in the wind, and the core's where the ribs all meet.
+- **It Has Come to See If He Would Mind Turning It Down**: a giraffe looking in at the top of a lighthouse, and the core's the lamp.
+- **She Was Told It Is a Boy and She Is Doing It in Yellow**: a gorilla sat knitting a very long scarf, and the core's the ball of wool in her lap.
+- **There Is a Boat in It and It Is Not in the Other End**: a monkey at a telescope on the sea front, and the core's in the barrel of it.
+- **It Has Not Got Any Money and He Is Not Bringing It Up**: a polar bear leaning on the counter of an ice cream van, and the core's the big scoop.
+- **It Has Gone Through Four Gardens and It Has Got a Sheet**: a rhinoceros going right over the core at a run, with somebody's washing on its horn.
+- **It Has Knocked Them All Over and It Is Walking Up and Down**: a pigeon walking over a chess board with the pieces all down, and the core's where the king was.
+
+They ask for a kitchen with a stove, a harbour wall, a street with a wind down it, a rock with a light on it, a house with a pane of glass, a sea front with railings, the last road before the ice, four gardens in a row, and a park with a table.
+
+And eight more, from a fox with a bag of chips to a cow on a bandstand:
+
+- **It Has Had a Long Night as Well and It Would Like a Fork**: a fox sat up on a bench at night with a bag of chips, and the core's in the middle of the chips.
+- **They Have Told Him It Is Bigger Than It Looked in the Wood**: a horse bringing a Christmas tree home on a sledge, and the core's the light in the window.
+- **There Is Half a Tree in There and Somebody Who Lives in It**: a lion having its mane combed by a man on a ladder, and the core's in the middle of its face.
+- **It Is Dry and It Is Dark and There Is Only the One Way In**: a bat asleep hanging in a wellington boot, and the core's down where the foot goes.
+- **It Has Not Made a Noise So They Have Got Nothing to Go On**: a peacock with its tail up in the reading room of a library, and the core's the lamp on the desk.
+- **It Is Whatever Time It Says It Is and It Says Ten Past**: a parrot hanging out of the doors of a cuckoo clock, and the core's the face.
+- **Nothing Is Wrong with It and It Gets a Lift Every Day**: a goat sat in a wheelbarrow being pushed home, and the core's in there with it.
+- **She Is Not in the Band but She Has Got the Only Roof**: a cow stood in a bandstand out of the rain, and the core's the big drum that they left.
+
+They ask for a street at night, a yard in the snow, a plain with one tree, a back door with boots by it, a reading room, a front room with a mantelpiece, a lane with a hedge, and a park in the rain.
+
+And nine more, from a bull on a railway line to a camel at a petrol station:
+
+- **They Have Tried the Whistle and It Rather Liked It**: a bull stood over a railway line with a train waiting, and the core's under it.
+- **It Has Done the Tail and It Needs a Sit Down**: a chameleon walking over a tartan blanket trying to match it, and the core's the middle square.
+- **It Has Said Hello Twice and It Only Nods**: a horse come in at the nursery window to a rocking horse, and the core's between them.
+- **It Was Best in Show Until About Half Past Nine**: a rabbit sat up in the prize cabbage on the morning of the show, and the core's the heart of it.
+- **The Cello Has Gone Home on the Bus by Itself**: a cat asleep in the bottom of a cello case, curled round the core.
+- **There Is No Water in the Hall and That Is Why**: a beaver that's dammed somebody's front hall with shoes, and the core's behind the dam.
+- **She Is Only Going to Lean on It**: an elephant with one foot up on a giant pumpkin, and the core's the middle of the pumpkin.
+- **It Can Read the Menu from There**: a lobster in a restaurant tank with rubber bands on its claws, and the core's the bubbles.
+- **It Has Had a Hundred Litres and It Is Still Thinking**: a camel at a petrol station having the water, and the core's the dial on the pump.
+
+They ask for a line across a farm, a picnic blanket, a nursery, a tent at a vegetable show, a room with a case left open on the floor, a front hall, a zoo, a restaurant with a tank in it, and a petrol station on the edge of a desert.
+
+And seven more, from a bear with a newspaper to a fox with a loaf:
+
+- **It Says Here That There Is a Bear in the Park**: a bear on a park bench reading the paper, and the core's the picture on the front.
+- **It Is Warm and It Is Dry and It Has Lights On**: a rhinoceros asleep across a road tunnel, and the core's the light at the end of it.
+- **They Have Asked If Somebody Could Wet It**: penguins on the big slide in a playground, going round the core, and a queue up the ladder.
+- **It Would Like Them Dry before It Goes Back In**: a pig having its trotters painted in a beauty parlour, and the core's the lamp that dries them.
+- **There Is Somebody Else Who Wants to Get in There**: a giraffe in somebody's shower, bent round under the ceiling, and the core's the soap.
+- **It Will Not Say but There Is Grass on the Paper**: a sheep in the polling booth with the little pencil, and the core's the light in there.
+- **It Said to Put It on the Bill**: a fox going over the core with a long loaf in its mouth, and the baker coming out after it.
+
+They ask for a park with bins in it, a road under a hill, a playground at the bottom of a hill, a beauty parlour, a house with one bathroom, a school hall on a Thursday, and a square with a baker's on the corner.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

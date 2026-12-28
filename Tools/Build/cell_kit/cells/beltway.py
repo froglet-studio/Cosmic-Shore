@@ -349,7 +349,7 @@ SHOTS = {
     "ship": look(at(1.72, -0.42, 800), at(T1 + 0.12, 0.08, 520), 104, at(2.0)),
     "mountain": look(at(-2.02, 0.44, 830), at(-2.62, 0.0, 590), 104, at(-2.2)),
 }
-PARTS = {"nucleus": "Viaducts", "membrane": "Strata", "cytoplasm": ("Grain", "streams"), "sky": "Heardaboutyou"}
+PARTS = {"nucleus": "Viaducts", "membrane": "Whereistherestofme", "cytoplasm": ("Grain", "streams"), "sky": "Heardaboutyou"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

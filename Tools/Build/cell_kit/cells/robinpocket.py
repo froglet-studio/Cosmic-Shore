@@ -17,7 +17,7 @@ SEED = 1688
 NAME = "He Will Have to Wear the Other One"
 DESCRIPTION = "He hangs it up in the shed. He's had it thirty years, it's more string than coat. He's been in for his tea, he's been in for the weekend, it's rained. And he's gone to put it on, and he's got one arm in, and the pocket's looked at him. It's a robin. She's had some moss in and she's had some leaves and a bit off the dog, and it's all gone round in a ring, and she's sat in it. She's got five eggs under her. And he's stood there. He's still got the one arm in. And she's not moving. She's looking at him like it's him that's in the wrong place. So he's had to take it off, a bit at a time, like you do with a baby. And he's hung it back up. It's three weeks. He's had to go in sideways for his spade. He's done all the potatoes in his wedding jacket. And one morning there's five of them stood along the collar. And his sandwich is gone. It was in the other pocket."
 SUBJECT = "A European robin, Erithacus rubecula, nesting in the pocket of an old gardening coat hanging on a nail in a potting shed, with eggs and fledglings."
-PARTS = {"nucleus": "Nest", "membrane": "Veins", "cytoplasm": ("Feather", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Thismaysting", "membrane": "Veins", "cytoplasm": ("Feather", "even"), "sky": "Lanterns"}
 ORIGIN = {
     "maker": "a living robin, and a gardener with only two coats",
     "today": "a man in his wedding jacket",

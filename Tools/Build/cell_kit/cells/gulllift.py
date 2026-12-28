@@ -17,7 +17,7 @@ SEED = 1985
 NAME = "It Has Not Pressed Anything"
 DESCRIPTION = "A gull stood in a lift, over the core, with a lady who's going to the third floor. The doors have opened and it's walked in. It's turned round, and it's stood facing the front, like you do. So she's got in. She wasn't going to wait for the next one. And nobody's said anything. She's looked at the numbers, and it's looked at the numbers. And it's stopped at two, and a man's gone to get in, and he's looked at it, and he's said, I'll get the stairs. And they've got to three. And it's got off with her. And it turned left. She's in soft furnishings. It's shoes, is left."
 SUBJECT = "A herring gull riding in a department store lift with a passenger."
-PARTS = {"nucleus": "Ladder", "membrane": "Foam", "cytoplasm": ("Feather", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Roomforonemore", "membrane": "Foam", "cytoplasm": ("Feather", "even"), "sky": "Notinservice"}
 ORIGIN = {
     "maker": "a living gull who faces the front",
     "today": "a lady going to soft furnishings",

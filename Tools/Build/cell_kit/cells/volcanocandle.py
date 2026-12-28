@@ -483,7 +483,7 @@ SHOTS = {
     "street": look(P(330, 150, 60), P(0, 20, 200), 110, UP),
     "biscuit": look(at_(1.62, 120, 240)[0], P(0, 0, 230), 108, at_(1.2)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Knitting", "cytoplasm": ("Midnight", "even"), "sky": "Coal"}
+PARTS = {"nucleus": "Peel", "membrane": "Goldenallover", "cytoplasm": ("Midnight", "even"), "sky": "Coal"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

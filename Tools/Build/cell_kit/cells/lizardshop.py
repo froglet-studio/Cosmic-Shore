@@ -17,7 +17,7 @@ SEED = 1727
 NAME = "It Is Looking for the Yoghurts"
 DESCRIPTION = "It's Thailand, and it's a little shop, it's the sort that's never shut. And she's on the till. And there's a lizard come in. It's as long as a settee. It's walked in at the door like it's got a list. And it's gone down the end, past the crisps, and it's had a think, and it's gone up the shelves. It's just climbed. It's put its foot on the noodles, and there's noodles coming down, and there's cartons, there's all the milk gone. It's got its tail in the magazines. And it's got to the top, and it's put its arms along, and it's stopped there. It's got a view. And they've all got behind the counter. There's five of them behind a counter for two. And she's said, does it want anything. It'd been very hot out. It'd only come in for the cold."
 SUBJECT = "An Asian water monitor lizard climbing the shelves of a convenience store in Thailand, groceries falling"
-PARTS = {"nucleus": "Kusudama", "membrane": "Geese", "cytoplasm": ("Petal", "even"), "sky": "Window"}
+PARTS = {"nucleus": "Androundthechest", "membrane": "Youcantseehim", "cytoplasm": ("Petal", "even"), "sky": "Justcameinformilk"}
 ORIGIN = {
     "maker": "a living water monitor, as long as a settee",
     "today": "five people behind a counter for two",

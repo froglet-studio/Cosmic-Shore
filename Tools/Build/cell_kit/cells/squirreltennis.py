@@ -17,7 +17,7 @@ SEED = 1850
 NAME = "New Balls, and One Acorn"
 DESCRIPTION = "It was the semi final and it was match point. And he's thrown it up. And there's a squirrel. It's come out from under the umpire and it's gone across the middle, and it's gone straight at him. It's gone right past his feet, and he's six foot three and he's jumped. And everybody's had a laugh. And it's gone up into the crowd, and there's a lady with a hat on, and she's stood on her seat. And it's come back. It's along the net, it's on the tape, it's got its tail out. And there's six ball girls after it with a towel. And the umpire's leant over and he's said, time, please. And it's stopped. It's sat up, right in the middle, and it's had a look down one end and a look down the other. And he lost it after that, he'd gone cold. He said it hadn't put him off. It had been in the big bag. It'd had his banana."
 SUBJECT = "squirrel that ran along the net and stopped a tennis match at match point"
-PARTS = {"nucleus": "Moire", "membrane": "Cilia", "cytoplasm": ("Acorn", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Thatsafoul", "membrane": "Shewentupherself", "cytoplasm": ("Acorn", "even"), "sky": "Shallows"}
 ORIGIN = {
     "maker": "a living squirrel who has had his banana",
     "today": "two players, and an umpire up a ladder",

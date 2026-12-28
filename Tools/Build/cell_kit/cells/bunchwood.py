@@ -188,7 +188,7 @@ SHOTS = {
     "above": {"pos": P(300, 960, 460).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(560, -420, 840).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Beekeeper", "membrane": "Postroom", "cytoplasm": ("Orchard", "even"), "sky": "Gateways"}
+PARTS = {"nucleus": "Beekeeper", "membrane": "Goodevening", "cytoplasm": ("Orchard", "even"), "sky": "Gateways"}
 FLORA = [
     {"species": "Rose", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "Honesty", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

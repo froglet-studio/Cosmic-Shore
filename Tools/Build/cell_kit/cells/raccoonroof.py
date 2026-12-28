@@ -17,7 +17,7 @@ SEED = 1619
 NAME = "It Has Got to the Seventeenth Floor"
 DESCRIPTION = "It had been sitting on a ledge for two days, on another building, and nobody could get it, and they put a bit of wood up for it, and it went right past the wood and up this one. It's twenty-three floors. It just keeps going up. It's got hands like a little old man, it's got hold of the concrete, it's rough. And there's people in there having a meeting. There's a man doing a talk with a graph, and there's a face at the window, it's got a mask on. It has a look at the graph. It has a lie down on the ledge. And it's all over the world by then, there's people in Peru stood up in their kitchens. There's a lot of people hadn't agreed about anything for years, and they all wanted it to get to the top. It had a wash. It went up again when it got dark, it went up floor after floor, and at a quarter to three in the morning it went over the edge. They'd left it some cat food. And everybody went to bed."
 SUBJECT = "A living raccoon climbing the outside of a skyscraper."
-PARTS = {"nucleus": "Chopper", "membrane": "Lethairdown", "cytoplasm": ("Upstairswindows", "even"), "sky": "Onlybit"}
+PARTS = {"nucleus": "Chopper", "membrane": "Walkingthedog", "cytoplasm": ("Upstairswindows", "even"), "sky": "Onlybit"}
 ORIGIN = {
     "maker": "a living raccoon, and twenty-three floors",
     "today": "everybody, for one night",

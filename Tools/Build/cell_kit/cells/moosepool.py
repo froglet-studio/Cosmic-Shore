@@ -17,7 +17,7 @@ SEED = 1761
 NAME = "It Was Meant to Be for the Grandchildren"
 DESCRIPTION = "There's a lady in Alaska, and it's a hot day, it's twenty-six, they're not used to it. And she's got the paddling pool out, she's filled it with a hose, and she's gone in for the towels. And she's come out. And there's a moose sat in it. She's got in with all of her legs, she's folded them up, and she's just lowered it down, you could hear it. And all the water's come over the sides. And she's shut her eyes. And there's two calves come round by the shed, and one's found the sprinkler. It's jumped straight up in the air. Then it's gone back and done it again. So she's put the towels down. They've been there two hours. The grandchildren are all in a row at the window. And it's gone a bit flat, on the one side, and nobody's going out to tell her."
 SUBJECT = "a moose cow and two calves cooling off in a garden paddling pool with a sprinkler in Anchorage, Alaska"
-PARTS = {"nucleus": "Segments", "membrane": "Cilia", "cytoplasm": ("Drop", "even"), "sky": "Longears"}
+PARTS = {"nucleus": "Notthroughthedoor", "membrane": "Cilia", "cytoplasm": ("Drop", "even"), "sky": "Thatsnotoneofus"}
 ORIGIN = {
     "maker": "a living moose with two calves, on a hot day",
     "today": "a lady with an armful of towels",

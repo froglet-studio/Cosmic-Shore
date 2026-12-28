@@ -17,7 +17,7 @@ SEED = 1979
 NAME = "It Has Been Told Somebody Will Be With It Shortly"
 DESCRIPTION = "There's a hospital and it's got doors that open by themselves. And there's a deer been going past every morning, and they've always opened, and it's thought, well, that's polite. So it's come in. And the floor's just been done. And it's gone, whoop. And its legs have gone that way and that way, and it's got up and it's gone again. And there's a lady at the desk and she's not looked up. She's said, take a ticket. And it's got one. It's on its antler. And it's gone all the way down, past X ray, past the shop. And there's a fellow in the bed being pushed the other way, he's had an injection. And he's looked at it and it's looked at him. And he's said, morning. And he's never told anybody, because he thinks it was the injection."
 SUBJECT = "A white-tailed deer that walked into a hospital through the automatic doors and slid about the corridor."
-PARTS = {"nucleus": "Orrery", "membrane": "Cilia", "cytoplasm": ("Spark", "even"), "sky": "Window"}
+PARTS = {"nucleus": "Visitinghours", "membrane": "Isitstillthere", "cytoplasm": ("Spark", "even"), "sky": "Notinservice"}
 ORIGIN = {
     "maker": "a living deer with nothing wrong",
     "today": "a fellow in a bed",

@@ -498,7 +498,7 @@ SHOTS = {
     "river": look(P(-460, 20, 170), P(-60, 0, 170), 110, UP),
     "over": look(P(240, -420, 640), P(0, 60, 330), 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Script", "cytoplasm": ("Tideline", "streams"), "sky": "Lattice"}
+PARTS = {"nucleus": "Peel", "membrane": "Whatkeptyou", "cytoplasm": ("Tideline", "streams"), "sky": "Lattice"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

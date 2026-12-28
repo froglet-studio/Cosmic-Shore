@@ -17,7 +17,7 @@ SEED = 1630
 NAME = "Play the Slow One Again"
 DESCRIPTION = "He'd got a truck to bring it up the mountain. It's an upright, it's a bit damp, it's not been the same since. And he's put it down in the grass and he's sat down at it. They've had a hard time, these ones, they pulled logs for fifty years, there's one can't see at all. And she's come up behind him. You don't hear them. There's a sort of a warm wind on your neck. And he thought, well, he'd start with something quiet. So it's the Beethoven, the slow one. And she'd been eating, and she stopped. She's got it in her mouth, there's a bit of bamboo sticking out and she isn't chewing it. She's put her ears out. She's brought her trunk round, ever so slowly, and she's put the end of it on the wood, at the side, where it hums. He can't look round. He's got to the end and nobody's moved. There's a whole valley with nobody saying a word. So he goes back to the start."
 SUBJECT = "A living blind elephant listening to a man playing an upright piano outdoors in Thailand."
-PARTS = {"nucleus": "Yourmove", "membrane": "Zoogarden", "cytoplasm": ("Concerto", "even"), "sky": "Nurserywindow"}
+PARTS = {"nucleus": "Itusedtobecolder", "membrane": "Zoogarden", "cytoplasm": ("Concerto", "even"), "sky": "Readyornotthen"}
 ORIGIN = {
     "maker": "a living elephant, and an old upright",
     "today": "a man who'd brought a piano up a mountain",

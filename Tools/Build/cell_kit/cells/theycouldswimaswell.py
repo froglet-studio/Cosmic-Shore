@@ -228,7 +228,7 @@ SHOTS = {
     "mice": eye([-420, -380, -1650], [-60, -280, 0], 74),
     "bishop": eye([420, 720, -1450], [0, 330, 0], 70),
 }
-PARTS = {"nucleus": "Sheaves", "membrane": "Rungs", "cytoplasm": ("Mouse", "even"), "sky": "Castles"}
+PARTS = {"nucleus": "Sheaves", "membrane": "Onetoomanyinthelegs", "cytoplasm": ("Mouse", "even"), "sky": "Castles"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

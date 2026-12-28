@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Would Like Them Dry before It Goes Back In Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Would Like Them Dry before It Goes Back In
+  Description: A pig sat back in the big chair with its trotters out on a towel each, and the core's the lamp that dries them. It's got a show on the Saturday. It's walked past that window every day with its nose on the glass, and there was a gap at ten past two. She's not done a pig. She's asked it if it's going anywhere nice. And it's told her, it told her all of it. It said about the farmer, and it said about the gate, and what the goose had said. And she's stopped with the brush in the air, and she's said, no. She never. There's two under the dryers have took their magazines down. It's gone back up the lane walking on its heels. It got second. The judge said that it lost it on the ears, but he'd never seen a turn like it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: cdf1e3f16521e0ae28c3506fcfc51e93, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ca6d12c3e6e6a281db024f02021ed734, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 45f31063cbe058c0df701f094dce5ed5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10300
+    RestlessExit: 10100
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 70513200
+    RestlessExitVolume: 70510000
+    FrenzyEnterVolume: 70565600
+    FrenzyExitVolume: 70556000

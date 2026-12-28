@@ -17,7 +17,7 @@ SEED = 1943
 NAME = "It Is Not Visiting Time and It Has Not Brought Anything"
 DESCRIPTION = "There's a lady in hospital, in Alaska. She's had her hip done, and she's got flowers. And it was stuffy so they've opened the window. And there's a head come in. It's as long as a door. And it's had the carnations. And it's had a look at her, and it's had the card. And she's thought, that's the tablets. So she's not said anything. And the nurse has come round with the tea and she's said, visiting's not till two. And it's gone to go. And it can't, because it came in sideways, with its antlers, and it's forgot how it did it. So they've had to have the window out. And it's stood in the car park with a bit of curtain on. And she's said to the nurse, can I have what she's having."
 SUBJECT = "moose with its head through a hospital window in Alaska eating a patient's flowers"
-PARTS = {"nucleus": "Agate", "membrane": "Fronds", "cytoplasm": ("Snowflake", "even"), "sky": "Frost"}
+PARTS = {"nucleus": "Visitinghours", "membrane": "Straightfromthesheep", "cytoplasm": ("Snowflake", "even"), "sky": "Notinservice"}
 ORIGIN = {
     "maker": "a living moose who came in sideways",
     "today": "a lady who has had her hip done and a nurse",

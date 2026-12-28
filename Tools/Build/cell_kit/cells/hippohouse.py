@@ -17,7 +17,7 @@ SEED = 1611
 NAME = "It Has Come In for Its Tea"
 DESCRIPTION = "There'd been a flood, and it was on the lawn. It wasn't as big as that then, it was about as big as a dog, it'd still got the cord on. So they brought it in. They'd got a dog, they put it in with the dog. Well, that's twenty-five years. It's a ton and a bit. It goes off in the river all day with the others and it has a nice time, and then it comes up the garden when it gets dark, and it knocks. It comes in the kitchen. It has two and a half gallons of tea, it has it warm with sugar. It's had the door frame off twice. And it wants its feet rubbed, and there's a mattress on the veranda, and the dogs get on it as well. It's broken three beds. He says people think it's a trick, it's not a trick, he never taught it anything. There's a gate and it's never shut. It could go. And she says, shift over, and it shifts over."
 SUBJECT = "A living hippopotamus raised by people, standing in the doorway of a house, drinking tea from a bucket, with a dog."
-PARTS = {"nucleus": "Hippopotamus", "membrane": "Pagodatower", "cytoplasm": ("Cleanandjerk", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Itisanutroast", "membrane": "Hecametostay", "cytoplasm": ("Cleanandjerk", "even"), "sky": "Dontreaditout"}
 ORIGIN = {
     "maker": "a living hippopotamus, and a flood",
     "today": "a lady who brought it in",

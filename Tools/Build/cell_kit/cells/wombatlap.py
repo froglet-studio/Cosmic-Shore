@@ -17,7 +17,7 @@ SEED = 1874
 NAME = "It Has Gone Off, So Nobody Move"
 DESCRIPTION = "There's a woman in Tasmania has the baby wombats when they've lost their mum. And they've to be carried about, in a bag, or they pine. And it's six months. And this one weighs what a bag of potatoes weighs, and it still wants carrying. And it's got on her knee, on its back, and it's gone off. It's got its feet up. It's snoring. And she's sat there. And the phone's ringing. And it's stopped. And she can see the kettle. And her husband's come in and she's gone, shh. And he's stood there on one leg. And he's gone out again backwards. And her foot's gone. And it's getting dark, and nobody can get to the light. And it's opened one eye, and it's looked at her, and it's done a very big sigh, and it's turned round. And it's put its bottom in her face. And it's gone off again. And she's rung the neighbour, whispering, to come and feed the hens."
 SUBJECT = "orphan wombat asleep on its back on the lap of the woman who is raising it"
-PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Leaf", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Peel", "membrane": "Onemorechapter", "cytoplasm": ("Leaf", "even"), "sky": "Nobodyelsesturn"}
 ORIGIN = {
     "maker": "a living wombat who weighs what a bag of potatoes weighs",
     "today": "a woman whose foot has gone to sleep",

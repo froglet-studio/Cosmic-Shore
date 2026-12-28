@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Had a Long Night as Well and It Would Like a Fork Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Had a Long Night as Well and It Would Like a Fork
+  Description: A fox sat up on a bench at quarter past two in the morning, with a bag of chips in its lap, and the core's in the middle of the chips. There was a lad on there. He'd got as far as the bench. He's had the scraps, he's had half the fish, and he's said, I love you, to it, and he's gone to sleep. And it's sat down next to him. It's not took them. He was holding them out. And it's had one, and it's gone, too much vinegar. And it's had all of the others. And the last bus has gone past with its lights on and nobody in it. And it's got salt on its nose. And it's took the paper off him, so that it doesn't blow about. And it's put his hat back on for him. And in the morning there's a wooden fork behind his ear.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: bc5fc59bebd40dd6cc77c0c393031e40, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1581f2e2a05e246a1926111e2a2db880, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dd2a127cc305152338b84609b1215795, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11000
+    RestlessExit: 10800
+    FrenzyEnter: 20400
+    FrenzyExit: 19800
+    RestlessEnterVolume: 70976200
+    RestlessExitVolume: 70973000
+    FrenzyEnterVolume: 71023600
+    FrenzyExitVolume: 71014000

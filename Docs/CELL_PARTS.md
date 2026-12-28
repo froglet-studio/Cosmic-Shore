@@ -504,6 +504,114 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Mindyournose | somebody bent right back under a burning pole, and the band | low places, dancing, parrots, flames |
 | Itisagiant | a thin knight on a thin horse, and a windmill | mills, blades, turning things, horses |
 | Holdverystill | a man with a bow, and somebody with an apple on her head | trees, fruit, bows, thorns |
+| Threeofthem | a troll under his bridge, and three goats going over it | bridges, goats, horns, streams |
+| Wheresthelastone | a centipede doing up its boots, and one of them missing | legs, feet, things that crawl |
+| Halfway | a sheep half way through being shorn | wool, fur, hair, coats |
+| Doingthehall | a cat in a crown riding the vacuum cleaner | cats, machines, floors, things that go round |
+| Andbreathe | a flamingo taking the exercise class | balance, long legs, long necks, stillness |
+| Handsfull | an octopus doing the washing up | arms, bubbles, kitchens, the sea bed |
+| Goodspot | somebody fishing for stars off the end of the moon | the moon, stars, night, hooks |
+| Nineofthem | a princess on nine mattresses, and the pea | seeds, layers, sleep, crowns |
+| Theysaidwhen | a pig that has got wings, over the farm | wings, pigs, feathers, flight |
+| Notthatone | a mole, a lawn, and a man with a mallet looking the other way | burrows, grass, soil, digging |
+| Bessiewentfirst | somebody under a parachute with a cow | falling, floating, canopies |
+| Signhere | a stork over the roofs with a delivery | nests, eggs, bills, roofs |
+| Overdue | somebody bringing all of the books back at once | books, stacks, anything overdue |
+| Coldfeet | a ghost with a candle, a hot water bottle and rabbit slippers | cold places, night, old houses, sheets |
+| Nearlydone | a dragon doing marshmallows for two knights | fire, smoke, scales, red things |
+| Shutthatdoor | a white bear in the refrigerator, eating | bears, food, doors, cupboards |
+| Meetinthemiddle | somebody and a dog on either end of one piece of spaghetti | dogs, dinners, pairs |
+| Onetoomany | a balloon seller who has sold too few, on his way up | balloons, strings, flight, fairs |
+| Thismaysting | a lion with a thorn in its paw, and a mouse with the pliers | lions, mice, thorns, spines |
+| Andpointe | a rhinoceros in a skirt, up on one toe | dancing, frills, petals |
+| Homedelivery | a tortoise with a sofa on its back and two people still on that | tortoises, shells, furniture |
+| Secondverse | a seal at a row of horns | seals, horns, noise, tunes |
+| Allthecreases | an elephant being ironed, as far as the ear | elephants, folds, bark, cloth |
+| Goodboy | a postman up a lamp post, and the dog with his shoe | dogs, letters, streets, posts |
+| Otherwayround | a parrot on a barrel with a pirate on its shoulder | birds, ships, feathers, treasure |
+| Onesmallstep | somebody with a flag on the moon, and whose lettuces those were | holes, moons, fields, far places |
+| Dontwakehim | somebody asleep at the very end of a plank, and the fire brigade | sleep, roofs, night, heights |
+| Rowsixtytwo | a giraffe with a scarf on, and the end of it still being knitted | long necks, tall trees, coils, wool |
+| Shelovesme | a gorilla with a daisy, and most of the petals on the floor | flowers, petals, friends |
+| Theymatch | a crocodile in a hat, with a handbag that looks out of itself | scales, hats, waiting, swamps |
+| Onlyahat | a goat with most of the washing inside it | thistles, clothes, hats, appetites |
+| Bringitback | a dinosaur who has fetched the wrong stick | branches, logs, ferns, very old things |
+| Orderinthecourt | a judge whose wig is a sheep, and is asleep | arguments, wool, cards, waiting |
+| Andtheyreoff | a snail at the races, with a jockey up | races, shells, spirals, slow things |
+| Lastoneleft | an elephant on the last chair, and everybody who is out | music, dancing, seats |
+| Holdthedoor | a moose in a revolving door | doors, gates, bridges, things that turn |
+| Visitinghours | a giraffe in a hospital bed with its neck in plaster | long necks, beds, being poorly, waiting |
+| Bigwednesday | a lion under the dryer with his mane in rollers | manes, wool, water, vanity |
+| Anythingtodeclare | a kangaroo at the customs desk, and what looks out of her pouch | journeys, bags, bridges, borders |
+| Eyesopenplease | a hippopotamus having her photograph taken in a booth | faces, portraits, big things in small rooms |
+| Thatsafoul | a mole who has come up through a snooker table | games, lawns, digging, holes |
+| Pagefour | a horse on a bench with the paper | horses, benches, mornings, fences |
+| Allofyou | a duck who sees everybody across the road | roads, birds, families, traffic |
+| Onlylooking | a cat in a diving mask at the goldfish bowl | fish, water, glass, patience |
+| Fromthetop | an octopus conducting, and the band | music, pianos, dances, many arms |
+| Justtheone | a gull with somebody's chips, and the somebody | birds, meals, benches, thieves |
+| Inthirtyminutes | a hen on a scooter with a delivery, some of it on the road | hens, wheels, speed, errands |
+| Roomforonemore | a very large dog in a lift, and everybody else | lifts, buses, crowds, large friends |
+| Mindthetusks | a walrus in the barber's chair, in lather up to the eyes | soap, whiskers, mirrors, cold water |
+| Dontletgo | a pig on water skis behind a boat a good deal smaller than he is | water, speed, splashes, waves |
+| Parksanywhere | a gorilla in a very small car | roads, traffic, wheels, apes |
+| Lowerthanthat | a bullfrog playing the double bass on a lily leaf | music, ponds, frogs, evenings |
+| Andopenwide | a flytrap with five mouths, being fed with a very long spoon | plants, pots, flies, gardens |
+| Androundthechest | a python at the tailor's, and everybody on the tape | coils, cloth, climbers, long things |
+| Onlyaminute | a tortoise with a parking ticket and a clamp on one foot | slow things, shells, streets, waiting |
+| Notthroughthedoor | a cow being got in at the window upstairs | houses, heights, ropes, lifting |
+| Hemeanttodothat | a moose in goal, with the ball on his antlers | games, pitches, nets, antlers |
+| Onemorerow | a sheep in an armchair, knitting herself | wool, warmth, thread, winter |
+| Mindyourback | a leopard having her spots done by monkeys | paint, patterns, ladders, spots |
+| Itcanwait | a cockerel who has slept in, and the sun, which has not | mornings, beds, birds, clocks |
+| Everybodyacross | a zebra lying down for a crossing, and everybody going over | roads, stripes, queues, crossing over |
+| Itsabottletop | a badger with a metal detector, who has walked past a dinosaur | digging, fossils, treasure, holes |
+| Notanotherstep | a donkey who has sat down, and everybody who would like it to get up | loads, hills, being stubborn, ropes |
+| Itisawoodenone | a captain asleep, and a woodpecker at his leg | wood, beaks, pirates, sleep |
+| Itsaysdrycleanonly | a polar bear with his coat out on the line, waiting for it to dry | ice, bears, washing, the cold |
+| Allthetens | an armadillo on his way to the pins | games, rolling, balls, knocking things down |
+| Youmissedabit | an anteater being used to do the carpet | noses, dust, ants, housework |
+| Nowopen | a crab in a top hat, with a ribbon to cut | claws, shells, beaches, occasions |
+| Neutralexpression | a llama in a photograph booth, as much of it as goes in | faces, portraits, mirrors, long necks |
+| Anyminutenow | a sloth in the starting blocks, and a starter who has nodded off | races, waiting, sleep, slow things |
+| Movealongplease | a koala on the underground, round the pole | trains, holding on, crowds, trees |
+| Itsuitsyou | a skunk at the scent counter, trying them all | flowers, scent, shops, dressing up |
+| Itfits | a tiger in the cardboard box, and its very good bed | cats, boxes, tight places, stripes |
+| Andtheotherseven | an octopus being measured for a suit | arms, sleeves, cloth, many legs |
+| Betterorworse | an owl at the optician's, with a mouse going along the third line | eyes, owls, reading, looking hard |
+| Halfanhourround | a swan out in a boat the shape of a gentleman | lakes, boats, long necks, hire by the hour |
+| Isthistheone | a magpie in a nest of silver, still looking | nests, treasure, spoons, things kept |
+| Itisnotintherules | a swordfish at the fencing club | fish, swords, contests, rules |
+| Itkeepstherainoff | somebody using a jellyfish for an umbrella | rain, umbrellas, jellyfish, shelter |
+| Foramortgage | a goose on a golden egg, and the bank with a chair | eggs, geese, gold, sitting still |
+| Onewilldoit | a frog in a crown, and a princess with a cloth to her mouth | frogs, crowns, ponds, queues |
+| Nobodybreatheout | a whale in a sardine tin, and five sardines being good about it | whales, tins, fish, no room |
+| Onceroundtheblock | a dog in a flat cap taking six people for their walk | dogs, streets, lamp-posts, being pulled along |
+| Itisanutroast | a turkey who has done the dinner himself | kitchens, nuts, birds, being asked to supper |
+| Allthebettertohear | a wolf in somebody else's bed, in her cap and her spectacles | beds, woods, wolves, what big teeth |
+| Itisgreener | a cow up a ladder, seeing for herself | cows, walls, ladders, grass |
+| Itsaysitonthemenu | a toad in the hole, with a napkin on | toads, puddings, dinners, being mistaken |
+| Ithadoneowner | a goat who has had most of a car | goats, motors, chewing, careful owners |
+| Pleasedonotgetup | an otter who is the table, and four to supper | otters, rivers, tables, keeping still |
+| Twolefttofind | a panda on a bouncing ball with a face on it | pandas, bamboo, balls, bouncing |
+| Itusedtobecolder | a mammoth with a foot in each bowl of ice, and the fan on | elephants, heat, ice, summer |
+| Bendyourknees | a yeti on skis, doing as he was told | snow, slopes, skis, trees in the way |
+| Anyprizefromthetop | a unicorn at the hoopla, with five on and one coming | rings, horses, fairs, prizes |
+| Whoturnsthemoff | a stag with the lights still up in his antlers | deer, lights, winter, January |
+| Couldyougetthat | a tyrannosaur at the door, who cannot reach the bell | doors, bells, bones, short arms |
+| Sixgoesforapenny | a ram who has rung the bell with his head | sheep, fairs, hammers, winning |
+| Onlyalittlescratch | a hedgehog on his front having the needles | needles, clinics, patients, hedgehogs |
+| Thecoral | a lobster having his nails done | lobsters, claws, polish, afternoons off |
+| Itwaspeckish | a beaver playing what is left of the piano | beavers, wood, concerts, teeth |
+| Kickfromthehip | a shark in armbands, learning to swim | sharks, pools, lessons, bravery |
+| Oneofthegirls | a fox in a hen costume, sitting on a nest box | foxes, hens, disguises, counting |
+| Buzzhesaid | a bear dressed as a bee, at the door of a hive | bears, bees, honey, being let in |
+| Oneatatime | a spider on eight roller skates | spiders, legs, wheels, first goes |
+| Twicealongthetop | a walrus brushing his tusks | walruses, teeth, ice, mornings |
+| Cucumberslices | a pig in a mud bath with a turban on | pigs, mud, spas, treats |
+| Mindthestep | a tortoise at his own front door in a dressing gown | tortoises, shells, homes, callers |
+| Leaveitwithme | a rhinoceros holding everybody's hats and coats | rhinos, horns, cloakrooms, evenings out |
+| Itfoldsout | two people on a camel watching the television | camels, humps, sofas, evenings in |
 | Itislovelyout | a snowman in a deckchair with a tall drink | snow, ice, beaches, hot days |
 | Heisallours | a very big cuckoo in a small nest, and the two who feed it | nests, reeds, eggs, birds |
 | Whoiswalkingwho | one man being walked by eight dogs | dogs, parks, ropes, anything that pulls |
@@ -986,6 +1094,86 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Stilldrawingit | a pencil drawing the rest of itself, as far as the feet | still | lines, wood, things that bend |
 | Itisforyou | a giraffe in a telephone box, and the queue for it | still | long necks, calls, tall things, spots |
 | Elevenofthem | a man asleep under eleven hats, with monkeys in the rest | still | monkeys, sleep, stacks, trees |
+| Thiswonthurt | a crocodile at the dentist, with the dentist well inside | still | teeth, jaws, scales, mouths |
+| Neverputmuchin | a whale in the bath, and most of the bath on the floor | still | whales, soap, bubbles, washing |
+| Onemorespoonful | a baby in a high chair with a town for toys | still | small towns, food, anything held |
+| Itwasallverynice | a snake round a tree, and everything it has had | still | snakes, coils, stems, long things |
+| Onelegtogo | a flamingo knitting a stocking for the other leg | still | wading birds, wool, long legs |
+| Whosturnisit | a tap that nobody has turned off, and a boat in the basin | still | drips, pipes, rain, leaks |
+| Secondcoat | somebody on the steps putting the second coat on the night | still | paint, stars, the moon, ladders |
+| Fairsfair | a hippopotamus being weighed against buns | still | heavy things, balances, pairs, pigs |
+| Nobodysaidanything | a sock with a great deal to say, and a crocodile glove who disagrees | still | hands, voices, theatres, gloves |
+| Abitoverdressed | a bear in a deckchair, being fanned by a penguin | still | ice, beaches, bears, summer |
+| Thatoneplease | a lobster in a napkin, choosing somebody from the tank | still | claws, restaurants, tanks, dinners |
+| Dryingweather | a moose with the washing out between his antlers | still | antlers, washing, things hung up |
+| Onlyforaminute | a snowman who came in to warm his hands | still | snow, ice, stoves, anything melting |
+| Hewasinvited | a hedgehog at a party, with one balloon left | still | prickles, balloons, parties |
+| Ithasmymoney | a machine that has kept the money, and somebody most of the way in after it | still | shops, queues, coins, things that stick |
+| Thistimeanet | somebody out of a cannon, and a net some way off | still | jumps, falls, tents, flying |
+| Firstclasspost | a tortoise on wheels with a rocket and a letter | still | letters, slow things, snails, rockets |
+| Halfofitsgone | mice at work on the moon, on overtime | still | the moon, cheese, holes, mines |
+| Youcantseehim | a chameleon on the wallpaper, and the people who chose it | still | leaves, patterns, lizards, hiding |
+| Closeshave | a walrus having a shave, and a penguin with the mirror | still | whiskers, soap, mirrors, cold water |
+| Isitstillthere | an elephant up on a chair because of a mouse | still | elephants, mice, large animals in small rooms |
+| Sitattheback | a giraffe upstairs on the bus, through the roof | still | buses, trains, long necks, queues |
+| Threemoretogo | an octopus with most of its boots on | still | feet, shoes, arms, getting ready |
+| Shewentupherself | a cat at the top of a tree, and a ladder that comes to half way | still | cats, trees, climbing, things stuck |
+| Onemorechapter | a bear in spectacles reading to a row of small beds | still | bears, owls, armchairs, sleep |
+| Agoodlikeness | a pig painting himself as a swan | still | pigs, portraits, vanity, weddings |
+| Fiveminutesmore | a cockerel in a nightcap, and the clock that he has not heard | still | hens, mornings, beds, bells |
+| Halfofhimishome | a dog as long as four flights of stairs | still | dogs, snakes, stairs, doors |
+| Straightfromthesheep | a sheep knitting a jumper off her own back | still | sheep, goats, wool, washing |
+| Dontclapyet | a hippopotamus on a wire with a parasol | still | bridges, balance, heavy things up high |
+| Justtheonebiscuit | a dog on top of the furniture after one biscuit | still | dogs, shelves, things out of reach |
+| Setittofour | a toaster that has sent it past the moon | still | breakfast, the moon, rockets, kitchens |
+| Notsomuchmustard | a sandwich from the floor to the roof | still | picnics, lunch, layers |
+| Withastraw | an anteater at a very tall milk shake | still | noses, milk, ice cream, ants |
+| Mindthecarpet | a rhinoceros on a pogo stick | still | springs, jumps, neighbours, heavy things |
+| Giveitabang | a bottle upside down that will not, and those who are helping | still | bottles, corks, lids, waiting |
+| Thebottomline | an owl having its eyes tested | still | reading, spectacles, letters, owls |
+| Shutitquickly | a wardrobe that has been opened, and who was in it | still | coats, doors, cupboards, bears |
+| Makeawish | a tortoise on a birthday cake with a hundred and fifty candles | still | birthdays, cake, candles, great age |
+| Itwasbyatree | a squirrel with a map on which it is by a tree | still | squirrels, nuts, digging, maps, lost things |
+| Signforhim | a stork with an elephant to deliver | still | post, parcels, babies, rooftops |
+| Itisallintheneck | a crane at the top of a crane, with an egg on the hook | still | building, bridges, lifting, hooks |
+| Thisoneisoverdue | an orangutan putting the library back | still | books, quiet, letters, long arms |
+| Heneedstogo | a stack of five bunks, and the one at the top wide awake | still | beds, night, sleep, snoring |
+| Thereismoreofhim | a cat being picked up, and still on the floor | still | cats, long things, tails |
+| Itisthatway | a weathercock who does not agree with the wind | still | wind, steeples, weather, directions |
+| Oneofyoumustgetout | a lift with a hippopotamus, a bear, a goose, a penguin and a lady in it | still | lifts, queues, crowds, heavy things |
+| Hehasgotthebottom | the rope trick, and a goat with the end of the rope | still | ropes, goats, tricks, knots |
+| Whatkeptyou | a mountain with a goat already at the top of it, knitting | still | mountains, cliffs, climbs, goats |
+| Itisallhers | a magpie's nest, with a bicycle in it | still | nests, treasure, spoons, lost things |
+| Youmissedthecorner | a giraffe doing the windows without a ladder | still | windows, long necks, streets, washing |
+| Heisnothim | a bear most of the way down a chimney | still | bears, chimneys, roofs, tight places |
+| Onetallgentleman | three foxes in one long coat, buying one ticket | still | foxes, coats, hats, being let in |
+| Itiscoming | a carrot with a good many rabbits on the end of it | still | roots, rabbits, moles, pulling |
+| Alittleoffthetop | a poodle having her hair done, and the ladder for it | still | hair, brushes, barbers, dogs |
+| Hewashesyoudry | a raccoon at the washing-up, and a pile up to the roof | still | plates, bubbles, cups, things that may fall |
+| Heiscomingdown | a goat who has eaten most of the ladder, and the man on the rest | still | goats, ladders, painters, climbing |
+| Itwaslikethat | a cat and the whole of a roll of paper | still | cats, paper, rolls, who did it |
+| Thelastcleanone | a ghost having its hem let down | still | ghosts, sheets, washing, moths, night |
+| Heisstandingin | a firefly standing in for a lighthouse | still | lamps, lighthouses, moths, ships |
+| Onetoomanyinthelegs | a crocodile with the zip down, and five ducks in it | still | ducks, crocodiles, swimming, dressing up |
+| Shehasletitgrow | a plait from the top of a tower, and who is on it | still | hair, towers, ropes, vines, waiting |
+| Hecametostay | an elephant who has come to stay in a small house | still | houses, elephants, visitors, no room |
+| Iusuallycutitup | a flamingo and one length of spaghetti | still | long necks, long legs, string, dinners |
+| Walkingthedog | a monkey on a roof with a yo-yo as big as a cart | still | monkeys, wheels, string, roofs |
+| Goldenallover | a dragon toasting for everybody, on a very long fork | still | fires, dragons, smoke, supper out of doors |
+| Itisquitesafe | a jelly six floors high, with an uncle in it | still | spoons, parties, things that wobble |
+| Lethimoutabit | a kite flying its boy | still | wind, kites, balloons, clouds, gliding |
+| Doublewindsor | a gorilla whose tie is a python | still | snakes, apes, mirrors, getting dressed |
+| Upperiscope | a mole with a periscope, and the gardener over the wrong hole | still | moles, roots, gardens, worms, under things |
+| Shelaiditherself | a hen on an egg as tall as a house | still | eggs, birds, nests, unlikely claims |
+| Nearlyhadit | a frog with his tongue out as far as the ceiling, after a mark | still | frogs, flies, tongues, near misses |
+| Threeturnsandstop | a clockwork rabbit, and the mice who are winding him | still | clocks, mice, machines, toys |
+| Whereistherestofme | a sea serpent with a map, and some of him further along | still | serpents, seas, being lost, very long things |
+| Itwasonlydamp | a yeti after the drier | still | snow, baths, fur, warm air |
+| Hehasgotoff | a horse who has got off the roundabout, pole and all | still | horses, fairs, going round, setting off |
+| Itgoesonlikethat | a rabbit out of a hat, with a hat, with a rabbit in it | still | hats, tricks, things on things |
+| Blowintothisend | a tuba, a mouse, and all that has come out of the other end | still | pipes, bands, wind, noise |
+| Goodevening | a shark who has called about the room, with flowers | still | sharks, teeth, doors, visitors |
+| Itpicksupeverything | a carpet sweeper that has had the cat, the bicycle and an aunt | still | dust, bags, brushes, tidy people |
 | Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
 | Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
 | Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |
@@ -1724,6 +1912,76 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Perfectlysafe | lifeguards on their chairs, and one or two fins | the sea, beaches, reefs, fins |
 | Holdeverything | policemen holding everything up for ducks | roads, queues, ducks, bridges |
 | Sittinginfront | trombones, and the people who sit in front of them | music, horns, pipes, noise, theatres |
+| Hundredandfour | sheep going over a gate, being counted | sleep, wool, flocks, gates, counting |
+| Nothingbutcoppers | people listening to the sand, and what is under it | buried things, sand, coins, hunting |
+| Aboutthirtythousand | anteaters, and what they have come for | ants, nests, mounds, long noses |
+| Verycarefulnow | bulls among the china, being careful | horns, cups, shelves, anything that breaks |
+| Alwaysasurprise | somebody on a spring out of every box | boxes, springs, toys, jumps |
+| Quarterpast | clocks with somebody in, coming out to say so | clocks, birds, small houses, noise |
+| Theyallwenthome | skunks with their tails up, and everybody leaving | smells, tails, stripes, running |
+| Hedoeswave | somebody large in the snow, waving | snow, ice, mountains, fur |
+| Itisntmine | hens on an egg that can't be theirs | eggs, nests, spots, birds |
+| Hewentthatway | people with a magnifying glass, and footprints | mysteries, feet, lenses, streets |
+| Thatsnotoneofus | bowling pins, and what they have just noticed | balls, rows, things that roll, things that stand still |
+| Onthree | people with a tree each, about to let go of it | heavy things, thistles, lifts, trunks |
+| Afteryounow | two very large people being polite to one another | pairs, big round things, pushing |
+| Thelastoneup | people up ladders after the last apple, and pigs who can wait | fruit, ladders, heights, birds |
+| Itsnottheweight | elephants and mice on seesaws, and the mice winning | small things, heavy things, balance |
+| Didyouhearthat | cows who have looked round to see who that is | meadows, milk, barns, grass |
+| Fifteenlove | people serving, and dogs who have the ball | strings, nets, balls, dogs |
+| Hornsforeverything | people with horns on, blowing one, and their ships | ships, dragons, the north, shields |
+| Firstprizeagain | people bringing the marrow home | gardens, leaves, growing things, wheelbarrows |
+| Notrealatall | clockwork mice, and cats who have been had | cats, wheels, toys, winding |
+| Tophalfopen | a horse at the top half of its door, and somebody who has brought the wrong thing | stables, hay, doors, horses |
+| Heknowstheway | somebody being taken for a walk by a dog who knows the way | dogs, runs, long bodies, spots |
+| Everyothersunday | a bear in a small tin bath, and somebody with a brush | bubbles, fur, water, big round things |
+| Donotletgo | two otters asleep on their backs, holding hands so as not to wake up somewhere else | rivers, kelp, pairs, things that float |
+| Betteruphere | a goat on the roof of a car, where the view is better | horns, climbs, wheels, roads |
+| Alongwaydown | a giraffe having a drink, which takes some arranging | spots, long legs, long necks, heat |
+| Notinservice | a moose in a bus shelter, who will not be getting the bus | antlers, rain, roads, waiting |
+| Laidthismorning | a hen on a bicycle, with this morning's in the basket | eggs, wheels, nests, feathers |
+| Saysitagain | a parrot who has said it again, and the vicar, who has heard it | beaks, bright feathers, perches, cages |
+| Nobodyelsesturn | an ape on a tyre, and nobody else's turn | branches, rings, ropes, long arms |
+| Onetoplease | three raccoons in one long coat, buying one ticket | coats, tickets, bins, being somebody else |
+| Mindthebannister | people who are getting a piano upstairs | music, stairs, heavy things, houses |
+| Brisk | people with umbrellas, and what the wind thinks of umbrellas | wind, rain, hats, clouds |
+| Noneofyourbusiness | hens with a suitcase, who are not going to be asked why | roads, birds, bags, leaving |
+| Theycantseeme | ostriches who think nobody can see them, and somebody who can | deserts, hiding, sand, lions |
+| Didntfeelathing | somebody in two halves, and quite comfortable | magic, halves, saws, stages |
+| Hehasntgotalicence | somebody pushing the car, and the dog who is driving it | roads, dogs, wheels, breaking down |
+| Inorderoftail | cats at the fishmonger's, who were here first | fish, cats, shops, queues |
+| Itwasntverysteep | a pram that has gone on ahead, and somebody who had only stopped for a minute | hills, wheels, children, running |
+| Undertheotherarm | a crocodile in bed, and a nurse who is being careful about the thermometer | beds, teeth, being poorly, rivers |
+| Halfwayisfar | a bear most of the way through somebody's house | bears, honey, caves, tight places |
+| Hewasageneral | a general in bronze, and those who have come to sit on him | statues, birds, stone, squares |
+| Readyornotthen | an elephant behind a tree, and somebody who is counting | trees, trunks, hiding, woods |
+| Theywillallwantone | somebody with soup, and the waiter, and what is in the soup | suppers, flies, kitchens, shops |
+| Sheissittingstill | a cow out in a rowing boat, and somebody who is rowing | rivers, lakes, boats, cows |
+| Heisverygoodreally | a mouse taking an elephant for a walk | mice, trunks, walks, large and small |
+| Onlyuptoyourknees | a shark in the paddling pool | teeth, fins, water, summer |
+| Hebroughtflowers | a fox at the henhouse, with flowers | hens, foxes, flowers, doors |
+| Dontreaditout | a hippopotamus on the scales, who would rather not see | weights, numbers, balance, heavy things |
+| Downabitleftabit | a knight being let down on to his horse | lifting, ropes, horses, castles |
+| Justcameinformilk | a rhinoceros in a shopping trolley, and a lady who came in for milk | shops, wheels, heavy things, queues |
+| Thatisabigone | a fish out fishing, and what it has caught | fish, hooks, water, the wrong way round |
+| Backbackhesaid | a lion with a chair, and somebody up on the stool | circuses, manes, teeth, bravery |
+| Rightthroughthemiddle | an octopus in goal, and somebody who has put the ball down | games, many arms, balls, nets |
+| Notoverinthestalls | a pig at the opera, on the high note, and the hen who is conducting | music, pigs, hens, loud things |
+| Askingforafriend | a cat burglar on the ladder, and the dog who is holding it | night, cats, houses, ladders |
+| Slowlyatfirst | a snake with a flute, and the gentleman in the basket | snakes, music, baskets, coils |
+| Doyouneedahand | a dragon doing the candles on somebody's cake | dragons, fire, birthdays, cakes |
+| Notthefishone | a van with ices, and the penguins, who have been here for some time | ice, penguins, waiting, summer |
+| Loweryet | a giraffe going under the bar, and the two who are holding it | long necks, dancing, low places, bending |
+| Ithoughtitwasfifty | a tortoise who has been going a little fast, and a policeman with his notebook out | tortoises, roads, races, being in a hurry |
+| Notbythehair | a wolf, quite out of breath, and a house that turns out to be brick | wolves, bricks, wind, front doors |
+| Hewastoldawallaby | a kangaroo with the gloves on, and somebody who had been told it was a wallaby | kangaroos, boxing, rings, surprises |
+| Itisforthewinter | a squirrel at the bank, paying in | nuts, acorns, shops, saving up |
+| Onlyresting | a vulture with a napkin on, and somebody who is only having a rest | deserts, bones, big birds, lying down |
+| Itwasthisbig | a spider on the rug, and two people up on the one chair | spiders, webs, rooms, chairs |
+| Justtheonemore | a camel with everything on, and somebody who has one more straw | camels, dunes, loads, piles |
+| Shehasbeenreadysincesix | a peacock at the glass, and the hen, who has been ready since six | feathers, mirrors, hens, getting dressed |
+| Twittwoisfour | an owl with a blackboard, and three mice getting it all down | owls, mice, schools, numbers |
+| Notontheboilnow | a lobster in charge of the pan, and the cook, up on the table | lobsters, kitchens, claws, steam |
 | Blackboard | sums and drawings in chalk | puzzles, physics, chance |
 | Blueprint | a drawing office's sheet | inventions, bridges, machines, anything about to be built |
 | Circuitboard | tracks, pads and chips | computers, tape, telephones, rules that run by themselves |
@@ -1759,7 +2017,7 @@ sisters over a Horizon, or shafts through a Murk. Kept from trying them in the g
 - **A long chain of `else if` in a shader breaks without a word.** Each one is an `if` inside an `else`. With 86 outlines in one chain every sky from the
   78th on came out blank and washed over in the game, though it compiled and the offline pictures were right. The outlines now stand sixteen to a function
   (`standPart0` on); when the last is full, start another, 2026-12-27.
-- **A row along the horizon names the country.** Two hundred and forty-four outlines (`_Stand...`, `_StandKind` picks one) stand dark against a band of light, a near row and
+- **A row along the horizon names the country.** Three hundred and fourteen outlines (`_Stand...`, `_StandKind` picks one) stand dark against a band of light, a near row and
   a far one. An outline is read at once, from any distance, through prisms and a line wall, and says where the cell is without taking room from it. The best
   value of anything in the sky so far. To draw another, add its shape to the last `standPart` as distances to a few lines and ovals: ten lines, no new number,
   2026-12-27. Things a pilot could hold (a teapot, a chessman, a candle) read as well as trees do, and make the pilot small. Write a comparison and never `step()`:

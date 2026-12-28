@@ -17,7 +17,7 @@ SEED = 1860
 NAME = "They Are Having to Use a Saucepan"
 DESCRIPTION = "There was a feller had a shed, and there was a kettle in it, on a nail. And he'd gone off for his fortnight. And he's come back and he's reached up for the kettle, and it's looked at him. There's a robin in it. She's got it all done out with moss, and she's got a bit of his string. And there's five eggs. And he's put his hand down very slow. And he's told his wife there's no tea. And she said, there's a kettle in the kitchen. He said, it's not the same. And he's been going in the shed on tiptoe. He's took his drill next door. And the other one comes in with a worm and he gives him a look. And they've hatched, and there's five mouths, and they're all going, and it sounds like it's boiling. And he was stood there with a tea bag. And they went on a Thursday, one after another, out of the spout. And he's never had it down since. It's on the nail. She's had four lots in it."
 SUBJECT = "robin nesting in an old kettle hung in a shed, chicks looking out of the spout"
-PARTS = {"nucleus": "Nest", "membrane": "Foam", "cytoplasm": ("Leaf", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Nest", "membrane": "Fiveminutesmore", "cytoplasm": ("Leaf", "even"), "sky": "Saysitagain"}
 ORIGIN = {
     "maker": "a living robin who has got it all done out",
     "today": "a feller stood there with a tea bag",

@@ -17,7 +17,7 @@ SEED = 1935
 NAME = "They Hold On So That They Are Both Still There"
 DESCRIPTION = "There's an aquarium in Vancouver and there's two otters asleep. They sleep on their backs, on the top of the water, like somebody's left two draught excluders out. And they've come adrift a bit. And one's put its hand out, it's not woke up, it's just put it out. And the other one's got hold of it. And they've gone round like that, very slow, all afternoon. And there was a lady with a camera, and twenty two million people have watched it. And if you do let go you might wake up and you're off Japan. So they hold hands. Or they get a bit of seaweed and wrap that round. And there's a gentleman been watching. And he's put his hand out, and he's not looked, and his wife's got hold of it."
 SUBJECT = "two sea otters asleep on their backs holding hands, rafting otters"
-PARTS = {"nucleus": "Splash", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Pleasedonotgetup", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Donotletgo"}
 ORIGIN = {
     "maker": "two living otters, both asleep",
     "today": "a gentleman and his wife",

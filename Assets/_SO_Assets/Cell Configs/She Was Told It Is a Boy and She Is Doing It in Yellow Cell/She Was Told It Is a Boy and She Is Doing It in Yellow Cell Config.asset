@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Was Told It Is a Boy and She Is Doing It in Yellow Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Was Told It Is a Boy and She Is Doing It in Yellow
+  Description: A gorilla sat knitting, with the core in her lap for the ball of wool. She was given it to keep her hands busy. There's a lady who comes on a Thursday, and sits on the other side of the glass with her bag, and gets it out. And she's watched her. She watched her for a year. And they've put two sticks in and some wool, and she's sat down, and she's turned her back. And there was a lot of breathing. And she's turned round, and it's a scarf. It's eleven feet long. It's got a hole in it, and she knows where. And she's done the keeper one, and she's done one for the tree. And the lady on the Thursday's been showing her a very small hat, she's having a grandson. And next week there was a parcel pushed under the door. It's got five arms.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 725ce7fb9e5769f32bf51710b77554fb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8e82558098af604ec01b80acf7ebf7ce, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 44845200
+    RestlessExitVolume: 44842000
+    FrenzyEnterVolume: 44892600
+    FrenzyExitVolume: 44883000

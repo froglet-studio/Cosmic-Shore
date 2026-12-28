@@ -223,7 +223,7 @@ SHOTS = {
     "above": {"pos": P(240, 860, 640).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(140, -520, 960).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Shoehouse", "membrane": "Middleoftheroad", "cytoplasm": ("Personalbest", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Wheresthelastone", "membrane": "Middleoftheroad", "cytoplasm": ("Personalbest", "even"), "sky": "Lanterns"}
 FLORA = [
     {"species": "PricklyPear", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "Marram", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

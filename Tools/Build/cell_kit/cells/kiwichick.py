@@ -17,7 +17,7 @@ SEED = 1909
 NAME = "It Has Put on Nine Grams and It Is Furious"
 DESCRIPTION = "There's a man in a wood in New Zealand and it's the middle of the night. He's got a light on his head and he's got a chick. And he's to weigh it, it's every month, and when it's a kilo they'll stop worrying. Because there's stoats. And you can't put it on a scale, it walks off. So he's got a little bag and he's put it in the bag and he's hung it on a hook. And there's a beak come out of the top. And there's two feet come out of the bottom and they're running. It's not going anywhere, it's just going round. And he's trying to read the number. And he's said, stand still. And it's kicked him."
 SUBJECT = "kiwi chick being weighed in a bag on a spring balance by a ranger"
-PARTS = {"nucleus": "Pollen", "membrane": "Fronds", "cytoplasm": ("Leaf", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Pollen", "membrane": "Fronds", "cytoplasm": ("Leaf", "even"), "sky": "Laidthismorning"}
 ORIGIN = {
     "maker": "a living kiwi who would like to be put down",
     "today": "a man with a light on his head",

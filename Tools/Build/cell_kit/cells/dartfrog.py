@@ -17,7 +17,7 @@ SEED = 1371
 NAME = "One Each or There Is Trouble"
 DESCRIPTION = "She's as big as the end of your thumb and there's enough in her to finish off ten people. She has climbed a tree with a child on her back. It's a hundred feet and it has taken her all day, and he's stuck on with something, he can't fall. She is looking for a plant that holds water, and it has to be one that nobody's in, because if you put two of them in together there'll be one of them. She backs in. He swims about a bit, and he's off. Then she goes down for the next one. There are five. She has to remember where she's put them. She comes round every few days, and he feels her feet and stands on his head and waggles, and she lays him an egg for his tea."
 SUBJECT = "A strawberry poison dart frog mother carrying a tadpole on her back up to a bromeliad pool."
-PARTS = {"nucleus": "Hummingtop", "membrane": "Kingofthepond", "cytoplasm": ("Pond", "even"), "sky": "Hollowtree"}
+PARTS = {"nucleus": "Itsaysitonthemenu", "membrane": "Nearlyhadit", "cytoplasm": ("Pond", "even"), "sky": "Hollowtree"}
 ORIGIN = {
     "maker": "living dart frogs, and plants that keep some rain",
     "today": "a mother who has to remember five addresses",

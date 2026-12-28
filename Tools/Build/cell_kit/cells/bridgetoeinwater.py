@@ -494,7 +494,7 @@ SHOTS = {
     "carts": look(P(-440, 30, 480), P(100, 0, 600), 108, UP),
     "river": look(P(400, 520, 330), P(300, -40, 40), 106, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Bulrushes", "cytoplasm": ("Pond", "streams"), "sky": "Twilight"}
+PARTS = {"nucleus": "Peel", "membrane": "Itisallintheneck", "cytoplasm": ("Pond", "streams"), "sky": "Twilight"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

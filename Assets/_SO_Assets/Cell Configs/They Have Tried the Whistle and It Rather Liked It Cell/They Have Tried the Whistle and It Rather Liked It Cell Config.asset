@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Tried the Whistle and It Rather Liked It Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Tried the Whistle and It Rather Liked It
+  Description: A bull stood on the line, over the core, with the 10.42 stopped under its chin. It isn't doing anything. It's just where it is. The driver's blown the whistle, and the bull's put its head on one side, and it's done one back. And that's been going on for a bit. The guard has got down with a flag. He's got the red one and he's got the green one. And he's had a think, and he's put them both behind his back. There's a lady in the front coach that grew up on a farm, and she says he only wants his nose scratching. And nobody's looked at her. So she's got down, in her good shoes, and she's scratched it. And he's walked her all the way to the gate. She missed the train. He's stood with her till the next one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4a78f07180c43994ba283175751392a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 439acb5f0a785fce588cdecbdb8f7ce4, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 734f7fb855cf5741782d53d32eef44df, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a5fdaa56648169cd7ffd1e1c7ecf19e5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 20500
+    FrenzyExit: 19900
+    RestlessEnterVolume: 63413200
+    RestlessExitVolume: 63410000
+    FrenzyEnterVolume: 63462600
+    FrenzyExitVolume: 63453000

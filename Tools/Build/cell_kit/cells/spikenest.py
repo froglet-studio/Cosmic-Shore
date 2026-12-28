@@ -17,7 +17,7 @@ SEED = 1672
 NAME = "It Was Put There to Keep Her Off"
 DESCRIPTION = "There's a hospital, and they've had birds on it, and there's been letters. So a man's come. And he's got these strips of spikes, you glue them on the ledge and nobody can sit there. He's done the whole side. It took him two days. And he's driven off, and there's a magpie watching him. And she's gone down and she's had hold of one. And she's had it off. It's held on with that glue they do boats with. She's had fifty metres of it. And she's got a tree in the car park and she's put them all round the outside with the points out, so nothing can get in, so no crows. It's fifteen hundred spikes. And she's sat in the middle of it on a bit of wool. And somebody had to go up and get it down in the end for a museum, and he'd got gloves on, he'd got a hat on, it had him in four places. And the man from the spikes rang up. And he said, well, it works, then."
 SUBJECT = "magpie nest built out of anti-bird spikes, Antwerp hospital, Biomimicry in corvid nests"
-PARTS = {"nucleus": "Nest", "membrane": "Fronds", "cytoplasm": ("Barb", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Itcanwait", "membrane": "Fronds", "cytoplasm": ("Barb", "even"), "sky": "Itisntmine"}
 ORIGIN = {
     "maker": "a living magpie, and a man with some glue",
     "today": "somebody from a museum, in gloves",

@@ -433,7 +433,7 @@ SHOTS = {
     "down": look(G(40, 500, 30), G(0, 60, 0), 104, F),
     "stacks": look(at(520, -80, 210), at(360, 60, 120), 104, axes(520, -80)[0]),
 }
-PARTS = {"nucleus": "Lamp", "membrane": "Script", "cytoplasm": ("Reading", "even"), "sky": "Library"}
+PARTS = {"nucleus": "Lamp", "membrane": "Thisoneisoverdue", "cytoplasm": ("Reading", "even"), "sky": "Library"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

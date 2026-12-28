@@ -502,7 +502,7 @@ SHOTS = {
     "bowls": look(at_(0.34, -100, 190)[0], at_(1.1, 10, 120)[0], 108, at_(0.7)[1]),
     "little": look(at_(2.55, 130, 110)[0], at_(2.92, 0, 50)[0], 100, at_(2.7)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Orbits", "cytoplasm": ("Kitchen", "streams"), "sky": "Spiral"}
+PARTS = {"nucleus": "Peel", "membrane": "Onemorespoonful", "cytoplasm": ("Kitchen", "streams"), "sky": "Spiral"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -17,7 +17,7 @@ SEED = 1777
 NAME = "That One Is New and It Has Got the Hang of It"
 DESCRIPTION = "There's a turtle come up on a beach in Florida, and she's only got the three. It'll have been a net. And you can swim on three, but you go round to the left. So she's been going round to the left. And they've had her in, and there's a man who makes legs for people, and he's come in on his day off and he's looked at her, and he's got his tape out. He's made her one out of rubber. It didn't stay on. He's made her another. He'd got it strapped on like a rucksack, and she's got it off and sat on it. He's made her about nine. And there was one with a sort of a waistcoat. And they put her in and she's gone to go left. And she's gone straight. She's gone right down to the end of the tank, and there was a wall there. She'd not met it before."
 SUBJECT = "a sea turtle amputee swimming with a rubber prosthetic flipper"
-PARTS = {"nucleus": "Radiolarian", "membrane": "Veins", "cytoplasm": ("Bubbles", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Homedelivery", "membrane": "Veins", "cytoplasm": ("Bubbles", "even"), "sky": "Shallows"}
 ORIGIN = {
     "maker": "a living turtle who only went round to the left",
     "today": "a man who makes legs for people, on his day off",

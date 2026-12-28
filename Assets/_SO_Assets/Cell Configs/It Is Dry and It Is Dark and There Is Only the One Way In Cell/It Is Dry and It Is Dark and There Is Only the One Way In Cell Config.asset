@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Dry and It Is Dark and There Is Only the One Way In Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Dry and It Is Dark and There Is Only the One Way In
+  Description: A bat asleep in a wellington, hung upside down off the top, and the core's down where the foot goes. It was a wet October. They were by the back door in a row, there were six. And it's been in all of them. And there's a small red one that's got a frog's eyes on it, and it didn't like the look of that. And it's gone in Dad's. It's a very good cave. It smells of a lot of other people. And Dad's come out in his socks, it's Saturday, and he's picked them up. And he always bangs them. He's done it every day of his life. And he's not. He doesn't know why. He's had a look in. And he's gone to the match in his slippers. It came out in April, and it went round the light, and it was off. He's had them bronzed, that pair.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fa145af121f03a229f952f23940b1f9d, type: 3}
+  Sky: {fileID: 2100000, guid: b6d82873616cf3d9052231c5722c9073, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1f691b19931e06448e9e2584c6e41ee5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b09797692f9cb48e354a181140391436, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 14800
+    FrenzyExit: 14200
+    RestlessEnterVolume: 73248200
+    RestlessExitVolume: 73245000
+    FrenzyEnterVolume: 73296600
+    FrenzyExitVolume: 73287000
