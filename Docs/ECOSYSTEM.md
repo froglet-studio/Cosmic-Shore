@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**You Get Used to It by the Post Office, Whoever Is on the Bottom, Do Not Sneeze, It Is Colder in the Next One, I Will Just Have the Lake, It Was for the Jubilee, It Is Only Ever in One Place** (2026-12-25), six cells:
+
+- **You Get Used to It by the Post Office**: A street round the inside of one great hoop, houses and cars and lamps and all, with everybody's feet on the road and a jelly on its way down.
+- **Whoever Is on the Bottom, Do Not Sneeze**: Seven islands balanced on one another round the world, each with a beach, a wood and a ladder to the next, and one at the top who would like a lighthouse.
+- **It Is Colder in the Next One**: Three countries one inside the other, summer and autumn and always January, with a great door stood open in each and a slice left out to see in by.
+- **I Will Just Have the Lake**: A cake stand round the world with a country on each of its four plates: sandwiches, fields, a moor with a lake and a bite out of it, and snow.
+- **It Was for the Jubilee**: A ravine over the top of the world with a village along each cliff and three layers of flags between them, a river underneath that you can only hear.
+- **It Is Only Ever in One Place**: Two boxes of sea on one rope over a great wheel, one up and one down, with a boat in each and a chess board half way.
+
 **They Can See What We Are Having, You Wanted the Green One, It Was Coming Off the Bed, Can You Do It a Bit More, They Have Sent for a Bun, It Is a Nice Day, I Can See Some of It** (2026-12-25), six cells:
 
 - **They Can See What We Are Having**: The moon opened in two halves like a box, with a street of houses round each edge and washing strung across from one to the other.

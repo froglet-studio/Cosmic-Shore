@@ -8775,6 +8775,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 You Get Used to It by the Post Office, Whoever Is on the Bottom, Do Not Sneeze, It Is Colder in the Next One, I Will Just Have the Lake, It Was for the Jubilee, It Is Only Ever in One Place (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "You Get Used to It by the Post Office, Whoever Is on the Bottom, Do Not Sneeze, It Is Colder in the Next One, I Will Just Have the Lake, It Was for the Jubilee, It Is Only Ever in One Place". Never run in Unity. Toy Box, Cell Selector.
+
+1. **You Get Used to It by the Post Office**: Along the road the whole way round, over the top
+2. **Whoever Is on the Bottom, Do Not Sneeze**: Up the pile a beach at a time, in and out between them
+3. **It Is Colder in the Next One**: In at the first door, round to find the second, and into January
+4. **I Will Just Have the Lake**: Between two plates the whole way round, then up over the lake
+5. **It Was for the Jubilee**: Along the ravine, under the flags and over the river
+6. **It Is Only Ever in One Place**: Down from the wheel past the chess board, and through the ropes of one sea into the other
+7. Frame rate in each with the plants grown.
+
 ## 🔴 They Can See What We Are Having, You Wanted the Green One, It Was Coming Off the Bed, Can You Do It a Bit More, They Have Sent for a Bun, It Is a Nice Day, I Can See Some of It (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "They Can See What We Are Having, You Wanted the Green One, It Was Coming Off the Bed, Can You Do It a Bit More, They Have Sent for a Bun, It Is a Nice Day, I Can See Some of It". Never run in Unity. Toy Box, Cell Selector.
