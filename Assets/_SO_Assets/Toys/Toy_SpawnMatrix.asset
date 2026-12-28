@@ -27021,6 +27021,90 @@ MonoBehaviour:
     - shelf: FarAndNearFlora
       config: FarAndNear Flora Time
       id: 12b48d040558f9d4fd2667968b53fe2d
+  - Name: AWarmBlanket
+    configs:
+    - shelf: AWarmBlanketFlora
+      config: AWarmBlanket Flora Charge
+      id: 7d09d48d0e64e93f300ccb01a69dbf5d
+    - shelf: AWarmBlanketFlora
+      config: AWarmBlanket Flora Mass
+      id: 8932150ee6a621f9582f36fe082a51e7
+    - shelf: AWarmBlanketFlora
+      config: AWarmBlanket Flora Space
+      id: c749a36f38b1fbda67c28da97f8cd325
+    - shelf: AWarmBlanketFlora
+      config: AWarmBlanket Flora Time
+      id: 867acbcb2356e928e6818aaa31957a97
+  - Name: CutToFit
+    configs:
+    - shelf: CutToFitFlora
+      config: CutToFit Flora Charge
+      id: d69b440cd75b30fc1b4c0d633601a3d4
+    - shelf: CutToFitFlora
+      config: CutToFit Flora Mass
+      id: b4f1d739cc061ec71d7368029b83a1f8
+    - shelf: CutToFitFlora
+      config: CutToFit Flora Space
+      id: e8b5c0f3a18bf07fd7cf5b5aa0a4f17a
+    - shelf: CutToFitFlora
+      config: CutToFit Flora Time
+      id: fae561d9386a7212d933ef7c01e8556b
+  - Name: FewerAndFewer
+    configs:
+    - shelf: FewerAndFewerFlora
+      config: FewerAndFewer Flora Charge
+      id: ae92487177f01c149f30594182035038
+    - shelf: FewerAndFewerFlora
+      config: FewerAndFewer Flora Mass
+      id: c71379b289b72d4b675af5b64326566c
+    - shelf: FewerAndFewerFlora
+      config: FewerAndFewer Flora Space
+      id: 2e655b5de5d375d859231e6a869aae34
+    - shelf: FewerAndFewerFlora
+      config: FewerAndFewer Flora Time
+      id: b9b2bc51012c867cfe7868ed136f6200
+  - Name: NeverMet
+    configs:
+    - shelf: NeverMetFlora
+      config: NeverMet Flora Charge
+      id: bb1b12b07583cda6836feae1ebbafaec
+    - shelf: NeverMetFlora
+      config: NeverMet Flora Mass
+      id: 0377e5e1d1a48fda750b405ba7081772
+    - shelf: NeverMetFlora
+      config: NeverMet Flora Space
+      id: 45cec8dcca5506db7a13502a2a98dab1
+    - shelf: NeverMetFlora
+      config: NeverMet Flora Time
+      id: 86e8f84993fecd96671c6de39e0137f8
+  - Name: HalfAtATime
+    configs:
+    - shelf: HalfAtATimeFlora
+      config: HalfAtATime Flora Charge
+      id: aca97a69e0a18bf83b3594ecf047ed4e
+    - shelf: HalfAtATimeFlora
+      config: HalfAtATime Flora Mass
+      id: c46de1b53f963a159c212a6528a8f6f3
+    - shelf: HalfAtATimeFlora
+      config: HalfAtATime Flora Space
+      id: 389cdf3c38ddd32a2a2016eb73b4fe4d
+    - shelf: HalfAtATimeFlora
+      config: HalfAtATime Flora Time
+      id: f8be85893a80f26c14572a7b723fd6ff
+  - Name: GoBetween
+    configs:
+    - shelf: GoBetweenFlora
+      config: GoBetween Flora Charge
+      id: 64214954a18e46036eb8b26d631e9a42
+    - shelf: GoBetweenFlora
+      config: GoBetween Flora Mass
+      id: 375050ee5eb7e3ebd519416e451a151f
+    - shelf: GoBetweenFlora
+      config: GoBetween Flora Space
+      id: 9bb551ec60e56a45112c6d17c3e53eca
+    - shelf: GoBetweenFlora
+      config: GoBetween Flora Time
+      id: 88315839f87ff1396907387b1f07c239
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -30940,6 +31024,18 @@ MonoBehaviour:
     Description: "They are still moving. So are you. Each element is its own plant."
   - Species: FarAndNear
     Description: "You did it just now, to read this. Each element is its own plant."
+  - Species: AWarmBlanket
+    Description: "One blanket is comfortable. Each element is its own plant."
+  - Species: CutToFit
+    Description: "It does one job a thousand times a second and is never used up. Each element is its own plant."
+  - Species: FewerAndFewer
+    Description: "Do not ask the bottom row whether it is fair. Each element is its own plant."
+  - Species: NeverMet
+    Description: "They would have a lot to say. Each element is its own plant."
+  - Species: HalfAtATime
+    Description: "It is always morning somewhere. Each element is its own plant."
+  - Species: GoBetween
+    Description: "Paid in sugar. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

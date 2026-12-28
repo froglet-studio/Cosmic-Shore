@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 AWarmBlanket, CutToFit, FewerAndFewer, NeverMet, HalfAtATime, GoBetween (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **AWarmBlanket**: do the arrows inside the thick air read as turned back?
+2. **CutToFit**: does the dark seam show round the piece in the notch?
+3. **FewerAndFewer**: do the rabbits and foxes read from 250 units?
+4. **NeverMet**: does the globe read as the world?
+5. **HalfAtATime**: do the thin ribs read as the dark half?
+6. **GoBetween**: do the wings show on the bees?
+
 ## 🔴 PullAndLetGo, OnlySheBites, ThreeInALine, OnceOneLand, FarAndNear (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

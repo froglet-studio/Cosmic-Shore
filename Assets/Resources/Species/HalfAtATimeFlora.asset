@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: HalfAtATimeFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 389cdf3c38ddd32a2a2016eb73b4fe4d, type: 2}
+  - {fileID: 11400000, guid: aca97a69e0a18bf83b3594ecf047ed4e, type: 2}
+  - {fileID: 11400000, guid: c46de1b53f963a159c212a6528a8f6f3, type: 2}
+  - {fileID: 11400000, guid: f8be85893a80f26c14572a7b723fd6ff, type: 2}

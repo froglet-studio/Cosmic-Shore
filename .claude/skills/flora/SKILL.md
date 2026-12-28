@@ -1140,6 +1140,11 @@ Each of these was wrong in the first picture and right after the change named.
 * **Coast lines in tiles of 4 units read at once**, even squeezed: a world map needs nothing else.
 * **Search by what a thing looks like before drawing.** The planets in a row were drawn a second time; `EightWorlds` says "worlds", not "planets".
 * **A contracted muscle is short as well as fat**, with a long cord at each end.
+* **Solid tiles for land and thin lines for sea make a globe**; a ball with a few raised tiles is only a ball (`globe` in nevermet_figures.py takes any longitude to face you).
+* **Solid for the lit half, ribs for the dark half** is day and night in one colour.
+* **Two pieces that touch need a dark seam**: draw each at 0.86 of its size, or the fitted one melts into its holder.
+* **A rabbit is two ears apart.** Joined in one point they made a hen of it.
+* **A row on a shelf, each shelf shorter than the one below**, is a pyramid of the living: both judges, sure 5.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
