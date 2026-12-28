@@ -17,7 +17,7 @@ SEED = 2047
 NAME = "It Was Only Going to Be for the One Night"
 DESCRIPTION = "A ram sat at one end of the sofa with the core on its lap. They'd brought it in when it was a lamb. It was only for the night. It'd had a bottle, and a box by the fire, and it was this big. And it slept on his chest. And now it's fifteen stone and it knows where the biscuits are. They've put it out. They've put it out with thirty-one others and it stood at the gate and looked at the house. And it can do the door. So they've got a throw. And there's one end of the sofa it sits at, and her mother won't come."
 SUBJECT = "A hand-reared pet ram sheep with curled horns living indoors, sitting on a sofa"
-PARTS = {"nucleus": "Druse", "membrane": "Foam", "cytoplasm": ("Clover", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Druse", "membrane": "Sheisnotdoingit", "cytoplasm": ("Clover", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living ram who was brought up on a bottle",
     "today": "whoever sits at the other end",

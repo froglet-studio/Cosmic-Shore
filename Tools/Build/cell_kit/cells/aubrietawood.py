@@ -263,7 +263,7 @@ SHOTS = {
     "above": {"pos": P(200, 880, 600).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(480, -420, 900).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Canyouseetheboard", "membrane": "Constellation", "cytoplasm": ("Feather", "even"), "sky": "Trench"}
+PARTS = {"nucleus": "Canyouseetheboard", "membrane": "Ohhesover", "cytoplasm": ("Feather", "even"), "sky": "Trench"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.45},
     {"species": "Willow", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.6},

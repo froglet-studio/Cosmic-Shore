@@ -250,7 +250,7 @@ SHOTS = {
     "otto": eye([150, -250, -1850], [0, -490, -600], 44),
     "asleep": eye([700, 1100, -1300], [0, -250, 0], 60),
 }
-PARTS = {"nucleus": "Lightship", "membrane": "Neurons", "cytoplasm": ("Drop", "streams"), "sky": "Pantry"}
+PARTS = {"nucleus": "Lightship", "membrane": "Pleasedonottouchhim", "cytoplasm": ("Drop", "streams"), "sky": "Pantry"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

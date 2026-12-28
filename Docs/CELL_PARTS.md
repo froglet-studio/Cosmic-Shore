@@ -1258,6 +1258,16 @@ wheels in mesh stay in mesh. Every part turns about the centre and stays inside 
 | Itlikesthetune | a fireman playing to his hose, and the hose coming up out of its basket | still | snakes, coils, fire, water |
 | Toughone | a soldier with a nut that will not, and the squirrels on the lever | still | nuts, seeds, squirrels, teeth |
 | Missedabit | a whale stood on his tail, having his windows done | still | whales, towers, windows, tides |
+| Bothlacesatonce | a pair of boots, and the mice who are tying them to each other | still | boots, mice, knots, mornings |
+| Onelongone | a dog with one end of the sausages, and the butcher with the other | still | dogs, strings, loops, shops |
+| Pleasedonottouchhim | an electric eel up a pole, and the houses he is lighting | still | eels, sparks, lamps, wires |
+| Onlyasfarasthewall | a hen in a catapult, with her goggles on | still | birds, launches, targets, nerve |
+| Shewillneverguess | a giraffe, wrapped up as a present | still | presents, string, long necks, secrets |
+| Ohhesover | an elephant at the pole vault, on his way over | still | elephants, sport, height, bars |
+| Sheisnotdoingit | a cow sat on the moon with her arms folded, who is not going to jump it | still | moons, cows, nursery rhymes, nights |
+| Donotlookdown | a hippopotamus on the tightrope, and four people with a sheet | still | ropes, circuses, balance, height |
+| Thatisnotthebell | a monkey on a bough, and those who are ringing his tail | still | monkeys, tails, rain, doors |
+| Maybetheshallowend | a penguin on the high board, and the pool frozen over | still | ice, penguins, diving, winter |
 | Observatory | an observatory with its dome open and its wall off | still | stars, planets, lenses |
 | Museum | a museum after closing, when the mummy goes for a walk | still | bones, whales, armour, old things |
 | Reefwall | the wall of a reef, with somebody in every hole | still | reefs, eels, octopuses, urchins |

@@ -17,7 +17,7 @@ SEED = 2070
 NAME = "It Has Had to Be Told Twice Not to Blow"
 DESCRIPTION = "A walrus with a birthday cake, and the core's the cake. It's thirty. The cake's fish. It's herring and it's ice, and there's shrimps round the edge where you'd have the cream, and there's a carrot because the carrot was orange. They'd been up since six. And it's come out and it's stopped. And it's put both its flippers up to its face like somebody on the television. It's only what it does. It does it for a bucket. But she's gone, she's had to turn round, and she's meant to be doing the camera. And it's looked at the cake. And it's looked at everybody. And it's had the three off the front."
 SUBJECT = "A walrus given a birthday cake of fish and ice at an aquarium, holding its flippers to its face."
-PARTS = {"nucleus": "Suds", "membrane": "Roots", "cytoplasm": ("Star", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Suds", "membrane": "Shewillneverguess", "cytoplasm": ("Star", "even"), "sky": "Lanterns"}
 ORIGIN = {
     "maker": "a living walrus, thirty on Tuesday",
     "today": "a keeper who's got something in her eye",

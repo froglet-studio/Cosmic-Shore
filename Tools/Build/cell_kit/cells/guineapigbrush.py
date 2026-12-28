@@ -17,7 +17,7 @@ SEED = 2022
 NAME = "They Put a Biscuit Down to See Which End Moves"
 DESCRIPTION = "A guinea pig with very long hair being brushed for a show, and the core's the bit where its face is. Probably. It's a Peruvian. It's a foot and a half of hair with a guinea pig in it. She does it every night with a baby's brush, and it's got its own curlers, they're made out of kitchen paper. And there's a man coming with a rosette. And he's got to look at its face. And they've all had a look, and he's lifted a bit up, and it isn't that end. So he's said sorry. And he's gone round the other side, and it isn't that one either."
 SUBJECT = "A long-haired Peruvian guinea pig being brushed for a show."
-PARTS = {"nucleus": "Splash", "membrane": "Geese", "cytoplasm": ("Grain", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Splash", "membrane": "Shewillneverguess", "cytoplasm": ("Grain", "even"), "sky": "Hush"}
 ORIGIN = {
     "maker": "a living guinea pig with a lot of hair",
     "today": "a lady with a baby's brush",
