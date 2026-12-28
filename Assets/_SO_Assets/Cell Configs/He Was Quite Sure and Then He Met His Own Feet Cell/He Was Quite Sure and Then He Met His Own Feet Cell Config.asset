@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Quite Sure and Then He Met His Own Feet Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Quite Sure and Then He Met His Own Feet
+  Description: There was a forest and it was flat, and it was ever so big. And they said to a man, go in there and walk in a straight line. And he said, that is easy. And there were clouds, and he could not see the sun. And he walked and he walked, and he did not turn at all, he was very careful about it. And there was a thing on his back and it was drawing where he went. And he went over a log. And he had his sandwich. And he thought, I must be nearly at the other side. And then there was some mud, and there was a foot in it. And it was his foot. And he put his foot in it and it fitted. And everybody did it. There were six of them, and there was a lady in the desert at night, and when the moon went in she turned right round and she came back. And they put a bag on some people's heads and told them to go across a field. And they went round and round like a bath. And they thought that they were going straight. And it is not because you have got one leg longer. They measured the legs. And nobody knows why.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b8a56a20bbf3a3d09c2cff8de48f5495, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f93b151dfd885cf6ec388603ef78469f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 30aa17f7e79edc7165b8474cc87f5c08, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 11700
+    FrenzyExit: 11100
+    RestlessEnterVolume: 35368200
+    RestlessExitVolume: 35365000
+    FrenzyEnterVolume: 35414600
+    FrenzyExitVolume: 35405000

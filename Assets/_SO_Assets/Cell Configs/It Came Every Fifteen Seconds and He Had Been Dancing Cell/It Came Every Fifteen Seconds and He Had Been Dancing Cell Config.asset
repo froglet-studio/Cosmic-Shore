@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Came Every Fifteen Seconds and He Had Been Dancing Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Came Every Fifteen Seconds and He Had Been Dancing
+  Description: There was a pigeon in a box. And there was a little door, and there was a clock behind it, and every fifteen seconds it went, clunk, and there was a pea. And it did not matter what you did. You could stand on your head. And they went to have their tea and they left him in there. And they came back. And he was going round, to the left, three times, and then he looked at the door. And clunk. And he said, there you are. And in the next box he was hitting the air with his head like there was a ball. And clunk. And in the next one he was swinging, like a pendulum, and he was being very careful about it. And one was sweeping the floor and there was nothing on the floor. And they had all worked it out. And they were all sure. And the first one had been turning round when the door went, one time, just by luck, and so he did it again. And the man laughed. And he got his hat, and he touched the door frame, twice, because he always did. And he did not walk under the ladder. And he had got his lucky pen. And there was a football match, and he had to sit on that chair, and nobody else could have the blue cup. And they won. And he said, there you are. And at the end they turned off the clock. And there was no more peas. And he went round, and he went round ten thousand times. Because perhaps he had not done it right.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7a66941e1c49b2638c5ff714e81c5f3c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99f77f1b25fb7727ec00dea93cebeb48, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9eecac9a799134af8f2ee531f776268a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bfcd4bfbb240f9f6e1864d962951ee6a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 56924200
+    RestlessExitVolume: 56921000
+    FrenzyEnterVolume: 56970600
+    FrenzyExitVolume: 56961000

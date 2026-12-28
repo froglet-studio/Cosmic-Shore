@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Get a Drink of Sugar if It Goes in the Hole Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Get a Drink of Sugar if It Goes in the Hole
+  Description: A bee is as big as a bean, and her brain is as big as a seed. And they gave her a ball. And it was a little yellow one. And there was a hole in the middle, and if the ball goes in the hole then you get a drink of sugar. And she did not know. And so somebody had made a pretend bee, on a stick, and the pretend bee pushed it, and she watched. And she put her head on one side. And then she got hold of it. And she goes backwards, she does it with her bottom first, and she pulls it with her front legs. And it went the wrong way. And it went round the edge. And it went in. And there was another bee and she had been looking over the wall. And when it was her turn there were three balls, and the bee before had gone and got the one that was far away. And she looked, and she thought, well, that is silly, and she got the near one. And nobody had told her that. And then they let them have some balls for nothing, there was no sugar, there was not anything. And they played with them. And they just liked it. And the young ones did it the most. And there was one who did it a hundred and seventeen times. And there is a man with a stop watch, and he has forgotten to press it. And there is a crowd, and they have all got stripes on. And the queen has come out to see what the noise is.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b24c9921a76b95103738ad29d50c9033, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4765e99e9bac865f626c197a5f4b38ee, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: daaced375a52431c5f40f3b5bbb0e144, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 13000
+    FrenzyExit: 12400
+    RestlessEnterVolume: 40008200
+    RestlessExitVolume: 40005000
+    FrenzyEnterVolume: 40055600
+    FrenzyExitVolume: 40046000

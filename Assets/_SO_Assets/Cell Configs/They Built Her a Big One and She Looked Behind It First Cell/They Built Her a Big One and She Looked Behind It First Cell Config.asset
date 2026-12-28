@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Built Her a Big One and She Looked Behind It First Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Built Her a Big One and She Looked Behind It First
+  Description: If you show a cat a mirror then it is another cat. And if you show a fish a mirror then it is a fight. And there was an elephant, and they thought, well, let us see. And they had to make it very strong, and it was as big as a garage door. And they put it in the yard, and they went and stood round the corner. And she came. And she stopped. And she put her trunk over the top, to see who was behind it. And there was nobody behind it. And she got down on her knees and she looked underneath. And then she went very quiet. And she put her head out at the side, and then she put it back. And then she did it again, quickly. And she opened her mouth, and she had never seen in there, and she put her trunk in and she had a really good look. And so then they painted a white cross on her head, over one eye, and you can not see it if it is you. And they painted one on the other side too, and it was pretend, there was no colour in it. And she had a walk about. And she went past the mirror. And she stopped with one foot up. And she came back. And she touched the glass. And then she touched her own head. And she touched it, and she touched it, forty seven times. And her keeper had something in his eye. And everybody else was looking at the elephant. And she was looking at Happy.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c4d55b8d15dccb6d9040bbe9c75a58f1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1b9588c68bb36834dbe8c9b1f8a24c66, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: db90cec04e6ba862799c6e6a2f1cb678, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 8400
+    FrenzyExit: 7800
+    RestlessEnterVolume: 39014200
+    RestlessExitVolume: 39011000
+    FrenzyEnterVolume: 39060600
+    FrenzyExitVolume: 39051000

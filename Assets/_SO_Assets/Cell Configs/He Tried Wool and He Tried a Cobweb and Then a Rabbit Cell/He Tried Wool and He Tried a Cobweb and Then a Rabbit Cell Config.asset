@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Tried Wool and He Tried a Cobweb and Then a Rabbit Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Tried Wool and He Tried a Cobweb and Then a Rabbit
+  Description: There was a man in Japan and he wanted to know about snow. And it was all right in the winter. And in the summer there is none. And so he thought, I shall make one. And nobody had ever made one, not on purpose. And there was a room and it was as cold as the very top of the sky, and he had got a coat with a hood, and he had got two pairs of trousers. And there was a glass pipe, and there was warm water at the bottom, and it went up like breath. And it has to have something to sit on. And so he hung up a bit of cotton, and it went all furry like a caterpillar. And he hung up some silk. And he hung up a bit of a spider's web. And they all went to frost. And his hands were blue. And there was his coat. And it was rabbit. And he pulled out one hair. And he looked at it, and there are tiny little bumps on it, a long way apart. And he hung it up. And he went out and he had some soup. And he came back. And there was one. And it had got six arms and it was turning round, very slowly, and there was nobody else in the whole world. And he did not breathe. And then he drew it. And he did it for years, and he found out how you get the stars and how you get the needles and how you get the plates. And he said, a snowflake is a letter, and it is from the sky. And the rabbit never got one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4f29d7a73c1b73266038fb4ec6c42743, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 03177adfa2709ef8194cd856ee48a390, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 86d5f6f73c2eb24bef3cae03961f400d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 34050200
+    RestlessExitVolume: 34047000
+    FrenzyEnterVolume: 34096600
+    FrenzyExitVolume: 34087000

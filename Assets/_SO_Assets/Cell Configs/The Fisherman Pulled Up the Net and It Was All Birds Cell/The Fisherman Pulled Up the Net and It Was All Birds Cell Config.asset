@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Fisherman Pulled Up the Net and It Was All Birds Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Fisherman Pulled Up the Net and It Was All Birds
+  Description: In the summer there are swallows. And then one day there are not. And nobody saw them go. And there was a very important man, and he was a bishop, and he had a map with monsters on, and he said, I know where they are. And he said that they go down to the pond, and they all sit on one reed, and it bends. And they hold on to each other, beak to beak and foot to foot, in a big ball. And they sing a bit. And then they go down, plop, into the mud, and they go to sleep till it is spring. And there was a picture of it, and there were two men with a net, and it was full of birds. And everybody believed it. And somebody else said that they turn into mice. And somebody said that they go to the moon, and it takes them two months, and they sleep on the way. And there was a boy and he was looking at the pond with a jam jar. And he waited until it was dark. And he put his ear on the ice. And there was a man on a ship and he was off Africa, and it was hot, and he looked up, and there was a swallow on the rope. And it had a bit of blue on its back, and it was from England, and it was ever so tired. And he gave it some biscuit. And he wrote home about it, but it took a year. And in the spring the boy went down to the pond and he had brought them some towels.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3118f8282d8ccaea87a3c648bec92b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d0da0a20c84469b8898c514f728fb76d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0ab1e223711ed89cfd90c00119748bad, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 40228200
+    RestlessExitVolume: 40225000
+    FrenzyEnterVolume: 40274600
+    FrenzyExitVolume: 40265000
