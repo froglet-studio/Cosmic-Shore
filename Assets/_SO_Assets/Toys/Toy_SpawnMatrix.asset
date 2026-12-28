@@ -26573,6 +26573,90 @@ MonoBehaviour:
     - shelf: TheLodgerFlora
       config: TheLodger Flora Time
       id: 980d06628328aa0df4779b02b0b06975
+  - Name: CaseThenWing
+    configs:
+    - shelf: CaseThenWingFlora
+      config: CaseThenWing Flora Charge
+      id: ef26227f9135e9403c0e8fb5e342b2b0
+    - shelf: CaseThenWingFlora
+      config: CaseThenWing Flora Mass
+      id: 51a5ab6e115c882fa510c602565b576a
+    - shelf: CaseThenWingFlora
+      config: CaseThenWing Flora Space
+      id: 91e566a5ce44796beeb70f8cf019a335
+    - shelf: CaseThenWingFlora
+      config: CaseThenWing Flora Time
+      id: c3d6a275aa460687ee4c8399f0569aab
+  - Name: BuildsAllAfternoon
+    configs:
+    - shelf: BuildsAllAfternoonFlora
+      config: BuildsAllAfternoon Flora Charge
+      id: 02a3a6c3a084bf1ad049cf90f721a4a7
+    - shelf: BuildsAllAfternoonFlora
+      config: BuildsAllAfternoon Flora Mass
+      id: f56fba74e2334f8b5b262717ac85f969
+    - shelf: BuildsAllAfternoonFlora
+      config: BuildsAllAfternoon Flora Space
+      id: 93cc6e85774f125bf7529d60386eaf08
+    - shelf: BuildsAllAfternoonFlora
+      config: BuildsAllAfternoon Flora Time
+      id: 62868b1f6d03959ab266fb48c19e1dfc
+  - Name: PullsItselfIn
+    configs:
+    - shelf: PullsItselfInFlora
+      config: PullsItselfIn Flora Charge
+      id: 37ffb69e4fd506b274f2d7215e531cd1
+    - shelf: PullsItselfInFlora
+      config: PullsItselfIn Flora Mass
+      id: 0ffef8f0a7ab74fa3798b10d7446353f
+    - shelf: PullsItselfInFlora
+      config: PullsItselfIn Flora Space
+      id: 18317f0d1b3719b799de076d147cf1a8
+    - shelf: PullsItselfInFlora
+      config: PullsItselfIn Flora Time
+      id: 5c3d26b364fd817441b002786179edc6
+  - Name: RidesTheWind
+    configs:
+    - shelf: RidesTheWindFlora
+      config: RidesTheWind Flora Charge
+      id: 8fb5107b9b3d90912545851aaaf7b468
+    - shelf: RidesTheWindFlora
+      config: RidesTheWind Flora Mass
+      id: 53929973978aa2d4996dc49d524fea16
+    - shelf: RidesTheWindFlora
+      config: RidesTheWind Flora Space
+      id: a9811651bf6ed6dff75cd5be73eb3b77
+    - shelf: RidesTheWindFlora
+      config: RidesTheWind Flora Time
+      id: 840efe411975b43f2c917fa52b1a1ffa
+  - Name: TwoTreesInOne
+    configs:
+    - shelf: TwoTreesInOneFlora
+      config: TwoTreesInOne Flora Charge
+      id: fff19ed1eadce1a12adb1258c1100475
+    - shelf: TwoTreesInOneFlora
+      config: TwoTreesInOne Flora Mass
+      id: 5380c8d1c8098ec3a7c30a342fd64cbb
+    - shelf: TwoTreesInOneFlora
+      config: TwoTreesInOne Flora Space
+      id: 910ac4d9d928f246bf0b04bcea29ac04
+    - shelf: TwoTreesInOneFlora
+      config: TwoTreesInOne Flora Time
+      id: 44fb400b2f19d0474447a0abe60b53b8
+  - Name: NotWorthEating
+    configs:
+    - shelf: NotWorthEatingFlora
+      config: NotWorthEating Flora Charge
+      id: 2a66e566427b3ee71d6f17d2726838a2
+    - shelf: NotWorthEatingFlora
+      config: NotWorthEating Flora Mass
+      id: c9e3fb2371eefa0978c3ede37bd2ff9b
+    - shelf: NotWorthEatingFlora
+      config: NotWorthEating Flora Space
+      id: b7a000e94ec804b9fa19c42e904e1298
+    - shelf: NotWorthEatingFlora
+      config: NotWorthEating Flora Time
+      id: a5964ebcecdf3fbc9550b920604feb2c
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -30428,6 +30512,18 @@ MonoBehaviour:
     Description: "Water came in and asked to stay the night. Each element is its own plant."
   - Species: TheLodger
     Description: "It only ever asked for a little room at the top. Each element is its own plant."
+  - Species: CaseThenWing
+    Description: "Nobody would guess how much of it is folded. Each element is its own plant."
+  - Species: BuildsAllAfternoon
+    Description: "At noon it was a sheep. Each element is its own plant."
+  - Species: PullsItselfIn
+    Description: "Touch it, and there was never a flower here. Each element is its own plant."
+  - Species: RidesTheWind
+    Description: "It has no wings and has crossed an ocean. Each element is its own plant."
+  - Species: TwoTreesInOne
+    Description: "The roots of one and the fruit of the other. Each element is its own plant."
+  - Species: NotWorthEating
+    Description: "The best actor in the wood gives one show. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

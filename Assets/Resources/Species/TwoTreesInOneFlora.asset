@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: TwoTreesInOneFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 44fb400b2f19d0474447a0abe60b53b8, type: 2}
+  - {fileID: 11400000, guid: 5380c8d1c8098ec3a7c30a342fd64cbb, type: 2}
+  - {fileID: 11400000, guid: 910ac4d9d928f246bf0b04bcea29ac04, type: 2}
+  - {fileID: 11400000, guid: fff19ed1eadce1a12adb1258c1100475, type: 2}

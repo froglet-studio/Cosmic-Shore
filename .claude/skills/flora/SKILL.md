@@ -1116,6 +1116,10 @@ Each of these was wrong in the first picture and right after the change named.
 * **Search the index before drawing, not beside it**: an inchworm and a jellyfish were drawn a second time in the same minute the search ran.
 * **One sign over a picture tells what it is about.** Rain over the first rock and a snowflake over the second made both judges say 'frost' although ice and rock are one colour.
 * **Slow things work as well as quick ones** in three pictures: a pearl, a split rock and a strangler fig were all named with their whole story.
+* **Two parts that hide each other want a turn away from each other.** The ladybird was a jumble until its cases swung outwards, not across; check the sign of a turn on the side `s = 1` first.
+* **A small fish says 'under water' at once.** Without it an anemone is a palm tree.
+* **A story needs its second character.** An opossum on its back is a mound; with the fox walking off, both judges said 'playing dead', sure 5.
+* **A map from above fails in one colour**: a river delta was a wall of tiles with gaps. Draw what stands up.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
