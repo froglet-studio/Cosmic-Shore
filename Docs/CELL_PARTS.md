@@ -447,6 +447,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Yourmove | an old lady playing chess with Death, and winning | games, winter, bones, waiting |
 | Tyreswing | an orangutan in a tyre on a rope, waving | branches, fruit, monkeys, fairs |
 | Pancakeday | a cook with two pancakes in the air and nineteen on the plate | kitchens, stacks, round flat things |
+| Castanets | a dancer with castanets and a skirt in five flounces | dances, frills, petals, heels |
+| Midnightcoach | a pumpkin for a coach, a lizard to drive it, and a clock that is not helping | pumpkins, wheels, clocks, mice |
+| Worldturtle | a turtle with four elephants on its back and the world on theirs | turtles, stars, islands, anything that carries |
+| Pelicanpost | a pelican on a post with a cap, a bag and a beak full of letters | seabirds, harbours, letters |
+| Shortarms | a tyrant trying to get into a jumper | fossils, claws, ferns, eggs |
+| Allthewayround | a dog so long that it has met its own tail | dogs, rings, long things, tails |
+| Pizzatoss | a cook throwing a very big pizza, and the oven | kitchens, round flat things, spinning |
+| Finishedwithpeas | a baby in a high chair, with a spoon up and the bowl over | pods, bowls, nurseries, small round things |
+| Donotlook | a head with snakes for hair, and those who looked | eyes, snakes, statues, mirrors |
+| Savings | a dragon curled up on its gold with one eye open | gold, caves, crowns, treasure |
+| Twoonasaw | a woodcutter and a bear on either end of a saw, and an owl who lives in the log | logs, forests, rings, bark |
+| Inthewet | somebody singing on a lamp post with the umbrella held out | rain, streets, umbrellas, lamps |
 | Cranes | a building site with lorries going round it | building, machines |
 | Derby | a horse race, riders up | horses, racing |
 | Velodrome | cyclists on a banked track | bicycles, laps |

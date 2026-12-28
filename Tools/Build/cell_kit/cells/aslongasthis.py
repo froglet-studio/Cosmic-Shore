@@ -176,7 +176,7 @@ SHOTS = {
     "ruler": eye([-420, -640, -960], [120, -840, -540], 92),
     "side": eye([1130, 260, -160], [0, 0, 0], 112),
 }
-PARTS = {"nucleus": "Mummycase", "membrane": "Bunting", "cytoplasm": ("Star", "even"), "sky": "Mostofithere"}
+PARTS = {"nucleus": "Worldturtle", "membrane": "Bunting", "cytoplasm": ("Star", "even"), "sky": "Mostofithere"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

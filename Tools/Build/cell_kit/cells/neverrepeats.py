@@ -179,7 +179,7 @@ SHOTS = {
     "card": eye([-60, -300, -520], [20, 700, 60], 106),
     "above": eye([160, 1010, -300], [0, -300, 260], 108),
 }
-PARTS = {"nucleus": "Hummingtop", "membrane": "Suits", "cytoplasm": ("Confetti", "clumps"), "sky": "Tiles"}
+PARTS = {"nucleus": "Savings", "membrane": "Suits", "cytoplasm": ("Confetti", "clumps"), "sky": "Tiles"}
 FLORA = [
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

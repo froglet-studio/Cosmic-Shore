@@ -17,7 +17,7 @@ SEED = 1316
 NAME = "He Was a Hundred and Thirty at the Time"
 DESCRIPTION = "There was a wave, the big one, and it left a baby hippo on a reef by itself. It took all day to get it off, with a net for sharks. They put it in a park, and it got out of the lorry and looked round for something large and round and grey, and there was one, so it went and hid behind him. He was a tortoise. He was a hundred and thirty. He hissed at it and walked away, and it walked after him, and by the end of the week he had given up. They ate together, and slept in a heap. He never said that he liked it. He did stop walking away."
 SUBJECT = "Owen and Mzee, a baby hippopotamus orphaned by the 2004 tsunami who adopted a giant Aldabra tortoise in Kenya."
-PARTS = {"nucleus": "Armour", "membrane": "Hurdles", "cytoplasm": ("Firstswim", "even"), "sky": "Clockface"}
+PARTS = {"nucleus": "Worldturtle", "membrane": "Hurdles", "cytoplasm": ("Firstswim", "even"), "sky": "Clockface"}
 ORIGIN = {
     "maker": "a living tortoise that is older than everybody",
     "today": "a creature that will follow the nearest thing its own shape",

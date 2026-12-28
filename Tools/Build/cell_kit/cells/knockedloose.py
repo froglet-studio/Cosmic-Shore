@@ -195,7 +195,7 @@ SHOTS = {
     "kettle": eye([60, 160, -960], [600, 60, -500], 104),
     "above": eye([-640, 250, -600], [120, -470, 120], 108),
 }
-PARTS = {"nucleus": "Highstriker", "membrane": "Hourglasses", "cytoplasm": ("Lastpiece", "streams"), "sky": "Controlroom"}
+PARTS = {"nucleus": "Finishedwithpeas", "membrane": "Hourglasses", "cytoplasm": ("Lastpiece", "streams"), "sky": "Controlroom"}
 FLORA = [
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

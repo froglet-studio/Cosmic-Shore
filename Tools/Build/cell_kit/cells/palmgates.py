@@ -125,7 +125,7 @@ SHOTS = {
     "crown": {"pos": (D0 * 1120 - G0 * 120).tolist(), "target": (D0 * 700 + S0 * 100).tolist(), "fov": 88},
     "road": {"pos": (road(-0.35) * 720).tolist(), "target": (road(0.55) * 640).tolist(), "fov": 90},
 }
-PARTS = {"nucleus": "Pirate", "membrane": "Sandcastles", "cytoplasm": ("Tropical", "fountain"), "sky": "Nothingtoday"}
+PARTS = {"nucleus": "Savings", "membrane": "Sandcastles", "cytoplasm": ("Tropical", "fountain"), "sky": "Nothingtoday"}
 FLORA = [
     {"species": "Heliconia", "element": "Charge", "count": 20, "cap": 28, "sites": W.BED, "scale": 1.1},
     {"species": "BirdOfParadise", "element": "Time", "count": 16, "cap": 24, "sites": W.BED, "scale": 1.0},

@@ -246,7 +246,7 @@ SHOTS = {
     "camels": eye([-1020, -120, -780], [-240, -160, -100], 92),
     "gold": eye([260, -420, -1290], [0, -560, -200], 90),
 }
-PARTS = {"nucleus": "Piggybank", "membrane": "Herds", "cytoplasm": ("Coin", "even"), "sky": "Sundown"}
+PARTS = {"nucleus": "Savings", "membrane": "Herds", "cytoplasm": ("Coin", "even"), "sky": "Sundown"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

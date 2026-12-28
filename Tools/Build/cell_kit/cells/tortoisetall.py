@@ -17,7 +17,7 @@ SEED = 1423
 NAME = "The Tall One Wins and That Is All"
 DESCRIPTION = "Neither of them can bite the other, there's nothing to get hold of. So they've agreed to do it this way. They walk up to each other, which takes until about eleven, and then they put their necks up. That's it. They open their mouths as well, but that's for show. Whoever's higher gets the cactus. The low one looks at it for a while and then pulls his head in and goes to find a different cactus. Nobody's ever been hurt. They come from two islands, and the one from the dry island's got a shell that's cut up at the front like a saddle, so he can get his neck right back, and between you and me it isn't fair. They're both about a hundred and ten. They did this last year. The same one won."
 SUBJECT = "Two giant tortoises (Galapagos) settling dominance by stretching their necks up."
-PARTS = {"nucleus": "Longneck", "membrane": "Kaijuday", "cytoplasm": ("Drought", "even"), "sky": "Volcanoes"}
+PARTS = {"nucleus": "Worldturtle", "membrane": "Kaijuday", "cytoplasm": ("Drought", "even"), "sky": "Volcanoes"}
 ORIGIN = {
     "maker": "living tortoises, the enormous kind, and a cactus worth having",
     "today": "a way of settling things that hurts nobody",

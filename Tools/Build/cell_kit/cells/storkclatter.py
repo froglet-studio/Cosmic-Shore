@@ -17,7 +17,7 @@ SEED = 1448
 NAME = "They Do This Every Time He Comes In"
 DESCRIPTION = "They haven't got a voice. There's a bit missing where it goes. So when he gets home, even if he's only been out for a stick, they both put their heads back until they're lying along their own backs, upside down, and bang their bills together like somebody running a ruler along the railings. You can hear it in the next village. It might go on for a minute. It's the same nest as last year and it weighs as much as a cow. He gets here first, in March, all the way from Africa, and tidies, and he waits. She wasn't with him. They don't spend the winter together, they've never discussed it. Then one morning there's a speck, and he stands up and puts his head back."
 SUBJECT = "Two white storks bill-clattering in greeting on a chimney nest."
-PARTS = {"nucleus": "Circuscannon", "membrane": "Firebird", "cytoplasm": ("Ringing", "even"), "sky": "Steeples"}
+PARTS = {"nucleus": "Pelicanpost", "membrane": "Firebird", "cytoplasm": ("Ringing", "even"), "sky": "Steeples"}
 ORIGIN = {
     "maker": "living storks, and a roof for them to be noisy on",
     "today": "a hello from somebody with no voice",

@@ -17,7 +17,7 @@ SEED = 1307
 NAME = "So That Is Where They Go"
 DESCRIPTION = "Every autumn the storks went, and nobody knew where. Some said to the bottom of the pond. Somebody had written a book which said the moon. Then in the spring of 1822 one came home to its chimney with a spear through its neck, as long as it was, and it did not seem to mind. It was not a spear from round here. They had to ask all over before they found somebody who knew the wood, and it was from the middle of Africa. So that is where they go."
 SUBJECT = "The Pfeilstorch, arrow stork, a white stork shot with an African spear that proved bird migration, Klutz, Germany, 1822."
-PARTS = {"nucleus": "Birdcage", "membrane": "Flamingos", "cytoplasm": ("Volley", "streams"), "sky": "Fromtheroof"}
+PARTS = {"nucleus": "Pelicanpost", "membrane": "Flamingos", "cytoplasm": ("Volley", "streams"), "sky": "Fromtheroof"}
 ORIGIN = {
     "maker": "living storks that come back to a chimney",
     "today": "a creature that goes away for half a round and comes back with something from there",
