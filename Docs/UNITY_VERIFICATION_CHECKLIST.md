@@ -46041,3 +46041,40 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **He Said If There Are More Then They Have Got Visitors**: do they read as birds, and is there room to fly among them?
 31. **He Did It in the Bath with His Boots On**: can you see that he is running in the bath, and does he look as if he stands on the shirts?
 32. **There Was a Queue to See It and It Bit the Man in Front**: does it read as a zebra from the first view?
+
+## 🔴 Thirty-two more small worlds: a horse market to an egg on its end (2026-12-28, `claude/small-worlds-64`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **It Was for Reasons of Health and It Had a Stamp on It**: do the horses read as horses, going round?
+2. **It Had to Be Made a Lord Before It Could Come In**: does it read as an elephant from the first view?
+3. **She Knew That It Was a Pint and a Half on Thursdays**: can you find the horse and the bottles on the steps?
+4. **He Had Been Looking at the Back of His Own Eye**: does the core sit in a planet with lines on it?
+5. **He Never Said Anything About the Gap**: can you see the gap at the top of the pillars?
+6. **He Said It Would Be Very Nice Without the Village**: does it read as a village under water?
+7. **Everybody Clapped and He Could Not Get the Hat Off**: does it read as a diver in a big helmet?
+8. **They Said That It Was Not in the Rules and They Were Right**: do the posts and the running boy read at once?
+9. **It Went Out for a Walk and It Did Not Want Anything**: can you follow one line all the way round?
+10. **She Said It Was Very Nice but It Wanted Some Deer**: are they donkeys, with antlers?
+11. **She Told Him That They Had Gone to See Her Mother**: does it read as a car with three wheels?
+12. **There Was One Where She Was Not Touching Anything**: does the horse look as if it is in the air?
+13. **He Said Down a Bit and Then He Said Up**: does it feel like the inside of a volcano?
+14. **He Said That an Englishman Can Put What He Likes on It**: does it read as a hat, and can you see the crowd?
+15. **It Went Off Bang and They Did Not Have One for Fifty Years**: does it read as a traffic light?
+16. **They Looked Behind Him for the Person and It Was Only Him**: can you see that he is playing a flute?
+17. **You Can Tell by What the Umbrella Is Doing**: does the wind grow stronger as you go round?
+18. **The King Had a Go and It Was a Little Bit Stuffy**: are you inside a boat, with the oars going out?
+19. **He Got Out and He Went in Up to His Knees**: does the great wing above read as an aeroplane?
+20. **There Were Forty Seven and They All Lit Them at Once**: do you see a chair with a man in it, and the kites?
+21. **He Wanted to Know Where the Rest of It Had Gone**: can you see that his chair hangs from the arm?
+22. **He Had to Do It With His Back to the King and It Was Rude**: does it read as an organ with a clock in the middle?
+23. **She Had Told Her Dad That She Would Be Back for Tea**: can you find the aeroplane and the map it follows?
+24. **He Liked the Bags and He Went Wherever They Went**: does he read as a dog, sitting on the bags?
+25. **They Put a Row of Books Down the Middle of the Table**: can you follow the cork over the books?
+26. **He Stopped for a Glass of Wine and He Asked Who Was Ahead**: does it read as a stadium with a runner coming in?
+27. **He Looked at the Back of It and He Thought of a Roof**: does the roof look like the back of the leaf?
+28. **He Went to the Pictures Afterwards Because It Was Cloudy**: can you find the dot that is not in the same place?
+29. **He Said That the Sun Shone Straight Down the Chimneys**: can you see the crooked chimneys on the island?
+30. **They Called It the Ark and It Was Only a House in Lambeth**: does the great bird read as a dodo?
+31. **She Had a Sip Between the Sets and Then She Flew**: does she look as if she is in the air?
+32. **He Would Not Tell Them How He Was Going to Do It**: does it read as a dome, open at the front, with an egg on the table?
