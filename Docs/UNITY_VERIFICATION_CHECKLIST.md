@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It's the One Off the Advert, And What Do We Say, It Is the Thought That Counts, I Meant to Do That, It Was a Very Bright Room, No, No, It Is Lovely (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It's the One Off the Advert, And What Do We Say, It Is the Thought That Counts, I Meant to Do That, It Was a Very Bright Room, No, No, It Is Lovely". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It's the One Off the Advert**: Along the bottom of it, and don't join in
+2. **And What Do We Say**: Down the line, and hold your hand out
+3. **It Is the Thought That Counts**: Past the box, and don't say what's in it
+4. **I Meant to Do That**: Under its foot while it's up, and say nothing
+5. **It Was a Very Bright Room**: Across the front of it, and don't laugh
+6. **No, No, It Is Lovely**: Round the back, and say it's lovely
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Is Only Walking Fast, I've Got Two Left Valleys, It'll Be Under the Stairs, Do Not Lean on the Sky, I'm Through, Is This the Neck, Who Shall I Make It Out To (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Is Only Walking Fast, I've Got Two Left Valleys, It'll Be Under the Stairs, Do Not Lean on the Sky, I'm Through, Is This the Neck, Who Shall I Make It Out To". Never run in Unity. Toy Box, Cell Selector.

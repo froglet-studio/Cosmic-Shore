@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It's the One Off the Advert, And What Do We Say, It Is the Thought That Counts, I Meant to Do That, It Was a Very Bright Room, No, No, It Is Lovely** (2026-12-25), six cells:
+
+- **It's the One Off the Advert**: It's had it in its head since Tuesday. It goes round the top, and along by the church, and it only knows the one bit. The hills either side have got pillows on. It doesn't know it's doing it. If you say, it says doing what, and it stops, and then it goes hm.
+- **And What Do We Say**: It is Saturday and the night has got its purse out. The little stars have made a line along the ridge with their hands out, and there is a penny each. The big one says it has always been two. The smallest has spent it already.
+- **It Is the Thought That Counts**: The desert clubbed together. It came in a long flat box with a bow on, and the dust storm has opened it in front of everybody. It has gone very quiet and very still, and there is sand settling on a town that has not seen its own roofs for a year.
+- **I Meant to Do That**: It caught its foot on a river. It's done a little run after, to make it look like it was running. It's looked back at the river, like it's the river's fault. There's forty sheep, they've all seen, and one of them clapped.
+- **It Was a Very Bright Room**: It's had to show it, and everybody's had a look. It's got its eyes shut. You can't see its chin. It says it was a bright room. It was the only thing in the room.
+- **No, No, It Is Lovely**: It was a wood this morning. It's got the gown on, and there's a man holding a mirror up behind it, and it's nodding. It says it's lovely. There's one tree left, at the front. It's going to cry when it gets round the corner.
+
 **It Is Only Walking Fast, I've Got Two Left Valleys, It'll Be Under the Stairs, Do Not Lean on the Sky, I'm Through, Is This the Neck, Who Shall I Make It Out To** (2026-12-25), six cells:
 
 - **It Is Only Walking Fast**: It's got its arms straight down by its sides. It's going ever so quickly with stiff legs. It's got a verruca sock on. There's a lighthouse blowing a whistle at it and pointing at the sign, and the sign's got a picture of it on with a line through.
