@@ -6,6 +6,7 @@ import numpy as np
 
 import land
 import room
+import terrain
 import world as W
 
 KEY = "twosuns"
@@ -17,7 +18,7 @@ ORIGIN = {
     "today": "two suns, both called Dave",
     "needs": "one of them to go home",
 }
-G0 = 456.0
+G0 = 440.0
 H = W.frame([0.24, 0.92, 0.32], [0.92, 0.18, 0.36])
 X, Z, Y = H[:, 0], H[:, 1], H[:, 2]
 A, B, C = W.TEAMS
@@ -195,18 +196,6 @@ def home(w, d, f, hue, tile, k, floors=1, glass=A):
         w.plate(c + (f * g * 23 + d * (high + 15)) * k, W.unit(d + f * g * 0.7), s, (56 * k, 9 * k, 100 * k), tile)
 
 
-def spread(w, n, clear, put):
-    # the rest of the world, evenly, keeping out of the way
-    k = 0
-    for v in W.fibonacci(n):
-        d = W.unit(X * v[0] + Y * v[1] + Z * v[2])
-        x, z = math.atan2(d @ F, d @ UP) * R, math.asin(max(-1.0, min(1.0, d @ S))) * R
-        if clear(d, x, z):
-            continue
-        k += 1
-        put(k, d, x, z)
-
-
 def flat(d):
     return math.atan2(d @ F, d @ UP) * R, math.asin(max(-1.0, min(1.0, d @ S))) * R
 
@@ -365,8 +354,11 @@ def look_out(w, c, u, f, r, k, hue, brow=0.35, glance=(0.0, 0.0)):
         w.plate(c + g * (r - 2) + u * 29 * k, g, W.unit(s * q + u * brow), (10 * k, 14, 37 * k), hue)
 
 
+GROUND = terrain.Ground("meadow", "balloon", "caravan", SEED, UP, (A, B, C))
+
+
 def rise(d):
-    return R + 12
+    return GROUND.rise(d)
 
 
 def rest(w):
@@ -484,26 +476,10 @@ def rest(w):
                 w.plate(d * (rise(d) + 104) + o1 * 40, W.unit(d + o1 * -0.4), o1, (26, 10, 42), A)
             orb(w, d * (rise(d) + 106), d, t, 18, ((C,),), "flower", 4, 15)
         else:
-            w.part = "hall"
-            hs(w, d * (rise(d) + 5), d, t, (B, W.BLUE)[m % 2], (A, C)[m // 2 % 2], 2, 1.05)
+            GROUND.home(w, d * (rise(d) + 5), d, t, m)
 
-    def clear(d1, x, z):
-        return True
-
-    def put(k, d1, x, z):
-        f1 = turned(d1, UP + S * 0.4 * (-1) ** k)
-        c1 = d1 * rise(d1)
-        d, f, c = d1, f1, c1
-        if k % 5 < 2:
-            hs(w, c1 + d1 * 2, d1, f1, (W.BLUE, B, A)[k // 2 % 3], (C, C, B)[k // 2 % 3], 1 + k // 2 % 2, 1.05, C)
-        else:
-            for h, r in ((0, 38), (1, 31), (2, 19)):
-                w.part = "tree"
-                hoop(w, c + d * (42 + 33 * h), d, f, r, 9 - h, 35, 11, ((A, A, W.BLUE), (B, B, W.BLUE))[k % 2], tilt=0.5, off=h % 2)
-            w.part = "tree"
-            w.plate(c + d * 14, f, d, (13, 13, 28), W.BLUE)
-    spread(w, 100, clear, put)
-    ground(w, rise, 48, lambda d1, i, h: ("land", (B, W.BLUE, A, W.BLUE)[(i + int(3 * math.sin(h * 0.5))) // 2 % 4], (i + h) % 2 == 0, 0), S)
+    GROUND.scatter(w, clear_of)
+    ground(w, rise, 48, GROUND.paint, S)
 
 
 def core(w):
@@ -551,10 +527,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Peel", "membrane": "Butterflies", "cytoplasm": ("Meadow", "even"), "sky": "Colony"}
 FLORA = [
-    {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
-    {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
-    {"species": "SeaHolly", "element": "Mass", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.26},
+    {"species": "Cotton", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.46},
+    {"species": "Moonwort", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Pollen", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
+    {"species": "Aurora", "element": "Space", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.2},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
-    ("Silkmoth", "Charge", 4), ("Swallow", "Space", 4), ("Hare", "Time", 3), ("Beetle", "Mass", 3))]
+    ("Sloth", "Mass", 2), ("Flyingfish", "Charge", 5), ("SugarGlider", "Space", 3), ("Anglerfish", "Charge", 2), ("Lacewing", "Time", 4))]
 HIVES = []

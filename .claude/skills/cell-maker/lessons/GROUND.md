@@ -85,3 +85,4 @@ rich with it in one day. What worked:
   `insideatickle`, `pillowvalley` and `linounrolled` are the models.
 - **One plain great object against a dark sky is as strong as an inside.** `thinendofthewedge` (one spiral of courses), `eathishat` (a hat on a plate) and
   `roundthebend` (one road) read at once from every side. Leave the rest of the room dark.
+- **Never start a cell from the last one without changing its ground and its cast.** On 2026-12-28, 414 waiting cells stood on one ground, with one kind of tree, one kind of house and the same seven plants and animals, and 1,442 merged cells held those seven too. Each had its own subject and passed every check. Give a new cell a `terrain.Ground` (eighteen grounds, eighteen things, ten homes) that fits its story, run `casting.py --write <key>` for its plants and creatures, and look at the first picture of the last thirty cells side by side before making more.
