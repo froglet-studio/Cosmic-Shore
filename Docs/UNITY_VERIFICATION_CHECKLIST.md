@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 He Was Waving at His Wife, Are You Still On, It Will All Come Out at Once, And That Is the Hotel From the Back, He Did Ask When He Moved In, It Is Doing the Limit (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "He Was Waving at His Wife, Are You Still On, It Will All Come Out at Once, And That Is the Hotel From the Back, He Did Ask When He Moved In, It Is Doing the Limit". Never run in Unity. Toy Box, Cell Selector.
+
+1. **He Was Waving at His Wife**: Under its arm, and do not wave
+2. **Are You Still On**: Along the wire, it is engaged
+3. **It Will All Come Out at Once**: Under the neck of the bottle, and be quick
+4. **And That Is the Hotel From the Back**: Through the beam, everybody does, and say sorry
+5. **He Did Ask When He Moved In**: Under the cloud, over Norway, and up by the back step
+6. **It Is Doing the Limit**: All the way round the road, and don't try to overtake
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Somebody Ought to Say, Very Funny, It Is Only In for the Night, It Was the Bottom One, It Got There First, That Is the Third One This Week (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Somebody Ought to Say, Very Funny, It Is Only In for the Night, It Was the Bottom One, It Got There First, That Is the Third One This Week". Never run in Unity. Toy Box, Cell Selector.

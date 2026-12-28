@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**He Was Waving at His Wife, Are You Still On, It Will All Come Out at Once, And That Is the Hotel From the Back, He Did Ask When He Moved In, It Is Doing the Limit** (2026-12-25), six cells:
+
+- **He Was Waving at His Wife**: A wave has come in and a man on the beach has put his hand up. So it waved back. He was waving at his wife. It has turned round and it is pretending that it was only stretching.
+- **Are You Still On**: Two mountains have been on the telephone since the spring. It is about one of their knees. There is a man in the valley and it is the same line, and he only wants the vet. He has got a cow with him. He picks it up every ten minutes and they say, are you still on.
+- **It Will All Come Out at Once**: The sunset has nearly run out of red. It has got the bottle upside down and it is hitting the bottom. It has had a go with a knife. It is all going to come out at once, and it will be all over Wales.
+- **And That Is the Hotel From the Back**: A storm called round for five minutes and they have got the projector out. There are four hundred. That is the hotel, and that is the hotel from the back. It has rained a bit, in its chair. It has not been able to get to the door.
+- **He Did Ask When He Moved In**: There is a man who lives on a cloud. It is only a small one. He did ask when he moved in and they said that it did not move much. He has been to Norway four times this week and he has not had the milk.
+- **It Is Doing the Limit**: A glacier is out for a drive and there are nine miles of people behind it. It is doing the limit. It has got its hat on and there is a tin of sweets. It has had its indicator on since the Bronze Age.
+
 **Somebody Ought to Say, Very Funny, It Is Only In for the Night, It Was the Bottom One, It Got There First, That Is the Third One This Week** (2026-12-25), six cells:
 
 - **Somebody Ought to Say**: The sky has come out this morning with its zip undone and you can see right through to Tuesday. Everybody has looked at their shoes. Somebody ought to say. There is a vicar.
