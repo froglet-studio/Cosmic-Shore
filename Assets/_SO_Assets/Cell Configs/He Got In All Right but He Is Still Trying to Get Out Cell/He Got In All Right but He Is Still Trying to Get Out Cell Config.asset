@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Got In All Right but He Is Still Trying to Get Out Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Got In All Right but He Is Still Trying to Get Out
+  Description: There was a house and it had been burgled, and it was only a radio. And there was a policeman had come and he had a leaflet, and it had said, plant something prickly. And so there was a bush, and it was firethorn, and it was in a pot with a label. And it was put in under the window and it was tied out flat along the wires, and it had gone along the first wire and it had gone along the second. And it had flowers and then it had berries, and they were so bright that you could see them from the bus. And there were thorns in behind and they were as long as your finger. And there was a night in the December. And there was a noise, it was somebody being very quiet. And then there was a word. And they had put the light on and there was a man in it, he was up at about the third wire. And he had one arm and he had a leg. And he said, could you give us a hand. And they had got the secateurs. And it was two hours, and she had made him a sandwich. And there was the policeman, it was the same one. He had got the leaflet out. And there were eleven blackbirds on the wall, they had been at the berries since three and they had all gone a bit soft in the winter. And they were singing. It was not even light. Fly in along the wires, mind your sleeves, round the core, and say sorry to the bush.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cb42c39c9d0b9bed24a69cd5b1ffa64b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 55c253e7bf03f70b66c44e3680abd3f8, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f0295cb588738c801908f70c496a8815, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 87ce6342e542bc71b88a35404de7dc79, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 52592200
+    RestlessExitVolume: 52589000
+    FrenzyEnterVolume: 52639600
+    FrenzyExitVolume: 52630000

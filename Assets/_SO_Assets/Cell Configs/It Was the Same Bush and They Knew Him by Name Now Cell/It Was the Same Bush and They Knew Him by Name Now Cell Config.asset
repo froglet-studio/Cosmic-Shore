@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was the Same Bush and They Knew Him by Name Now Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was the Same Bush and They Knew Him by Name Now
+  Description: There was a bush at number nine and it was on fire. It was not. It was only that it had a lot of fluff on, it was pink and it was grey, and it went up out of the top of it like smoke, and if the sun was behind it then you would have rung them as well. And they had rung them. It was a lady on a bus. And it was four men and they had come round the corner with the bell going, and there was the bush. And they had got down and they had looked at it. And one had written it in the book. And it was the next June. It was a man on a bicycle. And they had come round the corner. And it was the June after that, and the old lady at number nine had started to put the kettle on when it came out. She had a plate with a paper thing on it. And there were eleven Junes in the book, and it said, bush. It said it eleven times. And there was one night in the November and the bush was bare. And there was a real one, it was the chip pan. And nobody had rung. And there was a man at the station and he had said, it is a bit quiet at number nine, he had only a feeling. And they had gone round with the bell off. And they were just in time. Fly in through the smoke, round the core, and have a biscuit.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6724c02add1fb3a92fdd8286bf5242a9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1ce641c944d93c1b755eb4f867c0962d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b2b28ad0ee8f0f1fad1f54c8227e291e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6700
+    RestlessExit: 6500
+    FrenzyEnter: 12000
+    FrenzyExit: 11400
+    RestlessEnterVolume: 33462200
+    RestlessExitVolume: 33459000
+    FrenzyEnterVolume: 33508600
+    FrenzyExitVolume: 33499000

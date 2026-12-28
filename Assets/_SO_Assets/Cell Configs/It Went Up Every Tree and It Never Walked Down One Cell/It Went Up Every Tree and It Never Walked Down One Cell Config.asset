@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Went Up Every Tree and It Never Walked Down One Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Went Up Every Tree and It Never Walked Down One
+  Description: There was a bird and it was the colour of a tree. And it goes up. It starts at the bottom and it goes up and round, and it has got its tail pushed in behind it like the leg of an easel, and it has got a bill like a bent pin and it is looking in the cracks. And when it has got to the top there is only one thing it can do, and it lets go. And it comes down like a leaf to the bottom of the next one. And that is all it does. And there was a girl and she was nine, and she had a book for it. She had a line for every tree. And there was a day and it was forty one. And she had written that at a hundred and four it had come to a man. He was asleep, he was standing up against a beech, he was the one who was doing the owls. And it had started at his boot. And she had not breathed. And it had gone up his trouser and it had gone round the back, and it came out at his shoulder, and it had a look in his ear. And there was something in it. It had got it out. And it had gone up his hat, and it had got to the top. And it let go. And he had woken up and he had said, did you see anything. And she had looked in the book. She had put him down as a tree. Fly in at the bottom, go up and round, past the core, and let go at the top.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 293a4e6706c5ba38b96ad496084d2170, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cc65e17c29c498c62bad15deb0143391, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2300
+    RestlessExit: 2100
+    FrenzyEnter: 6600
+    FrenzyExit: 6000
+    RestlessEnterVolume: 25668200
+    RestlessExitVolume: 25665000
+    FrenzyEnterVolume: 25715600
+    FrenzyExitVolume: 25706000

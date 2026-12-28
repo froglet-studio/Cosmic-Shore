@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Stayed Up if You Used the Spoon and Not Otherwise Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Stayed Up if You Used the Spoon and Not Otherwise
+  Description: There was a window and it had been put in when there was a king, and it was pine and it was two halves of a window and they went past each other. And there was a rope in the wall at each side. And there was a lump of iron on the rope that nobody could see. And it was the same weight as the window was, and so you could put it up with a finger. And it had stopped wherever you left it. And then the rope went. And it came down like a guillotine, and the cat had only just thought about going out. And there was a man who had said he would come. And the aunt had got a spoon. It was a long one, it was beech, and it went in under and it had held. And so that was the window done. And he had come in the end and it was eleven years. And he was up a ladder and he had got the side off with a chisel. And there was the iron in there where it had come down, and there was a rope, and there was a newspaper, and there was a letter. It had been put through the gap by somebody small. It was for Father Christmas and it was from her. And she had put on her glasses, and she was sixty eight. And it said, please may I have a spoon. And he had put in new ropes. She had said, leave the spoon where it is though. Fly in under the sash, round the core, and mind the cat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a33e6ab900bdb75cab9ce90d9ac6cf21, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 542d3f7357a384012e1bc9f704a484e4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 16d7a1e55f152f2a5207abc1a453daa7, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b14cad5603b63f37202bf111e1f83a47, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a744696aa593aa144324f3e5f34c07fb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 8100
+    FrenzyExit: 7500
+    RestlessEnterVolume: 29123200
+    RestlessExitVolume: 29120000
+    FrenzyEnterVolume: 29170600
+    FrenzyExitVolume: 29161000

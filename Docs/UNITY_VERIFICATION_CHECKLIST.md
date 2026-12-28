@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, She Had Not Had Any and It Was All Down Her Front to He Got In All Right but He Is Still Trying to Get Out (2026-12-27, `claude/forest-cells-198`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{jabuticabawood,paulowniawood,goldenrainwood,smokebushwood,postmillwood,sashwindowwood,palanquinwood,barometerwood,toborochiwood,treecreeperwood,linenfoldwood,pyracanthawood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] She Had Not Had Any and It Was All Down Her Front: in between the boughs, mind the fruit, round the core, and wipe your chin.
+- [ ] It Was as Old as She Was and It Had Got a Lot Taller: in under the bells, round the core, and mind the flowers on the step.
+- [ ] Nobody Had Told Him the Parade Was Last Week: in under the lanterns, round the core, and keep in step.
+- [ ] It Was the Same Bush and They Knew Him by Name Now: in through the smoke, round the core, and have a biscuit.
+- [ ] You Could Turn the Whole House Round With One Shoulder: in through the sails, round the core, and mind your head.
+- [ ] It Stayed Up if You Used the Spoon and Not Otherwise: in under the sash, round the core, and mind the cat.
+- [ ] She Was Carried All the Way and She Counted the Bridges: in past the curtain, round the core, and count the bridges.
+- [ ] It Said Set Fair and He Took It Outside to Show It: in round the dial, out of the rain, past the core, and tap the glass.
+- [ ] There Was Somebody in There and the Tree Did Not Say: in through the crack, mind the thorns, round the core, and do not tell.
+- [ ] It Went Up Every Tree and It Never Walked Down One: in at the bottom, go up and round, past the core, and let go at the top.
+- [ ] Do Not Iron the Wall and Do Not Try to Draw It Either: in along the folds, round the core, and leave the curtains alone.
+- [ ] He Got In All Right but He Is Still Trying to Get Out: in along the wires, mind your sleeves, round the core, and say sorry to the bush.
+
 ## 🔴 Twelve forests, They Were All Born in It and Not One Would Lie Still to The Devil Came to the Back Door and Went Home in Hooks (2026-12-27, `claude/forest-cells-197`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{fourposterwood,bandstandwood,crannogwood,groynewood,howdahwood,hornbookwood,shipswheelwood,winerackwood,chopstickwood,haywagonwood,coatofarmswood,avenswood}.py`.

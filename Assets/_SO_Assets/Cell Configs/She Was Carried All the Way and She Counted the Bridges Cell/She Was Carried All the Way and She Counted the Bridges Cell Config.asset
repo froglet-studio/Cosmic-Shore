@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Was Carried All the Way and She Counted the Bridges Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Was Carried All the Way and She Counted the Bridges
+  Description: There was a box and it was camphor wood and it had a roof with corners, and there was a pole through it, and there were four men on the pole. And there was a girl in it. And it was red all over inside. And it was the one day in her life that she would be carried, and it was eleven miles. And there is a thing that they do, and it is on purpose. They bounce it. They have a song for it and they go on one leg, and it is so that she will throw something out for them, and it is money or it is sweets. And she had been told to cry the whole way, because it is manners. And she could not see out. She had counted the bridges. You could hear a bridge. And it was four bridges, and she knew that it was four, because it was the same road that she went to school. And he had been at the school. He was the one with the frog. And they had bounced her up the hill and there was a noise out of the box, and they had thought, oh dear. And they had put it down. And her brother had put his head in. And she was laughing and she had got the hiccups. And he said, you are meant to be crying. And she said, I know, do it again. Fly in past the curtain, round the core, and count the bridges.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 309b428a34f51c34a28ce71786daab3a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fcaec8110a9b28062e28e0794de7bc22, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 16e2338bcafa8d06406218aeef8c3aa8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0ee10f37fd340a00d7c67d4d8492f924, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 81499200
+    RestlessExitVolume: 81496000
+    FrenzyEnterVolume: 81546600
+    FrenzyExitVolume: 81537000

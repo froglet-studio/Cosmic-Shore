@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Said Set Fair and He Took It Outside to Show It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Said Set Fair and He Took It Outside to Show It
+  Description: There was a barometer in the hall and it was mahogany and it had a shell cut in the front of it, and it had been in the hall in four halls. And it had a face and it was written round it. There was Stormy, and there was Rain, and Change, and Fair, and there was Very Dry, and nobody had ever seen it there. And there was a grandfather and he would come down and he would tap it. And it would go a bit one way or it would go a bit the other. And he would say, ah. And he had his hat. And there was a girl who had said, what does it do if you do not tap it. And he had thought about that. And there was a day that it was coming down so that you could not see the gate, and the hall was wet, and it said Set Fair. And he had tapped it. And it said Set Fair. And he had got it down off the hook, and he was in his socks, and he had opened the door and he had held it out in the rain, and he had said, there, look at that. Now then. And she had held the umbrella over it. And there was a click. And it had gone round, it was all the way round to Stormy, and it had stopped there. And he had wiped its face. He had said that it only wanted telling. Fly in round the dial, out of the rain, past the core, and tap the glass.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6724c02add1fb3a92fdd8286bf5242a9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9abc499a46ffd949696c9320635bd817, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 92a26a08f104252afe3e6b330c2ef687, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 27a5e890c32fc1a2e69a936c90370658, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2300
+    RestlessExit: 2100
+    FrenzyEnter: 6800
+    FrenzyExit: 6200
+    RestlessEnterVolume: 18494200
+    RestlessExitVolume: 18491000
+    FrenzyEnterVolume: 18541600
+    FrenzyExitVolume: 18532000

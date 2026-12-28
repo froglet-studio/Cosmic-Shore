@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Iron the Wall and Do Not Try to Draw It Either Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Iron the Wall and Do Not Try to Draw It Either
+  Description: There was a man and he was a carver, and he had been told to do a room for a bishop. And it was to be hung with cloth, and the cloth had not come. It was on a boat. And there was the bishop on the Thursday. And he had looked at the oak and he had looked at the shirt that he had got hung up, and he had started. And he did the folds. He had a plane for it, it had a round one side and a hollow one side, and then he had cut the hem along the top and he had cut one along the bottom, and he had put in the stitches with a punch. It was a small thing like a nail with a star on the end. And the bishop had come. And there was a draught, there was always a draught in there. And he had looked at the wall for quite a time and he said, it does not move. And the carver had said, no, my lord, it is well made. And there it is. And there was a maid in seventeen hundred and she was new, and she had got to the second panel with the iron. And there was a man in the war who had wiped his hands. And there was a moth had been in there four hundred years, it was not the same one. It was the family. And they had never once got their teeth in it, and they were not going to give up now. Fly in along the folds, round the core, and leave the curtains alone.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d1016678083cc4085e9622e4dd8219eb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cdcec76c9889599a47a509b31b1c4ff3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 31879200
+    RestlessExitVolume: 31876000
+    FrenzyEnterVolume: 31926600
+    FrenzyExitVolume: 31917000

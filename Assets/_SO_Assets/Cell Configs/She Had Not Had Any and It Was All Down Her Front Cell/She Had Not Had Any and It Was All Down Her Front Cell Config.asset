@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Not Had Any and It Was All Down Her Front Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Not Had Any and It Was All Down Her Front
+  Description: There was a tree and it was in the yard, and it had been put in by a man for his grandchildren because he had said that he would not see it. And it is slow. It takes as long as you do. And then it had been there one morning and it had got the fruit on, and it was not on the twigs. It was on the tree. It was all up the trunk and it was on the arms of it and it was black and it shone, and it was as if the tree had come out in it. And you do not pick them and take them in. There is no use. They are gone off by the night. So you go to it. And there is a word there, there is a word they have got that is only for that, for going out and standing at the tree and eating them. And there were four of the family standing at it, and nobody was talking. And there was a small one had been told that it was nearly dinner. And she had said that she was not having any. She was looking. And you bite it and the skin goes pop. And the man had come out, he was ninety one. He had a chair brought. And he had looked at it for a bit, and he said, well, I was wrong about that. And he had put out his hand. Fly in between the boughs, mind the fruit, round the core, and wipe your chin.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 563473d6e8630302de3a944ba920944f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 658b98fcd2435000e4081865043e1fc1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 11700
+    FrenzyExit: 11100
+    RestlessEnterVolume: 33441200
+    RestlessExitVolume: 33438000
+    FrenzyEnterVolume: 33489600
+    FrenzyExitVolume: 33480000

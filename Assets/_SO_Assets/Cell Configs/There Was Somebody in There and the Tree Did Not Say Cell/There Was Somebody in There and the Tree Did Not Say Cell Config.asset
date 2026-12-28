@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was Somebody in There and the Tree Did Not Say Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was Somebody in There and the Tree Did Not Say
+  Description: There was a girl and there were spirits after her, and she was going to have a baby, and they had heard about the baby. He was going to be too clever for them. And so she had run. And there was not a house and there was not a cave. And there was a tree and it was only a thin one, and she had put her hand on it, and it had let her in. It had shut up behind her. And it had thought about it, and it had put out thorns. And they had come along with their torches and they had looked behind it and they had looked up it. And one had leaned on it and he had not done it twice. And the baby had come. And there was not a lot of room in there and so the tree had let its belt out, and he had grown and it had let it out again, and that is why they are all like that. And he had gone off through a crack when he was big enough and he had seen to them. It was all of them, it was one night. But she could not get out any more. She was too much a part of it. And so she comes out as a flower. It is a pink one, it is every year. And there is a bird no bigger than your thumb and he stands on the air in front of it, and he puts his face in. And they say that is him, he has come to see his mother. Fly in through the crack, mind the thorns, round the core, and do not tell.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 143cff35a7affae17b44ceed9cc9561d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 33510155ff2ebb8ac5e189588cc6e407, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 55c253e7bf03f70b66c44e3680abd3f8, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 994cac394e7419dfa81ce7197615d826, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 111a63141467ec172f8e2f8ff7000067, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 11400
+    FrenzyExit: 10800
+    RestlessEnterVolume: 38593200
+    RestlessExitVolume: 38590000
+    FrenzyEnterVolume: 38641600
+    FrenzyExitVolume: 38632000
