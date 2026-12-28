@@ -46779,3 +46779,40 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **Dear Aunty, the Weather Is Nice and That Is All**: does the writing read?
 31. **He Opened It on the Bridge and He Took the Vicar Across**: does the umbrella read?
 32. **They Did Not Need Them That Long and That Was the Point**: does the long toe read?
+
+## 🔴 Thirty-two more small worlds: patches on a face to a lying down championship (2026-12-28, `claude/small-worlds-78`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **If It Was on the Left You Did Not Like the Prime Minister**: does the face read, with its patches?
+2. **It Cost More Than the Dinner Did and Then Everybody Had It**: does the celery read?
+3. **I Was a Trillionaire and I Had Not Had Any Breakfast**: does the loaf read?
+4. **It Was a Shilling a Year and He Asked Everybody**: does the empty ring read?
+5. **He Was Eight Foot Eleven and His Shoes Were Free**: does the shoe read?
+6. **Somebody in Alabama Has Got My Other Trousers**: does the suitcase read?
+7. **He Did Not Shout Wake Up, He Just Let Go**: does the rope read, with people over it?
+8. **You Say Sufficient When You Have Had Enough**: do the two legs read?
+9. **Five Hundred and Sixty-Seven and She Was Only Ten**: do the worms read?
+10. **He Held It Under His Nose and He Said Does It Smell**: does the pot read?
+11. **They Ran Through the Wood With Their Dinner Underneath**: do the dogs read?
+12. **A Cake Goes Hard and a Biscuit Goes Soft and He Ate It**: does the Jaffa Cake read?
+13. **He Had Them on a Minute Ago and Then He Jumped Off**: do the trousers read?
+14. **They Said That It Was Not a Hat It Was a Head Lid**: does the hat read?
+15. **It Took Two Men to Lift It and It Counted as One**: does the big brick read?
+16. **It Was as Big as Manhattan and There Was Only Some Sea**: does the gap in the sea read?
+17. **The King Had to Make a Law to Say That It Was Not**: does it read as cut off?
+18. **Everybody in the Street Was Late and Nobody Would Say**: does the tavern clock read?
+19. **If You Did Not Pay Then You Got the Cannon**: does the barrel read?
+20. **You Can Have One but You Must Not Look Like That About It**: does the salmon read?
+21. **Clank Clank Clank and Everybody Pretended Not to Hear**: does the suit of armour read?
+22. **The Cow Knew the Way and So the Cow Took Him**: does the cow read?
+23. **He Only Wanted to Say Good Morning to Somebody**: does the plank read?
+24. **It Had to Be Good at It or They Would Not Have It**: does the picture read?
+25. **You Can Look at Them but You Are Not Allowed to Go**: does the throne read?
+26. **They Were on a String and They All Moved When You Came In**: do the hanging locks read?
+27. **They Had a Cup of Tea First and Then They Started**: does the tear bottle read?
+28. **He Has Got White Gloves On and He Says Excuse Me**: does the full train read?
+29. **They Went to Find Out and They Watched for Five Weeks**: do the penguins read, falling back?
+30. **There Were Nine of Them and They Each Had a Different Song**: does the cheese read, with its headphones?
+31. **There Was a Crease in It and They Had to Go Back Up**: does the iron on the mountain read?
+32. **You Are Allowed to Turn Over but You Must Not Sit Up**: does the tree read, with the beds under it?
