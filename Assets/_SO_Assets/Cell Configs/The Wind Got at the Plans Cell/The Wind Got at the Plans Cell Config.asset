@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Wind Got at the Plans Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Wind Got at the Plans
+  Description: The core is the lamp at the end of the road. Mr Nutt is a very good builder. It was only the plans. He had them out on the van and the wind got up, and he fetched them back and he put a brick on them. He had done the whole road before somebody came with the keys. The front doors are up there. You get used to it. You go up forty rungs with the shopping, and you wipe your feet, and you step down on to the ceiling. The bath was a worry. But there is never any snow on the roof, and the washing dries lovely, and nobody has been round to sell them a brush. It is only number nine who wanted hers putting right. So he came back on the Monday, and he had a long look at it, and he has started with the hill.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 09a57da9f84a080d8dd64e2760d0ac60, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 551c3f22cd80735bf77b634db1bc896a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 42e27ea86ac2972e4e56c28c4c7a3fab, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5bb30b0751c988b005195dbe014aedf6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3e75d7636b163bea81453f8cbeb1cbee, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11400
+    RestlessExit: 11200
+    FrenzyEnter: 23200
+    FrenzyExit: 22600
+    RestlessEnterVolume: 321001200
+    RestlessExitVolume: 320998000
+    FrenzyEnterVolume: 321055600
+    FrenzyExitVolume: 321046000

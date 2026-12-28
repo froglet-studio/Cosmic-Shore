@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: If You Let Go It Starts Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: If You Let Go It Starts Again
+  Description: The core is the bell. It is a very good one. It was rung at six on Tuesday, for dinner, and it has not stopped. You could not hear the soup. The baby thought that it was wonderful. By Wednesday the plates had all walked off the shelf, and Uncle Fred's teeth were in the next room. So they put a scarf round it. And then a mattress. And then somebody got hold of it, with both arms, and put his cheek on it, and it went a bit quieter. So somebody else did. There are forty of them now, and it has very nearly stopped. You can feel it in your knees. It is only going mmm. They have had sandwiches sent up. If anybody lets go then it starts again, so they have to scratch each other. And tomorrow, they think, by about this time, you will be able to take one hand off. And it is just coming up to six o'clock. And the cook has been in the kitchen since Monday, with cotton wool in her ears. And she has done a pie. And she has come out, and she has got hold of the rope.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 26ee06706aa04ca5828f20ef85b8d1af, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0a3e25d06e3a39cd94f748ce4b65bc73, type: 3}
+  Sky: {fileID: 2100000, guid: e35c37bd7c014f746f3c390682d0be25, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5edb7838fb4ae0cf565f1b3e09ed8efa, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 889afc4649287f59f19b705a0cd773e3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 22100
+    FrenzyExit: 21500
+    RestlessEnterVolume: 286145200
+    RestlessExitVolume: 286142000
+    FrenzyEnterVolume: 286200600
+    FrenzyExitVolume: 286191000

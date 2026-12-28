@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Comes Round to Him at Ten to Five Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Comes Round to Him at Ten to Five
+  Description: The core is the big stone, and it is in the way. There is one hole, up there by the bats, and the sun comes in at ten to ten, and it makes a spot on the floor about as big as a carpet. So they all sit in it. They have got deck chairs. It moves, you can not see it do it, but if you have your eyes shut then your feet get cold. And then somebody says, up, and they all pick up their chairs and go along a bit. The washing goes as well, and the tomatoes, and the cat does not have to be told. From one o'clock until ten past it goes behind the stone. They stand there. Nobody says anything. And there is an old man over by the far wall. He has not moved all day. He sat down there after breakfast, in the dark, with his hat over his face, and they have been past him with the chairs, and they thought that he was asleep. He is. And when it has gone along the floor and it has gone up a bit, just at the end, when it is all orange, it stops there. It is the last of it. He has it all to himself.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8b593c8318fc9b2df0d73abbcc14b4c8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 72c09090b78c67776fb39fa6b0b89801, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9ca607c34ab69abe2f50f86c18468205, type: 3}
+  Sky: {fileID: 2100000, guid: 9dbd0f9ea45f8da5c13cf52bf2bafcef, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 716e38a64709e15e9a1e6e463e478dcc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0878e15b098544084699cca7e46cec26, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 23800
+    FrenzyExit: 23200
+    RestlessEnterVolume: 303954200
+    RestlessExitVolume: 303951000
+    FrenzyEnterVolume: 304008600
+    FrenzyExitVolume: 303999000

@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: He Put That He Wished They Were Here Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 05f0c76c392e6fe0f4af291dea48a3e9, type: 2}
+  - {fileID: 11400000, guid: 67ae5ccc71cee71695fc65076682124a, type: 2}
+  - {fileID: 11400000, guid: fd4681d52496b6876655780272514db2, type: 2}
+  - {fileID: 11400000, guid: a74e1498ba79b22d277b2892f9cfda7a, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 4db0c18eb1215e63f8e22cf7aa4d171a, type: 2}
+  - {fileID: 11400000, guid: e2ccb2936e4a9f7ee4aa54ed268c5abc, type: 2}
+  - {fileID: 11400000, guid: 3aaa55215f9d852307c349a2361e4b95, type: 2}
+  - {fileID: 11400000, guid: d07320a4e30a8bbe1b0675eed77628b4, type: 2}

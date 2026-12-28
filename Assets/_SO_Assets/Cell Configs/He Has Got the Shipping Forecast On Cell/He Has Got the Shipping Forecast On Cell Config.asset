@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Got the Shipping Forecast On Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Got the Shipping Forecast On
+  Description: The core is the record. It is not on. There was a lady upstairs who did not care for the noise, so now you get a pair of headphones at the door. There must be a hundred of them in there going like anything, and all that you can hear is the feet. They have each got a different tune. That one is a waltz, and that one is something with a donkey in it. There are two people doing a tango and only one of them knows. And down at the front there is Mr Ott, and he has got the shipping forecast on. Nobody has ever seen anybody move like it. There is a bit that he does for the fog. They have all stopped to watch him, and some of them are trying to copy it. The lady from upstairs has come down in her slippers. She has asked if it could go up a bit.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6498411d2c2d53d57ff2a6859df8498b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ef14449657cf659822d7d1dd8db02b00, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0a3e25d06e3a39cd94f748ce4b65bc73, type: 3}
+  Sky: {fileID: 2100000, guid: 6b415a39143a6efb7562bc36d3cb6a4a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b9826dd44077b0655b5d4752c1bbe810, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 32ecbfbc83b6978b1527bfa77a078698, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 16100
+    RestlessExit: 15900
+    FrenzyEnter: 27600
+    FrenzyExit: 27000
+    RestlessEnterVolume: 378351200
+    RestlessExitVolume: 378348000
+    FrenzyEnterVolume: 378407600
+    FrenzyExitVolume: 378398000

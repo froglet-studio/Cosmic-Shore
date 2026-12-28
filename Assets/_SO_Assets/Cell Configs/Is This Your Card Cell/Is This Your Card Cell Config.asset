@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Is This Your Card Cell Config
+  m_EditorClassIdentifier:
+  CellName: Is This Your Card
+  Description: The core is the card. It is the seven of hearts. He asked for somebody from the third row, and he said take any one you like, and look at it, and put it back. That was in 1979. He has got all of them out now. He had fifty two to begin with, and he sent out for some more. They come out of his sleeve, and out of his other sleeve, and he has had a good many out from behind people's ears. Is this your card, he says. It is the four of clubs. The man from the third row is called Brian. He has got a chair now, and a flask. He did say. It was the second one that he got out, and it was the seven of hearts, and Brian said yes, that is it, that is amazing. But that was when the band came in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4a17f5c204e17568157b25f3b27f2917, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b24c9921a76b95103738ad29d50c9033, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4a0ba47ce72409e299150cc1d7103360, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9ef5897381b562febd510991333ca63c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 22900
+    FrenzyExit: 22300
+    RestlessEnterVolume: 312548200
+    RestlessExitVolume: 312545000
+    FrenzyEnterVolume: 312611600
+    FrenzyExitVolume: 312602000
