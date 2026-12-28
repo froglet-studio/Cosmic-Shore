@@ -17,7 +17,7 @@ SEED = 1572
 NAME = "Do Not Look, Just Step Off"
 DESCRIPTION = "They were born yesterday. It's a hole in a tree, it's as high as a house, and it's all right in there, it's got fluff in. And there's their mother at the bottom, and she's saying something. She says it again. So the first one climbs up to the edge and puts its feet over. It weighs the same as two sugar lumps. It's got wings, they're about as long as your fingernail, and it holds them out. And it steps off. And it comes down like a sock, and it hits the ground and it bounces, and it gets up. It says, it's all right, it's fine. And there's a queue behind, and they all come out, one, and one, and one, with their arms out. There's one who's stopped. It's having a look. She's counted eight. She says it again, she's got all day, and she'll say it in exactly the same voice until it does."
 SUBJECT = "Mandarin ducklings, day old, jumping from a nest hole high in a tree while the mother duck calls below."
-PARTS = {"nucleus": "Phonebox", "membrane": "Riceterraces", "cytoplasm": ("Noneofthese", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Whichofus", "membrane": "Riceterraces", "cytoplasm": ("Noneofthese", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "living mandarin ducks, and a hole in a tree",
     "today": "somebody who was born yesterday",

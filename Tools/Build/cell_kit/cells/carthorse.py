@@ -17,7 +17,7 @@ SEED = 1360
 NAME = "It Is His Day Off"
 DESCRIPTION = "From Monday to Saturday he pulls things. He's very good at it, he leans, and it comes. He has got feet like dinner plates and a brass sun on his forehead and everybody says how steady he is. On Sunday they take it all off him, the collar and the straps and the brass, and they open the gate. He walks out. He walks round in a small circle, twice, and his knees go, and then down he goes, all of him, and the ground shakes, and there he is upside down, with his legs in the air, making a noise. He's grinning. There are daisies stuck to him. If you were passing you'd think that something terrible had happened."
 SUBJECT = "A shire horse, a heavy draught horse, rolling on its back in a meadow on its day off."
-PARTS = {"nucleus": "Ballelephant", "membrane": "Barn", "cytoplasm": ("Farriery", "even"), "sky": "Wildflowers"}
+PARTS = {"nucleus": "Wheelitin", "membrane": "Barn", "cytoplasm": ("Farriery", "even"), "sky": "Wildflowers"}
 ORIGIN = {
     "maker": "living cart horses, and a field with the gate open",
     "today": "a very heavy creature being silly",

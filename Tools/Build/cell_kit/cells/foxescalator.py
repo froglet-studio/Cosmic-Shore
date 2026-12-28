@@ -17,7 +17,7 @@ SEED = 1639
 NAME = "It Stood on the Right"
 DESCRIPTION = "It's the last one up. There's a man with a brush at the bottom, he's got his headphones in, and something goes past his feet. It doesn't run. It comes along the passage by the wall with its head down, like you do, it looks at the map. Well, it goes past the map. And it gets to the escalator and it stops, and it watches the steps come out, one, two, three, and it steps on. It's done it before. And it sits down. It goes up past all the adverts, there's a musical, there's one about your teeth. It's looking straight ahead. There's a girl coming down the other side with her shoes in her hand, and they see each other, and there's that thing where you don't say anything. And at the top it gets up in plenty of time, and it steps off, and it goes under the barrier. He told them in the mess room. He said, it stood on the right. And the lady from the ticket office said, well, that's more than you can say for some."
 SUBJECT = "A living red fox riding up an escalator in a London Underground station."
-PARTS = {"nucleus": "Gnome", "membrane": "Departmentstore", "cytoplasm": ("Hallowseve", "even"), "sky": "Beacon"}
+PARTS = {"nucleus": "Probablysour", "membrane": "Departmentstore", "cytoplasm": ("Hallowseve", "even"), "sky": "Beacon"}
 ORIGIN = {
     "maker": "a living fox, and the last train",
     "today": "a man with a brush",

@@ -17,7 +17,7 @@ SEED = 1454
 NAME = "All Ears and No Eyes to Speak Of"
 DESCRIPTION = "It's got a rabbit's ears and a mouse's nose and somebody else's tail. It's the size of a cat. It can't see you, it isn't bothered, it can hear a grub thinking. It stops, and puts one ear down flat to the sand, and then it digs, with its feet going like a dog on a beach, and it's got it. The house goes down in a corkscrew, so that when a snake looks in it only sees a wall, and there are a dozen of them, and it can't always remember which one it's living in, and people move into the others. There are mice in one and a lizard. It never drinks. It holds its tail straight up when it runs, black and then white at the end, like somebody leading a tour. At Easter they make them in chocolate."
 SUBJECT = "A bilby over its spiral burrow."
-PARTS = {"nucleus": "Snailhouse", "membrane": "Plains", "cytoplasm": ("Tracks", "even"), "sky": "Burrow"}
+PARTS = {"nucleus": "Nolanding", "membrane": "Plains", "cytoplasm": ("Tracks", "even"), "sky": "Burrow"}
 ORIGIN = {
     "maker": "living bilbies, and a desert with grubs in it",
     "today": "a small thing that's borrowed everybody's best bits",

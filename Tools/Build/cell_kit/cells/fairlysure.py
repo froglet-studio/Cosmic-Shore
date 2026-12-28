@@ -207,7 +207,7 @@ SHOTS = {
     "picture": eye([-560, 120, -1010], [-760, 0, 0], 96),
     "through": eye([-300, 1080, -360], [60, 0, 0], 108),
 }
-PARTS = {"nucleus": "Robot", "membrane": "Longdog", "cytoplasm": ("Catflap", "layers"), "sky": "Office"}
+PARTS = {"nucleus": "Lovelyday", "membrane": "Longdog", "cytoplasm": ("Catflap", "layers"), "sky": "Office"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

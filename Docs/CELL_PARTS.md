@@ -459,6 +459,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Savings | a dragon curled up on its gold with one eye open | gold, caves, crowns, treasure |
 | Twoonasaw | a woodcutter and a bear on either end of a saw, and an owl who lives in the log | logs, forests, rings, bark |
 | Inthewet | somebody singing on a lamp post with the umbrella held out | rain, streets, umbrellas, lamps |
+| Nolanding | somebody having tea on a carpet that does not come down | carpets, clouds, sand, domes |
+| Whichofus | a man on a stool and the one on his knee, and either might be talking | mouths, boxes, theatres, anything on a hinge |
+| Probablysour | a fox reaching for the grapes, and that much short | vines, fruit, autumn, foxes |
+| Otherside | something with a long neck in the water, behind the two who came to photograph it | lakes, long necks, humps, mist |
+| Cloudynine | a bad temper sitting on a cloud with a thunderbolt in each hand | storms, clouds, mountains, rain |
+| Goodboys | a dog with three heads at a gate, one of them with the ball | gates, teeth, threes, bones |
+| Lovelyday | a piano on one last thread over somebody with the paper | keys, strings, ropes, streets |
+| Nearlythere | a boulder nearly at the top of its hill | stones, hills, spirals, work |
+| Afteryou | two people with swords, and the last biscuit | blades, spines, pairs, quarrels |
+| Allofthem | a waiter with everybody's plates | plates, stacks, kitchens, anything balanced |
+| Wheelitin | a wooden horse on wheels with somebody on the ladder under it | timber, gates, horses, hidden things |
+| Onlyawasher | a very big tap that drips, and a man with a small spanner | water, pipes, buckets, drops |
 | Cranes | a building site with lorries going round it | building, machines |
 | Derby | a horse race, riders up | horses, racing |
 | Velodrome | cyclists on a banked track | bicycles, laps |

@@ -282,7 +282,7 @@ SHOTS = {
     "cook": eye([880, 60, -1090], [560, -160, -260], 88),
     "them": eye([-900, -380, -1000], [-360, -520, -200], 90),
 }
-PARTS = {"nucleus": "Brassdiver", "membrane": "Vineyard", "cytoplasm": ("Salt", "even"), "sky": "Portholes"}
+PARTS = {"nucleus": "Whichofus", "membrane": "Vineyard", "cytoplasm": ("Salt", "even"), "sky": "Portholes"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
