@@ -278,6 +278,7 @@ Legendary, 300 s matches (or to the target), one match a rung, strikes a seat a 
 | aiRunOutArrive 120 | 1 | 1.04 | 0.81 | 0.75 | 0.60 | 0.80 | 1.100 | 0.41 | 2 of 4 |  |
 | walk: aiLeadSeconds 1.6 | 1 | 0.86 | 2.21 | 4.42 | 3.29 | 2.69 | 3.122 | 2.38 | 4 of 4 |  |
 | walk: aiLeadSeconds 2.0 | 1 | 1.03 | 2.69 | 4.63 | 1.56 | 2.48 | 2.995 | 1.65 | 4 of 4 |  |
+| walk: aiLeadSeconds 1.2 + aiRunOutDistance 300 | 1 | 0.85 | 8.64 | 3.91 | 1.51 | 3.73 | 4.152 | 2.94 | 4 of 4 |  |
 <!-- jackstraw-campaign:end -->
 
 **To continue** (with the three `DOTNET_` variables above on a 16 GB machine, one worker; or more workers on a bigger one):
