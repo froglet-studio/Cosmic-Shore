@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: DependsWhereDinnerIsFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 87d41063729cf7ec19398c0251d03730, type: 2}
+  - {fileID: 11400000, guid: 924e7ad5145f874cd032d5a74ed5110e, type: 2}
+  - {fileID: 11400000, guid: e593c5f0216ca9356f6e8e5bf4568668, type: 2}
+  - {fileID: 11400000, guid: f9640155f2cad4b42db613e1602f60fa, type: 2}

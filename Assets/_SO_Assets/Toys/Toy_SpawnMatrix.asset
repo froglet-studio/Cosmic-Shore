@@ -34021,6 +34021,90 @@ MonoBehaviour:
     - shelf: OneLooksOneLooksOutFlora
       config: OneLooksOneLooksOut Flora Time
       id: fe0345fc4a0e13aeb69ace4c1f514883
+  - Name: LaidWithCare
+    configs:
+    - shelf: LaidWithCareFlora
+      config: LaidWithCare Flora Charge
+      id: 464697aea1367e66d3359976c4e4e0af
+    - shelf: LaidWithCareFlora
+      config: LaidWithCare Flora Mass
+      id: 2d8585bd4448ca3696a9e6a644ff10be
+    - shelf: LaidWithCareFlora
+      config: LaidWithCare Flora Space
+      id: 2a2b716adc6fa029de534f8f821b8f45
+    - shelf: LaidWithCareFlora
+      config: LaidWithCare Flora Time
+      id: c53e396ecc5c4f9b702cb959c9550d79
+  - Name: DependsOnTheTrip
+    configs:
+    - shelf: DependsOnTheTripFlora
+      config: DependsOnTheTrip Flora Charge
+      id: ea04452548f6d3ba72a2d5c0bdbc85fb
+    - shelf: DependsOnTheTripFlora
+      config: DependsOnTheTrip Flora Mass
+      id: 03aff363242c6275c6fd73b4fa81c1b1
+    - shelf: DependsOnTheTripFlora
+      config: DependsOnTheTrip Flora Space
+      id: c34be051a7be6a0090d173ca26be618c
+    - shelf: DependsOnTheTripFlora
+      config: DependsOnTheTrip Flora Time
+      id: 8584c20491209d111f6f2231cb573e09
+  - Name: DependsWhereDinnerIs
+    configs:
+    - shelf: DependsWhereDinnerIsFlora
+      config: DependsWhereDinnerIs Flora Charge
+      id: e593c5f0216ca9356f6e8e5bf4568668
+    - shelf: DependsWhereDinnerIsFlora
+      config: DependsWhereDinnerIs Flora Mass
+      id: 87d41063729cf7ec19398c0251d03730
+    - shelf: DependsWhereDinnerIsFlora
+      config: DependsWhereDinnerIs Flora Space
+      id: 924e7ad5145f874cd032d5a74ed5110e
+    - shelf: DependsWhereDinnerIsFlora
+      config: DependsWhereDinnerIs Flora Time
+      id: f9640155f2cad4b42db613e1602f60fa
+  - Name: DependsHowFast
+    configs:
+    - shelf: DependsHowFastFlora
+      config: DependsHowFast Flora Charge
+      id: f920d3f8a9f9820dcf0e510ce50ade45
+    - shelf: DependsHowFastFlora
+      config: DependsHowFast Flora Mass
+      id: 06321b01076350dbd35ad7fe0ebceabc
+    - shelf: DependsHowFastFlora
+      config: DependsHowFast Flora Space
+      id: dff5558924c771ce11bcb89e8a4c8870
+    - shelf: DependsHowFastFlora
+      config: DependsHowFast Flora Time
+      id: cdd0b25f788a8e0b5e60e46b180e662e
+  - Name: ThreeKindsOfPull
+    configs:
+    - shelf: ThreeKindsOfPullFlora
+      config: ThreeKindsOfPull Flora Charge
+      id: d7f292653e5cbb98f8ee7f27a2f9702a
+    - shelf: ThreeKindsOfPullFlora
+      config: ThreeKindsOfPull Flora Mass
+      id: 6f600585024aecb65171b32e43840d0f
+    - shelf: ThreeKindsOfPullFlora
+      config: ThreeKindsOfPull Flora Space
+      id: b8cdbd44820dd1c7c0d6a7c5960b8fa2
+    - shelf: ThreeKindsOfPullFlora
+      config: ThreeKindsOfPull Flora Time
+      id: cacf1143ae64f67915765e33510d6c3c
+  - Name: OneJobFourWirings
+    configs:
+    - shelf: OneJobFourWiringsFlora
+      config: OneJobFourWirings Flora Charge
+      id: 30ef70118108df2606c0f30da54e825f
+    - shelf: OneJobFourWiringsFlora
+      config: OneJobFourWirings Flora Mass
+      id: ccc8b29e5ebaed9a1edcc65184c144e7
+    - shelf: OneJobFourWiringsFlora
+      config: OneJobFourWirings Flora Space
+      id: dfa1a280137590e634b547206fd7c9ad
+    - shelf: OneJobFourWiringsFlora
+      config: OneJobFourWirings Flora Time
+      id: 687743e36b5dbaa6ef8893820e8d2ffc
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -38940,6 +39024,18 @@ MonoBehaviour:
     Description: "Check before you start. Each element is its own plant."
   - Species: OneLooksOneLooksOut
     Description: "Only one of them sleeps well. Each element is its own plant."
+  - Species: LaidWithCare
+    Description: "Then most of them leave. Each element is its own plant."
+  - Species: DependsOnTheTrip
+    Description: "All of it set out as water. Each element is its own plant."
+  - Species: DependsWhereDinnerIs
+    Description: "Nobody orders from the wrong shelf. Each element is its own plant."
+  - Species: DependsHowFast
+    Description: "It depends how fast you were going when you were asked to stay. Each element is its own plant."
+  - Species: ThreeKindsOfPull
+    Description: "The middle one never gets a day off. Each element is its own plant."
+  - Species: OneJobFourWirings
+    Description: "They all say the same thing. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

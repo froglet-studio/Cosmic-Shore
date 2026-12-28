@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: DependsOnTheTripFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 03aff363242c6275c6fd73b4fa81c1b1, type: 2}
+  - {fileID: 11400000, guid: 8584c20491209d111f6f2231cb573e09, type: 2}
+  - {fileID: 11400000, guid: c34be051a7be6a0090d173ca26be618c, type: 2}
+  - {fileID: 11400000, guid: ea04452548f6d3ba72a2d5c0bdbc85fb, type: 2}
