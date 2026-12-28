@@ -4461,6 +4461,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 He Had Only Gone In for the Ice, She Has Asked If They Do It in a King, They Do Not Like to Start It Up Again, He Had Said Go On, Do Something, It Is Not the Costume, It Is the People Following, There Is Room Under Here If You Do Not Mind the Elbow, It Lives Over There and That Is All There Is to It, They Did Say Free Delivery, He Did It First and She Did It Back, It Still Only Uses the One (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **He Had Only Gone In for the Ice**: does it read as a dog on its back, and do you see the lilo?
+2. **She Has Asked If They Do It in a King**: does it read as a cow, and do you see the bed?
+3. **They Do Not Like to Start It Up Again**: does it read as a bear, and do you see the cable car?
+4. **He Had Said Go On, Do Something**: does it read as a camel, and do you see the spit?
+5. **It Is Not the Costume, It Is the People Following**: does it read as a sausage dog, and do you see the bun?
+6. **There Is Room Under Here If You Do Not Mind the Elbow**: does it read as an orangutan, and do you see the leaf?
+7. **It Lives Over There and That Is All There Is to It**: does it read as a chicken, and do you see the jacket?
+8. **They Did Say Free Delivery**: does it read as a yak, and do you see the bath?
+9. **He Did It First and She Did It Back**: does it read as a gorilla, and do you see the two hands?
+10. **It Still Only Uses the One**: does it read as a flamingo, and do you see that one leg is new?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 They Put a Biscuit Down to See Which End Moves, He Has Held That One Longer Than Anybody Has, It Has Grown a Foot and It Is All in the One Place, It Is Looking at You While It Does It, It Was Meant to Be a Swing for About a Minute, It Is Five to Eight and It Would Like Its Sausage, She Only Went Up for a Towel, It Would Like to Know Who Has Been at Them as Well, It Says Does It Come with an Apple, It Has Got the Bit That Steers and It Is Only Playing (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

@@ -18386,6 +18386,21 @@ And ten more, from a guinea pig being brushed to a killer whale with a yacht's r
 
 They ask for a table in a village hall, a gymnasium, a giraffe house, a kitchen shelf, a paddock with one tree, a kitchen window by the sea, an airing cupboard, an allotment, a drive-through, and the sea from underneath.
 
+And ten more, from a dog on a lilo to a flamingo on its new leg:
+
+- **He Had Only Gone In for the Ice**: a dog asleep on its back on a lilo, seen from above, with the core for its tummy.
+- **She Has Asked If They Do It in a King**: a cow lying on a waterbed, with her front legs folded round the core.
+- **They Do Not Like to Start It Up Again**: a bear asleep in a cable car that's stuck half way, sat behind the core.
+- **He Had Said Go On, Do Something**: a camel spitting over the core at a man with a camera.
+- **It Is Not the Costume, It Is the People Following**: a sausage dog dressed as a hot dog, right over the core.
+- **There Is Room Under Here If You Do Not Mind the Elbow**: an orangutan sat behind the core in the rain, holding a leaf over them both.
+- **It Lives Over There and That Is All There Is to It**: a chicken in a high visibility jacket crossing a road, with the core for its front.
+- **They Did Say Free Delivery**: a yak going over the core up a mountain, with a bath on its back.
+- **He Did It First and She Did It Back**: a gorilla and a girl with a hand each on the glass, and the core in between.
+- **It Still Only Uses the One**: a flamingo standing over the core on a new leg.
+
+They ask for a swimming pool, a cowshed, a cable over a valley, a car park by the pyramids, a village fete, a wood in the rain, a road through a village, a mountain path, a gorilla house, and a zoo with a van outside.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
