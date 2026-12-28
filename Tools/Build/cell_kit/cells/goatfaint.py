@@ -17,7 +17,7 @@ SEED = 1551
 NAME = "Somebody Put Up an Umbrella"
 DESCRIPTION = "It hasn't fainted. It's wide awake. It knows exactly what's going on. It's only that its legs have locked, all four of them, like an ironing board, and it was on the grass and now it's on the grass sideways, and then it's gone right over. It's still chewing. There's some people who don't get a fright so much as get stuck in one. He'd only come to the gate to look, and it was starting to spit. So he put his umbrella up and nine goats fell over. He's put it down again. He's said sorry. They get up one at a time, very stiff, like people getting off a coach, and nobody mentions it, and one of them comes over to see if he's got anything in his pocket. He has. It's a paper bag. He's thinking about how he's going to get it out without it making a noise."
 SUBJECT = "myotonic fainting goat, Tennessee, myotonia congenita, legs stiffening when startled, umbrella opening"
-PARTS = {"nucleus": "Inthewet", "membrane": "Heiscomingdown", "cytoplasm": ("Rain", "even"), "sky": "Masthead"}
+PARTS = {"nucleus": "Ithadoneowner", "membrane": "Heiscomingdown", "cytoplasm": ("Rain", "even"), "sky": "Masthead"}
 ORIGIN = {
     "maker": "living goats, and an umbrella",
     "today": "somebody who'd only come to look",

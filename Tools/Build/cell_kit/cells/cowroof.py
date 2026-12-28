@@ -17,7 +17,7 @@ SEED = 1641
 NAME = "It Has Got as Far as the Church"
 DESCRIPTION = "The river came up in the night. There was a man rang everybody up and he said get upstairs, and they all got upstairs. And in the morning it's very quiet. It's all brown, it's right up to the gutters, and there's a shed goes by, and there's a lot of apples. And there's a cow. It's on a roof. It's stood on the top with two feet down each side, and it's looking straight in front of it. And the roof's going along. There's a lady at her window with her tea, and it goes past, and it looks at her. She said it was more embarrassed than anything. She said good morning to it. It went by the school. It turned right round, quite slowly, so it could see where it had been. It mooed once, by the post office, and there was another one answered, from up the hill. They got it off at the church. They'd to take it down the stairs. It wouldn't look at the stairs. It kept its eyes shut and it held somebody's sleeve."
 SUBJECT = "A living cow standing on the roof of a floating house in a flood."
-PARTS = {"nucleus": "Weathervane", "membrane": "Itisthatway", "cytoplasm": ("Crowsdontmind", "streams"), "sky": "Walkinghouses"}
+PARTS = {"nucleus": "Itisgreener", "membrane": "Itisthatway", "cytoplasm": ("Crowsdontmind", "streams"), "sky": "Walkinghouses"}
 ORIGIN = {
     "maker": "a living cow, and a lot of rain",
     "today": "a lady at her window with her tea",

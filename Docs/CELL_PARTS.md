@@ -588,6 +588,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Nobodybreatheout | a whale in a sardine tin, and five sardines being good about it | whales, tins, fish, no room |
 | Onceroundtheblock | a dog in a flat cap taking six people for their walk | dogs, streets, lamp-posts, being pulled along |
 | Itisanutroast | a turkey who has done the dinner himself | kitchens, nuts, birds, being asked to supper |
+| Allthebettertohear | a wolf in somebody else's bed, in her cap and her spectacles | beds, woods, wolves, what big teeth |
+| Itisgreener | a cow up a ladder, seeing for herself | cows, walls, ladders, grass |
+| Itsaysitonthemenu | a toad in the hole, with a napkin on | toads, puddings, dinners, being mistaken |
+| Ithadoneowner | a goat who has had most of a car | goats, motors, chewing, careful owners |
+| Pleasedonotgetup | an otter who is the table, and four to supper | otters, rivers, tables, keeping still |
+| Twolefttofind | a panda on a bouncing ball with a face on it | pandas, bamboo, balls, bouncing |
+| Itusedtobecolder | a mammoth with a foot in each bowl of ice, and the fan on | elephants, heat, ice, summer |
+| Bendyourknees | a yeti on skis, doing as he was told | snow, slopes, skis, trees in the way |
+| Anyprizefromthetop | a unicorn at the hoopla, with five on and one coming | rings, horses, fairs, prizes |
+| Whoturnsthemoff | a stag with the lights still up in his antlers | deer, lights, winter, January |
+| Couldyougetthat | a tyrannosaur at the door, who cannot reach the bell | doors, bells, bones, short arms |
+| Sixgoesforapenny | a ram who has rung the bell with his head | sheep, fairs, hammers, winning |
 | Itislovelyout | a snowman in a deckchair with a tall drink | snow, ice, beaches, hot days |
 | Heisallours | a very big cuckoo in a small nest, and the two who feed it | nests, reeds, eggs, birds |
 | Whoiswalkingwho | one man being walked by eight dogs | dogs, parks, ropes, anything that pulls |

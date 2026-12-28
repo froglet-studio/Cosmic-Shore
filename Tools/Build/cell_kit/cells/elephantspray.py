@@ -17,7 +17,7 @@ SEED = 1736
 NAME = "He Said Just Act Natural"
 DESCRIPTION = "There's a man with a camera, he's got the hat, he's got the waistcoat with all the pockets. And there's an elephant having a drink. And he wants it a bit to the left. And it's not doing anything, it's just stood there filling up. It takes ages. It's about two gallons, it goes in the nose. And he's lying down, he's kneeling up, he's gone right in close. He's said, come on, give us something. And it's put its trunk up. And he's thought, oh, that's lovely, that. That's the one. And it's got him. It's gone right through him. It's gone in all the pockets. And he's stood there with his arms out. And it's looked at him, and it's gone back down for the other half. And it is a lovely picture. It's all grey, and there's a bit of an eye."
 SUBJECT = "An elephant squirting a trunkful of water over a wildlife photographer and his tripod"
-PARTS = {"nucleus": "Allthecreases", "membrane": "Cilia", "cytoplasm": ("Rain", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Itusedtobecolder", "membrane": "Cilia", "cytoplasm": ("Rain", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "a living elephant who had been asked",
     "today": "a man with a lot of pockets",

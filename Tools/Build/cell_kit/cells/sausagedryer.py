@@ -17,7 +17,7 @@ SEED = 1837
 NAME = "Just a Bit Off the Middle"
 DESCRIPTION = "There's a sausage dog has his hair done. He's a long haired one. He goes in on a Thursday at the same time as her, there's a lady does the dogs next door. And they put him on the table and there isn't enough table. So they've had to get another table. And she starts at his ears, and she's washing him, and she's talking to him. And by the time she's got to the far end the front's dry. And then she's got the dryer out and it all goes backwards. And his ears are stood out like an aeroplane. And he likes it. He's got his eyes shut. And she said, are you going anywhere nice? And he's thought about it. And he comes out and he's twice the size, he's like a draught excluder. And he meets her outside, and she's had hers done. And they've neither of them said anything. They're waiting for the other one."
 SUBJECT = "long-haired dachshund, a sausage dog on a groomer's table being blow dried with a hair dryer"
-PARTS = {"nucleus": "Meetinthemiddle", "membrane": "Cilia", "cytoplasm": ("Feather", "even"), "sky": "Gauze"}
+PARTS = {"nucleus": "Itsaysitonthemenu", "membrane": "Cilia", "cytoplasm": ("Feather", "even"), "sky": "Gauze"}
 ORIGIN = {
     "maker": "a living sausage dog with his eyes shut",
     "today": "a lady who asked if he was going anywhere nice",

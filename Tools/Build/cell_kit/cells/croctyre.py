@@ -17,7 +17,7 @@ SEED = 1952
 NAME = "It Has Grown and the Tyre Has Not"
 DESCRIPTION = "There's a river in Indonesia and there's a crocodile in it, and it's got a motorbike tyre on. It had its head through it when it was little and it's never got it off. So they've all had a go. There was a man came with a drone. There was a man off the television. And there was a prize, and nobody won it, because you had to be stood next to a crocodile. It's been six years. And there's a man lives by there, he sells birds. And he's got some rope and he's tied it to a log, and he's sat there three weeks with a chicken. And he's got it. And they've all sat on it. And they've got a saw and they've sawed it off. And they've let it go again. And the man's said, I just didn't like to see it."
 SUBJECT = "A Siamese crocodile in Palu, Indonesia, that lived six years with a motorcycle tyre stuck round its neck until a bird seller freed it."
-PARTS = {"nucleus": "Nest", "membrane": "Sitattheback", "cytoplasm": ("Leaf", "even"), "sky": "Nobodyelsesturn"}
+PARTS = {"nucleus": "Ithadoneowner", "membrane": "Sitattheback", "cytoplasm": ("Leaf", "even"), "sky": "Nobodyelsesturn"}
 ORIGIN = {
     "maker": "a living crocodile with a tyre on",
     "today": "a man who sells birds",

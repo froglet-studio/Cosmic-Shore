@@ -140,7 +140,7 @@ SHOTS = {
     "through": {"pos": (P1 - D1 * 200).tolist(), "target": (P1 + D1 * 100).tolist(), "fov": 92},
     "under": {"pos": (D0 * 520 + T.round_about(D0, 3.4) * 420).tolist(), "target": (P0 + D0 * 60).tolist(), "fov": 100},
 }
-PARTS = {"nucleus": "Paperlamps", "membrane": "Heisstandingin", "cytoplasm": ("Orchard", "streams"), "sky": "Armsfolded"}
+PARTS = {"nucleus": "Whoturnsthemoff", "membrane": "Heisstandingin", "cytoplasm": ("Orchard", "streams"), "sky": "Armsfolded"}
 FLORA = [
     {"species": "Clover", "element": "Space", "count": 8, "cap": 12, "sites": W.BED, "scale": 0.8},
     {"species": "FallFern", "element": "Mass", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.7},

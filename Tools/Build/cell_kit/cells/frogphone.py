@@ -17,7 +17,7 @@ SEED = 1949
 NAME = "It Is Number Four in the Queue and It Is Not Hanging Up"
 DESCRIPTION = "There's a house in Queensland, and it's been raining, and there's an old telephone in the hall. And there's a frog come in and got under the receiver, because it's cool and it's black and it's just the shape. And the phone's gone. And the lady's picked it up, and she's said, hello. And it's gone, wark. And it was her sister. And her sister's said, you want to get that seen to. And she's put it out in the garden. And it's come back. She's put it out eleven times. And it's on there now, it's got the thing up by its ear. And there's a bit of music playing, and there's a voice, it says it's important. And it's shut one eye. It can wait. It waited two years under a flower pot once."
 SUBJECT = "green tree frog sitting on an old rotary dial telephone holding the receiver"
-PARTS = {"nucleus": "MusicBox", "membrane": "Fronds", "cytoplasm": ("Drop", "even"), "sky": "Saysitagain"}
+PARTS = {"nucleus": "Itsaysitonthemenu", "membrane": "Fronds", "cytoplasm": ("Drop", "even"), "sky": "Saysitagain"}
 ORIGIN = {
     "maker": "a living frog who has been put out eleven times",
     "today": "a lady and her sister",

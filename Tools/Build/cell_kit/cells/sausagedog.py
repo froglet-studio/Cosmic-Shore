@@ -17,7 +17,7 @@ SEED = 1663
 NAME = "He Gets There Before the Rest of Him"
 DESCRIPTION = "He's a sausage dog. He's got a front and he's got a back, and there's a lot of him that's just getting from the one to the other. And the front's heard the biscuit tin. So that's off. And there's a chair leg, and it's gone round that. And you can see it arriving, down the middle of him, it's like the news coming through, and the back legs go, oh, right, and then they set off. And he's got a coat on. She knitted it. She'd done it for a normal dog and she just kept going, it's got eleven stripes in it, she ran out of the blue. And they were for badgers. They'd go down the hole, and you'd have the back end up here with a chap holding on to it. He's never met a badger. He's met a hedgehog, he was very upset. He can't do stairs, he gets half of him on one and there's nowhere to put the rest. And he's come round the chair and there's a tail. It's going away from him. And he thinks, hello, who's this."
 SUBJECT = "dachshund in a striped knitted coat curled round a chair leg after its own tail"
-PARTS = {"nucleus": "Goodboy", "membrane": "Justtheonebiscuit", "cytoplasm": ("Bone", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Itsaysitonthemenu", "membrane": "Justtheonebiscuit", "cytoplasm": ("Bone", "even"), "sky": "Hush"}
 ORIGIN = {
     "maker": "a living sausage dog, and a chair leg",
     "today": "somebody with a lot of wool",
