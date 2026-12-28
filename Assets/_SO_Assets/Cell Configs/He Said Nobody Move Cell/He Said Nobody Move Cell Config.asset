@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said Nobody Move Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said Nobody Move
+  Description: The core is the jam. It was a wasp. Nobody move, said Uncle Leonard, and it will go away. That was very good advice, and they are still taking it. He has got a cup halfway up. Auntie Jean has got her mouth open for a sandwich. It was a field then. It has got a roof on it now. The drips come down on their hats, and their hats have grown points, and some of them have met in the middle, and that is holding up quite a lot of the hill. The wasp went off in the first ten minutes. It did not even like jam. The boy saw it go. He has not said, because he was told not to move.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: cc7030d5a3c347bc2bf185706d52435a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e2de6b479e2e817b244293fd4170bd5b, type: 3}
+  Sky: {fileID: 2100000, guid: 246189b5dc19eaaf27c2c61166e097b5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 71bbf68a2ec954ef064abae190dcd3a9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 41868b43516b7f0932015935c3f8e6c9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11000
+    RestlessExit: 10800
+    FrenzyEnter: 21900
+    FrenzyExit: 21300
+    RestlessEnterVolume: 297229200
+    RestlessExitVolume: 297226000
+    FrenzyEnterVolume: 297284600
+    FrenzyExitVolume: 297275000
