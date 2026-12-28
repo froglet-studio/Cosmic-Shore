@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Came Open on the Steps of the Opera House Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Came Open on the Steps of the Opera House
+  Description: He was a big man, and he had a friend with a bad back who could not do his boots up. And it was buttons, and there were eighteen on each one, and you had a special hook. And he thought, what if they all did it at once. And he made one, and it had hooks on this side and it had eyes on that side, and there was a little sledge that ran up the middle. And he took it to the fair, and millions of people went past it, and they went to look at the big wheel. And he sold twenty, and it was to the post office, for the bags. And he did it again, and it was in a skirt. And there was a lady, and she had one, and she was going up some steps. And it was very quiet. And it started at the bottom. And it went all the way up by itself, prrrrrt, and there was nothing she could do. And you had to take it out before you washed it and sew it in again after, and there was a little book. And then there was a man from Sweden, and he was sad, and so he worked all night, and he made the teeth small and he gave them each a dimple to sit in. And they held hands. And somebody did it up and down on a boot, and he said, listen to that, it is called what it says. And there is always a bit of your shirt in it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6e1773320781868cd7d6f8551b0295ba, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5545aac1a86d9492b7c883fa7edfa8ea, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2800
+    RestlessExit: 2600
+    FrenzyEnter: 8000
+    FrenzyExit: 7400
+    RestlessEnterVolume: 28384200
+    RestlessExitVolume: 28381000
+    FrenzyEnterVolume: 28431600
+    FrenzyExitVolume: 28422000
