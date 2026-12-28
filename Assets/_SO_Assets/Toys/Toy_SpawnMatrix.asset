@@ -32089,6 +32089,90 @@ MonoBehaviour:
     - shelf: LunchUpstairsFlora
       config: LunchUpstairs Flora Time
       id: f1284fcaaa937c52e94ea033efbd6825
+  - Name: HatFirst
+    configs:
+    - shelf: HatFirstFlora
+      config: HatFirst Flora Charge
+      id: fd26b5736633445e7cfa4a8564821879
+    - shelf: HatFirstFlora
+      config: HatFirst Flora Mass
+      id: 398ab6b6819e8e3aedbba5f3b5179110
+    - shelf: HatFirstFlora
+      config: HatFirst Flora Space
+      id: 738b6b444f528746e729afc1f32644d3
+    - shelf: HatFirstFlora
+      config: HatFirst Flora Time
+      id: d1bb15a236e2ffcf12589c967c6e4f54
+  - Name: AllEngine
+    configs:
+    - shelf: AllEngineFlora
+      config: AllEngine Flora Charge
+      id: 1808c704656d7867fd36d610d7fcb717
+    - shelf: AllEngineFlora
+      config: AllEngine Flora Mass
+      id: 572a4f17553f38134fad7843ffb05fc2
+    - shelf: AllEngineFlora
+      config: AllEngine Flora Space
+      id: ab7c4fa37dea0398808ae209a1e6c4cd
+    - shelf: AllEngineFlora
+      config: AllEngine Flora Time
+      id: 9d45c46ca781d252e7aff658b6db2371
+  - Name: OneToothTooLong
+    configs:
+    - shelf: OneToothTooLongFlora
+      config: OneToothTooLong Flora Charge
+      id: 408c1679418b01bfbf985e1f73a18aed
+    - shelf: OneToothTooLongFlora
+      config: OneToothTooLong Flora Mass
+      id: 81881c13246254eba4e2207987bd04ac
+    - shelf: OneToothTooLongFlora
+      config: OneToothTooLong Flora Space
+      id: df5640d71efad64392c90240a36f4c1a
+    - shelf: OneToothTooLongFlora
+      config: OneToothTooLong Flora Time
+      id: 5ff5c9d684214092f2804c6c3339f069
+  - Name: MadeOfLeftovers
+    configs:
+    - shelf: MadeOfLeftoversFlora
+      config: MadeOfLeftovers Flora Charge
+      id: 7627b8c32d15aed6d52a39d940cecdb7
+    - shelf: MadeOfLeftoversFlora
+      config: MadeOfLeftovers Flora Mass
+      id: f8f3de4579544beec9fdbafe00eb2342
+    - shelf: MadeOfLeftoversFlora
+      config: MadeOfLeftovers Flora Space
+      id: 41abcd07f961e2acbfa2a02988c5c259
+    - shelf: MadeOfLeftoversFlora
+      config: MadeOfLeftovers Flora Time
+      id: 216caf1dc0e686b6f7ffdfbbc6e2d421
+  - Name: MindTheTeeth
+    configs:
+    - shelf: MindTheTeethFlora
+      config: MindTheTeeth Flora Charge
+      id: 2fd34d97ace3feee492d600e84bbc97f
+    - shelf: MindTheTeethFlora
+      config: MindTheTeeth Flora Mass
+      id: 4363acfc57f6662e13b01ecd85560546
+    - shelf: MindTheTeethFlora
+      config: MindTheTeeth Flora Space
+      id: 13ebaf023fa08e98c2c570641374dfd6
+    - shelf: MindTheTeethFlora
+      config: MindTheTeeth Flora Time
+      id: 4b1577b147e7cbdabab7d13e73273b6d
+  - Name: MostlyBill
+    configs:
+    - shelf: MostlyBillFlora
+      config: MostlyBill Flora Charge
+      id: b5be518162cf40fc6a5ae40c05a5571b
+    - shelf: MostlyBillFlora
+      config: MostlyBill Flora Mass
+      id: a4f775fad5d1c02ecd820865f8fdc266
+    - shelf: MostlyBillFlora
+      config: MostlyBill Flora Space
+      id: 091237d43e620634d442346b58db19f5
+    - shelf: MostlyBillFlora
+      config: MostlyBill Flora Time
+      id: 2ad747bcc66a78908edd53fffb01a3df
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -36732,6 +36816,18 @@ MonoBehaviour:
     Description: "There was no room left to turn them, so it turns the head. Each element is its own plant."
   - Species: LunchUpstairs
     Description: "By the time a mouthful arrived, it had forgotten ordering. Each element is its own plant."
+  - Species: HatFirst
+    Description: "It never once fitted between two trees. Each element is its own plant."
+  - Species: AllEngine
+    Description: "Mostly engine. The rest is a straw. Each element is its own plant."
+  - Species: OneToothTooLong
+    Description: "It has one tooth. It went with that. Each element is its own plant."
+  - Species: MadeOfLeftovers
+    Description: "Someone emptied the spare parts drawer. It swims beautifully. Each element is its own plant."
+  - Species: MindTheTeeth
+    Description: "Yawning took planning. Each element is its own plant."
+  - Species: MostlyBill
+    Description: "It looks heavy. It is packing foam. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

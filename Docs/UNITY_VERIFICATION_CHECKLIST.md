@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 OneToothTooLong, MindTheTeeth, MostlyBill, MadeOfLeftovers, HatFirst, AllEngine (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **OneToothTooLong**: does the long tooth read as twisted?
+2. **MindTheTeeth**: sabre-toothed cat, or walrus?
+3. **MostlyBill**: are the struts inside the bill visible?
+4. **MadeOfLeftovers**: platypus, or a beetle with pincers?
+5. **HatFirst**: giant elk, or moose?
+6. **AllEngine**: does the flower read as a flower?
+
 ## 🔴 LunchUpstairs, SailFirst, MostlyEyes, NotOneTooth, TwoSpades, DoorAndHammer (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
