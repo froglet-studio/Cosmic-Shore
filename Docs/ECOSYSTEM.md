@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Will Come to Me, Have You Tried Asking Somebody, It Would Not Dream of Just Rolling In, It Goes On After the Picnic, One More Chapter, It Was Up Half the Night** (2026-12-25), six cells:
+
+- **It Will Come to Me**: It got all the way up. It's stood there. It goes back down to where it was when it thought of it, and then it comes up again, and it's been doing that all day.
+- **Have You Tried Asking Somebody**: It's a road and it's lost. It's got the map out. It's been round the church three times and there's a queue of cars behind it, and it won't ask.
+- **It Would Not Dream of Just Rolling In**: It knocks. It's got a card. It does up one side of the street and down the other, and there's a mat worn right through at number nine.
+- **It Goes On After the Picnic**: It's all behind the curtain, in its costume. It can hear them unpacking the sandwiches. There's one drop gone on early and it's stood there, on its own, in the light.
+- **One More Chapter**: It's gone half past nine and it's still up. It's a good one, it's nearly at the end. There's a whole town sat on the edge of the bed, waiting to go off.
+- **It Was Up Half the Night**: It was nearly up. It'd got one arm out, over the hill, all pink. Then it's gone back under. There's a cockerel stood by the bed with a face on it.
+
 **Do Not Wake It, It Has Had a Long Day, It Knows What You Said, It Is Everybody Looking at the View, And the Washing, It Will Not Do It While You Are Watching, It Only Wants to Sniff the Others** (2026-12-25), six cells:
 
 - **Do Not Wake It, It Has Had a Long Day**: It goes up, and it goes down. There's a caravan trying to get across on tiptoe. They've all got their bells in socks.

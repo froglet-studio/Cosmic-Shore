@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Will Come to Me, Have You Tried Asking Somebody, It Would Not Dream of Just Rolling In, It Goes On After the Picnic, One More Chapter, It Was Up Half the Night (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Will Come to Me, Have You Tried Asking Somebody, It Would Not Dream of Just Rolling In, It Goes On After the Picnic, One More Chapter, It Was Up Half the Night". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Will Come to Me**: Up inside the curl, along under the lip, and out over the towels
+2. **Have You Tried Asking Somebody**: Three times round the church, and stop when the map comes out
+3. **It Would Not Dream of Just Rolling In**: Down the middle of the street, through the rest of it, and mind the gates
+4. **It Goes On After the Picnic**: In through the gap in the curtain, and don't knock anybody's hat off
+5. **One More Chapter**: Over its shoulder, down the page, and tiptoe past the town
+6. **It Was Up Half the Night**: Under the elbow, round the clock, and don't look at the cockerel
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Do Not Wake It, It Has Had a Long Day, It Knows What You Said, It Is Everybody Looking at the View, And the Washing, It Will Not Do It While You Are Watching, It Only Wants to Sniff the Others (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Do Not Wake It, It Has Had a Long Day, It Knows What You Said, It Is Everybody Looking at the View, And the Washing, It Will Not Do It While You Are Watching, It Only Wants to Sniff the Others". Never run in Unity. Toy Box, Cell Selector.
