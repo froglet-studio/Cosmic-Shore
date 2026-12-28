@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Up Is Only a Good Idea if They Cannot Do Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: Up Is Only a Good Idea if They Cannot Do Up
+  Description: There was a tree and there were lemurs in it. And they were right at the top and they had their feet up. And there was something down at the bottom. It was brown and it was long, it was nearly all of it long, and it had looked up the tree. And there was a lemur said, it is all right, it can not do up. And it had put a foot on the tree. And they had watched it. It had ankles that went the wrong way. And it had come up the tree as if the tree was lying down. And there was a silence. And somebody had said, what did you say that it could not do. And they had all gone. They went from this one to that one with their arms out, and it had gone after them, it went round and it went over, and its tail was as long as it was and it went round last. And there was one lemur who had not gone. She was old and she had seen a few. She had stopped where she was with her hands round her knees. And it had come up on the bough. And it was puffing. And she had looked at it. And she had said that they do this every Thursday, and has anybody ever caught one. And it had thought. And it had sat down. There was a very good view. And there were the tops of all the trees. Fly in up the trunk, along its back, round the core, and do not say it can not do up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 57ea87272678fa2359c5582fd2cb07d6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 552f595e41ca96e477b2a50946c060ae, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 33672200
+    RestlessExitVolume: 33669000
+    FrenzyEnterVolume: 33720600
+    FrenzyExitVolume: 33711000

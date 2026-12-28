@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was the Third Time That Week That Somebody Sat Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was the Third Time That Week That Somebody Sat Down
+  Description: There was a wood and it was dark, and it was hot in it, and there was a smell. And it was popcorn. It was hot buttered popcorn with salt on. And there was a man and he had said, there can not be. And he had gone along with his nose up. And he had thought that there would be a door with some lights round it and a lady in a little window. And there was a tree. And there was something lying along the bough. It was black and it was all in tufts, and it had white whiskers going out as far as here, and it had wrapped the end of its tail on the bough so as not to fall off if it nodded. And it had looked at him. And he had looked at it. And he had sat down. He could not think what else to do. And there was a lady had come through the ferns with her good bag. And she had said, has it started. And he had said, not yet. And she had sat down. And they had sat there in the dark in a row, and the moon had come up on the one side, and there were bats in it. And there was a bit of a rustle. And it had yawned. It was a very big one, there were a lot of teeth in it. And there was somebody at the back had clapped. Fly in down the whiskers, up to the nose, round the core, and is anybody sitting here.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dc3397bb74bc3892000109a30b94d36d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c6867af46081d9df0c9ebffd9f52a537, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ec0ed23acec148974b3141fc2cfdba99, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7050dc9d5c8c547f83e56bf3dac801f3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 22192200
+    RestlessExitVolume: 22189000
+    FrenzyEnterVolume: 22240600
+    FrenzyExitVolume: 22231000

@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, They Had Been Behind It Since It Was Built and Had Views to It Would Be Down Directly and It Had Said That on Monday (2026-12-27, `claude/forest-cells-193`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{wainscotwood,parquetwood,samovarwood,capercailliewood,longhornwood,hawfinchwood,coatiwood,fossawood,binturongwood,slowwormwood,treesnakewood,cuscuswood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] They Had Been Behind It Since It Was Built and Had Views: in at the fireplace, along the skirting, round the core, and wipe your feet.
+- [ ] One Two Three One Two Three Sorry One Two Three: in over the floor, round with the dancers, round the core, and sorry.
+- [ ] There Is Always Another Glass and There Is Always More Jam: in at the tap, up past the coals, round the core, and hold it by the handle.
+- [ ] He Did the Horse and Then He Did the Cork: in under the tail, up over the feathers, round the core, and pop.
+- [ ] It Had Known You Were Coming Since a Week Last Wednesday: in along the stripes, round the corner, round the core, and send back word.
+- [ ] He Had Only Come for the Middle and He Was Not Sorry: in at the beak, between the top and the bottom, round the core, and mind the seam.
+- [ ] Tails up, Noses Down, and Whose Sandwich Was That: in at the back, along under the tails, round the core, and pass the sandwich.
+- [ ] Up Is Only a Good Idea if They Cannot Do Up: in up the trunk, along its back, round the core, and do not say it can not do up.
+- [ ] It Was the Third Time That Week That Somebody Sat Down: in down the whiskers, up to the nose, round the core, and is anybody sitting here.
+- [ ] It Had Three Names and Not One of Them Was True: in at the nose, round and under and over, round the core, and do not say worm.
+- [ ] There Were Fifteen Yesterday and There Are Sixteen Today: in between the vines, count them, round the core, and count them again.
+- [ ] It Would Be Down Directly and It Had Said That on Monday: in over the arms, round the spots, round the core, and five more minutes.
+
 ## 🔴 Twelve forests, The Angels Had Been Holding It up and Had Never Been Asked to They Planted Two Hundred Million Trees to Lean On (2026-12-27, `claude/forest-cells-192`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{hammerbeamwood,kalimbawood,bagatellewood,logcabinquiltwood,hardtackwood,winecorkwood,leafhopperwood,horehoundwood,roodscreenwood,sluicewood,oxcartwood,shelterbeltwood}.py`.

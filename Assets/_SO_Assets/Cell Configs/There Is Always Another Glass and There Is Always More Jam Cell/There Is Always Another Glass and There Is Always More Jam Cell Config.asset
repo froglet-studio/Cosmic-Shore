@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Always Another Glass and There Is Always More Jam Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Always Another Glass and There Is Always More Jam
+  Description: There was a hut and it was in the snow and it was a long way in. And there was a samovar in it as big as a lady, and it had a chimney up its middle, and you put in the fir cones. And it sang. It had a teapot sat on its head like a hat. And there was a grandmother. And there was a man came in and he had lost his horse, and she had said sit down and she had given him a glass. And there was jam. And there was a lady had come and she had lost her way, and there was a soldier who had lost his war. And there was a knock. And it was a bear. And he had not lost anything, he had only got cold feet. And there was a bit of a silence. And she had said, sit down. And they had all moved up. And he had held it in both hands. And he had put the jam in all at once. And nobody had said a word. And there was a tale going round, it had wolves in it, and the bear had looked into his glass. He said that he had met them, and they were not like that at home. And it had snowed right up over the window. And the tap was going round. And it was the spring. And there was the horse, stood outside looking in. And she had got down another glass. Fly in at the tap, up past the coals, round the core, and hold it by the handle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 58fbde1cd5f882d815fe367fe02f60fe, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cbde45a3afb1d16d731184e5df655f97, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 49392200
+    RestlessExitVolume: 49389000
+    FrenzyEnterVolume: 49441600
+    FrenzyExitVolume: 49432000

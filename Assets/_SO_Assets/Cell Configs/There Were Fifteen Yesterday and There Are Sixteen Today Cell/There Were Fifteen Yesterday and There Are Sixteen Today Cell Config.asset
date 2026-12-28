@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Were Fifteen Yesterday and There Are Sixteen Today Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Were Fifteen Yesterday and There Are Sixteen Today
+  Description: There was a wood with vines in it, and they hung right down. And there was a frog who lived in the middle, and it was a tidy sort of a frog and it knew them all. And there were fifteen. And there was a morning, and it had got up and it had said good morning to them. It went round. And it had got to sixteen. And it had stopped. And it had gone back to the beginning and it had counted with its finger. And they were all hanging there. They were green and they all had leaves on, and there was a bit of a wind and they had swayed. And there was one had swayed when there was not. And the frog had looked at that one. And it was a very good vine. You could not fault it. It had even got its mouth shut. And the frog had thought about it. And it had said out loud, I do like that new one. It had said that it was much the best. And it was a good deal greener than the others. And there was a silence. And there was a sort of a pink come up on it. And it had said, do you think so. And you can not do that if you are a vine. And there were fifteen. And there was a noise in the leaves a long way over there like somebody who could kick themselves, if they had a foot. Fly in between the vines, count them, round the core, and count them again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2f8a02ca2a42fd8149a9bea802738d30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 259419fb52a8eda0bb0ea80d5c9e256c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 28fe976358a63fd0ffbae891e719826f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 12349200
+    RestlessExitVolume: 12346000
+    FrenzyEnterVolume: 12395600
+    FrenzyExitVolume: 12386000
