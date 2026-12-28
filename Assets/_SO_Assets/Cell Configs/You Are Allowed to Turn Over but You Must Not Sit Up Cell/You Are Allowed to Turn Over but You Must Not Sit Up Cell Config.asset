@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Are Allowed to Turn Over but You Must Not Sit Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Are Allowed to Turn Over but You Must Not Sit Up
+  Description: It is a tree, and there are mattresses under it, and there are some people on them, and it is a competition, and it is very hard. And it is in a village in Montenegro, up in the hills, and there is a joke about the people there, everybody says that they are lazy. And they said, right. And they made it a race. And you lie down. And that is it. And the last one who is lying down is the winner. And there was one who did it for a bit more than two days, and they thought that was a lot. And then somebody did it for five. And then somebody did fifty days. And they bring you your dinner, and you eat it on your side. And you can have a book. And you can have your phone. And you can go to the toilet, ten minutes in every eight hours, but you have to come straight back and you have to lie down. And if you sit up then you are out. And there was a lady and she sat up because a cat came. And one had visitors. And there is a list of ten rules for the place, and one of them is, a person is born tired and lives to have a rest. And one is, if you feel like you want to work, sit down and wait until it goes away. And it was a thousand euros. And he got up to fetch it. And he fell over.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7a66941e1c49b2638c5ff714e81c5f3c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 79f229f3206d414a402e0ec61c817169, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1adeede00f658b8cb5fc075ab6aa457f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 69117200
+    RestlessExitVolume: 69114000
+    FrenzyEnterVolume: 69164600
+    FrenzyExitVolume: 69155000

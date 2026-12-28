@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: If You Did Not Pay Then You Got the Cannon Cell Config
+  m_EditorClassIdentifier:
+  CellName: If You Did Not Pay Then You Got the Cannon
+  Description: It is a barrel and it is on a pole and there are some sailors carrying it, and there is a man in red with a very big axe, and he says, halt, and it is so that he can have a drink. And there is a castle by the river, and if a ship went past, it had to give the castle some of what it had got. And if it was wine it was two barrels, one from the front and one from the back. And if it was oysters then it was a basket, and it was mussels, and it was cockles. And if a cow fell in the river off the bridge, and it was still swimming, it was his. And if a cart fell in the ditch it was his, and the horse, and the cherries. And if a swan came under the bridge he got the swan. And if you did not stop there was a cannon. And he was called the constable. And now it is only the navy, and it is only sometimes. And they have a big ship, and they come up the steps in their best hats, with the barrel on some oars, and there are drums. And they have to say who goes there. And they know who it is. And he says thank you very much. And they all go inside. And the ravens come and look. And in a while you can hear some singing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 513c8ddf66cd89a39df2f81a7b69aa1e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2c0f37e87169965e44610615f0cd08a1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 74676200
+    RestlessExitVolume: 74673000
+    FrenzyEnterVolume: 74722600
+    FrenzyExitVolume: 74713000

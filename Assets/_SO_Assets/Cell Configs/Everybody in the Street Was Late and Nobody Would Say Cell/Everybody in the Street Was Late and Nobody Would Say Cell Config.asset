@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody in the Street Was Late and Nobody Would Say Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody in the Street Was Late and Nobody Would Say
+  Description: It is a clock and it is as big as a cart, and it is on the wall of a pub, and there is a crowd in front of it looking up. And there was the prime minister again, the one with the hats, and he said, I will have five shillings for every clock. And if you had a gold watch it was ten. And everybody went home and they put the clock in the cupboard. And you could hear it. And the taxman said, what is that ticking? And they said, it is a beetle. And nobody bought a clock, and nobody mended a clock, and all the clock men had nothing to do, thousands of them, and they had to go and dig. And nobody knew when dinner was. And the pub man was clever, and he got an enormous one, with big gold numbers and no glass on it. And he hung it up. And everybody came in to look at the time. And they had to have a drink, or it was rude. And they said, oh, is that the time, I will have another one. And it only lasted nine months, and the prime minister said, all right, it was a bad one, I am sorry. And he said it in the parliament. And they got the clocks out again. And they were all different. And they still call it by his act. And it is ten past.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 56ee98b22585a470aa4cdb7c324045cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 44a00f22ea43d1885904d5a38da566b2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d402f84ef6beb483b95f3b3ad0c0743d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 11600
+    FrenzyExit: 11000
+    RestlessEnterVolume: 56782200
+    RestlessExitVolume: 56779000
+    FrenzyEnterVolume: 56828600
+    FrenzyExitVolume: 56819000

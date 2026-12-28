@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Were Nine of Them and They Each Had a Different Song Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Were Nine of Them and They Each Had a Different Song
+  Description: It is a cellar and there are nine big cheeses, and each one is in its own wooden box, and there is a little loudspeaker in with it. And there was a man in Switzerland, and he was a cheese man and he was also a vet, no, he liked bugs, no, he liked music. And he thought, there are tiny things in a cheese and they are alive, and they make it taste, and what if they can hear? And so he played it to them, for six months, all day and all night, the same song. And one had Mozart, and one had rock and roll, and one had techno, and one had a drum, and one had hip hop. And there was one that did not get anything, and it just sat there in the quiet and it thought. And then some people with very good noses came, and they had blindfolds on, and they ate some of each one. And they said, that one. And it was the hip hop. And they did it again to make sure, and they said, that one. And it was fruity. And its holes were bigger. And the other cheeses were a bit put out. And the one with Mozart said, well. And the man was very happy. And he was going to try the blues. And when he went to bed he turned the light out. And he left the speaker on. And you could see the lid, going up and down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce994cda4555ce67a0fba40b58421a05, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f13be9376b5b11a89eead9bf09668083, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d69d483316573662afd5e38af3611235, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 67093200
+    RestlessExitVolume: 67090000
+    FrenzyEnterVolume: 67140600
+    FrenzyExitVolume: 67131000
