@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 NobodyHereButSand, SameRoof, DressedForTheCold, FourWaysToSaveUp, WhoWhoWhoWho, SixIsEnough (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NobodyHereButSand**: is the moray an eel in its hole?
+2. **SameRoof**: can the four pond insects be told apart?
+3. **DressedForTheCold**: does the sabre-toothed cat read as a cat, or an elephant?
+4. **FourWaysToSaveUp**: is the rhizome a root, or a caterpillar?
+5. **WhoWhoWhoWho**: four owls?
+6. **SixIsEnough**: are the basalt columns stone, or a block of flats?
+
 ## 🔴 OneJobFourWirings, LaidWithCare, DependsWhereDinnerIs, DependsHowFast, ThreeKindsOfPull, DependsOnTheTrip (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
