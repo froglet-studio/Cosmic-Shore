@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Closed on the Wednesday, Dave Has Landed on the Wrong One, It Came Away in One Piece, The Chin Is in the Next Village, There Is a Family in the Left One, They Have Got Until Ten Past (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Closed on the Wednesday, Dave Has Landed on the Wrong One, It Came Away in One Piece, The Chin Is in the Next Village, There Is a Family in the Left One, They Have Got Until Ten Past". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Closed on the Wednesday**: In and out of the folds, round the bent chimneys, and mind the people on the grass
+2. **Dave Has Landed on the Wrong One**: Off the end of the run up and from post to post, and give Dave a wave
+3. **It Came Away in One Piece**: Right round inside the break, between the two halves, and back past the clock
+4. **The Chin Is in the Next Village**: Down past the eyes, all the way along the nose, and under the bunting on the chin
+5. **There Is a Family in the Left One**: Round the laces, between the legs, and up into the weather to hear about it
+6. **They Have Got Until Ten Past**: Low and quiet over the flat sea, over the hill, and once round the storm's hat
+7. Frame rate in each with the plants grown.
+
 ## 🔴 He Only Wanted a Table by the Window, It Was Something About Marmalade, She Has Got a Leaf Now, They Are Only at the Ears, It Is on the Hook by the Door, They Went Up on the Friday (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "He Only Wanted a Table by the Window, It Was Something About Marmalade, She Has Got a Leaf Now, They Are Only at the Ears, It Is on the Hook by the Door, They Went Up on the Friday". Never run in Unity. Toy Box, Cell Selector.

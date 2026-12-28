@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Closed on the Wednesday, Dave Has Landed on the Wrong One, It Came Away in One Piece, The Chin Is in the Next Village, There Is a Family in the Left One, They Have Got Until Ten Past** (2026-12-25), six cells:
+
+- **It Closed on the Wednesday**: The business has folded. It went in half on the Wednesday, and then in half again. He has got it down to about the size of a tea towel. There were three hundred people worked there. They are all standing on the grass. He says it might open up again in the spring, if you give it a shake.
+- **Dave Has Landed on the Wrong One**: They are jumping to conclusions. They are quite a long way off, the conclusions, they are on posts. You take a good run at it. She has cleared the evidence altogether. Dave has landed on the butler. There was no butler. And he will not come down.
+- **It Came Away in One Piece**: They have made a clean break. It went right across, about eleven o clock, and half the town went that way, and half the town went this way. It is a lovely break, there are no crumbs. He is on this side, and his dinner is on that side. They have asked if they can have the clock back.
+- **The Chin Is in the Next Village**: It is a long face. It has been long since the results came in. You go down past his eyes, that is about ten minutes, and then there is the nose, and you want to take sandwiches for the nose. The chin is in the next village. They have hung some bunting on it, and he says no, it is nice of you.
+- **There Is a Family in the Left One**: He has got too big for his boots. It was the promotion. He went straight out of the top of them. He is up there now with his head in the weather, talking about himself. So they have let the boots. There is a family in the left one, with curtains, and the right one is a dentist.
+- **They Have Got Until Ten Past**: It is the calm before the storm. Somebody has to put it out. They have ironed the sea, and they have asked the trees to hold still, and there is a man going round with a feather checking. It is lovely. And over the hill the storm is sitting on a chair with its hat on its knees, looking at its watch.
+
 **He Only Wanted a Table by the Window, It Was Something About Marmalade, She Has Got a Leaf Now, They Are Only at the Ears, It Is on the Hook by the Door, They Went Up on the Friday** (2026-12-25), six cells:
 
 - **He Only Wanted a Table by the Window**: He has pulled a few strings. There are about four hundred of them, they come down out of the dark, and he did not like to ask. The first one put the lights on in Norway. The second one was a goose. And he has just given the red one a little tug, and somewhere a long way up, somebody said what.
