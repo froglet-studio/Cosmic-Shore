@@ -236,7 +236,7 @@ SHOTS = {
     "school": eye([0, -300, -1750], [0, -600, -740], 50),
     "goat": eye([250, -100, -1500], [400, -230, -560], 44),
 }
-PARTS = {"nucleus": "Bells", "membrane": "Kites", "cytoplasm": ("Feather", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Bells", "membrane": "Kites", "cytoplasm": ("Feather", "streams"), "sky": "Longwaydown"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

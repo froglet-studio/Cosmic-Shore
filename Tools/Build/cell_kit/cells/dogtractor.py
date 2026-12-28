@@ -17,7 +17,7 @@ SEED = 2060
 NAME = "It Has Seen Him Do It a Hundred Times"
 DESCRIPTION = "A dog driving a tractor, and the core's the engine. He'd only got down to shut the gate. He'd left it running, he'd left the brake off, and the dog was on the seat because it's always on the seat. And it's put its foot on something. And it's gone down the field, quite straight. It's gone through the hedge. It's gone over the road, and there was a lady coming the other way, and she's said the dog had looked at her. It's gone out the other side. And it's sat there with both its paws up on the wheel and its ears back. And it isn't barking. It's concentrating."
 SUBJECT = "A sheepdog collie driving a tractor across a field"
-PARTS = {"nucleus": "Gears", "membrane": "Foam", "cytoplasm": ("Grain", "even"), "sky": "Scarecrows"}
+PARTS = {"nucleus": "Gears", "membrane": "Foam", "cytoplasm": ("Grain", "even"), "sky": "Itusedtobequiet"}
 ORIGIN = {
     "maker": "a living sheepdog at the wheel",
     "today": "a man running, a long way back",

@@ -17,7 +17,7 @@ SEED = 1599
 NAME = "It Wanted to Know What the Noise Was"
 DESCRIPTION = "There's a pool by the launch pad. It's for the noise, they tip it all over the bottom so it doesn't shake itself to bits. And it's a nice pool, it's warm, there's flies. And there's a frog who thinks so. Well, it's a Friday night, it's the sixth of September, it's all quiet, there's some people on a beach with blankets. They're sending a thing to the moon to see if it's got any air. And they've got a camera on a stick that takes a picture when it hears a bang. And it hears a bang. And in the morning there's a man going through them, there's fire, and there's fire, and there's more fire, and he stops. He gets his glasses. There's the rocket going up, all lit, it's beautiful. And there's a frog. It's as high as a house, it's got its arms out, it's looking straight at him. They put it out to the newspapers, they said the frog is real, they said its condition is uncertain. It'd only gone out for a sit down."
 SUBJECT = "The frog photobombing the NASA LADEE Minotaur rocket launch at Wallops Island in 2013, thrown up spreadeagled."
-PARTS = {"nucleus": "Onewilldoit", "membrane": "Nearlyhadit", "cytoplasm": ("Leapyear", "even"), "sky": "Moonwalkers"}
+PARTS = {"nucleus": "Onewilldoit", "membrane": "Nearlyhadit", "cytoplasm": ("Leapyear", "comets"), "sky": "Moonwalkers"}
 ORIGIN = {
     "maker": "a living frog, and a rocket to the moon",
     "today": "somebody who'd found a nice pool",

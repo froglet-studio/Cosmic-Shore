@@ -223,7 +223,7 @@ SHOTS = {
     "cake": eye([-640, 900, -640], [0, 0, 0], 92),
     "behind": eye([620, 420, 980], [0, 80, 0], 90),
 }
-PARTS = {"nucleus": "Bagpiper", "membrane": "Veins", "cytoplasm": ("Rain", "streams"), "sky": "Thunderhead"}
+PARTS = {"nucleus": "Bagpiper", "membrane": "Veins", "cytoplasm": ("Rain", "heart"), "sky": "Thunderhead"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

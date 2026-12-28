@@ -237,7 +237,7 @@ SHOTS = {
     "rope": eye([-500, 900, -1650], [80, 640, -200], 44),
     "boat": eye([260, 60, -1850], [120, -640, -560], 44),
 }
-PARTS = {"nucleus": "Bells", "membrane": "Kites", "cytoplasm": ("Feather", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Bells", "membrane": "Kites", "cytoplasm": ("Feather", "streams"), "sky": "Theysaiditwasfair"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

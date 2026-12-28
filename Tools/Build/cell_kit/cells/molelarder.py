@@ -17,7 +17,7 @@ SEED = 2089
 NAME = "It Has Got Some In, in Case It Is a Hard Winter"
 DESCRIPTION = "A mole in its larder, over the core, with worms all the way round. They're not dead. It's bitten them once each, just behind the front, and they can't go anywhere. It's not cruel, it's a fridge. It's got four hundred and seventy. It's got them in knots, in the walls. It comes along of an evening, and it doesn't put a light on, it doesn't know what a light is. And it goes along them with its nose. It has a bit of a sort. And it's supposed to be saving them. It's only October. And there's one there that's the big one. And it's gone past it, and it's gone past it again. It's having the big one."
 SUBJECT = "A European mole's underground larder of live earthworms."
-PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Grain", "even"), "sky": "Well"}
+PARTS = {"nucleus": "Fourtowatch", "membrane": "Shehasntnoticed", "cytoplasm": ("Grain", "even"), "sky": "Well"}
 ORIGIN = {
     "maker": "a living mole who's only looking",
     "today": "about four hundred and seventy worms",

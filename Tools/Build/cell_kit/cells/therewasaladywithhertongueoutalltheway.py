@@ -249,7 +249,7 @@ SHOTS = {
     "tuba": eye([150, -300, -1300], [420, -440, -200], 46),
     "along": eye([-1500, -100, -700], [0, -250, -60], 64),
 }
-PARTS = {"nucleus": "Gramophones", "membrane": "Rainclouds", "cytoplasm": ("Spore", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Gramophones", "membrane": "Goeswithanything", "cytoplasm": ("Spore", "even"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

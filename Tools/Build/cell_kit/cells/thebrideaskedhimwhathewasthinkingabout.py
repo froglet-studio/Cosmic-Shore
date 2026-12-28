@@ -237,7 +237,7 @@ SHOTS = {
     "bride": eye([300, -350, -1650], [250, -620, -620], 42),
     "side": eye([1350, 500, -1400], [0, -20, 0], 62),
 }
-PARTS = {"nucleus": "Gyroid", "membrane": "Mobiles", "cytoplasm": ("Pip", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Gyroid", "membrane": "Mobiles", "cytoplasm": ("Pip", "even"), "sky": "Barrel"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

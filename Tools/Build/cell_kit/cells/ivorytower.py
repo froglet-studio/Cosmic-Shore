@@ -543,7 +543,7 @@ SHOTS = {
     "queue": look(F * 760 + UP * 130 + S * 250, F * 520 + UP * 400, 100, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Rigging", "cytoplasm": ("Wreck", "streams"), "sky": "Pencil"}
+PARTS = {"nucleus": "Peel", "membrane": "Rigging", "cytoplasm": ("Wreck", "streams"), "sky": "Heonlynodded"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

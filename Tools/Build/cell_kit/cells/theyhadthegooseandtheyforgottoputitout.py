@@ -230,7 +230,7 @@ SHOTS = {
     "goose": eye([-300, -250, -1850], [20, -600, -700], 40),
     "riders": eye([-500, 1150, -1350], [60, 680, 0], 48),
 }
-PARTS = {"nucleus": "Campfires", "membrane": "Signals", "cytoplasm": ("Grain", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Campfires", "membrane": "Tryingnotto", "cytoplasm": ("Grain", "streams"), "sky": "Pinpricks"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

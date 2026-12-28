@@ -244,7 +244,7 @@ SHOTS = {
     "banvard": eye([-500, -200, -1700], [-330, -480, -350], 48),
     "handle": eye([1100, 0, -1450], [560, -400, -250], 46),
 }
-PARTS = {"nucleus": "Paddlesteamer", "membrane": "Chandeliers", "cytoplasm": ("Star", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Paddlesteamer", "membrane": "Chandeliers", "cytoplasm": ("Star", "even"), "sky": "Phonographs"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

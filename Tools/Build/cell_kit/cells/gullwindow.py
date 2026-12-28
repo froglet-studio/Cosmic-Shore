@@ -17,7 +17,7 @@ SEED = 2027
 NAME = "It Is Five to Eight and It Would Like Its Sausage"
 DESCRIPTION = "A gull at the kitchen window, tapping, and the core's what's in the pan. It's come every day since May. He gave it one, once, because it had a bad foot. And it hasn't got a bad foot. It's never had a bad foot. It taps. And if you don't come it taps harder, and if you still don't come it goes round and taps on next door and then comes back, so you know. He went to Spain for a week. He'd to get somebody in. He's told his daughter it's for the cat. They haven't got a cat. They had a cat."
 SUBJECT = "A herring gull tapping at a kitchen window every morning for a sausage."
-PARTS = {"nucleus": "Splash", "membrane": "Fronds", "cytoplasm": ("Feather", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Splash", "membrane": "Onelongone", "cytoplasm": ("Feather", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "a living gull at five to eight",
     "today": "somebody in a dressing gown with a sausage",

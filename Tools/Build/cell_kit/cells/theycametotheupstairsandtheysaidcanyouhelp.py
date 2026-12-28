@@ -228,7 +228,7 @@ SHOTS = {
     "miners": eye([-500, -250, -1800], [-40, -640, -600], 46),
     "side": eye([1500, 500, -1100], [0, 0, 0], 58),
 }
-PARTS = {"nucleus": "Lightship", "membrane": "Gaslights", "cytoplasm": ("Grain", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Lightship", "membrane": "Gaslights", "cytoplasm": ("Grain", "even"), "sky": "Highwire"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

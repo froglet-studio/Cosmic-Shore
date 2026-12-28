@@ -165,7 +165,7 @@ SHOTS = {
     "tent": eye([300, 220, -1000], [700, 440, -460], 88),
     "penguins": eye([380, -380, 1040], [-160, -560, 520], 104),
 }
-PARTS = {"nucleus": "Henhouse", "membrane": "Ascent", "cytoplasm": ("Mitten", "even"), "sky": "Icebergs"}
+PARTS = {"nucleus": "Henhouse", "membrane": "Shutthedoorplease", "cytoplasm": ("Mitten", "even"), "sky": "Icebergs"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},

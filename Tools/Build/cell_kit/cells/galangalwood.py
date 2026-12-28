@@ -261,7 +261,7 @@ SHOTS = {
     "above": {"pos": P(200, 880, 600).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(480, -420, 900).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Husk", "membrane": "Steam", "cytoplasm": ("Spoon", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Husk", "membrane": "Thatisnotthebell", "cytoplasm": ("Spoon", "even"), "sky": "Afterglow"}
 FLORA = [
     {"species": "Orchid", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.45},
     {"species": "Palm", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

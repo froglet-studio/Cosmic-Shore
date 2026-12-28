@@ -243,7 +243,7 @@ SHOTS = {
     "dolley": eye([-100, -100, -1950], [400, -430, -500], 48),
     "ladder": eye([-900, 150, -1700], [-520, -60, 0], 56),
 }
-PARTS = {"nucleus": "Candles", "membrane": "Bunting", "cytoplasm": ("Ash", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Candles", "membrane": "Bunting", "cytoplasm": ("Ash", "streams"), "sky": "Thatisthelastplate"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

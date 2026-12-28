@@ -17,7 +17,7 @@ SEED = 2088
 NAME = "Everybody Else Has Come to Stand Underneath"
 DESCRIPTION = "An elephant with its head against a tree, giving it a shake, and the core's one of the fruits coming down. It's a good tree. He's had his eye on it for a fortnight, he's been and smelled it every day. And today it's right. And he's put his head on it, and he's leaned, and he's stopped leaning, and he's leaned. And it's coming down like hail. And there's four warthogs who weren't here a minute ago. And there's some baboons, and something small with stripes. And they've all just happened to be passing. And he's not even had one yet. There's one on his head. He can feel it. He can't reach it."
 SUBJECT = "An African elephant shaking a marula tree to bring down the fruit while warthogs wait."
-PARTS = {"nucleus": "Gyroid", "membrane": "Veins", "cytoplasm": ("Leaf", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Thelightisnotgood", "membrane": "Veins", "cytoplasm": ("Leaf", "even"), "sky": "Afterglow"}
 ORIGIN = {
     "maker": "a living elephant who planned this",
     "today": "four warthogs who were just passing",

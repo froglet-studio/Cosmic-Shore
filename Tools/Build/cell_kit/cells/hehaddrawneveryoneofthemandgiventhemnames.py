@@ -231,7 +231,7 @@ SHOTS = {
     "mountain": eye([150, -650, -1700], [80, -760, -300], 60),
     "threads": eye([-300, 350, -1500], [-300, 220, 100], 70),
 }
-PARTS = {"nucleus": "Meander", "membrane": "Planets", "cytoplasm": ("Grain", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Meander", "membrane": "Planets", "cytoplasm": ("Grain", "streams"), "sky": "Eyepieces"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

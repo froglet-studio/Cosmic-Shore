@@ -17,7 +17,7 @@ SEED = 1556
 NAME = "That Is Dinner and It Is Going Home"
 DESCRIPTION = "It's half past midnight and there's nobody on the stairs. And there's a slice of pizza coming down them. It's got it by the thin end. It comes down one step, and it turns round and gets its feet against the edge and pulls, and the whole lot arrives on top of it, and it comes out from underneath and has another look, and does the next one. It weighs more than it does. It's got cheese on. There's a man on the landing with his phone out and he's not breathing. It gets eleven steps down like that. And then it leaves it. It's only gone to see how far it is, or it's gone to get somebody, there's a wife, and she's never going to believe this. Eleven million people watched. They all wanted to know if it got home. It did. It wasn't that slice, but it got home."
 SUBJECT = "brown rat dragging a slice of pizza down subway station steps, New York, pizza rat video"
-PARTS = {"nucleus": "Mousetrap", "membrane": "Notsomuchmustard", "cytoplasm": ("Takeaway", "even"), "sky": "Theywillallwantone"}
+PARTS = {"nucleus": "Heathasgonein", "membrane": "Notsomuchmustard", "cytoplasm": ("Takeaway", "even"), "sky": "Theywillallwantone"}
 ORIGIN = {
     "maker": "living rats, and somebody's dinner",
     "today": "somebody with a long way to go",

@@ -17,7 +17,7 @@ SEED = 2074
 NAME = "He Has Been Told Not to Give It a Name"
 DESCRIPTION = "A batfish that's come along on the dive, and the core's his light. It meets him at the ladder. He's told them, he's said there's one that comes with me, and they've said yes, all right. And it's as big as a tea tray and it's as thin as a letter. And he goes round the wreck and it goes round the wreck. He looks in a hole, and it has a look in the hole. He's stopped to do his strap up, and it's stopped. And he's put his thumb up, which means going up. And it's come up with him as far as it can. And it waits there under the boat. And he's not supposed to call it anything. It's called Brian."
 SUBJECT = "A longfin batfish (Platax) following a scuba diver like a dog."
-PARTS = {"nucleus": "Koi", "membrane": "Cilia", "cytoplasm": ("Bubbles", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Koi", "membrane": "Pleasedonottouchhim", "cytoplasm": ("Bubbles", "even"), "sky": "Shallows"}
 ORIGIN = {
     "maker": "a living batfish with nothing else on",
     "today": "a diver who isn't meant to call it Brian",

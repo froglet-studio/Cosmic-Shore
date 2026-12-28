@@ -124,7 +124,7 @@ SHOTS = {
     "sleeve": eye(-A * 160 + V * 900, -A * 640, 96),
     "over": eye(-V * 1000 + A * 420, A * 40, 104),
 }
-PARTS = {"nucleus": "Overitwent", "membrane": "Neurons", "cytoplasm": ("Solution", "streams"), "sky": "Somebodywillbethere"}
+PARTS = {"nucleus": "Sixtyfoursixtyfive", "membrane": "Neurons", "cytoplasm": ("Solution", "streams"), "sky": "Somebodywillbethere"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Bamboo", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.3},

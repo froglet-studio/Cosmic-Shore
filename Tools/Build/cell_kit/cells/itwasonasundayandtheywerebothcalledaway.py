@@ -238,7 +238,7 @@ SHOTS = {
     "sugar": eye([550, -350, -1650], [470, -620, -600], 42),
     "rollers": eye([500, 700, -1650], [50, 350, -100], 64),
 }
-PARTS = {"nucleus": "Molecule", "membrane": "Signals", "cytoplasm": ("Grain", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Molecule", "membrane": "Signals", "cytoplasm": ("Grain", "even"), "sky": "Onlybit"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

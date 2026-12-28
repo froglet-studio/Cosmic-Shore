@@ -758,7 +758,7 @@ SHOTS = {
     "one": look(F * 430 - UP * 330 + S * 210, F * 560 - UP * 700 - S * 300, 110, UP),
     "under": look(-F * 130 - UP * 640 + S * 240, F * 470 - UP * 560 - S * 260, 108, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Geese", "cytoplasm": ("Birdsong", "layers"), "sky": "Elder"}
+PARTS = {"nucleus": "Peel", "membrane": "Geese", "cytoplasm": ("Birdsong", "layers"), "sky": "Itisraininghere"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

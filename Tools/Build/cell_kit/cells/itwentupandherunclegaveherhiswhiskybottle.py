@@ -240,7 +240,7 @@ SHOTS = {
     "mayfly": eye([-250, -350, -1800], [0, -650, -560], 42),
     "trumpet": eye([600, 1150, -1350], [180, 780, 0], 44),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Cartwheels", "cytoplasm": ("Feather", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Druse", "membrane": "Cartwheels", "cytoplasm": ("Feather", "even"), "sky": "Rifling"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

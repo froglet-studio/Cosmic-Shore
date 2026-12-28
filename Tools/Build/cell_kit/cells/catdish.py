@@ -17,7 +17,7 @@ SEED = 2061
 NAME = "It Only Goes Off When They All Breathe In"
 DESCRIPTION = "Five cats asleep in a satellite dish in the snow, round the core. It's got its own heating, so that the snow doesn't stick. It was in the leaflet. And it's twenty-seven below. And it was one to begin with, and it's told somebody. And there's people rung up. They've said it's very slow, they've said it's gone all to little squares, they've said it was right at the end and they didn't see who'd done it. And there's a man come out with a ladder. And he's gone up, and he's looked in, and there's five of them. And he's come down. He's told them it's the weather."
 SUBJECT = "Cats asleep in a heated satellite dish on a snowy roof"
-PARTS = {"nucleus": "Suds", "membrane": "Roots", "cytoplasm": ("Snowflake", "even"), "sky": "Aurora"}
+PARTS = {"nucleus": "Suds", "membrane": "Maybetheshallowend", "cytoplasm": ("Snowflake", "even"), "sky": "Aurora"}
 ORIGIN = {
     "maker": "five living cats who found out about it",
     "today": "a man with a ladder",
