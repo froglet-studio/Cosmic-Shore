@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, She Kept a Scarf over It and It Was the Best Part of Her to It Has Never Once Come Out Straight and He Has a Level (2026-12-27, `claude/forest-cells-168`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{burlwood,logjamwood,bogoakwood,buckwheatwood,barkrubbingwood,salakwood,waterwheelplantwood,radicchiowood,sweetflagwood,quandongwood,rosellawood,wychelmwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] She Kept a Scarf over It and It Was the Best Part of Her: along the grain, round the eyes, and in round the core, and take your hand down.
+- [ ] One of Them Has Stopped to Look at Something on the Way: in between the logs, round the core, and out before it goes, and do not touch the one with the eye.
+- [ ] It Had Only Lain Down for a Minute and It Was a Long One: down the steps, one at a time, in under the oak and round the core, and wipe your feet.
+- [ ] It Is Very Good for the Neck and It Talks All Night Long: in through the middle, out with the husks, and round to all of the four corners, hush, and hush.
+- [ ] She Is Drawing What It Feels like and It Has Never Seen It: along inside the paper, over the ridges, all the way round the core, and out at the end where it is white.
+- [ ] He Has Been Playing to It Since Nine and It Is a Fruit: in down the front where it is peeled, round one lobe and the core, and out over the scales, and sway.
+- [ ] It Has Got a Hundred Mouths and None of Them Are Friends: up the middle, from wheel to wheel, round the core, and do not touch the whiskers.
+- [ ] It Is Only Bitter Because Nobody Asked It What It Wanted: in down one of the white stalks, between the leaves, and all round the core, and be nice to Bruno.
+- [ ] It Smells Best When You Tread on It and He Was Too Polite: in low over the floor, round the core among the swords, and tread on it.
+- [ ] He Has Swallowed One of the Marbles and It Is His Go Next: in over a point of the star, from hole to hole, round the core, and home on the other side.
+- [ ] She Put It Down for a Minute and It Has Been Made to Jam: in between two of the points, round the cushion and the core, and out, and lick the spoon.
+- [ ] It Has Never Once Come Out Straight and He Has a Level: up along the middle, out along a vein to the teeth, and round the core, and lean a bit.
+
 ## 🔴 Twelve forests, It Was Told That It Would Grow into It and It Did Not Stop to He Was the Champion of the Back Step and He Still Has It (2026-12-27, `claude/forest-cells-167`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{tomatillowood,soursopwood,kumquatwood,curryleafwood,kolawood,lovespoonwood,cloudberrywood,harakekewood,foxtaillilywood,silverweedwood,phloxwood,loquatwood}.py`.
