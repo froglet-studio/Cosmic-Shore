@@ -18281,6 +18281,21 @@ And ten more, from a train caught by a whale's tail to a slug in a cat's dish:
 
 They ask for the end of a line at midnight, a river in Indonesia, a very quiet village, the edge of the sea on a hot day, a stable yard at half past two in the morning, a car park on a Saturday, the grass outside some flats, a zoo in China, a power station in Kenya, and a kitchen floor after midnight.
 
+And ten more, from a beaver damming a road to a pit pony on holiday:
+
+- **It Could Hear It Trickling and It Had to Do Something**: a beaver on top of a road with a log in its teeth, and the core in the pipe underneath.
+- **It Went Under the Line and the Line Came With It**: a stag looking at you over the core with a line of washing on its antlers.
+- **It Had Been Told It Was Going Somewhere Nice**: a horse hung up over a ship in a sling, with the core underneath it.
+- **That Is a Nest, It Has Counted Them**: a wood pigeon sat over the core on nine twigs, and a robin looking at it.
+- **It Weighs the Same as a Pound and It Stopped a Motorway**: looking straight down on a newt going round the core, with three bulldozers stopped round it.
+- **New Zealand Is Round the Other Side**: a cow stood side on with a map of the world on it in patches, and the core in the middle of the map.
+- **It Is a Pig and It Does Not Like Mud**: a pig stood over the core in four boots, with five more in the mud.
+- **It Has Been Cleared for Take-Off, It Thinks**: a hare running over the core above a runway, with an aeroplane behind it.
+- **It Was Stood Up When He Started**: a tapir on its back round the bottom of the core with its feet in the air, and a man with a broom.
+- **It Has Got a Fortnight and It Is Not Wasting Any**: a pony coming up in a cage with the core for its chest, and a lad with a lamp.
+
+They ask for a road that floods, a garden on a good drying day, a harbour with a big ship in, a tree, the place where a road is going to go, a field with a fence, a yard after rain, an airport in Italy, a zoo before it opens, and a pit in the last week of July.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

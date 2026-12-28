@@ -4461,6 +4461,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Could Hear It Trickling and It Had to Do Something, It Went Under the Line and the Line Came With It, It Had Been Told It Was Going Somewhere Nice, That Is a Nest, It Has Counted Them, It Weighs the Same as a Pound and It Stopped a Motorway, New Zealand Is Round the Other Side, It Is a Pig and It Does Not Like Mud, It Has Been Cleared for Take-Off, It Thinks, It Was Stood Up When He Started, It Has Got a Fortnight and It Is Not Wasting Any (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Could Hear It Trickling and It Had to Do Something**: does it read as a beaver, and do you see the road?
+2. **It Went Under the Line and the Line Came With It**: does it read as a stag, and do you see the washing?
+3. **It Had Been Told It Was Going Somewhere Nice**: does it read as a horse, and do you see the sling?
+4. **That Is a Nest, It Has Counted Them**: does it read as a pigeon, and do you see the twigs?
+5. **It Weighs the Same as a Pound and It Stopped a Motorway**: does it read as a newt, and do you see the bulldozers?
+6. **New Zealand Is Round the Other Side**: does it read as a cow, and do you see the map?
+7. **It Is a Pig and It Does Not Like Mud**: does it read as a pig, and do you see its boots?
+8. **It Has Been Cleared for Take-Off, It Thinks**: does it read as a hare, and do you see the runway?
+9. **It Was Stood Up When He Started**: does it read as a tapir, and do you see that it is on its back?
+10. **It Has Got a Fortnight and It Is Not Wasting Any**: does it read as a pony, and do you see the cage?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Somebody Thought a Whale Would Look Nice Just There, It Has Grown and the Tyre Has Not, It Has Been Seen at the Post Office, He Said It Was Lovely Once You Were In, It Does Its Own First and Then It Does Everybody's, It Has Not Got a Ticket and It Is Not Moving, They Think It Is Raining and It Is Him, It Has Been Asked if There Is a Man in It, It Only Put Its Hand Out and It Was the Whole of Kenya, The Cat Saw It and the Cat Has Not Said (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
