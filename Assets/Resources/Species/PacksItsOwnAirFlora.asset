@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: PacksItsOwnAirFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 0fa79ea2214c14ad6d52b4877babf551, type: 2}
+  - {fileID: 11400000, guid: 130f4962039652881644a7e21ada4fe0, type: 2}
+  - {fileID: 11400000, guid: d07060a204ca5d474a24a298c933fc84, type: 2}
+  - {fileID: 11400000, guid: ea47f9f9f3f3733d5d48b99890c5c154, type: 2}

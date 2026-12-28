@@ -30829,6 +30829,90 @@ MonoBehaviour:
     - shelf: SaltyTearsFlora
       config: SaltyTears Flora Time
       id: 0bcf0bd141802e72d3975148d5ec07a1
+  - Name: PacksItsOwnAir
+    configs:
+    - shelf: PacksItsOwnAirFlora
+      config: PacksItsOwnAir Flora Charge
+      id: 0fa79ea2214c14ad6d52b4877babf551
+    - shelf: PacksItsOwnAirFlora
+      config: PacksItsOwnAir Flora Mass
+      id: 130f4962039652881644a7e21ada4fe0
+    - shelf: PacksItsOwnAirFlora
+      config: PacksItsOwnAir Flora Space
+      id: ea47f9f9f3f3733d5d48b99890c5c154
+    - shelf: PacksItsOwnAirFlora
+      config: PacksItsOwnAir Flora Time
+      id: d07060a204ca5d474a24a298c933fc84
+  - Name: BlowsItsOwnBed
+    configs:
+    - shelf: BlowsItsOwnBedFlora
+      config: BlowsItsOwnBed Flora Charge
+      id: 52c9ff6fabc6ca944f9dfff33ecff037
+    - shelf: BlowsItsOwnBedFlora
+      config: BlowsItsOwnBed Flora Mass
+      id: 698a3b257814e62d17325a41f2c2d2b9
+    - shelf: BlowsItsOwnBedFlora
+      config: BlowsItsOwnBed Flora Space
+      id: 8d91783541f204321b9e103a6f7fa586
+    - shelf: BlowsItsOwnBedFlora
+      config: BlowsItsOwnBed Flora Time
+      id: d7154ee30825f5c0925f724bbbadb5da
+  - Name: TwoAreFish
+    configs:
+    - shelf: TwoAreFishFlora
+      config: TwoAreFish Flora Charge
+      id: b09e4d2770210348bf56154bfc7e5e2e
+    - shelf: TwoAreFishFlora
+      config: TwoAreFish Flora Mass
+      id: 9bfec9fa12225cf80fcd7e33db23496d
+    - shelf: TwoAreFishFlora
+      config: TwoAreFish Flora Space
+      id: e6d5af9c4ce387303e614d89d8046553
+    - shelf: TwoAreFishFlora
+      config: TwoAreFish Flora Time
+      id: 6c44b7ae754caeb559d283f9c630f833
+  - Name: StandUpForIt
+    configs:
+    - shelf: StandUpForItFlora
+      config: StandUpForIt Flora Charge
+      id: 2979ae9366b792d49db545f03891b2bc
+    - shelf: StandUpForItFlora
+      config: StandUpForIt Flora Mass
+      id: 640fc7f1579e8532350a7ea27a488b61
+    - shelf: StandUpForItFlora
+      config: StandUpForIt Flora Space
+      id: 2cf08bb8f0f4e3ada57a9423036360f5
+    - shelf: StandUpForItFlora
+      config: StandUpForIt Flora Time
+      id: d2752869faf0c58cfd04d748880a590a
+  - Name: ReadsByTouch
+    configs:
+    - shelf: ReadsByTouchFlora
+      config: ReadsByTouch Flora Charge
+      id: bda657c16c1dfd271ccafd130c0297da
+    - shelf: ReadsByTouchFlora
+      config: ReadsByTouch Flora Mass
+      id: c141f99c9aa9d218ededcbfbd4c6ed3d
+    - shelf: ReadsByTouchFlora
+      config: ReadsByTouch Flora Space
+      id: 1adc95502c585aedb699a115105da8b6
+    - shelf: ReadsByTouchFlora
+      config: ReadsByTouch Flora Time
+      id: 38843326bdf0f757334c36d4673d2c5d
+  - Name: HardlyFeelsIt
+    configs:
+    - shelf: HardlyFeelsItFlora
+      config: HardlyFeelsIt Flora Charge
+      id: dee769ba03ebfb7e186445b8835bfa22
+    - shelf: HardlyFeelsItFlora
+      config: HardlyFeelsIt Flora Mass
+      id: 7861e216f29b9f29d4e4ed48aa278828
+    - shelf: HardlyFeelsItFlora
+      config: HardlyFeelsIt Flora Space
+      id: 8593f72b1cb5d0b0420c009aba3db3cf
+    - shelf: HardlyFeelsItFlora
+      config: HardlyFeelsIt Flora Time
+      id: 002d13659bd3980434e91b35af9e48cf
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -35292,6 +35376,18 @@ MonoBehaviour:
     Description: "All that tail, and none of it for show. Each element is its own plant."
   - Species: SaltyTears
     Description: "The river has no salt in it. She has plenty. Each element is its own plant."
+  - Species: PacksItsOwnAir
+    Description: "It moved to the bottom of the pond and took the sky along. Each element is its own plant."
+  - Species: BlowsItsOwnBed
+    Description: "Nobody can smell him in there. Each element is its own plant."
+  - Species: TwoAreFish
+    Description: "Count the grass again. Each element is its own plant."
+  - Species: StandUpForIt
+    Description: "First one with his back on the ground goes home. Each element is its own plant."
+  - Species: ReadsByTouch
+    Description: "It snaps shut on whatever it bumps into. Each element is its own plant."
+  - Species: HardlyFeelsIt
+    Description: "There is no water on the island. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
