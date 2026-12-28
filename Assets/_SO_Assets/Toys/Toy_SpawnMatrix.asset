@@ -35281,6 +35281,90 @@ MonoBehaviour:
     - shelf: OldInArmourFlora
       config: OldInArmour Flora Time
       id: 8488d1d83af05f4214fc669f6feb4f96
+  - Name: ThousandLittleWindows
+    configs:
+    - shelf: ThousandLittleWindowsFlora
+      config: ThousandLittleWindows Flora Charge
+      id: 4b62275edfc743d32f1b56b1e5c2e1c2
+    - shelf: ThousandLittleWindowsFlora
+      config: ThousandLittleWindows Flora Mass
+      id: dbc12fe65c9252d9f55b3f6509f5aa1f
+    - shelf: ThousandLittleWindowsFlora
+      config: ThousandLittleWindows Flora Space
+      id: 11048184c31e5e56e1632cc41b5f185e
+    - shelf: ThousandLittleWindowsFlora
+      config: ThousandLittleWindows Flora Time
+      id: 550a79a9efaa7a04174dd44461740582
+  - Name: OneNameTwoOwners
+    configs:
+    - shelf: OneNameTwoOwnersFlora
+      config: OneNameTwoOwners Flora Charge
+      id: f8b9fdfc914280fe80d2c3be39db1699
+    - shelf: OneNameTwoOwnersFlora
+      config: OneNameTwoOwners Flora Mass
+      id: 7e86d1c8215d0fc2804027e6ab40a274
+    - shelf: OneNameTwoOwnersFlora
+      config: OneNameTwoOwners Flora Space
+      id: ff10f9752aac61fa1be0c57304652fcf
+    - shelf: OneNameTwoOwnersFlora
+      config: OneNameTwoOwners Flora Time
+      id: 6a473f0fd7df05e0ec5522da8ff187e1
+  - Name: OneShotOnly
+    configs:
+    - shelf: OneShotOnlyFlora
+      config: OneShotOnly Flora Charge
+      id: 160ba5193555e81b975c360f3e0a0a6f
+    - shelf: OneShotOnlyFlora
+      config: OneShotOnly Flora Mass
+      id: 93b690381893a7ce811f35ca13516337
+    - shelf: OneShotOnlyFlora
+      config: OneShotOnly Flora Space
+      id: d80e3f8a117c3dc491a1ff3461787010
+    - shelf: OneShotOnlyFlora
+      config: OneShotOnly Flora Time
+      id: 71602342d273d525cba7099f51826382
+  - Name: DrinksThroughItsWalls
+    configs:
+    - shelf: DrinksThroughItsWallsFlora
+      config: DrinksThroughItsWalls Flora Charge
+      id: f503de83e594cb91602fc8e26e719187
+    - shelf: DrinksThroughItsWallsFlora
+      config: DrinksThroughItsWalls Flora Mass
+      id: 55a27ee520f9a5b4f48d01991d0bbfb6
+    - shelf: DrinksThroughItsWallsFlora
+      config: DrinksThroughItsWalls Flora Space
+      id: d6d160979198f7b8742d2762e62290a1
+    - shelf: DrinksThroughItsWallsFlora
+      config: DrinksThroughItsWalls Flora Time
+      id: d5c6accbc517360042ab6e699b1d682e
+  - Name: HotterAllTheWayDown
+    configs:
+    - shelf: HotterAllTheWayDownFlora
+      config: HotterAllTheWayDown Flora Charge
+      id: dfbda78a41e192fa55c46dab3d0bd29b
+    - shelf: HotterAllTheWayDownFlora
+      config: HotterAllTheWayDown Flora Mass
+      id: 7fbc3765787abc3d3e961fa0173940e4
+    - shelf: HotterAllTheWayDownFlora
+      config: HotterAllTheWayDown Flora Space
+      id: 7fad28bad2e9dd39708ac334bd2cc42d
+    - shelf: HotterAllTheWayDownFlora
+      config: HotterAllTheWayDown Flora Time
+      id: 8e3a74ae6b048a55456d6a01543dc3b9
+  - Name: GoesNowhereAllDay
+    configs:
+    - shelf: GoesNowhereAllDayFlora
+      config: GoesNowhereAllDay Flora Charge
+      id: b12f8f36b26c76260b7e3025115b93ef
+    - shelf: GoesNowhereAllDayFlora
+      config: GoesNowhereAllDay Flora Mass
+      id: 698e3dfd73aa60d07d5a898f763a327a
+    - shelf: GoesNowhereAllDayFlora
+      config: GoesNowhereAllDay Flora Space
+      id: 6001faa2a18a85aadc2afdf162c90089
+    - shelf: GoesNowhereAllDayFlora
+      config: GoesNowhereAllDay Flora Time
+      id: b48b60b25c9a8fd5f447062ffc99b630
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -40380,6 +40464,18 @@ MonoBehaviour:
     Description: "It never lets go of one thing before it has hold of the next. Each element is its own plant."
   - Species: OldInArmour
     Description: "It has worn the same coat since the dinosaurs. Each element is its own plant."
+  - Species: ThousandLittleWindows
+    Description: "It sees you a thousand times and still not very well. Each element is its own plant."
+  - Species: OneNameTwoOwners
+    Description: "One of them builds, the other cooks, and nobody asks who pays the rent. Each element is its own plant."
+  - Species: OneShotOnly
+    Description: "It takes less than a blink, and it never gets to do it again. Each element is its own plant."
+  - Species: DrinksThroughItsWalls
+    Description: "It has no mouth, so it is one. Each element is its own plant."
+  - Species: HotterAllTheWayDown
+    Description: "The light you see set out long before you were born. Each element is its own plant."
+  - Species: GoesNowhereAllDay
+    Description: "The wave gets to the beach. The water never does. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

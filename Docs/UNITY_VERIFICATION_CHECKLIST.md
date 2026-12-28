@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 DrinksThroughItsWalls, ThousandLittleWindows, OneNameTwoOwners, GoesNowhereAllDay, OneShotOnly, HotterAllTheWayDown (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **DrinksThroughItsWalls**: is it a sponge pumping water, and not a brick kiln?
+2. **ThousandLittleWindows**: do the tubes behind the windows show in the cut?
+3. **OneNameTwoOwners**: does it read as a lichen in layers?
+4. **GoesNowhereAllDay**: do the circles under the wave shrink with depth?
+5. **OneShotOnly**: can you tell the loaded cell from the fired one at a glance?
+6. **HotterAllTheWayDown**: does it read as the sun cut through, and not as a cell?
+
 ## 🔴 RiverWithARoof, NoLeavesOfItsOwn, AlwaysTheSameBreath, LastBreathOfAStar, InNoHurry, OldInArmour (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
