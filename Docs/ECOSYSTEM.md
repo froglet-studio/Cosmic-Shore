@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Nobody Wants to Be the One to Pull It, It Keeps Rolling Itself Up Again, Somebody Has Had a Spoonful, You Will Be Next to the Queen, Somebody Is Going to Twizzle It, It Has Gone From Platform Two to Ask** (2026-12-25), six cells:
+
+- **Nobody Wants to Be the One to Pull It**: Four great loops of ribbon going over and under, two tails with a curl, and the knot where everybody lives holding tight.
+- **It Keeps Rolling Itself Up Again**: The world on paper, trying to roll itself up, with a mug, a shoe and a small ship set on the corners to hold it.
+- **Somebody Has Had a Spoonful**: A dark brown country made of bubbles, every bubble with a front door, and one enormous spoon.
+- **You Will Be Next to the Queen**: Two great fans of cards interleaving above, reds from one side and blacks from the other, and everybody waiting to see who their neighbours will be.
+- **Somebody Is Going to Twizzle It**: Light slats and dark slats all the way round, a cord with a wooden acorn on it, and everybody lives on a stripe.
+- **It Has Gone From Platform Two to Ask**: Rows and rows of little black flaps falling over round the inside of a drum, and all the people who turn them by hand.
+
 **He Comes Up on a Tuesday, It Has Been Dry in Here Since March, Yellow Walls and a Warm Wind, She Went That Way, He Has Been in the Black Again, He Has Only Chewed the Back Page** (2026-12-25), six cells:
 
 - **He Comes Up on a Tuesday**: A painted disc with two moons on it, turning behind the clock face, and the people who live between the moons.

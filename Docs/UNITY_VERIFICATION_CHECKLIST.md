@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Nobody Wants to Be the One to Pull It, It Keeps Rolling Itself Up Again, Somebody Has Had a Spoonful, You Will Be Next to the Queen, Somebody Is Going to Twizzle It, It Has Gone From Platform Two to Ask (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Nobody Wants to Be the One to Pull It, It Keeps Rolling Itself Up Again, Somebody Has Had a Spoonful, You Will Be Next to the Queen, Somebody Is Going to Twizzle It, It Has Gone From Platform Two to Ask". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Nobody Wants to Be the One to Pull It**: In through the biggest loop, round the knot, and out down the curly one.
+2. **It Keeps Rolling Itself Up Again**: Along the coast, over the shoe, and out before it shuts.
+3. **Somebody Has Had a Spoonful**: From hole to hole, under the spoon, and wipe your feet.
+4. **You Will Be Next to the Queen**: Up between the reds and the blacks, past the thumb, and be somebody's neighbour.
+5. **Somebody Is Going to Twizzle It**: In between two slats, down a slice of the morning, and leave the acorn alone.
+6. **It Has Gone From Platform Two to Ask**: Along the letters while they are going over, round the pigeon, and find your platform.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 He Comes Up on a Tuesday, It Has Been Dry in Here Since March, Yellow Walls and a Warm Wind, She Went That Way, He Has Been in the Black Again, He Has Only Chewed the Back Page (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "He Comes Up on a Tuesday, It Has Been Dry in Here Since March, Yellow Walls and a Warm Wind, She Went That Way, He Has Been in the Black Again, He Has Only Chewed the Back Page". Never run in Unity. Toy Box, Cell Selector.
