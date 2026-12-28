@@ -17,7 +17,7 @@ SEED = 1771
 NAME = "Can You Reach Me One From the Back"
 DESCRIPTION = "It's a very hot day and there's a bear cub come in to the supermarket. The doors open on their own, it's not to know. And it's gone past the bread, and it's got to the fridges, and there's a door been left. Well, it's put its face in. And it was lovely. So it's put the rest of it in. And it's gone up a shelf, and it's moved the semi skimmed along, and it's gone to sleep. There's a lady come for a pint of milk. She's got her hand in and she's felt about and she's thought, that's a funny yoghurt. And she's looked. And she's shut the door, ever so gently, and gone and found somebody with a badge. They've let it have its sleep out. They've put a sign on. It says this fridge is not working, but it is."
 SUBJECT = "a black bear cub asleep on a shelf in a supermarket refrigerator among milk cartons"
-PARTS = {"nucleus": "Shutthatdoor", "membrane": "Justtheonebiscuit", "cytoplasm": ("Snowflake", "even"), "sky": "Halfwayisfar"}
+PARTS = {"nucleus": "Buzzhesaid", "membrane": "Justtheonebiscuit", "cytoplasm": ("Snowflake", "even"), "sky": "Halfwayisfar"}
 ORIGIN = {
     "maker": "a living bear cub that was too hot",
     "today": "a supermarket with doors that open on their own",

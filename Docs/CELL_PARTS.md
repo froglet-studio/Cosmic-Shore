@@ -600,6 +600,18 @@ too busy, change to another quiet part, not to Veins and Abyss. `cell.py write` 
 | Whoturnsthemoff | a stag with the lights still up in his antlers | deer, lights, winter, January |
 | Couldyougetthat | a tyrannosaur at the door, who cannot reach the bell | doors, bells, bones, short arms |
 | Sixgoesforapenny | a ram who has rung the bell with his head | sheep, fairs, hammers, winning |
+| Onlyalittlescratch | a hedgehog on his front having the needles | needles, clinics, patients, hedgehogs |
+| Thecoral | a lobster having his nails done | lobsters, claws, polish, afternoons off |
+| Itwaspeckish | a beaver playing what is left of the piano | beavers, wood, concerts, teeth |
+| Kickfromthehip | a shark in armbands, learning to swim | sharks, pools, lessons, bravery |
+| Oneofthegirls | a fox in a hen costume, sitting on a nest box | foxes, hens, disguises, counting |
+| Buzzhesaid | a bear dressed as a bee, at the door of a hive | bears, bees, honey, being let in |
+| Oneatatime | a spider on eight roller skates | spiders, legs, wheels, first goes |
+| Twicealongthetop | a walrus brushing his tusks | walruses, teeth, ice, mornings |
+| Cucumberslices | a pig in a mud bath with a turban on | pigs, mud, spas, treats |
+| Mindthestep | a tortoise at his own front door in a dressing gown | tortoises, shells, homes, callers |
+| Leaveitwithme | a rhinoceros holding everybody's hats and coats | rhinos, horns, cloakrooms, evenings out |
+| Itfoldsout | two people on a camel watching the television | camels, humps, sofas, evenings in |
 | Itislovelyout | a snowman in a deckchair with a tall drink | snow, ice, beaches, hot days |
 | Heisallours | a very big cuckoo in a small nest, and the two who feed it | nests, reeds, eggs, birds |
 | Whoiswalkingwho | one man being walked by eight dogs | dogs, parks, ropes, anything that pulls |

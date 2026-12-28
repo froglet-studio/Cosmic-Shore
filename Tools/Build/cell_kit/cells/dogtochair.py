@@ -17,7 +17,7 @@ SEED = 1800
 NAME = "She Said Stay, So It Brought the Chair"
 DESCRIPTION = "There's a dog tied up outside a cafe. She's put the lead round the leg of a chair, one of them metal ones, and she's said stay there, I'll be one minute. And there's been a pigeon. And it's set off, and the chair's come. And it makes a right noise, a metal chair, on a pavement. And the dog's heard that, and it's thought, there's something behind me. So it's gone faster. And so's the chair. And it's gone down the high street, past the bank and past the butcher's, with everybody stood back, and this chair after it, on its side, with sparks. And it's gone right the way round by the church and come back up to the cafe. And it's sat down. And she's come out with her coffee and it's just where she left it. She's said good boy. She's thought, that chair's seen better days."
 SUBJECT = "a dog tied to a metal cafe chair that runs off dragging the chair"
-PARTS = {"nucleus": "Swings", "membrane": "Abitoverdressed", "cytoplasm": ("Feather", "even"), "sky": "Backbackhesaid"}
+PARTS = {"nucleus": "Itfoldsout", "membrane": "Abitoverdressed", "cytoplasm": ("Feather", "even"), "sky": "Backbackhesaid"}
 ORIGIN = {
     "maker": "a living dog who thought there was something behind it",
     "today": "somebody who said she would be one minute",
