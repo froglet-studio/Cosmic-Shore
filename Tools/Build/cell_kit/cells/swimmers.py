@@ -199,7 +199,7 @@ SHOTS = {
     "tower": over(3, 420, 1.3, 330, 230),
     "petals": over(4, 210, 2.5, 420),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Lampions", "cytoplasm": ("Bubbles", "streams"), "sky": "Neighbour"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Bigtank", "cytoplasm": ("Bubbles", "streams"), "sky": "Onlyuptoyourknees"}
 FLORA = [
     {"species": "Lotus", "element": "Space", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "Calla", "element": "Charge", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},

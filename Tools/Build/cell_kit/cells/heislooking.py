@@ -203,7 +203,7 @@ SHOTS = {
     "poster": eye(-X * 560 + Z * 230 + UP * 160, at(0.18, 3.55) * 1075, UP, 104),
     "out": eye(-Z * 520 + UP * 330, LIP * 1080, UP, 100),
 }
-PARTS = {"nucleus": "Knot", "membrane": "Cilia", "cytoplasm": ("Feather", "clumps"), "sky": "Hearth"}
+PARTS = {"nucleus": "Trampoline", "membrane": "Mindthepiano", "cytoplasm": ("Feather", "clumps"), "sky": "Joeys"}
 FLORA = [
     {"species": "Tendril", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.4},
     {"species": "Sundew", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},

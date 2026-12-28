@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Just Until It Clouds Over Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Just Until It Clouds Over
+  Description: The rain has been caught out in the sun without anything on its head. It is sheltering under a bus shelter with all its drops squashed up at the back. It is just until it clouds over. A woman with an umbrella has moved up to make room, and she has lent it the umbrella.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2960728fa2ae232fcb74926efbc31c66, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fec64763f8f804c8968b2b68373be4ba, type: 3}
+  Sky: {fileID: 2100000, guid: cf6df654e3ece3cb71a731db8241329e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c8deb046b846c8f4994cfe143d6b925a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f87643a65427002039b838a48ccf02a9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12700
+    RestlessExit: 12500
+    FrenzyEnter: 22200
+    FrenzyExit: 21600
+    RestlessEnterVolume: 64810200
+    RestlessExitVolume: 64807000
+    FrenzyEnterVolume: 64857600
+    FrenzyExitVolume: 64848000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Done Seven and It Is Not Doing Eight Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Done Seven and It Is Not Doing Eight
+  Description: It's dark, and it's flat, it's like oil, and there's a raft. It's five bits of bamboo with the end turned up. There's a man stood on it in a hat, he's ninety, and there's a lamp on a stick, and there's the bird. The fish come up to see what the light is. And he bangs his foot and in it goes. And it comes up with one that big. And it's got a bit of grass tied round its neck, not tight, so it can have the little ones but the big ones stick. So he picks it up and he turns it over and he has the fish out. And he puts the bird back. And that's one. And it gets to seven. And it's sat there. And he bangs his foot, and it looks at him. He gives it a bit of a push. No. It's owed one. They've done tests, somebody's come from a university, it's every time, it's seven, they won't go in till they've had their eighth. He unties the grass. And it eats that one looking right at him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6d52e89c9e651dacc0821f326cbbcfc5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5330c1ca9bf4f6d420c80ca9198964a0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 92f1f71a1ab32dfd8e0ddaa85d3b21ad, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 750c0ef3e2d4c858bb7238741f680df6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 83986ddd2a547c5d9c47f7b4084aa1e2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6900
+    RestlessExit: 6700
+    FrenzyEnter: 16200
+    FrenzyExit: 15600
+    RestlessEnterVolume: 53457200
+    RestlessExitVolume: 53454000
+    FrenzyEnterVolume: 53505600
+    FrenzyExitVolume: 53496000

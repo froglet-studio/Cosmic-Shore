@@ -252,7 +252,7 @@ SHOTS = {
     "above": {"pos": P(200, 880, 600).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(480, -420, 900).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Pollen", "membrane": "Bulrushes", "cytoplasm": ("Feather", "even"), "sky": "Well"}
+PARTS = {"nucleus": "Pollen", "membrane": "Bulrushes", "cytoplasm": ("Feather", "even"), "sky": "Hewentthatway"}
 FLORA = [
     {"species": "Reed", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.45},
     {"species": "Iris", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.45},

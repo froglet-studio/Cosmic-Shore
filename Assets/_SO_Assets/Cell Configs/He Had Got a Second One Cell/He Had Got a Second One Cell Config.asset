@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Got a Second One Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Got a Second One
+  Description: There was a hat on a pole. And you had to bow to it! It was only a hat, and it was the bad man's. And there was a man from up the mountain, and he had come to do some shopping with his little boy, and he did not bow. And he was the best at shooting in all of the country. So the bad man got an apple. And he put it on the boy, and he said go on then. And they paced it out. And the boy said, I will not move, dad. And he shut his eyes. No, he did not shut them. He looked at his dad. And it went right through the middle. And everybody cheered. And the bad man said, why did you take two arrows? And he said, if I had hit him then the other one was for you. And that is how they got a country. And my uncle does arrows. He says that you do not look at the arrow and you do not look at the apple. You look at one little spot on the apple, and then you have already done it. And he says an arrow bends. It goes round the bow like a fish! And they do not know if there was a man. They only know that there was an apple. But they all still know what they would have done about the hat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 09a57da9f84a080d8dd64e2760d0ac60, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 99ae0b7cfab12a71019c8d0e61041acf, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 48caf19094e959b869b76db279d593ac, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ee16fc62f602cd719eb8222594fce7d3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 30525200
+    RestlessExitVolume: 30522000
+    FrenzyEnterVolume: 30571600
+    FrenzyExitVolume: 30562000

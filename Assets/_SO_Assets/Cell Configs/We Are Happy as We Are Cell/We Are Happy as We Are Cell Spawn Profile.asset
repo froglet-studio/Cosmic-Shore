@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: We Are Happy as We Are Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 98b2a5f050ca3a227b4b62af3a4c16d3, type: 2}
+  - {fileID: 11400000, guid: 02ce6352cf3f6e78aa3e596815f8cd77, type: 2}
+  - {fileID: 11400000, guid: dd7862e4ec05c2a092d032f533355f2b, type: 2}
+  - {fileID: 11400000, guid: 62e51deda88ea894e1f62c2c9542795b, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 7a9584758ce1e3645fb4316ef8dd969b, type: 2}
+  - {fileID: 11400000, guid: 540ed58b7b308bc55a08378e25ed5e27, type: 2}
+  - {fileID: 11400000, guid: 2166e591a8aa61b1b06b146809b91815, type: 2}
+  - {fileID: 11400000, guid: 1e8a764ba5ddecfd777ea4b635ae6d4a, type: 2}
+  - {fileID: 11400000, guid: a2ddc7e8cb27dc3676dff4d2cebeeb58, type: 2}

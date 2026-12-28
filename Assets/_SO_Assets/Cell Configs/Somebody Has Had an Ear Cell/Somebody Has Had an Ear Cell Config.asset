@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Has Had an Ear Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Has Had an Ear
+  Description: It is the last one. Everybody wants a bear, and there were forty of them on Friday. The core is the bear. He is vanilla, and he has got chocolate ears. He has got one chocolate ear. Somebody opened the paper, and had the other one, and thought about it, and did the paper up again and put him back at the bottom, under the peas. He has not said who it was. He has got very good at looking as if nothing has happened. The glass has gone back. There is a hand coming down. It is sticky, and it belongs to somebody who has got exactly the right money, and has walked all the way here, and has been told that she can have anything she likes. She has moved the fish fingers. She has seen the stick. The snail on the outside of the window has seen the whole thing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b6fd78a17a2f4707a3ef8b8ccf35a44d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 862b89374ef28e706ccbf447436bc52e, type: 3}
+  Sky: {fileID: 2100000, guid: 6f2d8dbfffa650e17493272bb2cc4ac7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: da794d3f51445cd56afafcde7c9bdbb1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 09b807d5d7b59a278b91b9980ae1cf32, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 71203200
+    RestlessExitVolume: 71200000
+    FrenzyEnterVolume: 71274600
+    FrenzyExitVolume: 71265000

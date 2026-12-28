@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Else Was Hiding Already Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Else Was Hiding Already
+  Description: The core is the cake. It is all ready. There are forty of them in here behind the rocks, in the dark, in paper hats, and they have been told not to breathe. He thinks that it is only a walk. He was meant to be here at half past. Somebody has got a cramp, and somebody has sat on a cream horn and has not said. Is that him, they say. It is not him. And your eyes do get used to it, after a while. So then somebody counts the hats, and does it again, and there are forty hats, and there are forty one people who have not got their breath in. It is very big, the last one. It is down behind the end rock with its paws over its eyes. It came in here in October for a bit of peace. It does not know what everybody is hiding from, but they all look very frightened of it. It has budged up. Then the torch comes round the corner, and they all jump up, and so does it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 05e0245d438444903973da219b121f49, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ef14449657cf659822d7d1dd8db02b00, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 59cd606cff93e2e7fa89cf65357010b6, type: 3}
+  Sky: {fileID: 2100000, guid: c6c881fe592709ac127aecda9c63ffd0, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ffac2457392e357fa5f9fc4322f310d1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c3e427d0ced14d7c62186710be8dc174, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 20400
+    FrenzyExit: 19800
+    RestlessEnterVolume: 77711200
+    RestlessExitVolume: 77708000
+    FrenzyEnterVolume: 77773600
+    FrenzyExitVolume: 77764000

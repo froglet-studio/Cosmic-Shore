@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Touched His Hand and Went Away Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Touched His Hand and Went Away
+  Description: The core is the small wooden thing on the end of the string. It is in here somewhere. He knows this bathroom, he has had it for nineteen years, and the string hangs down by the door, and it is not there. He sweeps his arm about, up and then down, like a man who is painting a very large wall. It touches the back of his hand. He makes a grab at it and he gets a handful of nothing at all, and now it is swinging. That is the worst thing you can do to it. It comes back, and it bumps him on the nose, and it goes off to the other end of the room for a run. There is a towel in here. There is something cold. He holds still. He puts out one finger and he waits, as you would for a bird. And it comes. It lands on it, very softly. He pulls it, click, and it is the fan. The other string is the light.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a9f63c12125068802b3658ba66331032, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6368926158370dbbfb82f0305cb2698d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1733c446af273815873d61a033432211, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 635004d9c07b72a4e7de26b6beac43ba, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4102f7b6d312ceb092305f2ba3c2717e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 22900
+    FrenzyExit: 22300
+    RestlessEnterVolume: 103162200
+    RestlessExitVolume: 103159000
+    FrenzyEnterVolume: 103214600
+    FrenzyExitVolume: 103205000

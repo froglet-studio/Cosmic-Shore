@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Goes to the Groyne and He Goes Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Goes to the Groyne and He Goes Back
+  Description: He's called Dennis. It's on the front of his hat. There's six of them and they're all tied on to each other, and there's Dennis, he's at the front, he's been doing it nineteen years. And you get lifted on. It's a lot higher up than you'd think. It smells of blanket. And the man clicks, and he sets off, and there's bells, and you go along by the sea as far as the wooden thing, and there's a bucket there that somebody's left. And you say, can we go on a bit. And no. He's got to there and he's turned round. You could put a carrot out, you could put a brass band. There's a dent in the beach where he does it. He's got a law, does Dennis. He has an hour for his dinner, he has Fridays off, there's nobody over eight stone. It's from 1942, it's the first thing the council's ever done. And he goes back a bit quicker than he went. And your mum's got the camera. And there's a picture, and you're crying, and he's looking straight at it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: aef7c717400f8498f218b53021aa5884, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3a6379e9e6b07a13d4639d21eac513, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7950ec893a65599da94e79604d71377b, type: 3}
+  Sky: {fileID: 2100000, guid: c6f533a8d3735853c4668dfc9f1e7b61, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2383abc199d1c5ec143b74301dbdbae7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 07d15fd4d43096bf8cdbb518df6164f0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 17800
+    FrenzyExit: 17200
+    RestlessEnterVolume: 46776200
+    RestlessExitVolume: 46773000
+    FrenzyEnterVolume: 46826600
+    FrenzyExitVolume: 46817000

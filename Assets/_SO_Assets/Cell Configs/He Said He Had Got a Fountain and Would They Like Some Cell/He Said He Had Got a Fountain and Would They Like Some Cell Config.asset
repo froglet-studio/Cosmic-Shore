@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said He Had Got a Fountain and Would They Like Some Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said He Had Got a Fountain and Would They Like Some
+  Description: A letter came, and it was from a king. And nobody had ever heard of him. And he said that he had got seventy two other kings, and they all did what he said. And he said that he had a river, and it was made of stones, and there was no water in it, and it went along like a real one, and it stopped on Saturdays. And he had ants as big as dogs, and they dug up gold. And there was a tree and it had got a lamp on it. And there was a fountain, and if you had three drinks out of it then you were thirty two. And it did not matter how old you had been. And in front of his house there was a mirror, and it was up a lot of stairs, and it was on one pillar, and that was on two, and that was on four. And you could look in it, and you could see everybody in the whole country, and what they were up to. And he had thirty thousand people for dinner every day. And he said, come and see me. And it did not say where. And everybody copied it out, and they had it in every language there was. And they all wanted to go. And one king wrote him a nice letter back, and he gave it to his doctor. And he said, take him that. And the doctor said, where. And he set off. And they went on looking for four hundred years, and they looked in a lot of very hot places. And there was not any king. Somebody had made him up. And he had such nice writing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8485853acf6aef04b27b6183fa200a7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2b777c05f597ae73cb7fee0b057b14b4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 97f305b57e6d1d984b376d71d7e439d8, type: 3}
+  Sky: {fileID: 2100000, guid: 96df0cf645a53a9c1a1e20d8c8494d96, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3ec7bbe3d2a5325de2ac3c1b8545f8f6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cc12f7aee4bcdcec5db54a333ca6a82a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 29019200
+    RestlessExitVolume: 29016000
+    FrenzyEnterVolume: 29066600
+    FrenzyExitVolume: 29057000

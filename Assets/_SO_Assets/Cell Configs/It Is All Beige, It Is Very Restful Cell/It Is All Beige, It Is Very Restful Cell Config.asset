@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is All Beige, It Is Very Restful Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is All Beige, It Is Very Restful
+  Description: The core is the lamp shade. There is no lamp. There is a pool at the bottom of a cave, it has never been light in there, not once, and there is a fish. He is called Mr. Dilworth and he has not got anything to see with. None of them have. And he had it in his mind to do the place up. So he sent out for some paint, and he said that he would like something quiet. Beige. He wanted it all beige. And the man at the shop had not got any beige. He had got what was left over from a fair. And he thought, well, who is going to know? So he wrote it on the tins. Mr. Dilworth did it all himself. It took him two years. He did a wall at a time with a very small brush, and he did the lumps on the ceiling, and he put up a border. He finds it very restful. He has got his sister to say so. And there was a party of divers that came through, the first that there ever were, and they had lamps on. They put them on, and nobody said a word, there were just a lot of bubbles. They went round it twice. One of them was crying. And he could tell that there was company. So he came out, and he straightened the shade. He said, it is only beige. He said, it goes with everything.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 4640115e41a600ed019eef73d937b2db, type: 3}
+  Sky: {fileID: 2100000, guid: c3729d0a65e045d09c0c23f1d0e6820e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 896fd1898753e1fd6727436795b69752, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a834158d69cf2c63586d8fe72bf58f04, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 19000
+    FrenzyExit: 18400
+    RestlessEnterVolume: 121307200
+    RestlessExitVolume: 121304000
+    FrenzyEnterVolume: 121369600
+    FrenzyExitVolume: 121360000

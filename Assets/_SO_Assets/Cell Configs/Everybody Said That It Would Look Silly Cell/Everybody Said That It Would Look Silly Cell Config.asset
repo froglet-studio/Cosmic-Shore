@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Said That It Would Look Silly Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Said That It Would Look Silly
+  Description: They wanted a front door, and the palace already had nine hundred windows and no way in. So somebody put a pyramid in the yard, made of glass, and everybody was very cross for about ten years. You go in at the top and down a stair that winds round nothing, and all the pictures are under your feet. There is another pyramid down there. It is upside down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e4a1d20502f165ffbdf3293ac0e68bd9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9c0dddc1b1a500dd123b807c4d6b8e4c, type: 3}
+  Sky: {fileID: 2100000, guid: 7aa1806e5ba078b0180fedafc1b43509, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f70126d7dc1dfb92e431ce2de3953c8f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cd4bb580ef4182ad2ab7e4700979f38e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12100
+    RestlessExit: 11900
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 101372200
+    RestlessExitVolume: 101369000
+    FrenzyEnterVolume: 101418600
+    FrenzyExitVolume: 101409000

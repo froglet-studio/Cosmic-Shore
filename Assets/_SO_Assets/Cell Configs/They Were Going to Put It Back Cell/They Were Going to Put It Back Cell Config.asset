@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were Going to Put It Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were Going to Put It Back
+  Description: The core is the plug. Somebody pulled it. It was only to see. It took the sea about a week to go down the hole, and it made a noise at the end that people still talk about, and there were nine ships in here at the time. They have put the plug back in, and it fits very nicely, and that is no help to anyone now. So they stay. They have got used to the lean. The captains go across and have supper with each other, with a ladder. There are potatoes on the quarter deck and beans up the mast. Every morning somebody goes to the front with a telescope and has a look at where it was. The ships are tied up very carefully, with two ropes each, to the stones in the roof. It is for when it comes back. You would feel silly.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9434c7f59a69e71422e4787241b702bf, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 47551c9463cf5465018740cb01f08b7c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 955b7616c138b18fd59cecf729c661b5, type: 3}
+  Sky: {fileID: 2100000, guid: 9dbd0f9ea45f8da5c13cf52bf2bafcef, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 42f23effc388dc6728041a07a02c1f47, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8777ab2f1944c9b384c4f7e92900c48f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 20900
+    FrenzyExit: 20300
+    RestlessEnterVolume: 111600200
+    RestlessExitVolume: 111597000
+    FrenzyEnterVolume: 111653600
+    FrenzyExitVolume: 111644000

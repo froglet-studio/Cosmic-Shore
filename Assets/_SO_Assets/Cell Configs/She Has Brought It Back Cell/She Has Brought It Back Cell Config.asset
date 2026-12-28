@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Brought It Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Brought It Back
+  Description: The core is the place where it was. They call it the Organ. It is one hundred and forty stones that hang in a row, from very long to very short, and if you go along them with a spoon you get a tune. It has got one missing. It is the F. A gentleman in a tall hat knocked it off in 1840, for his mantelpiece. And every guide since then has done the tune, and stopped at the gap, and gone, hmm, and everybody has laughed. There is a lady at the back today with a carrier bag. She waited until they had all gone up. She said, it was my great great grandfather. She said that it had been in the umbrella stand. And the guide looked in the bag, and he took off his hat. They have got it up there now, with some glue and a bicycle pump. It is a very good fit. And he got the spoon out, and he did it all the way along, and he got to the place, and he did the F. And they both stood there. And neither of them has told her that the tune is a bit boring without the hmm.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 711e9d08b667aa1df5f794804e882145, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: 9592d3e28c5bbdb9765ace7b49f2a5c7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 876d8906cbf98ecb7e8a6ea6c89167df, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0583a7435de2cfe318f9bf9de78ccd54, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 23000
+    FrenzyExit: 22400
+    RestlessEnterVolume: 129826200
+    RestlessExitVolume: 129823000
+    FrenzyEnterVolume: 129878600
+    FrenzyExitVolume: 129869000

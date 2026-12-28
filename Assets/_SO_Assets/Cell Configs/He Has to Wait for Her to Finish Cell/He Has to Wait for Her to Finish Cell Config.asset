@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has to Wait for Her to Finish Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has to Wait for Her to Finish
+  Description: There's a man drives a lorry, he does gravel. And he's got a hen, and she lays in the lorry. She won't have the hen house. She's up the step at six in the morning and she's sat in his seat. And he's stood there in the yard with his flask. And you can't shift her. If you shift her she'll not lay, and she'll not speak to you. So he waits. And there's a feller in Hereford wants eight ton of gravel by seven. And he's rung him up and he's said, I'm waiting on the hen. And there's been a silence. And she's looking out of the windscreen. She's got her feet on the seat and she's having a good look. And then she shouts. And she gets down. And there's an egg, on the driver's seat, and it's warm. And he has it on the dashboard as far as Leominster. And he boils it on the engine. And they all know now. They put it on the docket.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3fc328110dd838f11ae0840f7efb78ff, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5cc5a814f86af382fb5b5f2c953031de, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: ec948d1726dae161d97bbaf3eaaefa6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 836fad5533100313f9bab12cc8b68bee, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ab2b2daf539e0fac0bd7c5cfca47c081, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 18400
+    FrenzyExit: 17800
+    RestlessEnterVolume: 43321200
+    RestlessExitVolume: 43318000
+    FrenzyEnterVolume: 43369600
+    FrenzyExitVolume: 43360000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Gone Through Four Gardens and It Has Got a Sheet Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Gone Through Four Gardens and It Has Got a Sheet
+  Description: A rhinoceros going right over the core at a run with the whole of the washing line on it. It only wanted the grass. And it's put its head up and it's all gone white. And it's gone. It's gone through at number nine, and it's got their towels. It's gone through at number eleven. It's got a duvet cover on with rockets, and four socks, and Mr Okafor's good shirt on the horn with the arms out. It looks like he's riding it. And there's people out on their steps, and they've been very good, they've all said which are theirs. And it's got to the river, and it's stopped, and it's stood there and breathed. And a lady's gone up with the basket. She's took the pegs off, one at a time. She's folded it. And it's had its horn done with a dry cloth. It comes back Mondays.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: 348427b1b5ab801b0dff0ba273288d5c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2a420a47edae213c406b77c9def7093e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 14320dc7c25c997a7528985a104f02f8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 55583200
+    RestlessExitVolume: 55580000
+    FrenzyEnterVolume: 55631600
+    FrenzyExitVolume: 55622000

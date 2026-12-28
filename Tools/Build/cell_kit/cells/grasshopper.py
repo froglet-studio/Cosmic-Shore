@@ -16,7 +16,7 @@ KEY = "grasshopper"
 SEED = 1216
 NAME = "It Could Go at Any Moment"
 DESCRIPTION = "It is not using its legs to jump. It is far too slow for that. It has bent them up and locked them, and it has been stretching a spring inside each knee for the last half a second, and all it has to do now is let go. It has not looked to see where it will come down. The core is going with it, and has not been told. Come in under the feelers, over the head, round the core between the two knees, down one shin past the spikes, and out along the grass before it decides."
-PARTS = {"nucleus": "Gyroid", "membrane": "Roots", "cytoplasm": ("Grain", "streams"), "sky": "Hearth"}
+PARTS = {"nucleus": "Notthatone", "membrane": "Dandelions", "cytoplasm": ("Grain", "streams"), "sky": "Somewhereelse"}
 ORIGIN = {
     "maker": "a living grasshopper in long grass",
     "today": "a creature moves when it is chased",

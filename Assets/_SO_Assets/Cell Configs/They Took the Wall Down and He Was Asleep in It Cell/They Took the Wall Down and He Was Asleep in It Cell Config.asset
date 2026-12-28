@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Took the Wall Down and He Was Asleep in It Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Took the Wall Down and He Was Asleep in It
+  Description: In 1897 they built a courthouse, and the first stone was hollow, for putting things in. They put in a Bible, and a newspaper, and some coins. The county clerk's boy had a horned toad with him, and one thing led to another. Then they put the lid on and built three floors on top. Thirty-one years later the courthouse was coming down, and somebody remembered, and three thousand people came to look. The lid came off. There was the Bible. There was the newspaper. A man put his hand in and held up something flat and dusty by one back leg, and the other back leg moved. After that he went on a tour. He met the president, who came out of a meeting to look at him, and neither of them said anything, which was usual for both. Scientists say it cannot have happened. The core is the toad. He is not a toad either.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5911a1deaf80f2a46b8ddc658a925ea5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0a3a101e2a2e95f4f19cd11fb5c69d36, type: 3}
+  Sky: {fileID: 2100000, guid: b0704e8bcb3aad11fb2a8bbaf817168a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7e286b7ca02ac805eef48332cdaba3e9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 87f0631f416fd2d5b8d90cf173341b73, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 22100
+    FrenzyExit: 21500
+    RestlessEnterVolume: 141339200
+    RestlessExitVolume: 141336000
+    FrenzyEnterVolume: 141403600
+    FrenzyExitVolume: 141394000

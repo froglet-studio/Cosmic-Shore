@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said That She Could Ask Him Anything but That Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said That She Could Ask Him Anything but That
+  Description: There was a girl, and her brother had gone, and a man said that she had drowned him. And they said, who is going to fight for you, then. And she said, I had a dream about somebody. And they blew the trumpets and there was nobody. And they blew them again. And then somebody said, look at the river. And there was a swan coming, and it had a gold chain on, and it was pulling a little boat, and there was a man stood up in it, all in silver. And he got out and he said thank you to the swan. And he said, I will fight him, and I will marry you. But you must not ever ask me what I am called. Or where I come from. And she said, all right. And he won. And they had a wedding, and it has got that tune, the one that everybody has. And there was a nasty lady, and she said, that is funny, is it not. What if he goes away again. And that night they were on their own for the first time, and she did ever so well, and then she said it. What is your name. And he looked so sad. And he told everybody, in the morning, by the river. And the swan was back. And it was not a swan, it was her brother, he had got a spell on him. And a tenor once missed it, and it went without him, and he said, what time is the next swan.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f26b53836b40aaf00e5984ef77c971de, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2b7cbd08a2072595910017f6a8e722b6, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ba8c56e9c92742fc210f9f8fa30c0bb4, type: 3}
+  Sky: {fileID: 2100000, guid: bc715962fd4fff56eade53ead082d617, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5cd7da8b3d43ad0ca50841d1ef587922, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 378b04c0029123aa1ab1f275be9bb90d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 34581200
+    RestlessExitVolume: 34578000
+    FrenzyEnterVolume: 34628600
+    FrenzyExitVolume: 34619000

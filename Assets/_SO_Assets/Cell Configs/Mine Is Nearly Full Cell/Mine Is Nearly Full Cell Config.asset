@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Mine Is Nearly Full Cell Config
+  m_EditorClassIdentifier:
+  CellName: Mine Is Nearly Full
+  Description: The sky has got a drip. It comes through by the Plough and it is stars. Everybody is out in their nightshirts holding up a pan. They go tink. Mine is nearly full, says the baker, and holds it to his ear. There is a man on the roof with a finger in it, and he cannot reach his hot drink.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2960728fa2ae232fcb74926efbc31c66, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c9b4b23d41103b6c722274ac8f4cf375, type: 3}
+  Sky: {fileID: 2100000, guid: 9287623278d220c8ac06aa1eddbf53cb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 801ba70c360160229b2c01735901dc92, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f034515844e0e73aee89cd187e46535a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12500
+    RestlessExit: 12300
+    FrenzyEnter: 22000
+    FrenzyExit: 21400
+    RestlessEnterVolume: 92372200
+    RestlessExitVolume: 92369000
+    FrenzyEnterVolume: 92419600
+    FrenzyExitVolume: 92410000

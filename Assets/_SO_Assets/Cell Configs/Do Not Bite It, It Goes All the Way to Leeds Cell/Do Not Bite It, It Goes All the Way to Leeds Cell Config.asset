@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Bite It, It Goes All the Way to Leeds Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Bite It, It Goes All the Way to Leeds
+  Description: A giant is eating a road. He has got it round a fork, and he is sucking up the end, and the white lines are going in one at a time. There is a man in a van on it who has started waving.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a5bbe936e135d59a21dd543ef7e33188, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5e4a97d24eb6042603f5e04df0653a00, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 160b8afa5318c6c4bd255dc33089b806, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e2136724600a1c4ed63a97045bcd38e3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11400
+    RestlessExit: 11200
+    FrenzyEnter: 23700
+    FrenzyExit: 23100
+    RestlessEnterVolume: 44077200
+    RestlessExitVolume: 44074000
+    FrenzyEnterVolume: 44135600
+    FrenzyExitVolume: 44126000

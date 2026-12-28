@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Says Excuse Me Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Says Excuse Me
+  Description: The core is the board. It has got a bat on it, and what comes out of the bat, and that is the whole of the lesson. You shout, says Miss Flitch, and you listen, and the wall tells you where it is. Again, from the beginning. And there are forty of them, and they all shout, and they all let go, and you never heard such bumping. There is one at the end of the third row called Edwin. He has been nicely brought up. He does not like to shout at people. So he says, excuse me. He says it to the wall, and the wall says, excuse me. He says, after you. And the wall says, after you. And they go on like that for a bit, and he goes round. He has not hit anything since Monday. He has not hit one single thing. Miss Flitch does not know what to put on his report. She followed him home last night, to see how he did it. It was very slow. He said good evening to a tree, and he asked a barn how its mother was. She has a big lump on her head. She said it to the kitchen door this morning, very quietly, just to see.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4456f1a780c160dac6fbaf0f1d845d73, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 017837c41e1bab2610ed07ef669a3144, type: 3}
+  Sky: {fileID: 2100000, guid: 9dbd0f9ea45f8da5c13cf52bf2bafcef, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: de302dbc502ebb6b1db47b0cc4c5ae2a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 87e23d321fcd7106c8b4e9f8998ddb56, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11400
+    RestlessExit: 11200
+    FrenzyEnter: 25100
+    FrenzyExit: 24500
+    RestlessEnterVolume: 86040200
+    RestlessExitVolume: 86037000
+    FrenzyEnterVolume: 86094600
+    FrenzyExitVolume: 86085000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Knew How Many Times You Had to Blow the Whistle Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Knew How Many Times You Had to Blow the Whistle
+  Description: There was a ship, and it had guns on it, and there was a man who steered it. And he was a slave, and they did not call him the pilot, because they said that a slave could not be one. They called him the wheelman. And he knew where all the sandbanks were. And one night the captain and the other two went home to have a sleep in a bed, and they were not supposed to. And he lit the fire. And he put the captain's coat on. And he put the captain's hat on, and it was a big straw one. And he went along the river a bit, and he stopped, and his wife got on, and his children got on, and some more people. And there were five forts. And you had to go past all of them, and you had to do the whistle, and it was two long ones and a short one. And he did it. And he leaned out of the window, and he folded his arms like the captain. And a man on the fort shouted, blow the Yankees up for us. And he did not say anything. And he went past the last one, and the sun was coming up. And there were all the other side's ships, and they were going to shoot him. And his wife had brought a sheet off the bed. And they put it up on the flag pole. And it was a white one. And somebody on the other ship said, hold on. And he took off his hat, and he said, good morning, sir. I have brought you some of the old guns. And he bought a house, afterwards. And it was the one that he had been a slave in. And he was in Parliament.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81d39003dc676e12ce9b2b46e323b1fc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 50e52580b0164b184d4982505b45252d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 10c5d364bd0c1963a6c9b94eed000cd6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 28951200
+    RestlessExitVolume: 28948000
+    FrenzyEnterVolume: 28997600
+    FrenzyExitVolume: 28988000

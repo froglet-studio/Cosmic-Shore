@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Did Not Say Where She Was Going, and Nobody Asked Her Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Did Not Say Where She Was Going, and Nobody Asked Her
+  Description: There's a hippo, and it's 1928, and she's got up one morning out of her own river and she's left. She's got nobody with her. And she's walked a thousand miles. It took her three years. She'd come into a town at night and have the gardens. She's stood on a railway line and held up a train, she was asleep, he had to push her a bit with the front. She's been on a golf course. She went in a club, in Durban, there was a dance on, and she's stood on the veranda looking in, and then she's gone down the main street. And it's in the paper every morning, where she's got to. And they made a law, that nobody's to touch her. She's crossed a hundred and twenty rivers and she's not stopped in one of them. She'd have a look at it. And then she'd get out the other side.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 846b3612961ecac6a4aed1d3767ea2a8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7cdd6c3033ed0751ec6c2bd46d131ec3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ad24437d55c59650f4118cea77fbc9fa, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4370f30dcd681ec8fa439b374fd91754, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 15500
+    FrenzyExit: 14900
+    RestlessEnterVolume: 42313200
+    RestlessExitVolume: 42310000
+    FrenzyEnterVolume: 42364600
+    FrenzyExitVolume: 42355000

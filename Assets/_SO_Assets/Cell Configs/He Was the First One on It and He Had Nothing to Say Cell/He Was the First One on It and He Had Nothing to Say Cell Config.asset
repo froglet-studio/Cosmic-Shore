@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was the First One on It and He Had Nothing to Say Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was the First One on It and He Had Nothing to Say
+  Description: They had made it, and it worked, or they thought so, and they had to have something to point it at. And it had to have very hot lights on it, and a person could not stand there, because a person went red and fell over. And somebody went out at dinner time, and he went to a toy shop, and he got a cat. And it was black and it was white, and that was a good thing, because it could not do any others. And they stood it on a record player, and it went round. And they lit it up. And in Kansas there was somebody with a set, and he had made it himself, and he looked in it, and it was all orange lines, and there were sixty of them. And in the lines there was a cat. And it went round, and there was its back. And then there was its face again. And it was on for two hours every day, and it was the only thing on, and it was on for years. And it did not get tired, and it did not ask for any money. And they turned the knobs, and the lines got thinner and there were more of them, and one day you could see its whiskers. And then they had people on, and they talked. And there are a great many programmes now. And some nights there is not one of them as good.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 017b29560637ae49fb5237cad82128e9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fdb478856302227de89159c6945f4253, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f982ff4e650a485b2a0fbac9ff4840b2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 22670200
+    RestlessExitVolume: 22667000
+    FrenzyEnterVolume: 22716600
+    FrenzyExitVolume: 22707000

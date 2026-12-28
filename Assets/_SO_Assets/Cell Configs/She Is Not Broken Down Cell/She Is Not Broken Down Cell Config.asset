@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Is Not Broken Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Is Not Broken Down
+  Description: She's having a sit. It's warm there and there's a bit of a breeze off the buses. She came along the fast lane at about eleven and she looked round it, and she folded up in the usual order, front, back, sigh, and that's the traffic arrangements until four o'clock. Nobody minds. There's a hundred thousand of them go round her every hour, there's lorries, there's a man with a wardrobe on a bicycle, there's a family of five on the one scooter, and every one of them hoots, and it isn't at her. It's only to say here I am. She's chewing. She's got a hump and a lot of loose skin under her chin, and one ear goes. There's a policeman on a box, and he's got white gloves, and he's holding up his hand, and it's her that they've stopped for.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cd895433b7a9438ee89b903cf3edbed2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 90dfdbc7eb1a3cf308364d2a5ff1d012, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 59ea41048282bdd0e7ac1f3490f0a77a, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9888964489694dbb49b98953a426ca46, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 53accac4cb3caba5db0d2bb71816e1c3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 19200
+    FrenzyExit: 18600
+    RestlessEnterVolume: 23014200
+    RestlessExitVolume: 23011000
+    FrenzyEnterVolume: 23066600
+    FrenzyExitVolume: 23057000

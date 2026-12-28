@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Do Not Agree about Left Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Do Not Agree about Left
+  Description: The core is the button. It is what keeps the two of them together. It is a man on stilts from outside, he is fourteen feet high, he has got a painted face and he waves. That is all string. There are two of them in here, and it is Ron who does the left leg and it is Alf who does the right. They have not spoken since 2009. It was about a sandwich. There is a chalk line down the middle, and Ron has got his side ever so nice. If Alf wants to stop he pulls the string one time, and if Ron does he coughs. And they went along like that for years, left, right, left, right, and nobody would have known. And then at the corner by the bank the band went left. And Ron went left. And Alf had a feeling that it was right. And it all went very wide. They did the splits, the two of them, in front of the mayor, fourteen feet of it, right down to the road. You never heard such a noise. People were crying. There was a man from the pier there and he said, do that every night. So now they have got to do it at the same time. One of them has got to say when. It went very quiet in the trousers. Alf rubbed a bit of the line out with his foot. He said, after you. And Ron said, no, no. After you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a29d0be266ddaaf24361f78b45253fd7, type: 3}
+  Sky: {fileID: 2100000, guid: 660dc9cff436346a581b69794ebdcd90, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6137e4b4405df72f55b5594b860e087c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ce58600f1b99a0ea97ade98cde429e84, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 128589200
+    RestlessExitVolume: 128586000
+    FrenzyEnterVolume: 128640600
+    FrenzyExitVolume: 128631000

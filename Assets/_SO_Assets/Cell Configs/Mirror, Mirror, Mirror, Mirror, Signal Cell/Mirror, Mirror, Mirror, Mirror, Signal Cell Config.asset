@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Mirror, Mirror, Mirror, Mirror, Signal Cell Config
+  m_EditorClassIdentifier:
+  CellName: Mirror, Mirror, Mirror, Mirror, Signal
+  Description: The core is Beryl, and that is her concentrating. She has got eight eyes, so she has got to have eight mirrors, and she does all of them before she so much as undoes the brake. She has got eight feet. There are three pedals. She has two on each, and she sits on the others. She has been for it eleven times. The first time it was the gears, she put it into all of them at once. And there was the time when there was a fly. It went past the window, and she does not remember the next bit. They found the car on the ceiling. And this is Mr Pocock, with the clipboard, and he has never passed anybody since the clocks went back. And she has done her hill start. She has stopped for a lady. And he said, I would like you to park, please, in between those two. And there was not the room. There was the length of the car, and then there was about as much again as a biscuit. He had his pen out. And she had a look at it, with all of them. And she wound the window down, and she put one thread across, on to the lamp post on the other side, and she gave it a pull. It went in sideways. It went in like a drawer. Mr Pocock has got out, and he has walked round it. He has asked her if she would mind doing it again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c63830ae9715dffa5f1dd7db5bfd490c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8357130e7b65505e215fc160a88005ac, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bf8e24ebcc165de5036cee12c613ab5e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 02ad954bb05fac49da6cc2a2e3df9ed4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12200
+    RestlessExit: 12000
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 193038200
+    RestlessExitVolume: 193035000
+    FrenzyEnterVolume: 193095600
+    FrenzyExitVolume: 193086000

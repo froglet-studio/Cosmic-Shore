@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Three Days to Make Them and He Did Not Make Any Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Three Days to Make Them and He Did Not Make Any
+  Description: Somebody did not like him, and it was because he was too clever. And he said to him, we need a hundred thousand arrows, how long will it take you. And he said, three days. And the other one was pleased, because you cannot do that, and then he would be in trouble. And the first day he did not do anything. And the second day he did not do anything. And he had borrowed twenty boats, and he had asked for a lot of straw. And he had men made of straw, and they stood all down both sides. And the third night there was fog, and he had known that there would be. And you could not see your own hand. And they rowed over to where the others were, and they banged on some drums, and they shouted. And the others could not see how many there were, and so they did not come out. And they shot at the noise. And he was inside, and he was having a drink. And they went thud, and they went thud. And when that side was full he said, turn round. And they did the other side. And the sun came up, and they looked like hedgehogs. And they went home, and it was fast, and they shouted out, thank you for the arrows.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8217b68baaa323948808cc8ed58b665e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9ff69f378380038db13f702aefe59b32, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 74284de59d1e116f81780d1832be0d47, type: 3}
+  Sky: {fileID: 2100000, guid: 8712e35a6bb95adc2b61cc53a8949341, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c3fb7ad6fe8329c1e580e869f4c289f9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2664cc4b9f2012cf482d6d427ac9df4b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 51862200
+    RestlessExitVolume: 51859000
+    FrenzyEnterVolume: 51908600
+    FrenzyExitVolume: 51899000

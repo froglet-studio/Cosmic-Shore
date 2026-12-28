@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Shot Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Shot Up
+  Description: The core is the door knob. He can reach it now, if he gets on the drawers. He is a giant. He is five foot two. There are four of them, and he is the youngest, and the other three are about as high as a church, and they are ever so careful where they sit. It was all theirs first. He has got Gordon's bed, and he goes up to it on a ladder. He has got Graham's slippers, he keeps his bicycle in the left one. And on his birthday he goes and stands against the door. It has got all of the marks on it. Gordon goes up in great big jumps. There is a year when Graham went up by a bus. And there he is, he is down by the hinge, and it is a little ladder of lines, all very close. She gets right down on the floor to do it, his mother, with her cheek on the carpet, and it takes her a minute because of her knees. And she puts the book on his head, and she does the pencil. And she says, oh, you have shot up. She says it every year. He is thirty four. He had a look at it once, when she had gone down. He got a ruler. It is a very steady hand, but she tilts the book.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 551c3f22cd80735bf77b634db1bc896a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fce6b43d0796842d49934711083a3b1c, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 30129ca4cc287f051f570cfefd47969a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fc3c0a21f6d5c1e4c6737535ef254e19, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 21900
+    FrenzyExit: 21300
+    RestlessEnterVolume: 201653200
+    RestlessExitVolume: 201650000
+    FrenzyEnterVolume: 201708600
+    FrenzyExitVolume: 201699000

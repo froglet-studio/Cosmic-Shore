@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Just Out of Reach Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Just Out of Reach
+  Description: You are in the lion. There are two of you, and you are the one with the head, and the other one is the one with the back. There is a lettuce. The core is the lettuce. A lady on the first floor has hung it out of her window on a fishing rod, with some money in it in a red envelope, and the lion has got to eat it. That is how it is done. He has got to creep up on it, and be frightened of it, and scratch his ear. Then he bites it and throws the leaves all over everybody, and that is luck. You have got a string for the eyelids, and a string for the ears, and you do the mouth with your chin. You have jumped twice. Now the back has picked you up by the belt and you are standing on his knees. You can see it through the teeth. She has just wound it in a bit. She does this every year. She is eighty-six.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4ec70d3e661aafab95c7cedbc155ab5e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9ff69f378380038db13f702aefe59b32, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: be51bb21763a3c57dab3744b799cf33b, type: 3}
+  Sky: {fileID: 2100000, guid: 0c56e12a6cbd200007c5a4c740b9d0e3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 73a617e2c213f43824f6a20d463deeea, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9ba06cdbb391ce4d35c8b99bdcfcf112, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 19000
+    FrenzyExit: 18400
+    RestlessEnterVolume: 106454200
+    RestlessExitVolume: 106451000
+    FrenzyEnterVolume: 106515600
+    FrenzyExitVolume: 106506000

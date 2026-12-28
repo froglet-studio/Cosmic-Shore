@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Mostly String Now Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Mostly String Now
+  Description: The core is the north one, in for a service. It has come in with a rattle. He has got the little ones hanging up on hooks all along the wall, the draughts and the breezes, whistling, and there is a hot dusty one from the desert that will not lie down, and he will not have the east one in the shop. He has taken the back off, and it is mostly string now. He has mended it for a sailor, and for a miller, and for a boy with a kite, and it always comes back the same way, all full of hats. He keeps the hats. He has got four hundred. He puts them out on the step on a Sunday, with a card, and people come up the hill from miles round to see whether theirs is there. The smallest breeze has never been collected. It sits on his shoulder, and turns over the pages for him, always one too soon.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 739449232c1bef033a3512d1ac259f4c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fef04a50c810ff75d3198a4891b8e071, type: 3}
+  Sky: {fileID: 2100000, guid: b3901d437b0d7fa21301de496e75c61d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ed3aa540dea9c304c630d5ef1756188a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 747086ef13c3c62d2b4c01fecee8c357, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 23200
+    FrenzyExit: 22600
+    RestlessEnterVolume: 53620200
+    RestlessExitVolume: 53617000
+    FrenzyEnterVolume: 53672600
+    FrenzyExitVolume: 53663000

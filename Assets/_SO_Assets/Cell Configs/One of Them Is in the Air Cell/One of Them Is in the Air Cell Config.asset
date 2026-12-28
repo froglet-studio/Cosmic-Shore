@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One of Them Is in the Air Cell Config
+  m_EditorClassIdentifier:
+  CellName: One of Them Is in the Air
+  Description: It is two boats, and they are very thin, and they are holding hands. And in between them there is only a net. You can lie on it, and look down through the holes at the sea going past your nose. And when the wind gets under it, one of the boats comes right up out of the water, and it is dripping, and all of the people run and hang off that side on wires with their bottoms over the sea. And it is best when it is only just up. That is what my cousin says. You want it to be up, because then there is only one boat to drag along, and you do not want it to be any more up than that. She calls it kissing. And if it goes too far then it is a table. It is ever so good at being upside down, it likes it, and it does not want to go back. People went all over the whole sea in two canoes tied together, with pigs, and they did not have a map. They had a man who lay down in the bottom and he felt the waves in his back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d57c14d88f940da971a512d234b9cbcd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4d8bb6e796e176f1fd47c0f41ba6d806, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2483ed8c15d3dc2a3e08cf12ec086194, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8efb7dd2f7cb88cd48e0a02a90e3ab25, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 14343200
+    RestlessExitVolume: 14340000
+    FrenzyEnterVolume: 14390600
+    FrenzyExitVolume: 14381000

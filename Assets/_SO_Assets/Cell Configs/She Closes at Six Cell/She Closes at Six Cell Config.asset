@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Closes at Six Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Closes at Six
+  Description: The core is the middle. It is where they keep it. Mr. Alder is a bee, and he had only stayed for one more. She does not ring a bell. It gets a bit red in there, and then it is a bit dark, and then you go to the door and there is not one. There were three of them. There was an ear wig who had never been home since April, and there was a lady bird, she had missed the last bus. It is six big walls and they go right up and they meet, and it is ever so warm, and it rained, you could hear it on the roof. The ear wig sang. The lady bird told them about a man at Kew. Mr. Alder did his impression of a wasp. He had not laughed like that since he was a grub. And at seven it opened, and he went home, and he was yellow all over. And she was on the step. She had got her arms folded, all of them. She said, and what time do you call this? And he told her. He said that he had been locked in a tulip. She said that she had heard that one. She said that her mother had heard that one. And he said, well then, you come. And it was five to six, and she only came in to have a look. She had not even taken off her hat. It got a bit red. And she said, just the one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2a98054e342541adbabf89c119d8b8af, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e7e8b6d4cd50a28aeef3a778b8ccc9a8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b4eeb3909e583aa08f3d384e015de2e5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 153052200
+    RestlessExitVolume: 153049000
+    FrenzyEnterVolume: 153114600
+    FrenzyExitVolume: 153105000

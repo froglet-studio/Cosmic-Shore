@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The War Can Wait Until She Has Finished Cell Config
+  m_EditorClassIdentifier:
+  CellName: The War Can Wait Until She Has Finished
+  Description: The core is where she has got to. He only came in here to be miserable. He is a king, and he has lost six battles, and he has got a hole in his boot. And there was a spider. She was trying to get a thread across from that stone to that one, and she missed. She missed six times. And you are meant to look at that and think, well, there you are then, and go out and win. And he did think it. But then he thought, she wants to go a bit more to the left. So he told her. And he held the end for her. And that was in November. It is a very good web now, it goes all the way round. He has got a stick, and he does the high bits, and she does the corners. He has learned to do a sort of a loop. They have stopped for a biscuit. There are four thousand men outside in the rain with spears, and one of them put his head in on Tuesday, and he asked if it would be long. The king said, shush. He said, she is doing the middle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b878c6ee8fe2cd89793d8e3cddce5620, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8982d57f3545ce0fe291cb4381e0cd41, type: 3}
+  Sky: {fileID: 2100000, guid: c8be0370283a5b415e4771066121566a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 098a8201b696e3991ffd57a3888e516f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2504f24e165c25ce5e30decb74d7a76f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11200
+    RestlessExit: 11000
+    FrenzyEnter: 24300
+    FrenzyExit: 23700
+    RestlessEnterVolume: 96432200
+    RestlessExitVolume: 96429000
+    FrenzyEnterVolume: 96484600
+    FrenzyExitVolume: 96475000

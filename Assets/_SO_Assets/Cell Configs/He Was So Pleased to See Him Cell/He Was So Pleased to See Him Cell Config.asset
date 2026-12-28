@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was So Pleased to See Him Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was So Pleased to See Him
+  Description: He was the best dog that he had. And they were all going hunting and he blew the horn and he did not come. And he went without him. And when he got home then he came running, and he was wagging, and he was all over red. It was all round his mouth. And there was a baby. And the cot was upside down, and the blankets were everywhere, and he could not see the baby anywhere. And he did not stop. He had got a sword, and he did not stop. And then it went quiet, and then there was a noise. It was a little noise, and it was coming from under the cot. And he picked it up. And the baby was fine, he was only hungry. And there was a wolf next to him, a massive one, and it was dead. And that was whose it was. And he never smiled again, it says so on the stone. He made him a big grave with stones round it, and there is a village now and it is called after him. And people go and they put biscuits. And there was some milk on the floor and I shouted at Monty. And it was not Monty.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dd937528b686c54b41b0e8882c8d015a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c2656d314f41ccb1dc4b27b8201e4218, type: 3}
+  Sky: {fileID: 2100000, guid: b6d82873616cf3d9052231c5722c9073, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ca1972987cf0368920f1eaa604b3b39b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1080bc63e34d35eb0a50bed61094098d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 28659200
+    RestlessExitVolume: 28656000
+    FrenzyEnterVolume: 28705600
+    FrenzyExitVolume: 28696000

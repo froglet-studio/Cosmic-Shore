@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Can See Him From the Nose Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Can See Him From the Nose Up
+  Description: The core is the drum that the rope goes round. When you turn the drum the lift goes up. There is a very loud bang, and the trapdoor opens, and the Devil comes up in a puff of smoke with his fork and says that he has come for his soul. That is what is meant to happen. Reg and Colin turn the drum. They got him as far as his nose, and then it was one o'clock. It is in their contract. So the Devil is stood in the hole and all that they can see from the front is his eyes and his horns. He is doing it with his eyebrows. He is very good. Somebody in the third row has fainted. The lady has sung her bit again, eleven times, and she has started putting in things about sandwiches.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fd6cccf7ac0b1e7baaaac21a2dd464e6, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e57b3b831178e3fdb4e146ee85eab805, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ae8c81a5fe46a27cb2a7a77e190da44b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 22000
+    FrenzyExit: 21400
+    RestlessEnterVolume: 233002200
+    RestlessExitVolume: 232999000
+    FrenzyEnterVolume: 233060600
+    FrenzyExitVolume: 233051000

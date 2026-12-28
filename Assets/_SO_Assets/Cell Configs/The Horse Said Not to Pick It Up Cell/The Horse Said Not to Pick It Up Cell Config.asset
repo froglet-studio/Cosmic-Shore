@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Horse Said Not to Pick It Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Horse Said Not to Pick It Up
+  Description: Somebody was taking the apples. They were gold and the king counted them, and there was one less every morning. So all of his boys had to sit up, and the big ones went to sleep. And the little one washed his face in the wet grass, and he saw it. The whole garden went bright, as if somebody had opened a door. And it was a bird. And he got hold of its tail and it went, and he had one feather. And it was so bright that you could put it in a room at night and nobody would have to have a candle. And there is a horse in it, there is always a horse. And it says, leave it on the ground. If you pick that up you are going to find out what trouble is. And they always do pick it up! Every single time that anybody has told it. And then the king says, well if you can get me a feather you can get me the bird. And then it is the bird and the cage. And then it is a horse with a gold mane, and then it is a princess, and he gets chopped up by his brothers, and there is a wolf who has to put him back together with some water. And it was all for a feather. And I asked my gran what she would do, and she said, I would leave it. And then she said, no. No I would not. And she has got one in a jar by the window, it is only off a pheasant.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d71469e257dcf144ef5ee8c57490b38c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4fa4f7b18afab420c8818128a839d279, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d658ed154efb2102f5e895189951b671, type: 3}
+  Sky: {fileID: 2100000, guid: a47ca08adf8a05f6c1c81c1b60b6d302, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f408f53cb7458e40169d4c1857d2cd94, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3e7b6bf62fd5ebda459898757f29fe5e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 32990200
+    RestlessExitVolume: 32987000
+    FrenzyEnterVolume: 33037600
+    FrenzyExitVolume: 33028000

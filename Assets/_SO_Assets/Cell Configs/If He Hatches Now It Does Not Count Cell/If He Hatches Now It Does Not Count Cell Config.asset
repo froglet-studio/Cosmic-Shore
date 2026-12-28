@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: If He Hatches Now It Does Not Count Cell Config
+  m_EditorClassIdentifier:
+  CellName: If He Hatches Now It Does Not Count
+  Description: The core is the egg, and it is going rather well. He has got his feet against one side and his back against the other, and when they go round the corner he leans. He does not know what is happening out there, but there is a great deal of shouting, and he thinks that it is about him. They were fifth. They are third now. The girl has got her tongue out at the side, and she has not breathed since the long jump pit. If he hatches before the tape it does not count, there is a rule about it, on the back of the programme, because it has come up before. He has made a small hole, only to look. He has seen the flags, and the band, and all of the hats, and he has said oh, and he had no idea that it would be like this.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 72777b8f2d5bb9efee621a20df7c7c15, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5f88fbadf79f87505b374b2642930136, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a55711f11ea9e1dfa21e6fd8b82d8901, type: 3}
+  Sky: {fileID: 2100000, guid: 6b7227e12ae275a4b2d8a079e7d71b04, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7587f5153d0fabaecc6ba097754c3f0d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e48c33b6d54fdc5c412161feb2826de9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11100
+    RestlessExit: 10900
+    FrenzyEnter: 24200
+    FrenzyExit: 23600
+    RestlessEnterVolume: 83946200
+    RestlessExitVolume: 83943000
+    FrenzyEnterVolume: 84000600
+    FrenzyExitVolume: 83991000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Can Take Two on Each Horn Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Can Take Two on Each Horn
+  Description: The core is the man who does the coats. He is a minotaur. They had him in the middle, before, with a lot of corridors round him, and nobody ever found the coats again. So he has come out to the front, and he has got a counter, and it suits him. Mr Trubshaw comes in, and he is a bit wet, and he says, is there somewhere that I can put my hat. And there is. It goes on the left. There is room for two on each side, and one in the middle if it is a small one. Everybody gets a ticket. He has done a hundred and seventy coats since seven o'clock, and he has not mixed up one of them, he goes by the smell. That one has got a dog. That one has got a dog and does not know yet. He is never asked if he would like to come in and dance. He can hear it from there. It goes all along the wall and the hangers jingle. But at about a quarter to one it all goes quiet, and they come out one at a time, looking for their sleeves. And he holds it up behind them, and they put one arm in, and they put the other arm in, and he gives them a pat on each shoulder. And there is always one of them who has had an awful night, and she stands there a bit longer. And he does it again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5407cc506c6041474f24716fe98463d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c483856e4415c5d991e2a636ab45e823, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 77a625901790b08c8f0667f39911ce01, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0739c32dda7fa600f61aa16d2fed51fd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 33bcd9b95500577fdc3c98bd7d4ba226, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14400
+    RestlessExit: 14200
+    FrenzyEnter: 25000
+    FrenzyExit: 24400
+    RestlessEnterVolume: 189226200
+    RestlessExitVolume: 189223000
+    FrenzyEnterVolume: 189285600
+    FrenzyExitVolume: 189276000

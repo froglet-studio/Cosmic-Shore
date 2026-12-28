@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Put It Up Inside Out Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Put It Up Inside Out
+  Description: The core is the moon. It is in here as well. There was a sheet with it, on how you do it, with arrows, and he had a look at it, and he said that it was perfectly obvious. And he got it up in eleven minutes. And it is inside out. It has all gone in. The field is in here, and the hedge, and there are nine sheep, and it is tipping it down. The stars are in here. There is an owl that is not very happy about it. And he is out there. It is lovely out there. It is dry and it is warm and it does not go anywhere. He has got his socks on the line and he has got the little stove going. He can hear the rain on it. He says that there is nothing in the world like it, being all cosy and hearing the rain. He did think that he might go for a look at the view, and he went quite a way, and there was not one. And at about ten there was a noise at the zip. It came down as far as that. It was a sheep, it only had its face out, it was wet through. It had a look at his slippers and it had a look at the stove. And he said, budge up, then. And that is how all of it came to get out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 524b1035ae979ec5ba0da23dffe2d37b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b24c9921a76b95103738ad29d50c9033, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d0bb039ce5018dc05719e6e7e6f35289, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1ef1a6d1481d9c1525faee0793044ae7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 18700
+    FrenzyExit: 18100
+    RestlessEnterVolume: 134389200
+    RestlessExitVolume: 134386000
+    FrenzyEnterVolume: 134445600
+    FrenzyExitVolume: 134436000

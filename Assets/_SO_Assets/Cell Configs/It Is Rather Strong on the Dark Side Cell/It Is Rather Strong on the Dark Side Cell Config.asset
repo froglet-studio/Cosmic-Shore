@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Rather Strong on the Dark Side Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Rather Strong on the Dark Side
+  Description: It is all true. The holes are natural. They go in with wires, because you cannot use a drill on it, and they bring it out in wedges on the trucks, and a man in a white hat taps each one and listens to it. There are mice, but they have come to an arrangement. The rind is as thick as a house, and you can see the lamps of the next lot through the holes. Fly in at one hole and come out at a different one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e683b4b65658ba2070f40c7252f91fef, type: 3}
+  Sky: {fileID: 2100000, guid: a60dcc524495c8810e2ca5a7b37eae7d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c99d77617ca7d44ccefe9c2cdf8d2fec, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 27dbd2f1c0cd2a69a4c3ae717005eceb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12200
+    RestlessExit: 12000
+    FrenzyEnter: 21700
+    FrenzyExit: 21100
+    RestlessEnterVolume: 85095200
+    RestlessExitVolume: 85092000
+    FrenzyEnterVolume: 85142600
+    FrenzyExitVolume: 85133000

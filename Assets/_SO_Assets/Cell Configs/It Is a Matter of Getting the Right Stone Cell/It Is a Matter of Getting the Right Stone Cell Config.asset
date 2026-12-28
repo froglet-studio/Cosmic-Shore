@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is a Matter of Getting the Right Stone Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is a Matter of Getting the Right Stone
+  Description: A vulture with a stone in its beak, over the core, which is an ostrich's egg. It can't get in it. You could stand on that. It's tried sitting on it and it's tried looking at it. So it's gone and got a stone. It's walked quite a way. It wasn't any stone, it put two back. And it's stood up as tall as it goes and it's thrown its head down, and it's missed. And it's gone round and got the stone and it's stood in the same place. And nobody showed it. They've brought them up on their own, in a shed, and they still go and look for a stone. And the ostrich is over there. She thinks she's left something on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 7bb079721aed9af8a50196c2a61e8f1b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 916945ca56aac8265cf444e8c8c34d57, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 005ab076cbdda920cb92785bc78dc71e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 20200
+    FrenzyExit: 19600
+    RestlessEnterVolume: 65858200
+    RestlessExitVolume: 65855000
+    FrenzyEnterVolume: 65908600
+    FrenzyExitVolume: 65899000

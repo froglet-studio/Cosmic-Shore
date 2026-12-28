@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had a Little Trumpet and He Blew It When It Was Going Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had a Little Trumpet and He Blew It When It Was Going
+  Description: It is a chimney and it is as high as a cathedral and it is falling over. And there was a man in a flat cap, and he mended them, he went up on ladders, he tied them on himself. And then nobody wanted chimneys any more. And everybody else used dynamite. And he did not. He knocked a hole in the bottom, and he held it up with bits of telegraph pole, and he put all old tyres round it, and he had a bonfire. And everybody came to watch, and they had sandwiches. And when it started to crack he blew a hooter. And he ran. And it came down just where he said, there was a house on both sides. And he said, did you like that. And he had a steam roller in his garden, and he had made a pit shaft in it as well, and the council was cross.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81d39003dc676e12ce9b2b46e323b1fc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e5f373a2480c56aa24b38c4f1d3a78db, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8622b8406728a5e7a285c77809cca4e3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 45147200
+    RestlessExitVolume: 45144000
+    FrenzyEnterVolume: 45193600
+    FrenzyExitVolume: 45184000

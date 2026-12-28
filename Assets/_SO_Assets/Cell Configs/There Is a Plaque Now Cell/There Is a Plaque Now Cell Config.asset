@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is a Plaque Now Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is a Plaque Now
+  Description: The core is his hat. He paints himself silver, and he stands on a box, and he does not move. He is extremely good at it. He only meant to do Saturdays. But a party of sixty came through, and they had a guide with them, and she looked in her book and he was not there, so she made something up. She said that he was by a follower of somebody. And now he is in the book. There is a plaque, and you can get him as a postcard, and you can get him with snow. There is a pigeon on the brim and she has got two eggs. He did try to go home in the spring, and a man from the council was very good about it and put him back. His wife comes at four o'clock with his tea. She has to stand next to him and have her picture taken.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4a78f07180c43994ba283175751392a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fcaec8110a9b28062e28e0794de7bc22, type: 3}
+  Sky: {fileID: 2100000, guid: cdf1e3f16521e0ae28c3506fcfc51e93, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 69d0cedcc9f524cb180eb1f3174a7ee6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9a5029a155e2d7108b041c15cf4e9dc4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14700
+    RestlessExit: 14500
+    FrenzyEnter: 24100
+    FrenzyExit: 23500
+    RestlessEnterVolume: 313661200
+    RestlessExitVolume: 313658000
+    FrenzyEnterVolume: 313720600
+    FrenzyExitVolume: 313711000

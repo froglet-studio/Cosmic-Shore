@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Come Out Through the Shop Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Come Out Through the Shop
+  Description: The core is a small polished stone. You may have three for two pounds. It took the cave four hundred million years, and you go round it in fifty minutes, and it is so big and so quiet that a grown man has got something in his eye. And then there is a door, and you come out through the shop. There are ten thousand small polished stones in there. There are rubber bats on a bit of elastic, and pencils with a torch in the end, and a jar of cave. It is just air. It has got a lid on. She had one go at being strict and now they have both got a bat. He was going to say no. He has picked up one of the stones, only to look, and it is cold, and it has got rings in it like a very small sunset, and he puts it back, and he goes on to the tea towels. He comes back to it. It has been in his coat for thirty years, and it is always cold.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13cfb85cb2b77346275296b9ab865b00, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 802810ee48428d71a50b2b02a3632acd, type: 3}
+  Sky: {fileID: 2100000, guid: 11656d485023d383881a482f3dd64d90, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 52046152ca1a3358566f28a27b9ff5d7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f5be50e6cfbf604babe2c1d4201d8c09, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 21800
+    FrenzyExit: 21200
+    RestlessEnterVolume: 148772200
+    RestlessExitVolume: 148769000
+    FrenzyEnterVolume: 148833600
+    FrenzyExitVolume: 148824000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Can Tell Who Is Cheating Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Can Tell Who Is Cheating
+  Description: From up there it all looks very good. Mrs Tidmarsh is walking along the edge with the long pole, and she has counted twelve heads going the right way, twelve pairs of arms, and a good deal of puffing. From down here you can see the legs. There are eleven lots of kicking. Then there is one lot that is walking. He is doing the arms beautifully. He has been doing them since the shallow end, on his toes, and he has got a very calm look on his face, for somebody with a cramp in the foot. The core is the beach ball that nobody will own up to. On the bottom there is a brick in pyjamas, a watch that has stopped, two pairs of goggles and a set of teeth. The deep end starts in about four steps. He does not know that yet. The brick does.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: da782bcfa67417c0fc8417ba1651efd9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6f50dd31e9111d01856cd7a7fc2b2b93, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e1281277cd6bacea14d34a7359d0d5e6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 219891e5fbbe18606129ba6167bec5ef, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 72451200
+    RestlessExitVolume: 72448000
+    FrenzyEnterVolume: 72509600
+    FrenzyExitVolume: 72500000

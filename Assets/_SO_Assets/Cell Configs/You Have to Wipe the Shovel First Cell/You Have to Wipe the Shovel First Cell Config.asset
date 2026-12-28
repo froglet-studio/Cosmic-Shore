@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have to Wipe the Shovel First Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have to Wipe the Shovel First
+  Description: They have been up since three. You can not get a cooked breakfast at Didcot at that hour, but you have got a shovel, and you have got the hottest place in Berkshire, and it has a door on it. The core is the egg. It is a double one. It has come in on the shovel with two rashers and a bit of bread, and it wants about twenty five seconds, and then it wants to come out. That is where people go wrong. The driver holds the shovel, because he is the driver. The fireman holds the plates. He has said now three times, and the driver has said not yet. There is somebody else at the door. She is off platform two. She only came along to ask was it the slow one, and she has not gone away. The coal does not mind it. It gets a bit of fat now and then and goes up very bright. They have been late out of Didcot with this train for nine years and it has always been put down as signals.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a9ff1b3522265a3f912f7e4cdf9cf7e5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 35e471a5606e0fe94af2192df7d548dc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e73a3a87f01cc50c12934993c9a24a4b, type: 3}
+  Sky: {fileID: 2100000, guid: 9c473d6d5c4b12f75e1c2610d1ef8702, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b3c25eb6315bda6a432ddb27e1ee318f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1c59c2b8f6f9a41ba2760144797dead5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 25200
+    FrenzyExit: 24600
+    RestlessEnterVolume: 121514200
+    RestlessExitVolume: 121511000
+    FrenzyEnterVolume: 121574600
+    FrenzyExitVolume: 121565000

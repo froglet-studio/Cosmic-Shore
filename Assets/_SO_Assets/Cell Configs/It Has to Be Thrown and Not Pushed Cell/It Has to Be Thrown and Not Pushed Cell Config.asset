@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has to Be Thrown and Not Pushed Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has to Be Thrown and Not Pushed
+  Description: If you just push the hammer at the string then it goes thud, and it stops there, and it holds it, and there is no noise, there is only a thud. So you can not be joined on to it. When you press the key down there is a bit of wood that goes up, and it pushes another bit, and that has got a little elbow in it, and right at the end the elbow gives way. On purpose. So the hammer goes the last bit all by itself. It is thrown. And then it falls back and it gets caught, so that it does not have another go. And there is a felt thing that gets off the string to let it sing, and sits on it again. And there are eighty eight. And it took one man in Florence to think of it, and nobody wrote down his birthday right.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b80656039ba8ad3529d38a5ff5a0742e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: 3f97879e8ba8609c5f7831f9a38a102e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 247b60dbf0148628e69fba7af612330a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e23a6ad63a9ab15af82c5e3c364a3b8a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 42169200
+    RestlessExitVolume: 42166000
+    FrenzyEnterVolume: 42216600
+    FrenzyExitVolume: 42207000

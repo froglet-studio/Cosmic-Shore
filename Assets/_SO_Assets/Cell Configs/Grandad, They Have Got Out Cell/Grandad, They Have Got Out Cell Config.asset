@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Grandad, They Have Got Out Cell Config
+  m_EditorClassIdentifier:
+  CellName: Grandad, They Have Got Out
+  Description: You wind them up, and you put them on the table, and off they go. Yacketa yacketa yacketa. There is no head. There is no anything. They have got two feet, and they are pink, and they are laughing at something, and they go all the way along the table and round the marmalade, and then they fall off the end, and they are still laughing on the floor. It was a man who saw an advert for something to put your teeth in at night, and it was called a tooth garage. So then he could not stop thinking about them driving out. When they run down they stop with their mouth open, as if they were just about to tell you. My grandad has got his in a glass. They have never said anything. I do look, though.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 118c0804eafd81b361b960edd1dc001d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5b1bc920e21303541b789951402d943d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d0bc5fb38c82c7fa6da674f3cca4cfdb, type: 3}
+  Sky: {fileID: 2100000, guid: 1441598d054c772cde32d2178a634496, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 894775b54ec460f361961aa56f1049a2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 896e9933aa04fc727aaf3d9a677d9115, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 6900
+    FrenzyExit: 6300
+    RestlessEnterVolume: 80358200
+    RestlessExitVolume: 80355000
+    FrenzyEnterVolume: 80405600
+    FrenzyExitVolume: 80396000

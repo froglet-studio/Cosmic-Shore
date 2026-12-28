@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Only Wanted a Go Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Only Wanted a Go
+  Description: The gate was open. There's a park, it's got a slide, it's got a thing you go round on, and in the morning there was a cow in the swing. It's one of the ones for babies, with the holes for your legs. She's got it on her like a skirt. Nobody knows how. You can see how she'd get her head in, you can see her thinking, that's odd, and going on walking, but that doesn't get you off the ground. She's quite calm. She's going very slightly. There's a little boy with his mother and he's waiting for his turn. He isn't surprised, he's three, he thinks that's who it's for today. Then there's the fire engine, and eight men, and a big pair of cutters, and somebody holding her tail. When she's down she stands there. Then she goes round and has a look at the slide.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f24cffd7d0571848938ea2ced8865e17, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7bf1ac040c6730d0403694745aebda1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 59ea41048282bdd0e7ac1f3490f0a77a, type: 3}
+  Sky: {fileID: 2100000, guid: a125c94f2d20ef378e70f051a21fae70, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 49f96ed3dc5b5c4fb1832c3900014c53, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f3a6b4192f6a098bef4df4aac348a16d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 20300
+    FrenzyExit: 19700
+    RestlessEnterVolume: 28848200
+    RestlessExitVolume: 28845000
+    FrenzyEnterVolume: 28897600
+    FrenzyExitVolume: 28888000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Goes Down Every Sunday Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Goes Down Every Sunday
+  Description: The core is the squeak. It is not to be touched. That is the first thing that Captain Mould says to anybody, and there is only him. She is a good ship. She has got one hole in her, and it is in the bottom, and that is where they all have one. He has been over it with the chart. They go out at six, and it is dead calm, and there is a flannel. By five past she is low at the back. He is on the pump, he has a hat for it. By ten past it is up to the squeak. And she goes over and she goes down, with him in her, and he goes down with his hand up, the same as you should. And then there is a hand as big as a harbour and it squeezes, and everything goes out by the hole with a noise like a goose. That is two hundred and eight Sundays. He writes it all up. And then there was a Sunday with nothing in it. The boy has gone on to showers. She stood on the window sill for a year and she did not go down once. He had the deck dry. He did not know what to do with his hands. And last night it was six o'clock, and there were some steps, and it was a different hand. It was very small and it had jam on it. He ran for his hat. He said, thank heavens, we are sinking.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: c3729d0a65e045d09c0c23f1d0e6820e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 693821e873d515764e96a8b6761d2ca2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 952acbc9e9f24e2621a45010fe157f91, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 21000
+    FrenzyExit: 20400
+    RestlessEnterVolume: 150628200
+    RestlessExitVolume: 150625000
+    FrenzyEnterVolume: 150687600
+    FrenzyExitVolume: 150678000

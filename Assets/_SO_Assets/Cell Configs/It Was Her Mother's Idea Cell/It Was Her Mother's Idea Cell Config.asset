@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Her Mother's Idea Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Her Mother's Idea
+  Description: She's got a sponge on her nose. She went and chose it. There's a fish down there that hides in the gravel and hasn't got a swim bladder, so you can't hear it, you have to go along the bottom shoving with your face, and the stones are sharp and there are things with spines. So she tears a sponge off and wears it. She can't squeak through it, so she does it by feel. When it gets worn out she goes and finds another. Her mother does it, and her grandmother did, and it goes back to one dolphin about a hundred and eighty years ago who'd had enough. The sons mostly can't be bothered. There are forty or so of them in the bay who do it and they tend to be friends with one another.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d7b46e5631211759df094167aa296ee9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3cab1aaf42f93e48752f764dcc63e921, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 32d40ab79814c950d4f5adc4876f5f13, type: 3}
+  Sky: {fileID: 2100000, guid: b17e0d89087cf03dbea89b3e8993c9fa, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cb1457ba5c00b5a42e01b9b0a6c07796, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b5bfa822d8ede6d504ce8a75e77a162c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6100
+    RestlessExit: 5900
+    FrenzyEnter: 12900
+    FrenzyExit: 12300
+    RestlessEnterVolume: 19930200
+    RestlessExitVolume: 19927000
+    FrenzyEnterVolume: 19979600
+    FrenzyExitVolume: 19970000

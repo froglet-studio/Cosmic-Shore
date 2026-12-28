@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Only Asked Him One Thing Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Only Asked Him One Thing
+  Description: There was a bird in the snow and it had got an arrow in it, and he took it out. And that was all, he went home. And then there was a knock and it was a lady, and she was lost, and she stopped there and they got married. And they had not got any money. And she said, I can make some cloth, but you must not look. And she went behind the screen, and it went clack, clack, clack, for three days. And when she came out she was thinner. And the cloth was so beautiful, it was like it had got a light in it. And he sold it. And he said, can you do another one. And she did. And he said, can you do another one. And she said, just one. And he could hear it going, and it was slower. And he looked. He made a little hole in the paper. And it was a bird, and she was pulling out her own feathers, and she was putting them in. And she had hardly got any left. And she looked round. And I do not think it was the looking. I think it was when he said, can you do another one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 25cbd02e861addd28c161a31a0ddf919, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: b6d82873616cf3d9052231c5722c9073, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a0e1a7eed30b91f93a90133e75a95ea3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 056a53474ff82cf33e6e11d780a82eb7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 58736200
+    RestlessExitVolume: 58733000
+    FrenzyEnterVolume: 58783600
+    FrenzyExitVolume: 58774000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Said It Was Very Nice but It Wanted Some Deer Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Said It Was Very Nice but It Wanted Some Deer
+  Description: He was a vicar, and he had a garden in the country, and a lady came to tea, and she was a very grand lady. And she looked out of the window. And she said, it is charming. And she said, but a park ought to have deer. And he said, oh, I quite agree. And he had not got any deer. He had got two donkeys. And she was coming again on the Thursday. So he sent out for some antlers, and they were good ones, with a great many points on, and he got some straps. And the donkeys stood quite still while he did it. And then he thought, why stop at that, and he had a box of oranges, and he tied them on the bay trees, all over, with string. And he put her chair by the window. And she came, and she had her tea, and she looked out. And it was very hot, for England, with all those oranges. And two deer came out from behind the hedge. And they stood on the grass and they looked at her. And one of them opened its mouth. And he had not thought about that. And it was very loud and it went on for a long time, and it finished with a sort of squeak. And she put down her cup. And he said, they do that at this time of year.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7a66941e1c49b2638c5ff714e81c5f3c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1b19db015c4952aafc8237ae730e3035, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0063cf22d880184874537c568dd79d5f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 12900
+    FrenzyExit: 12300
+    RestlessEnterVolume: 32534200
+    RestlessExitVolume: 32531000
+    FrenzyEnterVolume: 32581600
+    FrenzyExitVolume: 32572000

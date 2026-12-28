@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is to Scale Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is to Scale
+  Description: The core is the pin. They wanted a map of the village, and they did not want to leave anything out. So it is to scale. It is the same size. It is very good, you can find anything on it. They opened it out this morning to have a look, and now they can not find the village. There is a lump that might be the post office. The church has come through. Mr Fry has found his own front door on it, and he gave it a knock, and somebody said come in. The little ones have cut round their school with the good scissors, and they are all looking out. It goes right up the sides. And there is a bit of a wind now, and the top end has begun to come over, and they have all been asked to go and stand on a corner.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 551c3f22cd80735bf77b634db1bc896a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: ce065d39c030a9e1b5f042e1043b99f6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 01321c61f7bf8e9c94a82f55cd4a94d9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 18ab9cb94466ff8383ee24e5bee556a8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 23300
+    FrenzyExit: 22700
+    RestlessEnterVolume: 153372200
+    RestlessExitVolume: 153369000
+    FrenzyEnterVolume: 153426600
+    FrenzyExitVolume: 153417000

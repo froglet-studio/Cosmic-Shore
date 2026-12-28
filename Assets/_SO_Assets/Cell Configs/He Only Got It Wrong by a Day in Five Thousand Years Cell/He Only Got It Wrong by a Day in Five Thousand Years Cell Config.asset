@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Got It Wrong by a Day in Five Thousand Years Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Got It Wrong by a Day in Five Thousand Years
+  Description: The new year kept moving. And it was supposed to be when the sun comes into the ram, and it had got to the fish. And the sultan said, somebody sort it out. And there were eight of them, and one of them wrote poems. And they built a place to look out of, and it was at Isfahan. And they looked at the sun every day when it was at the top, and they looked at the stars every night. And he said, it is three hundred and sixty five days. And then there is a bit. And it was the bit that everybody got wrong. And he worked it out, and he went on and on, and he had eleven numbers after the dot. And he said, you need eight long ones every thirty three. And they did it, and the new year stopped moving. And it was better than the one that we have got, and it was five hundred years before it. And when he had finished for the night he went and sat in the garden, and he had some bread, and he had a jug. And he wrote four lines. And he said, that is all there is to it, the bird has only got a little way to fly. And it is already flying.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 39010340abaa77706250dc8960777d70, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bf1e83a05d07351d0111ec98d2e0fe15, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5c3e617223b9b96621ef722ebd5e7918, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 30785200
+    RestlessExitVolume: 30782000
+    FrenzyEnterVolume: 30831600
+    FrenzyExitVolume: 30822000

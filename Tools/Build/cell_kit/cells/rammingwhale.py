@@ -17,7 +17,7 @@ SEED = 1310
 NAME = "It Has Come Back for Another Go"
 DESCRIPTION = "They had never known one do that. They were in the boats, after somebody else, and it came up a little way off and lay there and looked at the ship. Then it swam into it, on purpose, with its head. Everybody fell over. It went a long way off, and they were just saying to each other that it was an accident when they saw it turn round. The first mate looked at the hole and then at the whale and said that he could see its point of view."
 SUBJECT = "The whaleship Essex rammed twice and sunk by a sperm whale in the Pacific, 1820, the true story behind Moby Dick."
-PARTS = {"nucleus": "Pumice", "membrane": "Foam", "cytoplasm": ("Bubbles", "even"), "sky": "Trench"}
+PARTS = {"nucleus": "Sixgoesforapenny", "membrane": "Whaleinside", "cytoplasm": ("Inkcloud", "even"), "sky": "Flukes"}
 ORIGIN = {
     "maker": "living whales, and somebody who has annoyed one of them",
     "today": "a creature that remembers who it was",

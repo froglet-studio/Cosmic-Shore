@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Hat Puts It Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Hat Puts It Back
+  Description: It is a clay plate and it has got a clay hat on, and the hat is as tall as a witch's. It is much too tall for what is in there. There is not anything in the top of it. That is what I said. And she said, that is where the cooking is. You put the onions down, and the lemon, and the prunes, and some lamb, and there is hardly any water, because where she lives there is hardly any water. And you put it on some charcoal and you go away. And it gets hot. And all of the smell goes up. And it goes right up into the point, and it is cold up there, because the hat is so tall. So it changes its mind! It turns back into water, and it runs all the way down the inside of the hat, and it goes back into the dinner. And then it does it again. It is the same cupful. It goes round and round all day. She says that it is raining in there. And you must not lift it up to look, because then it gets out. And then it is only a stew. And there is a knob on the top with a little dip in it, and that is for the spoon.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2ecc314034ff1edf44cacde8b7eb4373, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c1fef4264ee5b3cfadeb56428ae74afa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2061948298186404c72139d74a4c5f5c, type: 3}
+  Sky: {fileID: 2100000, guid: b77ab5b072e1d3c6d580fca21150807f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ce9a71523492eee4a754500904f4b7b8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6f4ccc141c4be55d003b0aba7c53f363, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 47241200
+    RestlessExitVolume: 47238000
+    FrenzyEnterVolume: 47288600
+    FrenzyExitVolume: 47279000

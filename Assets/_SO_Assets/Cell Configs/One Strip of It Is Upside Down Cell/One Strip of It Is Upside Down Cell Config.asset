@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One Strip of It Is Upside Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: One Strip of It Is Upside Down
+  Description: The core is the rose. It is on the wall paper. There is a bear, she is called Mrs. Halloran, and she has taken the cave for the winter, and she wanted it to look nice to wake up to. She was three weeks with the book. She could not choose. She had a stripe, and she had one with ducks, and she went back to the roses. And it is not a square room. It goes in and it goes out, and there are thirty stalactites, and you have to go round every one of those with a pair of nail scissors. She had paste in her ears. She had some on the moon at one point. And she did it. She did the last strip on the last day, and she got down, and she sat back to have a look at it, and it was just lovely. And she saw it. It was the one by the door. It was upside down. She thought, oh no. She thought, I shall never sleep. And she went off like a light. Well, it was April. And there was a bit of sun, and she opened one eye, and she had forgotten all about it, and then she remembered. She could hardly look. And it was all bats. There were two hundred of them, they had come in for the cold, and they had a whole cave to pick from. And they were every one of them under the one strip. They said, we do hope that you do not mind. They said that it was the only one that was the right way up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 52666acbbdf7b4e0b885ec537cd3f47d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d78b68567262c4a611ad650dffd74770, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57904862ee81b64a55302f57728d785f, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 41702c4fe874f5aaade5e691910fcfba, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 45adf1d0919ac5796ff952f368e3e50e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11500
+    RestlessExit: 11300
+    FrenzyEnter: 25200
+    FrenzyExit: 24600
+    RestlessEnterVolume: 144957200
+    RestlessExitVolume: 144954000
+    FrenzyEnterVolume: 145017600
+    FrenzyExitVolume: 145008000

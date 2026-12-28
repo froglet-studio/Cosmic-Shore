@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Said That It Was Very Round Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Said That It Was Very Round
+  Description: The core is the light. It was a present. Professor Allbright had brought it down on a rope, and he had swum with it in a bag, and he put it up himself, and then there was a click, and he said, there. And they could tell that he had done something, because his voice went up at the end. They are cave fish. They have not got eyes. They did have, but it is like mittens, there comes a time when you do not bother. They can feel where everything is. They could tell you where you had put your spoon, from the other side of the lake. But he was so pleased. So they have all said thank you. They had a think, and they said that it was very round. It hums. They have got quite fond of the hum. And he comes down on a Thursday to see how they are getting on with it, and there is a rota, so that there is always somebody next to it, looking happy. And on the second of March it went pop. Nobody noticed. And he came on the Thursday, and he stopped at the top of the ladder, and he said, oh, you poor things, how long have you been sitting in the dark. And he was feeling along the wall, and his breath had gone funny. He had never been in it without one. And somebody small has got hold of his sleeve. She has taken him all the way round. She says, there is a step. She says, it goes a bit low here. Mind the spoon.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 42bbd212958efb65347413dc921aa089, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 92f1f71a1ab32dfd8e0ddaa85d3b21ad, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d04a163dd55073f610bf340c3d45cc71, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 336993c0c2544345f03e12cb7d165ab4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11600
+    RestlessExit: 11400
+    FrenzyEnter: 25300
+    FrenzyExit: 24700
+    RestlessEnterVolume: 197954200
+    RestlessExitVolume: 197951000
+    FrenzyEnterVolume: 198014600
+    FrenzyExitVolume: 198005000

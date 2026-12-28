@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Waves at Everybody on the Way Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Waves at Everybody on the Way Up
+  Description: My nan has got a chair, and it goes up the stairs. There is a rail, and it goes round the bend. She does the belt up, and she puts her feet on the little shelf, and she puts her cup of tea on her knee. And then she holds the button down. And it goes mmmmmm. It is very slow. She goes past the picture of the boat, and she goes past Auntie Jean's wedding, and past the window, and she says hello to every one of them. I can go up and down six times before she gets there. We raced. The cat always gets on at the bottom, and he sits on her, and he looks at me. When you get to the top it turns round on its own so that you do not fall out. She said that when she was little she used to go down on a tray. She said that this is the same thing, but the other way.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c7d4995156333960343d5d99038f4752, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: fb2a30edb566fdce9b956f2f567c3720, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4e3a3985525d72106b20c8618464b93b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 98d12687a3b26163a593e0a17676e498, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 7700
+    FrenzyExit: 7100
+    RestlessEnterVolume: 39159200
+    RestlessExitVolume: 39156000
+    FrenzyEnterVolume: 39206600
+    FrenzyExitVolume: 39197000

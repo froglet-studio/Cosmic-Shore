@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Thought That It Was His Money and It Was Soft Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Thought That It Was His Money and It Was Soft
+  Description: He weaves cloth, all day, and nobody comes. They said that he stole something once and he did not. It was his friend. So he went and lived by a pit full of water, and he can not see very well. And they pay him in gold ones. And he keeps them under the floor, under two bricks, with sand on. And at night he shuts the shutters and he gets them out, and he puts them in heaps, and he puts his hands in them. For fifteen years. And one foggy night he went out for some string, and he did not lock the door, and he came back, and it was only the hole. And he ran to the pub and he shouted. And they looked for a man with earrings. And then it was New Year's Eve and there was snow, and he was stood at the door with it open, and he went stiff. He does that. He does not know that he does it. And when he came back he shut the door, and there was gold on the floor by the fire. It was all shining. And he got down on his knees, and he put his hand out, and it was not hard. It was warm. It was hair. She was two. She had walked in while he was not there. And he said, it is come to me. And he tied her to the loom with a bit of cloth so that she would not fall in the pit, and she cut it. And sixteen years after that the pit went dry.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a5bbe936e135d59a21dd543ef7e33188, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6cea03ba6026db87575e9fac5daee537, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fcaec8110a9b28062e28e0794de7bc22, type: 3}
+  Sky: {fileID: 2100000, guid: 033b00fa33c202254c71baf326e997d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 883a05ce55222ed1dad77ae96336fab1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 45857341833eeb7fbe337a9ef4eb2c69, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 70614200
+    RestlessExitVolume: 70611000
+    FrenzyEnterVolume: 70660600
+    FrenzyExitVolume: 70651000

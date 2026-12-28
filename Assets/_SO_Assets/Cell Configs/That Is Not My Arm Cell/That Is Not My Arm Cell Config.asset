@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Is Not My Arm Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Is Not My Arm
+  Description: There was one light, and it has gone. There are forty coats in here and they are all black. She has put her arm in at the shoulder, the way you do. He has put his in at the cuff, because he was in a hurry, and he had had some punch. The core is where they have met. They have shaken hands. Neither of them has said anything. It is a good firm handshake, and it has been going on for some time now, and it would be hard to know how to stop. There was a mitten in there, on a string, and it is as surprised as they are. He thinks that it is his other hand. She thinks that it is Gerald. Gerald is outside, in the snow, with the car running, and he has got her coat on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 82662f1c1d7b3bf08b55b7d7d269e321, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4780475129f17d4f62dc3a659957c1af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9a29d41ba7e06f6e6e777f4bb1f7a1a2, type: 3}
+  Sky: {fileID: 2100000, guid: e47d300a1c6f06b021e96193044415ad, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 565d674180f8a515abc56487ce10eec7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4810db0fff9626565197387ff086c34c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 24200
+    FrenzyExit: 23600
+    RestlessEnterVolume: 50358200
+    RestlessExitVolume: 50355000
+    FrenzyEnterVolume: 50415600
+    FrenzyExitVolume: 50406000

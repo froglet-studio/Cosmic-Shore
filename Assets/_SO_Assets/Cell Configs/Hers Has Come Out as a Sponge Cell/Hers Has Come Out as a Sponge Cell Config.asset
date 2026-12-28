@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Hers Has Come Out as a Sponge Cell Config
+  m_EditorClassIdentifier:
+  CellName: Hers Has Come Out as a Sponge
+  Description: The core is what was in the pot. It should have been a curse. It says so on the board. You take the eye of a newt, and you take a toe, and a bit of a storm, and you go round nine times to the left and you say the word. And everybody has done it. There are a hundred and twenty of them, and there has been a lovely lot of green smoke, and somebody's has got teeth. And then there is Nettie. She did it all the same, she had her tongue out. And it went ping. It is a sponge. It has got jam in it. It has got a cherry on the top. Last week was a plague, and hers was scones. She did a love potion in September, and it was gravy, but it was such good gravy that two people got married. She has had to stand there and hold it, with everybody looking. She is so ashamed. And Miss Grimsdyke came all the way down between the pots with her stick. She looked at it. She has been a witch for four hundred years, and she has not been given a cake in any one of them. She prodded it. And she said, in a voice like a door, that it would have to be destroyed. She said that she had better see to it herself. She has sent somebody for a plate. She has said that next week they are all going to do it Nettie's way.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a86dab8b6f7843a03755d07afcfa3c2d, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b19f6f4ebcc6f6d38983c9f43440dd54, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4d5158f27b35507d13203938d52af855, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10300
+    RestlessExit: 10100
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 187973200
+    RestlessExitVolume: 187970000
+    FrenzyEnterVolume: 188030600
+    FrenzyExitVolume: 188021000

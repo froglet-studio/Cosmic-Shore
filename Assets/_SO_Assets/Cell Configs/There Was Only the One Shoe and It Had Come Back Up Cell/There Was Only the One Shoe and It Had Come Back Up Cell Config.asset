@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was Only the One Shoe and It Had Come Back Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was Only the One Shoe and It Had Come Back Up
+  Description: He knew everything. He knew what things were made of, and it was four things, and he said that what held them together was love. And he stopped the wind once, with some donkey skins. And he got a lady up who had been dead for a month. And he went about in a purple coat, with a gold belt on, and a wreath, and he had got bronze shoes. And wherever he went they all ran after him. And he said that he was not a man any more, he was a god, and he did not mind who knew. And they had a picnic, by the mountain, and it was very nice. And they all went to sleep under the trees. And in the morning they got up and he was not there. And they looked everywhere. And somebody said that they had heard a very loud voice in the night, and there had been a light. So they all thought, well, that is that then, he has gone up. And that is what he wanted them to think. He had gone up to the top on his own, in the dark, and he had jumped in. So that there would not be anything left. And it would have worked. And then the mountain coughed. And something came flying out, and it came down by the picnic things. And it was a shoe.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13cfb85cb2b77346275296b9ab865b00, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 39010340abaa77706250dc8960777d70, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 56768db85963d5964be9ac3db1b5f125, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dacc9451af51804b86fe70ff9672335e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 31746200
+    RestlessExitVolume: 31743000
+    FrenzyEnterVolume: 31793600
+    FrenzyExitVolume: 31784000

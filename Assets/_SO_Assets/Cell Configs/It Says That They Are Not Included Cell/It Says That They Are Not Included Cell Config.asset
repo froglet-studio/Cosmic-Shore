@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Says That They Are Not Included Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Says That They Are Not Included
+  Description: The core is the present. It is a robot, and he has wanted one since he was four, and it says on the box that batteries are not included. It takes nine hundred. Well, the shop was shut. So they had the ones out of the torch, and they had the clock. They had the front door bell. His nan gave up the wireless, and she did say that it was nearly the King. They have been to next door, and next door went to next door. They got the last one in at ten to six, and his dad did up the little hatch. Nobody breathed. And it lit up, and it stood up, and it turned its head right round and it had a look at all of them. And it went over to the box. He has been sat in the box since nine this morning, it has been a ship. And it bent down, and it said, is there room for one more?
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3631420a37d7f8cf5e2bf3a91ecaf510, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 10ecc27a1c2930b95107d35887d8fd56, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d64b40ffc8a6447b3fe8b11f88bb4f80, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d11d09727d0b6891d3c1521889d4e092, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: be963a9b0cab2936a81ca78595fe3f9d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14700
+    RestlessExit: 14500
+    FrenzyEnter: 26100
+    FrenzyExit: 25500
+    RestlessEnterVolume: 353723200
+    RestlessExitVolume: 353720000
+    FrenzyEnterVolume: 353786600
+    FrenzyExitVolume: 353777000

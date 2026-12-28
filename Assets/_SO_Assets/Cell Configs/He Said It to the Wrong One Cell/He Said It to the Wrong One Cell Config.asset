@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said It to the Wrong One Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said It to the Wrong One
+  Description: She was a swan in the day. And at night she could be a person, but only by the lake, and it was made out of crying. It was her mum's. And there were lots of them, and they had all got feathers in their hair. And it was because of a man, and he was an owl sometimes. And the prince had got a new crossbow for his birthday, and he was going to do it, and she put her arms out in front of the others. And he put it down. And she said that somebody has got to promise, and it has got to be somebody who never promised anybody else. And he said, I do. I do. And she said, not here, you have to say it at the party. And at the party there was a lady, and she looked just like her, only she was all in black. And she went round and round on one leg, and she did it thirty-two times, and everybody clapped. And he said it to her. He put his hand up and he said it. And there was a big bang, and he looked at the window. And she was outside. She was banging on the glass with her wings. She had been there for all of it. And we did it in the hall, and I was the owl, and my wings came off, and I did it with my arms.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f26b53836b40aaf00e5984ef77c971de, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e49515e8ac9f9df630fbafd8cf96daea, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b19ffd8720c32426b2982c3a9fd821ad, type: 3}
+  Sky: {fileID: 2100000, guid: 39d9f07d9b6724cb9aa823e7f05d4403, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 75bb3258cdef05065906e7cca026147f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6f8e6ef7f98a06de3258383e681641d3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 27622200
+    RestlessExitVolume: 27619000
+    FrenzyEnterVolume: 27669600
+    FrenzyExitVolume: 27660000

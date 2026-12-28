@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Please Do Not Sneeze in the Yard Cell Config
+  m_EditorClassIdentifier:
+  CellName: Please Do Not Sneeze in the Yard
+  Description: It is only bamboo to begin with. They split it as thin as grass, and dip one end in the powder, and then it has to dry before it rains. So they stand it up in bunches, tied in the middle, and give each one a twist, and it opens out like a flower as wide as a cartwheel. By nine o'clock there is no yard left, only flowers, with one little path for the woman who turns them. The whole street smells of church. Nobody is allowed a bicycle. Fly low over the bunches, down the path behind the woman in the pointed hat, and round and round inside the biggest one of all
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1b9ac59f561aca0ca6013129f35c286, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d78b68567262c4a611ad650dffd74770, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c0da82477dea05365228232229953bdf, type: 3}
+  Sky: {fileID: 2100000, guid: 3c64a58b41f5788004f8380d8d4cfc59, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 014b3a8177e7d9f3df30d0c0d680f8d1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d2e21edc7f0963a9b9efc177a7813bcd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13200
+    RestlessExit: 13000
+    FrenzyEnter: 22700
+    FrenzyExit: 22100
+    RestlessEnterVolume: 63683200
+    RestlessExitVolume: 63680000
+    FrenzyEnterVolume: 63730600
+    FrenzyExitVolume: 63721000

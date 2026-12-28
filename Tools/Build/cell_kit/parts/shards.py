@@ -10,13 +10,22 @@ import math
 import numpy as np
 
 from . import mesh as M
+from . import curios as CU
+from . import flotsam as FL
+from . import latecomers as LC
+from . import standouts as SO
+from . import turnsout as TN
+from . import onthehop as OH
+from . import oddfellows as OF
+from . import paperwork as PW
+from . import passersby as PB
+from . import sundries as SU
+from . import wanderers as WA
+from . import trinkets as TR
+from .solids import ball, cut, outward, turned
 
 FAR = np.array([3.5833, 3.5833, 13.8333])          # a mote's scale at the membrane: SnowChanger.ShardLaw at distance 1
 SIZE = 1.5                                         # drawn to scale with one another below, then all made this much bigger
-
-
-def outward(s):
-    return s if M.volume(s) > 0 else s[:, ::-1]
 
 
 def splinter():
@@ -205,11 +214,6 @@ def spark():
     ring = np.stack([ends, waist], 1).reshape(-1, 3)
     return outward(np.concatenate([np.stack([ring, np.roll(ring, -1, 0), np.broadcast_to([0, 0, 7.2], ring.shape)], 1),
                                    np.stack([np.roll(ring, -1, 0), ring, np.broadcast_to([0, 0, -5.0], ring.shape)], 1)]))
-
-
-def ball(radius, at):
-    v, t = M.icosphere(0)
-    return outward(v[t] * radius + np.asarray(at, float))
 
 
 def bubbles():
@@ -486,11 +490,6 @@ def scallop():
 TURN = 2 * math.pi
 
 
-def cut(points, thick=0.9):
-    """A flat shape from its outline of (x, z), star-shaped about its middle."""
-    return outward(M.slab(np.array(points, float), thick))
-
-
 def mirrored(half):
     """An outline from its right half, top to bottom."""
     return half + [(-x, z) for x, z in half[::-1] if x]
@@ -673,6 +672,97 @@ def bat():
     return M.join(outward(M.skin([M.loop(3, r) + np.array([0, 0, z]) for z, r in ((-3.0, 0.2), (1.4, 1.1), (3.6, 0.5))])), wing(1), wing(-1), *(outward(M.spike((e * 0.45, 0, 3.0), (e * 0.8, 0, 4.9), 0.45, 3)) for e in (-1, 1)))
 
 
+def peg():
+    """A clothes peg, jaws first."""
+    half = lambda e: cut([(e * 0.35, 6.2), (e * 1.7, 5.4), (e * 1.5, 1.0), (e * 2.6, -5.8), (e * 1.3, -5.8), (e * 0.3, 0.6)], 1.5)
+    return M.join(half(1), half(-1), turned_across(0.95, 2.4, (0, 0, 0.8)))
+
+
+def turned_across(radius, long, at):
+    """A short bar lying across a mote, along y."""
+    x, y, z = at
+    return outward(M.spike((x, y - long / 2, z), (x, y + long / 2, z), radius, 6, shoulder=0.96))
+
+
+def nail():
+    """A nail, point first."""
+    return M.join(turned([(-5.8, 0.65), (3.6, 0.6), (6.4, 0.05)], 4), turned([(-6.6, 2.0), (-5.7, 2.0)], 7))
+
+
+def fishhook():
+    """A fish hook with its barb, eye behind."""
+    t = np.linspace(0, math.pi * 1.08, 6)
+    bend = [(1.7 - 1.7 * math.cos(a), 0, 3.4 + 2.6 * math.sin(a)) for a in t]
+    return M.join(M.tube([(0, 0, -4.4), *bend, (3.3, 0, 0.6)], 0.62, 0.62, up=(0, 1, 0), sides=3, taper=lambda s: 1.15 - 0.5 * s), M.spike((3.2, 0, 1.4), (2.0, 0, 2.6), 0.4, 3), M.tube([(0.95 * math.cos(a), 0, -5.4 + 1.2 * math.sin(a)) for a in np.arange(5) * math.tau / 5], 0.5, 0.5, up=(0, 1, 0), sides=3, closed=True))
+
+
+def shoe():
+    """A horseshoe, toe first."""
+    t = np.linspace(-0.55, math.pi + 0.55, 8)
+    return M.join(M.tube([(3.5 * math.cos(a), 0, 0.4 + 4.4 * math.sin(a)) for a in t], 1.7, 1.0, up=(0, 1, 0), sides=3), *(cut([(e * 2.6 - 0.9, -2.6), (e * 2.6 + 0.9, -2.6), (e * 2.6 + 0.9, -3.6), (e * 2.6 - 0.9, -3.6)], 1.2) for e in (1, -1)))
+
+
+def cork():
+    """A cork, still with the wire's mark round it."""
+    return turned([(-4.6, 1.9), (-0.4, 1.75), (0.1, 1.45), (0.7, 2.3), (3.2, 2.7), (4.6, 1.7)], 7)
+
+
+def arrow():
+    """An arrow in flight, three feathers to it."""
+    fletch = lambda a: M.place(cut([(0.2, -3.2), (1.7, -4.4), (1.7, -7.0), (0.2, -6.2)], 0.25), np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]]))
+    return M.join(M.strut((0, 0, -7.0), (0, 0, 5.2), 0.6, sides=3), cut([(0, 8.4), (1.5, 5.0), (0.3, 5.6), (-0.3, 5.6), (-1.5, 5.0)], 0.6), *(fletch(k * math.tau / 3) for k in range(3)))
+
+
+def quill():
+    """A goose quill cut for writing, nib first."""
+    vane = lambda s, q: [q * (0.55 + 1.5 * math.sin(math.pi * min(1, s * 0.92 + 0.08)) ** 0.7) + 0.9 * s * s, 0.3 * abs(q), 0.4 - 8.0 * s]
+    return M.join(outward(M.sheet(vane, (0, 0.35, 0.7, 1), (-1, 0, 1), 0.2)), M.tube([(0, 0, 6.6), (0, 0, 1.0), (0.2, 0, -3.4), (0.9, 0, -7.4)], 0.5, 0.5, sides=3, taper=lambda s: 0.35 + 1.1 * min(1, 5 * s) * (1 - 0.6 * s)))
+
+
+def popcorn():
+    """A piece of popcorn."""
+    v = np.array([(1.6, 0.5, 1.6), (-1.5, 0.8, 1.0), (0.2, -1.4, 0.2)])
+    return M.join(*(M.place(outward(M.skin([M.loop(4, w, turn=0.4) + np.array([0, 0, z]) for z, w in ((-0.95, 0.35), (0.0, 1.05), (0.95, 0.35))])), at=p, scale=k) for p, k in zip(v, (2.2, 2.0, 2.4))), turned([(-4.2, 0.4), (-2.9, 1.1)], 5))
+
+
+def clover():
+    """A clover with a leaf too many."""
+    leaf4 = lambda a: M.place(cut([(0, 0.2), (1.75, 3.0), (0, 3.4), (-1.75, 3.0)], 0.35), np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]]), at=(0, 0, 1.6))
+    return M.join(*(leaf4(k * math.pi / 2 + math.pi / 4) for k in range(4)), M.tube([(0, 0, 1.5), (0.4, 0, -2.0), (-0.4, 0, -6.0)], 0.4, 0.4, sides=3))
+
+
+def rose():
+    """A rose on a short stem, a leaf to one side."""
+    return M.join(turned([(0.2, 0.4), (1.6, 2.0), (3.6, 2.6), (4.9, 1.9)], 5), turned([(4.0, 1.2), (6.0, 1.1)], 5), M.strut((0, 0, 0.8), (0.3, 0, -6.2), 0.5, sides=3), cut([(0.2, -2.0), (2.6, -1.2), (3.6, -2.6), (1.8, -3.6)], 0.3))
+
+
+def shuttlecock():
+    """A shuttlecock, cork first."""
+    fin = lambda a: M.place(cut([(0.7, 2.4), (1.1, 2.6), (3.6, -4.8), (1.9, -4.8)], 0.3), np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]]))
+    return M.join(turned([(2.2, 1.35), (3.8, 1.35), (5.0, 0.6)], 5), *(fin(k * math.tau / 3.0) for k in range(3)))
+
+
+def carrot():
+    """A carrot, point first, its top still on."""
+    return M.join(turned([(-2.4, 1.0), (-1.6, 1.9), (2.0, 1.2), (6.6, 0.08)], 6), *(M.spike((0, 0, -2.2), (2.0 * math.cos(a), 2.0 * math.sin(a), -6.6), 0.55, 3) for a in (0.3, 2.0, 3.6, 5.1)))
+
+
+def lantern():
+    """A lantern swinging on its handle."""
+    return M.join(turned([(-3.2, 2.0), (-2.4, 2.3)], 4), turned([(2.0, 2.3), (3.6, 0.7)], 4), *(M.strut((1.8 * math.cos(a), 1.8 * math.sin(a), -2.6), (1.8 * math.cos(a), 1.8 * math.sin(a), 2.4), 0.45, sides=3) for a in np.arange(3) * math.tau / 3), M.spike((0, 0, -2.2), (0, 0, 1.4), 0.9, 4, shoulder=0.35), cut([(-1.1, 3.2), (0, 5.6), (1.1, 3.2), (0, 4.6)], 0.4))
+
+
+def firefly():
+    """A firefly with its lamp lit behind it."""
+    wing = lambda e: cut([(e * 0.4, 2.0), (e * 3.6, 0.8), (e * 3.8, -1.4), (e * 1.2, -1.0)], 0.25) + np.array([0, 0.9, 0])
+    return M.join(turned([(-1.0, 1.1), (1.8, 1.2), (3.4, 0.7), (4.4, 0.2)], 4), turned([(-4.8, 0.5), (-3.2, 1.7), (-1.4, 1.2)], 4), wing(1), wing(-1))
+
+
+def ticket():
+    """A ticket with its corner clipped."""
+    return M.join(cut([(-2.3, 5.0), (1.3, 5.0), (2.3, 3.9), (2.3, -5.0), (-2.3, -5.0)], 0.4), *(cut([(-1.5, z + 0.35), (1.5, z + 0.35), (1.5, z - 0.35), (-1.5, z - 0.35)], 0.9) for z in (1.9, -1.0)), cut([(0.9 * math.cos(a), -3.2 + 0.9 * math.sin(a)) for a in np.arange(4) * math.tau / 4], 1.0))
+
+
 SHARDS = {"Splinter": splinter, "Leaf": leaf, "Samara": samara, "Pappus": pappus, "Snowflake": snowflake, "Grain": grain,
           "Spore": spore, "Barb": barb, "Helix": helix, "Ring": ring, "Petal": petal, "Feather": feather, "Minnow": minnow,
           "Drop": drop, "Ash": ash, "Burr": burr,
@@ -684,7 +774,52 @@ SHARDS = {"Splinter": splinter, "Leaf": leaf, "Samara": samara, "Pappus": pappus
           "Fly": fly, "Eggshell": eggshell, "Tooth": tooth, "Fishbone": fishbone, "Toadcap": toadcap, "Ladybird": ladybird, "Dragonfly": dragonfly, "Trio": trio, "Umbrella": umbrella, "Envelope": envelope, "Balloon": balloon, "Teacup": teacup, "Paw": paw, "Scallop": scallop,
           "Duckling": duckling, "Gingerbread": gingerbread, "Mitten": mitten, "Brick": brick, "Pawn": pawn, "Cherries": cherries, "Pip": pip, "Amphora": amphora, "Candle": candle, "Seahorse": seahorse, "Sock": sock, "Emmet": emmet, "Tumbleweed": tumbler, "Pumpkin": pumpkin, "Snowman": snowman,
           "Moth": moth, "Ghost": ghost, "Bulb": bulb, "Froglet": froglet, "Cog": cog, "Chilli": chilli, "Die": die, "Phage": phage, "Antibody": antibody, "Corpuscle": corpuscle,
-          "Skyrocket": skyrocket, "Pencil": pencil, "Mouse": mouse, "Bat": bat}
+          "Skyrocket": skyrocket, "Pencil": pencil, "Mouse": mouse, "Bat": bat,
+          "Peg": peg, "Nail": nail, "Fishhook": fishhook, "Shoe": shoe, "Cork": cork, "Arrow": arrow, "Quill": quill, "Popcorn": popcorn, "Clover": clover, "Rose": rose, "Shuttlecock": shuttlecock, "Carrot": carrot, "Lantern": lantern, "Firefly": firefly, "Ticket": ticket, **TR.MOTES, **CU.MOTES, **FL.MOTES, **WA.MOTES, **SU.MOTES, **PW.MOTES, **PB.MOTES, **OF.MOTES, **LC.MOTES, **SO.MOTES, **TN.MOTES, **OH.MOTES}
+
+# A mote faces the crystal, and so does the pilot. Drawn front along +z and left alone, a fish shows its tail and a coin its
+# edge, so each is posed for somebody looking past it at the core (`cell_parts.py`'s own look is from the side: do not judge there).
+# Stood on end and turned a little, like a sign: whatever has a top.
+STAND = """Star Button Coin Sprig Toadcap Umbrella Envelope Balloon Paw Scallop Gingerbread Mitten Pawn Cherries Amphora Candle Seahorse Pumpkin Snowman Ghost
+Froglet Cog Antibody Corpuscle Skyrocket Pencil Peg Cork Clover Rose Lantern Ticket Lifebelt Bowler Crown Spanner Mallet Match Ammonite Barley Toast Apple
+Heart Thunderbolt Specs Bottle Sandglass Fork Book Suitcase Doughnut Icecream Strawberry Pinecone Scissors Reel Sword Shield Scroll Flask Cactus Ladder Peapod Tulip
+Holly Kite Rocket Satellite Wineglass Skillet Axe Shovel Jigsaw Violin Skull Parachute Daisy Pear Cupcake Saw Paintbrush Drum Crescent Astronaut Key Spoon Sock Bucket
+Trilobite Ladybird Beetle Spider Crab Gecko Lobster Emmet Hatchling Scorpion Diatom Jelly Rod Chilli Nest Lilypad""".split()
+# The same, the other way up: these were drawn point first or mouth first.
+TOPPLE = "Teacup Bulb Carrot Icicle Bauble Handbell Nail Screw Anchor Acorn Eggshell Tooth Phage Shuttlecock Fishhook Shoe Magnet Bolt Drop Note Quill Welly".split()
+# Turned to show its side: whatever goes along the ground, or through water.
+ABEAM = """Minnow Krill Tadpole Duckling Mouse Snail Caterpillar Locomotive Telescope Papercrane Shark Octopus Squid Penguin Viper Hedgehog Rabbit Sledge Broomstick
+Boat Arrow Bone Copepod Banana Bugle Comet Cheese Whelk Chair""".split()
+# On edge and turned: drawn lying flat, but known from the side.
+EDGE = "Fishbone Iceskate".split()
+# Climbing and turned, so that both wings are seen: whatever flies.
+SOAR = "Swallow Bat Moth Manta Owl Butterfly Gull Dragonfly Bee Fly Firefly Dart".split()
+# Come down any way it likes: whatever was blown off something.
+FALL = "Leaf Petal Feather Samara Ash Splinter Sherd Needles Shaving Pip Barb Helix".split()
+
+
+def pitched(s, degrees):
+    """The front lifted by this many degrees; 90 stands it on end."""
+    c, n = math.cos(math.radians(degrees)), math.sin(math.radians(degrees))
+    return s @ np.array([[1.0, 0, 0], [0, c, -n], [0, n, c]])
+
+
+def rolled(s, degrees):
+    """Leaning over sideways, as a flat thing hangs crooked."""
+    c, n = math.cos(math.radians(degrees)), math.sin(math.radians(degrees))
+    return s @ np.array([[c, n, 0], [-n, c, 0], [0, 0, 1.0]])
+
+
+POSES = {"stand": lambda s: SU.facing(s), "topple": lambda s: SU.abeam(pitched(s, -90), TURN / 12), "abeam": lambda s: SU.abeam(s), "edge": lambda s: SU.abeam(rolled(s, -90)),
+         "soar": lambda s: rolled(SU.abeam(pitched(s, 52), TURN / 14), 12), "fall": lambda s: rolled(SU.abeam(pitched(s, 68), TURN / 12), 38)}
+
+
+def posed(draw, how):
+    return lambda: POSES[how](draw())
+
+
+SHARDS.update({n: posed(SHARDS[n], how) for how, names in (("stand", STAND), ("topple", TOPPLE), ("abeam", ABEAM), ("edge", EDGE), ("soar", SOAR), ("fall", FALL)) for n in names})
+assert len(STAND + TOPPLE + ABEAM + EDGE + SOAR + FALL) == len(set(STAND + TOPPLE + ABEAM + EDGE + SOAR + FALL)), "a mote is posed twice"
 
 
 def mesh(name):
@@ -708,11 +843,13 @@ PAIRS = {"Orchard": ("Petal", "Bee", 6), "Oakfall": ("Leaf", "Acorn", 5), "Pinew
          "Tracks": ("Grain", "Paw", 4), "Seabed": ("Grain", "Scallop", 4),
          "Bathtime": ("Bubbles", "Duckling", 4), "Bakery": ("Salt", "Gingerbread", 4), "Snowday": ("Snowflake", "Mitten", 6), "Playroom": ("Confetti", "Brick", 3), "Endgame": ("Coin", "Pawn", 3), "Cordial": ("Drop", "Cherries", 3), "Harvest": ("Leaf", "Pumpkin", 5), "Slicing": ("Drop", "Pip", 2), "Tomb": ("Sherd", "Amphora", 4), "Vespers": ("Ash", "Candle", 5), "Eelgrass": ("Bubbles", "Seahorse", 5), "Laundry": ("Bubbles", "Sock", 4), "Foragers": ("Leaf", "Emmet", 2), "Drought": ("Grain", "Tumbleweed", 5), "Snowmen": ("Snowflake", "Snowman", 6),
          "Lamplight": ("Grain", "Moth", 4), "Haunting": ("Ash", "Ghost", 5), "Filament": ("Spark", "Bulb", 4), "Croaking": ("Rain", "Froglet", 4), "Horology": ("Shaving", "Cog", 3), "Spice": ("Salt", "Chilli", 4), "Wager": ("Coin", "Die", 3),
-         "Infection": ("Rod", "Phage", 3), "Immunity": ("Drop", "Antibody", 2), "Bloodstream": ("Drop", "Corpuscle", 2), "Fireworks": ("Spark", "Skyrocket", 5), "Schoolroom": ("Shaving", "Pencil", 4), "Pantry": ("Grain", "Mouse", 5), "Roost": ("Splinter", "Bat", 4)}
+         "Infection": ("Rod", "Phage", 3), "Immunity": ("Drop", "Antibody", 2), "Bloodstream": ("Drop", "Corpuscle", 2), "Fireworks": ("Spark", "Skyrocket", 5), "Schoolroom": ("Shaving", "Pencil", 4), "Crumbs": ("Grain", "Mouse", 5), "Roost": ("Splinter", "Bat", 4),
+         "Linen": ("Petal", "Peg", 4), "Joinery": ("Shaving", "Nail", 3), "Angling": ("Drop", "Fishhook", 4), "Farriery": ("Spark", "Shoe", 4), "Uncorked": ("Bubbles", "Cork", 4), "Volley": ("Splinter", "Arrow", 3), "Scriptorium": ("Grain", "Quill", 4), "Matinee": ("Salt", "Popcorn", 3), "Luck": ("Sprig", "Clover", 4), "Valentine": ("Petal", "Rose", 4), "Rally": ("Feather", "Shuttlecock", 3), "Kitchengarden": ("Grain", "Carrot", 4), "Procession": ("Spark", "Lantern", 5), "Glowflies": ("Spore", "Firefly", 3), "Fare": ("Confetti", "Ticket", 3), **TR.PAIRS, **CU.PAIRS, **FL.PAIRS, **WA.PAIRS, **SU.PAIRS, **PW.PAIRS, **PB.PAIRS, **OF.PAIRS, **LC.PAIRS, **SO.PAIRS, **TN.PAIRS, **OH.PAIRS}
 
 LAYOUTS = {"even": 0, "streams": 1, "layers": 2, "clumps": 3, "rings": 4, "rays": 5, "braid": 6, "whorl": 7,
-           "disc": 8, "globes": 9, "funnel": 10, "pillars": 11}
-WORN_ONLY = ("disc", "globes", "funnel", "pillars")   # a prefab is written only for the motes some cell strews so: every mote every way is a thousand files
+           "disc": 8, "globes": 9, "funnel": 10, "pillars": 11, "knot": 12, "twine": 13, "fountain": 14, "arches": 15,
+           "hourglass": 16, "swell": 17, "beads": 18}
+WORN_ONLY = ("disc", "globes", "funnel", "pillars", "knot", "twine", "fountain", "arches", "hourglass", "swell", "beads")   # a prefab is written only for the motes some cell strews so: every mote every way is a thousand files
 FIGURES = ("rings", "rays", "braid", "whorl", *WORN_ONLY)         # these draw one figure, which a haze between would hide
 KEEP = 0.04                                          # the share of the empty places that still gets motes
 KEEP_FIGURE = 0.025
@@ -776,6 +913,40 @@ def density(layout, p):
         else:                                        # a wood of columns, all one way
             c = np.sin(9.5 * a + 1.2 * np.sin(4 * b)) * np.sin(9.1 * b + 1.2 * np.sin(4.4 * a))
             d = np.clip((np.abs(c) - 0.62) / 0.25, 0, 1) ** 2
+    elif layout in ("knot", "twine", "fountain", "arches", "hourglass", "swell", "beads"):       # hard edges: a soft one is lost in the haze
+        h, a, b = p @ AXIS, p @ ACROSS_A, p @ ACROSS_B
+        r, turn = np.hypot(a, b), np.arctan2(b, a)
+        if layout == "knot":                         # one fat rope tied in a trefoil round the core
+            d = np.zeros(len(p))
+            for k in (0, 1):
+                f = 1.5 * turn + math.pi * k
+                q = (r - 0.56 - 0.28 * np.cos(f)) ** 2 + (h - 0.28 * np.sin(f)) ** 2
+                d = np.maximum(d, np.clip((0.0121 - q) / 0.004, 0, 1))
+        elif layout == "twine":                      # two ropes winding round each other from wall to wall
+            c, s = 0.42 * np.cos(4.2 * h), 0.42 * np.sin(4.2 * h)
+            q = np.minimum((a - c) ** 2 + (b - s) ** 2, (a + c) ** 2 + (b + s) ** 2)
+            d = np.clip((0.0169 - q) / 0.005, 0, 1)
+        elif layout == "fountain":                   # six jets rising together and falling away on every side
+            off = turn - np.round(turn / (math.pi / 3)) * (math.pi / 3)
+            side, out = r * np.sin(off), r * np.cos(off)
+            slope = 13.2 * (out - 0.36)
+            rise = h - 0.62 + 6.6 * (out - 0.36) ** 2
+            d = np.clip((0.011 - rise * rise / (1 + slope * slope) - side * side) / 0.004, 0, 1)
+        elif layout == "arches":                     # four bows one inside another, like a rainbow's
+            s = np.sqrt(a * a + (h + 0.55) ** 2) - 0.45
+            off = s - 0.24 * np.clip(np.round(s / 0.24), 0, 3)
+            d = np.where(h > -0.6, np.clip((0.003025 - off * off - 0.15125 * b * b) / 0.0015, 0, 1), 0)
+        elif layout == "hourglass":                  # two cones of rings, meeting at the core
+            off = (r - 0.10 - 0.72 * np.abs(h)) / 1.23
+            d = np.clip((0.0030 - off * off) / 0.0012, 0, 1) * np.clip((np.cos(26 * h) + 0.5) / 0.6, 0, 1)
+        elif layout == "swell":                      # sheets lying one over another, all rolling like a sea
+            w = h + 0.07 * np.sin(6 * a + 1.4 * np.sin(2 * b)) + 0.04 * np.sin(5 * b)
+            d = np.exp(-(np.sin(9 * w) ** 2) * 16)
+        else:                                        # ten balls on a string round the core, a large and a small by turns
+            n = np.round(turn / (math.pi / 5))
+            off = turn - n * (math.pi / 5)
+            q = np.sqrt((r * np.cos(off) - 0.66) ** 2 + (r * np.sin(off)) ** 2 + h * h)
+            d = np.clip((0.10 + 0.07 * (np.abs(n) % 2) - q) / 0.02, 0, 1)
     else:
         return np.ones(len(p))
     keep = KEEP_FIGURE if layout in FIGURES else KEEP

@@ -16,7 +16,7 @@ KEY = "mouthbrooder"
 SEED = 1255
 NAME = "Everybody In, Quickly"
 DESCRIPTION = "She keeps them in her mouth. She picked up the eggs one at a time as soon as she had laid them, and they hatched in there, and now they come out for a while in the afternoon and stay close. When something goes by overhead she backs up and dips her head and opens wide, and they all come home at once like water going down a sink, two hundred of them. She counts nobody. Sometimes there is one in there who isn't hers. Come down with the crowd, between her lips, round the core, and out through her gills on either side."
-PARTS = {"nucleus": "Pollen", "membrane": "Roots", "cytoplasm": ("Minnow", "clumps"), "sky": "Shallows"}
+PARTS = {"nucleus": "Pollen", "membrane": "Alwaysabigger", "cytoplasm": ("Minnow", "clumps"), "sky": "Shallows"}
 ORIGIN = {
     "maker": "a living cichlid and her brood in a warm lake",
     "today": "young creatures hide behind their mother",

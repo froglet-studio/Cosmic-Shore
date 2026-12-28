@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been Coming to Work With Him Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been Coming to Work With Him
+  Description: There's a spider lives in his wing mirror. It's in behind the glass. And every morning he comes out and it's done a web from the mirror to the door, and it's beautiful, it's got the dew on. And he gets in and he sets off. And by the ring road the web's gone and it's got in behind the glass and shut its eyes. And he's doing seventy. And it's thinking, it's blowy. And they get to the car park, and it comes out and has a look, and it does another one. And there's flies there, it's near the bins. And then at half past five they go home. And he's sold the car. And he told the man about the clutch and he told him about the back window. And he said, and there's a spider. And the man said, does it come with it? And he said, I think you come with it, if I'm honest.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6d52e89c9e651dacc0821f326cbbcfc5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 8e1d6026a65968a2a0ff2d325361d54a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: c8be0370283a5b415e4771066121566a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c0fb226f008e32a435c8c994ec286f69, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f128ad0c93c5769f6a97c91491e223bf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 20400
+    FrenzyExit: 19800
+    RestlessEnterVolume: 35110200
+    RestlessExitVolume: 35107000
+    FrenzyEnterVolume: 35159600
+    FrenzyExitVolume: 35150000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Mind Your Head on the Way Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: Mind Your Head on the Way Back
+  Description: The core is the end of the pendulum. It is a very good clock, and it was here first. It comes in at the top of the street and down past the post office and up the other side, and four seconds later it comes back. So that is why there is no middle to the church. You get used to it. You say good morning, and you duck, and then you say how are you. The washing dries very well. There used to be hats. Mr Trevail has moved here from away, and he is six foot four, and he is picking it up. The baby could duck before she could sit. Somebody came to stop it once, with a big hook, and it was so quiet that nobody could sleep, and they all lay there and ducked.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1767c245f64e765a927dd8bd0f467cf0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4a78f07180c43994ba283175751392a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 19eac54dafd7a432a9f67c5ea68069b9, type: 3}
+  Sky: {fileID: 2100000, guid: 660dc9cff436346a581b69794ebdcd90, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cb3f67ceaf36ad551eadec89058ccb46, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a00bac7fd9b7415b57ac1defd3446e02, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 21400
+    FrenzyExit: 20800
+    RestlessEnterVolume: 348674200
+    RestlessExitVolume: 348671000
+    FrenzyEnterVolume: 348728600
+    FrenzyExitVolume: 348719000

@@ -176,7 +176,7 @@ SHOTS = {
     "above": {"pos": P(-640, 640, -520).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(560, -300, 900).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Band", "membrane": "Constellation", "cytoplasm": ("Snowflake", "streams"), "sky": "Sierra"}
+PARTS = {"nucleus": "Band", "membrane": "Hehasgotoff", "cytoplasm": ("Fanfare", "streams"), "sky": "Sierra"}
 FLORA = [
     {"species": "Clover", "element": "Mass", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.4},
     {"species": "Haircap", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

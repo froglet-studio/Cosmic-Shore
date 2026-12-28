@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Discovered It, and He Has Named It after His Wife Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Discovered It, and He Has Named It after His Wife
+  Description: It is the greatest night of his life. It is on Mars, it has got eight legs, and it is as big as Belgium. He has watched it for an hour and it has moved twice. The core is his eye. It has got very wide, and it has a little bit of cocoa skin on the lashes. He has written to the Royal Society, and he has written to the Pope, and he has got his best hat out for the photograph. He has named it Doreen. The spider lives on the big glass at this end. She came in for the winter. She has got a web up across the corner, and one moth, and eleven eggs, and she had only been going to get the moth. She has noticed the eye. It is the biggest one that she has ever seen, and it does not blink. She has been telling the eggs about it. She has named it as well.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9635ede1769a48e7b5eb030cd7036288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e1c1e444757fd1bc6142a24d80da92b0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f9d30732e5c4eadf0331e9556b0656ff, type: 3}
+  Sky: {fileID: 2100000, guid: 2514a4252fd7f4a5bc01154f38b75de4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 30b55d8b73029e1391638658a7f32788, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 80a2ec2d1f4016b4526c200995e80f38, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 21200
+    FrenzyExit: 20600
+    RestlessEnterVolume: 170919200
+    RestlessExitVolume: 170916000
+    FrenzyEnterVolume: 170989600
+    FrenzyExitVolume: 170980000

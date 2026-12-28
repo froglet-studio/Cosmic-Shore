@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Her Own Farm and They Washed the Eggs for Her Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Her Own Farm and They Washed the Eggs for Her
+  Description: She lived in the biggest house that there was, and it had got seven hundred rooms, and you could not even have a drink of water without somebody handing it to you. And there were about four people for that. And she was fed up. So she had a village made, and it was at the bottom of the garden. And it had got a lake, and it had got a mill, and the wheel went round and it was not joined to anything. And there was a dairy and it was all marble. And the houses were new, and they had a man come and paint some cracks on. And she had a straw hat and a white frock on, and she went down there to be ordinary. And there were some cows, and one was called Brunette and one was called Blanchette. And they were washed in the mornings before she got up, and they had a ribbon on. And there were some eggs. And somebody had been and got them, and they gave them a wipe, and then they put them back under the hen. And she found them. And she was so pleased. And the milk bucket was the best china, and it had got her initials on. And there were real people who lived just down the road. And they had cracks as well. And they did not have any eggs. And they used to look through the fence.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ba85f21d127ee1bb412f21e87dd00472, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d14fb9406b7040637af6d9ed3670c1d4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 97f305b57e6d1d984b376d71d7e439d8, type: 3}
+  Sky: {fileID: 2100000, guid: 904e11b4eddf523906362c864caedfe9, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1daf219e5aa7bd2d7cff03b65634f398, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ad0dd2ebbef16500b897494be097e34f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 8400
+    FrenzyExit: 7800
+    RestlessEnterVolume: 40960200
+    RestlessExitVolume: 40957000
+    FrenzyEnterVolume: 41006600
+    FrenzyExitVolume: 40997000

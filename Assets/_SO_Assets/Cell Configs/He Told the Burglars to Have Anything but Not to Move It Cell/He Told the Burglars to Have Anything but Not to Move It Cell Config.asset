@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Told the Burglars to Have Anything but Not to Move It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Told the Burglars to Have Anything but Not to Move It
+  Description: He was a very small man, and he had a very big moustache. And there was too much noise in the house. And so he built a hut, and it was at the bottom of the garden, right on the edge of the water, and there was room for a piano and a stove and a desk and him. And the piano stool was not high enough, and so he sat on Beethoven, it was all the sonatas in one book. And he had a window, and there was a fjord in it. And before he went out to play for anybody he had a little frog, and it was only a china one, and it was in his pocket, and he rubbed it. And it never didn't work. And there was a pig as well, and he said good night to it. And he wrote one about a king who lives in a mountain, with trolls, and it gets faster and it gets faster. And he said that he could not bear to listen to it, it smelt of cow. And everybody else loved it. And when he went away he left a note on the desk. And it said, if anybody breaks in, please will you leave the music, it is no use to anyone but me. And nobody ever did. And he is in the cliff now, and it is where the last bit of sun goes. And she is in there too, and she used to sing them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce994cda4555ce67a0fba40b58421a05, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2356e908bf583434244f69308966d6f4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: 246189b5dc19eaaf27c2c61166e097b5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9c9b22a30f9b77dee7a74c06f651083d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 19a15a253b1d34541a382790d94d2833, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 52493200
+    RestlessExitVolume: 52490000
+    FrenzyEnterVolume: 52540600
+    FrenzyExitVolume: 52531000

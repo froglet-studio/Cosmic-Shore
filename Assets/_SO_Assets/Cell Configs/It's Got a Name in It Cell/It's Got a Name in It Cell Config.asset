@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It's Got a Name in It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It's Got a Name in It
+  Description: The sky's second hand. It's got somebody's stars on. There's a constellation of a hat stand. There's a patch, and there's a name in the collar.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 52666acbbdf7b4e0b885ec537cd3f47d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0020cea02a6ce0cf3d2b9e268c8cbbe8, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5e2a041bfa62547e8963c3a73cf70980, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: faa6e10235d1a9e6428df4525dd659b1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13900
+    RestlessExit: 13700
+    FrenzyEnter: 27500
+    FrenzyExit: 26900
+    RestlessEnterVolume: 74043200
+    RestlessExitVolume: 74040000
+    FrenzyEnterVolume: 74094600
+    FrenzyExitVolume: 74085000

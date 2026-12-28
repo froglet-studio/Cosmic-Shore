@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: From Down There It Is Just Walking Cell Config
+  m_EditorClassIdentifier:
+  CellName: From Down There It Is Just Walking
+  Description: Two hundred people with trombones and drums, walking about a field until they are a picture of a ship. None of them can see it. Each one has a small card that says how many steps, and which way. The ship goes along, and its funnel smokes, and the smoke is eleven clarinets. In a minute they will all be an anchor. One of the drummers has turned left.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1fa9418fda2861933e7c473de0e4c6dc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 13398a98fe50e57d05b9cb6a9d627656, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e276c1cb780cb751d1ab62ec44419784, type: 3}
+  Sky: {fileID: 2100000, guid: 78d1e5c9480174f1b2e940f308809a8e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 38df7e2f2898da522804e5e301c2e74a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 74866b360a7efa2259b80510a01a7e21, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 66074200
+    RestlessExitVolume: 66071000
+    FrenzyEnterVolume: 66121600
+    FrenzyExitVolume: 66112000

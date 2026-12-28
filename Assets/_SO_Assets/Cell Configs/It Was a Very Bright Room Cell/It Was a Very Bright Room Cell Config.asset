@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was a Very Bright Room Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was a Very Bright Room
+  Description: It's had to show it, and everybody's had a look. It's got its eyes shut. You can't see its chin. It says it was a bright room. It was the only thing in the room.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1767c245f64e765a927dd8bd0f467cf0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 71d9c9103c16634a2850151c43a0e26b, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dddfbc97f6e5f34d50ca084bdabaa350, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a2ce4e08794e2c5b82642de1aff4f6f0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13500
+    RestlessExit: 13300
+    FrenzyEnter: 30300
+    FrenzyExit: 29700
+    RestlessEnterVolume: 50424200
+    RestlessExitVolume: 50421000
+    FrenzyEnterVolume: 50489600
+    FrenzyExitVolume: 50480000

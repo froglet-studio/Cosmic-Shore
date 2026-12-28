@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Got His Own Goggles Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Got His Own Goggles
+  Description: She has had the bike since 1951. For a long time there was nobody in the other part, only the shopping. Then she got him from a farm, and he would not go in the car, he was sick on the gear stick. So she lifted him into the sidecar with the engine running, to see what he would do. He sat up. He has not really sat down since. It took her a week to find goggles. A policeman stopped them once, and he looked at her, and he looked at him, and he asked which one was in charge. It is raining, and it is going in his mouth, and he does not care at all. He is smelling every single field. The core is him. That is the whole of his face, there is no wind going round it. He would like you to move over.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 93864a45af71e6b691f9cfd0c6e14cce, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c63830ae9715dffa5f1dd7db5bfd490c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 055cfd5626459c2d40f886b61f55c329, type: 3}
+  Sky: {fileID: 2100000, guid: 30aaa32f8134e7d0ee6312aac31de5e4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f0cbf3bf2e08bbaccdb3f0d735c4a8d3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 512696da59aa433451f0a9cc840fae7c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 24800
+    FrenzyExit: 24200
+    RestlessEnterVolume: 70995200
+    RestlessExitVolume: 70992000
+    FrenzyEnterVolume: 71051600
+    FrenzyExitVolume: 71042000

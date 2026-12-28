@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -278,6 +279,7 @@ def build(w):
     llamas(w)
     desert(w)
     core(w)
+    air.fill(w, "clock", "steps", (W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]), SHOTS, SEED, second="star")
     land.first(w, "people", "sun", "ray", "tooth", "stair", "step", "wall", "bean", "llama", "river", "field", "hill", "sand", "core")
     room.open_starts(w)
 
@@ -310,7 +312,7 @@ SHOTS = {
     "fort": look(FORT * 880 - Y * 260, FORT * 540, 100, Y),
     "far": look(dirn(2.0, 0.5) * 1020, Y * 0, 106, Y),
 }
-PARTS = {"nucleus": "Ziggurat", "membrane": "Constellation", "cytoplasm": ("Grain", "streams"), "sky": "Horizon"}
+PARTS = {"nucleus": "Ziggurat", "membrane": "Dragonsiege", "cytoplasm": ("Grain", "streams"), "sky": "Trilithons"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

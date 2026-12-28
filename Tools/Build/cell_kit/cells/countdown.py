@@ -212,7 +212,7 @@ SHOTS = {
     "parting": by(5, -240, -260, 860, 850, 88),
     "inside": by(2, 12, 6, 560, 1000, 100),
 }
-PARTS = {"nucleus": "Balloons", "membrane": "Pinwheels", "cytoplasm": ("Fireworks", "streams"), "sky": "Edge"}
+PARTS = {"nucleus": "Moonbase", "membrane": "Starbursts", "cytoplasm": ("Fireworks", "streams"), "sky": "Knockingoff"}
 FLORA = [
     {"species": "PricklyPear", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.6},
     {"species": "Marram", "element": "Time", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 0.6},

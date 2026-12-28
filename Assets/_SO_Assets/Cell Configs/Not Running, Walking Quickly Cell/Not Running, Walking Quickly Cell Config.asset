@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Not Running, Walking Quickly Cell Config
+  m_EditorClassIdentifier:
+  CellName: Not Running, Walking Quickly
+  Description: You are not allowed to run. You have to wear the white shirt and the long apron, and you carry the tray on one hand, with a bottle on it, and a glass that is full, and you go two miles through the middle of the city as fast as you can walk. If you spill any you lose. If you use your other hand you lose. There is a lady of seventy who has won it nine times. The customers have been waiting since they left. Go down the street among the trays, over the tables, and do not touch anything.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 76f354fefedf7ae44c106b3cb357437c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 882d7e9345440b4e1b829a5dd554844f, type: 3}
+  Sky: {fileID: 2100000, guid: 22fd3f0764e3061238b8d9da412ef5e7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1b3488fb452862032792e45068b2463e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 81fcb5f206bc295779cd70de5bffa6a8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12200
+    RestlessExit: 12000
+    FrenzyEnter: 21700
+    FrenzyExit: 21100
+    RestlessEnterVolume: 96631200
+    RestlessExitVolume: 96628000
+    FrenzyEnterVolume: 96677600
+    FrenzyExitVolume: 96668000

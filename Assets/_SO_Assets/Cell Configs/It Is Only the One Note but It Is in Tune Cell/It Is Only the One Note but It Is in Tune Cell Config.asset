@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only the One Note but It Is in Tune Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only the One Note but It Is in Tune
+  Description: There's a band practises in a hut, and it's by a ditch. And there's a man plays the tuba, he's called Trevor, he leaves it there in the week, stood up in the corner. And it's got a bit of water in the bottom, they do. And he's picked it up, on the Tuesday, and he's gone, oomp. And it's gone, oomp. But he'd stopped. And they've all looked at him. And he's said, that wasn't me. So the conductor's said, from the top. And he's gone oomp, and it's gone oomp. And it was on the beat. It was better than he was. And he's looked down it and there's two eyes. And it's come up to the top and it's sat on the edge. And they've done the whole of the march, with it sat there. And there's a competition in June. And they've been having a talk about whether they need Trevor.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d7b49b39121f5f5a81da5a05850acfa8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0d8d7997bb5165dadbe0308021130e55, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4349687591292dd233df31fba6d7465a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6700
+    RestlessExit: 6500
+    FrenzyEnter: 13600
+    FrenzyExit: 13000
+    RestlessEnterVolume: 34456200
+    RestlessExitVolume: 34453000
+    FrenzyEnterVolume: 34505600
+    FrenzyExitVolume: 34496000

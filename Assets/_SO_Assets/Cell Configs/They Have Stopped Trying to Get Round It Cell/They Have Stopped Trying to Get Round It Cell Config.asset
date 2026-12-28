@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Stopped Trying to Get Round It Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Stopped Trying to Get Round It
+  Description: It's the carnival, and there's a band. And they've come round the corner by the church and there's a goose. It's in the road. And they can't stop, it's a march, you can't stop in the middle, the tubas would go into the back of the trombones. So they've slowed down. And the goose has had a look at them, and it's turned round, and it's gone off in front. With its neck out. And it's got feet on it like a policeman. And everybody on the pavement's clapped. They think it's with them. And they've tried to go past on the left, and it's gone left. And it's took them down the High Street, that's right, and it's took them past the bank. And it's turned down Mill Lane. That's not the way. And they've gone with it. And they've finished up at the pond. And they've played it all, stood in a ring, and it's got in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 368654d208fd59ccde525632bfb5092c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 740643517ccdee5e46289bbe7fd9c758, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a4415df62fc6bc92a5ba590630450b38, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 06c5a15532f6916e78d3ecda8f562648, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 18900
+    FrenzyExit: 18300
+    RestlessEnterVolume: 76878200
+    RestlessExitVolume: 76875000
+    FrenzyEnterVolume: 76927600
+    FrenzyExitVolume: 76918000

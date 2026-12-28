@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Goes Beautifully Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Goes Beautifully
+  Description: The core is sheet number thirty nine. It is a boat. There is a Mr. Dorrit and he has been making a map of this cave since he was twenty six, he does it properly, with a tape and a compass, and he goes in on his front with a pencil in his teeth. There are a hundred and forty ways on, and he has been up every one. And when he has done a sheet he puts it down behind him on a nice dry stone. There was only the river left. It goes round a corner and under the rock, and he had tried it with dye, and he had tried it with corks, and nobody has ever found where it comes out. And he had nearly done, so he turned round to put them all in order. There was a dry stone. And there were two children called Jory and Merrin, who had got bored on the tour. They said that they had only used the ones with drawing on. They had made thirty nine, and they had a flag on the front one, and they had all gone under the rock. They go beautifully, Merrin said. Mr. Dorrit sat down for a bit. And then it was about tea time and there was a lady at Nether Combe who was feeding the ducks, it is four miles away and it is over a hill. And a boat came up in the middle of the pond. She picked it up and she undid it, and it was a very nice map, and it said on it, where does this go.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 47551c9463cf5465018740cb01f08b7c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d368789df9952985bc085f100ba7bb15, type: 3}
+  Sky: {fileID: 2100000, guid: 9f961114f734a94b134f5561c2270b58, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 692935e5e086c753b0bf20561bdf0571, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 794375b308d3497931e1154b9a43696d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 130544200
+    RestlessExitVolume: 130541000
+    FrenzyEnterVolume: 130603600
+    FrenzyExitVolume: 130594000

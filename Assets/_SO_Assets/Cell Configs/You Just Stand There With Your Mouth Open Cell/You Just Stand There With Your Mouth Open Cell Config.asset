@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Just Stand There With Your Mouth Open Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Just Stand There With Your Mouth Open
+  Description: There are twenty bears on this waterfall and one good place. It's his. He got it by being the biggest, and he's stood here every July for eleven years, with his feet in the same four holes. The fish have come from the middle of the Pacific, they've been away three years and they're going home, to the exact bit of gravel where they were an egg, and it's up there, behind him. They jump. They've got about one jump in ten. He doesn't chase them. He opens his mouth. Mostly they miss, and they hit him in the neck, or the eye. Every so often one just comes in, all by itself, like a letter. A young bear has been watching from the rocks for a week, and it still thinks that there's more to it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e4c4bfb40ed5b84215573a059fae85f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b0124ae7002dfe5d09b787827d03e937, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: dfeb42d66c4a52ccb7258bcee674f752, type: 3}
+  Sky: {fileID: 2100000, guid: 9190096bf9667a5b2ee028a2a5a79fe2, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5c31661def5cbd6d80d25a04cd2d509a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1e6d6a1ab0679161a5db2196d0c76dfa, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 18000
+    FrenzyExit: 17400
+    RestlessEnterVolume: 25399200
+    RestlessExitVolume: 25396000
+    FrenzyEnterVolume: 25447600
+    FrenzyExitVolume: 25438000

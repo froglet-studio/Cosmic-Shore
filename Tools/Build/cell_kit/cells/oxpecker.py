@@ -16,7 +16,7 @@ KEY = "oxpecker"
 SEED = 1245
 NAME = "She Does My Ears on Thursdays"
 DESCRIPTION = "The horns go right across the top of his head like a bad parting, down past his ears, and up again at the ends. They are as wide as a door. He is an old bull and he lives by himself and is not pleased to see anybody, except the oxpeckers, who live on him. They take off his ticks and clean his ears, and hang from his nostrils, and if a lion is coming they hiss. They also drink a little of his blood, and he thinks that he does not know. Come up from under his chin, over his nose, in through one curl of the horns, round the core and out through the other."
-PARTS = {"nucleus": "Nest", "membrane": "Fronds", "cytoplasm": ("Bee", "clumps"), "sky": "Dawn"}
+PARTS = {"nucleus": "Boxingring", "membrane": "Wildwest", "cytoplasm": ("Bee", "clumps"), "sky": "Savanna"}
 ORIGIN = {
     "maker": "a living Cape buffalo and the oxpeckers on it",
     "today": "a small creature eats another creature, and that is the end of it",

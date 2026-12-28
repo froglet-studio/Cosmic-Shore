@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Would Not Tell Them How He Was Going to Do It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Would Not Tell Them How He Was Going to Do It
+  Description: There was a cathedral, and it had a hole in the top, and it had been like that for a hundred years, and the rain came in. And it was too big for anybody to put a roof on, because there were not enough trees to hold it up while you did it. And somebody said, fill it up with earth, and put pennies in it, and then the children will take it away again. And there was a goldsmith, and he was small, and he was cross. And he said, I can do it, and I do not need any wood. And they said, how. And he said, I am not telling you. And they carried him out. And he came back, and he said, whoever can stand this egg on its end can build it. And they all had a go, and it rolled off the table. And he took it, and he banged it down, and he broke the bottom of it, and there it was. And they said, well, we could have done that. And he said, yes, and you could do the dome, if I told you how. And they gave it to him. And he did two of them, one inside the other, and he laid the bricks like a fish bone, and he had an ox going round and round to work the lift. And he had a kitchen put up there, so that nobody had to come down for their dinner. And it stood up. And it is still up. And nobody is quite sure how he did it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c79fc0b328a4f9f3b93f2b6a2f980612, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 416b1717264ef6d1d7bbb752faedf954, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8881f96bc55a183b57fa04d389c04451, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bc07e736689910f0743d67c36ac84643, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 33699200
+    RestlessExitVolume: 33696000
+    FrenzyEnterVolume: 33746600
+    FrenzyExitVolume: 33737000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is So Her Elbows Keep Warm Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is So Her Elbows Keep Warm
+  Description: You think, what a daft way to do a dog. She's got a ball on each foot and she's got a ball on her tail and she's got one on her head with a bow in it, and there's bits in between with nothing on at all. And she's for ducks. She's a gun dog. They'd have her in the water in November, up to here, and all that hair, it fills up, she'd go down like a sofa. So they've cut it off so she can swim. But she'll catch her death, she'll seize up. So they've left it on the joints. That's her ankles, and that's her hips, and that's a big one on the chest for her heart and that. And the bow's so you can see which one's yours when she's out in the middle. So it all makes sense. And then a queen's seen it. Well. And now it's a lady called Maureen, she's got the scissors, she's got a spirit level. She's been doing that leg since dinner time. And the dog's looking out of the window at a duck.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e2aa5cb2f95e0d95bc86ef11999c0c49, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d18b8cc1bbef2519ca4d3ce68de0ff69, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 53e767816811bbff6fee01bd5a68e0ed, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 42803ded780c72054fb9d38ed1c221ad, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 17400
+    FrenzyExit: 16800
+    RestlessEnterVolume: 70302200
+    RestlessExitVolume: 70299000
+    FrenzyEnterVolume: 70351600
+    FrenzyExitVolume: 70342000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Can Tell by What the Umbrella Is Doing Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Can Tell by What the Umbrella Is Doing
+  Description: There was a sailor, and he wrote down the wind every day of his life, and he had got tired of people saying that it was a bit breezy. Because one man's breezy is another man's hat gone. So he made a list. And it began at nought. And at nought the smoke goes straight up, and nobody says anything. And at one it leans. And at two you can feel it on your face, and at three there is a flag, and it is out. And at four it gets the paper off the bench. And at five the little trees begin. And at six you can hear it in the wires, and there is a lady, and there is her umbrella, and they are not getting on. And at seven you have to walk at it. And at eight it takes the twigs off, and at nine it takes the chimney pots off, and at ten there is a tree across the road. And at eleven nobody has seen it very often. And at twelve he had only written one word, and he did not think that he had to say any more. And it goes all the way round here, from the smoke to the end, and if you keep on going then you come out at nought. And it is very quiet. And there is one leaf that has not come down yet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2bef90b5a1f9f138ab40c7a6e7214f46, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 39a49d18c94a1949304d210756b93891, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 36220200
+    RestlessExitVolume: 36217000
+    FrenzyEnterVolume: 36266600
+    FrenzyExitVolume: 36257000

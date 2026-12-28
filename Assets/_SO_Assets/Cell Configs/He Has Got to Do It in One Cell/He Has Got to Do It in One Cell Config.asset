@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Got to Do It in One Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Got to Do It in One
+  Description: The core is the cake. There are seventy on it, and his niece has put them all on, and it has begun to be a bit of a fire. He has got to do it in one or he does not get the wish. He has been breathing in since the soup. The curtains have started to come. The napkins have gone, and a paper hat, and he is still going, and he has gone a sort of plum colour, and they have all got hold of the table. Somebody has moved the cat. It is his last go at it, he says that every year. Last time he did sixty-eight, and one of the others lit itself again when he was not looking. He knows what he is going to wish for. He would like not to have to do this next year. Right, he says, and it is the wrong thing to say, because now it has all gone and he has got to start again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 87a941112f5991a1c5d08c0b9e8e3c59, type: 3}
+  Sky: {fileID: 2100000, guid: fc22e45c3dfcef8eb212dfe675b4b7ff, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1304428cd2c2319958b43fc7a11caa5a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a33bf72c9e264ba8c45c4ba6418416a0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 21900
+    FrenzyExit: 21300
+    RestlessEnterVolume: 99530200
+    RestlessExitVolume: 99527000
+    FrenzyEnterVolume: 99593600
+    FrenzyExitVolume: 99584000

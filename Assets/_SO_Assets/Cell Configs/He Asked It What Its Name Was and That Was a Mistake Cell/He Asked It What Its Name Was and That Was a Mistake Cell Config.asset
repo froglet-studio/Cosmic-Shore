@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Asked It What Its Name Was and That Was a Mistake Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Asked It What Its Name Was and That Was a Mistake
+  Description: It was very late and it was December and he was not really reading. And he was nearly asleep, and there was a tap. And he thought, it is somebody at the door. And he said, I am so sorry, I was having a nap. And he opened it, and there was only the dark. And he looked at it for a long time. And he said her name, quite quietly. And it said it back. And he went in and he sat down, and there was the tap again, and it was louder. And he said, it will be the shutter. And he pushed it open, and a raven walked in. It did not say good evening. It just went past him like a lord. And there was a white lady over the door, only her head and her shoulders, and she was made of stone, and it got up and it sat on her hat. And he laughed. He had not laughed since the autumn. And he said, you are very grand, what do they call you. And it told him. It only knew the one word. And he thought that was very funny, for a bit. And he pulled his chair round, the purple one, and he had a look at it. And he said, you will be gone in the morning. And it said the word. And then he asked it something else, and he knew what it was going to say, and he asked it anyway. And he asked it if he would ever see her. And he should not have done that. And it is still up there. And the lamp is behind it, and there is a big shadow on the floor, and he is sitting in it. And nobody has shut the window.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: dc80b20fbd4f09adf84d2d27172dc6c9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8a1eddc4dcb342742fce43358ba5bd3d, type: 3}
+  Sky: {fileID: 2100000, guid: 9d24b6f56e65565816a0a965e74d188b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4084f76384f637f66c11484737ff0ca2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3282ac6f2545d617d87743b71959d3e8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 88299200
+    RestlessExitVolume: 88296000
+    FrenzyEnterVolume: 88345600
+    FrenzyExitVolume: 88336000

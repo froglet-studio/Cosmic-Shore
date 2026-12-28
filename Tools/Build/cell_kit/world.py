@@ -178,6 +178,9 @@ class World:
 
     # ── laying ──
     def add(self, at, R, size, dom=BLUE, kind=PLAIN):
+        if dom not in (*TEAMS, BLUE):
+            # The game throws at the first such prism and lays nothing after it: the world stands half built, with no other sign.
+            raise ValueError(f"part '{self.part}': a prism of colour {dom!r}, which is no team. Pass JADE, RUBY, GOLD or BLUE")
         at = np.asarray(at, float)
         near, far = span(at, R, size)
         if near < self.inner or far > self.outer:

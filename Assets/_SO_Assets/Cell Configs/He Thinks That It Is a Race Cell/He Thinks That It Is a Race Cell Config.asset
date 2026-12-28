@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Thinks That It Is a Race Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Thinks That It Is a Race
+  Description: The core is a cheese. It is the cargo. Captain Pieters is a mouse. He found her in the reeds on a Tuesday, she only wanted a sail, and she goes like a dream. There is a cabin down in the toe. He has got a stove in there, and a cot, and he has got his washing on a line. And he has noticed that there is a man. He is on the bank. He has been there since Tuesday, he goes along by the water and he hops, and he has only got the one shoe on. He shouts. The Captain cannot make it out over the wind. He thinks that it is a race. So he put up some more sail. They went past the mill, and the man was ahead, and then they went past the church, and the man was in a ditch. The Captain waves, he likes to be civil. And it was at the lock, they have to stop at the lock. And the man came up, and he had not got any breath. And he put out his hand. And then he saw the washing. He saw the small light in the toe. He saw who it was, with his hand up to his cap. And he stood there on the one foot and he looked at the other one. And he took it off. He got out his handkerchief, and he found a stick. And he put her down on the water, and he said, right.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5c650e50e6b35d23314d8bebe0da1921, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e14a0931a4ded76b4926811d92e7d636, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 89fedabd079aa7025dd938f9f9c22329, type: 3}
+  Sky: {fileID: 2100000, guid: 246189b5dc19eaaf27c2c61166e097b5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 89883705def40378576228cdea0ea591, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 63bedf8e57de0ece10325e8863f37429, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 21200
+    FrenzyExit: 20600
+    RestlessEnterVolume: 135249200
+    RestlessExitVolume: 135246000
+    FrenzyEnterVolume: 135303600
+    FrenzyExitVolume: 135294000

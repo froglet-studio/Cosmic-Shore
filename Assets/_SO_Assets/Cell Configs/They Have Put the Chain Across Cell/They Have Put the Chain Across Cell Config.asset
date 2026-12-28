@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Put the Chain Across Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Put the Chain Across
+  Description: Every link of it is as long as a person, and it took a whole wood to melt it. It goes from the tower on this side to the tower on the other side, and there are big logs under it to hold it up. When everybody is friends it lies at the bottom and gets barnacles on it. When there is a sail that nobody knows, they wind it in with a wheel, forty men, singing, and it comes up dripping. The first ship ran straight into it and sat down. The admiral went away and thought, and then he had his boats carried round over the hill on greasy logs, in one night, which nobody had thought of. Go along the chain link by link, through the middles, and see who is coming over the hill.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c994e9e747b37653e4610ab1545a9e48, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 36909ea25a05260670aefd66f9e3a661, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 53d18d0dbf3af05f9e0b8b4cdefe9554, type: 3}
+  Sky: {fileID: 2100000, guid: 36d2772bd9cf36e341a6f022cc97cbec, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f7bdcd0553f828f5c8430539ef604c38, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cca8e4b7371debfac5819434ca38b8d6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 19600
+    FrenzyExit: 19000
+    RestlessEnterVolume: 55630200
+    RestlessExitVolume: 55627000
+    FrenzyEnterVolume: 55677600
+    FrenzyExitVolume: 55668000

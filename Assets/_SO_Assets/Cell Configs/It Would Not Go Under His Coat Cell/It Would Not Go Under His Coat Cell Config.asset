@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Would Not Go Under His Coat Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Would Not Go Under His Coat
+  Description: He was not a colonel and he was not a vicar, but he said that he was both. And he brought his wife to see the jewels, and she was not his wife, and she had a funny turn. And the old man who looked after them was ever so nice about it, and he gave her a lie down. And they brought him some gloves to say thank you. And they said, you have got a daughter and we have got a nephew. And so they all came round to meet her, at seven in the morning. And they put a cloak over the old man's head, and they hit him with a mallet. And the crown was too big. So he hit that with the mallet as well, until it was flat, and it went up his coat. And one of them put the round one down his trousers. And one of them was sawing the long one in half. And then the old man's son came home from the army. He had been away for ten years and it was just that minute. And they ran, and there were pearls all over the grass. And they got him at the gate. And he said, I will only talk to the king. And the king came. And the king gave him some land in Ireland and five hundred pounds a year. And nobody knows why.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1547608fb067f13e78a696593cf709bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 78b5718b02e477eddf0b166bef139d48, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 00182bbb453326619aa47b42d7c8f80a, type: 3}
+  Sky: {fileID: 2100000, guid: 932fce9d57a88351f5a11ddafb576edf, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6def45a21209e8c1e93a0c7a9955c71c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 137e7feb875ffcc18e75b85fadae4ed5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 50739200
+    RestlessExitVolume: 50736000
+    FrenzyEnterVolume: 50785600
+    FrenzyExitVolume: 50776000

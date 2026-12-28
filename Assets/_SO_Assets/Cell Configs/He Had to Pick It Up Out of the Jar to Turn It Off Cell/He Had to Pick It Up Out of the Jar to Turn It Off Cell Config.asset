@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had to Pick It Up Out of the Jar to Turn It Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had to Pick It Up Out of the Jar to Turn It Off
+  Description: It was the first house to have electric lights from a waterfall, it was a lake at the top and a long pipe and a thing going round at the bottom. He had four lamps on the ends of the stairs and they were vases, and they were standing in little bowls of quicksilver. When you wanted it off you lifted the whole vase up out of the bowl, and there was a spark. When you wanted it on you put it back. He had a lift as well and something that turned the meat, and a gong to say get up. The Shah came to stay and he wanted to have a go of the bath. If there were too many lamps on he sent somebody down to the waterfall with a bell.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8985bc60eb1d850630affd49cfb83261, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2425cb1b2f1d15a8dcbf17bf3d3f1e78, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 32129200
+    RestlessExitVolume: 32126000
+    FrenzyEnterVolume: 32175600
+    FrenzyExitVolume: 32166000

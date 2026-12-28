@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: His Dad Said It Was Only Some Leaves Cell Config
+  m_EditorClassIdentifier:
+  CellName: His Dad Said It Was Only Some Leaves
+  Description: It is ever so late, and they are on a horse, and it is going as fast as it can. And he has got his little boy inside his coat to keep him warm. And the boy says, dad, can you not see him, he has got a crown on and a big long tail. And his dad says, that is only a bit of mist. And then the boy says, he says will I come and play with him, and he has got lots of nice games, and his mum has got gold clothes. And his dad says, that is only the wind in the leaves. And then he says, his daughters are over there, look, in the dark bit, and they are dancing. And his dad looks. And he says, those are only the old willow trees. They are a bit grey. And then the boy says, dad, he has got hold of me. And his dad does not say anything then. He just goes faster. The man at the piano has to do the horse, and he does it all with one hand, and it hurts, and it never stops until the very last line.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 48c83cad8189dd64ceaf24d7f4e73f26, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: e5a0455b67a4931d025b0b45690a5dd8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 26ffa472557dd9467e7d157d161c7261, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ed819f208ca47279b77bff8e45ee52f9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 24387200
+    RestlessExitVolume: 24384000
+    FrenzyEnterVolume: 24434600
+    FrenzyExitVolume: 24425000

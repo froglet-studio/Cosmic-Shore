@@ -225,7 +225,7 @@ SHOTS = {
     "car": eye([330, -300, -760], [130, -560, -90], 88),
     "above": eye([200, 900, -700], [0, -300, 0], 108),
 }
-PARTS = {"nucleus": "Linked", "membrane": "Geese", "cytoplasm": ("Gull", "streams"), "sky": "Currents"}
+PARTS = {"nucleus": "Motorcycle", "membrane": "Geese", "cytoplasm": ("Surfsup", "streams"), "sky": "Currents"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

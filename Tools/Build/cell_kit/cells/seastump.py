@@ -221,7 +221,7 @@ SHOTS = {
     "above": {"pos": P(120, 1045, 280).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(-250, -330, 700).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Antlers", "membrane": "Bulrushes", "cytoplasm": ("Whelk", "even"), "sky": "Well"}
+PARTS = {"nucleus": "Ark", "membrane": "Downbelow", "cytoplasm": ("Whelk", "even"), "sky": "Well"}
 FLORA = [
     {"species": "Bladderwrack", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "Marram", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.6},

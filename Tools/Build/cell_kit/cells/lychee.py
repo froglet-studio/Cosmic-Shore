@@ -193,7 +193,7 @@ SHOTS = {
     "above": {"pos": P(-420, 880, 470).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(-380, -430, 950).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Fruitbowl", "membrane": "Lampions", "cytoplasm": ("Petal", "layers"), "sky": "Coal"}
+PARTS = {"nucleus": "Fruitbowl", "membrane": "Vineyard", "cytoplasm": ("Strawberries", "layers"), "sky": "Onetoplease"}
 FLORA = [
     {"species": "Orchid", "element": "Mass", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.4},
     {"species": "NestFern", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Happens at About Six O'Clock Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Happens at About Six O'Clock
+  Description: All day they've been lambs. They've been having a drink and lying down and standing on their mothers. And then it gets to about six, and the sun's low, and there's one of them stops with its head up, as if somebody had said something. Then they're all off. They go along the top of the bank as hard as they can go, ten of them, down to the oak tree and round it, and they stop. Nobody's told them to stop. They all stand and look at each other. Then it's back again, and one of them goes straight up in the air on the way with all four legs stiff, and it comes down facing the wrong way and has to go round and catch everybody up. The mothers are shouting. It goes on for twenty minutes. Then it's as if it was never them, they've gone back to being lambs. They do it tomorrow.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 72777b8f2d5bb9efee621a20df7c7c15, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 648c5af53344861217376e56c7de9e62, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fe0e95f91c073754f91a58b913564eba, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 30e41d4a78f0dfc36a851f72c371d6ce, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6800
+    RestlessExit: 6600
+    FrenzyEnter: 16600
+    FrenzyExit: 16000
+    RestlessEnterVolume: 9785200
+    RestlessExitVolume: 9782000
+    FrenzyEnterVolume: 9833600
+    FrenzyExitVolume: 9824000

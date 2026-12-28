@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Lean on the Bank Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Lean on the Bank
+  Description: A town in the wild west that is only fronts, held up with sticks round the back. There is a saloon with one room, painted on. Two men have been about to shoot each other since half past nine, and in a minute they will stop again for a cloud. The mountain is on wheels. Behind the sheriff there is a lady with sandwiches. The horse has eaten the last four pages, so nobody knows who wins.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d2cae35551972d3f26bbee42a402f27e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 24bcdae24fea30f0b1637bcaefd959ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 33051800edb77828753a31fffa249a93, type: 3}
+  Sky: {fileID: 2100000, guid: 018e30275ed0fde76aa0a0e49f38dc2b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6f3fdd3efcb137b6ced3dff8ebd3181d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4fbb9e87000dc208eb3acc87908020e9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 20200
+    FrenzyExit: 19600
+    RestlessEnterVolume: 68872200
+    RestlessExitVolume: 68869000
+    FrenzyEnterVolume: 68918600
+    FrenzyExitVolume: 68909000

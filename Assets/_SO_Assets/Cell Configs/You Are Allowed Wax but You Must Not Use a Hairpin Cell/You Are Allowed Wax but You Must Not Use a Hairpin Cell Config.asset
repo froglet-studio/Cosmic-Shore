@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Are Allowed Wax but You Must Not Use a Hairpin Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Are Allowed Wax but You Must Not Use a Hairpin
+  Description: It is a moustache and it is as wide as a bus. And there is a man in the middle of it. And there is a competition, and they come from everywhere, on the train, and they have to sit by the window. And there are eighteen different sorts. And there is one that is like handlebars, and one that is like a walrus, and there is one that goes straight out and it is called the Hungarian. And there is one where you can do whatever you like, and somebody did a windmill, and somebody did a reindeer. And you are allowed wax and you are allowed a hair dryer. And you must not put any wire in it. And it takes four hours to do, and then you can not have any soup, and you can not have a hug. And they walk along in a row, and there are seven people at a table and they look at it from the side, and they have got a ruler. And there was one who came second for nine years. And they all have a dinner after. And they all have a straw.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 55bdb8e19095a150bedfdd3c3cacd085, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 67a76cad2901a25a2160e136542a15b8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 38186200
+    RestlessExitVolume: 38183000
+    FrenzyEnterVolume: 38232600
+    FrenzyExitVolume: 38223000

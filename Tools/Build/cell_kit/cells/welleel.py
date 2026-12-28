@@ -16,7 +16,7 @@ KEY = "welleel"
 SEED = 1300
 NAME = "It Was Down There the Whole Time"
 DESCRIPTION = "A boy put it in the well when he was eight, to eat the beetles. People did that. He grew up, and he got old, and he died, and the eel went round. There were two wars. They changed the lid. It had nothing to look at so its eyes got bigger and bigger. Everybody who had the house showed it to their visitors, and the visitors never believed them, and they'd let down a lamp. It was a hundred and fifty five. It had meant to go to the sea, but nobody had asked."
-PARTS = {"nucleus": "Suds", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Well"}
+PARTS = {"nucleus": "Otherside", "membrane": "Welldeep", "cytoplasm": ("Drop", "even"), "sky": "Wellshaft"}
 ORIGIN = {
     "maker": "a living eel at the bottom of a well",
     "today": "a creature that outlives whoever put it there",

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Mrs Bates Has Done the Door Cell Config
+  m_EditorClassIdentifier:
+  CellName: Mrs Bates Has Done the Door
+  Description: The core is the mark of a nose. It is a very good one. You can see that he was in a hurry. Mrs Bates does that door at nine, with vinegar and a page of the paper, and when she has done it there is nothing there. You would swear to it. There have been eleven of them since. They come across the square with their minds on something else, and there is a noise like a dropped melon, and then they all do the same thing. They step back. They look to see who saw. And then they look at the door, as if the door had come out and hit them. There is a pigeon sitting down on the step, and he is thinking hard. A man has been sent out to put a sticker on it, a big round one, at the height of a nose, so that nobody will do it again. He has got it in his hand. He can not find the door.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 538794c67392390926d3ba8dd7f58ad1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7eadc23ecc2638bb116a4334dbd0b09d, type: 3}
+  Sky: {fileID: 2100000, guid: a4c23a2b6a17a5fcbc3db124b23a7eeb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 782d6d0d14cdac32c0bfaf851ec6d847, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e02dbfbbf064cc3b7a5913facd5ded30, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 21500
+    FrenzyExit: 20900
+    RestlessEnterVolume: 80444200
+    RestlessExitVolume: 80441000
+    FrenzyEnterVolume: 80496600
+    FrenzyExitVolume: 80487000

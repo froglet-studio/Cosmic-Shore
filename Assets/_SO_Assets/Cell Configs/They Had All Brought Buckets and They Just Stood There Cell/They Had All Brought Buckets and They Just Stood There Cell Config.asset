@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had All Brought Buckets and They Just Stood There Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had All Brought Buckets and They Just Stood There
+  Description: There were not any firemen in Rome so a rich man got five hundred of his own and they had ladders and buckets and everything. When there was a fire they ran there as fast as they could and then they stopped, and they stood in a row. He went and found the man whose house it was and he said, I will give you a bit of money for it. The man said no. He said all right, and they all watched it for a while and then he said a bit less than that. When the man said yes he clicked his fingers and they put it out. He got most of the street like that. The people next door sold him theirs as well, just in case.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81d39003dc676e12ce9b2b46e323b1fc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b24c9921a76b95103738ad29d50c9033, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 21934263e827ebb8f3ac47fa7d690f78, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 043ac0d2fed2c84d2140ec9db407e030, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 41088200
+    RestlessExitVolume: 41085000
+    FrenzyEnterVolume: 41134600
+    FrenzyExitVolume: 41125000

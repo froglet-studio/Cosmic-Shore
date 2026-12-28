@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Full on the Underneath Too Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Full on the Underneath Too
+  Description: It weighs the same as two ten pence pieces. It's come from Norway. It came over the sea at night with nothing underneath it, and it's got to a garden in Kettering, and there's a net bag on a hook. And it knows. It goes straight on and hangs off the bottom by one foot with its head down, and it's in. There's another one next to it and they have a row. They do it with their wings, they open them up and lean over and look enormous, both of them, and neither one lets go of the peanut. There was a blue tit here. It had this bag all last winter, it knows the people. It's on the washing line now. There's nine of them on there, and there's more in the alder, and it's red, the bag, it's always red bags that they like, and nobody's got to the bottom of that.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 07b9e4f1933a515c65be6138c66c72b7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e67f41f5b308d74715f0d34448e9f299, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 49bbf4ba7fad548ffe23c1fd8006a1dc, type: 3}
+  Sky: {fileID: 2100000, guid: 39d9f07d9b6724cb9aa823e7f05d4403, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7afd1a65c657720f23226e21027e346c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b51a152257b9e0c1207462bb994337b2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 19700
+    FrenzyExit: 19100
+    RestlessEnterVolume: 11936200
+    RestlessExitVolume: 11933000
+    FrenzyEnterVolume: 11985600
+    FrenzyExitVolume: 11976000

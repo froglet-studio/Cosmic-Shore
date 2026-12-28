@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Rang for Tea in 1911 Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Rang for Tea in 1911
+  Description: The core is the bell. It is on a spring and it is still going very slightly. There is a house on the top of a cliff, it has got two hundred rooms, and somebody thought that it would be nice to have the kitchen in the cave. It is at the bottom. It is cool for the butter. And Lady Harcastle rang for tea, it was a Thursday, it was the fourth of May in 1911. And there was a boy called Wilf, he was fourteen and he had only started on the Monday. Cook put it on a tray for him and she said, straight up. And he has not stopped. He has had a sit down now and then, and he had a birthday on the ninetieth landing. You go up and there is another one, and some of them go across. He has met a man coming down with a coal bucket who had started in 1880. They had a nice talk. He has kept the milk level the whole way. And it was last Wednesday and there was a door, and it was green, and he put down the tray and he did his buttons up, and he knocked. And somebody said, come. She was in the chair by the window. She is a hundred and thirty six. She looked at the tray. She picked up the lid and she looked at that. She said, I do take sugar. And Wilf said, very good, my lady. He was not cross. He did think that he might get a biscuit out of Cook, if he was back by tea time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 26ee06706aa04ca5828f20ef85b8d1af, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 30a31bad27aa058126099ed399aabf0e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d380962abed5baf262560dc08f0686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 246189b5dc19eaaf27c2c61166e097b5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 346dc1d8d4ae2fe883e3974c8f473efb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a687cd750c18779e024513e41746ad41, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 22600
+    FrenzyExit: 22000
+    RestlessEnterVolume: 160432200
+    RestlessExitVolume: 160429000
+    FrenzyEnterVolume: 160484600
+    FrenzyExitVolume: 160475000

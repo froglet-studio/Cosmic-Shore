@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Dogs Did Not Say Anything Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Dogs Did Not Say Anything
+  Description: The Gauls had got the whole of the city except for this one rock, and everybody who was left was on it. There was hardly any food. There were some geese, but they belonged to a goddess, so nobody had eaten them, although it had been talked about. In the middle of the night the Gauls began to come up the cliff. They did it very well. They went one at a time, and handed up their swords, and nobody heard them, not the guards, who were asleep, and not the dogs, who were awake. Then the first of them put his hand on the top of the wall, and he trod on a goose. You have never heard anything like it. A man called Marcus Manlius came out in his night things with a shield, and pushed, and the first one went down on to the second one, and so on. After that the geese were kept for ever at the public expense. Once a year one of them was carried through the streets on a cushion of purple and gold, and the dogs had to watch. The core is the goose.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 80ccda860dba9d721019f8b6aaa7b38a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2b811e6f9a75207aa2f56884cf86120d, type: 3}
+  Sky: {fileID: 2100000, guid: d7556f3589c5dce61d74ad50eb24e40d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a2e67c311eee796df775012502fcc013, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a76ed6241caa2b41be2a828f94ac5a7a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 24200
+    FrenzyExit: 23600
+    RestlessEnterVolume: 58341200
+    RestlessExitVolume: 58338000
+    FrenzyEnterVolume: 58396600
+    FrenzyExitVolume: 58387000

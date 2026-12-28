@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said That It Would Work Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said That It Would Work
+  Description: There is a prize for getting to the red buoy, and nobody has ever got there. They have been in the shed since Christmas. There is one with real feathers, and a flying bath, and a lady on a bicycle with a propeller, and four men in a cardboard dragon who all have to jump at the same moment. There is one who only came to watch, and is holding a very big umbrella. The judges have a scorecard for style. Go off the end of the pier after them, and do not go down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d7b46e5631211759df094167aa296ee9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3a51c8e9612032a080c3df5d0e751025, type: 3}
+  Sky: {fileID: 2100000, guid: 3a3eda96430e3c4cdb88fd478a5fad87, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b474f6b3cc7c9879063e7f961221344b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e8f673f4b6c3ee21c2e35752279c571f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10300
+    RestlessExit: 10100
+    FrenzyEnter: 19800
+    FrenzyExit: 19200
+    RestlessEnterVolume: 57738200
+    RestlessExitVolume: 57735000
+    FrenzyEnterVolume: 57784600
+    FrenzyExitVolume: 57775000

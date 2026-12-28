@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The New One Squeaks Cell Config
+  m_EditorClassIdentifier:
+  CellName: The New One Squeaks
+  Description: There's a duck and it was hatched with one foot on back to front. And it couldn't walk, it just went round. And there's a lady took it in. And there's a man who does things on a computer, he's never met a duck. And they've took a picture of its sister's foot, because she'd got a good one. And there's a machine in his shed and it's gone, zzz, zzz, all night. And there's a foot come out. And it's rubber. And it's got a sock with it. And they've put it on, and it's stood there. It's looked at it. It's looked at the other one. And it's put it down, and it's gone, squeak. And it's gone, pat, squeak, pat, squeak, right across the kitchen. And it's found it can go in a straight line. So it's gone out the door. And it's not turned round.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 03de4fe0a98626d37b896652e09f0c15, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5cc5a814f86af382fb5b5f2c953031de, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 740643517ccdee5e46289bbe7fd9c758, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2fc10a760047c2956aa2bfe8b6184b35, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 937bdaa73480d8c0e9647e124d552c9a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6100
+    RestlessExit: 5900
+    FrenzyEnter: 14600
+    FrenzyExit: 14000
+    RestlessEnterVolume: 28729200
+    RestlessExitVolume: 28726000
+    FrenzyEnterVolume: 28778600
+    FrenzyExitVolume: 28769000

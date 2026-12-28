@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: My Uncle Got the News on a Thursday and Lost by Tea Cell Config
+  m_EditorClassIdentifier:
+  CellName: My Uncle Got the News on a Thursday and Lost by Tea
+  Description: My uncle had been in the war and he got hurt in it, and it was somewhere that he did not like to say. And people used to ask him where, and he said, by the gate, on the left as you go in. And they did not mean that. So he got a map to show them. And then he got a lot of maps. And his table was not big enough. And his man said, sir, there is the bowling green. And my uncle went red, because he was so happy. So they went down to the country. And his man dug it, and he had got only the one good knee. And they had a town, with gates, and there was a drawbridge that went, and there were walls the shape of a star. And every time there was something in the paper about the real one, they did it as well. So if they had knocked a hole in it over there on the Tuesday, then there was a hole in it here on the Saturday, when the post came. And they had some little cannons, and they had a whole lot more when his man cut up my grandad's best boots. And he had two pipes that went to all of them at once, and he puffed, and they all went off. And there was a widow next door, and she used to come over and look at his map. And her finger went along next to his finger. And he did not notice. He was looking for a ditch. And he had got a fly once, and it had been at him all through dinner. And he opened the window and he said, go on, there is plenty of room in the world for both of us.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c02ca24b48bd9056b3d14ff4d13ea1f0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 04d547c8fa2805596c5759d510c1b957, type: 3}
+  Sky: {fileID: 2100000, guid: b63b9c5a4537a7f782b76eda57a1bf91, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 41358f4f1efa4a2064952214f167dc75, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: aa08c7bee330351cae6f834eed160a66, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 38897200
+    RestlessExitVolume: 38894000
+    FrenzyEnterVolume: 38943600
+    FrenzyExitVolume: 38934000

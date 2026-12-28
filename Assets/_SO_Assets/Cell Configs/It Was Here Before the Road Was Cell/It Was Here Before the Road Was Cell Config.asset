@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Here Before the Road Was Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Here Before the Road Was
+  Description: It is six hundred years old, and they want to build a station. Nobody could think of cutting it down, not even the man with the saw. So they dug all round it for a year, and put its roots in a box, and put the box on two hundred and twenty-four wheels. It goes about as fast as a cow does. A man walks in front with a flag, and another one walks at each side with a stick to lift up the wires. The rooks have not left. They have eggs, and they are going to see this through. Everybody has come out on the steps, and a lot of them have taken off their hats.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8802bf944943af799f221d38f67d3ab7, type: 3}
+  Sky: {fileID: 2100000, guid: 3c64a58b41f5788004f8380d8d4cfc59, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 86076a9af50decc16979e8e0f09c53a0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6d011e73f2e82b0f3ae56d45d9f41058, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11500
+    RestlessExit: 11300
+    FrenzyEnter: 21000
+    FrenzyExit: 20400
+    RestlessEnterVolume: 97056200
+    RestlessExitVolume: 97053000
+    FrenzyEnterVolume: 97103600
+    FrenzyExitVolume: 97094000

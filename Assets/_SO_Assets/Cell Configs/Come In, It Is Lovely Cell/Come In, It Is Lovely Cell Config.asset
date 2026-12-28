@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Come In, It Is Lovely Cell Config
+  m_EditorClassIdentifier:
+  CellName: Come In, It Is Lovely
+  Description: It's thirty degrees. A pig can't sweat. It's got nowhere to put it, and it goes pink, it really does, it can get sunburn on its ears like anybody. So it's got in. It goes down on its elbows first, and then the front, and then the back all at once with a noise. It's lying there with its eyes shut. It's got it exactly even all over, it rolled, and the mud keeps the flies off and the sun off and it's cold for hours. Pigs are clean, everybody says that, they'll go to the far end of the field to be excused. It isn't dirt, this. It's more of a cream. Another one's coming over to see if there's any room. The farmer makes it for them with a hose. He's stood there with his boots on, thinking.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 764fb6e9c1b646f65a8ee1c159c29613, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: cc951c1fd6e165eaa075f16663a44e40, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f0c699ffee9c4252c9ca99b8c7dfa591, type: 3}
+  Sky: {fileID: 2100000, guid: 492d47a36874dd05d7eb5fe9e9f172e2, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e739c9359efa30e784e549ff21f4faba, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9cd217101abb77b08fa1c84f97689f4a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 16300
+    FrenzyExit: 15700
+    RestlessEnterVolume: 27513200
+    RestlessExitVolume: 27510000
+    FrenzyEnterVolume: 27560600
+    FrenzyExitVolume: 27551000

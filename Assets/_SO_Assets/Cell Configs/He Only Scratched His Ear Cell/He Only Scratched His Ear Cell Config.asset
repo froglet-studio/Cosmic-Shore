@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Scratched His Ear Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Scratched His Ear
+  Description: A cold wet floor at five in the morning, covered in rows of fish as long as cars, and a man on a box shouting numbers. Every fish has a red number painted on it and a small piece cut out of its tail, so that you can look inside with a torch. Nobody says anything, they only hold up some fingers. It takes four seconds a fish. A man at the side had an itch, and now he owns three hundred kilos of tuna, and he came on a bicycle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 887a7377b6831416843bbe864eb68ee0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 644126f3e525f503003deee35ad4f32b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d81b5a655ccac8d0cf984f2c6176d025, type: 3}
+  Sky: {fileID: 2100000, guid: c89e16ceb59d277d50e4e943205c615e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 626599c8df3e39a96ea1cc8393de018e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 980ff85d753c66d575f457a25ea6e81c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12100
+    RestlessExit: 11900
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 68809200
+    RestlessExitVolume: 68806000
+    FrenzyEnterVolume: 68856600
+    FrenzyExitVolume: 68847000

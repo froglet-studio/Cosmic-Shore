@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Held It until She Had Turned the Page Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Held It until She Had Turned the Page
+  Description: The core is the note. It is an E flat. It is long and it is dark, there are holes all the way up it, and they open and they shut, and when they are open there is a bar of light comes in. Miss Orme is a moth, and she reads. It is a thick one, there is a house with a moor round it, and somebody has had the pearls. You have to be quick. You get a line and a half with a quaver. Mozart is dreadful, you lose your place. And she had been at it since the spring, and it was the big concert, and she was on the last page but one. It was the lawyer who was just taking off his glasses. And he put his finger down. It was dark. It was a rest, and there were nineteen bars of it. She sat there with her finger on the word. And then in it came, it was the big low one at the end, with every hole there is. It ought to be four beats. Mr. Ferrier can feel her on his bottom lip. He knows when she gets to a good bit, she stops flapping. And he held it. The man with the stick had got his arms up and he could not get them down. There was a lady crying in the circle. He was going blue. And she turned over, and she read it right to the end. And she shut the book. It was the sister.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6368926158370dbbfb82f0305cb2698d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95c128064d665a983df697ec5ba97e53, type: 3}
+  Sky: {fileID: 2100000, guid: 9dbd0f9ea45f8da5c13cf52bf2bafcef, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 31fb4662617a028b357300c657c52d97, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6f06dbf2d146bf8cc27ad5bbe0b04ee9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 22900
+    FrenzyExit: 22300
+    RestlessEnterVolume: 107999200
+    RestlessExitVolume: 107996000
+    FrenzyEnterVolume: 108053600
+    FrenzyExitVolume: 108044000

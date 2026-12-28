@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Keep Your Hat On and Your Mouth Shut Cell Config
+  m_EditorClassIdentifier:
+  CellName: Keep Your Hat On and Your Mouth Shut
+  Description: It is a pirate ship, it has forty people in it, and it hangs from an arm as long as a street. First it only goes up a bit and everybody says that it is not so bad. Then it goes up a bit more. Then it stops, straight up, with the whole ship upside down over the hot dogs, and it thinks. This is when all the money falls out of the pockets, and there are small boys underneath who know that. Fly up with the ship, hang there for a moment beside the front row, and then come down through the rain of pennies and shoes
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f634a02d050a35cb75fd3d3f86ac22b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 37c7a662feddb7f8844607c5f861b775, type: 3}
+  Sky: {fileID: 2100000, guid: 9be25f7ef5bdc6daf077e4bd6ac8a6fc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b591bcad40b3f25e784d85d564417c11, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b46dbc29303f0c2c9fcde8bbe9f24c0e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11700
+    RestlessExit: 11500
+    FrenzyEnter: 21200
+    FrenzyExit: 20600
+    RestlessEnterVolume: 59545200
+    RestlessExitVolume: 59542000
+    FrenzyEnterVolume: 59591600
+    FrenzyExitVolume: 59582000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Two Minutes and Then the Fire Engine Washed Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Two Minutes and Then the Fire Engine Washed Them
+  Description: It is a paddling pool and it is full of gravy, and there are two people in it, and they are fighting. And one of them is dressed as a chicken. And it is outside a pub in Lancashire, and it is two thousand litres, and it has gone past its date, so nobody can eat it, and that is why. And you have to be in it for two minutes. And you get points for throwing somebody, and you get points for your costume, and you get points if everybody laughs. And you can not hold on to anybody, they just come out of your hands, like soap. And there is a man in a black bow tie and he is the referee and he started off clean. And there is one called the Oxo Ghoul. And it goes up your nose. And afterwards you can not see who anybody is, they are all brown, and somebody's mummy took home the wrong one. And then there is a fire engine and it squirts them. And a dog came. And the dog has never been so happy.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 889a02cde610022a2d4e5fabf5b4850c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 31ad61a52f5fa20b52168e9c24c2072f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fda6317d90b765c7c170f567fa562e44, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 52912200
+    RestlessExitVolume: 52909000
+    FrenzyEnterVolume: 52958600
+    FrenzyExitVolume: 52949000

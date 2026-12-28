@@ -202,7 +202,7 @@ SHOTS = {
     "low": eye([-1020, 330, -300], [0, 0, 0], 108),
     "first": eye(on(960, -1.3, 380), on(560, -0.95), 92, AXIS),
 }
-PARTS = {"nucleus": "Atom", "membrane": "Webs", "cytoplasm": ("Swarm", "layers"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Goodspot", "membrane": "Planets", "cytoplasm": ("Swarm", "layers"), "sky": "Starchart"}
 FLORA = [
     {"species": "DevilsClaw", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},
     {"species": "WindPine", "element": "Time", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Tried It After Dinner and the Chairs Went Over Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Tried It After Dinner and the Chairs Went Over
+  Description: It is a table and they are all underneath it. And there was a doctor in Edinburgh, and he wanted something so that you did not feel it when you had a baby. And every night after dinner he and his two friends had a sniff of a different bottle, to see. And one of them nearly did for them. And then there was a little bottle that he had lost, it was under some paper. And they poured it in a glass each. And they all got very jolly and talked a lot. And then there was a crash. And he woke up and he was on the floor, and he said, this is much better. And one of them was snoring, and one was kicking the table. And his niece had a go, and she said, I am an angel, oh I am an angel. And the queen had it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e5c9db924690895c33cae863fa02a29a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 46d4810d2aa9b920b8c6f19238c64f14, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d6569a41f8189473fb38119ed7d8c97b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 56177200
+    RestlessExitVolume: 56174000
+    FrenzyEnterVolume: 56223600
+    FrenzyExitVolume: 56214000

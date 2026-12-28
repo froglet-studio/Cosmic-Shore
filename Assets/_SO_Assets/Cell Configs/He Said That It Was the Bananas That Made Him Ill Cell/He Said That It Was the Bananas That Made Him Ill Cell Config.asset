@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said That It Was the Bananas That Made Him Ill Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said That It Was the Bananas That Made Him Ill
+  Description: He was called Mister Eats Everything, and he did. The doctors had a look, and said that he had a stomach like a wall, twice as thick as it should be, and that he had better please himself. He had begun with a broken glass when he was nine. After that he had eighteen bicycles, and fifteen shopping trolleys, and seven televisions, and six chandeliers, and two beds, and a pair of skis. He had them cut up small, and he took a little oil first, and a lot of water after. Then somebody asked him about an aeroplane. It was a small one, with two seats. It took him very nearly two years, at about two pounds a day, and he said that the tyres were a trouble but the rest of it was quite all right. They gave him a brass plate to say that he had done it, and he ate the plate. What he could not manage was a boiled egg. Eggs did not agree with him, and bananas were worse. The core is Mister Eats Everything, and that is the tail that is still to come.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: deeb31c205de14f443b39515387ede69, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a6bd2a86b597b809bd06665fb01ae3eb, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 76252d0fe409d5818c4197eb8f158c1a, type: 3}
+  Sky: {fileID: 2100000, guid: 7aa1806e5ba078b0180fedafc1b43509, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5413d127c51442446d91b405b4574588, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: da7353df265fa4f3152c0166b1510804, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 22900
+    FrenzyExit: 22300
+    RestlessEnterVolume: 46734200
+    RestlessExitVolume: 46731000
+    FrenzyEnterVolume: 46790600
+    FrenzyExitVolume: 46781000

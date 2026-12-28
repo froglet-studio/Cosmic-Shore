@@ -267,7 +267,7 @@ SHOTS = {
     "above": {"pos": P(200, 880, 600).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(480, -120, 950).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Lamp", "membrane": "Trellis", "cytoplasm": ("Acorn", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Overdue", "membrane": "Trellis", "cytoplasm": ("Acorn", "even"), "sky": "Lanterns"}
 FLORA = [
     {"species": "OakSprig", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},
     {"species": "Ivy", "element": "Mass", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

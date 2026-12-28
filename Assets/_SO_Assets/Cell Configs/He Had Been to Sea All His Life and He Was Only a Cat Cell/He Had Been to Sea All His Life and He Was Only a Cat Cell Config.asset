@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Been to Sea All His Life and He Was Only a Cat Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Been to Sea All His Life and He Was Only a Cat
+  Description: He was born on a ship, and he fell off it when he was little. And it was night, and they put a rope over, and he climbed up it. And they all said, oh, he will do. And he was all black, and he had got white feet, and he had got a white star on his front, and it looked like he had put it on. And he could do a jump over your hands. And when they had to go up the mast in a hurry, then somebody shouted, away up aloft, and he was always the first one up. And he had his dinner with the officers. And he did not snatch. He just put his paw out, and he put it on your arm, very politely, and you gave him a bit. And if you were talking then he had the whole lot off your fork. And he went all the way round Australia, and nobody had ever done that, and nobody had ever done it with a cat. And he looked after the bread. And then the ship hit a reef, and they were all on a bit of sand for seven weeks, and he was the one who cheered them up. And his captain got put in prison on an island, and he went too. And one day he did not come back. And his captain wrote him a whole book.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed65fe447e5787153c44bc8b8399350d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0c1e043c2172cb7b8d97a8cd8734cdb2, type: 3}
+  Sky: {fileID: 2100000, guid: 9aa20ef0896140fdb319ed7c8cec5179, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b11e6c6f0eb842a2483bb7cf1896b032, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b111d173299bcac63775d72106f4bf71, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 59173200
+    RestlessExitVolume: 59170000
+    FrenzyEnterVolume: 59219600
+    FrenzyExitVolume: 59210000

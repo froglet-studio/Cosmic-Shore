@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Put On Four Stone and They All Clapped Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Put On Four Stone and They All Clapped
+  Description: The core is the big weights. They are doughnuts. It is six at each end, with the jam, and you have to lift it, and you have to keep on lifting it until it is gone. They have only got three weeks. After that it is the winter, and you can not go in to a winter thin. There are a hundred and twenty bears, and they are flat on their backs in rows, and they are working ever so hard. There is one on the honey. There is one who has got a personal trainer, she stands over him and she says, one more, one more, and he says that he can not, and she says, that is only your mind talking. She is a hedgehog. She is called Tamsin. She blows the whistle if anybody gets up. There was somebody caught on the stairs. And there is Humbert. He has always been a slim bear, it is his mother's side. He came in with a towel round his neck and he could not look at anybody. He has been every day. He has cried. And this morning he got on the scales, and they all went quiet, and the needle went round, and it went round again, and it came off. He has put on four stone. And they clapped, they clapped lying down. He can not get out of the door. It is what he has always dreamed of.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 092d951af7cbd439a968a92eb269f2a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 191c10d861ca2d9843d72cae198ff6e4, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c8ee80ee129cda88c7a1dfd2817c7695, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 337ca1db7ad012ed5568dfbec057f3a4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 194885200
+    RestlessExitVolume: 194882000
+    FrenzyEnterVolume: 194938600
+    FrenzyExitVolume: 194929000

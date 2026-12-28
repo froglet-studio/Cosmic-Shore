@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not All Look at Once Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not All Look at Once
+  Description: The core is the float. It went down a bit on Tuesday, and it has not gone since. Everybody knows about that. It will only go when you are not looking. You have a look at your sandwich, and it goes. So there are forty of them round the pool, and they are all not looking at it, as hard as they can. One of them has started to whistle. And underneath it is just the same. There are forty fish down there, and they know all about hooks. You must not look at it. If you look at it you will want it. So they have got their backs to it, and they are saying what a nice bit of wall that is. It is very quiet. There is nobody in the whole of the cave who is looking at it, only the worm. He has been down there since Tuesday. And he is not on the hook. He is only holding it. It was him that pulled it. He had wanted to know if there was anybody there. And nobody has said anything, for three days, up or down. He is thinking of doing it again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7c2376d16e762980cef53ea04e0d5c77, type: 3}
+  Sky: {fileID: 2100000, guid: 246189b5dc19eaaf27c2c61166e097b5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ac2e90dc5f833f2e459a01aece681d3d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 71a397de10700763b2d4bb160c58f74a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12200
+    RestlessExit: 12000
+    FrenzyEnter: 23700
+    FrenzyExit: 23100
+    RestlessEnterVolume: 369834200
+    RestlessExitVolume: 369831000
+    FrenzyEnterVolume: 369893600
+    FrenzyExitVolume: 369884000

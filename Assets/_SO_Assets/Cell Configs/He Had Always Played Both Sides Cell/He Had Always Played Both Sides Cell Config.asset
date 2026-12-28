@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Always Played Both Sides Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Always Played Both Sides
+  Description: The core is the board. It goes all the way round, so you cannot get stuck in a corner. There is a hermit, he is called Brother Osric, and he has been in there for twenty six years for the peace. And he likes a game of chess. There was nobody to play. So he did both. He made the one side out of the stones that come up from the floor, and he made the other side out of the ones that hang down from the roof, and he would go and stand on the other side and say, hm. He was very fair about it. It was a draw, as a rule. And there was one morning that he got up and he went to have a look, and the horse had gone. The one on the roof. It had gone two along and one down. He had not done that. He thought that he must have done it in his sleep. He looked at it for a long time, and it was a very good move. So he did his, and he went to bed, and in the morning it was the bishop. He has never said anything. He did leave the ladder out. It is a bat. She has been up there the whole time, she has watched every one of them, all the twenty six years, and she could not bear it any more. It was the way that he did his rooks. She does it when he is asleep and he does it when she is. They have had nine hundred games. He has won four. And he has put a cushion on the other chair, and he turned it upside down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0fef3d1e4042ae2424ff958027f08c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: f8d1e08f157ce20ea4a5a5ab2c5691cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 4cd03716c7c72bf4e9115d616d290980, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8a878a2ab3a3ffee395dac368737de59, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: db9fb07387b46124ac84848c04f3308f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 22900
+    FrenzyExit: 22300
+    RestlessEnterVolume: 177181200
+    RestlessExitVolume: 177178000
+    FrenzyEnterVolume: 177233600
+    FrenzyExitVolume: 177224000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is January and Somebody Has Left the Hot Tap On Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is January and Somebody Has Left the Hot Tap On
+  Description: There's a power station in Florida and it makes electricity, and it gets hot. So there's a pipe, and the warm water comes out in the river. And that's all it was. It was just a pipe. And it's got cold, and there's a manatee come past. They can't be doing with cold. And she's gone, hello. And she's told somebody. And there's six hundred come. They're all in, they're side by side, like loaves. There's not one of them doing anything. And there's one trying to get to the front, and he's saying excuse me, but he's not got any elbows. And now they want to shut the power station. And somebody's put their hand up and said, what about them. So there's a man, and it's his job, and he's got a big heater. And he's been told, just leave it on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3c7081c85a42953c7fdf1ff84f605fc6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: c0566b19559c1631e74c1668957c28f2, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 199591b6342b4c818b7de43187108a13, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e8e6eea57de87e3e1318a460dde175ef, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 12800
+    FrenzyExit: 12200
+    RestlessEnterVolume: 113204200
+    RestlessExitVolume: 113201000
+    FrenzyEnterVolume: 113252600
+    FrenzyExitVolume: 113243000

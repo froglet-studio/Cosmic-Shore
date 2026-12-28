@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is the Skeleton They Come For Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is the Skeleton They Come For
+  Description: It tells you the hour, and the day, and where the moon is, and which saint it is, and hardly anybody can read it. They come to see the skeleton. On the hour he rings a small bell and turns his glass over, and two doors open, and twelve people go round and look at everybody. Then a gold cockerel crows, not very well, and they all go to lunch.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1767c245f64e765a927dd8bd0f467cf0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: dc97c5c3288efdf18ce85d14b07af2d7, type: 3}
+  Sky: {fileID: 2100000, guid: 9287623278d220c8ac06aa1eddbf53cb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 59dbef0be5daef6fd9b4cff6a83313f1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b6336a9d1a55db2ed446ce33592ed3ca, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11900
+    RestlessExit: 11700
+    FrenzyEnter: 21400
+    FrenzyExit: 20800
+    RestlessEnterVolume: 78112200
+    RestlessExitVolume: 78109000
+    FrenzyEnterVolume: 78158600
+    FrenzyExitVolume: 78149000

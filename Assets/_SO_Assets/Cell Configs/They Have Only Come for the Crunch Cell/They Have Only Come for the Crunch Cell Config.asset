@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Only Come for the Crunch Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Only Come for the Crunch
+  Description: The core is the pop corn. It is a very good picture, everybody says so. It has been on for eleven weeks. There is a man in it, or it might be a horse, and there is a door that shuts, and there is somebody crying, or else it is raining. They can not see it. They are moles. They come in by the wall, and they feel along for a seat, and then they get their bag, and they all sit in the dark with their eyes shut and they eat. There are a hundred and twenty of them. It is like somebody walking on gravel. It is lovely. You can do it all together, or you can go round, and there is a lady called Wilhelmina in the third row who can do it so slowly that people have been known to weep. The picture went wrong in the second week. Humphrey told them. He is the one who does the projector. He put the lights up and he stood at the front and he said that he was ever so sorry, but there had not been any picture since Tuesday. And nobody said anything. Somebody went, crunch. And a voice at the back said, would he mind taking off his hat. He had got it on. It is a very tall one. He could not think how they knew. And he has sat down, and they have passed him a bag.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 38db2c1f693704c1a1d8cbf82287c135, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d63d907933e64202e8c12487e1e76836, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 945139ac14021dfce20ab6c5167c8c12, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 22200
+    FrenzyExit: 21600
+    RestlessEnterVolume: 216888200
+    RestlessExitVolume: 216885000
+    FrenzyEnterVolume: 216941600
+    FrenzyExitVolume: 216932000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Only Eats the Bones Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Only Eats the Bones
+  Description: Everybody else has been. There were wolves, and then ravens, and then the bald ones, and now there's only the bones left, and that's when this one comes. It wants the bones. It'll swallow one as long as your arm. If it's longer than that it carries it up, turns into the wind, looks down for its favourite rock and lets go. Then it follows it down in a spiral to see. It takes them years to get good at it. It's nearly white underneath and it's painted itself orange, on purpose, in a rusty puddle, and it won't be seen doing it. A tortoise was dropped on a playwright once, and he'd gone outside because he'd been told that a house would fall on him. They say it was an eagle. It was probably this one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 72234ce4111e2cf81c1b9de9658d80a9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dc7bbce16791094349bc850ea79503b3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8aac584ed2875b22257be6cc46c6e91a, type: 3}
+  Sky: {fileID: 2100000, guid: 62a0675818dc9384c1c8e8258c777102, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 71734970e66bbb03b26b18350e98d029, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7fbb29148c76814674bb2edc42109066, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7500
+    RestlessExit: 7300
+    FrenzyEnter: 18900
+    FrenzyExit: 18300
+    RestlessEnterVolume: 14035200
+    RestlessExitVolume: 14032000
+    FrenzyEnterVolume: 14085600
+    FrenzyExitVolume: 14076000

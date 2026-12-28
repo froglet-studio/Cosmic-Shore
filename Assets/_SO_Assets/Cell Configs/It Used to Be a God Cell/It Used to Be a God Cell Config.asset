@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Used to Be a God Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Used to Be a God
+  Description: It invented writing. It did the sums at the end of the world, it stood beside the scales when they weighed your heart, and it wrote down the answer. People who wanted something would buy one, and have it wrapped in linen, and leave it in a jar underground, and there are four million of them still down there waiting for a reply. Then nothing happened for two thousand years. Now it lives in the park. It has got a beak like a pair of tongs and it can get right down past the coffee cups. It has got a chip. Somebody on the next bench says a word for what it is. It turns its head, and looks at them, and it writes it down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 42bbd212958efb65347413dc921aa089, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6c2617e0d88f446ed9c007a6bf0aa3cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c36455751114b2f7a2f1e328d04b5a7d, type: 3}
+  Sky: {fileID: 2100000, guid: d5685cd9a8b5e3531c72df96563bc514, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2331e6c41987c5216606fc36cb902e5f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 36f480c66219ce18f809e84304fa3b2a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 18300
+    FrenzyExit: 17700
+    RestlessEnterVolume: 34676200
+    RestlessExitVolume: 34673000
+    FrenzyEnterVolume: 34726600
+    FrenzyExitVolume: 34717000

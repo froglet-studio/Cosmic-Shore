@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said That He Had Thrown It In Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said That He Had Thrown It In
+  Description: He was dying and he said, go and throw my sword in the lake, and come back and tell me what you see. And the man went, and he looked at it. It had got jewels all down the handle. And he thought, that is silly. So he put it under a tree. And he came back and he said, I did it. And the king said, and what did you see? And he said, just waves, sir. And the king said, you have not done it. And he did it again! He went back, and he hid it again, and he said, just water. And the king said, go and do it. So he shut his eyes and he threw it as hard as he could. And a hand came up. It was in a white sleeve and it caught it by the handle, and it shook it three times, and it went under. And that is how you know. If you say that you saw nothing then you did not do it. And my dad took me to a place where they had drained one. And there were swords! There were lots, and there were cauldrons and there was a trumpet, and somebody had put them in on purpose. They were good ones, and they had bent them first. So that nobody could go back in the night and get it. And it was more than two thousand years ago and it was in all sorts of places. So I think people did that. When somebody died you gave the best thing to the water. And there would always have been one who put it under a tree.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d5732cdc6447e1b948a447baa78a2ea4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 471f429577fa4eaed93b1a8913a21963, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 92f1f71a1ab32dfd8e0ddaa85d3b21ad, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4d95f09d3f7dee7c1fbb5f29b16a63ba, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2b47cef93e48a6a031e9e454bb64ff86, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 35453200
+    RestlessExitVolume: 35450000
+    FrenzyEnterVolume: 35499600
+    FrenzyExitVolume: 35490000

@@ -17,7 +17,7 @@ SEED = 1309
 NAME = "They Were Here Before the Road"
 DESCRIPTION = "It is the first warm wet night of the year, and every toad in the wood has got up and is walking to the pond where it was born. The road was put in afterwards. Nobody asked them. So eleven people have come out in the rain with torches and buckets, and they pick them up on this side and put them down on that side, and write down how many. It was four hundred and six last night. Some of them are carrying another one, and those count as two."
 SUBJECT = "A toad patrol: common toads migrating over a road to their breeding pond, helped by volunteers with buckets, past a toad crossing warning sign."
-PARTS = {"nucleus": "Splash", "membrane": "Cilia", "cytoplasm": ("Rain", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Itsaysitonthemenu", "membrane": "Riverbank", "cytoplasm": ("Leapyear", "streams"), "sky": "Croakers"}
 ORIGIN = {
     "maker": "living toads on their way to a pond",
     "today": "a creature that walks to where it was born, whatever is in the way",

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Could Salute and He Caught One and He Held On Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Could Salute and He Caught One and He Held On
+  Description: It is a dog and he has not got much of a tail, and he has got a man by the trousers. And he was only a stray, and he came to where the soldiers were marching. And he learnt how to do it, he turned left when they did. And he could salute, he put his paw up by his eye. And so when they went to the war one of them put him under his coat. And the officer found him, and he saluted him. So he stayed. And he could hear them coming, the big bangs, before anybody could, and he lay down, and then they all lay down. And one night there was somebody in a bush. And it was a spy with a map. And he had him by the bottom, he would not let go. And they made him a coat for all the medals.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8e5bfdb2cec4c1dca2c834f4bf685d67, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8eb22edf0a446ee3167a6995577846f4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 55184200
+    RestlessExitVolume: 55181000
+    FrenzyEnterVolume: 55230600
+    FrenzyExitVolume: 55221000

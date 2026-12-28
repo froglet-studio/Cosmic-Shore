@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Coughs When He Hears the Stairs Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Coughs When He Hears the Stairs
+  Description: He was a rich old man and he had not got any children, and everybody wanted to know who was going to get it all. So he said that he was dying. And he was not. He put some stuff in his eyes to make them run, and he had a horrible hat, and he got into bed, and when he heard somebody on the stairs he coughed. And there was one like a vulture, and he brought a plate, and it was gold. And there was one like a raven, and he was older than him, and he could hardly get up the stairs, and he had brought some medicine, and the servant said, I do not think so. And there was one like a crow and he had a pearl. And he put it in his hand, and his hand shut. And the servant said to every one of them, it is only you, he has put your name. And he said, shout in his ear, he can not hear you. And they shouted what they really thought. And he heard all of it. And when they had gone he got up and he danced round the bed. And it was going so well that he thought, I will be dead now. And he put it about. And he hid behind the curtain so that he could see all of their faces. And they came running. And the servant was sat there with the list, and he did not look up. And he had put his own name on it. And how do you say that you are not dead.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0fef3d1e4042ae2424ff958027f08c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a1f5d7fd41590121ea9de838021a5d4e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: ba29500fa5040245220a096cff03e5da, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b49caaccaad818d74f3398074ea4011b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: adfe13c133dbfea705ac5c7f81c9c906, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 86964200
+    RestlessExitVolume: 86961000
+    FrenzyEnterVolume: 87011600
+    FrenzyExitVolume: 87002000

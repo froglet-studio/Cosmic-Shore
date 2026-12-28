@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Goes Straight through Him Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Goes Straight through Him
+  Description: The core is Mr Loveday, and he has got a cold. Nobody knew that you could. He caught it off a plumber. He sneezed on the Friday, and next door went through a wall. And they have been ever so kind, but there is nothing that you can do for a ghost. They gave him some soup, and it is on the rug. They gave him a spoonful of the brown stuff, three times a day, and the cushion is a lot better. They tied a scarf on him and it stood there for a second, going round nothing, and it dropped. They tried a hot water bottle. They tried a mustard bath, and they had to have the men in to downstairs. So his sister had a think. She said, what did we do when he was small. And there is only the one thing. You cannot hold on to him. But if you go right up close, and you keep on going, and you stop when you have got to where he is, then you are both in the same place. It is quite snug. That is how they do it, that is a hug. And she did, and she stayed there a bit. And their mother did, and his cousin, and the man from the attic, and they have all come over now, there are three hundred and four of them in the one armchair. You can hardly see through him. He says that he is feeling a good deal warmer. They have all got it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26b758daf9fdeb37a08af735f9dc91af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9a0493d59cd643f729002f24c7317397, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 933a5418f8b3022ccda149f46d49d7a9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11700
+    RestlessExit: 11500
+    FrenzyEnter: 24200
+    FrenzyExit: 23600
+    RestlessEnterVolume: 205537200
+    RestlessExitVolume: 205534000
+    FrenzyEnterVolume: 205595600
+    FrenzyExitVolume: 205586000

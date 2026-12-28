@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Put Six and He Did Not Put Feet Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Put Six and He Did Not Put Feet
+  Description: The core is the left eye. It came on Monday, on two lorries. The town had put some money by for a statue of Mr Tibbs, who did the drains, and they had sent off for it, and it said on the form, how tall. The clerk put six. He did not put six what. They were a bit surprised by the thumb. It took up all of the car park. Then there was the ear, and they thought that it was a bath. They have got the hand up, and people have gone to live in the first two fingers, there is a very nice view. Nobody knows where the rest of him is going to go. His widow has been to see it. She walked round the nose, and it took her most of the morning, and she had a bit of a cry. She said that it was him to the life. She said that he was a lot shorter, but that was how he came into a room.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8b593c8318fc9b2df0d73abbcc14b4c8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 24bcdae24fea30f0b1637bcaefd959ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0a3a101e2a2e95f4f19cd11fb5c69d36, type: 3}
+  Sky: {fileID: 2100000, guid: ce065d39c030a9e1b5f042e1043b99f6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8e56d455fe9eccd36ccac3472c7036b4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 85ea3798d3503f0a8bf48e5fbfcc839d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 304915200
+    RestlessExitVolume: 304912000
+    FrenzyEnterVolume: 304974600
+    FrenzyExitVolume: 304965000

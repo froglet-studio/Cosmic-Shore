@@ -172,7 +172,7 @@ SHOTS = {
     "point": eye(Z * 700 - UP * 620 - X * 380, -UP2 * 700, 100),
     "inside": eye(UP2 * 930 + Z * 60, -UP2 * 300 + X * 40, 104, up=Z),
 }
-PARTS = {"nucleus": "Toolbox", "membrane": "Script", "cytoplasm": ("Schoolroom", "layers"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Toolbox", "membrane": "Bothends", "cytoplasm": ("Schoolroom", "layers"), "sky": "Bookpiles"}
 FLORA = [
     {"species": "Papyrus", "element": "Mass", "count": 4, "cap": 5, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Quill", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},

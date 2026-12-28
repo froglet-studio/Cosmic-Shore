@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Meant to Be a Swing for About a Minute Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Meant to Be a Swing for About a Minute
+  Description: A baby rhino with a tractor tyre, and the core's in the hole. They'd hung it up for him. They'd thought he could give it a push. And he's stood and looked at it, and he's gone back, right back to the fence, and he's put his head down. And it's come off. The branch has come off. So now it's his. He rolls it down to the water and he rolls it back. And he sleeps in it. And he's getting big, and there's a day coming when he gets in it and that's that. They've got the saw ready. They've not told him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4fd5a04759a6fed87bf4fe0c2c79224a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e1d25061caa4a0a11dd4dba1da62b8e7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 20600
+    FrenzyExit: 20000
+    RestlessEnterVolume: 35687200
+    RestlessExitVolume: 35684000
+    FrenzyEnterVolume: 35738600
+    FrenzyExitVolume: 35729000

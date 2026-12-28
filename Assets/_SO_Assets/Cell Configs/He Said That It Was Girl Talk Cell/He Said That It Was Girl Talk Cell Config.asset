@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said That It Was Girl Talk Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said That It Was Girl Talk
+  Description: They would not let her go on the ship. They said that it was unlucky. So they went out on the sea, and they went ping, and they wrote down how long it took to come back. And they brought it all home to her in boxes. And she sat at a table and she drew it. She did a little dot for every one, and she joined them up, and it took her years, and she was the first person in the whole world to see what is under the sea. And there are mountains. There is a row of them all down the middle, and it is longer than any there are on the land. And right along the top of the mountains, there is a crack. She did it again to make sure. And she said to her friend, look, it is coming apart. And he said that is girl talk. And he made her rub it out. So she put it back. And there was somebody at the next table, and he was doing a map of where all the earthquakes were, and one day they put a lamp under the two of them and they were the same. They were all in the crack. It goes round the whole world. And a man with a submarine said, that is nonsense, I will show you, and he went and took a film. And there it was. He played it to everybody, and he was very nice about it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2c5fd0375a4acf0cc10292c1fe34374e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6182bcf8fe74bebe29fddfd03ebac3e4, type: 3}
+  Sky: {fileID: 2100000, guid: de7426165a11cf96697a133424437a79, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7fedac0131f9e09e6af625dee68b3da1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bf1311d51936c4590ed1237b09edfe2e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 31745200
+    RestlessExitVolume: 31742000
+    FrenzyEnterVolume: 31792600
+    FrenzyExitVolume: 31783000
