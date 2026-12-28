@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 You Did Not Say When, It Is Right Back Up at the Top, I Thought That They Were Pinching, I Have Not Said a Word, It Was All Right When I Looked, I Did Not Know That It Was Shut (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "You Did Not Say When, It Is Right Back Up at the Top, I Thought That They Were Pinching, I Have Not Said a Word, It Was All Right When I Looked, I Did Not Know That It Was Shut". Never run in Unity. Toy Box, Cell Selector.
+
+1. **You Did Not Say When**: Right round it, on tiptoe, and don't so much as brush the drip
+2. **It Is Right Back Up at the Top**: Up the way it came, all of it, for the hat
+3. **I Thought That They Were Pinching**: Over the top and down to its shoes
+4. **I Have Not Said a Word**: Straight up to its face, and look at it until it tells you
+5. **It Was All Right When I Looked**: Over the top and through the dip, and hold your breath
+6. **I Did Not Know That It Was Shut**: At the door, but stop a bit sooner than it did
+7. Frame rate in each with the plants grown.
+
 ## 🔴 That's Far Enough, In or Out, It Has Been Stood, It Did Not Say That Yesterday, It Has Come Off That Corner Again, Hang On a Minute (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "That's Far Enough, In or Out, It Has Been Stood, It Did Not Say That Yesterday, It Has Come Off That Corner Again, Hang On a Minute". Never run in Unity. Toy Box, Cell Selector.

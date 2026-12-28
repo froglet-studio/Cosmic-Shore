@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**You Did Not Say When, It Is Right Back Up at the Top, I Thought That They Were Pinching, I Have Not Said a Word, It Was All Right When I Looked, I Did Not Know That It Was Shut** (2026-12-25), six cells:
+
+- **You Did Not Say When**: They were pouring the lake into it and they said say when. It was looking out of the window. It's as big as a county now and it's gone black, and there's a drip on the end of its chin, and nobody dares to touch it.
+- **It Is Right Back Up at the Top**: It came down ever so well. Everybody clapped. Now it's stood at the bottom getting its breath and it's put its hand up to its head, and it's not there. It can see it. It's on the top. It's a very small hat from here.
+- **I Thought That They Were Pinching**: It's been on tiptoe over two counties since the shower and it's killing it. They're on the wrong feet. It's sat down on a hill to have a look, and all the colours have slid down into its ankles.
+- **I Have Not Said a Word**: The mountain knows. It was there when they hid it. It's got its lips pressed together and it's gone a funny colour, and there's a bit of ribbon sticking out from under it. It says what? It says nothing. It says why, who said anything?
+- **It Was All Right When I Looked**: It said twenty minutes. She only went to the door. Now it's gone black all round the edge and it's sunk in the middle, and there are people coming. She says that if you cut off the outside and put some stars on, nobody's going to know.
+- **I Did Not Know That It Was Shut**: It went straight into it. There's the whole shape of it on the glass, with its hands up. It says it's fine. It's sat on the step holding its nose, and somebody's fetched it a bag of peas.
+
 **That's Far Enough, In or Out, It Has Been Stood, It Did Not Say That Yesterday, It Has Come Off That Corner Again, Hang On a Minute** (2026-12-25), six cells:
 
 - **That's Far Enough**: There's a line, and it's been told. That's where the snow stops. It's got one foot over it. When you look round it's stopped and it's looking at the sky, and when you look back again there's a bench gone.
