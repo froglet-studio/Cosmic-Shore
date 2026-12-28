@@ -28519,6 +28519,118 @@ MonoBehaviour:
     - shelf: BreathesAllDayFlora
       config: BreathesAllDay Flora Time
       id: 7bc7f3e09eb3b078e210d4919ae382d6
+  - Name: EveryNinetyMinutes
+    configs:
+    - shelf: EveryNinetyMinutesFlora
+      config: EveryNinetyMinutes Flora Charge
+      id: 6550ad735abdaac18dac8cc1eb6dd766
+    - shelf: EveryNinetyMinutesFlora
+      config: EveryNinetyMinutes Flora Mass
+      id: fa43e5bb82ac492797bb7bcab735620f
+    - shelf: EveryNinetyMinutesFlora
+      config: EveryNinetyMinutes Flora Space
+      id: 35bc0b83dcdb8252bd53f1a1eb15a069
+    - shelf: EveryNinetyMinutesFlora
+      config: EveryNinetyMinutes Flora Time
+      id: e4c5ef9dabde424dda87ea6d393df976
+  - Name: DropsItsOwnDarts
+    configs:
+    - shelf: DropsItsOwnDartsFlora
+      config: DropsItsOwnDarts Flora Charge
+      id: f17692bd2308ffd312b2e05a997fafe9
+    - shelf: DropsItsOwnDartsFlora
+      config: DropsItsOwnDarts Flora Mass
+      id: cfe5b1d617328bbdec62178cb1624e36
+    - shelf: DropsItsOwnDartsFlora
+      config: DropsItsOwnDarts Flora Space
+      id: 7b97e3b7fdf0bbdabe3ade9c65878e2c
+    - shelf: DropsItsOwnDartsFlora
+      config: DropsItsOwnDarts Flora Time
+      id: b9b09946dd1078f10d712fc75527337a
+  - Name: LarderDoor
+    configs:
+    - shelf: LarderDoorFlora
+      config: LarderDoor Flora Charge
+      id: 690ef02fa3319e4d16a4d64dd9bcc543
+    - shelf: LarderDoorFlora
+      config: LarderDoor Flora Mass
+      id: 3beede2227e8a1cb9c8b7830ca986486
+    - shelf: LarderDoorFlora
+      config: LarderDoor Flora Space
+      id: 74ec18643c98392073e5e3bd809fd41c
+    - shelf: LarderDoorFlora
+      config: LarderDoor Flora Time
+      id: 91cc232be54cb5626de54c4d647cd8a5
+  - Name: InEachOthersSteps
+    configs:
+    - shelf: InEachOthersStepsFlora
+      config: InEachOthersSteps Flora Charge
+      id: 9ab1fcdd1ac3d7134b348493de282640
+    - shelf: InEachOthersStepsFlora
+      config: InEachOthersSteps Flora Mass
+      id: 9bf4dc87f56c9e85c98cfce2bc24b96e
+    - shelf: InEachOthersStepsFlora
+      config: InEachOthersSteps Flora Space
+      id: a951505af6ebeec9661abbd256c36616
+    - shelf: InEachOthersStepsFlora
+      config: InEachOthersSteps Flora Time
+      id: 2927900f9d7c71714c9ebc6977413eb9
+  - Name: JustJump
+    configs:
+    - shelf: JustJumpFlora
+      config: JustJump Flora Charge
+      id: 13f602457c177686ca84c093b03cb175
+    - shelf: JustJumpFlora
+      config: JustJump Flora Mass
+      id: a16053599a05aec10f2f615a4ac3e045
+    - shelf: JustJumpFlora
+      config: JustJump Flora Space
+      id: 99364a35abb406527728fabe3e0aff1c
+    - shelf: JustJumpFlora
+      config: JustJump Flora Time
+      id: 488780faaee2cc20eade50f639700d63
+  - Name: SnorkelIncluded
+    configs:
+    - shelf: SnorkelIncludedFlora
+      config: SnorkelIncluded Flora Charge
+      id: b7fbfef1894f3d2c59bdf8eb372859ad
+    - shelf: SnorkelIncludedFlora
+      config: SnorkelIncluded Flora Mass
+      id: a0b75f0f1e2dfbfb5e8a27ce4b8b1518
+    - shelf: SnorkelIncludedFlora
+      config: SnorkelIncluded Flora Space
+      id: f9c5192145edcdfd78a73bdc453a68de
+    - shelf: SnorkelIncludedFlora
+      config: SnorkelIncluded Flora Time
+      id: bf014d7f6fc720d605865cce87a8dcfd
+  - Name: ComesAndGoes
+    configs:
+    - shelf: ComesAndGoesFlora
+      config: ComesAndGoes Flora Charge
+      id: 4ae2762f81a3c0d82c98f17ad6c83705
+    - shelf: ComesAndGoesFlora
+      config: ComesAndGoes Flora Mass
+      id: 74c3b4b996570e8fa4363d58e27c0980
+    - shelf: ComesAndGoesFlora
+      config: ComesAndGoes Flora Space
+      id: bb073036d35efd99c882303a8b0b50da
+    - shelf: ComesAndGoesFlora
+      config: ComesAndGoes Flora Time
+      id: eb8e03f0dfa1152311aeb60fcea83e65
+  - Name: WellDug
+    configs:
+    - shelf: WellDugFlora
+      config: WellDug Flora Charge
+      id: 5489d8476447f145c1c1829bc088aac9
+    - shelf: WellDugFlora
+      config: WellDug Flora Mass
+      id: be68b14d7a7ddaecaad5728f9ec24624
+    - shelf: WellDugFlora
+      config: WellDug Flora Space
+      id: 974efb0b92e5bb2bcf985d26a8603bc2
+    - shelf: WellDugFlora
+      config: WellDug Flora Time
+      id: 4e0153d7cfa5b5dd0b5cf21added8b21
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -32652,6 +32764,22 @@ MonoBehaviour:
     Description: "Fish like a shady spot. Each element is its own plant."
   - Species: BreathesAllDay
     Description: "Built by a million who have never seen it. Each element is its own plant."
+  - Species: EveryNinetyMinutes
+    Description: "Set your watch by it. Each element is its own plant."
+  - Species: DropsItsOwnDarts
+    Description: "It plants them before it lets go. Each element is its own plant."
+  - Species: LarderDoor
+    Description: "Fifty thousand cupboards, one key. Each element is its own plant."
+  - Species: InEachOthersSteps
+    Description: "Only the first one is tired. Each element is its own plant."
+  - Species: JustJump
+    Description: "One day old, and no wings to speak of. Each element is its own plant."
+  - Species: SnorkelIncluded
+    Description: "It swims for hours. Each element is its own plant."
+  - Species: ComesAndGoes
+    Description: "It stands on its head and kicks its dinner in. Each element is its own plant."
+  - Species: WellDug
+    Description: "Everybody drinks from it afterwards. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

@@ -1223,6 +1223,11 @@ Each of these was wrong in the first picture and right after the change named.
 * **A piece of leaf is five strips side by side making a pointed oval**, never rows stacked up.
 * **Show the trick beside the plain animal**: a heron standing, then the same legs under a dome of wings. Alone, the dome is an igloo.
 * **An ape or any broad face wants its front nearly flat to you** (lean the halves 0.2, not 0.6), or it splits down the middle.
+* **A famous behaviour is surer than a famous animal**: ducklings leaping from a tree, an elephant with its trunk as a snorkel and a woodpecker at its acorn store were all sure 5 at first sight, by both judges.
+* **Water cut open is one thin wavy line of tiles**, with everything that matters above and below it.
+* **A life cycle needs no ring**: a mangrove reads left to right on one strip of mud, hang, fall, root, grow.
+* **Two broken limbs turn a drilled trunk from a house into a tree.**
+* **Animals in a row on snow were dropped**: five small walkers with their legs in the snow are a caravan of nobody.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
