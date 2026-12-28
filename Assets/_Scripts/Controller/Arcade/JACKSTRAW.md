@@ -251,7 +251,8 @@ Legendary, 300 s matches (or to the target), one match a rung, strikes a seat a 
 | aiLeadSeconds 0.8 | 1 | 0.73 | 0.25 | 0.70 | 0.55 | 0.56 | 0.683 | 0.33 | 1 of 4 | dropped: below shipped on this seed |
 | aiLeadSeconds 1.2 | 1 | 5.37 | 1.79 | 1.36 | 3.16 | 2.92 | 3.596 | 0.93 | 4 of 4 |  |
 | aiLeadSeconds 1.2 | 2 | 0.61 | 10.07 | 1.83 | 0.90 | 3.35 | 3.659 | 3.09 | 3 of 4 |  |
-| **aiLeadSeconds 1.2, 2 seeds** | | | | | | 3.14 | **3.627** | | | swing 0.063 |
+| aiLeadSeconds 1.2 | 3 | 0.89 | 2.34 | 2.33 | 2.62 | 2.04 | 2.491 | 1.43 | 4 of 4 |  |
+| **aiLeadSeconds 1.2, 3 seeds** | | | | | | 2.77 | **3.249** | | | swing 1.168 |
 | aiOvershoot 0 | 1 | 0.10 | 0.40 | 0.40 | 0.75 | 0.41 | 0.462 | 0.30 | 0 of 4 | dropped: below shipped on this seed |
 | aiOvershoot 30 | 1 | 0.26 | 0.50 | 0.50 | 0.40 | 0.42 | 0.548 | 0.28 | 1 of 4 | dropped: below shipped on this seed |
 | aiOvershoot 120 | 1 | 0.48 | 0.55 | 0.10 | 0.65 | 0.45 | 0.495 | 0.30 | 1 of 4 | dropped: below shipped on this seed |
