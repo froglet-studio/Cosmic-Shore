@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Better With, or Without, It'll Have to Let Go Sometime, It Said It Would Save Ten Minutes, This Isn't Scarborough, Shoulders Back, There's Only One Machine (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Better With, or Without, It'll Have to Let Go Sometime, It Said It Would Save Ten Minutes, This Isn't Scarborough, Shoulders Back, There's Only One Machine". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Better With, or Without**: Down its beam from the ship and in through one side of the frames
+2. **It'll Have to Let Go Sometime**: Across the bare bottom, under the pier, then up over the whole heap
+3. **It Said It Would Save Ten Minutes**: In at any short cut and out by another, there are seventeen
+4. **This Isn't Scarborough**: Under the brolly, along the tide from its feet to its hat
+5. **Shoulders Back**: Up its back, over the book, and down to the man with the camera
+6. **There's Only One Machine**: Down the queue, past the clock, and up among the pegs
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Which One's Your Red, It's Only Tacked, It Tickles, It Wakes Everybody Up Before It's There, Nobody Touch That, There's One Bit Left Over (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Which One's Your Red, It's Only Tacked, It Tickles, It Wakes Everybody Up Before It's There, Nobody Touch That, There's One Bit Left Over". Never run in Unity. Toy Box, Cell Selector.

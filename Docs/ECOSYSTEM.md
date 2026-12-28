@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Better With, or Without, It'll Have to Let Go Sometime, It Said It Would Save Ten Minutes, This Isn't Scarborough, Shoulders Back, There's Only One Machine** (2026-12-25), six cells:
+
+- **Better With, or Without**: A lighthouse at the optician's. It's been waving at a cow. There's a ship held up at the far end and it's to say when it goes blurry.
+- **It'll Have to Let Go Sometime**: A bay, and it's breathed in. It did it on Tuesday. All the boats have gone up one end and everybody's wedged something under the pier.
+- **It Said It Would Save Ten Minutes**: This is where the short cuts come out. All of them. It is a very small yard. There is a hole in the hedge, and a gap, and the back of a chip shop. They keep coming in, ever so pleased with themselves. There is a man with a wardrobe. There are nine postmen. There is no way out. It is only a short cut to here. And somebody has said I know a way.
+- **This Isn't Scarborough**: The tide's come in, and it's the wrong beach. It's got its towel down. Somebody has got to tell it, and there's two hundred miles of it.
+- **Shoulders Back**: A mountain that slouches. It's got a book on its head and there's a woman with a ruler, and every time she looks away it goes.
+- **There's Only One Machine**: There's one clock and there's a lot of stars. They come through the gate with a tin under one arm and it goes ching, and up they go.
+
 **Which One's Your Red, It's Only Tacked, It Tickles, It Wakes Everybody Up Before It's There, Nobody Touch That, There's One Bit Left Over** (2026-12-25), six cells:
 
 - **Which One's Your Red**: Two rainbows came down in the same field and now they're knitted. Each one says it was there first. There's a man with a comb.
