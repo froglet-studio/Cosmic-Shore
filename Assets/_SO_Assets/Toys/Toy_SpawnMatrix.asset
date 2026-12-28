@@ -26335,6 +26335,76 @@ MonoBehaviour:
     - shelf: PatientHoleFlora
       config: PatientHole Flora Time
       id: 3fb2ef3fb853e916ad7a9cf52a4b907b
+  - Name: FacesTheSun
+    configs:
+    - shelf: FacesTheSunFlora
+      config: FacesTheSun Flora Charge
+      id: c84f78f0d34d130c0ff51315ca66f2a8
+    - shelf: FacesTheSunFlora
+      config: FacesTheSun Flora Mass
+      id: 2331f0ebaec4f77fa7f98ef2b2609738
+    - shelf: FacesTheSunFlora
+      config: FacesTheSun Flora Space
+      id: e345eec8bf2464b127dfa781a5281706
+    - shelf: FacesTheSunFlora
+      config: FacesTheSun Flora Time
+      id: 9fd585f97c2be5b6bcdf9e38b78edc28
+  - Name: RisesToLook
+    configs:
+    - shelf: RisesToLookFlora
+      config: RisesToLook Flora Charge
+      id: 6de737b4a5f98b57712bcaae687d2584
+    - shelf: RisesToLookFlora
+      config: RisesToLook Flora Mass
+      id: e8f23b49600cafa8b6ca86a3cc63b98e
+    - shelf: RisesToLookFlora
+      config: RisesToLook Flora Space
+      id: f8bd38eec331c2e002a0f342fe3a024e
+    - shelf: RisesToLookFlora
+      config: RisesToLook Flora Time
+      id: 7492379a467841e0c99719aaae43a2d9
+  - Name: OneHornAtATime
+    configs:
+    - shelf: OneHornAtATimeFlora
+      config: OneHornAtATime Flora Charge
+      id: 06fdc4c4b28f3ff7451166bede03f604
+    - shelf: OneHornAtATimeFlora
+      config: OneHornAtATime Flora Mass
+      id: cbd452cac51304dce2ea6b8afb3da336
+    - shelf: OneHornAtATimeFlora
+      config: OneHornAtATime Flora Space
+      id: 2e036927cd90be5eb107fe0067ef33e1
+    - shelf: OneHornAtATimeFlora
+      config: OneHornAtATime Flora Time
+      id: 180bb35993268bf0e319c30fdafde25e
+  - Name: ABetterFit
+    configs:
+    - shelf: ABetterFitFlora
+      config: ABetterFit Flora Charge
+      id: 525066e35ace2e1b2c3168b3575e2a55
+    - shelf: ABetterFitFlora
+      config: ABetterFit Flora Mass
+      id: 48e106b0e3a6c3e0675680c178c895e0
+    - shelf: ABetterFitFlora
+      config: ABetterFit Flora Space
+      id: fc4af758407e25b0d7334a5fe88da189
+    - shelf: ABetterFitFlora
+      config: ABetterFit Flora Time
+      id: ef379f08684224663338989b4ef4af88
+  - Name: RunsOnWater
+    configs:
+    - shelf: RunsOnWaterFlora
+      config: RunsOnWater Flora Charge
+      id: 646ffd887b74f46c4b3d2155f28153c2
+    - shelf: RunsOnWaterFlora
+      config: RunsOnWater Flora Mass
+      id: 8ed371d51faf6a6b8ea533914aa49321
+    - shelf: RunsOnWaterFlora
+      config: RunsOnWater Flora Space
+      id: a9ffed619976e4be386720171b4b3ab2
+    - shelf: RunsOnWaterFlora
+      config: RunsOnWater Flora Time
+      id: 68bccf9f5411dc563ad5d568bf055d08
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -30156,6 +30226,16 @@ MonoBehaviour:
     Description: "It is going home, and home is up. Each element is its own plant."
   - Species: PatientHole
     Description: "It dug a hole and let the world do the rest. Each element is its own plant."
+  - Species: FacesTheSun
+    Description: "It has one thought all day, and turns to look at it. Each element is its own plant."
+  - Species: RisesToLook
+    Description: "It was only resting. Now it is only looking. Each element is its own plant."
+  - Species: OneHornAtATime
+    Description: "It asks the world one question with each horn. Each element is its own plant."
+  - Species: ABetterFit
+    Description: "The worst part of moving is the part in between. Each element is its own plant."
+  - Species: RunsOnWater
+    Description: "First it has to run at it as if it meant it. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

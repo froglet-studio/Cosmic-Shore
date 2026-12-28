@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: RunsOnWaterFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 646ffd887b74f46c4b3d2155f28153c2, type: 2}
+  - {fileID: 11400000, guid: 68bccf9f5411dc563ad5d568bf055d08, type: 2}
+  - {fileID: 11400000, guid: 8ed371d51faf6a6b8ea533914aa49321, type: 2}
+  - {fileID: 11400000, guid: a9ffed619976e4be386720171b4b3ab2, type: 2}

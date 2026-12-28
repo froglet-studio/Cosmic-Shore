@@ -5562,6 +5562,14 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 FacesTheSun, RisesToLook, OneHornAtATime, ABetterFit, RunsOnWater (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **RisesToLook**: does the coil read as a snake, not a pot?
+2. **RunsOnWater**: does the bird at rest read as a swan?
+3. **ABetterFit**: in the last picture, is the crab in its shell?
+
 ## 🔴 AgainstTheStairs, PatientHole, RingOfBreath (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
