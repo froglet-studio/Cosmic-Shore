@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Turned Round to See Who Was There and It Kept On Going Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Turned Round to See Who Was There and It Kept On Going
+  Description: They asked it. There was a man with a beard, he had come up two thousand metres and he had said, why is it that you go round. And it had not got the bark on any more, you could see all of it. It went up to the left, like a rope, and it was as grey as a gate. And it had said, there was somebody behind me. And the man had written that down. And it had said, it was in the first year. I was about so big. And there was a sort of a little cough. And I had turned to look, and I am not quick. And by the time I had got round there he had gone further round. And he had said, how long have you been looking for him. And it had said, one thousand seven hundred years. And the man had stopped writing. And he had walked round it, right the way round, he had to hold on. And there was a stone, and there was a bit of old grass on that. And there was a small bird, it was brown. It had a cough. And it had been there for the whole time, and the one before it, and the one before that. It had said, I only wanted to ask if I could sit there. And the tree had nearly got to it. It has got about another eleven years. Fly in at the gap, up the grain, round and round, round the core, and cough.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 93ef1c1ec42c9d55cf81d8c8dad6ca4a, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 48c4b3b9f3c148d69e9e030293415c12, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c4bdea4875aee69e35c1c37e92afaa39, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 16607200
+    RestlessExitVolume: 16604000
+    FrenzyEnterVolume: 16656600
+    FrenzyExitVolume: 16647000

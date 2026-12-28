@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: She Has Got It In the Bed and She Has Got It In the Beer Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 50fe1dfe9a308d789ae9a82171eaf2fa, type: 2}
+  - {fileID: 11400000, guid: 3c478b1196f241926bf3b94cc8e5179e, type: 2}
+  - {fileID: 11400000, guid: 0d61a5698597bcb37d17dae464f16c67, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: bb17269dfb7b3c22b72cc75ee42fbf57, type: 2}
+  - {fileID: 11400000, guid: 4955645372236019919f0478401edc4b, type: 2}
+  - {fileID: 11400000, guid: 2f14f72d5bde369f10569db40ed41401, type: 2}
+  - {fileID: 11400000, guid: dd08635af095b4e267d272b0c41a7ec3, type: 2}
+  - {fileID: 11400000, guid: 1d42d9f2cf63768affa1f59a96d90c3f, type: 2}
+  - {fileID: 11400000, guid: 3336bb56df15fccb0fd1ff352211bbab, type: 2}

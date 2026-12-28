@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, They Rubbed Each Other Up the Wrong Way for Forty Years to She Has Been Blowing It Since Tuesday and Do Not Point (2026-12-27, `claude/forest-cells-219`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{huggingtreeswood,spiralgrainwood,eatensignwood,dewwebwood,stagheadwood,treeringwood,bambooflutewood,tungnutwood,sweetgalewood,jicamawood,bearberrywood,jelutongwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] They Rubbed Each Other Up the Wrong Way for Forty Years: in between them, up his arm and down hers, round the core, and lean.
+- [ ] It Turned Round to See Who Was There and It Kept On Going: in at the gap, up the grain, round and round, round the core, and cough.
+- [ ] It Has Eaten the Word Not and It Is Working On Trespass: in past the lip, over the letters, round the core, and do as you are told.
+- [ ] She Only Wanted a Fly and Somebody Has Sent Her the Stars: in along a spoke, over the drops, round and round, round the core, and do not touch it.
+- [ ] He Had Been Talking to It All Winter and It Is an Oak: in under the chin, up between the antlers, round the core, and tell it about your mother.
+- [ ] It Is As Thin As a Pencil and It Has Got All of You in It: in down the middle, past the bad years, to the wide one, round the core, and put your thumb on it.
+- [ ] She Ate Two of Them and Then She Heard What They Were For: in at the big hole, along the inside, out of the small ones, round the core, and breathe out.
+- [ ] It Has Been Out in the Rain Since the Ming and It Is Fine: in between the seeds, over the oil, along the grain, round the core, and roll off.
+- [ ] She Has Got It In the Bed and She Has Got It In the Beer: in among the catkins, over the wet, through the smell, round the core, and mind the step.
+- [ ] The Top Will Kill You and the Bottom Is Very Refreshing: in at the cut, over the white, under the vine, round the core, and leave the beans.
+- [ ] It Tastes of Flour and He Says That You Get to Like It: in over the leaves, along the red, round and round, round the core, and have another go.
+- [ ] She Has Been Blowing It Since Tuesday and Do Not Point: in past the tin, up the herringbone, over the skin of it, round the core, and do not point.
+
 ## 🔴 Twelve forests, He Had Never Met Her but She Was on His Back for Years to She Lives in It and She Still Has to Stand on Something (2026-12-27, `claude/forest-cells-218`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{owlbutterflywood,treewellwood,frostcrackwood,fogdripwood,needleicewood,picketfencewood,badgersettwood,filmyfernwood,moonwortwood,adderstonguewood,crampballwood,brackenwood}.py`.

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Tastes of Flour and He Says That You Get to Like It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Tastes of Flour and He Says That You Get to Like It
+  Description: It is red, and it looks as good as anything, and you put one in and it is flour. It is like eating a small cushion. And they have asked everybody. The grouse had one and she had put it back. And there was a bear up there, and he was the only one, and he used to go up in the September with a bowl. And they used to laugh. They used to say, there he goes. And there was a fox who had said it to his face, he had said, what is it like. And the bear had thought about that. He had sat down. And he had said, there were three of us and it was the first winter. And he had said, it was before I could see. And my mother had gone out and she had come in with the snow on her, and she had not got anything. And she had been a long time in the doorway. And then she had put one of these in each of us. And he had looked at his spoon. And he had said, it tastes like somebody coming home. And the fox had not said anything. And it was very windy up there. And he had said, can I have another go. And it was like flour. And he had it in his mouth right down to the trees. Fly in over the leaves, along the red, round and round, round the core, and have another go.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fce721b9d4bce4d24a79c80c4e4c5980, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 77ce2a6df706500cf58e6ff29d34d37f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 11600
+    FrenzyExit: 11000
+    RestlessEnterVolume: 27235200
+    RestlessExitVolume: 27232000
+    FrenzyEnterVolume: 27284600
+    FrenzyExitVolume: 27275000

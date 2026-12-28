@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Got It In the Bed and She Has Got It In the Beer Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Got It In the Bed and She Has Got It In the Beer
+  Description: There is a glen and it belongs to the midges. And there was a woman who lived in that, and her name was Morag, and she had never been bitten once. And they talked about it. There were eleven million of them and they used to have meetings. And it was the bush by the door. She had it in her pockets and she had it in the bed. And she made a beer with it, and you had two and you could not feel your hat. And there was a midge who had been sent in. She was only small. She had got a map. And she had come over the wall and it had hit her, it was like somebody opening a church. It was sweet and it was a bit like a cough. And her eyes had gone. And she had sat down on the step. And the door had opened, and there was Morag, and she had looked down. And she had seen that it had got its case with it. And she had said, you will have come a long way. And there was a thimble, it had a drop in it. And in the glen they had waited until the October. And they do say that you can hear two of them singing in there of a night, and that the one of them is very high. Fly in among the catkins, over the wet, through the smell, round the core, and mind the step.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6724c02add1fb3a92fdd8286bf5242a9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c76c4135f038019c61c4f95e2fcf6f36, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: acbe443b580b1c3f27844129bce0f4d4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9366724fcd6c771d403485d88f15afbf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 12400
+    FrenzyExit: 11800
+    RestlessEnterVolume: 12649200
+    RestlessExitVolume: 12646000
+    FrenzyEnterVolume: 12696600
+    FrenzyExitVolume: 12687000

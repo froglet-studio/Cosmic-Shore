@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Eaten the Word Not and It Is Working On Trespass Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Eaten the Word Not and It Is Working On Trespass
+  Description: There was a colonel and he had a wood and he did not like people in it. And he had a sign done. And he had banged it into a tree with four nails, it was a sycamore, and he had never said sorry. And the tree had not said a word. And that autumn it had put its lip over the edge. It did not taste of much. It did the corner by 1955. And then it did the word that comes first. And the colonel had been going past of a Sunday, and he had seen that it was a bit less. And he had thought that it was his eyes. And there was a boy had come up the lane. And he had stopped, and he had read it out, he was only learning. And he had said, please. And he had said, do walk on the grass. And he had looked at the colonel. And there was a good half of a minute. And you could hear the tree going, it was very faint, it was like somebody with a toffee. And the colonel had taken his hat off. And he had said, well, you had better do what it says. And they went up through the wood in the wet. It was the first time that he had had a look at it. And there is a bit of it left now with a nail in. It says ease. Fly in past the lip, over the letters, round the core, and do as you are told.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d09489e773943813e3281c0f2abfc5b0, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 97ea025435043a42efb879dbf803e5e3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ac2bf549e990210221c69bc60319aadb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 12000
+    FrenzyExit: 11400
+    RestlessEnterVolume: 32863200
+    RestlessExitVolume: 32860000
+    FrenzyEnterVolume: 32911600
+    FrenzyExitVolume: 32902000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Rubbed Each Other Up the Wrong Way for Forty Years Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Rubbed Each Other Up the Wrong Way for Forty Years
+  Description: There was a beech and there was a beech. And they had been put in too near. And when it blew then he would lean on her and she would lean on him. And it made a noise like a door. And he took the skin off her arm. And she took the skin off his. And they did not speak, that was from about 1911. She had said it to an ash. She had said, he does it on purpose. And there was a long winter and it blew for nine weeks. And in the spring it had gone quiet. And he had gone to say something about it. And he could not find where he stopped. And there was sap coming in and it was not his, it had got a bit of the chalk in it, she had always had the chalk. And he had held his breath. And she had said, is that you. And he had said, I think that it is us. And they had stood there. And the ash had said, well. And there was a man came and he cut hers through at the bottom, he only wanted the one. And that was in 1954. And she comes out in leaf every year, and she has not got a root to her name. He does not mention it. Fly in between them, up his arm and down hers, round the core, and lean.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9406a77679509d39345fd740f7776096, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2744afcf1787c8c8493c2429f53d2d6b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 84e816859cf95919d8835281013e9a45, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 26909200
+    RestlessExitVolume: 26906000
+    FrenzyEnterVolume: 26957600
+    FrenzyExitVolume: 26948000

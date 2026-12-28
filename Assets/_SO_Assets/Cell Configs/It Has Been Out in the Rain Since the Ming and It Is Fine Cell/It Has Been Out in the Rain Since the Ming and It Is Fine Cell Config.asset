@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been Out in the Rain Since the Ming and It Is Fine Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been Out in the Rain Since the Ming and It Is Fine
+  Description: It was an oil and they had got it out of a nut. And you put a bit on a rag and you go along the grain with it. And you wait. And you do it again, that is the thing with it, it is nine coats, and there is a day in between. And there was an umbrella and there was a ship and there was a small table. And they had all been done with it. And the ship had gone all the way round the Cape and she had come home dry. And the umbrella had been stood in a stand since before anybody could say. And the table was in a kitchen. And there was a family had that, they had had their soup on it for about two hundred years. And they had cried on it. And there was a girl had done her sums on it, she had pressed very hard, and it was all still there if you got the light right. And there was a man who came to value it. And he had tipped a bit of his water out, he was showing off. And it had gone up into a ball. And it rolled. And it had gone past the soup and round the sums, it went right along to the end, and it had stood there on the edge with the window in it. And nobody had said anything. And it did not leave a mark. And he had said, I would not sell that. Fly in between the seeds, over the oil, along the grain, round the core, and roll off.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3e191f41fd35992e079b4ac7b9b5bd93, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 560bb6b68fb4bdb0a514eb805edce5c5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 11500
+    FrenzyExit: 10900
+    RestlessEnterVolume: 47274200
+    RestlessExitVolume: 47271000
+    FrenzyEnterVolume: 47323600
+    FrenzyExitVolume: 47314000

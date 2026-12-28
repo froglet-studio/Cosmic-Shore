@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Only Wanted a Fly and Somebody Has Sent Her the Stars Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Only Wanted a Fly and Somebody Has Sent Her the Stars
+  Description: She had done it in the dark, she does it every night, it takes about an hour. She does the spokes and then she goes round. And she eats the old one. And she had sat down in the middle and she had put a foot on each. And nothing had come. And she had shut her eyes, she has got eight, it takes a while. And it had gone cold. And there was a mist that came along the ground, it was ever so quiet, and it went through it. And it was all in the wrong order when she woke up. It was heavy, it was hanging down like a wet sheet. And there was not a fly in the world would go near it now, you could see it from the road. And she had said, oh no. And then there was the sun. It came in at the side. And it went off. There were four thousand of them, they all had a light in, and there was a tree in every one and it was the wrong way up. And there was an old man on the path with a dog. And he had stopped. And the dog had stopped. And she had never been looked at like that. He had got his hand over his mouth. And they stood there until it had gone off, it was about ten past seven. And she had had no breakfast. And she had thought, I might leave this one up. Fly in along a spoke, over the drops, round and round, round the core, and do not touch it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 380a3a2b8015613aac7807440dc537ea, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b5b6f1fadae06f3b996fac64cba759e9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 15500
+    FrenzyExit: 14900
+    RestlessEnterVolume: 15131200
+    RestlessExitVolume: 15128000
+    FrenzyEnterVolume: 15179600
+    FrenzyExitVolume: 15170000

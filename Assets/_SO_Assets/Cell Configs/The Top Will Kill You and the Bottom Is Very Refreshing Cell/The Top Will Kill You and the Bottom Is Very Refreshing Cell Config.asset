@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Top Will Kill You and the Bottom Is Very Refreshing Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Top Will Kill You and the Bottom Is Very Refreshing
+  Description: It has got a vine and that goes up a fence. And it has got a flower on it that is as nice as anything, it is blue. And there is a bean, and you must not. There was a man ate the bean. And there was a wreath. And his widow was a very neat woman, and she had gone out there to pull it up. She had got hold of the vine and she had said a few things. She had known it since it was a seed. And she had pulled. And there was this thing had come up at the other end, it was as big as a head and it was brown, and she had thought, oh there you are. And she had hit it with a spade. And it had come open. And it was so white. It was wet all through, it was like cutting a bit of snow. And it was a hundred and four, there was not any shade, she was all in black. And she had looked at the fence, and there was not anybody. And she had put a bit in. And it had gone off like a window. And the juice had gone down her chin. And she had said, well, Ernesto. She had said, you always did start at the wrong end. And she does them with a bit of lime now and some red on, she has got a stall. It is called Ernesto. Fly in at the cut, over the white, under the vine, round the core, and leave the beans.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9fe6931d9005b27bd8744a5b850161f5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ee5c8004bc49dcdee90b0102dc2f58ce, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 11000
+    FrenzyExit: 10400
+    RestlessEnterVolume: 22771200
+    RestlessExitVolume: 22768000
+    FrenzyEnterVolume: 22820600
+    FrenzyExitVolume: 22811000

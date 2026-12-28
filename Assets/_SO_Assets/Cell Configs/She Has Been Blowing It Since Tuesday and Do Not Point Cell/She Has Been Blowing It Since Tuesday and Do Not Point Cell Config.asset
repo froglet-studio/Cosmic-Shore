@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Been Blowing It Since Tuesday and Do Not Point Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Been Blowing It Since Tuesday and Do Not Point
+  Description: It comes down like rain down a window. You cut it that way and you cut it this way and there is a line up the middle, and it all runs to the middle, and there is a tin. And there was a gibbon used to sit over that and watch. And there was a man who came for the tin and he had always got something in his mouth. And it was going round. And one day he had stopped, he had looked up, and it had come out of his face. It was pink. It was as big as his head. And it had gone, and he had got it all in his moustache. And he went off quite happy. And she had sat there. And she had never wanted anything before, she had had fruit. And she had got down and she had put her hand in the tin. And she had chewed it for two days. And it had tasted of wood. And on the Tuesday she had blown. And it had come out about as big as a plum. And then it was a melon. And they had all come along the branch, there were aunties. And it had got the whole wood in it, it was all bent, there were all of them in it with big noses. And it was so quiet. And there was a very small one at the end and he had lifted his finger. And his mother had said, Colin. Fly in past the tin, up the herringbone, over the skin of it, round the core, and do not point.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e0135eb15226a494cca39cf711d8da30, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7033cc5546a78f045b6083fe391e6d1c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 13000
+    FrenzyExit: 12400
+    RestlessEnterVolume: 49824200
+    RestlessExitVolume: 49821000
+    FrenzyEnterVolume: 49872600
+    FrenzyExitVolume: 49863000
