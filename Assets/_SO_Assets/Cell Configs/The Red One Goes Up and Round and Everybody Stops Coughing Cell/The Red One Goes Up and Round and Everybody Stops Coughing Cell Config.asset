@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Red One Goes Up and Round and Everybody Stops Coughing Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Red One Goes Up and Round and Everybody Stops Coughing
+  Description: There was a room and there were chairs all round it, and there was a fish tank with one fish, and nobody was looking at anybody. And there was a man with a hand and there was a woman with a leaflet. And in the corner there was a block, and it had wires coming out of it that went up and round and over and came down again somewhere else. And there were beads on it. And there was a little boy and he was not even ill, he was with somebody. And he had got hold of the red one. And he had pushed it up, and it had gone to the top, and it had stopped there. And the man with the hand had looked over his paper. And there was a bit of a pause. And it had gone over. It had gone down the other side and round the twisty bit, and it had gone clack. And somebody had breathed out. And there was a blue one after it, and it was stuck, because there was a yellow one in the way, and you would have to go right back. And the woman had said, you want to do the yellow one first. And they had called out Mister Harris. And nobody was Mister Harris. They were all of them on the floor. And there was a doctor in the doorway with a card. And she had said, no, not that way. Fly in at the block, up the wire, round the core, and go clack.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4780475129f17d4f62dc3a659957c1af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1e6c1007a1d11ddcb713f705340b3a40, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9344a9bc874bc799757ea9ac65ffc0cf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 31419200
+    RestlessExitVolume: 31416000
+    FrenzyEnterVolume: 31468600
+    FrenzyExitVolume: 31459000

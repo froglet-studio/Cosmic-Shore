@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Rolled It Up a Bit at a Time and Then She Got In Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Rolled It Up a Bit at a Time and Then She Got In
+  Description: There was an oak and it had a quarter of a million leaves on it, and there was a caterpillar and she was very small and she was green, and everything that went past wanted to eat her. And there was a leaf. It was flat. And she could not lift it. You could not lift it, if you were that big, it would be like you lifting a tennis court. And she had some silk. And she had put a bit of silk from the edge of it across to the middle, and it was only the one thread. And it was wet, and it had dried. And it had got a bit shorter. That is all it does. And she had put on another one. And the edge had come up, it was only as much as a hair. And she had put another. And she had put another, and there were two hundred, and there was a tennis court rolling up in the night with nobody touching it. And it had gone round, and round again. And there was a blue tit, and he had looked in at the one end and there was nobody there. And he had looked in at the other end. And she had gone out of the first one on a rope. And she had waited there, going round, until he had finished. And she had gone up the rope again. And she had eaten the wall. Fly in at the one end, round and round the leaf, round the core, and go out on a rope.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ea08ddab95483a757a0942bffd717830, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 42c20f2eaa775c81401d6cec9cd4ec59, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 13500
+    FrenzyExit: 12900
+    RestlessEnterVolume: 89413200
+    RestlessExitVolume: 89410000
+    FrenzyEnterVolume: 89462600
+    FrenzyExitVolume: 89453000

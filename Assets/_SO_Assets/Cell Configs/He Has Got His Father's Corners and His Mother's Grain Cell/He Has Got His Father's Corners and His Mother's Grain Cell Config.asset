@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Got His Father's Corners and His Mother's Grain Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Got His Father's Corners and His Mother's Grain
+  Description: There was a block and he was elm, and he had been a block all his life, and his father was a block. And he did not say a lot. He was very square. And there was a chip and it had come off him, and it had landed on its feet. And everybody had said that it was the spit of him. And it had the same rings. And you could put it up against the side of him and there was the place, and it went in, you could not see the join. And the chip had said that it did not want to be a block. And the block had said nothing, it was a sort of a long one. And the chip had wanted to be a boat. And it had gone off down the gutter with a match stood up in it. And there was a woman and she was a plank, and she had said, you were a boat once. And he had said that was different. And it was years. And there was a day it was raining, and there was something coming up the path and it was all smooth, it had been round the world. And it had barnacles on. And it had stood there. And it had said it was thinking of stopping in one place for a bit. And the block had looked at it, he had looked a long time. And he had shuffled over. And there was the corner. And it did not go in any more, not quite. And they had left it like that. Fly in at the corner, along the rings, round the core, and shuffle over.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26e4d89ddf064c3b865375f1e20fe8c2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e9f7d1cb4c20af99ee3a0bd72cfa6b3c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b350247df0be5ea50568d9e105d1d98f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 11200
+    FrenzyExit: 10600
+    RestlessEnterVolume: 15246200
+    RestlessExitVolume: 15243000
+    FrenzyEnterVolume: 15293600
+    FrenzyExitVolume: 15284000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Were Six Pieces and One of Them Was the Clever One Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Were Six Pieces and One of Them Was the Clever One
+  Description: There was a thing and it was in the cracker, or it was in the drawer, nobody knows how you come to have one. It was six sticks. And they were all through each other and they were locked, and it did not rattle. And there was an uncle, and he had said, give it here. And he had pushed it. And he had pushed it from the other side. And he had said that they had used to make them properly. And one of the sticks was the clever one. There is nothing to see. It has not got any bites out of it at all, it is just a stick, and it had only been waiting for somebody to push on the end. And it had come out like a drawer. And he had six bits of wood in his lap then. And everybody had clapped. And it was two o'clock. And it was three o'clock, and they had done the washing up, and there was a film on. And he had five of them in and he was holding them with his chin. And there was a girl and she was about seven and she was on the carpet with her new felt tips. And he had said a word. And she had come over. And she had looked at it, she had her head on one side. And she had got the clever one from down the side of the chair. And it had gone in and it had made a small noise. And he had said, I had loosened it. Fly in where the clever one goes, between the bars, round the core, and push.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2464eb95fe7dff93aab64db9335539ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 739aad5a2477275dedd53763bfa1f93e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 75e5772ec440419cc4a7fc340c7bacb9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 32353200
+    RestlessExitVolume: 32350000
+    FrenzyEnterVolume: 32400600
+    FrenzyExitVolume: 32391000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: His Heart Had Stopped and It Was All Right It Does That Cell Config
+  m_EditorClassIdentifier:
+  CellName: His Heart Had Stopped and It Was All Right It Does That
+  Description: There was a frog and he lived in the wood and not in the pond, and the winter was coming, and the others had all gone down in the mud. And he had got under a leaf. It was one leaf. And he had sat there with his hands under his chin. And it had come in at his toes first. And he had gone hard like a bit of a plate. And there was ice in him, and it was between all his bits, and it was in his eyes, they had gone white. And he had stopped breathing. And then his heart had stopped. And it was November. And there was a boy, and he had found him, and he had knocked him on the table and he went tock. And his mother had said, put that back. And he had put him back. He had put the leaf on. And there was no one in there. There was not a thing going on, it was like a house with the water turned off. And it was February. And then there was a drip. And it was a bit of sun and it was only on the one side. And there was nothing for a long time, and there was nothing, and then there was one. It was just the one. It was his heart. And there was another one. And he had moved a finger. And there was a boy going past to school and there was a noise in the wood like a duck laughing. And he had said, tock. Fly in under the leaf, over the fingers, round the core, and put the leaf back on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ae60d671a8699c2636d8ad001a47ed17, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ee8c309ba2186d58a5a11f3de57881c3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 13500
+    FrenzyExit: 12900
+    RestlessEnterVolume: 16627200
+    RestlessExitVolume: 16624000
+    FrenzyEnterVolume: 16676600
+    FrenzyExitVolume: 16667000

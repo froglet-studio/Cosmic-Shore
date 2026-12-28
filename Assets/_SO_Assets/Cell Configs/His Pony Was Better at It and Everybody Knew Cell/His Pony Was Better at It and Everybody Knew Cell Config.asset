@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: His Pony Was Better at It and Everybody Knew Cell Config
+  m_EditorClassIdentifier:
+  CellName: His Pony Was Better at It and Everybody Knew
+  Description: There was a field and it was as big as nine other fields, and there were four men on ponies going that way and there were four men on ponies going this way. And they had a stick each, it was a cane with a bit of wood across the bottom like a cigar. And there was a ball and it was willow. And they were lords, or it was oil. And the ponies were from the Argentine and they had been doing it since they were three, and they knew all about it. And there was a man called Hugo, and he was on a mare called Biscuit. And he had swung at it, and he had hit his own foot. And Biscuit had turned round before he had asked. She was looking at where it was going to be. And he had said whoa. And she had not got the time for that, and there was a gap, and she had gone through the gap, and Hugo had not. And he was sitting on the grass with his hat round the wrong way. And she had gone up the side of them all on her own with her ears flat. And she had leaned on the big grey one, only a bit. And she had kicked it. And it had gone in between the posts, and it was four all and then it was five. And they were all looking at the book to see. And everybody had walked out on the field to put the grass back. And they had given her the cup, it had carrots in. Fly in between the legs, over the sticks, round the core, and lean on the grey one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a5bbe936e135d59a21dd543ef7e33188, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 89f699007261f5145f4eb55be0dcb591, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 184137a515eb1da7004d7e27f3f7be49, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 19004200
+    RestlessExitVolume: 19001000
+    FrenzyEnterVolume: 19054600
+    FrenzyExitVolume: 19045000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was All Bark and It Was a Sort of Oak Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was All Bark and It Was a Sort of Oak
+  Description: There was a gate and there was a sign on it, and it said beware. And there was a postman and he was new. And there was a noise from behind the house, and it was like a wardrobe coming down the stairs. And it was a very big bark. It had ridges in it that you could get your hand in. And there was moss on the one side of it. And he had put his foot back on the pedal. And there was a woman over the road and she was doing her step, and she had said, he is all bark. And she had said that he was a rescue. He was going to be a sideboard. And the postman had a parcel and it had to be signed for. And he had opened the gate. And it had come round the side of the house then and all the pots were jumping, and it had leaves coming off it, and its mouth was open and it was as big as a shed. And it had stopped. And its tongue was out. And the postman had his eyes shut, he had the parcel up in front of him. And there was a wet noise. And it had signed for it. And it had gone over on its back then with its roots in the air. And there was a place on its tummy where the bark was soft. And there was a boot going round and round and making a groove. And the rest of the street had got its letters at five o'clock. Fly in between the teeth, over the tongue, round the core, and mind the sideboard.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5fd6f84eaf9a18fbecabda32886e8db3, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 660b1852e431f48017fdeb4813dd3dd3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 208c00bd3d39e35a991eece3fd2c16c1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 13200
+    FrenzyExit: 12600
+    RestlessEnterVolume: 21738200
+    RestlessExitVolume: 21735000
+    FrenzyEnterVolume: 21786600
+    FrenzyExitVolume: 21777000

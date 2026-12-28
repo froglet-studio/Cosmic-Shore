@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: All of the Wool Went to the Fridge Cell Config
+  m_EditorClassIdentifier:
+  CellName: All of the Wool Went to the Fridge
+  Description: There was a wall and it was cork, and it was off a tree in Portugal and it had grown back. And there was a photograph on it with a pin in, and there was a map with a pin in. And there was a woman and she had a ball of red wool. And there was a man in the next office and he had said, is that a murder. And she had said that somebody was having her milk. And it was every day, it was about that much. And she had drawn a line on the bottle and it was under the line. And she had a picture of Kevin. And she had a picture of the lift. She had a receipt, and a menu from the place that did the fish, and a bit of a biscuit in a bag. And there was wool going from Kevin to the lift and from the lift to the biscuit. It was very good. You had to duck. And she had stood back from it with the last bit of the wool in her hand, and it was two in the morning. And it all went to the one place. It went right round the room and it went to the fridge. And she had opened the fridge. And there was a light on in there. And it was quite a small hedgehog. And they had looked at one another. And she had taken down Kevin. And there are two saucers now. Fly in along the wool, past the map, round the core, and duck.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1b9ac59f561aca0ca6013129f35c286, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9406a77679509d39345fd740f7776096, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d0b702599b900eea405abedc544c0527, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c8d8d3667848a07833258a3d639b7201, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 13500
+    FrenzyExit: 12900
+    RestlessEnterVolume: 30379200
+    RestlessExitVolume: 30376000
+    FrenzyEnterVolume: 30427600
+    FrenzyExitVolume: 30418000

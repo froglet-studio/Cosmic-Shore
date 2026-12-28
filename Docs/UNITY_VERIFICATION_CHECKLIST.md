@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, His Pony Was Better at It and Everybody Knew to The Red One Goes Up and Round and Everybody Stops Coughing (2026-12-27, `claude/forest-cells-203`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{polowood,shieldwallwood,cheeseboardwood,burrpuzzlewood,newleafwood,barkworsewood,chipoffblockwood,leafrollerwood,sapsuckerwood,frozenfrogwood,corkboardwood,beadmazewood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] His Pony Was Better at It and Everybody Knew: in between the legs, over the sticks, round the core, and lean on the grey one.
+- [ ] Everybody Was Only as Good as the Man Next to Him: in over the top of them, down behind the shields, round the core, and be Ulf.
+- [ ] Everybody Was Full and Then the Board Came Out: in at the slice, through the holes, round the core, and leave the nose.
+- [ ] There Were Six Pieces and One of Them Was the Clever One: in where the clever one goes, between the bars, round the core, and push.
+- [ ] He Had Turned Over a New Leaf and There Was a Slug on It: in under the page, along the veins, round the core, and ring your sister.
+- [ ] It Was All Bark and It Was a Sort of Oak: in between the teeth, over the tongue, round the core, and mind the sideboard.
+- [ ] He Has Got His Father's Corners and His Mother's Grain: in at the corner, along the rings, round the core, and shuffle over.
+- [ ] She Rolled It Up a Bit at a Time and Then She Got In: in at the one end, round and round the leaf, round the core, and go out on a rope.
+- [ ] He Did the Holes and the Whole Wood Had Come for a Drink: in along the row, round the trunk, round the core, and wipe your feet.
+- [ ] His Heart Had Stopped and It Was All Right It Does That: in under the leaf, over the fingers, round the core, and put the leaf back on.
+- [ ] All of the Wool Went to the Fridge: in along the wool, past the map, round the core, and duck.
+- [ ] The Red One Goes Up and Round and Everybody Stops Coughing: in at the block, up the wire, round the core, and go clack.
+
 ## 🔴 Twelve forests, They Had Come to Tell Him Something and It Was Milder to It Was Scratched Where the Bishop Could Not See (2026-12-27, `claude/forest-cells-202`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{bushbeatingwood,olivebranchwood,lowhangingwood,plankwalkwood,woodforthetreeswood,spiritlevelwood,pullduckwood,backscratcherwood,shepherdscrookwood,birdinhandwood,foldingrulewood,ninemenwood}.py`.

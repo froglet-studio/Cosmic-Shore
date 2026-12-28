@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Was Full and Then the Board Came Out Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Was Full and Then the Board Came Out
+  Description: There was a dinner and it had gone on for a long time, and they had all undone something. And there was a man leaning on the table with his hand flat, and he had said that he could not, he really could not. And the door had opened. And it was a board. And it was sycamore, it is the only one that does not taste of anything, and it had a cheese on it as big as a hat. And it had gone quiet. And there was a woman and she had said, well, only a sliver. And it was a hard one with holes in, and there was a blue one that you had to have the window open for. And there was a grape. And there was one that was running, it had got as far as the edge and somebody had put a biscuit in front of it. And the man had his sleeves up. And there is a way of cutting it. You must not take the nose off, it is the best bit and it is a sort of a crime, there are families that do not talk. And there was a cousin, he was new, he was with Helen. And he had picked up the knife. And everybody was watching the knife. And it had gone down, and he had taken the nose off. And there was a clock. And under the table there was somebody very small with a napkin on. And he had said, I would like to see him again. Fly in at the slice, through the holes, round the core, and leave the nose.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 16d7a1e55f152f2a5207abc1a453daa7, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d07d4d0b7165a7b586656148723a0ab0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9e096547e349662e5a6e247075eeafdd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 12300
+    FrenzyExit: 11700
+    RestlessEnterVolume: 51449200
+    RestlessExitVolume: 51446000
+    FrenzyEnterVolume: 51499600
+    FrenzyExitVolume: 51490000

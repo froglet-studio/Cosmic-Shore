@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Turned Over a New Leaf and There Was a Slug on It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Turned Over a New Leaf and There Was a Slug on It
+  Description: There was a man and he had a book, and it was the first of January, and it had a leaf in it for every year. They were off a fig. And he had turned over a new one. It was a big clean green one and it was all smooth, and there was not a mark on it. And he had written down that he would get up at six. And he would run. And he would learn the cello. And there would be no more cheese, and he would ring his sister. And he had looked back at the other leaves. They were all in there. And they had all started off lovely, and there were little brown bits further down and there was a hole, and there was one that was just the veins. And it was the third of January then. And it was raining. And it was a leaf, and it had a slug on it. The slug had come with it. And he had looked at the slug. And he had thought about what else you could do with a leaf. And he had turned it over, and it had got another side. Nobody had ever said. It was a bit paler and you could see all the pipes, and there was more room. And he had got the pencil. And he had written down that he had rung his sister. And they had talked for an hour, and she had a cello he could borrow. And he had some cheese. Fly in under the page, along the veins, round the core, and ring your sister.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: accf35f019ce3803dd0ff60b879467a4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 443e0c7f5b6bcae5d4d741f93b58ea56, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 14235200
+    RestlessExitVolume: 14232000
+    FrenzyEnterVolume: 14283600
+    FrenzyExitVolume: 14274000

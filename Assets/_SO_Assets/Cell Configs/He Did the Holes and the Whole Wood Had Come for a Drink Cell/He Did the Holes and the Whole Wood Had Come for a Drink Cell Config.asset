@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did the Holes and the Whole Wood Had Come for a Drink Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did the Holes and the Whole Wood Had Come for a Drink
+  Description: There was a birch and it was only just spring and there was nothing to eat. There was nothing out. And there was a woodpecker and he had a red front, and he had put a hole in the birch, and it was only a little square one. And he had put one next to it. And he had gone all the way round like somebody doing a hem. And the tree had thought about it, and it had begun to run. And he had gone back to the first one and it was full. And he had a drink. And there was a humming bird and she had come from Mexico, and she had come all that way on her own and she weighed as much as a coin, and she was early. There was not one flower. And she had looked at the birch. And he had looked at her. And he had moved up a bit. And then there was a bat. And there was a squirrel, and he had not even wiped his feet. And there was a wasp, and there was a butterfly who had been a bit of bark since October. And there was a porcupine and nobody had liked to say anything. And he was going round and round and round, keeping them open, he had a hundred and twelve of them on the go. And he had never got to sit down. And there was one at the end that was a bit dried up. He had said that that one was his. Fly in along the row, round the trunk, round the core, and wipe your feet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a23947de1e9ce4a9c357250eb6af8bbb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a59a50c166ddc2e95780c61d54374248, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 13800
+    FrenzyExit: 13200
+    RestlessEnterVolume: 24863200
+    RestlessExitVolume: 24860000
+    FrenzyEnterVolume: 24913600
+    FrenzyExitVolume: 24904000
