@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Does Somebody Else Want a Go, And Then There Was Another One, Oh, Get Away, Do Not Tell Me How High It Is, I Will Only Be a Second, Has He Taken It Yet (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Does Somebody Else Want a Go, And Then There Was Another One, Oh, Get Away, Do Not Tell Me How High It Is, I Will Only Be a Second, Has He Taken It Yet". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Does Somebody Else Want a Go**: Under it while it's up, before it sits
+2. **And Then There Was Another One**: Through the door, and say thank you
+3. **Oh, Get Away**: Down past the fish, and tell it
+4. **Do Not Tell Me How High It Is**: Past its feet, and don't look down
+5. **I Will Only Be a Second**: Up the river, everybody else is
+6. **Has He Taken It Yet**: Under its belly, and be quick
+7. Frame rate in each with the plants grown.
+
 ## 🔴 How Was Your Day, Has Anybody Seen the Other Sock, It Is Always on the Other Side, I Can Nearly Get It, Where Do You Want It, I Am Sure There Was More of It (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "How Was Your Day, Has Anybody Seen the Other Sock, It Is Always on the Other Side, I Can Nearly Get It, Where Do You Want It, I Am Sure There Was More of It". Never run in Unity. Toy Box, Cell Selector.
