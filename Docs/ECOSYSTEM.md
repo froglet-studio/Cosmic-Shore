@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**There Were Only Two of Us in Here, It Must Be Somewhere, Hang On, Hang On, Whoever Blinks Does the Dishes, I Only Wrote That Down to Cross It Off, I Have Been This Way Before** (2026-12-25), six cells:
+
+- **There Were Only Two of Us in Here**: You are inside a secret. It was only a small one with two people in it. It has had to be made bigger, twice, and there is a car park now. The walls have got ears, dozens of them, and they are all leaning in. Everybody in here thinks that there are two people in it.
+- **It Must Be Somewhere**: You have found where it is. It is here. It is all here, on shelves, round and round, and everybody is walking about with one of something, looking for the other one. A lady has been matching them up since March. She has got a glove and a spoon, and she says that they seem happy.
+- **Hang On, Hang On**: You are inside an idea that nobody has had yet. All of the pieces are here, going round in the dark, and some of them are nearly touching. There is a little man with his hand on the switch. He has been told to wait for somebody in the bath.
+- **Whoever Blinks Does the Dishes**: This is the inside of a staring match. There is an eye as big as a town on this side, and an eye as big as a town on that side, and nothing at all is allowed to happen in between. Everybody lives in the middle and walks about on tiptoe. The left one is starting to water.
+- **I Only Wrote That Down to Cross It Off**: You are inside a list. It goes all round the walls in rows, with a little square in front of every one. People go along with ladders and big pencils and cross them off, and it is a lovely feeling, and then the paper gets longer. Somebody has put buy more paper.
+- **I Have Been This Way Before**: You are inside a short cut. It goes behind the shops and over a stile and through somebody's kitchen, and it has been eleven miles. The road was two. You can see the road from here, it goes straight across the middle with a bus on it. He says that this way is prettier.
+
 **It Is a Good Hour, That Minute, Mind Your Points on the Paintwork, It Was Over There Last Year, So That Is How Long It Is, No Going Back Now, We Do Not Talk About the Trifle** (2026-12-25), six cells:
 
 - **It Is a Good Hour, That Minute**: This is the last minute. Everybody leaves everything to it. They come in through the big door with their arms full, forms and shopping and a model of a volcano, and it stretches. It was only a small minute. It has had to have an extension.

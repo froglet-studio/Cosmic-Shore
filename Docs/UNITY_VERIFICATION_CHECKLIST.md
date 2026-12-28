@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 There Were Only Two of Us in Here, It Must Be Somewhere, Hang On, Hang On, Whoever Blinks Does the Dishes, I Only Wrote That Down to Cross It Off, I Have Been This Way Before (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "There Were Only Two of Us in Here, It Must Be Somewhere, Hang On, Hang On, Whoever Blinks Does the Dishes, I Only Wrote That Down to Cross It Off, I Have Been This Way Before". Never run in Unity. Toy Box, Cell Selector.
+
+1. **There Were Only Two of Us in Here**: Round past the ears without a word, and you were never here.
+2. **It Must Be Somewhere**: Along the shelves, and take one of anything that looks like yours.
+3. **Hang On, Hang On**: In and out of the gaps before somebody puts the light on.
+4. **Whoever Blinks Does the Dishes**: Up one side past the lashes and down the other, and do not blink.
+5. **I Only Wrote That Down to Cross It Off**: Along the top line first, and see if you can get to the bottom before it grows.
+6. **I Have Been This Way Before**: Follow the path over the stiles, and nobody is to mention the road.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Is a Good Hour, That Minute, Mind Your Points on the Paintwork, It Was Over There Last Year, So That Is How Long It Is, No Going Back Now, We Do Not Talk About the Trifle (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Is a Good Hour, That Minute, Mind Your Points on the Paintwork, It Was Over There Last Year, So That Is How Long It Is, No Going Back Now, We Do Not Talk About the Trifle". Never run in Unity. Toy Box, Cell Selector.
