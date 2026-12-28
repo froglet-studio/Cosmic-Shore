@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 UnderTheUmbrella, HoldsTheRoofDown, NobodyGetsThrough, NotAMinnow, StandsUpToSleep, CarriesTheLarderHome (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **UnderTheUmbrella**: do the four fish read as living under the jellyfish, and not as passing by?
+2. **HoldsTheRoofDown**: do the rings at the spider's feet read as ripples and not as wheels?
+3. **NobodyGetsThrough**: is the calf found between the middle elephant's legs?
+4. **NotAMinnow**: does the small fish read as part of the mussel?
+5. **StandsUpToSleep**: do the five read as whales hanging upright, and not as fish on strings?
+6. **CarriesTheLarderHome**: does the spider read as lying on its back?
+
 ## 🔴 NobodyMindsHim, SingsThroughAHorn, FourOfTheSame, GuardsItsKiller, TakesItInTheAir, ThroughTheSkull (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

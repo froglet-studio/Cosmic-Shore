@@ -1320,6 +1320,9 @@ Each of these was wrong in the first picture and right after the change named.
 * Young in a line nose to tail are a shrew caravan to a stranger; stand them in pairs, nose to nose, with a gap between.
 * Marks for movement (a few loose strokes) mean nothing to anybody in this style: leave them out and let the pose tell it.
 * A cat over its prey needs a head of its own outline; a body with a face drawn on reads as a pig.
+* A mussel or clam is known by two shells gaping from a hinge at one side; an oval of growth rings is a coil of rope or a snail.
+* A lure must be seen to grow out of its owner: run the flesh of it back into the gap.
+* Search the index by the animal AND by each of its cousins' names: a flounder drawn before was missed by looking for a flatfish.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

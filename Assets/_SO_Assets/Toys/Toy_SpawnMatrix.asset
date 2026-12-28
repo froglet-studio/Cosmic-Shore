@@ -30661,6 +30661,90 @@ MonoBehaviour:
     - shelf: TakesItInTheAirFlora
       config: TakesItInTheAir Flora Time
       id: a9465552906795420da6b3d6d01d8cdb
+  - Name: UnderTheUmbrella
+    configs:
+    - shelf: UnderTheUmbrellaFlora
+      config: UnderTheUmbrella Flora Charge
+      id: c93ee816b5db6b0b4494bea163487750
+    - shelf: UnderTheUmbrellaFlora
+      config: UnderTheUmbrella Flora Mass
+      id: 02b432dd544def7a5e9c875f942bb89b
+    - shelf: UnderTheUmbrellaFlora
+      config: UnderTheUmbrella Flora Space
+      id: 68f0a6f15536c5df0b51f9664b4e0b7d
+    - shelf: UnderTheUmbrellaFlora
+      config: UnderTheUmbrella Flora Time
+      id: 7d1bd13c99e18c369bae11b708f2c1df
+  - Name: NotAMinnow
+    configs:
+    - shelf: NotAMinnowFlora
+      config: NotAMinnow Flora Charge
+      id: 736f1c0d97c2bb821a72903333dee339
+    - shelf: NotAMinnowFlora
+      config: NotAMinnow Flora Mass
+      id: 4521859e13cfcb123f3df923bebee00f
+    - shelf: NotAMinnowFlora
+      config: NotAMinnow Flora Space
+      id: f541e28dbb643d48d9233e95949bd960
+    - shelf: NotAMinnowFlora
+      config: NotAMinnow Flora Time
+      id: 90fc64c8054c95d8f8162860af6b2247
+  - Name: HoldsTheRoofDown
+    configs:
+    - shelf: HoldsTheRoofDownFlora
+      config: HoldsTheRoofDown Flora Charge
+      id: eb5f43a4b80d9f44b71809d68fba775b
+    - shelf: HoldsTheRoofDownFlora
+      config: HoldsTheRoofDown Flora Mass
+      id: 60b2f896ec7802a89dfaf70fea0e142c
+    - shelf: HoldsTheRoofDownFlora
+      config: HoldsTheRoofDown Flora Space
+      id: 01e66e373e674fa80c3dbed48f1379b5
+    - shelf: HoldsTheRoofDownFlora
+      config: HoldsTheRoofDown Flora Time
+      id: e49e9d4ace332f2ff079699b1a785c1d
+  - Name: NobodyGetsThrough
+    configs:
+    - shelf: NobodyGetsThroughFlora
+      config: NobodyGetsThrough Flora Charge
+      id: d65c92d4e8227873bc6d0dcfe0324d0f
+    - shelf: NobodyGetsThroughFlora
+      config: NobodyGetsThrough Flora Mass
+      id: 0cbc80e528c8e9a2ec7d3755b4cbc6d9
+    - shelf: NobodyGetsThroughFlora
+      config: NobodyGetsThrough Flora Space
+      id: 7c6ecc6dfc89bffdbfc7be0c3db41760
+    - shelf: NobodyGetsThroughFlora
+      config: NobodyGetsThrough Flora Time
+      id: 50cda4996526238eb9a562f321d6eb4f
+  - Name: StandsUpToSleep
+    configs:
+    - shelf: StandsUpToSleepFlora
+      config: StandsUpToSleep Flora Charge
+      id: 4a41226debe2aec685c5d2e83a7cbebf
+    - shelf: StandsUpToSleepFlora
+      config: StandsUpToSleep Flora Mass
+      id: d43899cd4d81fa42cba17bda9b3f32df
+    - shelf: StandsUpToSleepFlora
+      config: StandsUpToSleep Flora Space
+      id: 2480cafdda14529e2fca87ef1eabd27d
+    - shelf: StandsUpToSleepFlora
+      config: StandsUpToSleep Flora Time
+      id: 473ce90a9bee4e4e70f665119919cbdf
+  - Name: CarriesTheLarderHome
+    configs:
+    - shelf: CarriesTheLarderHomeFlora
+      config: CarriesTheLarderHome Flora Charge
+      id: 96f5ba543f63a8e61c3eef7d17f4694b
+    - shelf: CarriesTheLarderHomeFlora
+      config: CarriesTheLarderHome Flora Mass
+      id: bf7097ca06119c95856b8ec6749b6914
+    - shelf: CarriesTheLarderHomeFlora
+      config: CarriesTheLarderHome Flora Space
+      id: 60541343981b66e642a2a1c2b494f2a9
+    - shelf: CarriesTheLarderHomeFlora
+      config: CarriesTheLarderHome Flora Time
+      id: 6a1ff982d16e84ec7a52eb9546b98876
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -35100,6 +35184,18 @@ MonoBehaviour:
     Description: "It comes home at dawn, knocks at the wrong end, and backs in tail first. Each element is its own plant."
   - Species: TakesItInTheAir
     Description: "Its feathers are not waterproof, so it lets somebody else do the getting wet. Each element is its own plant."
+  - Species: UnderTheUmbrella
+    Description: "Nothing that wants to eat them wants to come in and get them. Each element is its own plant."
+  - Species: NotAMinnow
+    Description: "It has no eyes, so it has never seen a fish, or how good the likeness is. Each element is its own plant."
+  - Species: HoldsTheRoofDown
+    Description: "It feels for footsteps on the far side of the ceiling. Each element is its own plant."
+  - Species: NobodyGetsThrough
+    Description: "The way to the smallest one is past all the biggest ones. Each element is its own plant."
+  - Species: StandsUpToSleep
+    Description: "Ten minutes, all together, like somebody's lost standing stones. Then breakfast. Each element is its own plant."
+  - Species: CarriesTheLarderHome
+    Description: "The spider is not dead. That is the point. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
