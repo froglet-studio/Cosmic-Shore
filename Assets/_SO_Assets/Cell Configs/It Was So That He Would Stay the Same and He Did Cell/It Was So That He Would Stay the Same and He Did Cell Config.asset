@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was So That He Would Stay the Same and He Did Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was So That He Would Stay the Same and He Did
+  Description: There was a man, and he was a postman, sort of, and he walked. And he walked to London with somebody's letters, and he walked back. And he was a bit too heavy. And he read that you ought to have a steady weight. And he found a stone in the road, and it was a nice one, and it was twenty three pounds, and that was how much he had to lose. And he put it on his head. And he thought, now when I am thinner I will still weigh the same, and it will not be a shock. And he walked home with it. And he put it down to have his tea, and he picked it up again. And people said, why have you got a stone on your head. And he said, it is the difference. And he lived in a cottage that he had built, and it was all stones that he had carried home on his head, one at a time, and he had got used to it. And when the last one was in he did not feel right. So he kept one on. And he had a hat with a flat top. And somebody asked him about it when he was very old, and he was a hundred and four. And he said, it was so that I would not miss it. And they had a photograph, no, it was a drawing, because there were not any. And he is walking along, and he has got a stick, and he has got a bag, and the stone is up there. And he does not look as if he has noticed. And it is quite a big one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 345e3b8ee3fb3f101d621060c19f2edd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7c3ade754b4981fdfdb8cfcdcad135cc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b657610e32b1db87068a757b2f1cd7eb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 8500
+    FrenzyExit: 7900
+    RestlessEnterVolume: 27667200
+    RestlessExitVolume: 27664000
+    FrenzyEnterVolume: 27713600
+    FrenzyExitVolume: 27704000
