@@ -1,0 +1,760 @@
+{
+  "schema": "cosmicshore.nettestlog.v1",
+  "engine": "unity",
+  "peer": "main",
+  "isVirtualPlayer": false,
+  "why": "joined another player's party",
+  "user": "Bidipta",
+  "unityVersion": "6000.3.17f1",
+  "branch": "bleeding-edge",
+  "commit": "7ebae61754b",
+  "playStartedUtc": "2026-12-28T20:30:22.9947524Z",
+  "playEndedUtc": "2026-12-28T21:46:49.2462087Z",
+  "record": {
+    "schema": "cosmicshore.netsession.v1",
+    "startedUtc": "2026-12-28T20:30:26.8304822Z",
+    "durationSeconds": 4581.8623046875,
+    "buildGuid": "00000000000000000000000000000000",
+    "platform": "WindowsEditor",
+    "isOfflineSession": false,
+    "role": "host",
+    "counters": {
+        "requests": 386,
+        "lobbyReads": 730,
+        "retries": 0,
+        "coalesced": 0,
+        "budgetExhausted": 0,
+        "rateLimited": 0,
+        "transient": 0,
+        "benign": 0,
+        "conflict": 0,
+        "full": 0,
+        "gone": 0,
+        "fatal": 0,
+        "presenceForceReset": 0,
+        "offlineFallback": 0,
+        "partyRosterPush": 1,
+        "presencePush": 32,
+        "lobbyReadsPerSecond": 0.15932385623455048
+    },
+    "verdict": {
+        "offlineFallbacksWhileOnline": 0,
+        "forceResets": 0,
+        "budgetExhaustions": 0,
+        "rateLimited": 0
+    },
+    "lifecycle": [
+        {
+            "t": 0.000006200003554113209,
+            "e": "testPurpose",
+            "detail": "performance"
+        },
+        {
+            "t": 24.71209144592285,
+            "e": "partyAdd",
+            "detail": "beautiful B (you)"
+        },
+        {
+            "t": 24.712234497070314,
+            "e": "party",
+            "detail": "Disconnected->InPresenceLobby"
+        },
+        {
+            "t": 24.712278366088868,
+            "e": "party",
+            "detail": "InPresenceLobby->HostingParty"
+        },
+        {
+            "t": 29.89841651916504,
+            "e": "clientApproved",
+            "detail": "0"
+        },
+        {
+            "t": 29.967056274414064,
+            "e": "netConfig",
+            "detail": "hash=22b01d1e0c406b4c prefabs=30 234294682:Rhino 297461143:Angler 336337177:BrittleStar 504450242:Termite 515096987:Grizzly 532772460:Honeyguide 758961507:StatsManager 873610668:Urchin 1012147755:Stoat 1066882345:NetworkVesselSpawner 1124080984:Sparrow 1234547654:AstroLeagueBall 1554866019:Serpent 1887398589:Thresher 1945657574:TigerMoth 2256742461:Squirrel 2437889963:Orca 2640575084:Jacks 2854954169:Falcon 3347286452:Goby 3392890734:Manta 3401243537:Shrike 3404334551:Dolphin 3630817127:Swordfish 3827091966:Scarab 3939330856:Player 3950253892:JewelWasp 4022926403:Starling 4044113297:Wrasse 4221370039:Meerkat"
+        },
+        {
+            "t": 31.26144027709961,
+            "e": "partyCleared",
+            "detail": ""
+        },
+        {
+            "t": 31.261608123779298,
+            "e": "partyAdd",
+            "detail": "beautiful B (you)"
+        },
+        {
+            "t": 31.261659622192384,
+            "e": "party",
+            "detail": "HostingParty->InParty"
+        },
+        {
+            "t": 112.81928253173828,
+            "e": "onlineAdd",
+            "detail": "Kyoki 1/4"
+        },
+        {
+            "t": 146.88645935058595,
+            "e": "party",
+            "detail": "InParty->JoiningParty"
+        },
+        {
+            "t": 150.084228515625,
+            "e": "netConfig",
+            "detail": "hash=22b01d1e0c406b4c prefabs=30 234294682:Rhino 297461143:Angler 336337177:BrittleStar 504450242:Termite 515096987:Grizzly 532772460:Honeyguide 758961507:StatsManager 873610668:Urchin 1012147755:Stoat 1066882345:NetworkVesselSpawner 1124080984:Sparrow 1234547654:AstroLeagueBall 1554866019:Serpent 1887398589:Thresher 1945657574:TigerMoth 2256742461:Squirrel 2437889963:Orca 2640575084:Jacks 2854954169:Falcon 3347286452:Goby 3392890734:Manta 3401243537:Shrike 3404334551:Dolphin 3630817127:Swordfish 3827091966:Scarab 3939330856:Player 3950253892:JewelWasp 4022926403:Starling 4044113297:Wrasse 4221370039:Meerkat"
+        },
+        {
+            "t": 153.5058135986328,
+            "e": "partyCleared",
+            "detail": ""
+        },
+        {
+            "t": 153.50595092773438,
+            "e": "partyAdd",
+            "detail": "beautiful B (you)"
+        },
+        {
+            "t": 153.50599670410157,
+            "e": "partyAdd",
+            "detail": "Kyoki"
+        },
+        {
+            "t": 153.50904846191407,
+            "e": "party",
+            "detail": "JoiningParty->InParty"
+        },
+        {
+            "t": 161.5832061767578,
+            "e": "onlineRow",
+            "detail": "Kyoki 2/4 ours"
+        },
+        {
+            "t": 200.69154357910157,
+            "e": "onlineAdd",
+            "detail": "Zendria_Guest1 1/4"
+        },
+        {
+            "t": 230.70870971679688,
+            "e": "partyAdd",
+            "detail": "Zendria_Guest1"
+        },
+        {
+            "t": 232.53836059570313,
+            "e": "onlineRow",
+            "detail": "Kyoki 3/4 ours"
+        },
+        {
+            "t": 244.96807861328126,
+            "e": "onlineRow",
+            "detail": "Zendria_Guest1 3/4 ours"
+        },
+        {
+            "t": 276.2030029296875,
+            "e": "stall",
+            "detail": "3.1s in Menu_Main, ending in MinigameSkimRace"
+        },
+        {
+            "t": 276.2030334472656,
+            "e": "stallContext",
+            "detail": "focused yes; Unity reserved 7282 MB, managed 1706 MB, of 15711 MB RAM; async prism clones waiting 0"
+        },
+        {
+            "t": 276.7406921386719,
+            "e": "stallFrame",
+            "detail": "PlayerLoop 3142 ms; EarlyUpdate.UpdatePreloading 3047 ms; Loading.UpdatePreloading 3047 ms; Application.Integrate Assets in Background 3047 ms; Application.LoadLevelAsync Integrate 2174 ms; GC.Collect 1373 ms; Destroy 680 ms; UnloadScene 668 ms"
+        },
+        {
+            "t": 276.7574462890625,
+            "e": "onlineRow",
+            "detail": "Kyoki 3/4 ours in match"
+        },
+        {
+            "t": 276.7574462890625,
+            "e": "onlineRow",
+            "detail": "Zendria_Guest1 3/4 ours in match"
+        },
+        {
+            "t": 391.6202087402344,
+            "e": "sceneExitDrain",
+            "detail": "2875 destroyed, 1548 parked in 0.8s"
+        },
+        {
+            "t": 404.9012756347656,
+            "e": "stall",
+            "detail": "3.0s in MinigameSkimRace, ending in Menu_Main"
+        },
+        {
+            "t": 404.9012756347656,
+            "e": "stallContext",
+            "detail": "focused yes; Unity reserved 7886 MB, managed 1715 MB, of 15711 MB RAM; async prism clones waiting 0"
+        },
+        {
+            "t": 406.7322998046875,
+            "e": "stallFrame",
+            "detail": "PlayerLoop 4317 ms; EarlyUpdate.UpdatePreloading 2260 ms; Loading.UpdatePreloading 2260 ms; Application.Integrate Assets in Background 2260 ms; Application.LoadLevelAsync Integrate 1907 ms; GC.Collect 822 ms; EarlyUpdate.ScriptRunDelayedStartupFrame 725 ms; Loading.AwakeFromLoad 577 ms"
+        },
+        {
+            "t": 407.4632263183594,
+            "e": "onlineRow",
+            "detail": "Kyoki 3/4 ours"
+        },
+        {
+            "t": 411.2612609863281,
+            "e": "onlineRow",
+            "detail": "Zendria_Guest1 3/4 ours"
+        },
+        {
+            "t": 456.87591552734377,
+            "e": "onlineRow",
+            "detail": "Kyoki 3/4 ours in match"
+        },
+        {
+            "t": 456.8759460449219,
+            "e": "onlineRow",
+            "detail": "Zendria_Guest1 3/4 ours in match"
+        },
+        {
+            "t": 683.5049438476563,
+            "e": "sceneExitDrain",
+            "detail": "302 destroyed, 2822 parked in 0.2s"
+        },
+        {
+            "t": 693.3616333007813,
+            "e": "stall",
+            "detail": "3.2s in MinigameSkimRace, ending in Menu_Main"
+        },
+        {
+            "t": 693.3616943359375,
+            "e": "stallContext",
+            "detail": "focused yes; Unity reserved 7886 MB, managed 1687 MB, of 15711 MB RAM; async prism clones waiting 0"
+        },
+        {
+            "t": 694.1734619140625,
+            "e": "stallFrame",
+            "detail": "PlayerLoop 3541 ms; EarlyUpdate.UpdatePreloading 2315 ms; Loading.UpdatePreloading 2315 ms; Application.Integrate Assets in Background 2315 ms; Application.LoadLevelAsync Integrate 2140 ms; GC.Collect 889 ms; EarlyUpdate.ScriptRunDelayedStartupFrame 783 ms; Loading.AwakeFromLoad 572 ms"
+        },
+        {
+            "t": 694.774658203125,
+            "e": "onlineRow",
+            "detail": "Kyoki 3/4 ours"
+        },
+        {
+            "t": 694.7747802734375,
+            "e": "onlineRow",
+            "detail": "Zendria_Guest1 3/4 ours"
+        },
+        {
+            "t": 915.513427734375,
+            "e": "onlineRow",
+            "detail": "Kyoki 3/4 ours in match"
+        },
+        {
+            "t": 915.513427734375,
+            "e": "onlineRow",
+            "detail": "Zendria_Guest1 3/4 ours in match"
+        },
+        {
+            "t": 1242.7515869140625,
+            "e": "stall",
+            "detail": "4.3s in MinigameSkimRace"
+        },
+        {
+            "t": 1242.751708984375,
+            "e": "stallContext",
+            "detail": "focused yes; Unity reserved 7959 MB, managed 1867 MB, of 15711 MB RAM; async prism clones waiting 0"
+        },
+        {
+            "t": 1243.61572265625,
+            "e": "stallFrame",
+            "detail": "PlayerLoop 4417 ms; EarlyUpdate.UpdatePreloading 3459 ms; Loading.UpdatePreloading 3459 ms; Application.Integrate Assets in Background 3459 ms; Application.LoadLevelAsync Integrate 3227 ms; GC.Collect 1671 ms; Destroy 388 ms; UnloadScene 381 ms"
+        },
+        {
+            "t": 1409.15576171875,
+            "e": "sceneExitDrain",
+            "detail": "344 destroyed, 2822 parked in 0.2s"
+        },
+        {
+            "t": 1419.5296630859375,
+            "e": "advertiseSolo",
+            "detail": "bounce"
+        },
+        {
+            "t": 1419.5380859375,
+            "e": "bounce",
+            "detail": "Host disconnected"
+        },
+        {
+            "t": 1424.706787109375,
+            "e": "party",
+            "detail": "InParty->HostingParty"
+        },
+        {
+            "t": 1430.488037109375,
+            "e": "clientApproved",
+            "detail": "0"
+        },
+        {
+            "t": 1430.558837890625,
+            "e": "netConfig",
+            "detail": "hash=22b01d1e0c406b4c prefabs=30 234294682:Rhino 297461143:Angler 336337177:BrittleStar 504450242:Termite 515096987:Grizzly 532772460:Honeyguide 758961507:StatsManager 873610668:Urchin 1012147755:Stoat 1066882345:NetworkVesselSpawner 1124080984:Sparrow 1234547654:AstroLeagueBall 1554866019:Serpent 1887398589:Thresher 1945657574:TigerMoth 2256742461:Squirrel 2437889963:Orca 2640575084:Jacks 2854954169:Falcon 3347286452:Goby 3392890734:Manta 3401243537:Shrike 3404334551:Dolphin 3630817127:Swordfish 3827091966:Scarab 3939330856:Player 3950253892:JewelWasp 4022926403:Starling 4044113297:Wrasse 4221370039:Meerkat"
+        },
+        {
+            "t": 1431.892578125,
+            "e": "partyCleared",
+            "detail": ""
+        },
+        {
+            "t": 1431.8934326171875,
+            "e": "partyAdd",
+            "detail": "beautiful B (you)"
+        },
+        {
+            "t": 1431.8934326171875,
+            "e": "party",
+            "detail": "HostingParty->InParty"
+        },
+        {
+            "t": 1437.2239990234375,
+            "e": "onlineRow",
+            "detail": "Kyoki 1/4"
+        },
+        {
+            "t": 1437.226806640625,
+            "e": "onlineRow",
+            "detail": "Zendria_Guest1 1/4"
+        },
+        {
+            "t": 1456.3060302734375,
+            "e": "party",
+            "detail": "InParty->Inviting"
+        },
+        {
+            "t": 1479.321533203125,
+            "e": "onlineRow",
+            "detail": "Zendria_Guest1 1/4 no join"
+        },
+        {
+            "t": 1479.37353515625,
+            "e": "onlineRow",
+            "detail": "Kyoki 2/4"
+        },
+        {
+            "t": 1487.22021484375,
+            "e": "party",
+            "detail": "Inviting->JoiningParty"
+        },
+        {
+            "t": 1490.5257568359375,
+            "e": "netConfig",
+            "detail": "hash=22b01d1e0c406b4c prefabs=30 234294682:Rhino 297461143:Angler 336337177:BrittleStar 504450242:Termite 515096987:Grizzly 532772460:Honeyguide 758961507:StatsManager 873610668:Urchin 1012147755:Stoat 1066882345:NetworkVesselSpawner 1124080984:Sparrow 1234547654:AstroLeagueBall 1554866019:Serpent 1887398589:Thresher 1945657574:TigerMoth 2256742461:Squirrel 2437889963:Orca 2640575084:Jacks 2854954169:Falcon 3347286452:Goby 3392890734:Manta 3401243537:Shrike 3404334551:Dolphin 3630817127:Swordfish 3827091966:Scarab 3939330856:Player 3950253892:JewelWasp 4022926403:Starling 4044113297:Wrasse 4221370039:Meerkat"
+        },
+        {
+            "t": 1493.9189453125,
+            "e": "partyCleared",
+            "detail": ""
+        },
+        {
+            "t": 1493.9190673828125,
+            "e": "partyAdd",
+            "detail": "beautiful B (you)"
+        },
+        {
+            "t": 1493.9190673828125,
+            "e": "partyAdd",
+            "detail": "Kyoki"
+        },
+        {
+            "t": 1493.922119140625,
+            "e": "partyAdd",
+            "detail": "Zendria_Guest1"
+        },
+        {
+            "t": 1493.922607421875,
+            "e": "party",
+            "detail": "JoiningParty->InParty"
+        },
+        {
+            "t": 1501.9390869140625,
+            "e": "onlineRow",
+            "detail": "Kyoki 3/4 ours"
+        },
+        {
+            "t": 1501.939208984375,
+            "e": "onlineRow",
+            "detail": "Zendria_Guest1 3/4 ours"
+        },
+        {
+            "t": 1918.8228759765625,
+            "e": "onlineRow",
+            "detail": "Zendria_Guest1 1/4 no join"
+        },
+        {
+            "t": 1920.316650390625,
+            "e": "partyRemove",
+            "detail": "Zendria_Guest1"
+        },
+        {
+            "t": 1922.6033935546875,
+            "e": "partyRemove",
+            "detail": "Kyoki"
+        },
+        {
+            "t": 1925.4151611328125,
+            "e": "advertiseSolo",
+            "detail": "leave"
+        },
+        {
+            "t": 1931.4080810546875,
+            "e": "party",
+            "detail": "InParty->HostingParty"
+        },
+        {
+            "t": 1938.7667236328125,
+            "e": "clientApproved",
+            "detail": "0"
+        },
+        {
+            "t": 1938.8385009765625,
+            "e": "netConfig",
+            "detail": "hash=22b01d1e0c406b4c prefabs=30 234294682:Rhino 297461143:Angler 336337177:BrittleStar 504450242:Termite 515096987:Grizzly 532772460:Honeyguide 758961507:StatsManager 873610668:Urchin 1012147755:Stoat 1066882345:NetworkVesselSpawner 1124080984:Sparrow 1234547654:AstroLeagueBall 1554866019:Serpent 1887398589:Thresher 1945657574:TigerMoth 2256742461:Squirrel 2437889963:Orca 2640575084:Jacks 2854954169:Falcon 3347286452:Goby 3392890734:Manta 3401243537:Shrike 3404334551:Dolphin 3630817127:Swordfish 3827091966:Scarab 3939330856:Player 3950253892:JewelWasp 4022926403:Starling 4044113297:Wrasse 4221370039:Meerkat"
+        },
+        {
+            "t": 1940.129150390625,
+            "e": "partyCleared",
+            "detail": ""
+        },
+        {
+            "t": 1940.12939453125,
+            "e": "partyAdd",
+            "detail": "beautiful B (you)"
+        },
+        {
+            "t": 1940.1295166015625,
+            "e": "party",
+            "detail": "HostingParty->InParty"
+        },
+        {
+            "t": 1944.6917724609375,
+            "e": "onlineRow",
+            "detail": "Kyoki 1/4"
+        },
+        {
+            "t": 1944.6943359375,
+            "e": "onlineRow",
+            "detail": "Zendria_Guest1 1/4"
+        },
+        {
+            "t": 2789.3134765625,
+            "e": "onlineRemove",
+            "detail": "Kyoki"
+        },
+        {
+            "t": 3071.72705078125,
+            "e": "onlineAdd",
+            "detail": "Kyoki 1/4"
+        },
+        {
+            "t": 3095.41552734375,
+            "e": "onlineRow",
+            "detail": "Kyoki 1/4 in match"
+        },
+        {
+            "t": 3119.04833984375,
+            "e": "onlineRow",
+            "detail": "Kyoki 1/4"
+        },
+        {
+            "t": 3124.59375,
+            "e": "onlineRow",
+            "detail": "Kyoki 1/4 in match"
+        },
+        {
+            "t": 3218.588134765625,
+            "e": "onlineRow",
+            "detail": "Kyoki 1/4"
+        },
+        {
+            "t": 4126.029296875,
+            "e": "onlineRow",
+            "detail": "Kyoki 1/4 in match"
+        },
+        {
+            "t": 4224.91845703125,
+            "e": "onlineRow",
+            "detail": "Kyoki 1/4"
+        }
+    ],
+    "lifecycleDropped": 0
+},
+  "console": {
+    "errors": 1,
+    "warnings": 151,
+    "dropped": 0,
+    "lines": [
+      {"t": 0.096, "type": "log", "msg": "[Adaptive Performance] Only default scaler profile available. Reset all scalers to default profile."},
+      {"t": 0.336, "type": "warning", "msg": "Entities.Graphics should be used with URP Forward+. Change Rendering Path on URP_Asset_Renderer for best compatibility.", "at": "Unity.Debug:LogWarning (object) (at ./Library/PackageCache/com.unity.entities@f6e02210e263/Unity.Entities/Stubs/Unity/Debug.cs:13)"},
+      {"t": 0.356, "type": "warning", "msg": "[DeveloperUnlockGate] ALL ENTITLEMENTS OPEN - every vessel, game mode, intensity and the Vessel Hangar are unlocked, and the quest graph is stood down. This is the shipped default until the FTUE is designed. Turn it off in the Froglet Toolbox (Quest Debug or Vessel Unlock tab) to test real progression or the FTUE itself.", "at": "CosmicShore.Core.DeveloperUnlockGate:AnnounceOnce () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/System/Progression/DeveloperUnlockGate.cs:152)"},
+      {"t": 0.372, "type": "log", "msg": "Root Bindings Installed from 'ContainerScope'"},
+      {"t": 0.373, "type": "log", "msg": "Root Bindings Installed from 'AppManager'"},
+      {"t": 0.373, "type": "log", "msg": "Scene (Bootstrap) Bindings Installed"},
+      {"t": 3.133, "type": "log", "msg": "Overriding environment to 'development' through InitializationOptions"},
+      {"t": 3.225, "type": "warning", "msg": "[Vivox] Not set up on this machine: Edit > Project Settings > Services > Vivox holds no server, so faction messages in the Port stay offline. Nothing else uses Vivox. To switch it on: Tools/UGS/README.md, \"Switching on faction messages (Vivox)\".", "at": "Unity.Services.Vivox.VivoxLogger:LogException (System.Exception) (at ./Library/PackageCache/com.unity.services.vivox@c9029deeec82/Runtime/SDK/Utils/VivoxLogger.cs:16)"},
+      {"t": 3.448, "type": "warning", "msg": "[DailyChallengeSystem] Arcade or TrainingGames not ready - daily challenge unavailable.", "at": "CosmicShore.Core.DailyChallengeSystem:TryFetchDailyChallenge (CosmicShore.Data.DailyChallenge&) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/System/DailyChallengeSystem.cs:147)"},
+      {"t": 3.449, "type": "log", "msg": "<color=red><b>Gamepad Detected:</b> 'Xbox Controller' ()\n<b>Controller Type:</b> Other\n<b>[Details]</b>\nName: XInputControllerWindows\nProduct: \nManufacturer: \nInterface: XInput\nUsages: \n<b>Supported Controls:</b>\n   - dpad: /XInputControllerWindows/dpad [Dpad]\n   - start: /XInputControllerWindows/start [Button]\n   - select: /XInputControllerWindows/select [Button]\n   - leftStickPress: /XInputControllerWindows/leftStickPress [Button]\n   - rightStickPress: /XInputControllerWindows/rightStickPress [Button]\n   - leftShoulder: /XInputControllerWindows/leftShoulder [Button]\n   - rightShoulder: /XInputControllerWindows/rightShoulder [Button]\n   - buttonSouth: /XInputControllerWindows/buttonSouth [Button]\n   - buttonEast: /XInputControllerWindows/buttonEast [Button]\n   - buttonWest: /XInputControllerWindows/buttonWest [Button]\n   - buttonNorth: /XInputControllerWindows/buttonNorth [Button]\n   - leftTrigger: /XInputControllerWindows/leftTrigger [Button]\n   - rightTrigger: /XInputControllerWindo..."},
+      {"t": 4.405, "type": "log", "msg": "Container Bootstrap (425327682) disposed"},
+      {"t": 4.411, "type": "log", "msg": "Scene (Authentication) Bindings Installed"},
+      {"t": 5.716, "type": "log", "msg": "[UGSDataService] Vessel unlocks normalized to the starter set (Squirrel only)."},
+      {"t": 24.086, "type": "log", "msg": "Container Authentication (-1804375959) disposed"},
+      {"t": 24.574, "type": "warning", "msg": "[OfflineUIGate] 'Mission_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 24.575, "type": "warning", "msg": "[OfflineUIGate] 'ToyboxScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 24.576, "type": "warning", "msg": "[OfflineUIGate] 'MissionScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 24.576, "type": "warning", "msg": "[OfflineUIGate] 'Arena_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 24.577, "type": "warning", "msg": "[OfflineUIGate] 'Toybox_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 24.578, "type": "warning", "msg": "[OfflineUIGate] 'ArenaScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 24.58, "type": "warning", "msg": "[OfflineUIGate] 'Arcade_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 24.581, "type": "warning", "msg": "[OfflineUIGate] 'ArcadeScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 24.582, "type": "log", "msg": "Scene (Menu_Main) Bindings Installed"},
+      {"t": 26.334, "type": "log", "msg": "[GameModeProgressionService] ProgressionBackendGate closed — cloud record ignored; progression is session-local and starts fresh each launch."},
+      {"t": 32.045, "type": "log", "msg": "QosJob: executing job with 10000ms timeout"},
+      {"t": 32.046, "type": "log", "msg": "QosJob: send to 34.146.99.138:7778 took 0ms"},
+      {"t": 32.049, "type": "log", "msg": "QosJob: send to 8.231.126.202:7778 took 4ms"},
+      {"t": 32.05, "type": "log", "msg": "QosJob: send to 34.142.230.217:7778 took 0ms"},
+      {"t": 32.052, "type": "log", "msg": "QosJob: send to 34.116.71.234:7778 took 2ms"},
+      {"t": 32.052, "type": "log", "msg": "QosJob: send to 34.116.187.244:7778 took 0ms"},
+      {"t": 32.054, "type": "log", "msg": "QosJob: send to 34.88.56.54:7778 took 2ms"},
+      {"t": 32.054, "type": "log", "msg": "QosJob: send to 34.90.19.193:7778 took 0ms"},
+      {"t": 32.056, "type": "log", "msg": "QosJob: send to 35.199.98.209:7778 took 3ms"},
+      {"t": 32.057, "type": "log", "msg": "QosJob: send to 35.194.37.245:7778 took 0ms"},
+      {"t": 32.059, "type": "log", "msg": "QosJob: send to 34.74.55.21:7778 took 3ms"},
+      {"t": 32.059, "type": "log", "msg": "QosJob: send to 34.169.230.114:7778 took 0ms"},
+      {"t": 32.531, "type": "log", "msg": "QosJob: received 55 responses of 55/55 in 471ms waiting avg 9ms per response"},
+      {"t": 32.532, "type": "log", "msg": "QosJob: took 487ms to process 11 servers"},
+      {"t": 33.935, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Squirrel_Charge_HullFusionBake' is STALE (the hull has 13239 vertices, the bake 13238). Solving Squirrel/Charge at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1490)"},
+      {"t": 33.949, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Squirrel_Mass_HullFusionBake' is STALE (the hull has 13239 vertices, the bake 13238). Solving Squirrel/Mass at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1490)"},
+      {"t": 33.954, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Squirrel_Space_HullFusionBake' is STALE (the hull has 13239 vertices, the bake 13238). Solving Squirrel/Space at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1490)"},
+      {"t": 33.957, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Squirrel_Time_HullFusionBake' is STALE (the hull has 13239 vertices, the bake 13238). Solving Squirrel/Time at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1490)"},
+      {"t": 88.434, "type": "log", "msg": "[DiagnosticsHUD] capture S2-1min 15 → capture 'S2-1min': burst, diag 15s, prof 180 frames, renderers, cells → one file. Hands off the editor until it says saved."},
+      {"t": 103.865, "type": "log", "msg": "[DiagnosticsHUD] Diagnostic saved: C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\diag_Menu_Main_S2-1min_20261229_020206.json"},
+      {"t": 108.84, "type": "log", "msg": "[DiagnosticsHUD] prof: 180 frames - main thread 18.4 ms avg (p99 27.9, max 31.9), PlayerLoop 14.1 (max 21.7) - top self: BehaviourUpdate 1.35, Profiler.FlushMemoryCounters 1.16, UnityEngine.UIModule.dll!UnityEngine::Canvas.SendWillRenderCanvases() [Invoke] 0.81 - top alloc: UnityEngine.IMGUIModule.dll!UnityEngine::GUIUtility.BeginGUI() [Invoke] 1.4 KB/f - saved C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\prof_Menu_Main_S2-1min_20261229_020211.json"},
+      {"t": 108.918, "type": "log", "msg": "[DiagnosticsHUD] cells: 1 | flora objects 19, fauna objects 14 | cell 0 'Garland Cell Config' Calm spawner=RandomLifeSpawner flora 19 fauna 14 planting on\n  saved C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\cells_Menu_Main_20261229_020211.json"},
+      {"t": 109.006, "type": "log", "msg": "[DiagnosticsHUD] capture saved: C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\capture_Menu_Main_S2-1min_20261229_020211.json — type 'capture copy' and paste it"},
+      {"t": 150.727, "type": "warning", "msg": "[Multiplayer]: NetworkManagerSession.StopAsync: Called after dispose.", "at": "Unity.Services.Multiplayer.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object) (at ./Library/PackageCache/com.unity.services.multiplayer@3bd2e24872f4/Runtime/Multiplayer/Utils/Logger.cs:19)"},
+      {"t": 156.667, "type": "log", "msg": "[LoadInsights] ● Recording load — Cell swap -> Garland"},
+      {"t": 160.327, "type": "log", "msg": "[LoadInsights] ■ Load report ready — 3.65s · Cell swap: the new world is laid and grown, the veil lifts → C:/Users/Bidipta/AppData/LocalLow/Froglet Games/Cosmic Shore\\Benchmarks/LoadInsights\\load_Menu_Main_20261228_203303_ddcfb4162a09.json"},
+      {"t": 267.636, "type": "log", "msg": "[DiagnosticsHUD] capture S2-4min 15 → capture 'S2-4min': burst, diag 15s, prof 180 frames, renderers, cells → one file. Hands off the editor until it says saved."},
+      {"t": 268.589, "type": "log", "msg": "[LoadInsights] ● Recording load — Game launch — Random → MinigameSkimRace"},
+      {"t": 277.64, "type": "log", "msg": "Container Menu_Main (1254046599) disposed"},
+      {"t": 277.757, "type": "log", "msg": "Scene (MinigameSkimRace) Bindings Installed"},
+      {"t": 279.241, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2220)"},
+      {"t": 282.378, "type": "log", "msg": "[LoadInsights] ■ Load report ready — 13.79s · Loaded — arena complete (laid + grown), connecting screen done → C:/Users/Bidipta/AppData/LocalLow/Froglet Games/Cosmic Shore\\Benchmarks/LoadInsights\\load_MinigameSkimRace_20261228_203505_a980dd87b18f.json"},
+      {"t": 282.695, "type": "log", "msg": "[DiagnosticsHUD] Diagnostic saved: C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\diag_MinigameSkimRace_S2-4min_20261229_020505.json"},
+      {"t": 287.042, "type": "log", "msg": "[DiagnosticsHUD] prof: 180 frames - main thread 16.9 ms avg (p99 25.2, max 28.2), PlayerLoop 11.6 (max 20.5) - top self: StdRender.ApplyShader 0.89, Profiler.FlushMemoryCounters 0.73, UnityEngine.CoreModule.dll!::UpdateFunction.Invoke() [Invoke] 0.44 - top alloc: UnityEngine.CoreModule.dll!::UpdateFunction.Invoke() [Invoke] 7.0 KB/f - saved C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\prof_MinigameSkimRace_S2-4min_20261229_020510.json"},
+      {"t": 287.073, "type": "log", "msg": "[DiagnosticsHUD] cells: 1 | flora objects 10, fauna objects 9 | cell 0 'Skim Race I1 Cell Config' Calm spawner=IntensityWiseLifeSpawner flora 10 fauna 9 planting on\n  saved C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\cells_MinigameSkimRace_20261229_020510.json"},
+      {"t": 287.12, "type": "log", "msg": "[DiagnosticsHUD] capture saved: C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\capture_MinigameSkimRace_S2-4min_20261229_020510.json — type 'capture copy' and paste it"},
+      {"t": 340.301, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (1 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 340.625, "type": "warning", "msg": "[AudioSystem] No FMOD EventReference wired for GameplaySFXCategory.DriftStart. Wire it on the AudioSystem GameObject. (This warning fires once per category.)", "at": "CosmicShore.Core.AudioSystem:PlayGameplaySFXInternal (CosmicShore.Core.GameplaySFXCategory,bool,UnityEngine.Vector3) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/System/Audio/AudioSystem.cs:828)"},
+      {"t": 341.008, "type": "warning", "msg": "[AudioSystem] No FMOD EventReference wired for GameplaySFXCategory.DriftEnd. Wire it on the AudioSystem GameObject. (This warning fires once per category.)", "at": "CosmicShore.Core.AudioSystem:PlayGameplaySFXInternal (CosmicShore.Core.GameplaySFXCategory,bool,UnityEngine.Vector3) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/System/Audio/AudioSystem.cs:828)"},
+      {"t": 342.967, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (1 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 356.964, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (0 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 359.628, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (0 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 362.137, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (0 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 364.331, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (1 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 365.914, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (2 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 366.081, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (1 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 367.819, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (0 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 370.599, "type": "log", "msg": "[DiagnosticsHUD] capture SkimRace 15 → capture 'SkimRace': burst, diag 15s, prof 180 frames, renderers, cells → one file. Hands off the editor until it says saved."},
+      {"t": 372.228, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (1 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 372.321, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (0 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 375.489, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (3 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 385.67, "type": "log", "msg": "[DiagnosticsHUD] Diagnostic saved: C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\diag_MinigameSkimRace_SkimRace_20261229_020648.json"},
+      {"t": 390.039, "type": "log", "msg": "[DiagnosticsHUD] prof: 180 frames - main thread 16.8 ms avg (p99 25.7, max 26.9), PlayerLoop 11.1 (max 17.9) - top self: Profiler.FlushMemoryCounters 0.76, BehaviourUpdate 0.49, WaitForJobGroupID 0.47 - top alloc: Prism.Create.SpatialBind 2.7 KB/f - saved C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\prof_MinigameSkimRace_SkimRace_20261229_020653.json"},
+      {"t": 390.109, "type": "log", "msg": "[DiagnosticsHUD] cells: 1 | flora objects 10, fauna objects 56 | cell 0 'Skim Race I1 Cell Config' Restless spawner=IntensityWiseLifeSpawner flora 10 fauna 56 planting on\n  saved C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\cells_MinigameSkimRace_20261229_020653.json"},
+      {"t": 390.181, "type": "log", "msg": "[DiagnosticsHUD] capture saved: C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\capture_MinigameSkimRace_SkimRace_20261229_020653.json — type 'capture copy' and paste it"},
+      {"t": 400.415, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1143)"},
+      {"t": 404.602, "type": "log", "msg": "[LoadInsights] ● Recording load — Return to menu (client) — MinigameSkimRace → Menu_Main"},
+      {"t": 405.845, "type": "log", "msg": "Container MinigameSkimRace (-596488549) disposed"},
+      {"t": 406.319, "type": "warning", "msg": "[OfflineUIGate] 'Mission_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 406.32, "type": "warning", "msg": "[OfflineUIGate] 'ToyboxScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 406.321, "type": "warning", "msg": "[OfflineUIGate] 'MissionScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 406.322, "type": "warning", "msg": "[OfflineUIGate] 'Arena_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 406.322, "type": "warning", "msg": "[OfflineUIGate] 'Toybox_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 406.323, "type": "warning", "msg": "[OfflineUIGate] 'ArenaScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 406.325, "type": "warning", "msg": "[OfflineUIGate] 'Arcade_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 406.326, "type": "warning", "msg": "[OfflineUIGate] 'ArcadeScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 406.327, "type": "log", "msg": "Scene (Menu_Main) Bindings Installed"},
+      {"t": 407.767, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2220)"},
+      {"t": 407.921, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Sparrow_Charge_HullFusionBake' is STALE (it was solved for hull 'a_Sparrow_Mesh(MedPoly+Shapekeys)', the vessel draws 'mesh'). Solving Wrasse/Charge at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1490)"},
+      {"t": 407.93, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Sparrow_Mass_HullFusionBake' is STALE (it was solved for hull 'a_Sparrow_Mesh(MedPoly+Shapekeys)', the vessel draws 'mesh'). Solving Wrasse/Mass at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1490)"},
+      {"t": 407.934, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Sparrow_Space_HullFusionBake' is STALE (it was solved for hull 'a_Sparrow_Mesh(MedPoly+Shapekeys)', the vessel draws 'mesh'). Solving Wrasse/Space at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1490)"},
+      {"t": 407.936, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Sparrow_Time_HullFusionBake' is STALE (it was solved for hull 'a_Sparrow_Mesh(MedPoly+Shapekeys)', the vessel draws 'mesh'). Solving Wrasse/Time at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1490)"},
+      {"t": 413.011, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (1 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 414.248, "type": "log", "msg": "[LoadInsights] ■ Load report ready — 9.64s · Menu shown - the splash faded → C:/Users/Bidipta/AppData/LocalLow/Froglet Games/Cosmic Shore\\Benchmarks/LoadInsights\\load_Menu_Main_20261228_203717_994b52ee526e.json"},
+      {"t": 453.49, "type": "log", "msg": "[LoadInsights] ● Recording load — Game launch — SkimRace → MinigameSkimRace"},
+      {"t": 456.661, "type": "log", "msg": "Container Menu_Main (-1679279902) disposed"},
+      {"t": 456.723, "type": "log", "msg": "Scene (MinigameSkimRace) Bindings Installed"},
+      {"t": 457.507, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2220)"},
+      {"t": 460.865, "type": "log", "msg": "[LoadInsights] ■ Load report ready — 7.37s · Loaded — arena complete (laid + grown), connecting screen done → C:/Users/Bidipta/AppData/LocalLow/Froglet Games/Cosmic Shore\\Benchmarks/LoadInsights\\load_MinigameSkimRace_20261228_203803_0e4eb4834f0d.json"},
+      {"t": 499.337, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (1 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 514.542, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (2 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 563.644, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (1 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 688.804, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1143)"},
+      {"t": 692.961, "type": "log", "msg": "[LoadInsights] ● Recording load — Return to menu (client) — MinigameSkimRace → Menu_Main"},
+      {"t": 694.253, "type": "log", "msg": "Container MinigameSkimRace (1372213931) disposed"},
+      {"t": 694.775, "type": "warning", "msg": "[OfflineUIGate] 'Mission_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 694.776, "type": "warning", "msg": "[OfflineUIGate] 'ToyboxScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 694.776, "type": "warning", "msg": "[OfflineUIGate] 'MissionScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 694.777, "type": "warning", "msg": "[OfflineUIGate] 'Arena_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 694.778, "type": "warning", "msg": "[OfflineUIGate] 'Toybox_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 694.779, "type": "warning", "msg": "[OfflineUIGate] 'ArenaScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 694.782, "type": "warning", "msg": "[OfflineUIGate] 'Arcade_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 694.783, "type": "warning", "msg": "[OfflineUIGate] 'ArcadeScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 694.784, "type": "log", "msg": "Scene (Menu_Main) Bindings Installed"},
+      {"t": 696.309, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2220)"},
+      {"t": 701.397, "type": "log", "msg": "[LoadInsights] ■ Load report ready — 8.43s · Menu shown - the splash faded → C:/Users/Bidipta/AppData/LocalLow/Froglet Games/Cosmic Shore\\Benchmarks/LoadInsights\\load_Menu_Main_20261228_204204_141d23ac62aa.json"},
+      {"t": 706.085, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (2 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 813.551, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (1 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 841.749, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (1 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 872.699, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (1 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 890.642, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (1 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 896.682, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (1 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 901.053, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (1 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 908.797, "type": "log", "msg": "[LoadInsights] ● Recording load — Game launch — SkimRace → MinigameSkimRace"},
+      {"t": 914.855, "type": "log", "msg": "Container Menu_Main (-2052948953) disposed"},
+      {"t": 914.934, "type": "log", "msg": "Scene (MinigameSkimRace) Bindings Installed"},
+      {"t": 916.302, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2220)"},
+      {"t": 919.473, "type": "log", "msg": "[LoadInsights] ■ Load report ready — 10.67s · Loaded — arena complete (laid + grown), connecting screen done → C:/Users/Bidipta/AppData/LocalLow/Froglet Games/Cosmic Shore\\Benchmarks/LoadInsights\\load_MinigameSkimRace_20261228_204542_ac3b25ab51e4.json"},
+      {"t": 947.3, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (1 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 966.914, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (2 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 982.754, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (1 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 989.189, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (1 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 995.205, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (1 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 998.073, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (2 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1002.389, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (1 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1005.415, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (2 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1006.891, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (2 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1009.516, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (1 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1012.641, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (2 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1018.841, "type": "log", "msg": "[Screenshot] Rear Three-Quarter → C:\\Users\\Bidipta\\Documents\\GitHub\\Cosmic-Shore\\Recordings\\Rear-Three-Quarter_2026-12-29_02-17.png"},
+      {"t": 1035.674, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (1 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1048.971, "type": "log", "msg": "[GameModeProgressionService] SkimRace intensity-4 goal NOT met this game — WinMatch was 0, needs ≥ 1."},
+      {"t": 1052.611, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (1 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1236.708, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1143)"},
+      {"t": 1242.221, "type": "log", "msg": "[LoadInsights] ● Recording load — Netcode scene load (client) — MinigameSkimRace"},
+      {"t": 1243.267, "type": "log", "msg": "Container MinigameSkimRace (1679501531) disposed"},
+      {"t": 1243.416, "type": "log", "msg": "Scene (MinigameSkimRace) Bindings Installed"},
+      {"t": 1245.818, "type": "warning", "msg": "[Cell 0] Crystal spawned before Cell Initialized. Attempting lazy init.", "at": "CosmicShore.Gameplay.Cell:InitilizePostFirstCellItem () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Cell.cs:2220)"},
+      {"t": 1249.858, "type": "log", "msg": "[LoadInsights] ■ Load report ready — 7.63s · Loaded — arena complete (laid + grown), connecting screen done → C:/Users/Bidipta/AppData/LocalLow/Froglet Games/Cosmic Shore\\Benchmarks/LoadInsights\\load_MinigameSkimRace_20261228_205112_6756898b27b1.json"},
+      {"t": 1277.103, "type": "warning", "msg": "[SkimRaceAI] Intensity 4: the AI tuning file SkimRaceAIConfig_I4 (skimrace-v2-i4) was tuned on a different map (fingerprint 227b9055; this scene is efdff5b2), so the AI flies the general settings (skimrace-v4-time-arcade) instead. To retune it for this map: python3 Tools/Build/skimrace_retune.py 4", "at": "CosmicShore.Gameplay.SkimRaceAIDeployment:PolicyFor (int) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/AI/SkimRace/SkimRaceAIDeployment.cs:97)"},
+      {"t": 1277.265, "type": "log", "msg": "[SkimRaceBenchmark] race 1 I4 seed -470742611: FAIL finish=4.38s ai=Gold 0/26 domain Jade finished first"},
+      {"t": 1283.35, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (1 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1293.11, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (1 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1306.014, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (1 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1319.944, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (2 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1321.979, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (2 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1324.445, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (1 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1344.447, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (2 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1346.666, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (1 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1352.948, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (2 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1379.527, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (2 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1381.87, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (1 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1383.979, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (1 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1386.073, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (1 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1423.374, "type": "warning", "msg": "[PartyInviteController] Bouncing to solo menu: Host disconnected", "at": "CosmicShore.Gameplay.PartyInviteController/<BounceToSoloMenuAsync>d__49:MoveNext () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Party/PartyInviteController.cs:983)"},
+      {"t": 1423.453, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1143)"},
+      {"t": 1425.722, "type": "log", "msg": "Container MinigameSkimRace (1398328820) disposed"},
+      {"t": 1426.591, "type": "warning", "msg": "[OfflineUIGate] 'Mission_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 1426.592, "type": "warning", "msg": "[OfflineUIGate] 'ToyboxScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 1426.593, "type": "warning", "msg": "[OfflineUIGate] 'MissionScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 1426.594, "type": "warning", "msg": "[OfflineUIGate] 'Arena_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 1426.594, "type": "warning", "msg": "[OfflineUIGate] 'Toybox_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 1426.595, "type": "warning", "msg": "[OfflineUIGate] 'ArenaScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 1426.597, "type": "warning", "msg": "[OfflineUIGate] 'Arcade_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 1426.598, "type": "warning", "msg": "[OfflineUIGate] 'ArcadeScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 1426.599, "type": "log", "msg": "Scene (Menu_Main) Bindings Installed"},
+      {"t": 1430.748, "type": "warning", "msg": "[EnvironmentPrismPool] Async clone batch (758 prisms) not integrated after 4s — forcing WaitForCompletion. The engine's async-instantiate budget is being starved by other loading.", "at": "CosmicShore.Gameplay.EnvironmentPrismPool/<GetBatchAsync>d__9:MoveNext () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/PoolsAndBuffers/EnvironmentPrismPool.cs:149)"},
+      {"t": 1432.913, "type": "log", "msg": "QosJob: executing job with 10000ms timeout"},
+      {"t": 1432.914, "type": "log", "msg": "QosJob: send to 34.146.99.138:7778 took 0ms"},
+      {"t": 1432.915, "type": "log", "msg": "QosJob: send to 8.231.126.202:7778 took 1ms"},
+      {"t": 1432.916, "type": "log", "msg": "QosJob: send to 34.142.230.217:7778 took 0ms"},
+      {"t": 1432.917, "type": "log", "msg": "QosJob: send to 34.116.71.234:7778 took 2ms"},
+      {"t": 1432.917, "type": "log", "msg": "QosJob: send to 34.116.187.244:7778 took 0ms"},
+      {"t": 1432.919, "type": "log", "msg": "QosJob: send to 34.88.56.54:7778 took 2ms"},
+      {"t": 1432.919, "type": "log", "msg": "QosJob: send to 34.90.19.193:7778 took 0ms"},
+      {"t": 1432.922, "type": "log", "msg": "QosJob: send to 35.199.98.209:7778 took 3ms"},
+      {"t": 1432.922, "type": "log", "msg": "QosJob: send to 35.194.37.245:7778 took 1ms"},
+      {"t": 1432.924, "type": "log", "msg": "QosJob: send to 34.74.55.21:7778 took 2ms"},
+      {"t": 1432.925, "type": "log", "msg": "QosJob: send to 34.169.230.114:7778 took 0ms"},
+      {"t": 1433.287, "type": "log", "msg": "QosJob: received 55 responses of 55/55 in 363ms waiting avg 7ms per response"},
+      {"t": 1433.294, "type": "log", "msg": "QosJob: took 381ms to process 11 servers"},
+      {"t": 1496.958, "type": "warning", "msg": "[ArcadeConfigModal] gameData.LocalPlayer was null/stale - resolved local Player via NetworkManager.LocalClient instead.", "at": "CosmicShore.UI.ArcadeGameConfigureModal:ResolveLocalOwnedPlayer () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.cs:1999)"},
+      {"t": 1497.049, "type": "log", "msg": "[LoadInsights] ● Recording load — Cell swap -> Garland"},
+      {"t": 1500.261, "type": "log", "msg": "[LoadInsights] ■ Load report ready — 3.20s · Cell swap: the new world is laid and grown, the veil lifts → C:/Users/Bidipta/AppData/LocalLow/Froglet Games/Cosmic Shore\\Benchmarks/LoadInsights\\load_Menu_Main_20261228_205523_f28b582ca226.json"},
+      {"t": 1572.761, "type": "warning", "msg": "[ElementalBarsView] Auto-creating the 'Charge' flower container at RUNTIME - no petalRoot is authored in the prefab. Run FrogletTools > Vessels > Bake Elemental Petal Bars Into All Vessel HUDs to author it.", "at": "CosmicShore.UI.ElementalBarsView:ResolvePetalRoot (CosmicShore.UI.ElementalBarsView/ElementBarBinding&,int) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/View/ElementalBarsView.cs:317)"},
+      {"t": 1572.763, "type": "warning", "msg": "[ElementalBarsView] Created 5 petal(s) for 'Charge' at RUNTIME. Author them into the prefab instead: FrogletTools > Vessels > Bake Elemental Petal Bars Into All Vessel HUDs.", "at": "CosmicShore.UI.ElementalBarsView:BuildPetals (CosmicShore.UI.ElementalBarsView/ElementBarBinding&,int) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/View/ElementalBarsView.cs:286)"},
+      {"t": 1572.763, "type": "warning", "msg": "[ElementalBarsView] Auto-creating the 'Mass' flower container at RUNTIME - no petalRoot is authored in the prefab. Run FrogletTools > Vessels > Bake Elemental Petal Bars Into All Vessel HUDs to author it.", "at": "CosmicShore.UI.ElementalBarsView:ResolvePetalRoot (CosmicShore.UI.ElementalBarsView/ElementBarBinding&,int) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/View/ElementalBarsView.cs:317)"},
+      {"t": 1572.765, "type": "warning", "msg": "[ElementalBarsView] Created 5 petal(s) for 'Mass' at RUNTIME. Author them into the prefab instead: FrogletTools > Vessels > Bake Elemental Petal Bars Into All Vessel HUDs.", "at": "CosmicShore.UI.ElementalBarsView:BuildPetals (CosmicShore.UI.ElementalBarsView/ElementBarBinding&,int) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/View/ElementalBarsView.cs:286)"},
+      {"t": 1572.765, "type": "warning", "msg": "[ElementalBarsView] Auto-creating the 'Space' flower container at RUNTIME - no petalRoot is authored in the prefab. Run FrogletTools > Vessels > Bake Elemental Petal Bars Into All Vessel HUDs to author it.", "at": "CosmicShore.UI.ElementalBarsView:ResolvePetalRoot (CosmicShore.UI.ElementalBarsView/ElementBarBinding&,int) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/View/ElementalBarsView.cs:317)"},
+      {"t": 1572.766, "type": "warning", "msg": "[ElementalBarsView] Created 5 petal(s) for 'Space' at RUNTIME. Author them into the prefab instead: FrogletTools > Vessels > Bake Elemental Petal Bars Into All Vessel HUDs.", "at": "CosmicShore.UI.ElementalBarsView:BuildPetals (CosmicShore.UI.ElementalBarsView/ElementBarBinding&,int) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/View/ElementalBarsView.cs:286)"},
+      {"t": 1572.767, "type": "warning", "msg": "[ElementalBarsView] Auto-creating the 'Time' flower container at RUNTIME - no petalRoot is authored in the prefab. Run FrogletTools > Vessels > Bake Elemental Petal Bars Into All Vessel HUDs to author it.", "at": "CosmicShore.UI.ElementalBarsView:ResolvePetalRoot (CosmicShore.UI.ElementalBarsView/ElementBarBinding&,int) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/View/ElementalBarsView.cs:317)"},
+      {"t": 1572.768, "type": "warning", "msg": "[ElementalBarsView] Created 5 petal(s) for 'Time' at RUNTIME. Author them into the prefab instead: FrogletTools > Vessels > Bake Elemental Petal Bars Into All Vessel HUDs.", "at": "CosmicShore.UI.ElementalBarsView:BuildPetals (CosmicShore.UI.ElementalBarsView/ElementBarBinding&,int) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/View/ElementalBarsView.cs:286)"},
+      {"t": 1574.234, "type": "warning", "msg": "[CrystalMorph] [HullFusion] Honeyguide/Charge has no bake. Solving it at runtime on a worker instead - run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1490)"},
+      {"t": 1574.238, "type": "warning", "msg": "[CrystalMorph] [HullFusion] Honeyguide/Mass has no bake. Solving it at runtime on a worker instead - run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1490)"},
+      {"t": 1574.24, "type": "warning", "msg": "[CrystalMorph] [HullFusion] Honeyguide/Space has no bake. Solving it at runtime on a worker instead - run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1490)"},
+      {"t": 1574.242, "type": "warning", "msg": "[CrystalMorph] [HullFusion] Honeyguide/Time has no bake. Solving it at runtime on a worker instead - run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1490)"},
+      {"t": 1575.181, "type": "log", "msg": "[LoadInsights] ● Recording load — Cell swap -> Full Sail"},
+      {"t": 1581.797, "type": "log", "msg": "[LoadInsights] ■ Load report ready — 6.61s · Cell swap: the new world is laid and grown, the veil lifts → C:/Users/Bidipta/AppData/LocalLow/Froglet Games/Cosmic Shore\\Benchmarks/LoadInsights\\load_Menu_Main_20261228_205644_51400acd01e6.json"},
+      {"t": 1682.255, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (2 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1682.255, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (1 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1682.256, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (0 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1682.257, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (0 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1682.258, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (0 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1682.258, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (0 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1682.259, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (0 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1682.26, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (0 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1682.26, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (0 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1682.261, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (0 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1682.262, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (0 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1682.262, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (0 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1682.263, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (0 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1682.264, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (0 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1682.264, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (0 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1682.265, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (0 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1682.266, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (0 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1682.266, "type": "warning", "msg": "[SquirrelCrystalMorph] no usable Shielded boost ring arrived within 1.50s (0 ring(s) seen), so the crystal is fading out instead of morphing. The ring is laid by a SIBLING effect (SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.", "at": "CosmicShore.Gameplay.SquirrelCrystalMorph:OnGaveUp () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Vessel/R_VesselActions/SquirrelCrystalMorph.cs:297)"},
+      {"t": 1826.408, "type": "warning", "msg": "View on AbilitiesView received an empty model list.", "at": "CosmicShore.UI.View:AssignModels (System.Collections.Generic.List`1<UnityEngine.ScriptableObject>) (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Views/View.cs:46)"},
+      {"t": 1910.506, "type": "log", "msg": "[DiagnosticsHUD] capture S2 15 → capture 'S2': burst, diag 15s, prof 180 frames, renderers, cells → one file. Hands off the editor until it says saved."},
+      {"t": 1925.657, "type": "log", "msg": "[DiagnosticsHUD] Diagnostic saved: C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\diag_Menu_Main_S2_20261229_023228.json"},
+      {"t": 1929.247, "type": "warning", "msg": "[HostConnectionService] ClearJoinedParty did not complete within 3s - proceeding with leave (host ignores stale joined_party via the session cross-check).", "at": "CosmicShore.Gameplay.HostConnectionService/<LeavePartyAsync>d__140:MoveNext () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Party/HostConnectionService.cs:1337)"},
+      {"t": 1931.923, "type": "log", "msg": "Container Menu_Main (210671952) disposed"},
+      {"t": 1932.56, "type": "warning", "msg": "[OfflineUIGate] 'Mission_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 1932.561, "type": "warning", "msg": "[OfflineUIGate] 'ToyboxScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 1932.562, "type": "warning", "msg": "[OfflineUIGate] 'MissionScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 1932.563, "type": "warning", "msg": "[OfflineUIGate] 'Arena_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 1932.564, "type": "warning", "msg": "[OfflineUIGate] 'Toybox_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 1932.564, "type": "warning", "msg": "[OfflineUIGate] 'ArenaScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 1932.567, "type": "warning", "msg": "[OfflineUIGate] 'Arcade_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 1932.568, "type": "warning", "msg": "[OfflineUIGate] 'ArcadeScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 1932.569, "type": "log", "msg": "Scene (Menu_Main) Bindings Installed"},
+      {"t": 1937.844, "type": "warning", "msg": "[EnvironmentPrismPool] Async clone batch (2048 prisms) not integrated after 4s — forcing WaitForCompletion. The engine's async-instantiate budget is being starved by other loading.", "at": "CosmicShore.Gameplay.EnvironmentPrismPool/<GetBatchAsync>d__9:MoveNext () (at C:/Users/Bidipta/Documents/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/PoolsAndBuffers/EnvironmentPrismPool.cs:149)"},
+      {"t": 1940.977, "type": "log", "msg": "QosJob: executing job with 10000ms timeout"},
+      {"t": 1940.978, "type": "log", "msg": "QosJob: send to 34.146.99.138:7778 took 1ms"},
+      {"t": 1940.98, "type": "log", "msg": "QosJob: send to 8.231.126.202:7778 took 2ms"},
+      {"t": 1940.981, "type": "log", "msg": "QosJob: send to 34.142.230.217:7778 took 1ms"},
+      {"t": 1940.982, "type": "log", "msg": "QosJob: send to 34.116.71.234:7778 took 1ms"},
+      {"t": 1940.982, "type": "log", "msg": "QosJob: send to 34.116.187.244:7778 took 0ms"},
+      {"t": 1940.984, "type": "log", "msg": "QosJob: send to 34.88.56.54:7778 took 2ms"},
+      {"t": 1940.984, "type": "log", "msg": "QosJob: send to 34.90.19.193:7778 took 1ms"},
+      {"t": 1940.985, "type": "log", "msg": "QosJob: send to 35.199.98.209:7778 took 1ms"},
+      {"t": 1940.986, "type": "log", "msg": "QosJob: send to 35.194.37.245:7778 took 0ms"},
+      {"t": 1940.986, "type": "log", "msg": "QosJob: send to 34.74.55.21:7778 took 1ms"},
+      {"t": 1940.987, "type": "log", "msg": "QosJob: send to 34.169.230.114:7778 took 0ms"},
+      {"t": 1941.401, "type": "log", "msg": "QosJob: received 55 responses of 55/55 in 413ms waiting avg 8ms per response"},
+      {"t": 1941.402, "type": "log", "msg": "QosJob: took 424ms to process 11 servers"},
+      {"t": 1941.833, "type": "log", "msg": "[DiagnosticsHUD] prof: 180 frames - main thread 72.8 ms avg (p99 252.8, max 6405.1), PlayerLoop 65.8 (max 6256.9) - top self: GC.Collect 9.63, Assembly-CSharp.dll!CosmicShore.Gameplay::GrownLimbDriver.LateUpdate() [Invoke] 3.64, GC.MarkDependencies 3.15 - top alloc: Application.LoadLevelAsync Integrate 461.5 KB/f - saved C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\prof_Menu_Main_S2_20261229_023244.json"},
+      {"t": 1941.888, "type": "log", "msg": "[DiagnosticsHUD] cells: 1 | flora objects 0, fauna objects 0 | cell 0 'Garland Cell Config' Calm spawner=NONE flora 0 fauna 0 planting on\n  saved C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\cells_Menu_Main_20261229_023244.json"},
+      {"t": 1941.951, "type": "log", "msg": "[DiagnosticsHUD] capture saved: C:\\Users\\Bidipta\\Documents\\CosmicShore Diagnostics\\capture_Menu_Main_S2_20261229_023244.json — type 'capture copy' and paste it"},
+      {"t": 2172.253, "type": "error", "msg": "System.Exception: HTTP/1.1 403 Forbidden", "at": "Unity.Services.Vivox.Editor.VivoxApiClient/<>c__DisplayClass10_0:<GetAndSetVivoxCredentials>g__HandleException|2 (System.Exception) (at ./Library/PackageCache/com.unity.services.vivox@c9029deeec82/Editor/VivoxApiClient.cs:140)"}
+    ]
+  }
+}

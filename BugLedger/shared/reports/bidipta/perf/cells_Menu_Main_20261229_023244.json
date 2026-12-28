@@ -1,10 +1,10 @@
 {
     "scene": "Menu_Main",
-    "timestamp": "2026-12-28 05:00:25",
+    "timestamp": "2026-12-29 02:32:44",
     "label": "",
-    "secondsSinceSceneLoad": 79.14183807373047,
-    "floraObjectsInScene": 21,
-    "faunaObjectsInScene": 14,
+    "secondsSinceSceneLoad": 2.9977850914001467,
+    "floraObjectsInScene": 0,
+    "faunaObjectsInScene": 0,
     "cells": [
         {
             "id": 0,
@@ -14,13 +14,13 @@
             "configChoice": "EnvironmentFree",
             "isSatellite": false,
             "satelliteEcologyEnabled": false,
-            "postInitialized": true,
+            "postInitialized": false,
             "postInitDeferred": false,
-            "activeSpawner": "RandomLifeSpawner",
+            "activeSpawner": "",
             "phase": "Calm",
-            "liveVolume": 2030759.375,
-            "liveEnvironmentVolume": 1993272.625,
-            "livePrismCount": 7948,
+            "liveVolume": 2177497.0,
+            "liveEnvironmentVolume": 2161159.0,
+            "livePrismCount": 4190,
             "floraPlantingEnabled": true,
             "faunaSpawningEnabled": true,
             "diagnosticHold": false,
@@ -33,51 +33,51 @@
             "expectedNucleusRadius": 391.9114685058594,
             "nucleusIsControlZone": true,
             "faunaReleaseTier": 2147483647,
-            "controllingDomain": "Gold",
+            "controllingDomain": "Jade",
             "floraPopulationScale": 1.0,
             "floraPrismScale": 1.0,
             "faunaPopulationScale": 1.0,
-            "floraLiveTotal": 21,
-            "faunaLiveTotal": 14,
+            "floraLiveTotal": 0,
+            "faunaLiveTotal": 0,
             "flora": [
                 {
                     "config": "Garland Arbor Flora Config Data",
                     "prefab": "ArborFlora",
-                    "live": 5,
+                    "live": 0,
                     "initialBatch": 3,
                     "seedFloor": 3,
                     "cap": 5,
-                    "atCap": true,
+                    "atCap": false,
                     "spawnProbability": 1.0
                 },
                 {
                     "config": "Garland Tendril Flora Config Data",
                     "prefab": "TendrilFlora",
-                    "live": 6,
+                    "live": 0,
                     "initialBatch": 4,
                     "seedFloor": 4,
                     "cap": 6,
-                    "atCap": true,
+                    "atCap": false,
                     "spawnProbability": 1.0
                 },
                 {
                     "config": "Garland Lantern Flora Config Data",
                     "prefab": "LanternFlora",
-                    "live": 7,
+                    "live": 0,
                     "initialBatch": 4,
                     "seedFloor": 4,
                     "cap": 7,
-                    "atCap": true,
+                    "atCap": false,
                     "spawnProbability": 1.0
                 },
                 {
                     "config": "Garland Spire Flora Config Data",
                     "prefab": "SpireFlora",
-                    "live": 3,
+                    "live": 0,
                     "initialBatch": 2,
                     "seedFloor": 2,
                     "cap": 3,
-                    "atCap": true,
+                    "atCap": false,
                     "spawnProbability": 1.0
                 }
             ],
@@ -85,20 +85,20 @@
                 {
                     "config": "Garland Brittlestar Fauna Config Data",
                     "prefab": "MassBrittlestarFauna",
-                    "live": 6,
+                    "live": 0,
                     "initialBatch": 3,
                     "cap": 6,
-                    "atCap": true,
+                    "atCap": false,
                     "spawnProbability": 1.0,
                     "releaseTier": 0
                 },
                 {
                     "config": "Garland QuadFish Fauna Config Data",
                     "prefab": "QuadFish",
-                    "live": 8,
+                    "live": 0,
                     "initialBatch": 4,
                     "cap": 8,
-                    "atCap": true,
+                    "atCap": false,
                     "spawnProbability": 1.0,
                     "releaseTier": 0
                 },
@@ -115,5 +115,7 @@
             ]
         }
     ],
-    "notes": []
+    "notes": [
+        "Cell 0: bootstrap has not run - no crystal has registered with this cell yet."
+    ]
 }
