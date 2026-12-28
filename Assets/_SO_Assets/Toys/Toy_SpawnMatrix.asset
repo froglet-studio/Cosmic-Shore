@@ -31165,6 +31165,90 @@ MonoBehaviour:
     - shelf: TooQuickForASnakeFlora
       config: TooQuickForASnake Flora Time
       id: 35039a119e786f5f46ec294b86d70ac3
+  - Name: PutsUpItsFlowers
+    configs:
+    - shelf: PutsUpItsFlowersFlora
+      config: PutsUpItsFlowers Flora Charge
+      id: 810a64eb841dca414149986822421a4c
+    - shelf: PutsUpItsFlowersFlora
+      config: PutsUpItsFlowers Flora Mass
+      id: 5580d7f64558861e3ed51cbd59fcbff7
+    - shelf: PutsUpItsFlowersFlora
+      config: PutsUpItsFlowers Flora Space
+      id: e67f2576665530db79133b25c7f28e4d
+    - shelf: PutsUpItsFlowersFlora
+      config: PutsUpItsFlowers Flora Time
+      id: 6aeb18f5d59ae55fd4da96ade4c4d99d
+  - Name: EachItsOwnDepth
+    configs:
+    - shelf: EachItsOwnDepthFlora
+      config: EachItsOwnDepth Flora Charge
+      id: 7e25616298909a3c975013ca00a2825e
+    - shelf: EachItsOwnDepthFlora
+      config: EachItsOwnDepth Flora Mass
+      id: 6f9fb985f91f68464ee14da753a219a0
+    - shelf: EachItsOwnDepthFlora
+      config: EachItsOwnDepth Flora Space
+      id: 2b784843e0ef3f46e58fca9ddea7df9d
+    - shelf: EachItsOwnDepthFlora
+      config: EachItsOwnDepth Flora Time
+      id: 20139ed2c189b5879f5324b5cf722ba9
+  - Name: WhereItWentIn
+    configs:
+    - shelf: WhereItWentInFlora
+      config: WhereItWentIn Flora Charge
+      id: 81116b3e661930c2586aa6b3e2399b08
+    - shelf: WhereItWentInFlora
+      config: WhereItWentIn Flora Mass
+      id: d53bbe4998248069e5d957de81cb8e02
+    - shelf: WhereItWentInFlora
+      config: WhereItWentIn Flora Space
+      id: d232b4a5e4d52e46c2c8ded6b701b409
+    - shelf: WhereItWentInFlora
+      config: WhereItWentIn Flora Time
+      id: 2fba2eb3906eb2e95cdb8b21d9aa6186
+  - Name: NothingToHide
+    configs:
+    - shelf: NothingToHideFlora
+      config: NothingToHide Flora Charge
+      id: 32a0fb2905bff8614e0fd624972a8318
+    - shelf: NothingToHideFlora
+      config: NothingToHide Flora Mass
+      id: bdaa4574cd652a29a6caa3249d1e74b5
+    - shelf: NothingToHideFlora
+      config: NothingToHide Flora Space
+      id: c166104455d56a6d4004ce132e4a84f9
+    - shelf: NothingToHideFlora
+      config: NothingToHide Flora Time
+      id: 162b4e88fbcbdc43dec767389a4e0b3b
+  - Name: FurOnYesterday
+    configs:
+    - shelf: FurOnYesterdayFlora
+      config: FurOnYesterday Flora Charge
+      id: bf140bf5ea4fdfbbc08c7f0bca3db17c
+    - shelf: FurOnYesterdayFlora
+      config: FurOnYesterday Flora Mass
+      id: 9d1957434c931ff415152a0372c4b371
+    - shelf: FurOnYesterdayFlora
+      config: FurOnYesterday Flora Space
+      id: 03ef11d242a41205191cef63b1ccbd8b
+    - shelf: FurOnYesterdayFlora
+      config: FurOnYesterday Flora Time
+      id: 643a4ed6be2b5e022d3f4f07a9ee6a3c
+  - Name: StuckFromAcrossTheRoom
+    configs:
+    - shelf: StuckFromAcrossTheRoomFlora
+      config: StuckFromAcrossTheRoom Flora Charge
+      id: d1b4258b4fa59a0c240e31c2abc07126
+    - shelf: StuckFromAcrossTheRoomFlora
+      config: StuckFromAcrossTheRoom Flora Mass
+      id: 1272e04c92185c8b851f146453b7d0ee
+    - shelf: StuckFromAcrossTheRoomFlora
+      config: StuckFromAcrossTheRoom Flora Space
+      id: fb14b435ee44ec75645e5f2f31d2c8c2
+    - shelf: StuckFromAcrossTheRoomFlora
+      config: StuckFromAcrossTheRoom Flora Time
+      id: 800c59ecd74eb5ccec05907be6f3de19
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -35676,6 +35760,18 @@ MonoBehaviour:
     Description: "Nothing is left over, and that is the job. Each element is its own plant."
   - Species: TooQuickForASnake
     Description: "The snake is fast. That is not the same as fast enough. Each element is its own plant."
+  - Species: PutsUpItsFlowers
+    Description: "Small, and it has a bunch of flowers that hurts. Each element is its own plant."
+  - Species: EachItsOwnDepth
+    Description: "Same beach, same hour, and nobody has to argue. Each element is its own plant."
+  - Species: WhereItWentIn
+    Description: "It was there for no time at all, and left this. Each element is its own plant."
+  - Species: NothingToHide
+    Description: "You can watch its heart beat, and it cannot stop you. Each element is its own plant."
+  - Species: FurOnYesterday
+    Description: "Nobody saw it arrive. Each element is its own plant."
+  - Species: StuckFromAcrossTheRoom
+    Description: "It takes a thirtieth of a second, and then there is no hurry. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 EachItsOwnDepth, FurOnYesterday, WhereItWentIn, StuckFromAcrossTheRoom, PutsUpItsFlowers, NothingToHide (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **EachItsOwnDepth**: do the long uprights read as bills in the mud, not as front legs?
+2. **FurOnYesterday**: does it read as mould, not as flowers on runners?
+3. **WhereItWentIn**: does the tube in the sand read as glass left by the lightning, not as a root?
+4. **StuckFromAcrossTheRoom**: do the two zigzags read as threads that hold the fly down?
+5. **PutsUpItsFlowers**: are the things in the claws read as sea anemones?
+6. **NothingToHide**: does the crystal read as the frog's heart?
+
 ## 🔴 TheLarderHasLegs, TooQuickForASnake, OnTheHighestTide, SweepsTheShallows, EatsTheBonesToo, TongueInTheDark (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
