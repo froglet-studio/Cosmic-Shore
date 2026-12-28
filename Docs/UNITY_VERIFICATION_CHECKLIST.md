@@ -65,6 +65,99 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Eighty-eight more caves, from It Comes Through at About Four to He Knows Exactly Where He Is (2026-12-28)
+
+Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what the core is, can you fly right round between the core and the walls, and are the plants and creatures alive?
+
+- [ ] **It Comes Through at About Four**: a very large lump of butter that has begun to run
+- [ ] **He Had Only Dropped a Needle**: a very large round magnet
+- [ ] **There Was Some Room Round the Back**: a very large knee in plaster
+- [ ] **They Have All Got Their Shoes On**: a very large pot of glue that has been knocked over
+- [ ] **They Get Them From the Bottom**: a very large round stone with a whole town standing on it
+- [ ] **He Did Aim for the Field**: a very large town clock at ten minutes to three
+- [ ] **It Looked Rude to Leave Them Empty**: a very large striped beach ball
+- [ ] **She Came Down by the Stairs**: the round top room of a very tall tower, with a window
+- [ ] **They Have Found Some Archaeologists**: a very large painted pot with a piece missing
+- [ ] **It Is to Scale**: the round head of a very large map pin
+- [ ] **She Only Sings in the Bath**: a very large bath full of bubbles with a lady in it
+- [ ] **She Has Only Hung Out the Washing**: a very large basket of washing
+- [ ] **They Keep Getting Lost on Purpose**: a very large barrel on a dog's collar
+- [ ] **He Has Still Got the Fox**: a very large sack of corn
+- [ ] **The King Went In on Tuesday**: a very large royal orb with a band of jewels and a cross
+- [ ] **There Is a Plaque Now**: a very large bowler hat
+- [ ] **The Wind Got at the Plans**: a very large street lamp that hangs from its post
+- [ ] **He Did Not Say When to Let Go**: a very large bell with its clapper
+- [ ] **They Have to Make a Whole One**: a very large lamp that is half on and half off
+- [ ] **They Are All the Funny One**: a very large round mirror with light bulbs round it
+- [ ] **It Might Say Two Camels**: a very large full stop in ink
+- [ ] **They Have Been Leaving Milk Out**: a very large bowl of milk
+- [ ] **They Have Discovered It Again**: a very large rock with flags all over it
+- [ ] **He Has Never Had So Much as a Cold**: a very large man who is dressed as an egg
+- [ ] **They Have Only Got the One Suit**: a very large button with four holes and a cross of thread
+- [ ] **She Has Told Them That It Is by Wren**: a very large boiler
+- [ ] **He Has Got the Shipping Forecast On**: a very large record in a pair of headphones
+- [ ] **There Is a Sign About the Sign**: a very large round sign with a mark on it
+- [ ] **That Is What the Anchor Is For**: a very large round tattoo of an anchor
+- [ ] **He Would Like to Put Them Down**: a very large juggling ball with stripes
+- [ ] **There Is a Bee**: a very large bee with stripes and wings
+- [ ] **He Is Sitting on It**: a very large cushion with a button in it
+- [ ] **Is This Your Card**: a very large round playing card, the seven of hearts
+- [ ] **He Was Only Going Home**: a very large drum with a star on it
+- [ ] **They Took It for the Ribbon**: a very large roll of paper, seen from the end
+- [ ] **It Was Only Going to Go Round the Tank**: a very large round knob with a white line on it
+- [ ] **He Has Only Got Hold of the End**: a very large pompom off a hat
+- [ ] **He Said That He Could Do It in One**: a very large round hat box with a ribbon
+- [ ] **He Has Been Standing In for It**: a very large apple with a leaf
+- [ ] **It Is a Bit Behind**: a very large round mirror in a frame
+- [ ] **Something Has Caught on the Church**: a very large round church window
+- [ ] **It Is Me, I Live Here**: a very large gold coin with the face of a king on it
+- [ ] **They Are Letting Them Have Their Lunch**: a very large round pudding with custard on it
+- [ ] **He Has Mown Himself In**: a very large striped beach ball
+- [ ] **Is It Us That Is Moving**: a very large iron wheel with spokes
+- [ ] **He Put Six and He Did Not Put Feet**: a very large eye made of stone
+- [ ] **It Is Not Under There, That Is Only Our Heap**: a very large heap of sand with a spade in it
+- [ ] **He Went Up It in 1911**: a very large round basket with a lid
+- [ ] **He Has Only Come to Read the Meter**: a very large meter with five small dials and a wheel
+- [ ] **They Have Each Got an Oar**: the middle of a lake, wound up tight into a ball
+- [ ] **Thank You for Your Thank You for My Thank You**: a very large envelope with a stamp and a wax seal
+- [ ] **It Was Only Up for a Taxi**: a very large hand held up in the air
+- [ ] **They Have Both Gone Down the Same Leg**: a very large bowler hat
+- [ ] **She Has Just Asked If He Turned the Bath Off**: a very large soap bubble with a window in it
+- [ ] **He Put That He Wished They Were Here**: a very large fried egg in a pan
+- [ ] **He Thinks That That Was Fourteen**: a very large iron ball with a number on it
+- [ ] **It Is Still the First Point**: a very large tennis ball
+- [ ] **The Rest of Them Have All Got Colds**: the very large open end of a tuba
+- [ ] **She Did Say to Make Himself at Home**: a very large pineapple with leaves on top
+- [ ] **Somebody Ought to Tell Him**: a very large rosette with a number nine on it
+- [ ] **He Is Just Trying to Get Them All In**: a very large camera, from the front
+- [ ] **He Has Put the Whole Packet In**: a very large round loaf with cuts in the top
+- [ ] **They All Came Down to See What the Noise Was**: a very large biscuit tin with its lid on crooked
+- [ ] **That Is the Good Chair and We Do Not Sit in It**: a very large good chair
+- [ ] **One of Them Is the Light**: a very large acorn on the end of a cord
+- [ ] **He Only Goes Off When It Is Moving**: a very large baby's dummy
+- [ ] **He Says That There Is a Knack to It**: a very large champagne cork that is still going
+- [ ] **He Has Got a Cone On Again**: the very large head of a statue with traffic cones on it
+- [ ] **He Only Turned Round to Say Good Morning**: a very large round church window that two men carry
+- [ ] **It Did Say From the Train to the Door**: a very large roll of red carpet
+- [ ] **She Has Said Oh, a Toast Rack, Nineteen Times**: a very large toast rack with toast in it
+- [ ] **He Always Thought That He Got Round a Bit Quick**: a very large mince pie
+- [ ] **It Is Under One of the Pots**: a very large flower pot, upside down
+- [ ] **Nobody Has Liked to Ask What Is in It**: a very large pigeon
+- [ ] **He Has Got the Roses to Line Up All the Way Round**: a very large door knob with wallpaper over it
+- [ ] **She Has Had Forty Goes and It Has Not Got a Mark on It**: a very large bottle on a rope
+- [ ] **She Asked If It Went Past the Chemist**: the very large front of a bus
+- [ ] **It Folds Out**: a very large round cushion with a button and a frill
+- [ ] **He Has Turned Over Two Pages**: a very large round boiler
+- [ ] **You Do Get an Hour to Do It In**: a very large alarm clock with two bells
+- [ ] **They Have Both Booked It**: a very large moon on two ropes
+- [ ] **It Says the Rest of It Round the Back**: a very round man with a board on his front and a board on his back
+- [ ] **He Only Wanted to See If It Worked**: a very large round head of a duck that is the handle of an umbrella
+- [ ] **They Have Got As Far As the Bakery**: a very round old lady in a rocking chair
+- [ ] **Her Scarf Has Got On Without Her**: a very large round waiting room wound up in a long scarf
+- [ ] **It Says That They Are Not Included**: a very large round robot with a square head
+- [ ] **He Goes Out and He Comes Back In Again**: a very large round man asleep under a quilt
+- [ ] **He Knows Exactly Where He Is**: a very large round roundabout with flower beds on it
+
 ### 🔴 Seventy-nine more caves, from It Was Ten Past Ten for Most of the Day to It Is on the Note About the Notes (2026-12-28)
 
 Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (after the next listing run). For each: is it plain at the way in what the core is, can you fly right round between the core and the walls, and are the plants and creatures alive?

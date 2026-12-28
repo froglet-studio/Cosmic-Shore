@@ -173,3 +173,25 @@ More of the same (2026-12-28, batches 826 to 833), and what each one taught:
 - Rings of six or more plates for cups and wheels add up: two rings of six are enough for a cup.
 - A key can be taken by an old cell with another name (`nobodymove`). Look in cells/ before the first drawing.
 - Search the finished draft BEFORE polishing it. A true double looks finished too.
+
+## What the batches 866 to 885 taught
+
+- **Choose the building from the joke.** The ones that look least like the rest are a house open on three sides with a parade on every floor, a railway on legs that crosses itself, two halves of one bedroom, and a town of stitches coming undone in steps.
+- **A thing that runs through the whole cave holds it together**, such as the dotted way of a bee, a strip of paper on a shoe, or two rivers of cards. Keep its front pass well over the core or well under it, or it hides the core from the way in.
+- **A person who matters is one large head and shoulders** beside the core, at about 850 out and turned a little to the way in. A small person on the floor is only a speck.
+- **The person at the front must not wear the colour of the floor.**
+- **Cut the ground low in front.** Ground that rises towards the way in hides everything behind it.
+- **A star or a cross drawn from the middle of the core loses an arm** to a start place. Draw its outline further out.
+- **Never name a constant FLOOR**: the kit's sowing uses that name, and no plant finds a place.
+- **Words on a board** need `s = cross(f, UP)`, or they read backwards.
+
+## What the batches 889 to 929 taught
+
+- **Give the core an outline of its own.** A hat and boots, a bell, a bill, a bed head, two aerials: anything that stands out past the round core tells the joke from the way in. The best of these were a man between two boards, a duck that is an umbrella handle, a robot, a toast rack and an alarm clock.
+- **One large thing over the whole cave** beats many small ones: an umbrella opened inside a house, a vault of arches, four lots of scaffolding, a carpet laid over a town.
+- **Rows of one thing that hang or stand in racks** (cords, batteries, pendulums, roses on wallpaper) fill the walls at once and stay easy to read.
+- **Letters in the air face the way in**, flat to Z, not to the wall behind them. +X is on the left there.
+- **The core is where a light colour shows.** Gold on blue reads best; blue marks on blue do not show, and three curved gold wedges round a middle look like a danger sign.
+- **Check the plain noun as well as the story.** Three finished drawings (a dog with a tree, a heap of coats, a road that rocks) were doubles that the story search had let through.
+- **"TAKEN" beside a key means the key is in use**, not only the joke. Choose another key before drawing.
+- **Nothing may cross the way in**: a road or a ribbon that goes all round leaves a gap in front, or passes high or low there.
