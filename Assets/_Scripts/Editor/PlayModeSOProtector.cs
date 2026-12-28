@@ -21,20 +21,35 @@ namespace CosmicShore.Editor
     ///    mutations by design.
     ///
     /// Approach:
-    ///   ExitingEditMode  → copy every .asset file in _SO_Assets/ into a
-    ///                      snapshot folder under Library/ (outside the
-    ///                      AssetDatabase), alongside an index recording each
-    ///                      file's pre-play write time + length.
+    ///   ExitingEditMode  → open an EMPTY snapshot folder under Library/
+    ///                      (outside the AssetDatabase). Nothing is copied.
     ///   During play      → an AssetModificationProcessor records exactly which
     ///                      _SO_Assets paths UNITY SAVES while playing (Ctrl+S,
     ///                      AssetDatabase.SaveAssets from a tool, quit-save).
-    ///                      That set — not "whatever differs on disk" — is what
-    ///                      the protector is allowed to restore.
+    ///                      OnWillSaveAssets runs BEFORE Unity writes, so the
+    ///                      first time a path is seen its file on disk is still
+    ///                      the pre-play content: that one file is copied into
+    ///                      the snapshot then. That set — not "whatever differs
+    ///                      on disk" — is what the protector is allowed to
+    ///                      restore. A file written AFTER the snapshot opened
+    ///                      is never copied: its content is not pre-play (an
+    ///                      asset created during play, or a file git rewrote),
+    ///                      so there is nothing true to put back and it is left
+    ///                      exactly as it ends up.
     ///   EnteredEditMode  → schedule a deferred restore via delayCall so it
     ///                      runs AFTER SOAP's own OnPlayModeStateChanged
     ///                      callbacks (which re-dirty the assets). Restore ONLY
     ///                      the tracked, actually-different files, then batch
     ///                      force-reimport them.
+    ///
+    /// Why the copy is lazy (2026-12-28): until then ExitingEditMode copied
+    /// EVERY .asset under _SO_Assets into the snapshot and the play exit
+    /// deleted them all again. That was written for about 790 files; by
+    /// 2026-12-28 the folder held 52,718 (generated cell configs), so every
+    /// Play press copied and every stop deleted 52,718 files, twice when
+    /// SceneBootstrapper restarted Play, although the restore only ever reads
+    /// the few paths Unity saved. The cost now follows the files actually
+    /// saved during play, which is normally none.
     ///
     /// Why the tracked set is load-bearing (2026-08-21): the previous version
     /// restored ANY file whose write time + length differed from the snapshot.
@@ -54,8 +69,11 @@ namespace CosmicShore.Editor
     /// * The snapshot lives on disk rather than in SessionState. An earlier
     ///   implementation held ~11 MB of asset text across ~790 SessionState
     ///   string keys for the whole play session.
-    /// * The common case — nothing was saved during play — is now one
-    ///   SessionState read and a snapshot delete. No stats, no read-backs.
+    /// * The common case — nothing was saved during play — is one
+    ///   SessionState read and the delete of an empty folder.
+    /// * A snapshot file is named by a hash of its asset path, flat in one
+    ///   folder: no per-asset directories to create, and no path longer than
+    ///   the asset's own (cell folder names run to 58 characters).
     /// * The reimports are batched inside StartAssetEditing/StopAssetEditing.
     ///   Unbatched, each ImportAsset triggers its own synchronous refresh.
     /// </summary>
@@ -64,7 +82,6 @@ namespace CosmicShore.Editor
     {
         private const string SOAssetsRoot = "Assets/_SO_Assets";
         private const string SnapshotDirName = "PlayModeSOSnapshot";
-        private const string IndexFileName = "index.tsv";
 
         // Small SessionState flag (not the payload) so a snapshot left behind by
         // an editor crash is never replayed into a later editor session.
@@ -74,6 +91,10 @@ namespace CosmicShore.Editor
         // (not a static) so it survives the play-exit domain reload when Enter
         // Play Mode Options is disabled.
         private const string SavedDuringPlayKey = "PMSOP_SavedDuringPlay";
+
+        // UTC ticks at which this play session's snapshot opened. A file last
+        // written after this moment does not hold pre-play content.
+        private const string OpenedUtcTicksKey = "PMSOP_OpenedUtcTicks";
 
         static PlayModeSOProtector()
         {
@@ -109,7 +130,21 @@ namespace CosmicShore.Editor
             var existing = SessionState.GetString(SavedDuringPlayKey, string.Empty);
             var set = new HashSet<string>(
                 existing.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries));
-            foreach (var p in tracked) set.Add(p);
+
+            // Unity has not written yet (this is OnWillSaveAssets), so a path seen
+            // for the FIRST time still holds its pre-play content on disk: keep
+            // that. A path already in the set was saved earlier this play and its
+            // file now holds play-mode content, which must never become the
+            // snapshot.
+            bool snapshotOpen = SessionState.GetBool(SnapshotValidKey, false)
+                                & long.TryParse(SessionState.GetString(OpenedUtcTicksKey, string.Empty), out var openedUtcTicks);
+            var snapshotRoot = SnapshotRoot;
+            foreach (var p in tracked)
+            {
+                if (set.Add(p) && snapshotOpen)
+                    TrySnapshot(snapshotRoot, p, openedUtcTicks);
+            }
+
             SessionState.SetString(SavedDuringPlayKey, string.Join("\n", set));
         }
 
@@ -118,7 +153,7 @@ namespace CosmicShore.Editor
             switch (state)
             {
                 case PlayModeStateChange.ExitingEditMode:
-                    CaptureAssets();
+                    OpenSnapshot();
                     break;
                 case PlayModeStateChange.EnteredEditMode:
                     // Defer so we run AFTER SOAP's ResetToInitialValue() callbacks,
@@ -129,9 +164,15 @@ namespace CosmicShore.Editor
             }
         }
 
-        private static void CaptureAssets()
+        /// <summary>
+        /// Opens an empty snapshot for this play session. Deliberately copies
+        /// nothing: <see cref="RecordPlayModeSaves"/> copies a file the first time
+        /// Unity is about to save it.
+        /// </summary>
+        private static void OpenSnapshot()
         {
             SessionState.EraseBool(SnapshotValidKey);
+            SessionState.EraseString(OpenedUtcTicksKey);
             SessionState.EraseString(SavedDuringPlayKey);
 
             if (!Directory.Exists(SOAssetsRoot))
@@ -145,24 +186,7 @@ namespace CosmicShore.Editor
                     Directory.Delete(snapshotRoot, true);
 
                 Directory.CreateDirectory(snapshotRoot);
-
-                var files = Directory.GetFiles(SOAssetsRoot, "*.asset", SearchOption.AllDirectories);
-                var index = new List<string>(files.Length);
-
-                foreach (var file in files)
-                {
-                    var assetPath = file.Replace('\\', '/');
-                    var relative = assetPath.Substring(SOAssetsRoot.Length).TrimStart('/');
-                    var snapshotPath = Path.Combine(snapshotRoot, relative);
-
-                    Directory.CreateDirectory(Path.GetDirectoryName(snapshotPath));
-                    File.Copy(assetPath, snapshotPath, true);
-
-                    var info = new FileInfo(assetPath);
-                    index.Add($"{relative}\t{info.LastWriteTimeUtc.Ticks}\t{info.Length}");
-                }
-
-                File.WriteAllLines(Path.Combine(snapshotRoot, IndexFileName), index);
+                SessionState.SetString(OpenedUtcTicksKey, DateTime.UtcNow.Ticks.ToString());
                 SessionState.SetBool(SnapshotValidKey, true);
             }
             catch (Exception e)
@@ -171,6 +195,7 @@ namespace CosmicShore.Editor
                 // means play-mode SO mutations will persist this once.
                 UnityEngine.Debug.LogWarning($"[PlayModeSOProtector] Snapshot failed: {e.Message}");
                 SessionState.EraseBool(SnapshotValidKey);
+                SessionState.EraseString(OpenedUtcTicksKey);
             }
         }
 
@@ -181,6 +206,7 @@ namespace CosmicShore.Editor
 
             bool snapshotValid = SessionState.GetBool(SnapshotValidKey, false);
             SessionState.EraseBool(SnapshotValidKey);
+            SessionState.EraseString(OpenedUtcTicksKey);
 
             var snapshotRoot = SnapshotRoot;
 
@@ -193,55 +219,14 @@ namespace CosmicShore.Editor
                 return;
             }
 
-            var indexPath = Path.Combine(snapshotRoot, IndexFileName);
-            if (!File.Exists(indexPath))
-            {
-                TryDeleteSnapshot(snapshotRoot);
-                return;
-            }
-
-            var tracked = new HashSet<string>(
-                trackedRaw.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries));
-            var restoredPaths = new List<string>();
+            var tracked = trackedRaw.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries);
 
             try
             {
-                foreach (var line in File.ReadAllLines(indexPath))
-                {
-                    if (string.IsNullOrEmpty(line))
-                        continue;
-
-                    var parts = line.Split('\t');
-                    if (parts.Length != 3)
-                        continue;
-
-                    if (!long.TryParse(parts[1], out var ticks) || !long.TryParse(parts[2], out var length))
-                        continue;
-
-                    var relative = parts[0];
-                    var assetPath = $"{SOAssetsRoot}/{relative}";
-
-                    // Restore is opt-in per file: only paths Unity itself saved
-                    // during play are candidates. Everything else is left exactly
-                    // as the working tree has it.
-                    if (!tracked.Contains(assetPath))
-                        continue;
-
-                    var snapshotPath = Path.Combine(snapshotRoot, relative);
-                    if (!File.Exists(assetPath) || !File.Exists(snapshotPath))
-                        continue;
-
-                    // Saved but byte-stable (write time + length unchanged, or the
-                    // re-serialization produced identical bytes): nothing leaked.
-                    var info = new FileInfo(assetPath);
-                    if (info.LastWriteTimeUtc.Ticks == ticks && info.Length == length)
-                        continue;
-                    if (FilesMatch(assetPath, snapshotPath))
-                        continue;
-
-                    File.Copy(snapshotPath, assetPath, true);
-                    restoredPaths.Add(assetPath);
-                }
+                // Restore is opt-in per file: only paths Unity itself saved during
+                // play are candidates. Everything else is left exactly as the
+                // working tree has it.
+                var restoredPaths = RestoreFromSnapshot(snapshotRoot, tracked);
 
                 if (restoredPaths.Count == 0)
                     return;
@@ -273,6 +258,94 @@ namespace CosmicShore.Editor
             {
                 TryDeleteSnapshot(snapshotRoot);
             }
+        }
+
+        // ── Snapshot file IO. No Unity state, so the edit-mode tests drive these
+        //    three directly against a temp folder (PlayModeSOProtectorTests). ──────
+
+        /// <summary>
+        /// Where the pre-play copy of <paramref name="assetPath"/> lives: one flat
+        /// file named by a hash of the path, so no directories are created per
+        /// asset and the name never grows with the asset's own path.
+        /// </summary>
+        internal static string SnapshotPathFor(string snapshotRoot, string assetPath) =>
+            Path.Combine(snapshotRoot, UnityEngine.Hash128.Compute(assetPath) + ".asset");
+
+        /// <summary>
+        /// Copies <paramref name="assetPath"/> as it is on disk right now into the
+        /// snapshot, once. False when nothing was copied: the path already has a
+        /// snapshot (never overwritten, a later copy would hold play-mode
+        /// content), the file does not exist yet or was last written after
+        /// <paramref name="openedUtcTicks"/>, the moment the snapshot opened (an
+        /// asset created during play, or a file something else rewrote during
+        /// play, has no pre-play content on disk to go back to), or the copy
+        /// failed.
+        /// </summary>
+        internal static bool TrySnapshot(string snapshotRoot, string assetPath, long openedUtcTicks)
+        {
+            try
+            {
+                var snapshotPath = SnapshotPathFor(snapshotRoot, assetPath);
+                if (File.Exists(snapshotPath) || !File.Exists(assetPath))
+                    return false;
+
+                // CreateAsset writes a new asset's file at once, so by the time
+                // Unity first SAVES it the file exists and holds whatever it was
+                // created with. Restoring that would silently drop every value
+                // saved after creation. The write time tells the two apart.
+                if (File.GetLastWriteTimeUtc(assetPath).Ticks > openedUtcTicks)
+                    return false;
+
+                Directory.CreateDirectory(snapshotRoot);
+                File.Copy(assetPath, snapshotPath, false);
+                return true;
+            }
+            catch (Exception e)
+            {
+                // One file that could not be copied only means that file's
+                // play-mode changes persist this once; the rest stay protected.
+                UnityEngine.Debug.LogWarning(
+                    $"[PlayModeSOProtector] Could not snapshot {assetPath}: {e.Message}");
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// Writes each of <paramref name="trackedPaths"/> back from its snapshot
+        /// when its content differs, and returns the paths it rewrote. A path with
+        /// no snapshot (created during play, or its copy failed) and a path whose
+        /// file is gone are left alone.
+        /// </summary>
+        internal static List<string> RestoreFromSnapshot(string snapshotRoot, IEnumerable<string> trackedPaths)
+        {
+            var restored = new List<string>();
+
+            foreach (var assetPath in trackedPaths)
+            {
+                try
+                {
+                    var snapshotPath = SnapshotPathFor(snapshotRoot, assetPath);
+                    if (!File.Exists(assetPath) || !File.Exists(snapshotPath))
+                        continue;
+
+                    // Saved but byte-stable (the re-serialization produced
+                    // identical bytes): nothing leaked.
+                    if (FilesMatch(assetPath, snapshotPath))
+                        continue;
+
+                    File.Copy(snapshotPath, assetPath, true);
+                    restored.Add(assetPath);
+                }
+                catch (Exception e)
+                {
+                    // Keep going: one locked file must not leave the others
+                    // holding their play-mode content.
+                    UnityEngine.Debug.LogWarning(
+                        $"[PlayModeSOProtector] Could not restore {assetPath}: {e.Message}");
+                }
+            }
+
+            return restored;
         }
 
         private static bool FilesMatch(string a, string b)
