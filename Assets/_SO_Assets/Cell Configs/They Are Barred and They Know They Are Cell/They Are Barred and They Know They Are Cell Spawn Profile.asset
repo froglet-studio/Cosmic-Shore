@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: They Are Barred and They Know They Are Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: a7449862c36e73b7a665dda7646fbc47, type: 2}
+  - {fileID: 11400000, guid: 6b8a1224117a25b6c06eccccedd9690e, type: 2}
+  - {fileID: 11400000, guid: aa0a7bd0f07a9dfba80ce24235f8f2f8, type: 2}
+  - {fileID: 11400000, guid: d4b47fd248ef81e033b68ca54086b180, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 9b40c85744b0f212bf7deccdde24e365, type: 2}
+  - {fileID: 11400000, guid: 798ec3a92fe309adf48daacfa8d38c53, type: 2}
+  - {fileID: 11400000, guid: 344c3a3951a3df85b2603e81adbb4aa2, type: 2}
+  - {fileID: 11400000, guid: ca2696aa20bd63431b83189000747f71, type: 2}

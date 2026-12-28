@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Barred and They Know They Are Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Barred and They Know They Are
+  Description: Two emus stood at the bar in a pub, with their heads together over the core, and it's a pint. They're barred. It's a very little town, there's eighteen people in it and two emus. And they've learnt the stairs. So they come up the steps, and they come in, and they have everybody's chips. And one of them had a man's car keys. And it isn't the chips, he's said, the landlord. He's said, it's what they leave behind them on the carpet. So he's put a rope across, and he's put a notice up. And everybody's said, well, they can't read. And they've come up to the rope, and they've had a look at the notice, and they've gone round the back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4cefe17abb25e91696245dccb50f39dd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 77d83c1a14f874371f2787f41b33bc10, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 20700
+    FrenzyExit: 20100
+    RestlessEnterVolume: 63003200
+    RestlessExitVolume: 63000000
+    FrenzyEnterVolume: 63051600
+    FrenzyExitVolume: 63042000
