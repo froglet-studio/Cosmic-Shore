@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Only Put Its Hand Out and It Was the Whole of Kenya Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Only Put Its Hand Out and It Was the Whole of Kenya
+  Description: There's a power station in Kenya, and there's a monkey on the roof. And it's slipped. And it's put its hand out. And it's landed on a thing, and it's gone, clunk. And that's put too much on the next one, and that's gone, clunk. And then the one after. And it was the whole country. It was four hours. There's a man in a lift. There's a man having his hair cut and he's had half of it done. There's a football match gone very quiet. And they've sent for an engineer and he's come up with a torch, and he's shone it. And there's the monkey, sat there. It's not got a mark on it. And he's looked at it, and it's looked at him. And they've put it in the report. It says, monkey. And it's gone to live at a nice place, away from anything with a switch.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 94256e3d2aece54d204e757ea541f39e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7539e0cc50c6c236dbfd5cb96f5d6d66, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 74633200
+    RestlessExitVolume: 74630000
+    FrenzyEnterVolume: 74685600
+    FrenzyExitVolume: 74676000

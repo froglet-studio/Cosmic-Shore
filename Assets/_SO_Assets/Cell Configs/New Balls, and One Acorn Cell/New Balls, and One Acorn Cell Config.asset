@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: New Balls, and One Acorn Cell Config
+  m_EditorClassIdentifier:
+  CellName: New Balls, and One Acorn
+  Description: It was the semi final and it was match point. And he's thrown it up. And there's a squirrel. It's come out from under the umpire and it's gone across the middle, and it's gone straight at him. It's gone right past his feet, and he's six foot three and he's jumped. And everybody's had a laugh. And it's gone up into the crowd, and there's a lady with a hat on, and she's stood on her seat. And it's come back. It's along the net, it's on the tape, it's got its tail out. And there's six ball girls after it with a towel. And the umpire's leant over and he's said, time, please. And it's stopped. It's sat up, right in the middle, and it's had a look down one end and a look down the other. And he lost it after that, he'd gone cold. He said it hadn't put him off. It had been in the big bag. It'd had his banana.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 8e1d6026a65968a2a0ff2d325361d54a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 49bbf4ba7fad548ffe23c1fd8006a1dc, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9d0327ac23e6a22b98e90bf48802c909, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f52f0ae2fac93445a7b30464f1d91cd8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 17500
+    FrenzyExit: 16900
+    RestlessEnterVolume: 39649200
+    RestlessExitVolume: 39646000
+    FrenzyEnterVolume: 39698600
+    FrenzyExitVolume: 39689000
