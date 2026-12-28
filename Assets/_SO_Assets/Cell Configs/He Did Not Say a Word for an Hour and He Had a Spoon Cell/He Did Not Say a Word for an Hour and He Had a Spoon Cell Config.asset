@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did Not Say a Word for an Hour and He Had a Spoon Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did Not Say a Word for an Hour and He Had a Spoon
+  Description: It is a kettle and it is cross and there is a boy looking at it. And his aunt was there. And he was taking the lid off and putting it on again, and then he held a cup over the steam, and then a silver spoon. And he watched it go up, and he caught the drops and he counted them. And she said, James, I never saw such an idle boy, take a book or do something useful, for the last hour you have not said one word. And you would think that is when he thought of the engine. And it is not. That was when he was grown up, he was given a little one to mend, and he was going for a walk on the green, and it was a Sunday. But everybody likes the kettle one. And his aunt said that it was true.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 889a02cde610022a2d4e5fabf5b4850c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5f285aa7346cebb8680a31f348491a92, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a82fdcc84abadf895c8e2be716f3a952, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 30202200
+    RestlessExitVolume: 30199000
+    FrenzyEnterVolume: 30248600
+    FrenzyExitVolume: 30239000
