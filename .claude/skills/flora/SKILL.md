@@ -1076,6 +1076,9 @@ Each of these was wrong in the first picture and right after the change named.
 * **Search the index for how your own drawing would be described.** A second pair of root systems and a second chart of bacteria were drawn before a wider search found the first: try the parts, the whole and the plain word.
 * **A process is drawn as its steps, side by side, with the same thing in each.** Three grains outside, in the bag and in the bubble carried the eye through how a cell swallows; the same three ribbons without grains, meant as a river, were read as that very process.
 * **When a judge names another subject with certainty, look whether it is the better one.** The river was already in the game; the thing the judge saw was not, and it became the drawing.
+* **Slow change reads at once as a row of the same place at three times.** Fossil, bare rock to wood and atoll were all named at first sight, two with arrows and one without.
+* **A mountain built of even rings is a pyramid.** Give it five faces with ridges, let the rows of each face step in and out, and lean the top.
+* **Fine tiles beside coarse ones are two materials.** Soil in crumbs over bedrock in blocks was read as soil getting deeper, in one colour.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

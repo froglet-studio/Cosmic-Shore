@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: RockToForestFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 20c2fcb24d0e4b201cbed2d0f1f5b88a, type: 2}
+  - {fileID: 11400000, guid: 335ead4f6766aa70cb62d7d3c1d6a15d, type: 2}
+  - {fileID: 11400000, guid: 42d826b5b9e453ac3f345c1daa135e90, type: 2}
+  - {fileID: 11400000, guid: ca8bc57920ea9386f1d07e5ffe9123d5, type: 2}

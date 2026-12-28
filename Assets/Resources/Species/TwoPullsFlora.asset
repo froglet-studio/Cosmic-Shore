@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: TwoPullsFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 3981d34f77ad330fa6382cc4c2e97de3, type: 2}
+  - {fileID: 11400000, guid: 888cb99d0f478ee4feb1cbdf012811e0, type: 2}
+  - {fileID: 11400000, guid: a47a7ac2ea94aa3a9ee84b6738f639c8, type: 2}
+  - {fileID: 11400000, guid: d9c6b9d47927c8e171f57c1496c43b36, type: 2}

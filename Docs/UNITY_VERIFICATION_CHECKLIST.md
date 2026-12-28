@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 StoneMemory, RockToForest, IslandSinks, TwoPulls, HighLowLoudSoft, IceRiver (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **StoneMemory**: does the fish skeleton show inside the block?
+2. **RockToForest**: is the strip a wood growing up, or a jumble at the low end?
+3. **IslandSinks**: can you fly down into the third ring?
+4. **TwoPulls**: is the ring round the world water, or does it look like Saturn?
+5. **HighLowLoudSoft**: do the four waves stay apart from each other at a slant?
+6. **IceRiver**: are the peaks mountains, or pyramids?
+
 ## 🔴 TakenIn, OpenOrShut, MovingFloor, TurnsPairsOrRings, SeaWins (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

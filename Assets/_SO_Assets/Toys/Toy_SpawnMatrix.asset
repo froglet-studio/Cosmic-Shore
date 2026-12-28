@@ -25635,6 +25635,90 @@ MonoBehaviour:
     - shelf: MovingFloorFlora
       config: MovingFloor Flora Time
       id: a653fc40a06760a8ad5e80c7029e7fdc
+  - Name: TwoPulls
+    configs:
+    - shelf: TwoPullsFlora
+      config: TwoPulls Flora Charge
+      id: d9c6b9d47927c8e171f57c1496c43b36
+    - shelf: TwoPullsFlora
+      config: TwoPulls Flora Mass
+      id: 888cb99d0f478ee4feb1cbdf012811e0
+    - shelf: TwoPullsFlora
+      config: TwoPulls Flora Space
+      id: 3981d34f77ad330fa6382cc4c2e97de3
+    - shelf: TwoPullsFlora
+      config: TwoPulls Flora Time
+      id: a47a7ac2ea94aa3a9ee84b6738f639c8
+  - Name: HighLowLoudSoft
+    configs:
+    - shelf: HighLowLoudSoftFlora
+      config: HighLowLoudSoft Flora Charge
+      id: 6fb374ce1d01898140e43774485c1bfd
+    - shelf: HighLowLoudSoftFlora
+      config: HighLowLoudSoft Flora Mass
+      id: eb28d7b45bbe359e56dcc4436fb1bd5a
+    - shelf: HighLowLoudSoftFlora
+      config: HighLowLoudSoft Flora Space
+      id: ba2cf1408fff6ac7fbc3055974af9db7
+    - shelf: HighLowLoudSoftFlora
+      config: HighLowLoudSoft Flora Time
+      id: 67ecc47217e4d843049e78466ca1d442
+  - Name: IceRiver
+    configs:
+    - shelf: IceRiverFlora
+      config: IceRiver Flora Charge
+      id: ae3b5059f7b5e67ce2cc794335d953d6
+    - shelf: IceRiverFlora
+      config: IceRiver Flora Mass
+      id: 3a761edd3a1564dfd31d3cd8c4a24b69
+    - shelf: IceRiverFlora
+      config: IceRiver Flora Space
+      id: e10482d67541808ffaa78faa14524379
+    - shelf: IceRiverFlora
+      config: IceRiver Flora Time
+      id: fadfe1f448884e34d175f8d3dc5b3aea
+  - Name: StoneMemory
+    configs:
+    - shelf: StoneMemoryFlora
+      config: StoneMemory Flora Charge
+      id: 7d2f4c3f70ded6ff9a8c570a79ee9e37
+    - shelf: StoneMemoryFlora
+      config: StoneMemory Flora Mass
+      id: 7c24002a266916d443f85c17deedd0af
+    - shelf: StoneMemoryFlora
+      config: StoneMemory Flora Space
+      id: cf9f7098e1c6dc9c9e440e01939b89a8
+    - shelf: StoneMemoryFlora
+      config: StoneMemory Flora Time
+      id: ea08fa88c32bf13dff6350ac17a2a85a
+  - Name: RockToForest
+    configs:
+    - shelf: RockToForestFlora
+      config: RockToForest Flora Charge
+      id: 42d826b5b9e453ac3f345c1daa135e90
+    - shelf: RockToForestFlora
+      config: RockToForest Flora Mass
+      id: ca8bc57920ea9386f1d07e5ffe9123d5
+    - shelf: RockToForestFlora
+      config: RockToForest Flora Space
+      id: 20c2fcb24d0e4b201cbed2d0f1f5b88a
+    - shelf: RockToForestFlora
+      config: RockToForest Flora Time
+      id: 335ead4f6766aa70cb62d7d3c1d6a15d
+  - Name: IslandSinks
+    configs:
+    - shelf: IslandSinksFlora
+      config: IslandSinks Flora Charge
+      id: 196d3da5940738ceaebfc4d1c27c5661
+    - shelf: IslandSinksFlora
+      config: IslandSinks Flora Mass
+      id: 777e8b9a60b68a1572d41af9d12797d5
+    - shelf: IslandSinksFlora
+      config: IslandSinks Flora Space
+      id: 43f7e499e18f67a532ae5e003963e90c
+    - shelf: IslandSinksFlora
+      config: IslandSinks Flora Time
+      id: 6da0a37a5a249ffa7235898087b527c4
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -29356,6 +29440,18 @@ MonoBehaviour:
     Description: "A leaf is all mouths, and it knows when to keep them closed. Each element is its own plant."
   - Species: MovingFloor
     Description: "The fire stays put. It is the floor that leaves. Each element is its own plant."
+  - Species: TwoPulls
+    Description: "Twice a month they agree about the water. Each element is its own plant."
+  - Species: HighLowLoudSoft
+    Description: "The same air, told four ways to move. Each element is its own plant."
+  - Species: IceRiver
+    Description: "It is in no hurry, and nothing has ever stopped it. Each element is its own plant."
+  - Species: StoneMemory
+    Description: "The mud remembers what the sea forgot. Each element is its own plant."
+  - Species: RockToForest
+    Description: "Moss is only a forest that has just begun. Each element is its own plant."
+  - Species: IslandSinks
+    Description: "The mountain left and the garden round it stayed. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
