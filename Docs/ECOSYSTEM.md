@@ -19652,6 +19652,18 @@ And nine more, nine found in the kitchen, from ants with a melon to a bat with a
 
 They ask for a field with a rug down, a sandy bottom with bottles on it, a row of beans with slugs in it, a kitchen with jam in it and one with a shelf of painted eggs, a kitchen garden with a yard, a kitchen with a cat in it, a room with a dance floor, and a hot hill with mango trees all in a line.
 
+And seven more, seven more, from a lion with its mane in curlers to a hen in a washing machine:
+
+- **If Anybody Rings It Is Not In**: the whole face of a lion with its mane up in curlers, and the core's the nose.
+- **There Was Going to Be a Band but It Has All the Sticks**: an octopus at a drum kit with a stick in every arm, and the core's the big drum.
+- **All the Letters Have Been Late but They Smell Lovely**: the front of a post box with a bees' nest in it, and the core's in the comb.
+- **He Had Only Got as Far as the Bottom Ones**: the eye of a whale at a ship's porthole, and the core's the eye.
+- **He Has Pushed It All the Way In, He Did Not Like to Ride**: a bicycle wheel with a spider's web in the spokes, and the core's the hub.
+- **It Said It Would Give Them a Shout**: a ship's wheel with a parrot steering it in the captain's hat, and the core's the hub.
+- **She Is On Delicates and She Has Asked for a Bit Longer**: the round door of a washing machine with a hen going round in it, and the core's in the middle of the drum.
+
+They ask for a rock with grass round it, a sea bed with room for a crowd, a street corner with people posting things, a cold sea with a ship going slowly, a road with kerbs and a wall in the sun, an island with four hundred parrots and a table laid, and a kitchen with a towel in it.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

@@ -5293,6 +5293,19 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 If Anybody Rings It Is Not In, There Was Going to Be a Band but It Has All the Sticks, All the Letters Have Been Late but They Smell Lovely, He Had Only Got as Far as the Bottom Ones, He Has Pushed It All the Way In, He Did Not Like to Ride, It Said It Would Give Them a Shout, She Is On Delicates and She Has Asked for a Bit Longer (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **If Anybody Rings It Is Not In**: does it read as a lion's face, and do you see the curlers all round it?
+2. **There Was Going to Be a Band but It Has All the Sticks**: does it read as a drum kit, and do you see that every arm's got a stick?
+3. **All the Letters Have Been Late but They Smell Lovely**: does it read as a post box, and do you see the comb and the bees?
+4. **He Had Only Got as Far as the Bottom Ones**: does it read as an eye at a porthole, and do you see the sailor with his toothbrush?
+5. **He Has Pushed It All the Way In, He Did Not Like to Ride**: does it read as a bicycle wheel, and do you see the web and the spider?
+6. **It Said It Would Give Them a Shout**: does it read as a ship's wheel, and do you see the parrot and its hat?
+7. **She Is On Delicates and She Has Asked for a Bit Longer**: does it read as a washing machine, and do you see the hen, the eggs and the sock?
+8. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 Nobody at the Front Has Said Which Way It Is, It Can Get Out, It Just Likes to Have the Choice, It Has Asked If You Could Do the Beans With a Jug, There Is a Hole in All of Them and It Is the Same Hole, She Thinks It Is Somebody She Knows, It Wants a Bit More of Something and It Is Not Telling, It Is Not Stuck, It Is Doing the Middle, It Was Meant to Be a Lady but She Had Got the Bus Wrong, It Runs Down Into Its Ears but It Is Worth It (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
