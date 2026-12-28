@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, They Had Shared a Room All Summer and Never Turned Round to He Could Do an Eagle and He Could Do Your Mother (2026-12-27, `claude/forest-cells-214`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{beechmastwood,buroakwood,pinenutwood,templeblockwood,porchswingwood,hoarfrostwood,engravingwood,dogsledwood,treeoflifewood,komorebiwood,cockoftherockwood,drongowood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] They Had Shared a Room All Summer and Never Turned Round: in between two of the walls, down the soft side of one, round the core, and turn round.
+- [ ] His Mother Had Knitted It and He Was Not to Take It Off: in under the fringe, down over the knitting, round the core, and budge up.
+- [ ] There Were Two in Every Drawer and Somebody Had to Look: in from the top, down the steps of it, drawer by drawer, round the core, and look at the sea for a bit.
+- [ ] It Had Never Shut Its Eyes and It Was Beginning to Show: in at the mouth, along the scales, round to the tail, round the core, and let it have a minute.
+- [ ] It Creaked on the Way Back and Not on the Way There: in off the steps, along the seat, up a rope, round the core, and do not oil it.
+- [ ] She Had Gone to Bed a Branch and She Woke up a Bride: in along the branch, on the white side, round the core, and take your hat off.
+- [ ] He Had Cut the Whole of the Night and Left Out the Moon: in along a line, over the hill, past the tree, round the core, and go home.
+- [ ] They Were All Shouting and Then They Went and Were Not: in under the front, along a runner, up between the slats, round the core, and mush.
+- [ ] He Had Put Everybody In and Then There Was One More: in through a gap, along a bough to where it curls, round the core, and look for your mother.
+- [ ] There Was a Warm Bit and It Was Never Where You Left It: in down a bar of it, through the leaves, round the core, and shut your eyes.
+- [ ] He Could Not See Where He Was Going but He Looked Lovely: in over the crest, down the edge of it, along a wing, round the core, and go on.
+- [ ] He Could Do an Eagle and He Could Do Your Mother: in along a wire, round the flag, back along the other one, round the core, and put your vest on.
+
 ## 🔴 Twelve forests, There Were Seven Slots and There Were Six of Them to It Had Got His Name On and So He Had to Come Back (2026-12-27, `claude/forest-cells-213`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{knifeblockwood,platerackwood,snuffboxwood,cutlerycanteenwood,bilimbiwood,blackcapwood,canopywalkwood,hatblockwood,honeydipperwood,woodovenwood,hurdlewood,napkinringwood}.py`.

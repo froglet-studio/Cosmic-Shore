@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Could Not See Where He Was Going but He Looked Lovely Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Could Not See Where He Was Going but He Looked Lovely
+  Description: There was a wood that was always in a cloud, and there was a bough in it, and at five in the morning they all got up there. And they were orange. You could have warmed your hands. And they had each got a sort of a half a plate on their heads. And it came right down over the front. And there was one and his was the biggest that there had ever been. And he had never once seen his own dinner. And he had to do it by smell. And they all jumped up and down, and they made a noise like a pig with a whistle, and he did it with the best of them. And he had fallen off. And he had got back up, he had got up on the wrong bough. And there was a brown one, and she had come down to have a look, she had come on her own. And there were nineteen of them all shouting at her. And he was facing the other way. He was doing it to a fern. He was giving it everything. He had done the bow, and he had done the wings, and he had said something very nice about its eyes. And she had stood behind him for some time. And there was a bit of sun. And she had come round, and she had stood in front of the fern. And he had said, you have moved. And she had said, no. She had said, go on. Fly in over the crest, down the edge of it, along a wing, round the core, and go on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 82d4538e2f397627febcfacac1c5df30, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a2da9e04363664bae3e7f7d1595a7df2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 11900
+    FrenzyExit: 11300
+    RestlessEnterVolume: 23204200
+    RestlessExitVolume: 23201000
+    FrenzyEnterVolume: 23253600
+    FrenzyExitVolume: 23244000

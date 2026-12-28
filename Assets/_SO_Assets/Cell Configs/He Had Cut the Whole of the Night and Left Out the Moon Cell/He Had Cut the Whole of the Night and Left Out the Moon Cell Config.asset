@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Cut the Whole of the Night and Left Out the Moon Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Cut the Whole of the Night and Left Out the Moon
+  Description: It was a block and it was no bigger than a biscuit. And it was box, and it takes a hundred years to do an inch, and it is as hard as a tooth. And there was a mole and he had got a glass, and he had got a small sharp thing with a round handle. And you cut out the light, you see. You do not do the dark. The dark is there already. And he had put in a line, and he had put one next to it, and he had been at it for a bit, and that was the wind. And he had done a hill. And he had done a tree, and he had done it with its hands up. And he had to do it all the wrong way round, so that it would come right. He had got quite used to that. He had done it with his marriage. And he had done two people, and they were going home, they were about as big as a comma. And there was a lamp a long way off, and it was one dot. And there was a hole left in the sky. And he had sat back. And it was four in the morning, and he was a mole and he had never seen it. Everybody had told him. And he had gone out in the yard with his glass. And he had stood there some time. And he had come in, and he had cut it all away, he had not left a mark on it. And he had put his tools in the tin. And he had said, well, it was not like that at all. Fly in along a line, over the hill, past the tree, round the core, and go home.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6cf3d0e2725a120ae33cdfa8214f8c00, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 865b44818fb0aae1483c1bc2dd9cb13a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 44644200
+    RestlessExitVolume: 44641000
+    FrenzyEnterVolume: 44692600
+    FrenzyExitVolume: 44683000

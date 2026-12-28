@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Could Do an Eagle and He Could Do Your Mother Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Could Do an Eagle and He Could Do Your Mother
+  Description: There was a bird, and he was black, he was nothing to look at till he turned round. And he had got two long wires, and there was a flag on each of them, and it was like being followed by a pair of bees. And he could do anybody. He could do a kettle. And there were some meerkats, and they would find a beetle, and he would be up on a twig. And he would do an eagle. And they would all go down the hole, and there was the beetle. And he had it on toast. And they had got to know. So he did a jackal. And then he did a leopard, and he did a lorry. And there was a small one and she had looked at him. And she had not gone. And so he had done her mother. He had said, have you got your vest on. And she had gone down that hole like a cork. And it was a lovely summer. And there was a day and he had been up there, and there was a shadow, and he had not seen it. And there was a voice, it was quite a small one. And it had said, have you got your vest on. And he had gone. He had gone straight in the hole with everybody else, his flags and all. And it had gone over, it was an eagle, it was a real one. And they had all sat there in the dark. And she had looked at him. And she had passed him the beetle. Fly in along a wire, round the flag, back along the other one, round the core, and put your vest on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 55c253e7bf03f70b66c44e3680abd3f8, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a5c471b1810ab80615ea45cdcc884c8d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e577c54fa1a09a952eddf6e16c7d0004, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 7183200
+    RestlessExitVolume: 7180000
+    FrenzyEnterVolume: 7232600
+    FrenzyExitVolume: 7223000

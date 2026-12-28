@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was a Warm Bit and It Was Never Where You Left It Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was a Warm Bit and It Was Never Where You Left It
+  Description: It was dark in there and it was green, and there was a hole in the roof. And it came down. It came down in long bars and it leaned a bit, there were small things going up and down in it. And where it got to the floor it was warm. And there was a tortoise and she had found it. And she had got in, and she had put her head out, and she had shut her eyes. And it had been the best thing that ever happened. And then her tail was cold. And she had opened her eyes and it had gone, it was over there. It had only gone about a foot. And so she had got up. And that takes a while. And she had got there, and she had got in, and she had put her head out. And that was her morning. And there was a hare and he had come through, he was on his way somewhere, he had gone straight in one side of it and out of the other. And he had not noticed. And she had thought, well, that is a pity. And she had gone right across that wood by tea time, she had seen a thing or two. There was a log. There was a beetle in there who had it at noon. They had nodded. And it had got long and thin, and it was up a tree, and she had looked at it. And she had said, same time tomorrow. And it goes back in the night to the beginning, and so does she. Fly in down a bar of it, through the leaves, round the core, and shut your eyes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 333359f038b1acb67654d44eeb86f56f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8b712ffd5481066fcd81f8092b0e28e8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 13500
+    FrenzyExit: 12900
+    RestlessEnterVolume: 50364200
+    RestlessExitVolume: 50361000
+    FrenzyEnterVolume: 50413600
+    FrenzyExitVolume: 50404000

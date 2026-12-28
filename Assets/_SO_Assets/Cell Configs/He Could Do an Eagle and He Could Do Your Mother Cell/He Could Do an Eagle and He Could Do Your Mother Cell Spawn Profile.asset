@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: He Could Do an Eagle and He Could Do Your Mother Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 24be62e8058444dd4b6a9b570aa0f1b8, type: 2}
+  - {fileID: 11400000, guid: 2b8fd41e821b92b3cc651352889324ca, type: 2}
+  - {fileID: 11400000, guid: 8dcc7a53d34d921dd8501f02794cb1c3, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 8c7ed57ef72ccc4cef52118e79f4d5d3, type: 2}
+  - {fileID: 11400000, guid: 05057f0cd5407afdd2e6dcd4da76cf51, type: 2}
+  - {fileID: 11400000, guid: 5368b24a89134a351662c9db93831829, type: 2}
+  - {fileID: 11400000, guid: 2e14a2502aad98fb6589f09001cac279, type: 2}
+  - {fileID: 11400000, guid: 909a79cdfaf7b5c2e417c46abf7858bc, type: 2}
+  - {fileID: 11400000, guid: f7a0743e9db75eac96e8b46616fc8ade, type: 2}

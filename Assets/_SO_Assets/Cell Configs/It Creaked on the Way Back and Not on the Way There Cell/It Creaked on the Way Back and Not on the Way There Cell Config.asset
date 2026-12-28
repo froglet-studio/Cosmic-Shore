@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Creaked on the Way Back and Not on the Way There Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Creaked on the Way Back and Not on the Way There
+  Description: There was a house and there was a porch on it, and there was a swing. And it went, and it creaked, and it went. And there were two of them. And they had sat on it when they were courting, there was a gap you could have got a cow in. And they did not say much. She had said, it is close. And he had said, it is. And it had creaked. And the gap had got a bit smaller. And that was the most of a year. And there was a baby on it, and there were three, and there was one that you could not get off to sleep any other way, he had pushed it with the one foot till it was light. And there was a hound underneath. There had always been one, it was not always the same one. And there had been some bad news, and they had sat out on it with a blanket. And it had said it for them. It had gone, it had creaked, it had gone. And they had got very old and there was no gap. And there was a man and he had come with an oil can. And he had said, I will soon have that sorted for you. And the both of them had put their feet down. And it had stopped. And you had never heard anything like it. It was awful, you could hear the clock. And she had said, no, you are all right. And he had gone and put his can back in his van. Fly in off the steps, along the seat, up a rope, round the core, and do not oil it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 860c4e8745fc685a68d2258db9ddfa1c, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9e91330e80d2dfcd1662002b8690498e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0d31c35c7d3d830f329228e9f6009134, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 14800
+    FrenzyExit: 14200
+    RestlessEnterVolume: 25090200
+    RestlessExitVolume: 25087000
+    FrenzyEnterVolume: 25138600
+    FrenzyExitVolume: 25129000

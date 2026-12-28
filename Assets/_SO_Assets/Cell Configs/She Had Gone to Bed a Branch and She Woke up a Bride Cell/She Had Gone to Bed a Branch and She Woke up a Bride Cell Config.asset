@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Gone to Bed a Branch and She Woke up a Bride Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Gone to Bed a Branch and She Woke up a Bride
+  Description: There had been a fog all night, and it was so cold that it had gone stiff. And there was a branch over a gate. And she was nobody, she was elder, somebody had hung a glove on her once. And she had been asleep. And the fog had come by and it had stopped at her. It had left a bit of itself, and it had come by again. And it had been so quiet. And in the morning she had looked at her arm. And there were feathers on it. They were white, there were hundreds, they were all the way down, and every one of them had got little ones. And the gate had looked at her. And the gate had known her for years. And he had said, by heck. And there was a sheep and she had gone and stood next to her, to be in it. And there was not a sound. And everybody had come out to look, there were some rooks, and there was a man with a barrow and he had taken his hat off. And it was twenty past nine. And there was the sun, he had come up over the hedge, he had got his good red face on. And he had seen her. And he had come straight over. And that was that, there was a tick, and there was another one. And it had all come down round her feet like a lot of rice. And she had said, it was only ever the one morning. And the gate had said, I was there. Fly in along the branch, on the white side, round the core, and take your hat off.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6724c02add1fb3a92fdd8286bf5242a9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0cd5d986d46ad805f187b95132e5d1ac, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 84442b4bc74806f866ed98dc96afd630, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 15000
+    FrenzyExit: 14400
+    RestlessEnterVolume: 17716200
+    RestlessExitVolume: 17713000
+    FrenzyEnterVolume: 17766600
+    FrenzyExitVolume: 17757000

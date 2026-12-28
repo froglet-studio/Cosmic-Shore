@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Shared a Room All Summer and Never Turned Round Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Shared a Room All Summer and Never Turned Round
+  Description: There were two of them in there and it was dark. And it was hairy on the outside, and it was like the inside of a good glove. And they had got three corners each, and you had to be careful. And they had had their backs to each other since the May. And they talked, there was not a lot else. And one would say, are you up. And the other one would say, I have got my knee in your side of it. And they had told each other everything. And one of them wanted to be a boat. And there was a noise. It was a morning in October, and it was a sort of a creak. And there was a line of light down the one side, and there was a line down the other, and it was coming open. All the four walls were going out like a flower. And they had never seen anything. And there was the whole of a wood out there and it was on fire, it was all gold, it was coming down in handfuls. And neither of them had said a word. And then one of them had turned round. And he had said, oh. He had said, it is you. And she had said, you have got a kind face. And there was a wind and he had looked at her, and she had looked at the ground. And she had said, after three. And there was a dormouse with a basket and she had missed the both of them. Fly in between two of the walls, down the soft side of one, round the core, and turn round.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8187367df97dee5bdc6e8d8e87edd95d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 07bcdcc4de7623d1d08a6f99fa8f3f53, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 12600
+    FrenzyExit: 12000
+    RestlessEnterVolume: 25165200
+    RestlessExitVolume: 25162000
+    FrenzyEnterVolume: 25212600
+    FrenzyExitVolume: 25203000

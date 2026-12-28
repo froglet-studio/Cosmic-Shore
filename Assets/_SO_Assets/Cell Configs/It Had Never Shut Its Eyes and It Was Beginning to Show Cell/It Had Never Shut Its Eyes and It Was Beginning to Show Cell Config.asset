@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Never Shut Its Eyes and It Was Beginning to Show Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Never Shut Its Eyes and It Was Beginning to Show
+  Description: It was a fish and it was made of camphor, and it was round, and somebody had hollowed it out through the mouth. And that was for a reason. And the reason was that a fish does not shut its eyes, not at night, not ever. And so it was put there by the cushion, and a man hit it with a stick. And it said, tok. And you were not to nod off. And there was a panda and he was new. And it was four in the morning, and it was cold, and there was all that singing on the one note. And it was very nice. And he had thought, I will just rest the one eye. And it had said, tok. And he had sat up. And it had said, tok, and it had said, tok. And it had been doing it for three hundred years. And its eyes were like plates. And one day there was a frost, and the man with the stick was very old, he had got a cough. And it had said tok, and there was a bit of a gap. And it had said tok. And there was no other one. And it was the panda that had looked. He was sat there with the stick in his hand and his chin on his chest. And it was so quiet. And the panda had got up, and he had put a blanket on him. And he had got another one. And there was nothing that you could do about the eyes. So he had put a hat over them. Fly in at the mouth, along the scales, round to the tail, round the core, and let it have a minute.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 542d3f7357a384012e1bc9f704a484e4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dee321ec4999da0a5ce8224c72e49e61, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e5e5b4ea56fb42b4f697d0d5cc22ea5c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 11600
+    FrenzyExit: 11000
+    RestlessEnterVolume: 60655200
+    RestlessExitVolume: 60652000
+    FrenzyEnterVolume: 60706600
+    FrenzyExitVolume: 60697000
