@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 EveryoneTalks, JoinTheDots, AllOfThemWet, GrownSinceSpring, StillGrowingIntoIt, EverybodyOut (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **EveryoneTalks**: do the kakapo and the budgerigars read as parrots?
+2. **JoinTheDots**: is the Lion found without being told?
+3. **AllOfThemWet**: is the horned frog a frog and not a cat?
+4. **GrownSinceSpring**: four different deer?
+5. **StillGrowingIntoIt**: does the nestling's open beak read?
+6. **EverybodyOut**: does the cranesbill read as a seed pod?
+
 ## 🔴 NotBeforeApril, OneCurlAtATime, FinishYourPlate, HeadFirst, NeverLockedOut, AsleepMostOfTheYear (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

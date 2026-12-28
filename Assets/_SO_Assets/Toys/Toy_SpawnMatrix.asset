@@ -35113,6 +35113,90 @@ MonoBehaviour:
     - shelf: NotBeforeAprilFlora
       config: NotBeforeApril Flora Time
       id: aa527b686f29529b417a014e76a5ef18
+  - Name: GrownSinceSpring
+    configs:
+    - shelf: GrownSinceSpringFlora
+      config: GrownSinceSpring Flora Charge
+      id: 7dd04ddd0453a8269f73aa1e7749331d
+    - shelf: GrownSinceSpringFlora
+      config: GrownSinceSpring Flora Mass
+      id: 5e110840eb8f36f769c7c698dbfd897e
+    - shelf: GrownSinceSpringFlora
+      config: GrownSinceSpring Flora Space
+      id: 5b70b661002346c01cf27b2a14fe2aef
+    - shelf: GrownSinceSpringFlora
+      config: GrownSinceSpring Flora Time
+      id: c743f7e237c5eeac1581f13a4f76d304
+  - Name: StillGrowingIntoIt
+    configs:
+    - shelf: StillGrowingIntoItFlora
+      config: StillGrowingIntoIt Flora Charge
+      id: 0911fa9bfd5f342da699539e743aedb3
+    - shelf: StillGrowingIntoItFlora
+      config: StillGrowingIntoIt Flora Mass
+      id: 59e3d963fbe7a31c3dedefff68375e17
+    - shelf: StillGrowingIntoItFlora
+      config: StillGrowingIntoIt Flora Space
+      id: 006a54333757f5f24a6defc51ae4b6db
+    - shelf: StillGrowingIntoItFlora
+      config: StillGrowingIntoIt Flora Time
+      id: 532781368c0e82636e8cf199a5f13dd7
+  - Name: AllOfThemWet
+    configs:
+    - shelf: AllOfThemWetFlora
+      config: AllOfThemWet Flora Charge
+      id: bcb86df5be8e23cdfd44075ea4b6fd03
+    - shelf: AllOfThemWetFlora
+      config: AllOfThemWet Flora Mass
+      id: af0f987a9f760730fbc6049ce21db7a4
+    - shelf: AllOfThemWetFlora
+      config: AllOfThemWet Flora Space
+      id: c4bac398408e4843f28071f1439e0bfd
+    - shelf: AllOfThemWetFlora
+      config: AllOfThemWet Flora Time
+      id: f295ad8f9e85999336abb5457387e920
+  - Name: EveryoneTalks
+    configs:
+    - shelf: EveryoneTalksFlora
+      config: EveryoneTalks Flora Charge
+      id: 2a19eeb9d2311a5c71c45c7a3c3e6c67
+    - shelf: EveryoneTalksFlora
+      config: EveryoneTalks Flora Mass
+      id: c81cdaa68d4f6a6ba57981c8dfb2d177
+    - shelf: EveryoneTalksFlora
+      config: EveryoneTalks Flora Space
+      id: 937bb808d11bc480264723d8cd51248e
+    - shelf: EveryoneTalksFlora
+      config: EveryoneTalks Flora Time
+      id: eaaac688dd97193c41bdaca5149e46d7
+  - Name: EverybodyOut
+    configs:
+    - shelf: EverybodyOutFlora
+      config: EverybodyOut Flora Charge
+      id: c99457ea05935aad0100322c0804a494
+    - shelf: EverybodyOutFlora
+      config: EverybodyOut Flora Mass
+      id: 90b6c6ea23abb8b2be8a6a56cc0f0014
+    - shelf: EverybodyOutFlora
+      config: EverybodyOut Flora Space
+      id: 3afe0ac8d2f69129bf2b186cc6f82580
+    - shelf: EverybodyOutFlora
+      config: EverybodyOut Flora Time
+      id: 7032bd48872e22c13003c3a8670a4878
+  - Name: JoinTheDots
+    configs:
+    - shelf: JoinTheDotsFlora
+      config: JoinTheDots Flora Charge
+      id: eb8a664b9e02fa3c28b580d0310b9050
+    - shelf: JoinTheDotsFlora
+      config: JoinTheDots Flora Mass
+      id: 64b4d685e5958f647a02b01ef6951efc
+    - shelf: JoinTheDotsFlora
+      config: JoinTheDots Flora Space
+      id: dedcc2ba1dfc7fef4ff04b7828156d37
+    - shelf: JoinTheDotsFlora
+      config: JoinTheDots Flora Time
+      id: d80fd3a39cfa7c44a5f748ee7eeb0ba2
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -40188,6 +40272,18 @@ MonoBehaviour:
     Description: "The scallop has two hundred eyes and still bumps into things. Each element is its own plant."
   - Species: NotBeforeApril
     Description: "Whatever it is, it can wait until April. Each element is its own plant."
+  - Species: GrownSinceSpring
+    Description: "All of it bone, all of it new this year, and all of it on the floor by March. Each element is its own plant."
+  - Species: StillGrowingIntoIt
+    Description: "The feet arrived first. The rest is on its way. Each element is its own plant."
+  - Species: AllOfThemWet
+    Description: "The song is about rain. They are all about rain. Each element is its own plant."
+  - Species: EveryoneTalks
+    Description: "Three of them repeat what you said. The fourth walked off. Each element is its own plant."
+  - Species: EverybodyOut
+    Description: "One shakes, one splits, one floats and one goes off like a spring. Each element is its own plant."
+  - Species: JoinTheDots
+    Description: "You have to be told which one is the lion. After that you always know. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
