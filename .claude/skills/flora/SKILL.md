@@ -1383,6 +1383,8 @@ Each of these was wrong in the first picture and right after the change named.
 * A cut trunk needs its wedge to meet at a solid core and one branch stub, or it is an arena or a cable.
 * One animal in four moods, or four animals doing one thing, is named as a set at once: whole bodies side on, 115 units between the columns.
 * A head low is a horse grazing, a head hung with a hind hoof tipped is only just a horse asleep.
+* Four panels on one idea carry their weakest member: a plain ball or a straight stick is read from its neighbours, so give the other three a clear act.
+* An elephant needs its whole body: heads alone read as beetles.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

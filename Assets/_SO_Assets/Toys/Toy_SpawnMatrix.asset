@@ -32761,6 +32761,90 @@ MonoBehaviour:
     - shelf: GoodNightAllFourFlora
       config: GoodNightAllFour Flora Time
       id: 3dad934b88ab850680ec0df8b3c5f09e
+  - Name: WatchTheEars
+    configs:
+    - shelf: WatchTheEarsFlora
+      config: WatchTheEars Flora Charge
+      id: 1018a3d3c780f7450a6d68a25a0ed979
+    - shelf: WatchTheEarsFlora
+      config: WatchTheEars Flora Mass
+      id: 731fad1bcff10adb6a0d3facff325bf0
+    - shelf: WatchTheEarsFlora
+      config: WatchTheEars Flora Space
+      id: b933475ddb831f3bc9439ebd25afda5d
+    - shelf: WatchTheEarsFlora
+      config: WatchTheEars Flora Time
+      id: 112bb46e7c4ee780280a81af0a9c37dc
+  - Name: NobodyHasLookedYet
+    configs:
+    - shelf: NobodyHasLookedYetFlora
+      config: NobodyHasLookedYet Flora Charge
+      id: 0b693d3c48afc662689ba22d35fe3305
+    - shelf: NobodyHasLookedYetFlora
+      config: NobodyHasLookedYet Flora Mass
+      id: b68e70a72be9d425d8495ad603872672
+    - shelf: NobodyHasLookedYetFlora
+      config: NobodyHasLookedYet Flora Space
+      id: 1fdd3b80f310bce66fb5176fe52f2596
+    - shelf: NobodyHasLookedYetFlora
+      config: NobodyHasLookedYet Flora Time
+      id: f1bbf29731517022ce9bd4291b176d0a
+  - Name: NoLegsFourWays
+    configs:
+    - shelf: NoLegsFourWaysFlora
+      config: NoLegsFourWays Flora Charge
+      id: d77f963d49490ade849b4f2cd289e872
+    - shelf: NoLegsFourWaysFlora
+      config: NoLegsFourWays Flora Mass
+      id: 3712286fdd76d1de5159c4bb72fa3694
+    - shelf: NoLegsFourWaysFlora
+      config: NoLegsFourWays Flora Space
+      id: a6bff64757a4e6a2b5ccb7668b4700a9
+    - shelf: NoLegsFourWaysFlora
+      config: NoLegsFourWays Flora Time
+      id: 56f89d21e7b47ce0a08fadcc3bc394d9
+  - Name: NoSeedsNeeded
+    configs:
+    - shelf: NoSeedsNeededFlora
+      config: NoSeedsNeeded Flora Charge
+      id: a0774811af8778d827f85d1818eaa4d8
+    - shelf: NoSeedsNeededFlora
+      config: NoSeedsNeeded Flora Mass
+      id: 01cda8a692f6cb8f41719d25c2e2d266
+    - shelf: NoSeedsNeededFlora
+      config: NoSeedsNeeded Flora Space
+      id: 5829386667d6fdf0a482f1032fa77d25
+    - shelf: NoSeedsNeededFlora
+      config: NoSeedsNeeded Flora Time
+      id: 6f6d27768c2c9648c42bd756f7718b6c
+  - Name: ParasolBlanketRudder
+    configs:
+    - shelf: ParasolBlanketRudderFlora
+      config: ParasolBlanketRudder Flora Charge
+      id: 0dc4ccc410db0d68c049337725c680d0
+    - shelf: ParasolBlanketRudderFlora
+      config: ParasolBlanketRudder Flora Mass
+      id: a26fca382b745c0afa5c43e5fb7c5d05
+    - shelf: ParasolBlanketRudderFlora
+      config: ParasolBlanketRudder Flora Space
+      id: b3e6042f5b9058e857e63c8b474bded5
+    - shelf: ParasolBlanketRudderFlora
+      config: ParasolBlanketRudder Flora Time
+      id: b121a7337ce7b1d358e8d9f372ffb621
+  - Name: OneNoseFourJobs
+    configs:
+    - shelf: OneNoseFourJobsFlora
+      config: OneNoseFourJobs Flora Charge
+      id: ef8b65c3bc88a2087c389bdd5e6cce66
+    - shelf: OneNoseFourJobsFlora
+      config: OneNoseFourJobs Flora Mass
+      id: c0069b6597bc435e22cb97ab231e859f
+    - shelf: OneNoseFourJobsFlora
+      config: OneNoseFourJobs Flora Space
+      id: cd55951d647a22256f767e7ae172a819
+    - shelf: OneNoseFourJobsFlora
+      config: OneNoseFourJobs Flora Time
+      id: 6922afccd49e851cf5d8aa0039bf390b
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -37500,6 +37584,18 @@ MonoBehaviour:
     Description: "Every one of them is talking. Each element is its own plant."
   - Species: GoodNightAllFour
     Description: "Only one of them ever lies down. Each element is its own plant."
+  - Species: WatchTheEars
+    Description: "Ask before you pat the second one. Each element is its own plant."
+  - Species: NobodyHasLookedYet
+    Description: "She has seen better. Each element is its own plant."
+  - Species: NoLegsFourWays
+    Description: "It mislaid its legs and hasn't looked for them. Each element is its own plant."
+  - Species: NoSeedsNeeded
+    Description: "All of the children are the same person. Each element is its own plant."
+  - Species: ParasolBlanketRudder
+    Description: "It has never once lost it. Each element is its own plant."
+  - Species: OneNoseFourJobs
+    Description: "It can also smell with it. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

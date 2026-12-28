@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 NoLegsFourWays, NoSeedsNeeded, WatchTheEars, NobodyHasLookedYet, OneNoseFourJobs, ParasolBlanketRudder (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NoLegsFourWays**: does the straight snake read as a snake?
+2. **NoSeedsNeeded**: strawberry, potato, bulb, leaf?
+3. **WatchTheEars**: which horse would you not pat?
+4. **NobodyHasLookedYet**: peacock, frigatebird, lizard, frog?
+5. **OneNoseFourJobs**: what is each trunk doing?
+6. **ParasolBlanketRudder**: is the sleeping squirrel plain?
+
 ## 🔴 FourMoodsOneCat, SaysItWithTheTail, GoodNightAllFour, NoPramNeeded, ThreeWeeksToGo, HoldingHands (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
