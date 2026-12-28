@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Cannot Get to Sleep for Its Own Head Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Cannot Get to Sleep for Its Own Head
+  Description: There's a road in Finland and there's no lights on it, and there's reindeer on it. And they don't move, they just look at you. So there's a man with a pot of paint, and it's that paint they have for bicycles. And he's done the antlers. He's done forty of them, and he's got it on his trousers. And it got dark. And somebody's come round the corner in a van and there's a Christmas tree in the road, and it's walked off. And he's rung the police. And they've said, how many branches. And the reindeer's laid down for the night and it's shut its eyes. And it's opened them again. It's like trying to go to sleep in a chip shop.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 65d57b4c746b60feab02767f8e8f4027, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bc0d4ca13430346b8e7b8a7f70ce5931, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b5aae863a660e7676da3aa9aaf089b22, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7000
+    RestlessExit: 6800
+    FrenzyEnter: 15100
+    FrenzyExit: 14500
+    RestlessEnterVolume: 35372200
+    RestlessExitVolume: 35369000
+    FrenzyEnterVolume: 35422600
+    FrenzyExitVolume: 35413000

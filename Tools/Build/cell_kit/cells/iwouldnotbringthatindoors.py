@@ -218,7 +218,7 @@ SHOTS = {
     "smoke": eye([520, 640, -1020], [0, 520, 0], 86),
     "dance": eye([760, 420, 760], [0, -260, 0], 92),
 }
-PARTS = {"nucleus": "Suds", "membrane": "Flames", "cytoplasm": ("Spark", "even"), "sky": "Cloister"}
+PARTS = {"nucleus": "Stegosaurus", "membrane": "Flames", "cytoplasm": ("Spark", "even"), "sky": "Cloister"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

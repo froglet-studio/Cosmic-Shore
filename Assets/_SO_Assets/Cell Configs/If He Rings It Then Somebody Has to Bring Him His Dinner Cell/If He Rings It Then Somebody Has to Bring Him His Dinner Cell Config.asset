@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: If He Rings It Then Somebody Has to Bring Him His Dinner Cell Config
+  m_EditorClassIdentifier:
+  CellName: If He Rings It Then Somebody Has to Bring Him His Dinner
+  Description: There was a professor. And he had a dog, and he had a bell. And he rang it, and he gave the dog his dinner. And he did that every day for a month, and he wrote it all down. And then he rang it, and there was no dinner. And the dog dribbled. And the professor was so pleased that he got a medal. And the dog had been thinking as well. And he had a small book. And he had written, when I dribble, he writes. And one night he got out by the scullery, and he went to the bottom of the garden. And there was a bush there. And it had got about four thousand of them. And he sat down in front of it, and he looked over his shoulder. And he put up a paw. And he rang one. And a light came on. And there were feet on the stairs, and the professor came out in his nightshirt with a bowl. And he did not know why. And the dog wrote it down. And he has rung it eleven times since tea. He has had to let his collar out. Fly in through the strings, along the row, and ring as many as you can carry.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5fd6f84eaf9a18fbecabda32886e8db3, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cd226db8e7048b5865d5113ad516e408, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a4f1d0e21205175f4303f292d2ea290d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 41242200
+    RestlessExitVolume: 41239000
+    FrenzyEnterVolume: 41288600
+    FrenzyExitVolume: 41279000

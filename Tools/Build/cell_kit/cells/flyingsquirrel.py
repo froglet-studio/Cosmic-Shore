@@ -16,7 +16,7 @@ KEY = "flyingsquirrel"
 SEED = 1238
 NAME = "Strictly Speaking, It Is Falling"
 DESCRIPTION = "It has a loose skin from its wrists to its ankles, and huge eyes, and a flat tail for steering. It runs to the end of the branch, and does not stop, and holds out all four corners of itself. It goes a hundred metres like that in the dark without a sound, and turns round a tree on the way, and lands on the next one with its head already pointing up, in case an owl was watching. Come up at it from below, along the edge of the skin from hand to foot, under the core where it hangs against its stomach, and out along the tail."
-PARTS = {"nucleus": "Hamsterwheel", "membrane": "Compasses", "cytoplasm": ("Samara", "streams"), "sky": "Cloudtops"}
+PARTS = {"nucleus": "Hamsterwheel", "membrane": "Compasses", "cytoplasm": ("Offthecliff", "streams"), "sky": "Pigsmight"}
 ORIGIN = {
     "maker": "a living flying squirrel between two old trees at night",
     "today": "a creature either has wings or stays on its branch",

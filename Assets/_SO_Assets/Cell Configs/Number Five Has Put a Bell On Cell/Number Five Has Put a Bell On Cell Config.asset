@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Number Five Has Put a Bell On Cell Config
+  m_EditorClassIdentifier:
+  CellName: Number Five Has Put a Bell On
+  Description: There's a hedgehog and he needs a mile. Every night. And it's all fences now. So there's a lady on the end and she's cut a hole in the bottom of hers, it's as big as a side plate. And she's gone next door and she's told them. And they've cut one. And it's gone all the way round, there's eight of them done it, and they'd not spoken since the parking. And there's one done his with a little arch, and he's put slates on it. And there's one says library, it's got a ramp. And there's a feller at number five, he wasn't having it. He said, I've just had that fence done. And he's come down in the night for a glass of water and there's a hedgehog looking at his fence. It wasn't doing anything. It was just stood there. And he's gone and got his saw. He was out there in his pyjamas. And it said thank you. Well it sneezed.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fe9b6575b2446747943697f56bd93cbd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 28730947ad1ff2b1184452af89df1c64, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 15500
+    FrenzyExit: 14900
+    RestlessEnterVolume: 48251200
+    RestlessExitVolume: 48248000
+    FrenzyEnterVolume: 48300600
+    FrenzyExitVolume: 48291000

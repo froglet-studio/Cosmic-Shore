@@ -17,7 +17,7 @@ SEED = 1361
 NAME = "It Left You a Stick"
 DESCRIPTION = "It was taking a stick home, and it was a very good stick, and then it saw your watch. It can't carry two things. So it put the stick down, just where the watch had been, and it went home with the watch. That's how you get robbed by a pack rat, you get up in the morning and somebody has paid. It's got a bottle top, and a spoon, and a bone, and a set of teeth, and a policeman's badge. They all go on the heap, and it lives in the heap, and its grandmother did, and it all sets hard like toffee. There is one that's been going for fifty thousand years. You could ask for the watch back. You'd need something better."
 SUBJECT = "A pack rat, a wood rat or trade rat, on its midden of collected objects, which leaves one thing when it takes another."
-PARTS = {"nucleus": "Cheeseboard", "membrane": "Keys", "cytoplasm": ("Pockets", "even"), "sky": "Attic"}
+PARTS = {"nucleus": "Cheeseboard", "membrane": "Keys", "cytoplasm": ("Pockets", "even"), "sky": "Notafool"}
 ORIGIN = {
     "maker": "living pack rats, and things left lying about",
     "today": "a creature that takes one thing and leaves another",

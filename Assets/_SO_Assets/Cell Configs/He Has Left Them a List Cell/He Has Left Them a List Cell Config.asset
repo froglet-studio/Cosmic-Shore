@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Left Them a List Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Left Them a List
+  Description: The core is the list. He is a burglar, he is called Clovis, and he came in at the back for the spoons. And he had a look round with his torch. Well, he said, I can not work in this. There were crumbs. There was a pan that had been left to soak since the summer. So he thought that he would just do the draining board, and then you see what the rest of it looks like. He did the plates. He did behind the stove, he found a badger. He had the rugs out over a branch and he gave them such a belting. And the bears got back from their holidays, and the mother put her paw on the door and it did not squeak, and she thought, we have been robbed. They went round holding hands. Nothing had gone. You could see your face in it. There were clean sheets on, with the corners folded, and he had cut the crusts off something. And it was pinned up by the kettle, in ever such nice writing, it said, soap. It said, more soap, a stiff brush, and whoever has the little bed is to wipe his feet. They went to bed ever so quiet. They got the soap. They leave the window open for him on Thursdays, and they go round before he comes, all of them, with a cloth, so that he does not think that they live like that.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: deeb31c205de14f443b39515387ede69, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69ea21160d2a5965a324dfdd9a85592e, type: 3}
+  Sky: {fileID: 2100000, guid: 22b8efd3b60878560ab27e0231724133, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ac98fd54d45e3eaf31316c336c91825c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d1d32c1a37a36f673c59e488c7868725, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11200
+    RestlessExit: 11000
+    FrenzyEnter: 23200
+    FrenzyExit: 22600
+    RestlessEnterVolume: 174735200
+    RestlessExitVolume: 174732000
+    FrenzyEnterVolume: 174789600
+    FrenzyExitVolume: 174780000

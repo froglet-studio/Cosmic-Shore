@@ -205,7 +205,7 @@ SHOTS = {
     "saint": eye([-860, 200, -640], [-520, -480, 0], 96),
     "above": eye([60, 1100, -360], [0, -300, 0], 106),
 }
-PARTS = {"nucleus": "Vault", "membrane": "Zellige", "cytoplasm": ("Reading", "even"), "sky": "Nave"}
+PARTS = {"nucleus": "Torchlady", "membrane": "Comicpage", "cytoplasm": ("Reading", "even"), "sky": "Nave"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

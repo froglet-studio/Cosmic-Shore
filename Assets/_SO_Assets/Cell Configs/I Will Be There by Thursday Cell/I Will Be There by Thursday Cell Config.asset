@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: I Will Be There by Thursday Cell Config
+  m_EditorClassIdentifier:
+  CellName: I Will Be There by Thursday
+  Description: It comes down off the ceiling in ropes. I will be there by Thursday, says the milkman, with one foot up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6a2058a8103020b352085a7d87e27c20, type: 3}
+  Sky: {fileID: 2100000, guid: 65d57b4c746b60feab02767f8e8f4027, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 05b42d7d26e06f6c1009f4573e500736, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 85fb683b40ac3275c29e2db2899cc0d2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12500
+    RestlessExit: 12300
+    FrenzyEnter: 22000
+    FrenzyExit: 21400
+    RestlessEnterVolume: 201703200
+    RestlessExitVolume: 201700000
+    FrenzyEnterVolume: 201749600
+    FrenzyExitVolume: 201740000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is a Very Good Dark, It Will Not Fade Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is a Very Good Dark, It Will Not Fade
+  Description: The core is a new roll. It has only come up this morning. You cannot get a good dark any more, not in a town, there is always a light on somewhere. But there is a cave under Harrow Scar where it has never been touched, and a Mr. Quill has got the lease. He cuts it himself. He brings it up on rolls and he sells it by the yard. There is a plain, and there is a heavy, and there is one with a bit of a sparkle for best. People have it for behind the curtains, and there is a man who does the pictures who takes nine yards a week. He runs it out along the counter against the brass rule, and he folds it, and he says, keep that in the bag until you get it home. And there was a small boy who came in with his mum. She wanted four yards for his window. It was June, and it was light until all hours, and he would not go off. And he did not say anything, he got hold of her coat. And Mr. Quill saw that. He leaned down. He said, what is it? And the boy said that he did not like it. And Mr. Quill thought about it, he looked all along the shelves, and he got right up the ladder, and he brought down a little short end that he had put by. He unrolled it on the counter. It had got a night light in it. It was about as big as a pea, a long way in. Somebody had left it on. He said that he did not charge for that.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d4aa306d7f46d153a55fd4afe15629ad, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b3ba7d9e68793e2dae547b8cc556e878, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f1b2221a6c8e06758ff30e4f92c639c3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13600
+    RestlessExit: 13400
+    FrenzyEnter: 26100
+    FrenzyExit: 25500
+    RestlessEnterVolume: 192887200
+    RestlessExitVolume: 192884000
+    FrenzyEnterVolume: 192949600
+    FrenzyExitVolume: 192940000

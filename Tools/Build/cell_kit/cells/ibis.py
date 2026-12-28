@@ -17,7 +17,7 @@ SEED = 1366
 NAME = "It Used to Be a God"
 DESCRIPTION = "It invented writing. It did the sums at the end of the world, it stood beside the scales when they weighed your heart, and it wrote down the answer. People who wanted something would buy one, and have it wrapped in linen, and leave it in a jar underground, and there are four million of them still down there waiting for a reply. Then nothing happened for two thousand years. Now it lives in the park. It has got a beak like a pair of tongs and it can get right down past the coffee cups. It has got a chip. Somebody on the next bench says a word for what it is. It turns its head, and looks at them, and it writes it down."
 SUBJECT = "An Australian white ibis, the bin chicken, scavenging in a litter bin; the sacred ibis of Thoth in ancient Egypt."
-PARTS = {"nucleus": "Birdcage", "membrane": "Bottles", "cytoplasm": ("Breakfast", "even"), "sky": "Downtown"}
+PARTS = {"nucleus": "Birdcage", "membrane": "Bottles", "cytoplasm": ("Breakfast", "even"), "sky": "Notafish"}
 ORIGIN = {
     "maker": "living ibises, and somebody's lunch",
     "today": "a creature that was worshipped once and doesn't mention it",

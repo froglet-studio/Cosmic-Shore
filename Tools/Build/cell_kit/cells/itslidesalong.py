@@ -192,7 +192,7 @@ SHOTS = {
     "men": eye([-420, 760, -760], [-700, 440, 400], 92),
     "moon": eye([-160, 330, -1130], [380, 440, -500], 92),
 }
-PARTS = {"nucleus": "Orrery", "membrane": "Orbits", "cytoplasm": ("Pawn", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Campervan", "membrane": "Orbits", "cytoplasm": ("Pawn", "even"), "sky": "Moonrise"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},
     {"species": "Ocotillo", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.4},

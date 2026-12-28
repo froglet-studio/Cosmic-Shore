@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Been Told about the Tops Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Been Told about the Tops
+  Description: The core is a penny. It is meant to do them good. He is a newt, and he came in with some marsh marigolds, and he stopped. It is lovely and cool. It is a wood. It is all trunks, they come down from up there, and they are green, and they stand about in the water. And on a Friday the whole of it goes. It goes up, all at once, and it is very bright, and then there is another one. He has had tulip and he has had stock. He has never seen any more of it than that. He has been told about the tops. It was a greenfly who told him, it was in a terrible state, it said that it was all colours. A petal came down in May. He has got it up on the wall. And then there was a Friday when nobody came. It went rather brown. All of the trunks had a lean on them. And he thought that he had better see. It took him all of the night to go up. And he got his chin over the edge. It was only a hall, with a clock. There was an old man at the table, and he had got two cups out. He was looking at the flowers. He said, good morning, my love, the same as he always does. He has got a bad cold, he will go to the shop tomorrow. And the newt did not know what to do. So he said good morning.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d5732cdc6447e1b948a447baa78a2ea4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4456f1a780c160dac6fbaf0f1d845d73, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: 9dbd0f9ea45f8da5c13cf52bf2bafcef, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4ec351e7528bad5dadb698f2e9d2e00a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e3c683fd04d48cdad2c158166bea21da, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 19600
+    FrenzyExit: 19000
+    RestlessEnterVolume: 181929200
+    RestlessExitVolume: 181926000
+    FrenzyEnterVolume: 181991600
+    FrenzyExitVolume: 181982000

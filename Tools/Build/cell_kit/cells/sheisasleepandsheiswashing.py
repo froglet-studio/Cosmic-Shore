@@ -241,7 +241,7 @@ SHOTS = {
     "witches": eye([-820, -420, -1010], [-300, -600, -200], 84),
     "hands": eye([-420, 460, -1130], [0, 40, 0], 92),
 }
-PARTS = {"nucleus": "Candles", "membrane": "Casements", "cytoplasm": ("Firefly", "even"), "sky": "Cloister"}
+PARTS = {"nucleus": "Fourposter", "membrane": "Casements", "cytoplasm": ("Firefly", "even"), "sky": "Cloister"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

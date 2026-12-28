@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Always Cry at These Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Always Cry at These
+  Description: The core is the heart. It is over the top table, the bridesmaids did it, it is only paper. It is a big onion and it is rooms, one inside of another, and you go in through the porch and the hall and the best room. And they are all in here in their good hats. And they are crying. They are all crying, they have been crying since they were born. They cry at the bus. They cry putting the bins out. Nobody has ever said anything about it, they have all got a handkerchief on a string, and there is a man called Uncle Leek who goes round with a mop. And she came in on her father's arm, and there was not a dry eye in the house, and there never has been. And the vicar said, do you, and he said, I do, and he was in floods, and she was in floods. And then she turned round to him to do the ring. And she had stopped. It was only for a moment. She had got two dry cheeks, and she was looking at him, and you could see her face. Nobody has ever seen one before. It went quiet all the way back to the porch. And he said, are you all right. And she said that she did not know. She said that it was the most peculiar thing. She thinks that she must be very happy.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 309b428a34f51c34a28ce71786daab3a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0c9d4083e9f77a8ef66191f0b3ce394d, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: faeeb3f782af8fba4d17d42a857ceb87, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b87f3ee3488088bee293361d8f949c05, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 24300
+    FrenzyExit: 23700
+    RestlessEnterVolume: 208154200
+    RestlessExitVolume: 208151000
+    FrenzyEnterVolume: 208207600
+    FrenzyExitVolume: 208198000

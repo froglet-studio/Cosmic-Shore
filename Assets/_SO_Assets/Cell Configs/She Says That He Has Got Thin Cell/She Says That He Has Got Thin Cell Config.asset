@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Says That He Has Got Thin Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Says That He Has Got Thin
+  Description: The core is the head. They made it on Thursday, it is two saucepans and a sofa. There used to be a dragon in here. He went off somewhere hot about two hundred years ago and he did not say, and Snib and Grob and Nettle moved in, it is nice and dry, and they put a curtain up. And there was still post for him. It was mostly bills, from villages. But there was an Aunt Drusilla, and she had sent a card every birthday, and there was a pound in it. They did not like to throw them away. They stood them up on the ledges. And after about a hundred and ninety of them Nettle said that it was a shame, she had never once had an answer. So they wrote one. They signed it with a fork. And she wrote straight back, she was so pleased, she said that she would come on Sunday. Well. Snib is the front, he does the voice. Grob is the middle and he is not to laugh. Nettle has got the tail. She came at three with a hat on and she ate a whole ham. She said that he had got thin. She said that he had always had six feet, there was no need to be shy about it. She looked at him for a good long while over her cup. She has got very good eyes, for a dragon. And she put three pounds on the table when she went, in three little piles, and she said that she would come at Easter.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26b758daf9fdeb37a08af735f9dc91af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90a63a222deab3bdab0298c78598f563, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 019393415343059eaeac9e0f77071a0b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 01853cdb9fecc8eaf4c6561eb1401e06, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 19800
+    FrenzyExit: 19200
+    RestlessEnterVolume: 206122200
+    RestlessExitVolume: 206119000
+    FrenzyEnterVolume: 206185600
+    FrenzyExitVolume: 206176000

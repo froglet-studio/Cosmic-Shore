@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Something Somebody Said Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Something Somebody Said
+  Description: Somebody has upset the apple cart. It has got its shafts over its face. It will not say what it was. The apples have gone everywhere, they have gone right round, they are coming up the other side. A man has gone down on one knee by the wheel, and he says I am sure they did not mean it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 52666acbbdf7b4e0b885ec537cd3f47d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c0da82477dea05365228232229953bdf, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d28c7459a7aae26bc4a43a7e73cb2232, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 08f532757f50f6d44ecea91bbd1c959f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 20000
+    FrenzyExit: 19400
+    RestlessEnterVolume: 49699200
+    RestlessExitVolume: 49696000
+    FrenzyEnterVolume: 49746600
+    FrenzyExitVolume: 49737000

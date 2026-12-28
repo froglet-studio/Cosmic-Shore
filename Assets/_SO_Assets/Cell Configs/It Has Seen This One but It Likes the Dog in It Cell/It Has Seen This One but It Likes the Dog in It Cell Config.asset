@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Seen This One but It Likes the Dog in It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Seen This One but It Likes the Dog in It
+  Description: There's a lady and she's got a very small horse. And it was poorly when it was little so it came in the house. And it's not gone back out. It's got its own end of the sofa. And they have their tea and they put the television on. And it likes snooker, it likes watching it go across. And it likes the one with the dog in. And when the dog goes in the lake it looks behind the television to see if it's come out. And her sister's come round. And she's gone to sit down, and it's looked at her. And she's said, does it always look at people like that. And she's said, you're in its place. And she's got up. And it's a quarter to nine, and it's yawned, and it's turned round three times.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f17bf5a113443802ea57e2e0b8529b18, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d24e6335cfd881b99d850cd81e759db0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 20500
+    FrenzyExit: 19900
+    RestlessEnterVolume: 67946200
+    RestlessExitVolume: 67943000
+    FrenzyEnterVolume: 67995600
+    FrenzyExitVolume: 67986000

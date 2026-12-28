@@ -189,7 +189,7 @@ SHOTS = {
     "sheep": eye([900, -100, -620], [560, -420, -100], 96),
     "tails": eye([560, 900, -500], [120, 460, -200], 98),
 }
-PARTS = {"nucleus": "Cattle", "membrane": "Bunting", "cytoplasm": ("Sprig", "even"), "sky": "Foothills"}
+PARTS = {"nucleus": "Countingsheep", "membrane": "Bunting", "cytoplasm": ("Sprig", "even"), "sky": "Foothills"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

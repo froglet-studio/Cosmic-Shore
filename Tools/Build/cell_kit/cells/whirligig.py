@@ -16,7 +16,7 @@ KEY = "whirligig"
 SEED = 1211
 NAME = "Everybody Has the Right of Way"
 DESCRIPTION = "There are nine of them and they have been going round since April and nobody has bumped into anybody. They can feel each other coming in the ripples. Each one has an eye cut in half, so that it can look at the sky with the top and at the fish with the bottom, both at once, which would make most people sit down. Come in low over the water, join in, go round with them as far as you like, then through a gap between two ripples and round the core underneath, where the legs are."
-PARTS = {"nucleus": "Beetleball", "membrane": "Pondwater", "cytoplasm": ("Leapyear", "even"), "sky": "Aurora"}
+PARTS = {"nucleus": "Bootcaught", "membrane": "Pondwater", "cytoplasm": ("Leapyear", "even"), "sky": "Aurora"}
 ORIGIN = {
     "maker": "living whirligig beetles on a still pond",
     "today": "a creature looks ahead",

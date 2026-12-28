@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Looks Like Ice and He Has Been Sitting on It Since One Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Looks Like Ice and He Has Been Sitting on It Since One
+  Description: It was the hottest day that there ever was. The road had gone soft. There was a dog in the font. And he had walked a very long way in a wool suit, he was looking for some shade, and he saw it. It was all over the bank. It was glittering. It was ice. And he had got nothing with him but a deck chair. And he put it down in the middle of it, and he sat. And he said, ah. And it was as hot as a pie. And a boy came along on a wall, and he said, that is not ice. And the man said, I know. He had known since about one. But he had said ah, and there were people who had heard. And so he sat. And he did up his top button. And he said, there is quite a nip. And the boy thought about it. And he got down off the wall, and he went away. And he came back with his whole family, there were nine, and they had all got scarves on. And they sat down round him. And at four o clock it shuts, and they all said that it was a pity. Fly in at noon, through the shine, and say brrr.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 13527c1e6efd16e5a8ba3545b1095d35, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c2ed9dff4443d3eb9d9312b68a0bf1a6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 934ce73d309051febb6537675bcd4111, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8400
+    FrenzyExit: 7800
+    RestlessEnterVolume: 39820200
+    RestlessExitVolume: 39817000
+    FrenzyEnterVolume: 39867600
+    FrenzyExitVolume: 39858000

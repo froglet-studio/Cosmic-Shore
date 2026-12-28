@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Opened It to See and Now It Is All Over the Harbour Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Opened It to See and Now It Is All Over the Harbour
+  Description: It came on a boat. It was in a very small box. And the man had a list, and he had got it down as one pod, green. And he said, anything to declare. And it was quiet. And he held it up to his ear. And you must never do that, it was packed by an aunt. She had got it all in, there were three rows, and she had sat on it. And he put his thumb on it. And it went. It went pop, down all of the three sides. And there was a smell came out. And he stopped with his pencil up. It was like Christmas, and it was like a hospital, and it was like somebody whom you nearly married. And it went under the door. It went down the steps, and along the quay, and out over the boats. And all of the men with ropes stood up. And there was a ship that was just going, and it came back. And he tried to put it all in again. He sat on it. And he has written on his list. It said how many, and he has put, plenty. Fly in at the crack, between the rows, and out at the next one, and declare it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 83c4685f5ddda909091a4b967cc651c5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 17c1cdb0ccc968864bc9d281f66de850, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 65733200
+    RestlessExitVolume: 65730000
+    FrenzyEnterVolume: 65780600
+    FrenzyExitVolume: 65771000

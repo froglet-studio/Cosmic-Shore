@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Found One Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Found One
+  Description: The core is what he can see. He is a mole. He has got a telescope that he sent away for, and he has had it down there for nine years, pointing at the ceiling. He has never told anybody that he can not see. Nobody has ever told him that he is under the ground. He writes it all down, he puts, cloudy. And he has done the maps, all round, he does them by feel, there is a root, and there is a pebble, and he has joined them up and there is a ladle and a goose and his Auntie. And then it was a Wednesday, at ten to three, and there was a light. It was right in the middle. It was green. He went ever so quiet. And it is a glow worm. He is called Hubert, he had only stopped on the end of it for a minute to do his shoe. And he looked down the wrong end, and there was a great big eye, and it was crying. Well, what would you do. He has kept still. He has done eleven years. He has a sandwich when it is cloudy. They have named it after the mole's mother, there was a do, there were people came from the university, and they all had a look, one after the other, and every one of them saw him in there, waving, and every one of them wrote it down as a star.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4a78f07180c43994ba283175751392a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fb47b19a23aca15d7ae64bbc4543d306, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fe746775fa338f0524a2aa8617bc3e94, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bf4e96e246a17c266629c0424b5efa6f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 20300
+    FrenzyExit: 19700
+    RestlessEnterVolume: 146142200
+    RestlessExitVolume: 146139000
+    FrenzyEnterVolume: 146201600
+    FrenzyExitVolume: 146192000

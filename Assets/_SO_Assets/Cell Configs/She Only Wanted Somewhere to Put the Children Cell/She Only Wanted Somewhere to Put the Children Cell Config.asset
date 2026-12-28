@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Only Wanted Somewhere to Put the Children Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Only Wanted Somewhere to Put the Children
+  Description: Nobody was ever going to see it. It was in the dark, it was between the wood and the bark, and there was about as much room as there is in an envelope. And she had got a spade. And she went straight. She did not know why, it seemed tidy. And she put one down on the left, and she patted it, and she put one down on the right. And she did not have time to give them names. And they were off before she had turned round. And they went out sideways, and they did not bump, there was not one who ran into another. They could hear each other chewing. And she got to the end. And she leaned on the wall. And that was all of it, she had thought that there would be more. And the tree fell down in the winter, it was not her fault, it was a bit her fault. And there was a man with a barrow. And he pulled at a piece of the bark and it came off in one, like a lid. And he put down the barrow. And he took off his gloves. And he went all round the edge of it with the end of his finger. And he had been going to burn it. And it is on the wall, over the fire, in a frame. And people say, who did it? And he says, she did not sign it. Fly in at the hole, down the straight road, and out along any of the small ones.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ed21e127f9384c03cc56448db42c253a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 72404dc6871210196bee8166d725ed3e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2700
+    RestlessExit: 2500
+    FrenzyEnter: 7500
+    FrenzyExit: 6900
+    RestlessEnterVolume: 17812200
+    RestlessExitVolume: 17809000
+    FrenzyEnterVolume: 17860600
+    FrenzyExitVolume: 17851000

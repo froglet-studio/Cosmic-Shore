@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Has Gone Home and There Is One Coat Left on It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Has Gone Home and There Is One Coat Left on It
+  Description: It had got leaves once. And now it had got Mr Pettifer. He was a big grey one with a belt, and he came on Tuesdays, and he was always wet. And it liked to have them on. It could feel them getting warm, it could hear them all through the wall, laughing. And they had such things in their pockets. There was a ticket, and there was half of a sweet, and there was a letter that somebody had been carrying about since March. And at eleven they came. It was all arms. And they said, is this yours? And it got lighter and lighter. And the door went, and it went. And there was the hall. And there was one coat. And it was a brown one, it was not much of a coat, and nobody had come for it. And it had been there on the Tuesday before. And it had been there at Christmas. And the woman of the house came out with a lamp. And she put out her hand to it, and she did not take it down. She did up one of the buttons. And she straightened the collar. And she went up to bed. And the hat stand stood there, in the dark, with its arm out. And it kept it very still. It held it as if there were somebody in it. Fly in under the hats, between the coats, round the core, and remember your scarf.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3c74e917fee5a4d884f7cbccd42fe895, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: eda1f4b9ed1c4fe9eed36f9e2c347675, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e412695492c849bd16c551e9665bfe92, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2300
+    RestlessExit: 2100
+    FrenzyEnter: 6400
+    FrenzyExit: 5800
+    RestlessEnterVolume: 58276200
+    RestlessExitVolume: 58273000
+    FrenzyEnterVolume: 58323600
+    FrenzyExitVolume: 58314000

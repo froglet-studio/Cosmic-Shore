@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -477,6 +478,7 @@ def build(w):
     gulls(w)
     sea(w)
     core(w)
+    air.fill(w, "sheep", "rope", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="parcel")
     land.first(w, "hat", "arm", "man", "whisker", "nose", "eye", "ears", "tails", "ear", "face", "paw", "tail", "cat", "leg", "head", "body", "fish", "funnel", "cabin", "gull", "post", "plank", "wake", "deck", "hull", "window", "house", "roof", "beach", "water", "land", "core", "core")
     room.open_starts(w)
 

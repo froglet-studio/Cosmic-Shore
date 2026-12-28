@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -419,6 +420,7 @@ def build(w):
     tin(w)
     match(w)
     core(w)
+    air.fill(w, "drop", "river", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="bucket")
     land.first(w, "conductor", "player", "can", "tinman", "wicket", "cricketer", "umbrella", "water", "stand", "box", "stage", "strut", "tin", "cloud", "pitch", "window", "house", "roof", "tree", "grass", "land", "core", "core")
     room.open_starts(w)
 
@@ -451,7 +453,7 @@ SHOTS = {
     "above": look(G(-330, 640, 60), G(40, 340, 0), 104, UP),
     "far": look(-F * 820 - S * 520 + UP * 840, UP * 700, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Score", "cytoplasm": ("Greenfingers", "streams"), "sky": "Murk"}
+PARTS = {"nucleus": "Peel", "membrane": "Cloudrepairs", "cytoplasm": ("Greenfingers", "streams"), "sky": "Murk"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

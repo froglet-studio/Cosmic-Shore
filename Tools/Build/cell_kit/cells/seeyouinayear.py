@@ -247,7 +247,7 @@ SHOTS = {
     "horse": eye([1090, -60, -520], [300, -40, -50], 92),
     "table": eye([-260, 160, 1250], [0, -200, 100], 94),
 }
-PARTS = {"nucleus": "Candles", "membrane": "Swords", "cytoplasm": ("Snowflake", "even"), "sky": "Nave"}
+PARTS = {"nucleus": "Candles", "membrane": "Justthefringe", "cytoplasm": ("Snowflake", "even"), "sky": "Nave"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

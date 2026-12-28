@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -273,6 +274,7 @@ def build(w):
     bundles(w)
     street(w)
     core(w)
+    air.fill(w, "sock", "washing", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="bucket")
     land.first(w, "people", "beaten", "splash", "suds", "tub", "line", "wash", "post", "flame", "copper", "steam", "pole", "bundle", "river", "street", "core")
     room.open_starts(w)
 
@@ -305,7 +307,7 @@ SHOTS = {
     "up": look(dirn(4.0, 0.36) * 500, dirn(4.2, 0.70) * 740, 110, dirn(4.1, 0.4)),
     "far": look(-X * 860 - Y * 520 + Z * 380, Y * 0, 108, Y),
 }
-PARTS = {"nucleus": "Waterwheel", "membrane": "Washing", "cytoplasm": ("Laundry", "even"), "sky": "Tiles"}
+PARTS = {"nucleus": "Waterwheel", "membrane": "Washing", "cytoplasm": ("Laundry", "even"), "sky": "Allofithis"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -17,7 +17,7 @@ SEED = 1409
 NAME = "The Ones in Shops Do Not Know About This"
 DESCRIPTION = "You've met one. It had a bell and a mirror. This is what they do the rest of the time. It's Australia and it hasn't rained for two years, and there's one brown pool, and they've come. They're so green. They come over the edge of the sky like a scarf that somebody's shaking, and it turns, and it goes yellow, and it turns and it's gone, and it's back. The noise is like a big wave made of squeaking. Nobody's in front. Each of them is watching the seven nearest. There's a hawk sitting in the dead tree and it can't choose. They'll drink on the wing, two gulps each. Then they'll go up all together and somebody's whole week of rain will have been drunk by birds that weigh as much as a letter."
 SUBJECT = "A flock of wild budgerigars (budgies, parakeets) at a water hole in the Australian outback."
-PARTS = {"nucleus": "Birdhouses", "membrane": "Sunflowers", "cytoplasm": ("Feather", "streams"), "sky": "Savanna"}
+PARTS = {"nucleus": "Ballelephant", "membrane": "Sunflowers", "cytoplasm": ("Repeatafterme", "streams"), "sky": "Notafish"}
 ORIGIN = {
     "maker": "living budgerigars, and one pool a long way from the next",
     "today": "a very small pet that turns out to be weather",

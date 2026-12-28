@@ -17,7 +17,7 @@ SEED = 1395
 NAME = "They Have Got Very Flat Feet"
 DESCRIPTION = "Somebody put six eggs under her in April, and she sat on them, and one didn't come to anything, and five did. They're lovely. They're very yellow, and they've got a sort of a spoon. She showed them scratching and they were hopeless. She showed them a worm and they looked at it as if it was the wrong end of something. Yesterday they saw the pond. They all went in, one two three four five, and she ran up and down the edge screaming until teatime, and they thought that was her way of joining in. They came back when they were ready. Now it's nearly dark and they've all got in underneath, wet, and she's decided not to say anything. There's a foot sticking out. She's looking at it."
 SUBJECT = "A hen that hatched ducklings, sitting with them under her wings."
-PARTS = {"nucleus": "Bigbrolly", "membrane": "Wheat", "cytoplasm": ("Hatchery", "even"), "sky": "Hamlet"}
+PARTS = {"nucleus": "Nohurrying", "membrane": "Oldshoe", "cytoplasm": ("Hatchery", "even"), "sky": "Twentytofive"}
 ORIGIN = {
     "maker": "living hens, and living ducklings that nobody warned about",
     "today": "a mother with somebody else's children who doesn't mind",

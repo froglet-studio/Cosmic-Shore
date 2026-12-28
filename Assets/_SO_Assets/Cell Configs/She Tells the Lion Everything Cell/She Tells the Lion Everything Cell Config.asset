@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Tells the Lion Everything Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Tells the Lion Everything
+  Description: The core is the ball. They have not seen a lot of it. It is six nil. It is hot in there, it is all foam, and there is a little fan that somebody's nephew put in and it goes round when it likes. And there is a man in it, he is called Malcolm. There are two rules. He is not allowed to take it off, and he is not allowed to talk. A lion does not talk. He has never told anybody at home. He has told his mum that he has got a little job on a Saturday, with files. And she has got a season ticket. She is in row F, with a flask, and she comes down to the rail at half time and she has a word with Rufus. She has done it for four years. She thinks that he has got a kind face. She tells him all about her knees, and the man at number nine. And she tells him about her boy. She says, he is ever so good, but he works too hard, and I do not think that he has got any friends. I would never say so to him. And the lion stands there. It is raining, and it has gone in his feet. He puts his big arms out. He has never been any good at it, at home. They are not that sort of a family. He is very good at it in there. She says, oh, you daft thing. And she goes back up, and she says to the lady in the next seat, he is a marvellous listener, that lion.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d9fad907af1e3ab435b4c0be85a5e106, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0c9d4083e9f77a8ef66191f0b3ce394d, type: 3}
+  Sky: {fileID: 2100000, guid: 9e480a544232303944ba6d6f6977a968, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cf9a362280049f9132124276665b1e40, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f4b0b03bd410600f026f3a77f83f15e0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 18200
+    FrenzyExit: 17600
+    RestlessEnterVolume: 167959200
+    RestlessExitVolume: 167956000
+    FrenzyEnterVolume: 168013600
+    FrenzyExitVolume: 168004000

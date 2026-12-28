@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Is a Nest, It Has Counted Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Is a Nest, It Has Counted Them
+  Description: There's a robin and it's got moss, and it's got hair, it's done a lining. And there's a long tailed tit, and it's put two thousand feathers in. And there's a pigeon. And it's put a twig down. And it's stood back. And it's put another one on top and that's gone straight through. So it's put that one back. And it's been a day and a half and it's got nine. You can see the egg from underneath. And there's a bit of wind got up. And the robin's come round to have a look. And it's looked at it all the way round. And it's said, have you just started. And the pigeon's said, no. And there's one gone. And it's watched it go down. And it's said, it'll be all right that, it was a spare.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 85d3add2fcf28bb55916b53b5c681915, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 10cbc0adeaf1525d593375725a7c39a5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 72470200
+    RestlessExitVolume: 72467000
+    FrenzyEnterVolume: 72517600
+    FrenzyExitVolume: 72508000

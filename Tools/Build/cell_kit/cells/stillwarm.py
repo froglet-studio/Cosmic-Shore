@@ -187,7 +187,7 @@ SHOTS = {
     "fire": eye([240, -430, -960], [0, -620, -300], 96),
     "afternoon": eye([60, 520, -760], [60, 760, 260], 112),
 }
-PARTS = {"nucleus": "Boiledegg", "membrane": "Ammonites", "cytoplasm": ("Fossils", "layers"), "sky": "Longnecks"}
+PARTS = {"nucleus": "Boiledegg", "membrane": "Ammonites", "cytoplasm": ("Fossils", "layers"), "sky": "Sayinggrace"}
 FLORA = [
     {"species": "Horsetail", "element": "Mass", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},
     {"species": "JoshuaTree", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

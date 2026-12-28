@@ -17,7 +17,7 @@ SEED = 1433
 NAME = "Mmf"
 DESCRIPTION = "He's got four hundred eggs in there. He's had them in there for eight days and he hasn't had anything to eat, because how would he. It's the dads who do it. She gave them to him and went out. Every so often he leans out of his front door and spits the whole lot into the air and catches them again, all of them, so that they get turned over, and everybody watching stops breathing. He built the house himself, it's mostly gravel and he's put a good flat stone by for the roof at night. If anybody comes and asks him the way he's just got to look at them. Tonight they're going to hatch, and he'll open his mouth, and it'll be the first thing he's said for a week, and it'll be children."
 SUBJECT = "A male jawfish mouthbrooding eggs in its burrow."
-PARTS = {"nucleus": "Eggtooth", "membrane": "Beads", "cytoplasm": ("Pockets", "even"), "sky": "Aquarium"}
+PARTS = {"nucleus": "Whichofus", "membrane": "Beads", "cytoplasm": ("Pockets", "even"), "sky": "Timeofitslife"}
 ORIGIN = {
     "maker": "living jawfish, and eggs that hatch in somebody's mouth",
     "today": "somebody who can't talk because it's full of children",

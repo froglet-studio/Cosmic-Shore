@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was the Champion of the Back Step and He Still Has It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was the Champion of the Back Step and He Still Has It
+  Description: It was eleven yards. There is a mark on the wall. And he was seventy eight now, and he had got new teeth in, and nobody had told him anything about it. And there were six of them sitting along the step with a bowl. And the little ones went first, and it went down their fronts. And the big one did it as far as the drain. And they looked at him. And he said, no, no. He said, I have not got the wind for it. And he was having a look at the flag on the church. And he had got one ready, they could see it going round. And he stood up. And he put his thumbs in his belt. And a cat got up off the path and went and sat somewhere else. And he leaned back. And he leaned back a bit more. And it was a very good one. It went over the drain, and it went over the mark. And there was something else went with it. It was his teeth. And they went over the wall. And nobody said anything. And there was a voice from the other side, it was the lady next door, and she was eighty. And she said, eleven yards and a half. And one came back. It was a pip. It hit the drain and it went ping. Fly in round the pips, between them and the core, and out over the wall, and count the yards.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 97121e98216bd05ba9174f20e087b331, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f6af806d3440e70f8eee062c7b3a0de9, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 26ddd60035c8e1d0d764aa72756a9a61, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 267b29d070cbbf539cb14f13eb1ff444, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2400
+    RestlessExit: 2200
+    FrenzyEnter: 6800
+    FrenzyExit: 6200
+    RestlessEnterVolume: 28270200
+    RestlessExitVolume: 28267000
+    FrenzyEnterVolume: 28316600
+    FrenzyExitVolume: 28307000

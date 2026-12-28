@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Been Turned Up to Six Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Been Turned Up to Six
+  Description: The core is his dial. It goes from nought to six and he is on six. There was a dragon in the cave before there was a hotel on top of it, and it was warm, so they put some pipes in and they said would he mind. He was ever so pleased. He had not had a job before. He does the baths and he does the radiators, and he does the towel rail in number nine. He breathes in, and he counts to four, and he breathes out down the long one. He has not had a day off since 1893. When the skiers come in with cold feet they put them on the pipe and they say, ooh, lovely, and he hears it. It comes down. He goes pink. And there is a Mrs. Pilbeam who comes to see to the boiler. It is a small white one, it is behind the coal, they had it put in in 1974. It does the baths, and it does the radiators, and it does the towel rail in number nine. The pipes that he has got do not go anywhere, they just go round and come back. She has never said. She has a tea towel that she puts over it. And every February she gets out her big spanner and she taps on his pipe, and she puts her ear to it, and she says, well, I do not know what they would do without you. And it is quite true. Because there was a night last winter when the small one went out, it was twenty below, and it was off until the morning. And nobody in the hotel noticed a thing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 18e24b5d22bf5ba616b79965e4909a5d, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2c3fd88f0dee5aa4a65b6dc9148940c7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a56d6ece0720c70a192e0112e86df38c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11900
+    RestlessExit: 11700
+    FrenzyEnter: 25200
+    FrenzyExit: 24600
+    RestlessEnterVolume: 195891200
+    RestlessExitVolume: 195888000
+    FrenzyEnterVolume: 195943600
+    FrenzyExitVolume: 195934000

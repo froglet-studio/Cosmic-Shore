@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Wool and They Have Not Touched It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Wool and They Have Not Touched It
+  Description: The core is the bell. Once is yes, and twice is no. There are forty of them in here. They are moths, and she is hollow, and they have been in her since the spring sale. They have had to agree about everything. They have got a Miss Lacey for the chair. They have got it down in the minutes that they are one person, that it is simpler, and that she is thirty one and she likes music. And there is a man. He goes past at ten to nine, he has got a brown hat, and he always looks. And one day he lifted it. It was only an inch. There was a meeting about it that went on until the Thursday. And it went to the bell. It took all of the forty of them, on a string, up in the arm where it is narrow. They pulled until they were nearly sick. And he came round the corner, and it was raining. And she moved her hand. It was not much, it was about as much as you would do yourself. He stood there. A bus went past. And he went in. They heard the shop door, and they heard him ask, and somebody leaned into the window. He had bought her a scarf. He thought that she looked cold. It goes round twice, and it is yellow, and it is the very best there is. There was no need to have a vote.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6368926158370dbbfb82f0305cb2698d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 77a625901790b08c8f0667f39911ce01, type: 3}
+  Sky: {fileID: 2100000, guid: 1ac03e7f0a1b4d1939ecde1292af612a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 74b15beb548261937ee6f3f2cb329635, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 137a7bf32edb83e2e15a6bc52bb438b2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 22400
+    FrenzyExit: 21800
+    RestlessEnterVolume: 128047200
+    RestlessExitVolume: 128044000
+    FrenzyEnterVolume: 128103600
+    FrenzyExitVolume: 128094000

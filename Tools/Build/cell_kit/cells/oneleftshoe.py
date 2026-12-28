@@ -128,7 +128,7 @@ SHOTS = {
     "brother": eye([330, -160, -900], [720, -340, 0], 100),
     "side": eye([-1050, 330, -360], [100, 0, 0], 106),
 }
-PARTS = {"nucleus": "Kangaroo", "membrane": "Laboratory", "cytoplasm": ("Solution", "layers"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Midnightcoach", "membrane": "Laboratory", "cytoplasm": ("Solution", "layers"), "sky": "Lanterns"}
 FLORA = [
     {"species": "Staurastrum", "element": "Charge", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.6},
     {"species": "PricklyPear", "element": "Time", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.35},

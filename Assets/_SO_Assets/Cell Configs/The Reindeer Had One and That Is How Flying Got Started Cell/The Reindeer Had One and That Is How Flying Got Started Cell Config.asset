@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Reindeer Had One and That Is How Flying Got Started Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Reindeer Had One and That Is How Flying Got Started
+  Description: He was only going to have a taste. They had all been told. And it was right there by the path, and it was red, and it had got spots on, and it was like being told about a cake. And he looked both ways. And it did not taste of much. And he stood there, and nothing happened. And he said, well, I do not see what all the fuss is. And then he saw that he had got a great many feet. And they were all his. And they were a good way down. And there was a man there in a red coat with white bits on it, he was looking for the reindeer, and he had got a sack. And he looked up. And he looked up a bit more. And the reindeer said, I can see your house. And he could. He could see everybody. He could see what they wanted, it was written on the roofs. And he told him it, and the man got a bit of paper out. And it wore off at about the chimney. And there was soot. And in the morning he had got a dreadful head, and he had got a red nose, and he said never again. And that man was there, and he had got a whole one on a plate, with a carrot. Fly up under the gills and round, and over the top by the spots, and do not eat anything.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fc08960c76b62e4fe6725c087f4619e4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5953794249a92ee9eafca5f3201916e6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 7100
+    FrenzyExit: 6500
+    RestlessEnterVolume: 27882200
+    RestlessExitVolume: 27879000
+    FrenzyEnterVolume: 27929600
+    FrenzyExitVolume: 27920000

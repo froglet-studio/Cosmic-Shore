@@ -16,7 +16,7 @@ KEY = "leopardseal"
 SEED = 1263
 NAME = "You Look as If You Have Not Eaten"
 DESCRIPTION = "She has a head like a dinosaur and she could swallow yours. She looked at the diver for a while, and saw how slow they were, and went and fetched them a penguin. When they let that one go she brought a tired one, and then a dead one, and then she ate one in front of them to show how it is done. It went on for four days. She has never been so worried about anybody."
-PARTS = {"nucleus": "Penguinmarch", "membrane": "Penguins", "cytoplasm": ("Icefloe", "streams"), "sky": "Trench"}
+PARTS = {"nucleus": "Penguinmarch", "membrane": "Fishofthedayagain", "cytoplasm": ("Icefloe", "streams"), "sky": "Everybodysball"}
 ORIGIN = {
     "maker": "a living leopard seal under the pack ice",
     "today": "a creature that hunts under the ice",

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Bishop Was Only Going to Put His Hand on It Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Bishop Was Only Going to Put His Hand on It
+  Description: It was one piece of oak and it had gone round four floors. A man had steamed it, and it took him a winter, and he did not know what it was for. He thought that it was for holding on to. And there was the bishop. He had come about the roof. And he had been very good, he had been good for sixty one years. He had had the soup. And they had said, do go on down, we will bring your hat. And he came out at the top. And it was all quiet. And somebody had been along it with the wax. And he put his hand on it. It was as smooth as a horse. And he looked over, and it went round, and it went round, and right down at the bottom there was a bit of black and white floor. And he looked behind him. And he thought about the roof. He did think about it. And then there was a sort of a hiss. And he went by the third floor sitting up quite straight. He went by the second with his arms out. There was a portrait, it was of a general, and it is not true that it saluted. And he could hear somebody going whee, and it was him. And there they all were, at the bottom, with his hat. And there is a big round ball on the end of it. He had forgotten about that. Fly in at the top, down the rail, round and round the core, and mind the ball.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4456f1a780c160dac6fbaf0f1d845d73, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 129b45bfb2b11a5a635b5afbf1ab0e03, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 206309f417716916b4f924c41f9dc7e4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 8200
+    FrenzyExit: 7600
+    RestlessEnterVolume: 26907200
+    RestlessExitVolume: 26904000
+    FrenzyEnterVolume: 26954600
+    FrenzyExitVolume: 26945000

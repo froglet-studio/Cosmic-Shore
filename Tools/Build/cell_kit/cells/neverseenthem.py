@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -268,6 +269,7 @@ def build(w):
     rings(w)
     grass(w)
     core(w)
+    air.fill(w, "flower", "trail", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="star")
     land.first(w, "person", "oryx", "tape", "fire", "tall", "sand", "tuft", "core")
     room.open_starts(w)
 
@@ -300,7 +302,7 @@ SHOTS = {
     "oryx": look(out(RINGS[51], 1.2, 0.40, 105)[1], RINGS[51] * (rise(RINGS[51]) + 50), 104, RINGS[51]),
     "far": look(S2 * -860 + UP * 560 - S1 * 420, UP * 60, 104, UP),
 }
-PARTS = {"nucleus": "Cattle", "membrane": "Dandelions", "cytoplasm": ("Underarock", "even"), "sky": "Elder"}
+PARTS = {"nucleus": "Cattle", "membrane": "Dandelions", "cytoplasm": ("Underarock", "even"), "sky": "Fourthattempt"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

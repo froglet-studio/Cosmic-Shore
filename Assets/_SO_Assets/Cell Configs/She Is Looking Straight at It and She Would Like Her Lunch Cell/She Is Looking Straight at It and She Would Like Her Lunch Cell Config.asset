@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Is Looking Straight at It and She Would Like Her Lunch Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Is Looking Straight at It and She Would Like Her Lunch
+  Description: It was all a question of the wall. If you were white and you sat on a white one, you got to Friday. And he had been white. His mother had been white and she had pepper on her, and it was very good pepper. And there was a morning when he sat down where he always sat, and he shut his eyes. And he had a feeling. He opened one. And there was his foot, and he could see it, and he had never been able to see it before. And he was sitting there like a plate on a coal heap. And there was a small dark one a bit further up, and nobody had ever talked to her, she had been hiding all her life, she had been too easy to see. And she looked at him. And there was a bird on the next branch with a napkin in. And the dark one got up. She did not say anything about it. She walked down the tree, and she sat on him. She put her wings over the top of his. And there was the bird, and she had got her head on one side, and she counted. And there was nothing there but some tree. And they sat like that until it got dark. And it was he who did it, when they washed the wall. Fly in between the wings, over the pepper, round the core, and out by a feeler.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1b9ac59f561aca0ca6013129f35c286, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6368926158370dbbfb82f0305cb2698d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0f1d990d848702cf2afecbd4b98981fb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8eb4cc76cb29e0826c81a06d417af862, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 19772200
+    RestlessExitVolume: 19769000
+    FrenzyEnterVolume: 19819600
+    FrenzyExitVolume: 19810000

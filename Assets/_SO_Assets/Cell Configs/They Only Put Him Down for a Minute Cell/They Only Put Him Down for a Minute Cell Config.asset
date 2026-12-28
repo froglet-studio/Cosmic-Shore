@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Only Put Him Down for a Minute Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Only Put Him Down for a Minute
+  Description: The core is very likely him. He was born on the Friday. He has got his mother's chin, and his father's everything else, and he is a pebble. They all are to begin with. It takes about three hundred years before you get any legs. And they took him down to see the sea. And there was a wave, and she said, oh, look, and they looked at the wave. It was only a minute. And they looked back down, and it was a beach. So they have brought them all home. They did not want to make a fuss, and they did not want to leave anybody out. There are three hundred and twelve, and every one has got a bonnet, and they do them all at bath time. She sings the one about the landslide. His mother came, and she said, which one is he, and they said, he is the one on the third shelf, and she looked at the third shelf for a good long time, and she said, he has got a lovely colour. They have not told her. She knows. She lost his father for a fortnight, in a wall. And on Tuesday night they had just put the light out, and somebody sneezed. It was only a very small one. It came from the left. And they held hands in the dark, they did not dare to move. And then somebody else, all the way over on the right, said, bless you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: bc67ad8e42e5b46963bf35c79316c7f9, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 204a7d4a68733edb7c6ce23be4f9b942, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 86af52ef7a79f8f302642862f8ecb558, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12500
+    RestlessExit: 12300
+    FrenzyEnter: 25800
+    FrenzyExit: 25200
+    RestlessEnterVolume: 191218200
+    RestlessExitVolume: 191215000
+    FrenzyEnterVolume: 191270600
+    FrenzyExitVolume: 191261000

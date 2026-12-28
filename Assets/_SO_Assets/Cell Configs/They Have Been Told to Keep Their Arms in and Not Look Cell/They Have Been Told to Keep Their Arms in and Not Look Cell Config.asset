@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Been Told to Keep Their Arms in and Not Look Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Been Told to Keep Their Arms in and Not Look
+  Description: There were sixty four of them in there. There are always sixty four. And they had been given a talk. And it went back a bit further, it creaked, and everybody looked at the floor. And one of them said, I have left the gas on. And nobody laughed. And there was another who was explaining how it worked. She said that there was water in the springs, and it pulled, and when it could not pull any more it would let go. She said that it was perfectly simple. And her voice was going up. And the one in charge was out in front with her flag, and she had been doing it for years, and she always felt sick. She had never told them. And it went back. You could see all the hills from there, upside down. And someone took hold of someone. They did not look to see who it was. And there was no wind at all, and there was a bee, and it was such an ordinary day. And she put up the flag. And a very small voice said, what is it like, and she had never been. She was the one with the flag. And she looked at them, all their round faces. And she said, I have heard that nobody ever wants to come down. And there was a click. Fly in under the ring of springs, hold still in the cup with the core, and go when it goes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1c1f5edc4e7600d22edf8dfe5729b194, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 63aeb9bae763da76e0c0122c493d3b65, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2200
+    RestlessExit: 2000
+    FrenzyEnter: 6200
+    FrenzyExit: 5600
+    RestlessEnterVolume: 39789200
+    RestlessExitVolume: 39786000
+    FrenzyEnterVolume: 39836600
+    FrenzyExitVolume: 39827000

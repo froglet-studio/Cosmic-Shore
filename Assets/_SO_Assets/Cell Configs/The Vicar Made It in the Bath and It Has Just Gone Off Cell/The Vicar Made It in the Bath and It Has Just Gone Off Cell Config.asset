@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Vicar Made It in the Bath and It Has Just Gone Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Vicar Made It in the Bath and It Has Just Gone Off
+  Description: It is only flowers and sugar and a lemon. You put it in a bath. He had got the recipe from his aunt, and there was a bit of it where she had spilt some tea, and it was the bit about how long. And he had put it all in bottles, and the bottles were under the stairs. And there was the bishop, he had come about something serious. And they were in the front room, and the bishop had got his finger up. And there was a bang. And he thought that it was a car. And there was another one. And the vicar said that it was a very old house. And then the door came open by itself. And it was stars. It came down the hall, it was up to the pictures, and it had got the cat on the top of it. And it went right over the bishop, and down the other side. And it was all quiet. And there was one on the end of his nose, and he put his tongue out. And he looked at his finger. And he said, have you any more of it. And they have had a very good talk since. It is on for the fourteenth, in the cathedral, and people are asked to bring a hat. Fly up out of the neck and over the top with the stars, and look out for the cork.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2c5fd0375a4acf0cc10292c1fe34374e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f456ad6ccbaee05570d9ea1c4d1a3cee, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 62a3907cff7c680d66c973080985ce39, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2500
+    RestlessExit: 2300
+    FrenzyEnter: 6400
+    FrenzyExit: 5800
+    RestlessEnterVolume: 12940200
+    RestlessExitVolume: 12937000
+    FrenzyEnterVolume: 12987600
+    FrenzyExitVolume: 12978000

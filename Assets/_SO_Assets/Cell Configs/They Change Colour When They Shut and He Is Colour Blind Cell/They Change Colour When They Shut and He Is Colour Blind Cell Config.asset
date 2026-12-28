@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Change Colour When They Shut and He Is Colour Blind Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Change Colour When They Shut and He Is Colour Blind
+  Description: It is the best run flower there is. There are forty eight windows. And when a window has got something in it, it is one colour, and when it has been served it goes another, and nobody has ever had to put a sign up. And they come in off the road, and they look, and they go straight to the right one, and they are away again in ten seconds, it is beautiful. And then there is Kenneth. He is a very polite butterfly. He goes up to the first one, and he puts it in, and he waits. And he says, is there somebody coming. And he goes to the next one. And there is a queue behind him now, it goes back to the gate. And he does the whole of the outside. And he says, it is a very quiet day. And they do not like to say. And there was a small one in the middle, she had only opened that morning. She had not had anyone yet. And she saw him, with his hat in his hand. And she shouted, over here. And he looked up. Fly in from the outside, ring by ring, and stop when you get to the one who is shouting.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8d6eb71e7ab15b9173b49ea5d31ae411, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4cd6053012864f8cf940a1cd5c102721, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6bb285ab382599facc32d5609306bf48, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 7900
+    FrenzyExit: 7300
+    RestlessEnterVolume: 39519200
+    RestlessExitVolume: 39516000
+    FrenzyEnterVolume: 39565600
+    FrenzyExitVolume: 39556000

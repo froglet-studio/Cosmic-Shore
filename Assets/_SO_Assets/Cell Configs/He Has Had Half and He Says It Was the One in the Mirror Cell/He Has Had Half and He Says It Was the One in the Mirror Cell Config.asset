@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Had Half and He Says It Was the One in the Mirror Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Had Half and He Says It Was the One in the Mirror
+  Description: It was for Christmas. It had got a ribbon on. And she hung it up for him, and she said, now make it last. And he said, who is a pretty boy. And she put the cover on. And there was a very small noise in there. It went tick, and then it went tick. And it went on for some time. And there was a bit of quiet, and it was a thinking quiet. And there was one more tick. And in the morning she took the cover off. And he was on the perch, and he was the wrong shape. And there was half of it gone, it was all down on the paper, and it was right over the news. And she looked at him. And he looked at the mirror. And he shook his head, he was very disappointed. And he said, who is a pretty boy. And he meant the other one, and he did not say it nicely. And she said, I see. And she put her finger in the mirror one and told it off. And it took it very well. And he sat there. And he had one that he had been keeping under his foot, and he put it down by the glass. And he gave it a little push. Fly down the one side and under the bottom and up the other, and if anybody asks you, you have not seen him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2f8a02ca2a42fd8149a9bea802738d30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3dc4f9f31a4803e6e90b0bb845bcc37c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2f9c1501e1d9be5dc525db3c86f251d4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2800
+    RestlessExit: 2600
+    FrenzyEnter: 6600
+    FrenzyExit: 6000
+    RestlessEnterVolume: 29287200
+    RestlessExitVolume: 29284000
+    FrenzyEnterVolume: 29334600
+    FrenzyExitVolume: 29325000

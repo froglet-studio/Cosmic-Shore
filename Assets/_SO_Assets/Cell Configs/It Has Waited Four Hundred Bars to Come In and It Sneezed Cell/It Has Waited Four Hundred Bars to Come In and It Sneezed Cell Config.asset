@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Waited Four Hundred Bars to Come In and It Sneezed Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Waited Four Hundred Bars to Come In and It Sneezed
+  Description: It is on the back row. It does not have a lot to do. There are the violins, they are at it from the start. And it has got its page, and it says, four hundred bars rest. And so it counts. It counts under its breath, it goes two hundred and nine, two, three, four. And there is a slow bit, and a man in the front goes to sleep. And it gets its lip ready at three hundred and ninety. And the bandmaster looks at it. He gives it a very small nod. And it breathes in. It breathes the whole of the evening in, there were two moths in that. And it is three hundred and ninety nine, two, three. And one of the moths moved. And it is on the record. You can buy it. It goes along, and it goes along, and there is this enormous noise with a sort of a flap in it. And the man in the front woke up, and he shouted, bravo. And they stood on the seats. They have had to leave it in. Fly down the trumpet, round behind the core, and be out of there by bar three hundred and ninety.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 256565b3a3f236417c52530d5ae1091a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b71902fb6e16bfac01d6e3635ec8147c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3cf5503c9cd3766862d80f7b278f94d1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2800
+    RestlessExit: 2600
+    FrenzyEnter: 7800
+    FrenzyExit: 7200
+    RestlessEnterVolume: 48105200
+    RestlessExitVolume: 48102000
+    FrenzyEnterVolume: 48152600
+    FrenzyExitVolume: 48143000

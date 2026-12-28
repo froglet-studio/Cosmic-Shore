@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is the Best Chandelier and the Blackbird Has Had Six Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is the Best Chandelier and the Blackbird Has Had Six
+  Description: It was a very grand house, and they had sold the chandelier. It was the roof, it was one or the other. And there was a duchess coming. And the butler had been there for forty years, and he had never been short of anything. And he went out with a lamp at five in the morning, and he came back with two baths full. And he had them up by noon. He did not say anything about it. He only gave it a small tap, and it did not tinkle, and he said tinkle. And they had the dinner. And she looked up. And it was all red in there, it was as if you were inside of something that was pleased to see you. And she said that they had got one at home, but it was only glass. And in the middle of the soup there was a blackbird. He came in at the top of the window. And he took one off the bottom hoop. And nobody breathed. And the butler went and stood under it with a spoon. And he looked at the bird, and the bird looked at him. And he said, and will sir be staying. And he has laid him a place. Fly up through the three hoops from the bottom, and say tinkle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b9739e45b23829ce93c03b1440d56973, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2b75b5e7818e409ed98677efdedcf280, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 24087200
+    RestlessExitVolume: 24084000
+    FrenzyEnterVolume: 24134600
+    FrenzyExitVolume: 24125000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Eaten the Bridge Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Eaten the Bridge
+  Description: The core is his plate. He lives under it, he always has, and he had had a long day, and he fancied something with a bit of crunch. He has them all put up round the walls, he does his own. There is stone, there is iron, there is a nice little wooden one that he is saving. Some of them he has started. So he had the big one, with a knife and fork, he is not an animal, and he got as far as the fourth arch and there was something on it. It was the ten past four. He has got ever such good manners. He put down his fork. And a door opened, and Mr. Tolliver got down on to the edge of the plate with his flag, and he looked at his watch, and he looked at the troll, and he said, are we being held here. The troll said that he thought that he had possibly had the next bit. Mr. Tolliver wrote it down. There were a hundred and twelve people on there, and they had got their coats on. Not one of them screamed. A lady put her window down and she said, will there be a bus. So he has taken them over himself, two coaches at a time, on the tray. He did the announcements. It got in four minutes early, and that has never happened before, and they have asked if he could do it on Tuesdays.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5218cf7faeae3c90e2311dbcf4a2bb19, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b5195c3d4cb9072e109cfd3e66955f09, type: 3}
+  Sky: {fileID: 2100000, guid: b467aea5448384da622d96ff3f5d5bdc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d14e70c039629ab0811e9ef9b80b62e7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e0458160ea6c947ffc0c65f0a025f158, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10300
+    RestlessExit: 10100
+    FrenzyEnter: 22000
+    FrenzyExit: 21400
+    RestlessEnterVolume: 184279200
+    RestlessExitVolume: 184276000
+    FrenzyEnterVolume: 184332600
+    FrenzyExitVolume: 184323000

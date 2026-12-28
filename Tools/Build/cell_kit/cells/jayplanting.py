@@ -17,7 +17,7 @@ SEED = 1567
 NAME = "He Has Put Five Thousand of Them Somewhere"
 DESCRIPTION = "It's got one in its beak and there's four more down its throat. It's got a lump. It looks about, and it goes behind a tussock and it pushes it in, and it bangs it down, and it gets a leaf and puts the leaf on. And it has another look about, and it moves it. That's in case you were watching. It does that all October, it's five thousand, it'll carry them half a mile. And then it's January and it's snowing, and it comes down out of a tree and lands, and takes two hops, and digs, and there's an acorn. It does that five thousand times. Nobody knows how it does it. It's got a head the size of a walnut. It does forget some. It forgot one by the gate, in about sixteen hundred, and you've got to go round it to get to the church. They're all like that. There isn't an oak wood anywhere that wasn't somebody saying, now, where did I put it."
 SUBJECT = "Eurasian jay burying acorns, scatter hoarding, planting oak trees, Garrulus glandarius"
-PARTS = {"nucleus": "Birdbath", "membrane": "Roots", "cytoplasm": ("Acorn", "even"), "sky": "Waders"}
+PARTS = {"nucleus": "Bigmantis", "membrane": "Roots", "cytoplasm": ("Acorn", "even"), "sky": "Waders"}
 ORIGIN = {
     "maker": "living jays, and an oak wood that isn't there yet",
     "today": "somebody with a very good memory",

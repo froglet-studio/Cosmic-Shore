@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is the One That Holds the Door Open Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is the One That Holds the Door Open
+  Description: The core is the first letter. It is an O. It has got a border of leaves, and it took a man a fortnight. It is for once. It is a very good story, there is a count in it, and a boat, and a lady with a secret in a hat box. And it is nine hundred pages. And somebody in this house picked it up, a long time ago, and they said, that will do it. It holds the door open. They are all in there, and they are ready. They have been in their places since the day that it was printed. The count has got one foot on the stair and a candle. She has got her hand just on the lid of the hat box. There is a draught, and it gets as far as page four. So page one to page four have been, they went lovely, and they have come back to tell everybody else. It was the parrot who did the laugh. The count is on two hundred and twelve. He has not put the candle down. He says that you would be surprised what your arm gets used to. And there was a ball. It came in from the yard and it hit the book, and over it went, on its back, and it was all light. There was a boy. He was going to pick up the ball. He had a look. He sat down on the step. And behind him, very slowly, the door shut.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6c781f413b3f592cc266172afb2f1465, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fff8ff0a81262231199a56f7a5a52fb8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9b15b372221fc115c4faff1141398d7f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11100
+    RestlessExit: 10900
+    FrenzyEnter: 25100
+    FrenzyExit: 24500
+    RestlessEnterVolume: 101766200
+    RestlessExitVolume: 101763000
+    FrenzyEnterVolume: 101825600
+    FrenzyExitVolume: 101816000

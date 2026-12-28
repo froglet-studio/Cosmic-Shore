@@ -128,7 +128,7 @@ SHOTS = {
     "under": eye(-A * 700 + X * 780, A * 60, 104),
     "edge": eye(-X * 560 + A * 930 + Z * 120, A * 60, 104),
 }
-PARTS = {"nucleus": "Bigbrolly", "membrane": "Plumage", "cytoplasm": ("Rain", "streams"), "sky": "Parasol"}
+PARTS = {"nucleus": "Weathervane", "membrane": "Onlyashower", "cytoplasm": ("Overthebar", "streams"), "sky": "Parasol"}
 FLORA = [
     {"species": "Hibiscus", "element": "Space", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "PricklyPear", "element": "Charge", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

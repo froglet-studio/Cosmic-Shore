@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -178,6 +179,7 @@ def build(w):
     logs(w)
     river(w)
     core(w)
+    air.fill(w, "boat", "river", (W.TEAMS[1], W.TEAMS[0], W.TEAMS[2]), SHOTS, SEED, second="bucket")
     land.first(w, "people", "pole", "key", "log", "end", "tree", "water", "core")
     room.open_starts(w)
 

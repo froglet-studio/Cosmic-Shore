@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Not Another One for a Hundred and Seventy Miles Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Not Another One for a Hundred and Seventy Miles
+  Description: It had never seen a tree. It did not know there was a word. It thought that it was a sort of tall weather. And there was wind, there was wind every day but the one. And the penguins used to come and stand by it, because it was somewhere to stand. And somebody had put it in the ground in a big coat and he had patted it, and he had said, I will be back on the Thursday. And that was in 1901. And it did all its growing on Thursdays. And there was a man with a weather balloon who cut the top off it every year for the hut, for the Christmas, and it thought that was a haircut. And there was a penguin called Neville. And Neville had been on a boat once. And he told it. He said that where he had been there was one of you, and then there was another one. And it was quiet for a year or so. And it said, touching. And he said yes, touching. And it did not believe that. But it put a branch out, on that side. And it has got one branch now that is a good deal longer than the others. Fly round under the tiers from the one side to the other, and go out along the long branch.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d0ce4380399d92b189011e035e0a35e7, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 31f57fb5cd73bb712d65a6bb19bfd401, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4d0a4d29d8bf0267f7727d4ff668da6c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 37830200
+    RestlessExitVolume: 37827000
+    FrenzyEnterVolume: 37877600
+    FrenzyExitVolume: 37868000

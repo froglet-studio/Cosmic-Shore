@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Too Hot for the Tree So the Tree Has Closed Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Too Hot for the Tree So the Tree Has Closed
+  Description: It is forty two. There is nothing moving. And the elephant has walked nine miles, and she has got the little one with her, and she said, there is a tree. She said, it is a lovely tree, it has got leaves on it like butterflies, there are thousands of them. And we will have a stand in the shade. And they got there. And it was shut. It had got every one of its leaves folded up flat, and turned sideways on, so that the sun came straight down through the lot of it. And she looked at it. And she looked on the ground, and there was no shade, there was only a sort of stripes. And the tree said, we open again at four. And she said, you are a tree. And it said, I am sorry, madam, it is the heat. And there is a caterpillar as long as your finger, he is on his fourth lunch, he said that they were all the same. So they stood there. They stood in the stripes. Fly in between the wings, shut or open, and round by the elephants, and it may be four.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8d6eb71e7ab15b9173b49ea5d31ae411, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9d8573b5e3fa601e883e28c0a0902ef9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 17dd8c4fb8d75304c645eba15ca36bc5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 31420200
+    RestlessExitVolume: 31417000
+    FrenzyEnterVolume: 31467600
+    FrenzyExitVolume: 31458000

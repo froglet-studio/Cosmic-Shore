@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Came for the Pearls and He Has Been Watering Them Since Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Came for the Pearls and He Has Been Watering Them Since
+  Description: It said so on the plan. It said, second floor, the window at the back, string of pearls. And he had been eleven weeks on the plan. And he went up the pipe with the torch in his teeth. And there they were, they were hanging up in the window, hundreds of them. And he had them in the bag and he was home by three. And he went to see a man about them, and the man put in his eyeglass. And he was a long time looking. And he said, when did you last give this a drink. And he took them home again. And he thought, I will only see them through the winter. And they liked the kitchen. And he got a book out. He had never had a book out that he took back. And they came down as far as the kettle. And then he was in the paper, there was a drawing of him. It said that an old lady had lost something that she had had since she was a girl. And he sat and looked at it. And he went up the pipe. And she was sitting there in the dark, with a rolling pin. And he said, I have repotted it. And she put the light on. Fly in under the pot, and in and out of the strings, and leave them how they were.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e74340d2fd776a4de9ae2a9669c185f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2464eb95fe7dff93aab64db9335539ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9a3dbec2bd2b951d518bf0f98d71fffc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4fd36c256c1b102f24e72afb45d051f4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 31703200
+    RestlessExitVolume: 31700000
+    FrenzyEnterVolume: 31750600
+    FrenzyExitVolume: 31741000

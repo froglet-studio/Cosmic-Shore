@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -310,6 +311,7 @@ def build(w):
     banks(w)
     field(w)
     core(w)
+    air.fill(w, "duck", "river", (W.TEAMS[1], W.TEAMS[2], W.TEAMS[0]), SHOTS, SEED, second="bucket")
     land.first(w, "horn", "hat", "farmer", "yoke", "buffalo", "plank", "splash", "flag", "hut", "palm", "bund", "field", "terrace", "man", "core")
     room.open_starts(w)
 
@@ -342,7 +344,7 @@ SHOTS = {
     "splits": look(L(3.15, 0.12, 170), L(2.6, 0.0, 50), 104, W.unit(L(2.9, 0))),
     "far": look(-F * 820 + S * 600 + UP * 340, -F * 160 + UP * 120, 104, UP),
 }
-PARTS = {"nucleus": "Cattle", "membrane": "Wheat", "cytoplasm": ("Splashing", "streams"), "sky": "Foothills"}
+PARTS = {"nucleus": "Cattle", "membrane": "Notscared", "cytoplasm": ("Splashing", "streams"), "sky": "Foothills"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

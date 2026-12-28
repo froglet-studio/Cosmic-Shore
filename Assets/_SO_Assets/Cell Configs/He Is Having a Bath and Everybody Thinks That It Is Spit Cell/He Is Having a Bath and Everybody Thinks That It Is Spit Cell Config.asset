@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Having a Bath and Everybody Thinks That It Is Spit Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Having a Bath and Everybody Thinks That It Is Spit
+  Description: He was a very private person. And there was a meadow, and it was full of eyes. And he had not got a shell, and he had not got a sting, and he had not got any clothes. And he had thought about it. And he had blown one, and he got behind it. And it was very nice behind it. And he blew another. And he had got it to about the size of a grape, with a room for sitting in. And he sang, in there. He only did it when there was nobody about. And people went by along the path, and they said, ugh. And they said, the cuckoos have been at it again. And he heard. And there was a cuckoo heard, she was up in the ash, and she had never spat in her life. And she had put up with it for nine hundred years. And she came down. And she said, now look here. And there was a silence from inside. And then there was a very small voice, and it said, I have not got anything on. And she did not know what to say. And she looked at it. And the sun was on it, there was a rainbow in every one. And she turned round, on the stalk, with her back to him. And she said, take your time. And she said, what was that you were singing. Fly in where it is thin, between the bubbles, round the core, and out, and do not look.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 291071176f4e63a06ef63f20e96371a0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 44e448e48bf02c335ab9cb2b74657533, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 68044200
+    RestlessExitVolume: 68041000
+    FrenzyEnterVolume: 68091600
+    FrenzyExitVolume: 68082000

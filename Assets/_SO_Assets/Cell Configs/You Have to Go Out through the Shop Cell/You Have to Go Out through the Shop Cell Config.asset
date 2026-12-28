@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have to Go Out through the Shop Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have to Go Out through the Shop
+  Description: The core is a badge. It has got a hand on it and it says that you have been. There is a cave with a bison in it, a lad did it, it took him all the winter. It was hardly dry. And his Auntie Bree came and had a look at the door and she said, they will want something to take home. So she did a few cards. They are stone, they weigh about as much as a goat, and you cannot post them because there is no post. She sold every one. She did the bison, and the hand, and a deer, and there is one of the sun going down that has got nothing to do with it. She does a mug. She does a thing for a fridge. Nobody knows what it is, but they have all got one. And people come from the other side of the ice now, and they come in by the way out, and they get a badge and they go home. They do not go up. It is a bit of a climb, and it is dark. The lad sits up there with his lamp lit. And there was a little girl, she had got nothing to spend. She said, is there a real one? And Auntie Bree said, up there, my love. She was gone for an hour. She came down again and she did not say anything at all, she just stood there. Auntie Bree looked at her. And she put the cloth over the cards, and she got a light. She had not actually been.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12827fc1fc9c9975b50c4b5eb9c02096, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dd937528b686c54b41b0e8882c8d015a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 05d18eed4141915c2841c6a658d4f787, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a66f8e3dd9da4f6f02ded30b1e77be09, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f4ea1fa7eaeb8119b5b43354f7f077c6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11600
+    RestlessExit: 11400
+    FrenzyEnter: 22500
+    FrenzyExit: 21900
+    RestlessEnterVolume: 208360200
+    RestlessExitVolume: 208357000
+    FrenzyEnterVolume: 208413600
+    FrenzyExitVolume: 208404000

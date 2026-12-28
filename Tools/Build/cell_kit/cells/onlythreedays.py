@@ -292,7 +292,7 @@ SHOTS = {
     "turtle": eye([-620, -300, -1080], [-440, -560, -500], 88),
     "above": eye([360, 1000, -480], [0, 60, 0], 104),
 }
-PARTS = {"nucleus": "Clocks", "membrane": "Whales", "cytoplasm": ("Seahorse", "even"), "sky": "Vigil"}
+PARTS = {"nucleus": "Goodboys", "membrane": "Lidwasloose", "cytoplasm": ("Seahorse", "even"), "sky": "Vigil"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

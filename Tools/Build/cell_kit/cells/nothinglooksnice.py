@@ -294,7 +294,7 @@ SHOTS = {
     "puzzle": eye([240, -300, -1180], [160, -600, -600], 88),
     "above": eye([360, 980, -520], [0, 0, -40], 104),
 }
-PARTS = {"nucleus": "Stargazers", "membrane": "Crazing", "cytoplasm": ("Snowflake", "even"), "sky": "Frost"}
+PARTS = {"nucleus": "Halfwayin", "membrane": "Crazing", "cytoplasm": ("Snowflake", "even"), "sky": "Frost"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
