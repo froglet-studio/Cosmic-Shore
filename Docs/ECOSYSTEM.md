@@ -19503,6 +19503,21 @@ And nine more, from a bear with a wedding cake to a mouse in a slipper:
 
 They ask for a marquee, a dining room, a front hall, a road at night, a hill at night, a yard with a wall, a frozen pond, a garden wall, and a hearth rug.
 
+And ten more, from a penguin in the fridge to a frog in a watering can:
+
+- **He Only Came Down for the Milk**: a penguin stood in an open fridge, and the core's its front.
+- **It Is Ten to Three and It Is Also an Owl**: an owl sat on the pendulum of a grandfather clock, and the core's the face of the clock.
+- **He Had Only Put Them Down to Do His Boot Up**: a raven going off with the keys to a prison, and the core's in the middle of the ring.
+- **It Is the Duck's Turn to Be Down**: an elephant and a duck on a see-saw, and the core's what the plank goes over.
+- **It Is for You, She Says Have You Got the Hay in**: a horse with its head in a telephone box, and the core's in there with it.
+- **He Has Been Told Not to Get Up and He Has Not Got Up**: a kitten asleep on somebody's flat cap, and the core's the grandad who's got it on.
+- **The Drummer Is Only in the Toilet**: a monkey at a drum kit, and the core's the big drum.
+- **The Wind Is from the Squirrel**: a squirrel sat on a weathervane, and the core's the ball in the middle.
+- **He Has Rung It and He Is Still on It**: a hedgehog sat on the bell at the desk of a hotel, and the core's the bell.
+- **She Will Only Want It if It Does Not Rain**: a frog sat in the top of a watering can, and the core's what's left in it.
+
+They ask for a kitchen at night, a hall with a stair, a prison wall, a park with swings, a field with a hedge, a front room, a stage, a church spire, the desk of a small hotel, and a kitchen garden.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

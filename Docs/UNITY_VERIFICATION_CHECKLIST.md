@@ -5293,6 +5293,22 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 He Only Came Down for the Milk, It Is Ten to Three and It Is Also an Owl, He Had Only Put Them Down to Do His Boot Up, It Is the Duck's Turn to Be Down, It Is for You, She Says Have You Got the Hay in, He Has Been Told Not to Get Up and He Has Not Got Up, The Drummer Is Only in the Toilet, The Wind Is from the Squirrel, He Has Rung It and He Is Still on It, She Will Only Want It if It Does Not Rain (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **He Only Came Down for the Milk**: does it read as a penguin, and do you see the fridge round it?
+2. **It Is Ten to Three and It Is Also an Owl**: do you see a clock, and the owl below its face?
+3. **He Had Only Put Them Down to Do His Boot Up**: does it read as a raven, and do you see the keys on the ring?
+4. **It Is the Duck's Turn to Be Down**: do you see a see-saw, with an elephant on one end and a duck on the other?
+5. **It Is for You, She Says Have You Got the Hay in**: does it read as a horse, and do you see that its head is in the box?
+6. **He Has Been Told Not to Get Up and He Has Not Got Up**: does it read as a kitten, and do you see the glasses under the cap?
+7. **The Drummer Is Only in the Toilet**: does it read as a monkey, and do you see the drums?
+8. **The Wind Is from the Squirrel**: does it read as a squirrel, and do you see the arrow and the letters?
+9. **He Has Rung It and He Is Still on It**: does it read as a hedgehog, and do you see the bell under it?
+10. **She Will Only Want It if It Does Not Rain**: does it read as a frog, and do you see the watering can?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Has Had the Speeches and It Has Had the Middle One, They Are on the Pudding and It Is Nearly Through, It Does Keep the Draught Out, You Have to Say That, It Does the Whole Road and It Has Never Sent a Bill, It Has Been Told the Moon Is in There, It Takes Longer Than Walking but She Gets a Seat, They Came In to Land and They Are Still Coming In, One of Them Has Not Got a Tap on the End, He Has Got the Other One On and He Is Looking for It (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
