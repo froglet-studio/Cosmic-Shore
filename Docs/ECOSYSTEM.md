@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**They Said Do Both, Do Not Give It to Brian, He Was Only on It Five Minutes, Nobody Is to Tell Him, The Dog Has Been Very Good About It, That Is One** (2026-12-25), six cells:
+
+- **They Said Do Both**: Grin and bear it, they said. So he has got the grin on, and they have brought the bear. It is a very big bear. It is sat on him. It has got a grin as well, it saw his and thought that is nice. They are having their photograph done. He says out of the side of it, how long.
+- **Do Not Give It to Brian**: It is a hot potato. It has been to the council. It has been to the other council. They have got it going right round the world now, hand to hand, ooh, ooh, ooh. There is a man at the front with some butter who has nearly got there twice.
+- **He Was Only on It Five Minutes**: He did not cut the mustard. It is very hard, that mustard, it is out of a quarry. They come up with their saws. There is a board with all the names. There is a girl who came in for the wages and she has gone through it like a cake, and they have all put their tea down.
+- **Nobody Is to Tell Him**: He is walking on air. She said yes. He came out of the door and he just kept on, he went up over the bins. He has not noticed. They are all going along underneath him with a mattress. Nobody is to say anything. He has stopped to smell some flowers and they are on a chimney.
+- **The Dog Has Been Very Good About It**: He is in the dog house. It is a big one, it is for a big dog. There are eleven of them in there. One has brought a lamp. The dog is sat outside in the rain with a face on, and somebody shouts through the hatch, has she said anything, and he says no.
+- **That Is One**: I will be two shakes of a lamb's tail, they said. So they have all come here to wait. That is the lamb. It is thinking about it. There are four hundred of them, with their coats on, and one has got a pan on at home. That was one. It has sat down.
+
 **He Has Only Come to Say He Is Not Stopping, It Has Gone Down to a Teaspoon, She Only Asked Did He Want Anything Bringing Back, It Has Got a Chimney Now, It Was a Very Small Bag, It Has Not Moved Since the War** (2026-12-25), six cells:
 
 - **He Has Only Come to Say He Is Not Stopping**: He is a wet blanket. He has come to the party. He has not said anything, he has just come in and laid down on it. All the balloons have gone soft. There is a lump that is the band, and it is still going, very quietly, and a lump that is a trifle.

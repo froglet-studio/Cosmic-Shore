@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 They Said Do Both, Do Not Give It to Brian, He Was Only on It Five Minutes, Nobody Is to Tell Him, The Dog Has Been Very Good About It, That Is One (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Said Do Both, Do Not Give It to Brian, He Was Only on It Five Minutes, Nobody Is to Tell Him, The Dog Has Been Very Good About It, That Is One". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Said Do Both**: Round the pair of them, and say cheese.
+2. **Do Not Give It to Brian**: After it, along the line, and do not catch it.
+3. **He Was Only on It Five Minutes**: Along the steps, and out through the bit that she did.
+4. **Nobody Is to Tell Him**: Up the steps after him, and do not say a word.
+5. **The Dog Has Been Very Good About It**: In at the hatch, count the heads, and be nice to the dog.
+6. **That Is One**: Over the coats, round behind, and watch the tail.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 He Has Only Come to Say He Is Not Stopping, It Has Gone Down to a Teaspoon, She Only Asked Did He Want Anything Bringing Back, It Has Got a Chimney Now, It Was a Very Small Bag, It Has Not Moved Since the War (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "He Has Only Come to Say He Is Not Stopping, It Has Gone Down to a Teaspoon, She Only Asked Did He Want Anything Bringing Back, It Has Got a Chimney Now, It Was a Very Small Bag, It Has Not Moved Since the War". Never run in Unity. Toy Box, Cell Selector.
