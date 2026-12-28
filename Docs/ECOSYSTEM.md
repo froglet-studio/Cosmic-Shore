@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**He Comes Up on a Tuesday, It Has Been Dry in Here Since March, Yellow Walls and a Warm Wind, She Went That Way, He Has Been in the Black Again, He Has Only Chewed the Back Page** (2026-12-25), six cells:
+
+- **He Comes Up on a Tuesday**: A painted disc with two moons on it, turning behind the clock face, and the people who live between the moons.
+- **It Has Been Dry in Here Since March**: A furled umbrella from inside, the folds of cloth all round like curtains, and somebody outside looking at the sky and reaching for the catch.
+- **Yellow Walls and a Warm Wind**: A golden hall with ridges from the paddle, and a hot blade gliding down through the roof, very slowly and politely.
+- **She Went That Way**: Tall grass standing all round and leaning over, with one parting going through it where a small girl has run.
+- **He Has Been in the Black Again**: A ring of twelve square ponds of colour, a brush coming down like a tree, and drips running from pond to pond.
+- **He Has Only Chewed the Back Page**: A tube of print going round and round, columns for streets, with a row of teeth coming through at one side, very gently.
+
 **One, Two, Three, and Mind the Shoes, There Is a Pencil in Here Somewhere, It Has Snowed Pink, They Are Taking the Tent Down With Us In It, Mind Your Feet, It Is Coming, He Sings to It** (2026-12-25), six cells:
 
 - **One, Two, Three, and Mind the Shoes**: It is hoops, all the way up, and it is silk, and it swings. There are two satin shoes and they know where they are going. Everybody who lives in here has learned to step to the left. She has got a biscuit in her garter for later.

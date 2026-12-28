@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 He Comes Up on a Tuesday, It Has Been Dry in Here Since March, Yellow Walls and a Warm Wind, She Went That Way, He Has Been in the Black Again, He Has Only Chewed the Back Page (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "He Comes Up on a Tuesday, It Has Been Dry in Here Since March, Yellow Walls and a Warm Wind, She Went That Way, He Has Been in the Black Again, He Has Only Chewed the Back Page". Never run in Unity. Toy Box, Cell Selector.
+
+1. **He Comes Up on a Tuesday**: Round behind the moon, between the wheels, and out on the click.
+2. **It Has Been Dry in Here Since March**: Up the fold, round by the strap, and be ready for the twang.
+3. **Yellow Walls and a Warm Wind**: Along the ridges, under the knife while it is still being polite, and down the curl.
+4. **She Went That Way**: Down the parting behind her, up through the grasshoppers, and hand her the hat.
+5. **He Has Been in the Black Again**: Follow the drips from pan to pan, round the brush, and out by the empty one.
+6. **He Has Only Chewed the Back Page**: In at the headline, round the columns, and out between the teeth when he barks.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 One, Two, Three, and Mind the Shoes, There Is a Pencil in Here Somewhere, It Has Snowed Pink, They Are Taking the Tent Down With Us In It, Mind Your Feet, It Is Coming, He Sings to It (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "One, Two, Three, and Mind the Shoes, There Is a Pencil in Here Somewhere, It Has Snowed Pink, They Are Taking the Tent Down With Us In It, Mind Your Feet, It Is Coming, He Sings to It". Never run in Unity. Toy Box, Cell Selector.
