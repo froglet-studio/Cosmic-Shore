@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, It Means a Little Dragon and It Has Been Meaning to Say to Nobody Knows Who It Was and It Goes All Round the House (2026-12-27, `claude/forest-cells-160`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{tarragonwood,redcurrantwood,elderflowerwood,bougainvilleawood,lovagewood,mastictreewood,corianderwood,tamarackwood,nemesiawood,allspicewood,oleanderwood,turmericwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Means a Little Dragon and It Has Been Meaning to Say: round him from his tail to his nose, and breathe in.
+- [ ] It Is the Best Chandelier and the Blackbird Has Had Six: up through the three hoops from the bottom, and say tinkle.
+- [ ] The Vicar Made It in the Bath and It Has Just Gone Off: up out of the neck and over the top with the stars, and look out for the cork.
+- [ ] There Is a House in There and He Has Had This Since March: up the front, in at the hole, and through the paper, and knock on the way out.
+- [ ] He Has Been Sucking Since Noon and It Is Nearly There: along the straw from the glass, twice round, and see if you can get there first.
+- [ ] He Trod in It on Monday and He Has Got as Far as the Gate: up between the strings, and in and out, and do not touch the sides.
+- [ ] She Says That It Is Lovely and He Says That It Is Soap: in at the gap, right round the inside of one half, and then the other, and say which.
+- [ ] He Stepped Out of Them for a Minute and There Is His Hat: through the net of one of them, round the middle, and through the net of the other.
+- [ ] So We Meet Again It Said and the Slug Said That They Did: in at the mouth, over the lip, and up behind the crest, and laugh from lower down.
+- [ ] They Have Been Told That the New Man Can Do All of It: along the shelves, behind the jars, and out by the new man, and wipe your feet.
+- [ ] He Was Half Way Over When They Opened It in 1990: round with the traffic, over the hedge, and round again the other way, and wave.
+- [ ] Nobody Knows Who It Was and It Goes All Round the House: up the cloth, foot by foot, all round the house, and wipe your own on the way out.
+
 ## 🔴 Twelve forests, They Have Called It After Him So He Has Put It On to They All Bowed and She Looked Behind Her to See Who It Was (2026-12-27, `claude/forest-cells-159`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{sumacwood,privetwood,myrrhwood,weigelawood,kerriawood,plumbagowood,tuberosewood,wintergreenwood,boxwoodwood,skimmiawood,waterlettucewood,hemlockwood}.py`.

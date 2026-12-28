@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Half Way Over When They Opened It in 1990 Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Half Way Over When They Opened It in 1990
+  Description: He had set off in the spring. It was only grass, and there was a very good melon on the other side. And he is not quick, and he had stopped for a think. And there was a man with scissors, and a ribbon, and a band. And then there was a noise. And it has not stopped. And he had looked to the left and he had looked to the right. And he thought, I will wait for a gap. And they put in the flowers. And that was thirty six years ago. And he has got to know it. There is a lorry with fish at ten past four. There is a man in a red car who sings, and he has got married since, and there was a baby in the back, and then there was a bigger one, and now it is her that is driving. And they do not know that he is there. And there was a jam in August, and everything stopped, right round, and it was so quiet that you could hear the flowers. And there it was. It was a gap. It was nineteen lanes of nobody moving. And he got up, and he put one foot on it. And he looked back at it all. And he did not like to leave it. And somebody had thrown out a bit of melon. Fly round with the traffic, over the hedge, and round again the other way, and wave.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a33e6ab900bdb75cab9ce90d9ac6cf21, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 370c25f6d5caab34fa3fd2bfe313a674, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3eb60a496e46d95332545f4b8d411238, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 43140200
+    RestlessExitVolume: 43137000
+    FrenzyEnterVolume: 43187600
+    FrenzyExitVolume: 43178000
