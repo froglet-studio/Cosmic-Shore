@@ -18461,6 +18461,20 @@ And ten more, from a horse eating a hat to a kingfisher on a fishing rod:
 
 They ask for a field gate at dawn, a churchyard, a wreck in clear water, a dry forest at night, a park pitch, a farm kitchen, a harbour mouth, a kitchen with a cat flap, a narrow hall, and a slow river.
 
+And nine more, from a bear in somebody's canoe to otters crossing a city street:
+
+- **It Has Got In and It Is Waiting to Be Taken Somewhere**: a black bear sat up in somebody's canoe at the end of a jetty, with the core in its lap.
+- **Matters Arising, and It Has Come In at the Window**: a barn owl on the table at a parish council, wings up, and the core's the lamp.
+- **He Has Had to Go On the Bus Since Monday**: a hen sat in a crash helmet on a motorbike, and the core's her egg.
+- **One of Them Dug It and the Other One Found It Empty**: a puffin and a rabbit, one each side of the same burrow, which is the core.
+- **It Is in the Scorebook As Bees Stopped Play**: bees going over a cricket match, round the core, which is the ball, and everybody lying down.
+- **Everybody Else Has Come to Stand Underneath**: an elephant shaking a tree, and warthogs underneath, and the core's one of the fruits.
+- **It Has Got Some In, in Case It Is a Hard Winter**: a mole in its larder, over the core, with live worms all the way round.
+- **It Was Meant to Look Like a Lump of Snow**: a polar bear leaning over a hidden camera, and the core's the lens.
+- **The Number Fourteen Will Have to Wait for the Little One**: a family of otters crossing a city street in a ring round the core, seen from above.
+
+They ask for a misty lake, a village hall, a farmyard, a cliff top, a cricket ground, dry open country, a round room under a lawn, sea ice, and a city crossing at night.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

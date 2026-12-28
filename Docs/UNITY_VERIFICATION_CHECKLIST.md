@@ -4461,6 +4461,21 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Has Got In and It Is Waiting to Be Taken Somewhere, Matters Arising, and It Has Come In at the Window, He Has Had to Go On the Bus Since Monday, One of Them Dug It and the Other One Found It Empty, It Is in the Scorebook As Bees Stopped Play, Everybody Else Has Come to Stand Underneath, It Has Got Some In, in Case It Is a Hard Winter, It Was Meant to Look Like a Lump of Snow, The Number Fourteen Will Have to Wait for the Little One (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Got In and It Is Waiting to Be Taken Somewhere**: does it read as a bear, and do you see that it is sat in a canoe?
+2. **Matters Arising, and It Has Come In at the Window**: does it read as an owl, and do you see the people round the table?
+3. **He Has Had to Go On the Bus Since Monday**: does it read as a hen, and do you see the helmet and the motorbike?
+4. **One of Them Dug It and the Other One Found It Empty**: do they read as a puffin and a rabbit, and do you see the hole between them?
+5. **It Is in the Scorebook As Bees Stopped Play**: do they read as bees, and do you see the players lying down?
+6. **Everybody Else Has Come to Stand Underneath**: does it read as an elephant, and do you see the tree and the warthogs?
+7. **It Has Got Some In, in Case It Is a Hard Winter**: does it read as a mole, and do you see the worms?
+8. **It Was Meant to Look Like a Lump of Snow**: does it read as a polar bear, and do you see the camera round the core?
+9. **The Number Fourteen Will Have to Wait for the Little One**: do they read as otters, and do you see the crossing under them?
+11. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 She Had Only Stopped to Look at the View, It Can See Him Perfectly Well From There, He Has Been Told Not to Give It a Name, It Has Got Its Feet On the Wrong Way Round, That Is the Third Time and Nobody Has Touched Him, It Was Only Going to Be in the House for One Night, He Has Asked It to Sit in the Middle, It Comes In Through Her Door and It Eats Her Tea, It Has Left Its Things All the Way Up the Stairs, It Says This Is the Best Spot on the Whole River (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
