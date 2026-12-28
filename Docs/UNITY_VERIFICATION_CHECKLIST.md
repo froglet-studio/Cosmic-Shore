@@ -46520,3 +46520,40 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **The Sun Comes All the Way Through and It Is His Birthday**: does the sun look as if it shines through?
 31. **They Only Had One Bar Across and He Said I Will Go First**: can you find him up the rope?
 32. **He Hated the Organs so They All Came to His House**: can you find the monkey?
+
+## 🔴 Thirty-two more small worlds: a balloon duel to a car in the sea (2026-12-28, `claude/small-worlds-71`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **They Were Cross So They Went Up in Two Balloons About It**: do the two balloons read?
+2. **They Had Sold Him and He Got as Far as the Gate**: does the elephant lying down read?
+3. **He Could Only Look at It Out of the Window so She Built It**: do the wires sweep up on both sides?
+4. **They Sent the Pretend One with the Guards and Posted It**: does the parcel read?
+5. **It Was Christmas and They Pulled It and It Came in Half**: can you see that the stone has broken in half?
+6. **It Is the Whole Prize and It Is Only as Big as an Egg Cup**: does the urn read?
+7. **They Have Come to See Me Bat, Not to See You Bowl**: does the big bearded face read?
+8. **He Could Not Find Any That Fitted So He Did It in His Feet**: do the bare feet read?
+9. **He Was Winning and He Stopped and Let Them Go Past**: can you find all seven ducklings?
+10. **He Mended Clocks and He Thought of the Bend in the Pipe**: does the S bend read?
+11. **He Had Twelve to Dinner and They All Had a Butler Each**: can you see the dogs at the table?
+12. **He Thought That There Was Somebody in the Trumpet**: does the horn open round you?
+13. **They Milked Every Single Cow and It Went to the President**: does it read as a cheese with a slice out?
+14. **There Was One in the Bath and He Did Not Tell the Visitors**: can you find the alligator?
+15. **She Sat on His Trousers Until He Told Her About the Bank**: can you find his clothes?
+16. **She Wrote to Him and She Said You Ought to Have a Beard**: do the face and the tall hat read?
+17. **He Had It Every Morning and It Was Only Air**: do the curtains look as if they blow in?
+18. **He Had Such a Long Speech in His Pocket That It Stopped It**: does the hole in the coat read?
+19. **He Was on Platform One and He Had Got a Box on His Back**: does the dog with a penny slot read?
+20. **He Was Only a Kitten and the Captain Had Him in His Hat**: is he asleep in the captain's hat?
+21. **They Called Him Mrs and He Went Along the Edge of the Ship**: can you find the cat on the rail?
+22. **In the Night They Changed the Tree for a Different One**: can you find the soldier in the tree?
+23. **He Made Up Twenty Seven of Them and They Paid Them All**: does it read as one man and a crowd that is not there?
+24. **It Was a Piano and They Dropped It Out of an Aeroplane**: do the parachute and the piano read?
+25. **If It Had a Red Dot There Was a Map in the Board**: can you find the red dot?
+26. **They Did It Every Day and They Took Him Out There in It**: can you see the tunnel under it?
+27. **He Could Salute and He Caught One and He Held On**: does the dog in the coat read?
+28. **She Had a Pea in a Pipe and She Got the Whole Street Up**: does the round window read from the street?
+29. **He Sat Up on a High Chair and He Read to All of Them**: can you find the reader up on the chair?
+30. **He Had to Go Round the World in a Helmet and Get Married**: does the helmet read, with the core as the face?
+31. **He Drove It Up the Mountain and It Took Him Five Days**: do the winding road and the car read?
+32. **It Is a Car and They Drove It In the Sea and Kept Going**: does the car look as if it floats?
