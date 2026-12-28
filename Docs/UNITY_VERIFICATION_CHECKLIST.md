@@ -46409,3 +46409,40 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **He Said Take One Before It Comes and One When It Has Gone**: does the tail read?
 31. **He Had Only Got the Skin So He Blew It Up to Paint It**: does it read as a kangaroo?
 32. **She Had Got a Ship on Her Head and She Could Not Sit Up**: can you see the ship?
+
+## 🔴 Thirty-two more small worlds: a man in a lake to a boat made to fall apart (2026-12-28, `claude/small-worlds-68`, NOT RUN IN EDITOR)
+
+Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cell Selector.
+
+1. **He Went Back a Bit to Get It All In and There Was a Lake**: does the stout man over the water read?
+2. **He Had a Big Moustache So They Asked Him to Do a Sneeze**: does the core read as a face about to sneeze?
+3. **He Took a Washing Machine and He Did the Ladies' Hankies**: can you find the wire and the falls?
+4. **They Put Him in a Green Suit and He Slept on the Floor**: can you see his eyes on the core?
+5. **There Were Three of Them and They All Said It Was Them**: can you count three hats?
+6. **They Had Never Seen an Egg So They Thought It Was the Tree**: do the geese hanging in the tree read?
+7. **He Did It With One Hand and He Gave It to Everybody**: does the belt across the core read?
+8. **He Put It Round the Back to See What Colour It Would Go**: does it read as an eye?
+9. **He Got Out So Many Times They Gave Him the Job**: does the beard read as a disguise?
+10. **It Was a Thousand Years Old and They Had a Go at It**: does it read as a pot?
+11. **He Came In on Wheels and He Was Playing the Violin**: can you see the man on wheels against the floor?
+12. **He Tried It on Twelve of Them and Two Had the Oranges**: do the oranges read?
+13. **He Rolled Up Some Paper Because He Did Not Like to Ask**: does the paper tube read?
+14. **It Was Meant to Be Medicine and It Went on the Curtains**: does the cloth look as if it has just come out of the pot?
+15. **He Sawed the Legs Off It So He Could Feel It in the Floor**: does it read as a piano on the floor?
+16. **It Was Cold So He Wrote Another One and Did Not Get Up**: can you find the page under the bed?
+17. **It Was Only for a Laugh and He Would Not Let Them Have It**: does the swan read over the two pianos?
+18. **He Bounced Her Marbles Off the Bath in the Garden**: do the marbles read as bouncing?
+19. **He Worked Out How Big It Was and Then He Did It Double**: do you feel you are in a tunnel?
+20. **It Was Three Miles Long and They Wound It Past You**: does it read as a picture on two rollers?
+21. **He Stood Up on a Horse and That Is Why It Is That Big**: can you see the man standing on the horse?
+22. **It Was Ten Feet Wide and They Could All Get In It**: does it read as a bed?
+23. **She Put the Petrol in It Through an Ear Trumpet**: does it read as an aeroplane?
+24. **She Did So Many of Them That There Is Not Any Wall Left**: do the pictures round the room read?
+25. **She Was in a Hurry and One of Hers Was in the Way**: can you tell the two ships apart?
+26. **It Has Got One Stone for Every Day and You Lie On the Top**: does the tower read, with the core in its window?
+27. **They Can Say I Cannot Sing but Not That I Did Not Sing**: do the wings and the frock read?
+28. **They Only Had a Branch So She Put a Whole One In a Tub**: can you see the core between the branches?
+29. **He Said Take What You Can Carry So He Wore the Big Boots**: do the full cheeks and the boots read?
+30. **They Had All Brought Buckets and They Just Stood There**: can you find the two men who are arguing?
+31. **He Was Waiting for a Moth and He Got a Fern**: does it read as a glass bottle?
+32. **The Roof Fell In and She Said Thank You and Swam Home**: can you see that the boat is split down the middle?
