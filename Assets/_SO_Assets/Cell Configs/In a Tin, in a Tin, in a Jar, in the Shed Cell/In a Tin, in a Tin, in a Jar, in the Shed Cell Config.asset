@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: In a Tin, in a Tin, in a Jar, in the Shed Cell Config
+  m_EditorClassIdentifier:
+  CellName: In a Tin, in a Tin, in a Jar, in the Shed
+  Description: There was a lump, and it was brown, and it had come from the mountains. And there was a tax on the camel. They had made him walk at the back. And it had got to a shop, and there was nobody in the shop. And she had it in a tin. And she had put the tin in another one. And then there was a jar, and it was the shed, and the next door had moved. And it knew. It had heard what they said. There was one lot had called it a thing that you can not write down. And it had thought, I can not help it, it is how I am. It had tried to think of roses. And there was a pot of beans on. And they were very dull beans. There were nine folk coming and there was a bride, and she was worried. And the old lady had gone out to the shed. She had a peg on. And she came back with it on the end of a knife, and it was as big as the head of a match. And there was the hot fat. And it went in. And it was so frightened, it shut its eyes. And it did not know what had happened. It had gone gold. It was onions and it was garlic, it was the best kitchen that you were ever in. And they all came down the stairs with their noses first. And somebody had said, what is that. And she said, that is my secret. And it had never been one before. Fly in through the lids, one after the other, round the core, and only a very little.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 16d7a1e55f152f2a5207abc1a453daa7, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2a646837573fbcffc20d7c86ac8b8b83, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bdebde904f2e3ffd74413d2fa45d7619, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 74953200
+    RestlessExitVolume: 74950000
+    FrenzyEnterVolume: 75000600
+    FrenzyExitVolume: 74991000

@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, There Were Two Left and He Has Put Them All Back Again to Everybody Claps When She Has Gone and It Is Him (2026-12-27, `claude/forest-cells-180`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{solitairewood,batteringramwood,crumhornwood,knotholewood,washboardwood,nigellawood,daylilywood,echiumwood,broomrapewood,bladdernutwood,asafoetidawood,abeliawood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] There Were Two Left and He Has Put Them All Back Again: in over the rim, from hollow to hollow, round the core, and leave one.
+- [ ] Nobody Had Thought to Try the Handle: in along the trunk, under the ropes, round the core, and try the handle.
+- [ ] He Has Moved It to the Shed and the Shed Has Complained: in at the reed, round the bend, past the holes, round the core, and hum.
+- [ ] What Can You See, Move Over. No, What Can You See: in at the hole, against the grain, round the core, and let somebody else have a go.
+- [ ] Shirts All the Week and on a Saturday It Was the Drums: in over the suds, down all of the ridges, round the core, and one and two and.
+- [ ] He Went Out for a Minute and the Mist Came Down: in through the threads, over the blue, round the core, and call out, somebody might.
+- [ ] It Had the Whole of the One Day and It Was a Tuesday: in over the edge, up the long ones, round the core, and do not wait until you have a minute.
+- [ ] Two Years as a Cushion and Then It Went Straight Up: in at the cushion, round and up, round the core, and do not keep any of it by.
+- [ ] It Has Never Once Asked Whose Dinner This Is: in by the cellar, up past all the mouths, round the core, and say please.
+- [ ] It Was Mostly Air and It Did Not Care Who Knew: in through the skin, from room to room, round the core, and stand by for the bang.
+- [ ] In a Tin, in a Tin, in a Jar, in the Shed: in through the lids, one after the other, round the core, and only a very little.
+- [ ] Everybody Claps When She Has Gone and It Is Him: in along an arm, over the red, round the core, and take a bow, both of you.
+
 ## 🔴 Twelve forests, There Is a Moon in the Door and Somebody Is Humming to They Walked to Jerusalem and Back and Never Left the Roof (2026-12-27, `claude/forest-cells-179`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{outhousewood,beehotelwood,saladbowlwood,treeguardwood,rainstickwood,canechairwood,polelathewood,mapletapwood,sandpaperwood,bookshelfwood,hyssopwood,treadwheelwood}.py`.
