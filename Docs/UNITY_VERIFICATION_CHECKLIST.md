@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Hospital Corners, It Only Dropped a Stone, It Won't All Go In, Not All at Once, You'll Frighten the Hens, It Was There When We Went to Bed, It's Only a Couple of Hundred Miles (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Hospital Corners, It Only Dropped a Stone, It Won't All Go In, Not All at Once, You'll Frighten the Hens, It Was There When We Went to Bed, It's Only a Couple of Hundred Miles". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Hospital Corners**: Up the bed from the pillows and in under the fold of the sea
+2. **It Only Dropped a Stone**: Down off the stone, over every ring of it, and out to the chair
+3. **It Won't All Go In**: With the sea, right round the world and down the funnel
+4. **Not All at Once, You'll Frighten the Hens**: From the afternoon side round to the dark one, by way of the knob
+5. **It Was There When We Went to Bed**: Under the island, then up and down its one street
+6. **It's Only a Couple of Hundred Miles**: Along the road between the hedges, between its legs, and on round
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Better With, or Without, It'll Have to Let Go Sometime, It Said It Would Save Ten Minutes, This Isn't Scarborough, Shoulders Back, There's Only One Machine (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Better With, or Without, It'll Have to Let Go Sometime, It Said It Would Save Ten Minutes, This Isn't Scarborough, Shoulders Back, There's Only One Machine". Never run in Unity. Toy Box, Cell Selector.

@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Hospital Corners, It Only Dropped a Stone, It Won't All Go In, Not All at Once, You'll Frighten the Hens, It Was There When We Went to Bed, It's Only a Couple of Hundred Miles** (2026-12-25), six cells:
+
+- **Hospital Corners**: The sea bed, and it wants changing. They've got the sea folded back over the end. There's a whale waiting on the landing in its dressing gown.
+- **It Only Dropped a Stone**: A ripple, and it's been going since Easter. It gets to the side and it comes back. It would like to sit down. Somebody has put it a chair out.
+- **It Won't All Go In**: They're putting the sea back in the bottle. It came in a bottle. There's a funnel and nine men, and there's a ship going round and round.
+- **Not All at Once, You'll Frighten the Hens**: There's a knob for the evening. You turn it down slowly. He has gone past it once and everybody went to bed at four.
+- **It Was There When We Went to Bed**: The island came undone in the night. It's off Portugal. The milkman has gone out of his door and there's a different sea.
+- **It's Only a Couple of Hundred Miles**: The moon missed the last one. So it's walking, along the A road, with its shoes in its hand, and all the hedges have gone silver.
+
 **Better With, or Without, It'll Have to Let Go Sometime, It Said It Would Save Ten Minutes, This Isn't Scarborough, Shoulders Back, There's Only One Machine** (2026-12-25), six cells:
 
 - **Better With, or Without**: A lighthouse at the optician's. It's been waving at a cow. There's a ship held up at the far end and it's to say when it goes blurry.
