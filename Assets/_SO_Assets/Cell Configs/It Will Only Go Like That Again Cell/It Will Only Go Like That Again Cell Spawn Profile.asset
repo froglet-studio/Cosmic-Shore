@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: It Will Only Go Like That Again Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: a1664c4a94d948a52bc2e9a9a05e8e04, type: 2}
+  - {fileID: 11400000, guid: 33e60c994aad98a5f0ef9b777187d16d, type: 2}
+  - {fileID: 11400000, guid: 349c948ab601b1e8bc01f70379eec84b, type: 2}
+  - {fileID: 11400000, guid: 5cf7038534818528efed4db3203ca080, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 70dac359bd01ce65868a465d02ef6c1c, type: 2}
+  - {fileID: 11400000, guid: 9e3e39a6e8faf13bd9f2fd4ba1baaf09, type: 2}
+  - {fileID: 11400000, guid: 75876a80838d1c1e2d81c9a1a154fc7d, type: 2}
+  - {fileID: 11400000, guid: fb2ec3adcdea7215c91f7a9b05247f03, type: 2}
+  - {fileID: 11400000, guid: f6a43343cf4f42e374ba324901357fa1, type: 2}

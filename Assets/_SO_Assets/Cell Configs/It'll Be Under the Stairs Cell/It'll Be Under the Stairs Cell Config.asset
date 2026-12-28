@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It'll Be Under the Stairs Cell Config
+  m_EditorClassIdentifier:
+  CellName: It'll Be Under the Stairs
+  Description: It's got a card with its face on. It's wiped its feet. It's got a little torch and it's gone in under the hill with its bottom sticking out, and it's reading out the numbers. There's rain going all down the hall. It says you've had a lot of weather.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b2b54f74abd9623ed9e0341593d1fc82, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2a388f12802462de2dae826db03ea84e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3eebd1e9d56161eec18619437fd756b6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 18000
+    FrenzyExit: 17400
+    RestlessEnterVolume: 45503200
+    RestlessExitVolume: 45500000
+    FrenzyEnterVolume: 45555600
+    FrenzyExitVolume: 45546000

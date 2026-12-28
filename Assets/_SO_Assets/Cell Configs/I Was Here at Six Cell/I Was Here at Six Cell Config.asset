@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: I Was Here at Six Cell Config
+  m_EditorClassIdentifier:
+  CellName: I Was Here at Six
+  Description: They've both put a towel on it. One's got the crab to say it saw it. They've been not looking at each other since breakfast, and they've both got their sunglasses on. The bit of sea's gone and had a swim somewhere else.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 476dbf475105b310b6964edcd80bc5b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 91c09f78b7b1c9b19820276b30d4df24, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 90aea3a2830b88661e759b6f43044bd2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5b625ef7c8d062abd0b35861b6639600, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11000
+    RestlessExit: 10800
+    FrenzyEnter: 22500
+    FrenzyExit: 21900
+    RestlessEnterVolume: 51132200
+    RestlessExitVolume: 51129000
+    FrenzyEnterVolume: 51180600
+    FrenzyExitVolume: 51171000
