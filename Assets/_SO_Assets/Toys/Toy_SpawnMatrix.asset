@@ -26895,6 +26895,62 @@ MonoBehaviour:
     - shelf: ByTheLightFlora
       config: ByTheLight Flora Time
       id: 47eec427dcbedf52095bf5767107092e
+  - Name: AlwaysAway
+    configs:
+    - shelf: AlwaysAwayFlora
+      config: AlwaysAway Flora Charge
+      id: 45c7899cbb6924254f299293960104da
+    - shelf: AlwaysAwayFlora
+      config: AlwaysAway Flora Mass
+      id: bc81424fcc7ef85ddab89a5b6ca26944
+    - shelf: AlwaysAwayFlora
+      config: AlwaysAway Flora Space
+      id: 8f83851b76a0c8cb0dd133e356f75a7f
+    - shelf: AlwaysAwayFlora
+      config: AlwaysAway Flora Time
+      id: 7b3fcf63ef3916acef0edb539a49031c
+  - Name: UpsideDownSupper
+    configs:
+    - shelf: UpsideDownSupperFlora
+      config: UpsideDownSupper Flora Charge
+      id: 0f4b99bf914b6d15c41e9ade52fe0c14
+    - shelf: UpsideDownSupperFlora
+      config: UpsideDownSupper Flora Mass
+      id: 6e83a890514bb6767d08227d7e28a724
+    - shelf: UpsideDownSupperFlora
+      config: UpsideDownSupper Flora Space
+      id: 20efaab1abd46545ec43705760b2a80e
+    - shelf: UpsideDownSupperFlora
+      config: UpsideDownSupper Flora Time
+      id: 700b44927dcdae16b0efc82aea7907d1
+  - Name: HeCarriesThem
+    configs:
+    - shelf: HeCarriesThemFlora
+      config: HeCarriesThem Flora Charge
+      id: 75f1b2db962507a205bdb17c811a6211
+    - shelf: HeCarriesThemFlora
+      config: HeCarriesThem Flora Mass
+      id: c8af70d4b4eba9c576d9405da3a22d67
+    - shelf: HeCarriesThemFlora
+      config: HeCarriesThem Flora Space
+      id: 95a2894575e9cadaf2ae6707d68550e7
+    - shelf: HeCarriesThemFlora
+      config: HeCarriesThem Flora Time
+      id: 9edf80a163544d731de131fee804748f
+  - Name: BackwardsVeryFast
+    configs:
+    - shelf: BackwardsVeryFastFlora
+      config: BackwardsVeryFast Flora Charge
+      id: 44d33a45c04d5fb6b79ed04a0cd02802
+    - shelf: BackwardsVeryFastFlora
+      config: BackwardsVeryFast Flora Mass
+      id: bfc806cd998e6e50c26e51a7f01ad51f
+    - shelf: BackwardsVeryFastFlora
+      config: BackwardsVeryFast Flora Space
+      id: a2c147cab851b77f0cab5b0317fd9da1
+    - shelf: BackwardsVeryFastFlora
+      config: BackwardsVeryFast Flora Time
+      id: 3d6d3a59a2fe98e517d674bcb3f5d0bd
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -30796,6 +30852,14 @@ MonoBehaviour:
     Description: "None of them gave the order. Each element is its own plant."
   - Species: ByTheLight
     Description: "You can tell the time by her, roughly. Each element is its own plant."
+  - Species: AlwaysAway
+    Description: "It travels tail first half of the time. Each element is its own plant."
+  - Species: UpsideDownSupper
+    Description: "It has the only table manners that work upside down. Each element is its own plant."
+  - Species: HeCarriesThem
+    Description: "Ask him how his day was. Each element is its own plant."
+  - Species: BackwardsVeryFast
+    Description: "It never sees where it is going, and it is always leaving. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

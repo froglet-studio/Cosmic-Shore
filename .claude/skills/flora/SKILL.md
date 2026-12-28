@@ -1133,6 +1133,9 @@ Each of these was wrong in the first picture and right after the change named.
 * **Close a rolled-up thing at the sides.** A ball of plates with a hole through it reads as a wheel.
 * **One big and one small, with an arrow each way**, is enough for breathing: both judges, sure 5.
 * **An empty space can be the subject.** A shoal opened into a ring says more about a shark than the shark does.
+* **Loose blocks for water read as eggs.** A squid's jet was named by both judges only once it was drawn as arrows.
+* **One thing at six places on one path** teaches a rule by itself: a comet's tail always away from the sun, both judges sure 5.
+* **Read the whole list the index gives, not the first few lines.** A lizard leaving its tail was drawn and judged before `PaysWithItsTail` was seen under "tail".
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
