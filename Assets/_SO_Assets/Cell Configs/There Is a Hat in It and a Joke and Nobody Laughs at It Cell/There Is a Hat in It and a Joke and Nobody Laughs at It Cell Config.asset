@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is a Hat in It and a Joke and Nobody Laughs at It Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is a Hat in It and a Joke and Nobody Laughs at It
+  Description: There was a man and he made sweets, and he wrapped them up in a twist of paper, and he put a little love letter in. And nobody was buying them any more. And it was winter, and he was sitting by the fire, and he was sad, and the log went CRACK. And he jumped. And he said, that is what it wants. And it took him two years to make the bang, and he did it in the kitchen. And it got bigger, because you cannot fit a bang in a sweet. And then the sweet fell out, and there was a present. And his boy put the hat in. And so now it is a big one, it is as long as the street, and there is granny on that end and there is uncle on that end, and they have got their feet against the skirting board. And everybody has crossed their arms. And you have to shut one eye. And it goes BANG and there is a smell. And there is a tiny pair of scissors. And there is a hat, and it is too big, and it goes over granny's glasses, and you are not allowed to take it off till it is dark. And somebody reads it out. And it says, what do you get if you cross a snowman with a vampire. And they all go, ohhh. And that is what it is for.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a4b12dd41797ca0570496832bef8b9ce, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 11f1380e4c33ccf44712e120ff2060b0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 20700
+    FrenzyExit: 20100
+    RestlessEnterVolume: 67811200
+    RestlessExitVolume: 67808000
+    FrenzyEnterVolume: 67873600
+    FrenzyExitVolume: 67864000

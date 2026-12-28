@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Wanted to Say Good Morning to Somebody Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Wanted to Say Good Morning to Somebody
+  Description: It is a man and he has got a plank and it is as long as four buses, and he is on the pavement. And somebody says, hello, Bert. And he turns round. And that is how it goes. And it goes round and it gets the hats, all of them, one after another, and it gets the washing, and it gets a pigeon, and it goes in at the window of the cafe and it comes out with somebody's egg. And they had a law in London, and it said, you must not carry a plank along the pavement, unless you are taking it off a cart. And you must not carry a ladder. And you must not roll a barrel or a hoop. And you must not slide on the ice, and you must not fly a kite if it is annoying, and you must not beat your carpet after eight o'clock in the morning, unless it is a door mat. And you must not ring a bell and run away. And that was everything there was. And so nobody could do anything. And a policeman said, oi, and he said, who, me? And he turned round. And the policeman's hat went in the river. And there was a little dog and it was sitting on the end, all the way round, and it had a lovely time. And they said, put it DOWN. And he put it down. And it was on somebody's foot.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 68e6a75b78c1084f5e5b3bc083ee23b0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a35912efcc5aad9272953e5fb0f5a855, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 22500
+    FrenzyExit: 21900
+    RestlessEnterVolume: 57844200
+    RestlessExitVolume: 57841000
+    FrenzyEnterVolume: 57895600
+    FrenzyExitVolume: 57886000

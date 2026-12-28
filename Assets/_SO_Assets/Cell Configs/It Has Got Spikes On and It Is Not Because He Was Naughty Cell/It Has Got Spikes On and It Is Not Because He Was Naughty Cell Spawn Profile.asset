@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: It Has Got Spikes On and It Is Not Because He Was Naughty Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 56f4b4974239ebef99408f1b50afc4c1, type: 2}
+  - {fileID: 11400000, guid: 76bf97b86a74630065ef6f23f8ee2d61, type: 2}
+  - {fileID: 11400000, guid: d36250fce4d54f025ebf2465263c4b29, type: 2}
+  - {fileID: 11400000, guid: dc69f2f5f0f386a885eb96d047f7ee20, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: ba4eed96f52468822a5ce9eff54b60c8, type: 2}
+  - {fileID: 11400000, guid: fb098d461247e251d8e4c2534ad514b7, type: 2}
+  - {fileID: 11400000, guid: 49a451ec86a48deb9355b5ef3629fc34, type: 2}
+  - {fileID: 11400000, guid: 98445f02107ab8ffef6db4fb1975109e, type: 2}
+  - {fileID: 11400000, guid: 8d6fce863b01f4c0b1280d844357c6f6, type: 2}

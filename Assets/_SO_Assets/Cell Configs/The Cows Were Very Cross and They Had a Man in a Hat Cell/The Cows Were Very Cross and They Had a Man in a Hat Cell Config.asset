@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Cows Were Very Cross and They Had a Man in a Hat Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Cows Were Very Cross and They Had a Man in a Hat
+  Description: There was butter, and it was from a cow, and it was yellow. And then somebody made one that was not from a cow, and it was cheaper, and it was yellow as well. And the butter people went mad. And they said, it is a trick. And they went to the king of the state, and they said, make it another colour. And he did. And it was the law. It had to be PINK. And there was a pink sandwich, and there was a pink potato, and nobody wanted it, and that was the idea. And there were other places, and it had to be white, and it came with a little red berry of colour in the bag, and you had to squeeze it and squeeze it, and all the children had to do the squeezing. And there were butter spies. And ladies went over the border in the car, and they came back very slowly, with a hundred packets under a blanket. And the judges had a look, and they had wigs, no, they did not, and they said you cannot make a person have pink. And there was a cow outside. And she had not said anything about it at all.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: fc7efb050b88b921aa7cc4ac88055abc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 804c87db83c9529d933d54710aa931fb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ebdf798c20a79182d9d98539448f3eb4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 20200
+    FrenzyExit: 19600
+    RestlessEnterVolume: 57650200
+    RestlessExitVolume: 57647000
+    FrenzyEnterVolume: 57701600
+    FrenzyExitVolume: 57692000

@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: It Is Because You Might Eat the Little Man by Mistake Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: d19a39d53476d25590e578121d14d8e6, type: 2}
+  - {fileID: 11400000, guid: ca4da785b4437f3b5d4898a1c363b24e, type: 2}
+  - {fileID: 11400000, guid: 842bd7dcc284a6a3f31570b22b14bed5, type: 2}
+  - {fileID: 11400000, guid: 950538f947abc31df71ea6a47bc0fa8f, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: ca70a53cc649091ef20ad4bc280408ea, type: 2}
+  - {fileID: 11400000, guid: 0c93c5dd064cab5248c15b0dc554f8db, type: 2}
+  - {fileID: 11400000, guid: 741999e399fed20cee5b223482795e4f, type: 2}
+  - {fileID: 11400000, guid: 157dcbe4607a4959cb82606d514214d6, type: 2}
+  - {fileID: 11400000, guid: ec0867d7a780b292fc2b7fd865852008, type: 2}

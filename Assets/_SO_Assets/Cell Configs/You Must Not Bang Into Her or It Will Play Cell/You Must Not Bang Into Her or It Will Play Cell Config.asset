@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Must Not Bang Into Her or It Will Play Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Must Not Bang Into Her or It Will Play
+  Description: She is a princess, and she has got a white dress on, she has always got a white dress on, and she is going through the door sideways. And she is only thin. But it is the piano. Because when she was little she swallowed a piano. A whole one. And it was a glass one. And it is still in there. And if she bumps into the door it will go CRASH, and all the notes will come out, and there will be bits. And the king said, there is not a piano. And the doctor listened with his ear, and he said, there is not a piano. And he listened for quite a long time. And so she goes down the corridor very very slowly with her arms out, and she turns round the corner like a boat. And she was not silly, she wrote stories, and people read them. And at night when the palace is quiet she lies down flat. And she breathes in. And she breathes out. And it goes, plink. And the lady with the candle said, I heard that. And the king heard it as well. And in the morning they made all the doors a bit wider.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7fc4e0868e95874733fe386e00fb336c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 559e34936ee4f589e7dc61a22fecbb70, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 19400
+    FrenzyExit: 18800
+    RestlessEnterVolume: 33770200
+    RestlessExitVolume: 33767000
+    FrenzyEnterVolume: 33821600
+    FrenzyExitVolume: 33812000

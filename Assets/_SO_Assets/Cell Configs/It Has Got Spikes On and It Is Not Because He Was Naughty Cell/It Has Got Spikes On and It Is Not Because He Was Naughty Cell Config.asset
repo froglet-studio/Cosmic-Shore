@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Got Spikes On and It Is Not Because He Was Naughty Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Got Spikes On and It Is Not Because He Was Naughty
+  Description: It is a castle and it has got water all round it, and there is not a crown in it, and there is not a throne. It is dog collars. And that is all it is. And there are more than a hundred. And there is a big iron one with spikes, and it is not because the dog was naughty. It is for the wolf. Because the wolf goes for the neck. And the wolf goes, ow. And there is a gold one with velvet in it, and that dog did not do anything, he had a cushion. And there is one with bells. And there is one with a padlock, and only the man with the key was allowed to say it was his dog. And there is one with a little poem on it. And a lady had them all in her house, and her husband looked for them for years and years, and she gave them to the castle. And in the middle there is a great big dog, and he is having his one put on, and he has got his chin up. And the little dogs have come to see. And there is a label, and it says, please do not bark.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 051656098444915a425ba57220b57622, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f463d1ec283c730511d090e2efa7c1b1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 18900
+    FrenzyExit: 18300
+    RestlessEnterVolume: 43380200
+    RestlessExitVolume: 43377000
+    FrenzyEnterVolume: 43442600
+    FrenzyExitVolume: 43433000

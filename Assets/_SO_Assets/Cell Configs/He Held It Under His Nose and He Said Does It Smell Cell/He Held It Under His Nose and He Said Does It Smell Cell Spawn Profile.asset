@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: He Held It Under His Nose and He Said Does It Smell Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: b6bfb53a5350e87fc0e8e1fd71f916df, type: 2}
+  - {fileID: 11400000, guid: 76fffe9b796b73a6228f5504bdbe9364, type: 2}
+  - {fileID: 11400000, guid: 0c87ebf3405c5f950898aafcec8cb638, type: 2}
+  - {fileID: 11400000, guid: 38095c5057b51b4c7254c6bab18dee84, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: dd6f2115b6a018b2b500a9e28ceb7040, type: 2}
+  - {fileID: 11400000, guid: a478992cce6afe3b3844561601efef62, type: 2}
+  - {fileID: 11400000, guid: 1b7bc7af9534acb608a0e7a39b488e86, type: 2}
+  - {fileID: 11400000, guid: bb889005c778f88fc2ffafddf9249335, type: 2}
+  - {fileID: 11400000, guid: 8bcca480a8af279ad90daa0ce8a361a8, type: 2}

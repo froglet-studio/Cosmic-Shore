@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is a Lasagne in Here and It Is From the Toothpaste Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is a Lasagne in Here and It Is From the Toothpaste
+  Description: It is a museum, and everything in it went wrong. And there is a pen, and it is only for ladies, and it is exactly the same as a pen. And there is a fizzy drink that is coffee as well. And there is a mask with electricity in it and you put it on to be pretty and it gives you a buzz in the face. And there is a bicycle and it is plastic, and when you leaned on it, it leaned as well. And there is a lasagne, and it is from the people who make the toothpaste, and nobody wanted to know what it tasted of. And there is a phone that is a games thing, and you had to hold it on its side and it looked like you were talking to a taco. And the man says it is good. He says you have to do nine bad ones to do one good one, and nobody tells you about the nine. And there is a wall and you can write yours on a bit of paper and stick it up. And there are a lot of papers. And when they made the sign for the museum, they spelled it wrong. And they left it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5bfd184ea9e39b641be154238483e1d9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e5c9db924690895c33cae863fa02a29a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d0e91417e571ea6ab197c2ae641a1809, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5a4644c16df8612f62a7ce35b69f1fc6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a72bb36dd9219c1ca556b281a28d8ce6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7000
+    RestlessExit: 6800
+    FrenzyEnter: 18300
+    FrenzyExit: 17700
+    RestlessEnterVolume: 103522200
+    RestlessExitVolume: 103519000
+    FrenzyEnterVolume: 103576600
+    FrenzyExitVolume: 103567000

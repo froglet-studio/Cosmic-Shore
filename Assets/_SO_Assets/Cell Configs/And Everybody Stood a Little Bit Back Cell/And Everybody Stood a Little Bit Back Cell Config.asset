@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: And Everybody Stood a Little Bit Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: And Everybody Stood a Little Bit Back
+  Description: It is a bridge and it is like a coat hanger, and it is all steam engines on the top. And it was new and nobody had been on it. And they said, we had better see. And so they got every engine that they could find, and there were ninety-six, and they drove them on, very slowly, buffer to buffer, until it was full right up, and there was not any room. And they left them there. And they all looked underneath it with a little telescope. And it went down a tiny bit, as much as your finger. And they left them on it for three weeks to be sure. And then they had a party to open it, and there was a man with some scissors, and he was very important. And a man on a horse went galloping up with a sword and he cut the ribbon first. And he was not invited. And they took him away and they tied up the ribbon again, and they did it properly. And his horse was called Tina. And they paint it all of the time, and when they get to the end they go back to the beginning.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d0e91417e571ea6ab197c2ae641a1809, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5933880d3f74bb13812542ee1917d429, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a9db47a8e30cfb9f11baa50c6a976ab8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 61574200
+    RestlessExitVolume: 61571000
+    FrenzyEnterVolume: 61621600
+    FrenzyExitVolume: 61612000

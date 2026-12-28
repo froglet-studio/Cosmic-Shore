@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Say Sufficient When You Have Had Enough Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Say Sufficient When You Have Had Enough
+  Description: It is two men and they are holding on to each other's collars, and they have got white coats on like a baker's, and there is straw coming out of their trousers. And it is a hill, and it has been the same hill for four hundred years. And they kick each other in the leg, just there, on the front where it really hurts, and then you have to throw the other one over. And you can not throw him if you have not kicked him. And there is a man with a stick, and he is called a stickler, and that is where it comes from. And if you want to stop you say, sufficient. And they never say it. And a long time ago they had iron on their boots, and they used to practise with a hammer, on their own legs, in the kitchen. And the mums said, not on my clean floor. And there is a castle too, and it is only a pretend one, and it has got a cannon. And there was a lawyer called Dover and he started it, and he had the king's old hat on, and a yellow feather. And there is a bonfire, and everybody goes down the hill with a torch. And the man who won it, he had a bag of peas on his leg. And he said, it only hurts when I am thinking.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81d39003dc676e12ce9b2b46e323b1fc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 44de18f16b12b5ad21ac32a64ae89a9a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a2aeed816862289e035063bb7a059098, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 20300
+    FrenzyExit: 19700
+    RestlessEnterVolume: 51167200
+    RestlessExitVolume: 51164000
+    FrenzyEnterVolume: 51217600
+    FrenzyExitVolume: 51208000

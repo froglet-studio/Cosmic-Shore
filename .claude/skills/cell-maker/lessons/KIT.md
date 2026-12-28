@@ -43,4 +43,9 @@ Add a new one here, not in SKILL.md, and only if none of these already says it.
 - **A plate laid along a bend must be no longer than its step along the bend**, or every second one is removed.
 - **"111 of the 148 prisms clip what was laid before them"**: when the count is a small multiple of what you meant to lay,
   the line stands inside a loop and lays the part again on top of itself. Look there before you move anything.
+- **Take people, animals and pots from `figures.py`; do not copy them into the cell.** `from figures import man, on, sit, tube` and then `ball, hd, dog, spin = on(w, "ball", "hd", "dog", "spin")`.
+  `man` and `sit` make somebody, `hd` gives them a face and hair, `dog` and `horse` are ready to go, `beast` is anything else on four legs, `tube` is a thick
+  thing with a bend in it, `spin` turns a pot, a bell or a skirt on a wheel, `rows` lays a great ball in tidy courses. Hundreds of the small worlds carried
+  their own copy of these; a cell that takes them from the kit is a third as long and builds exactly the same prisms.
+- **`spin` with a colour of None leaves a gap**: open a pot at the front with `None if math.sin(a) < -0.4 else DOM`.
 - **The `hoop` helper copied from cell to cell takes (tall, thick), and works out the length along the ring itself.** Give it the length and it makes blocks that clip each other. To lay a ring flat (a clock face, a table, a hat brim) pass `tilt=99`; its `flat` squashes the ring and does not lay it down.
