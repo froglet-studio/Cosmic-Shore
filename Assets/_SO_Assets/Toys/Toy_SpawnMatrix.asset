@@ -32677,6 +32677,90 @@ MonoBehaviour:
     - shelf: TeethInALanternFlora
       config: TeethInALantern Flora Time
       id: 599330810ea0d5e843dda79315a7dc0d
+  - Name: HoldingHands
+    configs:
+    - shelf: HoldingHandsFlora
+      config: HoldingHands Flora Charge
+      id: 0f58ad0cf917b566ecea312931c4c5d0
+    - shelf: HoldingHandsFlora
+      config: HoldingHands Flora Mass
+      id: 131a0688456394e04e9b51461c1f15a9
+    - shelf: HoldingHandsFlora
+      config: HoldingHands Flora Space
+      id: e9939849576cc4700eb54f57360f6dde
+    - shelf: HoldingHandsFlora
+      config: HoldingHands Flora Time
+      id: 36ca6d3b3d7479b88bfa0421a2a8fc1c
+  - Name: NoPramNeeded
+    configs:
+    - shelf: NoPramNeededFlora
+      config: NoPramNeeded Flora Charge
+      id: 8e4ec00920c2c7da4a36bab93ffb092d
+    - shelf: NoPramNeededFlora
+      config: NoPramNeeded Flora Mass
+      id: 5a687f0404094949804b56de710e6971
+    - shelf: NoPramNeededFlora
+      config: NoPramNeeded Flora Space
+      id: 191aa2240c7c69d01b209a6cd4759000
+    - shelf: NoPramNeededFlora
+      config: NoPramNeeded Flora Time
+      id: 8678157e8625aed3f1766de5b81af9cd
+  - Name: FourMoodsOneCat
+    configs:
+    - shelf: FourMoodsOneCatFlora
+      config: FourMoodsOneCat Flora Charge
+      id: 5be806888e8eff0f4432c4447e79a2e7
+    - shelf: FourMoodsOneCatFlora
+      config: FourMoodsOneCat Flora Mass
+      id: 237e772b4dc22349a1cef1cc66eaaaf4
+    - shelf: FourMoodsOneCatFlora
+      config: FourMoodsOneCat Flora Space
+      id: f382e0441302ee6ee01b74af5ee00130
+    - shelf: FourMoodsOneCatFlora
+      config: FourMoodsOneCat Flora Time
+      id: 87be5cb5e6e5872f123047cf66cd6c01
+  - Name: ThreeWeeksToGo
+    configs:
+    - shelf: ThreeWeeksToGoFlora
+      config: ThreeWeeksToGo Flora Charge
+      id: b709ac3cc741b05be38ec151f4a30687
+    - shelf: ThreeWeeksToGoFlora
+      config: ThreeWeeksToGo Flora Mass
+      id: 75ec42b82272e4d4e2ab2fb537fc5160
+    - shelf: ThreeWeeksToGoFlora
+      config: ThreeWeeksToGo Flora Space
+      id: b375498e2818068158d01a7969a5b27b
+    - shelf: ThreeWeeksToGoFlora
+      config: ThreeWeeksToGo Flora Time
+      id: e9527f2017b45f930d7a7c8045d86ad8
+  - Name: SaysItWithTheTail
+    configs:
+    - shelf: SaysItWithTheTailFlora
+      config: SaysItWithTheTail Flora Charge
+      id: 10b0b5ec8e9250f4a5aa3a493faac95b
+    - shelf: SaysItWithTheTailFlora
+      config: SaysItWithTheTail Flora Mass
+      id: 1bc2aefea0574c7928e41ced761d7254
+    - shelf: SaysItWithTheTailFlora
+      config: SaysItWithTheTail Flora Space
+      id: 7be304ef6171cedc1b95daa90b9a37a3
+    - shelf: SaysItWithTheTailFlora
+      config: SaysItWithTheTail Flora Time
+      id: 58acf6b19c4d3931c2dd66b17b54d820
+  - Name: GoodNightAllFour
+    configs:
+    - shelf: GoodNightAllFourFlora
+      config: GoodNightAllFour Flora Charge
+      id: f6f43f6b6b43496ea351af669e731a2d
+    - shelf: GoodNightAllFourFlora
+      config: GoodNightAllFour Flora Mass
+      id: 44d44057f6cbab8a80b120666131efea
+    - shelf: GoodNightAllFourFlora
+      config: GoodNightAllFour Flora Space
+      id: f8371bf436aa52d7de8f9d684b60479e
+    - shelf: GoodNightAllFourFlora
+      config: GoodNightAllFour Flora Time
+      id: 3dad934b88ab850680ec0df8b3c5f09e
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -37404,6 +37488,18 @@ MonoBehaviour:
     Description: "It eats first and makes room afterwards. Each element is its own plant."
   - Species: TeethInALantern
     Description: "It holds a lantern and has never seen a light. Each element is its own plant."
+  - Species: HoldingHands
+    Description: "Nobody has asked them why. Each element is its own plant."
+  - Species: NoPramNeeded
+    Description: "The one with the teeth is the gentlest. Each element is its own plant."
+  - Species: FourMoodsOneCat
+    Description: "Only one of them would like to be picked up. Each element is its own plant."
+  - Species: ThreeWeeksToGo
+    Description: "Its first breath is already packed. Each element is its own plant."
+  - Species: SaysItWithTheTail
+    Description: "Every one of them is talking. Each element is its own plant."
+  - Species: GoodNightAllFour
+    Description: "Only one of them ever lies down. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

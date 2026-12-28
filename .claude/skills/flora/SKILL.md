@@ -1381,6 +1381,8 @@ Each of these was wrong in the first picture and right after the change named.
 * A bend near the tip of a feeler reads as an ant's elbow: a thread is one smooth curve.
 * Two round rooms over a wide one is a goggle-eyed face: put the animal it belongs to above it and give it space.
 * A cut trunk needs its wedge to meet at a solid core and one branch stub, or it is an arena or a cable.
+* One animal in four moods, or four animals doing one thing, is named as a set at once: whole bodies side on, 115 units between the columns.
+* A head low is a horse grazing, a head hung with a hind hoof tipped is only just a horse asleep.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
