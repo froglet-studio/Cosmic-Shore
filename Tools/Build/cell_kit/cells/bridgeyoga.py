@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -440,6 +441,7 @@ def build(w):
     lady(w)
     rest(w)
     core(w)
+    air.fill(w, "pillow", "river", (W.TEAMS[0], W.TEAMS[1], W.TEAMS[2]), SHOTS, SEED, second="clock")
     land.first(w, "eye", "ping", "shoe", "folk", "head", "mat", "strut", "coat", "stand", "deck", "window", "door", "house", "roof", "tree", "floor", "river", "land", "core", "core")
     room.open_starts(w)
 

@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -302,6 +303,7 @@ def build(w):
     trunk(w)
     camp(w)
     core(w)
+    air.fill(w, "tree", "steps", (W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]), SHOTS, SEED, second="ladder")
     land.first(w, "person", "axe", "saw", "board", "ring", "wheel", "ox", "tent", "root", "bark", "log", "stump", "needles", "floor", "core")
     room.open_starts(w)
 

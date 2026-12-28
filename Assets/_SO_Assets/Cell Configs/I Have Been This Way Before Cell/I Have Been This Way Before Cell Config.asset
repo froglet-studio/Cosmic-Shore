@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: I Have Been This Way Before Cell Config
+  m_EditorClassIdentifier:
+  CellName: I Have Been This Way Before
+  Description: You are inside a short cut. It goes behind the shops and over a stile and through somebody's kitchen, and it has been eleven miles. The road was two. You can see the road from here, it goes straight across the middle with a bus on it. He says that this way is prettier.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 03c46dd319430fb8831cabde28c59e06, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9dea4f6e7a0f633753a94925a740fe63, type: 3}
+  Sky: {fileID: 2100000, guid: f0d370629b44fc34e43c9b98b3d70a17, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f3f36824c7711bb3014f0365cd415283, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e6ac419ed78d4570dbcbbdcb723716a6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 18900
+    FrenzyExit: 18300
+    RestlessEnterVolume: 223481200
+    RestlessExitVolume: 223478000
+    FrenzyEnterVolume: 223528600
+    FrenzyExitVolume: 223519000

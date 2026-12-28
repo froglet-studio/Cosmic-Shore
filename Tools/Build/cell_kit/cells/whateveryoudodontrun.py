@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -363,6 +364,7 @@ def build(w):
     banks(w)
     water(w)
     core(w)
+    air.fill(w, "shell", "river", (W.TEAMS[1], W.TEAMS[2], W.TEAMS[0]), SHOTS, SEED, second="flower")
     land.first(w, "face", "hat", "head", "arm", "man", "cake", "dog", "heron", "flipper", "shell", "stone", "bench", "trunk", "willow", "bridge", "pier", "foam", "river", "shore", "grass", "core")
     room.open_starts(w)
 

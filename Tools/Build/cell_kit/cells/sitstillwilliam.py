@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -319,6 +320,7 @@ def build(w):
     village(w)
     garden(w)
     core(w)
+    air.fill(w, "tree", "train", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="mushroom")
     land.first(w, "scissors", "door", "chimney", "train", "track", "cat", "giant", "church", "house", "roof", "tree", "path", "lawn", "hedge", "core")
     room.open_starts(w)
 

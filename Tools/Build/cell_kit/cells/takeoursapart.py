@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -397,6 +398,7 @@ def build(w):
     track(w)
     rice(w)
     core(w)
+    air.fill(w, "parcel", "train", (W.TEAMS[1], W.TEAMS[2], W.TEAMS[0]), SHOTS, SEED, second="sheep")
     land.first(w, "rider", "engine", "wheel", "hat", "arm", "man", "floor_", "rail", "buffalo", "palm", "rice", "window", "house", "roof", "wall", "bank", "paddy", "core", "core")
     room.open_starts(w)
 

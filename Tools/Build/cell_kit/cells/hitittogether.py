@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -440,6 +441,7 @@ def build(w):
     shed(w)
     city(w)
     core(w)
+    air.fill(w, "anchor", "rope", (W.TEAMS[0], W.TEAMS[1], W.TEAMS[2]), SHOTS, SEED, second="star")
     land.first(w, "beer", "handle", "hammer", "hat", "arm", "man", "anchor", "spark", "chain", "flame", "coal", "furnace", "chimney", "anvil", "post", "truss", "slate", "cold", "boat", "window", "house", "wall", "roof", "yard", "sea", "land", "core", "core")
     room.open_starts(w)
 

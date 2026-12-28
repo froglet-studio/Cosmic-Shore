@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -325,6 +326,7 @@ def build(w):
     band(w)
     zoo(w)
     core(w)
+    air.fill(w, "drum", "fence", (W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]), SHOTS, SEED, second="trumpet")
     land.first(w, "medal", "penguin", "officer", "rifle", "belt", "cap", "boot", "tunic", "brass", "drum", "bandsman", "flag", "slide", "kerb", "visitor", "beast", "cage", "tree", "carpet", "pool", "lawn", "core")
     room.open_starts(w)
 

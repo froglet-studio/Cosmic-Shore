@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -314,6 +315,7 @@ def build(w):
     band(w)
     hill(w)
     core(w)
+    air.fill(w, "flower", "washing", (W.TEAMS[0], W.TEAMS[2], W.TEAMS[1]), SHOTS, SEED, second="candle")
     land.first(w, "flame", "candle", "hat", "picture", "supper", "guitar", "stone", "flower", "slab", "step", "paper", "arch", "family", "petals", "cypress", "ground", "core")
     room.open_starts(w)
 
