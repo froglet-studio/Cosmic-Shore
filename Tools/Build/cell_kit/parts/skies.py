@@ -610,6 +610,17 @@ SKIES.update({
     "Upforamoment": {**OUT, "_StandKind": 202.0, "_StandCount": 7, "_StandTall": 0.72, "_StandWarm": 0.7, "_StandLamps": 1.0, "_StandFull": 1.0},
     "Straightthrough": {**OUT, "_StandKind": 203.0, "_StandCount": 6, "_StandTall": 0.78, "_StandWarm": 0.4, "_StandLamps": 1.0, "_StandFull": 1.0, "_StandGround": 0.0,
                  "_SeaStrength": 1.0, "_SeaHeight": -0.06, "_SeaScale": 3.0, "_SeaGlint": 0.6, "_SeaDirection": (-0.5, 0.0, 0.85)},
+    "Inthecurl": {**OUT, "_StandKind": 204.0, "_StandCount": 7, "_StandTall": 0.74, "_StandWarm": 0.4, "_StandLamps": 1.0, "_StandFull": 1.0, "_StandGround": 0.0,
+                 "_SeaStrength": 1.0, "_SeaHeight": -0.06, "_SeaScale": 3.0, "_SeaGlint": 0.6, "_SeaDirection": (-0.5, 0.0, 0.85)},
+    "Asagreed": {**OUT, "_StandKind": 205.0, "_StandCount": 7, "_StandTall": 0.74, "_StandWarm": 0.7, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Notfinished": {**OUT, "_StandKind": 206.0, "_StandCount": 7, "_StandTall": 0.78, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Pulledrightback": {**OUT, "_StandKind": 207.0, "_StandCount": 7, "_StandTall": 0.74, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Aboutthemenu": {**OUT, "_StandKind": 208.0, "_StandCount": 7, "_StandTall": 0.78, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Sincethursday": {**OUT, "_StandKind": 209.0, "_StandCount": 6, "_StandTall": 0.76, "_StandWarm": 0.4, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Whatisitfor": {**OUT, "_StandKind": 210.0, "_StandCount": 7, "_StandTall": 0.74, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Whichnumber": {**OUT, "_StandKind": 211.0, "_StandCount": 7, "_StandTall": 0.80, "_StandWarm": 0.4, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Nearlycalm": {**OUT, "_StandKind": 212.0, "_StandCount": 7, "_StandTall": 0.76, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Mindyourheads": {**OUT, "_StandKind": 213.0, "_StandCount": 7, "_StandTall": 0.80, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
 })
 
 

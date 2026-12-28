@@ -248,7 +248,7 @@ SHOTS = {
     "whips": eye([700, -420, -1040], [120, -420, -300], 90),
     "boats": eye([900, 560, 420], [0, -160, 100], 104),
 }
-PARTS = {"nucleus": "Hangingten", "membrane": "Swirl", "cytoplasm": ("Drop", "even"), "sky": "Heavysea"}
+PARTS = {"nucleus": "Hangingten", "membrane": "Swirl", "cytoplasm": ("Drop", "even"), "sky": "Inthecurl"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
