@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Sticks, This Time of Year, He Is All Right, He Is Just Tired, It Is in One of These, She Has Got a Bit Left, Go On, Then, There Are Some of Them Out There (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Sticks, This Time of Year, He Is All Right, He Is Just Tired, It Is in One of These, She Has Got a Bit Left, Go On, Then, There Are Some of Them Out There". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Sticks, This Time of Year**: Up the spoon, through the crack while they are holding it, and get the toast.
+2. **He Is All Right, He Is Just Tired**: Go with it, round the sofa, and do not say anything.
+3. **It Is in One of These**: From pocket to pocket, round the moon, and out by the sleeve before ten.
+4. **She Has Got a Bit Left**: In at the mouth, round with the note, and mind the chandeliers.
+5. **Go On, Then**: Round the doors till you find the one that is open, and go on, then.
+6. **There Are Some of Them Out There**: Along behind the folds, one look through the hole, and off before the lights go down.
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Nobody Wants to Be the One to Pull It, It Keeps Rolling Itself Up Again, Somebody Has Had a Spoonful, You Will Be Next to the Queen, Somebody Is Going to Twizzle It, It Has Gone From Platform Two to Ask (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Nobody Wants to Be the One to Pull It, It Keeps Rolling Itself Up Again, Somebody Has Had a Spoonful, You Will Be Next to the Queen, Somebody Is Going to Twizzle It, It Has Gone From Platform Two to Ask". Never run in Unity. Toy Box, Cell Selector.

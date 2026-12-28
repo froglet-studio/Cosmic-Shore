@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Sticks, This Time of Year, He Is All Right, He Is Just Tired, It Is in One of These, She Has Got a Bit Left, Go On, Then, There Are Some of Them Out There** (2026-12-25), six cells:
+
+- **It Sticks, This Time of Year**: The night is a shell all the way round and there is a crack in it with orange coming through, and four men with a very long spoon who do this every morning.
+- **He Is All Right, He Is Just Tired**: A long soft tunnel that gets wider and slower as it goes, with a sofa in it, a list of jobs and somebody's Tuesday.
+- **It Is in One of These**: Quilted dark silk all round, forty pockets with flaps, and the moon sticking out of the wrong one.
+- **She Has Got a Bit Left**: Rings of sound getting closer together all round, chandeliers leaning away, and the last row holding on to its hats.
+- **Go On, Then**: A round room full of doors that are all just about to open, and everybody inside with a hand on the handle.
+- **There Are Some of Them Out There**: Red velvet folds as tall as cliffs, a line of light along the bottom, ropes and sandbags overhead, and one eye at the hole.
+
 **Nobody Wants to Be the One to Pull It, It Keeps Rolling Itself Up Again, Somebody Has Had a Spoonful, You Will Be Next to the Queen, Somebody Is Going to Twizzle It, It Has Gone From Platform Two to Ask** (2026-12-25), six cells:
 
 - **Nobody Wants to Be the One to Pull It**: Four great loops of ribbon going over and under, two tails with a curl, and the knot where everybody lives holding tight.
