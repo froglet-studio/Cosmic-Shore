@@ -115,6 +115,18 @@ Hunt's blasts none in four, while Jackstraw took a few and Undertow's one I2 mat
 gore at I1 with Charge 0, which `BULLRUSH.md` says should not happen. Which score each game is trained on is one of Garrett's open
 decisions (blocker 5).
 
+### After the hour: the searches Yash approved (state at 2026-12-28 04:25 UTC)
+
+Four searches, one session each, 300 s matches (or to the target), three seeds a candidate, a winner confirmed
+against shipped on three fresh seeds. Numbers as each session reported them; none re-flown by the parent session.
+
+| Game | Shipped baseline (composite) and its seed swing | State |
+|---|---|---|
+| Undertow (Scarab) | 7.38 points a seat a minute, swing 1.92 | **Confirmed and written on `claude/ai-train-undertow-1227` (971c3f67db), through `author_undertow_assets.py`:** `aiDashRange` 60 to 120, `aiInterceptLeadSeconds` 0.6 to 1.8. Fresh seeds: shipped 6.77, new 17.20, gap 10.43 against a bar of 4.42, no rung lost, petals about 2.5 times shipped on I2-I4. 168 matches. Mirror matches: it shows more plate dashes land, not a better opponent for a person. Matches now end in about 21 s (52 s shipped), so the score is near its ceiling. Not merged, not signed off, not flown in Unity |
+| Jackstraw (Thresher) | 0.747 strikes a seat a minute, swing 0.210 | Sweeping. After 8 of 27 candidates on seed 1: `aiRunOutDistance` 300 and 420 kept, 80 and 120 dropped |
+| Pod Hunt (Orca) | 0.983 blasts a seat a minute, swing 0.40 | Sweeping. Petals are rare by the game's own rule: every hull starts with none, so a victim has one to lose only after collecting crystals (11 petals against 170 blasts) |
+| Bullrush (Rhino) | 0.03 gores a seat a minute, swing 0.04 | Sweeping run-out numbers first. Every gore (6 of 6) landed in the first 5 to 10 s of its match and none after: the 60 s baseline above was the opening clash only. `BullrushSettings.asset` has no run-out or charge-time numbers of its own. A 300 s match needed a 12 GB swap file as well as the heap settings |
+
 ## 7. Not done, not checked
 
 - **No AI was trained.** Baselines only, on one seed, 60 s matches. Nothing here is a tuned number and no loop step
