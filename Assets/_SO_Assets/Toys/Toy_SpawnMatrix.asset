@@ -33013,6 +33013,90 @@ MonoBehaviour:
     - shelf: OverNotThroughFlora
       config: OverNotThrough Flora Time
       id: 3031bd83dd9299a391b63838eaa99662
+  - Name: FourTimesABear
+    configs:
+    - shelf: FourTimesABearFlora
+      config: FourTimesABear Flora Charge
+      id: b0f800b1a6ac4916492b4cdf3d4c70b0
+    - shelf: FourTimesABearFlora
+      config: FourTimesABear Flora Mass
+      id: 6b131dd49230965747c7471f19e7a9b3
+    - shelf: FourTimesABearFlora
+      config: FourTimesABear Flora Space
+      id: b1c1a6328c3de63025c477e3deaf7a2f
+    - shelf: FourTimesABearFlora
+      config: FourTimesABear Flora Time
+      id: 60f4d6b47d2788dab8a09a1b43336469
+  - Name: MindTheEarth
+    configs:
+    - shelf: MindTheEarthFlora
+      config: MindTheEarth Flora Charge
+      id: be35a0ccea454b57c0f7401bce24bb99
+    - shelf: MindTheEarthFlora
+      config: MindTheEarth Flora Mass
+      id: 5c86ed8e4d3c038f12202268fd1408c4
+    - shelf: MindTheEarthFlora
+      config: MindTheEarth Flora Space
+      id: ffa06f8ba15698746918cc5c9dff4e2a
+    - shelf: MindTheEarthFlora
+      config: MindTheEarth Flora Time
+      id: e331e41c5a1dab379daf7714b12cdb11
+  - Name: FourWaysUp
+    configs:
+    - shelf: FourWaysUpFlora
+      config: FourWaysUp Flora Charge
+      id: 39e747f8a13aef486ef8e66bbcb84122
+    - shelf: FourWaysUpFlora
+      config: FourWaysUp Flora Mass
+      id: cff606717625e6468ec1c31bf23d7b98
+    - shelf: FourWaysUpFlora
+      config: FourWaysUp Flora Space
+      id: 6451c2c62e14563afd9ca893777ee886
+    - shelf: FourWaysUpFlora
+      config: FourWaysUp Flora Time
+      id: e27ad13d4f2b7fef57920354d7f5ab0f
+  - Name: SpringLoaded
+    configs:
+    - shelf: SpringLoadedFlora
+      config: SpringLoaded Flora Charge
+      id: 9a91a8413af00e04fe4fed466300a6cb
+    - shelf: SpringLoadedFlora
+      config: SpringLoaded Flora Mass
+      id: 82d4cc2106a52034ce6be58c625a8495
+    - shelf: SpringLoadedFlora
+      config: SpringLoaded Flora Space
+      id: 6d6a25368c44e540c331e58db82f20e3
+    - shelf: SpringLoadedFlora
+      config: SpringLoaded Flora Time
+      id: c29dd9a66e288642afb38ccdd01b7ff9
+  - Name: ForLater
+    configs:
+    - shelf: ForLaterFlora
+      config: ForLater Flora Charge
+      id: 030cca2c00ed38c97efe8be823bb92a4
+    - shelf: ForLaterFlora
+      config: ForLater Flora Mass
+      id: 11f5cec32f9a8304429f417a61a9af63
+    - shelf: ForLaterFlora
+      config: ForLater Flora Space
+      id: 8f97a82b8db8142e9e5020016e471fab
+    - shelf: ForLaterFlora
+      config: ForLater Flora Time
+      id: 212615f69e4a1ecaef67297548e38a6f
+  - Name: NobodyIsWinning
+    configs:
+    - shelf: NobodyIsWinningFlora
+      config: NobodyIsWinning Flora Charge
+      id: a7062f5f2d5d871458c6a6f5df9b7fd4
+    - shelf: NobodyIsWinningFlora
+      config: NobodyIsWinning Flora Mass
+      id: 412ad5e67af89f2986fefe44dd4376f6
+    - shelf: NobodyIsWinningFlora
+      config: NobodyIsWinning Flora Space
+      id: b9e17b7e28d2e36d22fb5e40e5aa2c95
+    - shelf: NobodyIsWinningFlora
+      config: NobodyIsWinning Flora Time
+      id: 6fcbb07beaf03108d29742fc3595e19e
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -37788,6 +37872,18 @@ MonoBehaviour:
     Description: "Every one of these builders has two feet and one tool. Each element is its own plant."
   - Species: OverNotThrough
     Description: "Three of them get wet feet if they stop. Each element is its own plant."
+  - Species: FourTimesABear
+    Description: "It is the same bear. Ask the salmon. Each element is its own plant."
+  - Species: MindTheEarth
+    Description: "Nobody here will fill it in, except the turtle. Each element is its own plant."
+  - Species: FourWaysUp
+    Description: "Only one of them cannot take off. Each element is its own plant."
+  - Species: SpringLoaded
+    Description: "Two of them use their legs, one its tail, and one was not asked. Each element is its own plant."
+  - Species: ForLater
+    Description: "The worms are still alive. Sorry. Each element is its own plant."
+  - Species: NobodyIsWinning
+    Description: "It is practice for something, they say. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

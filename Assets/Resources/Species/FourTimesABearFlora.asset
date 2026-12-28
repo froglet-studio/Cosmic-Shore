@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: FourTimesABearFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 60f4d6b47d2788dab8a09a1b43336469, type: 2}
+  - {fileID: 11400000, guid: 6b131dd49230965747c7471f19e7a9b3, type: 2}
+  - {fileID: 11400000, guid: b0f800b1a6ac4916492b4cdf3d4c70b0, type: 2}
+  - {fileID: 11400000, guid: b1c1a6328c3de63025c477e3deaf7a2f, type: 2}

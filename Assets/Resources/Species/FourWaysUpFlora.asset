@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: FourWaysUpFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 39e747f8a13aef486ef8e66bbcb84122, type: 2}
+  - {fileID: 11400000, guid: 6451c2c62e14563afd9ca893777ee886, type: 2}
+  - {fileID: 11400000, guid: cff606717625e6468ec1c31bf23d7b98, type: 2}
+  - {fileID: 11400000, guid: e27ad13d4f2b7fef57920354d7f5ab0f, type: 2}

@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 FourTimesABear, FourWaysUp, SpringLoaded, ForLater, MindTheEarth, NobodyIsWinning (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **FourTimesABear**: can you tell the four seasons apart?
+2. **FourWaysUp**: which of the four has warm air under it?
+3. **SpringLoaded**: is the salmon a salmon and not a dolphin?
+4. **ForLater**: what is stored in each larder?
+5. **MindTheEarth**: is the badger plain by its striped face?
+6. **NobodyIsWinning**: do the two fox cubs read as two?
+
 ## 🔴 NoHandsNeeded, HelloInFourWays, LeaveMeAlone, OverNotThrough, AskYourFather, TooHotToday (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

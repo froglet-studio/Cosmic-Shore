@@ -1392,6 +1392,10 @@ Each of these was wrong in the first picture and right after the change named.
 * A plume is one filled leaf shape; two rows of barbs are a butterfly.
 * A nose under a tail needs air between the two bodies, or the pair is one long animal.
 * A dome built in straight courses is a beehive: for a shell use an outline and three great scutes.
+* An animal under the ground needs its one mark facing you (a badger its stripes, a rabbit its ears above the grass): side on, every burrower is the same loaf.
+* A grasshopper is its bent knee above its back, also in the air.
+* Wings at the top and the bottom of one stroke are two filled shapes; loose quills read as sticks.
+* Two animals facing each other: mirror the points or set flip, never both.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
