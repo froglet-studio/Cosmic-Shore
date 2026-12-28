@@ -35029,6 +35029,90 @@ MonoBehaviour:
     - shelf: WetFeetFlora
       config: WetFeet Flora Time
       id: 914af218008ddc742d392d9834475dc7
+  - Name: AsleepMostOfTheYear
+    configs:
+    - shelf: AsleepMostOfTheYearFlora
+      config: AsleepMostOfTheYear Flora Charge
+      id: 285f56021fee57db6e804bcc7c73fc8f
+    - shelf: AsleepMostOfTheYearFlora
+      config: AsleepMostOfTheYear Flora Mass
+      id: e25588a0df50b11882190c32935c43ee
+    - shelf: AsleepMostOfTheYearFlora
+      config: AsleepMostOfTheYear Flora Space
+      id: da8b266b07ef9567d8b937395157e38b
+    - shelf: AsleepMostOfTheYearFlora
+      config: AsleepMostOfTheYear Flora Time
+      id: 108390bc930e6ecad040bd1fbcd1b0d1
+  - Name: FinishYourPlate
+    configs:
+    - shelf: FinishYourPlateFlora
+      config: FinishYourPlate Flora Charge
+      id: d1267c5b84b9b0eab1f464671ccbb40d
+    - shelf: FinishYourPlateFlora
+      config: FinishYourPlate Flora Mass
+      id: 49c128d929a135541d108b730a8037e3
+    - shelf: FinishYourPlateFlora
+      config: FinishYourPlate Flora Space
+      id: 8e2b444f144386b44ff1abc250d54617
+    - shelf: FinishYourPlateFlora
+      config: FinishYourPlate Flora Time
+      id: 6eb90092ec7a939d07351cad48fccbf1
+  - Name: OneCurlAtATime
+    configs:
+    - shelf: OneCurlAtATimeFlora
+      config: OneCurlAtATime Flora Charge
+      id: 2f5c1cec18132be9b8fdfcd9784c2279
+    - shelf: OneCurlAtATimeFlora
+      config: OneCurlAtATime Flora Mass
+      id: 26719a3b06239897228fcae6d8c29ae5
+    - shelf: OneCurlAtATimeFlora
+      config: OneCurlAtATime Flora Space
+      id: cb0f58845c754d96852532e8d0717dd8
+    - shelf: OneCurlAtATimeFlora
+      config: OneCurlAtATime Flora Time
+      id: 63a57e4f14a78c63ea98558a2d757414
+  - Name: HeadFirst
+    configs:
+    - shelf: HeadFirstFlora
+      config: HeadFirst Flora Charge
+      id: c56276635ad8efcf8b86b6d24409897f
+    - shelf: HeadFirstFlora
+      config: HeadFirst Flora Mass
+      id: d3386b8b7fe151b4f77274fa3e67d6c7
+    - shelf: HeadFirstFlora
+      config: HeadFirst Flora Space
+      id: 13517e3619cf39b98227d59293fd7b38
+    - shelf: HeadFirstFlora
+      config: HeadFirst Flora Time
+      id: 7b4c68e0142b0027aa3cfa29a1c38d61
+  - Name: NeverLockedOut
+    configs:
+    - shelf: NeverLockedOutFlora
+      config: NeverLockedOut Flora Charge
+      id: 333ff8396636768da964aa3b88dd1466
+    - shelf: NeverLockedOutFlora
+      config: NeverLockedOut Flora Mass
+      id: 578e7c8d860de8174697d02b17c520d9
+    - shelf: NeverLockedOutFlora
+      config: NeverLockedOut Flora Space
+      id: d5f1f841b6d5c09acd940fbdc0f29ff3
+    - shelf: NeverLockedOutFlora
+      config: NeverLockedOut Flora Time
+      id: a2a3dc03c51f253f406de95fe789f46c
+  - Name: NotBeforeApril
+    configs:
+    - shelf: NotBeforeAprilFlora
+      config: NotBeforeApril Flora Charge
+      id: 7372dba64c52341d0d3da1b0bdedbd94
+    - shelf: NotBeforeAprilFlora
+      config: NotBeforeApril Flora Mass
+      id: 3c20132d39bc46d317b49c0344097189
+    - shelf: NotBeforeAprilFlora
+      config: NotBeforeApril Flora Space
+      id: d9d41d2f103f203d864c5ff34b91ff29
+    - shelf: NotBeforeAprilFlora
+      config: NotBeforeApril Flora Time
+      id: aa527b686f29529b417a014e76a5ef18
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -40092,6 +40176,18 @@ MonoBehaviour:
     Description: "Five meals and one diner, and they are still deciding which. Each element is its own plant."
   - Species: WetFeet
     Description: "You need not water them. You need not remember to. Each element is its own plant."
+  - Species: AsleepMostOfTheYear
+    Description: "Three weeks of flower, forty-nine of planning. Each element is its own plant."
+  - Species: FinishYourPlate
+    Description: "The plant had other plans for all four. Each element is its own plant."
+  - Species: OneCurlAtATime
+    Description: "It has done this for three hundred million springs and still will not be hurried. Each element is its own plant."
+  - Species: HeadFirst
+    Description: "Nobody tests the water with a toe. Each element is its own plant."
+  - Species: NeverLockedOut
+    Description: "The scallop has two hundred eyes and still bumps into things. Each element is its own plant."
+  - Species: NotBeforeApril
+    Description: "Whatever it is, it can wait until April. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

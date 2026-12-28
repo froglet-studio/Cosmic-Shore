@@ -1470,6 +1470,9 @@ Each of these was wrong in the first picture and right after the change named.
 * Four plants of one country (desert, pond) read as a set at once when no two have the same outline.
 * The weakest of four borrows its name from the rest: draw the hard one last and beside the easy ones.
 * Animals living in a tree are read only when each is a quarter as wide as the crown; push the leaves up out of their way.
+* A bird seen from the side needs a head of its own outline and a bill longer than its body; a neck that runs into a bill in one line is a tail.
+* Loose tiles for bubbles or jets beside an animal are read as feet: leave them out.
+* A year under the ground: keep the same corm at the same depth in every picture, and let only what grows from it change.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
