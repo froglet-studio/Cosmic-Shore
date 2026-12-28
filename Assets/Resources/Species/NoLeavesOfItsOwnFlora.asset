@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: NoLeavesOfItsOwnFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 339acfa650ebd64c953cc26252329633, type: 2}
+  - {fileID: 11400000, guid: 409b64c45b5d59bf963297f5d0898879, type: 2}
+  - {fileID: 11400000, guid: dc05855c0d89de248d073abf3e435923, type: 2}
+  - {fileID: 11400000, guid: fd3288086e587a4751b5ecb7aca8b151, type: 2}

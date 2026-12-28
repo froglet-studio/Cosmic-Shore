@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 RiverWithARoof, NoLeavesOfItsOwn, AlwaysTheSameBreath, LastBreathOfAStar, InNoHurry, OldInArmour (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **RiverWithARoof**: does it read as a lava tube, a tunnel with a river of lava under its own roof?
+2. **NoLeavesOfItsOwn**: can you tell the thin dodder from the plant it winds up?
+3. **AlwaysTheSameBreath**: does it read as carbon going round?
+4. **LastBreathOfAStar**: does it read as a dying star's two bowls of gas, and not as an hourglass or a basket?
+5. **InNoHurry**: does it read as a slow loris, and not as a bear?
+6. **OldInArmour**: do the bony shields and the feelers show, so that it is a sturgeon?
+
 ## 🔴 EveryoneTalks, JoinTheDots, AllOfThemWet, GrownSinceSpring, StillGrowingIntoIt, EverybodyOut (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.

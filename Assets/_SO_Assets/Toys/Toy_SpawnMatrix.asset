@@ -35197,6 +35197,90 @@ MonoBehaviour:
     - shelf: JoinTheDotsFlora
       config: JoinTheDots Flora Time
       id: d80fd3a39cfa7c44a5f748ee7eeb0ba2
+  - Name: AlwaysTheSameBreath
+    configs:
+    - shelf: AlwaysTheSameBreathFlora
+      config: AlwaysTheSameBreath Flora Charge
+      id: 4a3975c12a05409960ca491c958a45a4
+    - shelf: AlwaysTheSameBreathFlora
+      config: AlwaysTheSameBreath Flora Mass
+      id: 90592eabeb90ccd180c653d8944dac9e
+    - shelf: AlwaysTheSameBreathFlora
+      config: AlwaysTheSameBreath Flora Space
+      id: 4d91207421dc6b69dc5a8737b4e50fce
+    - shelf: AlwaysTheSameBreathFlora
+      config: AlwaysTheSameBreath Flora Time
+      id: b4a41e9d367a091e663d86398c2ea663
+  - Name: NoLeavesOfItsOwn
+    configs:
+    - shelf: NoLeavesOfItsOwnFlora
+      config: NoLeavesOfItsOwn Flora Charge
+      id: dc05855c0d89de248d073abf3e435923
+    - shelf: NoLeavesOfItsOwnFlora
+      config: NoLeavesOfItsOwn Flora Mass
+      id: 339acfa650ebd64c953cc26252329633
+    - shelf: NoLeavesOfItsOwnFlora
+      config: NoLeavesOfItsOwn Flora Space
+      id: fd3288086e587a4751b5ecb7aca8b151
+    - shelf: NoLeavesOfItsOwnFlora
+      config: NoLeavesOfItsOwn Flora Time
+      id: 409b64c45b5d59bf963297f5d0898879
+  - Name: LastBreathOfAStar
+    configs:
+    - shelf: LastBreathOfAStarFlora
+      config: LastBreathOfAStar Flora Charge
+      id: 542fa0d66fc43dc867aba0031fb46a8c
+    - shelf: LastBreathOfAStarFlora
+      config: LastBreathOfAStar Flora Mass
+      id: 22b0a38878b63c5b93c83542e2f679ab
+    - shelf: LastBreathOfAStarFlora
+      config: LastBreathOfAStar Flora Space
+      id: d9510b482e4f854c701902eac3c5369e
+    - shelf: LastBreathOfAStarFlora
+      config: LastBreathOfAStar Flora Time
+      id: f1c7e3ae286944b3955b4bd958692395
+  - Name: RiverWithARoof
+    configs:
+    - shelf: RiverWithARoofFlora
+      config: RiverWithARoof Flora Charge
+      id: 3fc52e2ebb971c6162624b65a7f0869e
+    - shelf: RiverWithARoofFlora
+      config: RiverWithARoof Flora Mass
+      id: 140ca6f09737623b4eeca8869232fece
+    - shelf: RiverWithARoofFlora
+      config: RiverWithARoof Flora Space
+      id: a9c9fb179510ab1b3e2b7e5158a6abe0
+    - shelf: RiverWithARoofFlora
+      config: RiverWithARoof Flora Time
+      id: 9b9b95b8ea27ac6cf20533ab06073e7f
+  - Name: InNoHurry
+    configs:
+    - shelf: InNoHurryFlora
+      config: InNoHurry Flora Charge
+      id: 2b5476cb4c81fa834c61e5d873fabb40
+    - shelf: InNoHurryFlora
+      config: InNoHurry Flora Mass
+      id: 0765c06c5b2a10c827e36bfd942f3f88
+    - shelf: InNoHurryFlora
+      config: InNoHurry Flora Space
+      id: b7f9b4fd26c8d0c761cae3e586cd45c3
+    - shelf: InNoHurryFlora
+      config: InNoHurry Flora Time
+      id: ff1f26a7f34f9727fdfd6c943dd6e3fd
+  - Name: OldInArmour
+    configs:
+    - shelf: OldInArmourFlora
+      config: OldInArmour Flora Charge
+      id: c4dcc39074025f230645706d52d4b631
+    - shelf: OldInArmourFlora
+      config: OldInArmour Flora Mass
+      id: 8e1ba60c74b8a3cdbf6fc8c0a8011615
+    - shelf: OldInArmourFlora
+      config: OldInArmour Flora Space
+      id: 6ff71b74561c68b22164113f6345cdd2
+    - shelf: OldInArmourFlora
+      config: OldInArmour Flora Time
+      id: 8488d1d83af05f4214fc669f6feb4f96
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -40284,6 +40368,18 @@ MonoBehaviour:
     Description: "One shakes, one splits, one floats and one goes off like a spring. Each element is its own plant."
   - Species: JoinTheDots
     Description: "You have to be told which one is the lion. After that you always know. Each element is its own plant."
+  - Species: AlwaysTheSameBreath
+    Description: "The one you just breathed out has been a tree twice. Each element is its own plant."
+  - Species: NoLeavesOfItsOwn
+    Description: "It had a root once. It let go as soon as it met you. Each element is its own plant."
+  - Species: LastBreathOfAStar
+    Description: "It breathed out, and never in again. Each element is its own plant."
+  - Species: RiverWithARoof
+    Description: "It built the tunnel by going through it. Each element is its own plant."
+  - Species: InNoHurry
+    Description: "It never lets go of one thing before it has hold of the next. Each element is its own plant."
+  - Species: OldInArmour
+    Description: "It has worn the same coat since the dinosaurs. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean
