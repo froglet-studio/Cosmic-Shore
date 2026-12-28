@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**Is It Much Further, It Was Going for the Church, It Is All Hand Luggage, I Think That Is Me, It Still Rocks a Bit, I Am Not Stopping** (2026-12-25), six cells:
+
+- **Is It Much Further**: The moon gets sick going round. It has got its window down and its head between its knees and a bag, and the earth keeps saying look at something a long way off. They have only just gone past the end of the road, and it is every single month.
+- **It Was Going for the Church**: The lightning is in the darts team. It has got its tongue out and one eye shut and a very small run up. There are scorch marks all the way round the wall, and the board has not got a mark on it. The thunder is keeping the score, and keeps shouting.
+- **It Is All Hand Luggage**: The sea is going on its holidays. It has got one bag and it is sitting on it, and there is a tentacle sticking out of the zip. The lady says that it has to fit in the little cage. It has put on two coats and a lighthouse so as not to have to pay for them.
+- **I Think That Is Me**: The fog is trying to do up its coat and it cannot find where it stops. It has buttoned in a bus shelter and a horse. There is one button left over at the top and one hole left over at the bottom, and it is going to have to start again.
+- **It Still Rocks a Bit**: The night has got one leg shorter than the others and it rocks. All the stars slide down to one end and then all the way back. A man is underneath on his hands and knees with a mountain folded over twice, and he is telling everybody to try it now.
+- **I Am Not Stopping**: The tide has come in and it has brought its own chair. It is not stopping. It will just sit here by the door with its coat on, and it does not want anything, and it has had something before it came out. It is in the way of everybody, and in six hours it is going to say well, and slap its knees.
+
 **I Will Do Them, I Do Not Mind, To Me, To You, To Me, I Come Here Every Year, Next Drop, Please, Has Anybody Seen My Climber, It Has Only Just Gone Off** (2026-12-25), six cells:
 
 - **I Will Do Them, I Do Not Mind**: A volcano went camping with the other hills and offered to do the marshmallows. It holds a stick as long as a street with one marshmallow on it the size of a house, and it is trying so hard to be gentle. There is a black one in the grass from before, nobody has said anything.

@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 Is It Much Further, It Was Going for the Church, It Is All Hand Luggage, I Think That Is Me, It Still Rocks a Bit, I Am Not Stopping (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "Is It Much Further, It Was Going for the Church, It Is All Hand Luggage, I Think That Is Me, It Still Rocks a Bit, I Am Not Stopping". Never run in Unity. Toy Box, Cell Selector.
+
+1. **Is It Much Further**: Alongside, with your window down, and talk about something else
+2. **It Was Going for the Church**: Not between it and the board, please
+3. **It Is All Hand Luggage**: Round the belt till you see yours
+4. **I Think That Is Me**: Up the front, and count the buttons as you go
+5. **It Still Rocks a Bit**: Under the table, between the legs, and out
+6. **I Am Not Stopping**: Excuse me, sorry, can I just, thank you
+7. Frame rate in each with the plants grown.
+
 ## 🔴 I Will Do Them, I Do Not Mind, To Me, To You, To Me, I Come Here Every Year, Next Drop, Please, Has Anybody Seen My Climber, It Has Only Just Gone Off (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "I Will Do Them, I Do Not Mind, To Me, To You, To Me, I Come Here Every Year, Next Drop, Please, Has Anybody Seen My Climber, It Has Only Just Gone Off". Never run in Unity. Toy Box, Cell Selector.
