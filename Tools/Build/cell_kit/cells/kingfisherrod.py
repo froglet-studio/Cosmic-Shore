@@ -17,7 +17,7 @@ SEED = 2081
 NAME = "It Says This Is the Best Spot on the Whole River"
 DESCRIPTION = "A man asleep in a folding chair with his rod out, and a kingfisher sat on the end of it, and the core's the float. He's been here since five. He's got the good maggots. He's got a flask, and he's got a net you could get a dog in. And it came down the river like a firework, and it sat down on the end, because it's a stick, and it's over the water. And it's gone in. And it's come out with one, and it's hit it on his rod. It's hit it on his rod quite hard, twice, and it's gone down head first. That's four. And he's felt that. He's felt something. And he's gone oh, he's gone oh, hang on, in his sleep."
 SUBJECT = "A common kingfisher perched on the end of a sleeping angler's fishing rod with a fish."
-PARTS = {"nucleus": "Holditverygently", "membrane": "Fronds", "cytoplasm": ("Drop", "even"), "sky": "River"}
+PARTS = {"nucleus": "Holditverygently", "membrane": "Fronds", "cytoplasm": ("Drop", "even"), "sky": "Andpullandpull"}
 ORIGIN = {
     "maker": "a living kingfisher who's found a stick",
     "today": "a man who thinks he's got a bite",

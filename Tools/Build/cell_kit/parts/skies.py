@@ -768,6 +768,16 @@ SKIES.update({
     "Mindthepaintwork": {**OUT, "_StandKind": 351.0, "_StandCount": 6, "_StandTall": 0.74, "_StandWarm": 0.4, "_StandLamps": 1.0, "_StandFull": 1.0},
     "Justthechimneyplease": {**OUT, "_StandKind": 352.0, "_StandCount": 6, "_StandTall": 0.78, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
     "Maybejustholdhands": {**OUT, "_StandKind": 353.0, "_StandCount": 6, "_StandTall": 0.74, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Itistheonlysize": {**OUT, "_StandKind": 354.0, "_StandCount": 6, "_StandTall": 0.78, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Playsomethingsoft": {**OUT, "_StandKind": 355.0, "_StandCount": 6, "_StandTall": 0.74, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Campsitewithaview": {**OUT, "_StandKind": 356.0, "_StandCount": 6, "_StandTall": 0.76, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Afteryouandyou": {**OUT, "_StandKind": 357.0, "_StandCount": 6, "_StandTall": 0.78, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Theyhadbeenasleep": {**OUT, "_StandKind": 358.0, "_StandCount": 6, "_StandTall": 0.76, "_StandWarm": 0.3, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Notthesofathistime": {**OUT, "_StandKind": 359.0, "_StandCount": 6, "_StandTall": 0.76, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Andpullandpull": {**OUT, "_StandKind": 360.0, "_StandCount": 6, "_StandTall": 0.76, "_StandWarm": 0.3, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Thatisthelastplate": {**OUT, "_StandKind": 361.0, "_StandCount": 6, "_StandTall": 0.78, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Itusedtobequiet": {**OUT, "_StandKind": 362.0, "_StandCount": 6, "_StandTall": 0.72, "_StandWarm": 0.4, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Itisraininghere": {**OUT, "_StandKind": 363.0, "_StandCount": 6, "_StandTall": 0.78, "_StandWarm": 0.3, "_StandLamps": 1.0, "_StandFull": 1.0},
 })
 
 

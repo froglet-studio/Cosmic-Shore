@@ -17,7 +17,7 @@ SEED = 2092
 NAME = "It Was Hers to Start With and She Would Like It Back"
 DESCRIPTION = "A sheep with the end of a jumper in her mouth, and she's walking backwards. The jumper's on the washing line, and the core's in the front of it. It's a nice one, it's got a pattern on. It took her from November to Easter, did Mrs Pugh, with the wireless on. And there was just a bit hanging down. It was only a little bit. And she's had hold of it, and it's come. And it's still coming. She's been across the yard with it, and she's gone round the trough, and she's gone round the gatepost twice. And there's no bottom on it now, there's one sleeve going. And it's not stealing. She'd know it anywhere. That's Tuesday's."
 SUBJECT = "A sheep unravelling a knitted woollen jumper on a washing line by pulling the thread"
-PARTS = {"nucleus": "Windings", "membrane": "Fronds", "cytoplasm": ("Pappus", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Windings", "membrane": "Fronds", "cytoplasm": ("Pappus", "even"), "sky": "Theyhadbeenasleep"}
 ORIGIN = {
     "maker": "a living sheep, taking it back",
     "today": "Mrs Pugh, from November to Easter",

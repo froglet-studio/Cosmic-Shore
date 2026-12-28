@@ -557,7 +557,7 @@ SHOTS = {
     "man": look(-F * 60 + UP * 540 + S * 60, -F * 800 + UP * 300, 110, UP),
     "under": look(F * 420 - UP * 420 - S * 160, -F * 300 - UP * 760, 110, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Lace", "cytoplasm": ("Tideline", "streams"), "sky": "Tissue"}
+PARTS = {"nucleus": "Peel", "membrane": "Lace", "cytoplasm": ("Tideline", "streams"), "sky": "Campsitewithaview"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

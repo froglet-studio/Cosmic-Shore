@@ -17,7 +17,7 @@ SEED = 2062
 NAME = "It Went In When It Was Only a Bud"
 DESCRIPTION = "A rose with a tree frog in it, behind the core, nearly asleep. It got in on Tuesday, when it was only half open. It's cool in there. It's pink whichever way you look. And there's a drip comes down at about six in the morning, and that's breakfast, and then there's a fly, and that's breakfast as well. And she's come out with the scissors. She's going to put it on the table. And she's put her nose in. And she's looked, and it's opened one eye. And she's had to go and ring somebody up. And it's got the best room in the house and it doesn't know there's a house."
 SUBJECT = "A green tree frog sitting inside the petals of a rose."
-PARTS = {"nucleus": "Bud", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Leadlight"}
+PARTS = {"nucleus": "Bud", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Itusedtobequiet"}
 ORIGIN = {
     "maker": "a living frog who isn't getting up",
     "today": "a woman with some scissors",

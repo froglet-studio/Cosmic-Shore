@@ -2124,6 +2124,16 @@ wear the first one's material, so a cell's tint reaches both. It costs one more 
 | Mindthepaintwork | a duck who has taken the liner in tow | ducks, ships, harbours, seas |
 | Justthechimneyplease | an elephant on the end of a crane, for knocking down one small house | cranes, ruins, elephants, building |
 | Maybejustholdhands | a hedgehog and a cactus on a bench, who would like to sit closer | spines, thorns, deserts, evenings |
+| Itistheonlysize | an elephant on a very small bicycle, and the mouse it belongs to | wheels, elephants, roads, borrowing |
+| Playsomethingsoft | a mouse at the piano, which is a crocodile | teeth, music, crocodiles, nerve |
+| Campsitewithaview | a camel with a tent pitched between her humps | deserts, tents, humps, journeys |
+| Afteryouandyou | an octopus on point duty, and a car each way | many arms, roads, crossings, rules |
+| Theyhadbeenasleep | two bats on the washing line, among the socks | bats, hanging things, washing, wind |
+| Notthesofathistime | a lion and his scratching post | lions, claws, manes, evenings in |
+| Andpullandpull | a bear rowing, and the salmon who is telling him when | rivers, boats, bears, fish |
+| Thatisthelastplate | a seal bringing in the washing up, all of it at once | plates, balance, seals, kitchens |
+| Itusedtobequiet | a frog on a lily leaf, with a motor on it | ponds, lilies, frogs, hurry |
+| Itisraininghere | a whale under an umbrella, who is making all of the rain | rain, whales, umbrellas, seas |
 | Blackboard | sums and drawings in chalk | puzzles, physics, chance |
 | Blueprint | a drawing office's sheet | inventions, bridges, machines, anything about to be built |
 | Circuitboard | tracks, pads and chips | computers, tape, telephones, rules that run by themselves |
@@ -2159,7 +2169,7 @@ sisters over a Horizon, or shafts through a Murk. Kept from trying them in the g
 - **A long chain of `else if` in a shader breaks without a word.** Each one is an `if` inside an `else`. With 86 outlines in one chain every sky from the
   78th on came out blank and washed over in the game, though it compiled and the offline pictures were right. The outlines now stand sixteen to a function
   (`standPart0` on); when the last is full, start another, 2026-12-27.
-- **A row along the horizon names the country.** Three hundred and fifty-four outlines (`_Stand...`, `_StandKind` picks one) stand dark against a band of light, a near row and
+- **A row along the horizon names the country.** Three hundred and sixty-four outlines (`_Stand...`, `_StandKind` picks one) stand dark against a band of light, a near row and
   a far one. An outline is read at once, from any distance, through prisms and a line wall, and says where the cell is without taking room from it. The best
   value of anything in the sky so far. To draw another, add its shape to the last `standPart` as distances to a few lines and ovals: ten lines, no new number,
   2026-12-27. Things a pilot could hold (a teapot, a chessman, a candle) read as well as trees do, and make the pilot small. Write a comparison and never `step()`:
