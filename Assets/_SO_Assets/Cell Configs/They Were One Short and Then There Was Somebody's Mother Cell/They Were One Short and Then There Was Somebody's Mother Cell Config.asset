@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were One Short and Then There Was Somebody's Mother Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were One Short and Then There Was Somebody's Mother
+  Description: There was an ash tree and it had a foot on it like a duck. And there was a man came and he had cut round the corner of it. And it was a hurley. It was as flat as your hand and it had a bit of tin round the toe. And there was a match and it was raining. And there were fifteen on the one side and they had fourteen. And there was a silence and they had all turned round. And there was somebody's mother. She was in her good shoes. And she had said, give me that. And she had not played since the convent. And there was the ball and it came down like a duck out of a tree. And she had gone up. And there were four men of them under it, and one was a guard. And you could hear it in the next parish. And there was a lad had lost a tooth and he had thanked her. And she had it on the end of the stick then. She ran with it on the end like you would with an egg. And she had gone through them. She said, mind out, Declan. And she had thrown it up. And she had hit it. And the stick had never been hit like it. It felt it right down in its roots. And it had gone up. And they were all of them looking. And it has not come down yet. Fly in between the posts, through the sticks, round the core, and mind out, Declan.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 97121e98216bd05ba9174f20e087b331, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cb6671c5ab7abf0a5dd66da935b7ff73, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7fcfea8d4129e2ea463f74f5f47cd2c6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2400
+    RestlessExit: 2200
+    FrenzyEnter: 7000
+    FrenzyExit: 6400
+    RestlessEnterVolume: 35292200
+    RestlessExitVolume: 35289000
+    FrenzyEnterVolume: 35339600
+    FrenzyExitVolume: 35330000

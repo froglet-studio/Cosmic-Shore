@@ -39611,6 +39611,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, The House Had Gone When They Woke up and They Were in It to They Were Called Sleepers and They Had Not Had a Wink (2026-12-27, `claude/forest-cells-191`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{bowtopwood,tollgatewood,duckhousewood,fishladderwood,halftimberwood,lacrossewood,hurlingwood,ciderpresswood,tallystickwood,candlenutwood,betonywood,sleeperwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] The House Had Gone When They Woke up and They Were in It: in at the front, under the hoops, round the core, and guess.
+- [ ] A Penny for a Horse and the Goose Is a Matter of Opinion: in between the gates, past the board, round the core, and it is a penny for you.
+- [ ] The Ducks Had Not Cared for It and They Had Told the Heron: in over the ramp, in at the door, round the core, and wipe your feet.
+- [ ] It Was a Hundred and Four Steps and She Had No Knees: in at the bottom step, up and up, round the core, and have a sandwich.
+- [ ] They Had Been Leaning in to Hear Since Fifteen Forty: in at the bottom, up between the beams, round the core, and you did not hear it from me.
+- [ ] The Goals Were Two Miles Apart and One Was a Hill: in at the bend, down in the net, round the core, and run.
+- [ ] They Were One Short and Then There Was Somebody's Mother: in between the posts, through the sticks, round the core, and mind out, Declan.
+- [ ] You Turn It Till the Apples Tell You Everything: in under the screw, down past the blankets, round the core, and say when.
+- [ ] They Burned the Sticks and the Sticks Burned Parliament: in down the split, along the notches, round the core, and see if yours fits.
+- [ ] The Story Was Nine Nuts Long and They Had Only Got Eight: in under the leaves, up the stick, round the core, and do not let it go out.
+- [ ] Sell Your Coat and Buy Some and Be Cold but All Right: in at the lip, up between the leaves, round the core, and shove over.
+- [ ] They Were Called Sleepers and They Had Not Had a Wink: in between the rails, over the sleepers, round the core, and tickety tick.
+
 ## 🔴 Twelve forests, It Is Ten Past Four and the Wren Has Come in Early to It Was Only the One Night and It Had Told the Bats (2026-12-27, `claude/forest-cells-190`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{dawnchoruswood,cameratrapwood,mistnetwood,graftingwood,turkeytailwood,elfcupwood,jacobsladderwood,waterbuttwood,coconutshywood,darningwood,highchairwood,baobabflowerwood}.py`.

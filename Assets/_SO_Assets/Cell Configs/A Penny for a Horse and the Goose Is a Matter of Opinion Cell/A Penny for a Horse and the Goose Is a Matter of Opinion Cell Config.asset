@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: A Penny for a Horse and the Goose Is a Matter of Opinion Cell Config
+  m_EditorClassIdentifier:
+  CellName: A Penny for a Horse and the Goose Is a Matter of Opinion
+  Description: There was a road and there was a gate over it, and there was a man who lived at the side of it in a house with eight sides so that he could see you coming. And there was a board. A cart was sixpence, and a horse was a penny, and there were sheep by the score. And they came at all hours. And they would ring. And he had come out in his nightshirt with a lamp, and there was a lady with a goose. And he had looked at the board. And there was not a goose on it. And she said, it is walking. And there was a man with a barrel on his back and he said that he was not a cart. And there was somebody with a bear. And he had written it on at the bottom, and he had to get a smaller pen. And there was a hearse, that was free, and they had begun to come in a good many hearses. And the gate had opened and it had shut. And it had never been along the road. It had only been across. And there was a railway. And there was a night when nobody rang at all. And he had stood there with the lamp. And he had undone the latch, and he gave it a push. And it had gone right round. It could see down the road. And he had put a penny in the tin. Fly in between the gates, past the board, round the core, and it is a penny for you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fcaec8110a9b28062e28e0794de7bc22, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 90ecf970a67741a856ec085ab2ac9241, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: abb53871910de7f0d69b83ecceffccfe, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 47990200
+    RestlessExitVolume: 47987000
+    FrenzyEnterVolume: 48037600
+    FrenzyExitVolume: 48028000
