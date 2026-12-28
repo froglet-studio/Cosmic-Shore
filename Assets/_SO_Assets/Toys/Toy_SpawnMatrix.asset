@@ -29471,6 +29471,90 @@ MonoBehaviour:
     - shelf: WholeCastOfOneFlora
       config: WholeCastOfOne Flora Time
       id: 9a6ec1c088d2e45e68b916eefe85181b
+  - Name: BringsAFriend
+    configs:
+    - shelf: BringsAFriendFlora
+      config: BringsAFriend Flora Charge
+      id: 9fe369590449b8d2a4f4fd67edb747d6
+    - shelf: BringsAFriendFlora
+      config: BringsAFriend Flora Mass
+      id: ee256e3f4ee89254f7324c43d9f90d29
+    - shelf: BringsAFriendFlora
+      config: BringsAFriend Flora Space
+      id: 527cd5f85b4ac54e820f9f91b2396ec5
+    - shelf: BringsAFriendFlora
+      config: BringsAFriend Flora Time
+      id: bddd46a2b7b59af4970157a7e76917ab
+  - Name: TrustedDoctor
+    configs:
+    - shelf: TrustedDoctorFlora
+      config: TrustedDoctor Flora Charge
+      id: f6d123e1c34ba59b54221a3d08105fb8
+    - shelf: TrustedDoctorFlora
+      config: TrustedDoctor Flora Mass
+      id: d1b05ff3a82e7a35d4405ee05a2ed5eb
+    - shelf: TrustedDoctorFlora
+      config: TrustedDoctor Flora Space
+      id: e13fdb25cbbd1207c285bb4aae400a79
+    - shelf: TrustedDoctorFlora
+      config: TrustedDoctor Flora Time
+      id: 382212a9e1ea31140d6f4497a00cc21c
+  - Name: OneOfUs
+    configs:
+    - shelf: OneOfUsFlora
+      config: OneOfUs Flora Charge
+      id: 03b7a6428381a03a7fe3496e5d31a5f3
+    - shelf: OneOfUsFlora
+      config: OneOfUs Flora Mass
+      id: 8104e8af5a560920528372fa7e0bf599
+    - shelf: OneOfUsFlora
+      config: OneOfUs Flora Space
+      id: 0a8c739514d372b271988be7be264315
+    - shelf: OneOfUsFlora
+      config: OneOfUs Flora Time
+      id: f8337dfffcf748aa814f95b33f4513d9
+  - Name: SameDress
+    configs:
+    - shelf: SameDressFlora
+      config: SameDress Flora Charge
+      id: c99d2c7e666ce7846eb579510677aeaf
+    - shelf: SameDressFlora
+      config: SameDress Flora Mass
+      id: 7c6d611c65de279f48b48b2006bd4130
+    - shelf: SameDressFlora
+      config: SameDress Flora Space
+      id: 4117029290d70695c29a73fa4ac90266
+    - shelf: SameDressFlora
+      config: SameDress Flora Time
+      id: 98112270c136212aff76dc59a0c0a696
+  - Name: ThornsWithLegs
+    configs:
+    - shelf: ThornsWithLegsFlora
+      config: ThornsWithLegs Flora Charge
+      id: c7bc907d28970e5083bcbd3363cf9875
+    - shelf: ThornsWithLegsFlora
+      config: ThornsWithLegs Flora Mass
+      id: 6bf6a431ba95f9bf9be92040de4377d9
+    - shelf: ThornsWithLegsFlora
+      config: ThornsWithLegs Flora Space
+      id: 88ca41b59f38e47ef5171c734ea5fca5
+    - shelf: ThornsWithLegsFlora
+      config: ThornsWithLegs Flora Time
+      id: 9cdea419dfee0f9fd29e7d5a45b3ce16
+  - Name: WrongEnd
+    configs:
+    - shelf: WrongEndFlora
+      config: WrongEnd Flora Charge
+      id: eeeb8c87c4634b763c817c673f690035
+    - shelf: WrongEndFlora
+      config: WrongEnd Flora Mass
+      id: db0545f7b52d047e11523e5c914734d1
+    - shelf: WrongEndFlora
+      config: WrongEnd Flora Space
+      id: 0b4cf257771e6562d46a841670071b6b
+    - shelf: WrongEndFlora
+      config: WrongEnd Flora Time
+      id: 386b90cb0c49e0326e0d130a7298a90a
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -33740,6 +33824,18 @@ MonoBehaviour:
     Description: "The bird was sure it had seen a spider. That is all it was ever sure of. Each element is its own plant."
   - Species: WholeCastOfOne
     Description: "It has read for every part except the oyster. Each element is its own plant."
+  - Species: BringsAFriend
+    Description: "Nobody asked the friend, and nobody has sat down since. Each element is its own plant."
+  - Species: TrustedDoctor
+    Description: "The doctor will see you now. So will somebody who bought the same coat. Each element is its own plant."
+  - Species: OneOfUs
+    Description: "Three of them carry crumbs home. The other carries home one of the three. Each element is its own plant."
+  - Species: SameDress
+    Description: "One of them gives nectar. The other gives no refunds. Each element is its own plant."
+  - Species: ThornsWithLegs
+    Description: "Count the thorns. Come back later and count again. Each element is its own plant."
+  - Species: WrongEnd
+    Description: "The bird went for the face. The butterfly keeps its face at the other end. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

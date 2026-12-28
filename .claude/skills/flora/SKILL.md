@@ -1273,6 +1273,10 @@ Each of these was wrong in the first picture and right after the change named.
 * **The false one keeps one honest part**: legs on the twig, a head on the leaf, no waist on the fly. That part is what the judges named.
 * **A long animal is drawn flat to the eye, all of it seen from above.** The viper coiled on a ledge in depth was a ring of stones; laid out in two curves it was named to the species.
 * **An eye must stand clear of the head tiles** (its middle at least half the head's depth plus 3): overlapping, it is silently dropped.
+* **Put the copy and its model in the same outline, then change one thing**: a mantis with the orchid's petals on its legs, a thorn with an eye and feet, a cleaner fish with a dropped jaw. All six were named, with the story, by both judges.
+* **Two pairs over each other tell honest from cheat**: the same big fish twice, the little one at its lip above and at its tail below. Move the little fish, not the big one.
+* **An animal that carries something must touch it**: a gap between holder and load reads as two things, or as a sun over a beach. Run the holding legs right up beside the load.
+* **A small striped body made of two halves with a dark gap reads as a pair of tongs**: make it solid and raise the stripe.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.

@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 OneOfUs, BringsAFriend, SameDress, WrongEnd, ThornsWithLegs, TrustedDoctor (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **OneOfUs**: is the spider found among the ants, by its two big eyes?
+2. **BringsAFriend**: do the raised back legs reach the urchin from every side, or does it float like a sun?
+3. **SameDress**: does the mantis read as a second flower at the first look?
+4. **WrongEnd**: is the eye spot in the wing seen, and the bird at it (330 prisms)?
+5. **ThornsWithLegs**: are the legs seen against the stem?
+6. **TrustedDoctor**: is the bite out of the lower tail seen from far off?
+
 ## 🔴 AutumnWheneverItLikes, OneOfThemStings, WholeCastOfOne, FreeWorm, NotASpider, OneTwigTooMany (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
