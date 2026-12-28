@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Clank Clank Clank and Everybody Pretended Not to Hear Cell Config
+  m_EditorClassIdentifier:
+  CellName: Clank Clank Clank and Everybody Pretended Not to Hear
+  Description: It is the parliament, and there is a row of pegs, and on every peg there is a bit of pink ribbon, and it is for your sword. And there is a man coming in and he goes, clank. And seven hundred years ago there was a king, and all his friends used to come to the meetings in their armour, and they brought their men with them, and if they did not like what you said they stood up, all shiny. And so he made a law. And it says, no armour. And nobody has ever rubbed it out. And so you still can not. And there are two red lines on the carpet, and they are two swords apart, and you must not put your toe over it when you are cross. And so nobody can poke anybody. And they have not got any swords. And the ribbons are still there, and somebody irons them, and a lady hung her umbrella on hers. And there was one man, he thought, what if it is under my jumper. And he sat down. And it was like some saucepans. And the speaker said, order. And he stood up, and he said, I agree, and his visor fell down. And then he could not vote, because he did not fit in the door. And there is a helmet in lost property. And it has been there since 1313. And it has got a mouse in it, and it is on the committee.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0c567088c7774f54a5e4407fb6c46096, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1256f379854fa3f0983e278539b1645f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 39283200
+    RestlessExitVolume: 39280000
+    FrenzyEnterVolume: 39329600
+    FrenzyExitVolume: 39320000

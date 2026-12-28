@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: A Cake Goes Hard and a Biscuit Goes Soft and He Ate It Cell Config
+  m_EditorClassIdentifier:
+  CellName: A Cake Goes Hard and a Biscuit Goes Soft and He Ate It
+  Description: It is a cake, or it is a biscuit, and it is as big as a paddling pool, and it is in front of a judge. And it has got a sponge at the bottom, and it has got orange in the middle, and it has got chocolate on the top. And if it is a biscuit with chocolate on it then you have to pay a tax, and if it is a cake you do not, because a cake is a thing that you need. And the tax man said, it is as little as a biscuit, and they are next to the biscuits, and you eat it with your fingers. And the cake people said, it is called a cake. And they had a big fight, with wigs on. And they made an enormous one, to show that it was only a small cake. And they said, leave it out all night. And if you leave a biscuit out then it goes all bendy. And if you leave a cake out then it goes like a stone. And they left it out, and they all came back in the morning, and somebody knocked on it. Tok, tok. And the judge wrote it down, and there were eleven things, and he said, it has got some of both, but it is a cake. And they all cheered. And there was a bite out of the big one. And nobody said. And the judge had some chocolate on his bib.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e2ca52d2eed48e3b1d61392162657ace, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 64ffee6bdcc81dbd524b342ee1a02afa, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 66746200
+    RestlessExitVolume: 66743000
+    FrenzyEnterVolume: 66792600
+    FrenzyExitVolume: 66783000

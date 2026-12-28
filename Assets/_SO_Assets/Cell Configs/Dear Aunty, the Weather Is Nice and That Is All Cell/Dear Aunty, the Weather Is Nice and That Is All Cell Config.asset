@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Dear Aunty, the Weather Is Nice and That Is All Cell Config
+  m_EditorClassIdentifier:
+  CellName: Dear Aunty, the Weather Is Nice and That Is All
+  Description: It is a letter and there is nothing on it, and somebody is holding it over a candle, and brown writing is coming, all by itself. And it is lemon. And if you write with a lemon then it goes away when it is dry, and if you make it warm it goes brown, because the lemon burns before the paper does. And there was a war, and there were spies, and they wrote to their auntie, and it was all about the weather and the cat, and in between the lines there was some more. And there was one spy, and they looked in his room, and there was a lemon. And they said, what is this for? And he said, it is for my teeth. And it had little holes in it from a pen. And there was a priest in the Tower of London, and he had an orange, and he wrote to his friends with it, and he climbed down a rope. And orange is not as good. And you could do it with milk. And you could do it with wee. And the spy boss had a pen, and he said, every man can make his own ink, and then he found out what they were using, and he said, please stop. And I did one to my nan. And she did not know, and she put it on the fire. And it said, I love you, for about a second.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f4a833040d0906b6ded1cb3403912140, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f1530615d9fd22c6ab2fe2a1400caee1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 39836200
+    RestlessExitVolume: 39833000
+    FrenzyEnterVolume: 39882600
+    FrenzyExitVolume: 39873000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Guarded a Hill and They Had Wine and a Pipe Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Guarded a Hill and They Had Wine and a Pipe
+  Description: It is an army and it is coming home down a mountain, and it is all of the army there is, and there are eighty of them. And it is a very little country, you can walk across it before lunch. And there was a war, and they had to help somebody, because they had promised. And so the prince said, off you go, and please do not shoot anybody. And they went to the top of a mountain where it was snowing, and they had to look after a road. And nobody came. And they sat there for six weeks, and they had a pipe, and they shared a blanket. And it was over. And they marched home, and all of the mummies were out, and the band was playing, and somebody counted. And there were eighty-one. And they had made a friend. And nobody knows who he was, some people say that he was from Italy, and he was a soldier too, and he was lonely, and they said, come and have some soup. And he only wanted a job. And the prince said, well, that is the best that a war has ever gone. And he said, we will not have an army any more. And they have not. And the last soldier lived until he was ninety-five, and he did not like loud bangs.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81d39003dc676e12ce9b2b46e323b1fc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 75a969ce99421b8f6394dd5b0190a3fb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7bba8de5cddf16692ae1108fae0aab32, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 43725200
+    RestlessExitVolume: 43722000
+    FrenzyEnterVolume: 43771600
+    FrenzyExitVolume: 43762000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Do Not Have to Light It and They Can Not Turn It Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Do Not Have to Light It and They Can Not Turn It Off
+  Description: It is a volcano and there is a grill on it and there is a chicken on the grill. And it is a restaurant. And there was a very big bang there, it went on for six years, and it covered up all of the villages. And it is still hot. And if you dig a hole as deep as your arm you can not put your arm in it. And a man pours a bucket of water down a pipe, and you count, one, two, and it all jumps out again and everybody screams. And he puts a dry bush in a hole and it goes on fire. And so an artist said, we should have a restaurant. And he made it round, with big windows, so that you can see that there is nothing there. And he built it out of stones and iron, because everything else would melt. And there are nine layers of stone on the floor so that your shoes do not get cooked. And the chickens go on a great big hole in the ground, and the hot comes up. And there is not any gas and they never have to pay for it. And the devil is on the sign and he has got a fork. And they have got ice cream.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c57f8aff5a141d7f47e3e2f0700bece8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fabba22d0818c5a9164e8ce68a4ffb71, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 33580200
+    RestlessExitVolume: 33577000
+    FrenzyEnterVolume: 33626600
+    FrenzyExitVolume: 33617000

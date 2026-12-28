@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Cost More Than the Dinner Did and Then Everybody Had It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Cost More Than the Dinner Did and Then Everybody Had It
+  Description: It is a vase and it is cut glass, and it is very tall, and it has got a foot, and it is in the middle of the table where the flowers go, and it has got celery in it. And celery was the hardest thing there was to grow. You had to put earth round it, and then more earth, and you had to do it every week, and it had to have a trench, and it had to be cold, but not too cold. And so if you had some, you were ever so posh. And you did not chop it up, you put it in a vase with its leaves on, and it stood there. And people came to look, and they said, oh, my goodness. And you passed it round, and you all crunched. And there was a man on the big ship, the one that sank, and there was celery on the menu, and it was in the first class. And hotels had it, and there was celery drink, and celery sweets, and they said that it was good for your nerves. And then somebody found out how to grow an easy one. And everybody could have it. And so nobody wanted it. And the vases went to the back of the cupboard. And my nan has got hers. And it has got wooden spoons in, and she does not know.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fe2ed46b4df6965d1ea0e6978133de75, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 59ee1f788d41251b4fd267c448800c8b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 44479200
+    RestlessExitVolume: 44476000
+    FrenzyEnterVolume: 44526600
+    FrenzyExitVolume: 44517000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The King Had to Make a Law to Say That It Was Not Cell Config
+  m_EditorClassIdentifier:
+  CellName: The King Had to Make a Law to Say That It Was Not
+  Description: It is an island and it is a very long thin one and it is joined on. And somebody wrote a story, and there was an island in it, and there were only ladies there, and they rode on griffins, and everything was gold. And then some sailors saw a real place and they said, it is that. And they called it after the story. And they sailed up the side of it, and they did not get to the end, because the wind was wrong, and they said, it probably goes all the way round. And so they drew it with sea on both sides. And everybody copied it, for two hundred years, and there was a very pretty map, with a mermaid. And there was a man and he had walked there. He walked, from the one side to the other, and he did not get his feet wet. And he said, it is not an island. And they said, do not be silly, look at the map. And some soldiers carried a boat, over the mountains, in bits, so that they could go across the sea in the middle. And there was some sand. And some more sand. And they were so cross. And they walked back with the boat. And in the end the king of Spain had to say it, he put it in a law. And they still made the map, because it was pretty.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: db375d90db2be6712a228083f57bbbd1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 84271af7c1c0d428e018055383b56223, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 27880200
+    RestlessExitVolume: 27877000
+    FrenzyEnterVolume: 27926600
+    FrenzyExitVolume: 27917000

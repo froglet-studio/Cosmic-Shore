@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Held It Under His Nose and He Said Does It Smell Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Held It Under His Nose and He Said Does It Smell
+  Description: It is a street in Rome and there is a big pot on the corner, and the men go in it. And then somebody comes with a cart and takes it away, because they need it, for the washing. And they put the clothes in a tub and they put the wee in, and they get in and they stamp on it, and it comes out lovely and white. And there was an emperor and he had not got any money, because the one before had spent it all on a gold house. And he looked out of the window and he saw the pots. And he said, I will have a tax on that. And his boy said, dad, that is disgusting. And the emperor got a gold coin and he held it up to his nose, and he said, does that smell? And his boy said, no. And he said, well, it came from the pots. And they said it ever after, money does not smell. And they built the biggest place there is for watching things in, and it was partly out of that. And in Paris they had little green round ones to go in, and they called them after him, and he would have been cross, or he would have charged. And the washing men paid. And they sang, and they stamped. And everybody in the whole city was ever so clean, and nobody asked.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 36e7887150f9c1df7d576dbe6e0d8664, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cbb706778effb9ec76d20169c6e021bc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 40850200
+    RestlessExitVolume: 40847000
+    FrenzyEnterVolume: 40897600
+    FrenzyExitVolume: 40888000
