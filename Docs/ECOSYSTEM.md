@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Was in Her Hand, And You Are, It Was There a Minute Ago, It Has Pressed All the Buttons, It Only Wants to Dunk It, It Has Only Had It Out Since Tuesday** (2026-12-25), six cells:
+
+- **It Was in Her Hand**: It's Thursday's. She had it. She's been through all the drawers, and it's raining in one of them, and it's in her other hand.
+- **And You Are**: It's only a field gate. It wants a name. There's forty cows and a tractor and a vicar, and it's gone to see if you're on the list.
+- **It Was There a Minute Ago**: He only went in for a paper. It's off. It's going down past the school, ever so quiet, and there's a man running with one hand out, and a cow stood looking.
+- **It Has Pressed All the Buttons**: It got in at two. It's taking up all the room. There's a man with a cake who can't see his cake, and it's pressed all the buttons, very sorry, it was only looking.
+- **It Only Wants to Dunk It**: It's the sea. It's got the whole cliff by one corner. It's been in and out since the tide turned, and there's a bit gone soft with a hotel on it.
+- **It Has Only Had It Out Since Tuesday**: It borrowed it. It's got it all wet, and there's a date stamped inside. It's going up the steps with it under a towel.
+
 **Not There, Turning Colder Later in the North, It Has Got Its Shoes in Its Hand, It Is in the Wrong Lane, That Is Not What the Mountain Looks Like, Nobody Wants to Go First** (2026-12-25), six cells:
 
 - **Not There**: It's the third pylon that does it. It can't help it. They all go up in the air and come down again, and the man says would they please hold the rail.

@@ -4744,6 +4744,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Was in Her Hand, And You Are, It Was There a Minute Ago, It Has Pressed All the Buttons, It Only Wants to Dunk It, It Has Only Had It Out Since Tuesday (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Was in Her Hand, And You Are, It Was There a Minute Ago, It Has Pressed All the Buttons, It Only Wants to Dunk It, It Has Only Had It Out Since Tuesday". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Was in Her Hand**: Round the open drawers, there is something different in every one
+2. **And You Are**: Down the lane beside the queue, and see if you are on the list
+3. **It Was There a Minute Ago**: From the paper shop all the way down, and try to get past it
+4. **It Has Pressed All the Buttons**: Round the lift between the fog and the wall, and past all the buttons
+5. **It Only Wants to Dunk It**: Over the top, down past the hotel and under the wet corner
+6. **It Has Only Had It Out Since Tuesday**: Up the steps with it, along the shelves, and do not say anything
+7. Frame rate in each with the plants grown.
+
 ## 🔴 Not There, Turning Colder Later in the North, It Has Got Its Shoes in Its Hand, It Is in the Wrong Lane, That Is Not What the Mountain Looks Like, Nobody Wants to Go First (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "Not There, Turning Colder Later in the North, It Has Got Its Shoes in Its Hand, It Is in the Wrong Lane, That Is Not What the Mountain Looks Like, Nobody Wants to Go First". Never run in Unity. Toy Box, Cell Selector.
