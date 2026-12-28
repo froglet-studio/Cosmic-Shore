@@ -260,6 +260,7 @@ Legendary, 300 s matches (or to the target), one match a rung, strikes a seat a 
 | aiHuntRange 600 | 1 | 0.31 | 0.40 | 0.40 | 0.50 | 0.40 | 0.557 | 0.28 | 1 of 4 | dropped: below shipped on this seed |
 | aiHuntRange 2000 | 1 | 0.39 | 0.40 | 0.60 | 0.40 | 0.45 | 0.641 | 0.28 | 1 of 4 | dropped: below shipped on this seed |
 | aiRunOutSeconds 3 | 1 | 0.81 | 0.60 | 1.03 | 0.50 | 0.74 | 0.986 | 0.41 | 2 of 4 |  |
+| aiRunOutArrive 120 | 1 | 1.04 | 0.81 | 0.75 | 0.60 | 0.80 | 1.100 | 0.41 | 2 of 4 |  |
 <!-- jackstraw-campaign:end -->
 
 **To continue** (with the three `DOTNET_` variables above on a 16 GB machine, one worker; or more workers on a bigger one):
