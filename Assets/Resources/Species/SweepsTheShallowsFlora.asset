@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: SweepsTheShallowsFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 2db343eebda84720712f9ec3d5d2f558, type: 2}
+  - {fileID: 11400000, guid: ef004cb6fedf3bdc6b10e711a49373ef, type: 2}
+  - {fileID: 11400000, guid: eff4a18b474513edac2611bd34da6c6f, type: 2}
+  - {fileID: 11400000, guid: ff8c801742aeeece339848e6486b89e5, type: 2}

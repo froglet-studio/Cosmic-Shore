@@ -31081,6 +31081,90 @@ MonoBehaviour:
     - shelf: SaysItWithStepsFlora
       config: SaysItWithSteps Flora Time
       id: 8627f22a12976d161e106670e1633dcb
+  - Name: TongueInTheDark
+    configs:
+    - shelf: TongueInTheDarkFlora
+      config: TongueInTheDark Flora Charge
+      id: f40f1242f616ef105d6938add0196420
+    - shelf: TongueInTheDarkFlora
+      config: TongueInTheDark Flora Mass
+      id: 30e1c175935de61e796354f57154cbac
+    - shelf: TongueInTheDarkFlora
+      config: TongueInTheDark Flora Space
+      id: 512da6d986b45bd8ffaebf804cb4844c
+    - shelf: TongueInTheDarkFlora
+      config: TongueInTheDark Flora Time
+      id: f0d6d030149c69b57ccaebcfe83ea16e
+  - Name: SweepsTheShallows
+    configs:
+    - shelf: SweepsTheShallowsFlora
+      config: SweepsTheShallows Flora Charge
+      id: ef004cb6fedf3bdc6b10e711a49373ef
+    - shelf: SweepsTheShallowsFlora
+      config: SweepsTheShallows Flora Mass
+      id: ff8c801742aeeece339848e6486b89e5
+    - shelf: SweepsTheShallowsFlora
+      config: SweepsTheShallows Flora Space
+      id: eff4a18b474513edac2611bd34da6c6f
+    - shelf: SweepsTheShallowsFlora
+      config: SweepsTheShallows Flora Time
+      id: 2db343eebda84720712f9ec3d5d2f558
+  - Name: OnTheHighestTide
+    configs:
+    - shelf: OnTheHighestTideFlora
+      config: OnTheHighestTide Flora Charge
+      id: ed290be93b0fad23f74d28be423e5dd2
+    - shelf: OnTheHighestTideFlora
+      config: OnTheHighestTide Flora Mass
+      id: efd2b2713e0e29d2c814cab253d8bb56
+    - shelf: OnTheHighestTideFlora
+      config: OnTheHighestTide Flora Space
+      id: 0601e01a84e54a3e77b455d66cd7f47e
+    - shelf: OnTheHighestTideFlora
+      config: OnTheHighestTide Flora Time
+      id: f3897cc10283c7fc08563415bcde5bb0
+  - Name: TheLarderHasLegs
+    configs:
+    - shelf: TheLarderHasLegsFlora
+      config: TheLarderHasLegs Flora Charge
+      id: ff5956b58d62ff03e8db61d819d2b430
+    - shelf: TheLarderHasLegsFlora
+      config: TheLarderHasLegs Flora Mass
+      id: aede3a3d224e79f0aae83f907bd1c78f
+    - shelf: TheLarderHasLegsFlora
+      config: TheLarderHasLegs Flora Space
+      id: 721c0416386124377cdf8ac6145007f3
+    - shelf: TheLarderHasLegsFlora
+      config: TheLarderHasLegs Flora Time
+      id: 4d9510e0d66f46edb3d172f7d38263ed
+  - Name: EatsTheBonesToo
+    configs:
+    - shelf: EatsTheBonesTooFlora
+      config: EatsTheBonesToo Flora Charge
+      id: 2e78b831ada78b5de4b28b460f9922eb
+    - shelf: EatsTheBonesTooFlora
+      config: EatsTheBonesToo Flora Mass
+      id: d6535aa65131eaa427f37de6bd120a95
+    - shelf: EatsTheBonesTooFlora
+      config: EatsTheBonesToo Flora Space
+      id: 9cf89e622b79e370f5e2510398e966cc
+    - shelf: EatsTheBonesTooFlora
+      config: EatsTheBonesToo Flora Time
+      id: a8c3c7b86325ec8c98cdaccf14b71c5b
+  - Name: TooQuickForASnake
+    configs:
+    - shelf: TooQuickForASnakeFlora
+      config: TooQuickForASnake Flora Charge
+      id: fb27908da7b6c29ccc9ddf3e4bdb5977
+    - shelf: TooQuickForASnakeFlora
+      config: TooQuickForASnake Flora Mass
+      id: 67363f74910a9af04a795ee5c2a0b318
+    - shelf: TooQuickForASnakeFlora
+      config: TooQuickForASnake Flora Space
+      id: 96155576f86c3e6594a585b3ee69f562
+    - shelf: TooQuickForASnakeFlora
+      config: TooQuickForASnake Flora Time
+      id: 35039a119e786f5f46ec294b86d70ac3
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -35580,6 +35664,18 @@ MonoBehaviour:
     Description: "She stays a minute. He stays a month. Each element is its own plant."
   - Species: SaysItWithSteps
     Description: "That way, about a mile, and it is good. Each element is its own plant."
+  - Species: TongueInTheDark
+    Description: "A pig's nose, a rabbit's ears, and somewhere to be. Each element is its own plant."
+  - Species: SweepsTheShallows
+    Description: "A bill bent the wrong way for everything but this. Each element is its own plant."
+  - Species: OnTheHighestTide
+    Description: "Twelve hours early or late and nothing comes of it. Each element is its own plant."
+  - Species: TheLarderHasLegs
+    Description: "They have not walked since spring. Each element is its own plant."
+  - Species: EatsTheBonesToo
+    Description: "Nothing is left over, and that is the job. Each element is its own plant."
+  - Species: TooQuickForASnake
+    Description: "The snake is fast. That is not the same as fast enough. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

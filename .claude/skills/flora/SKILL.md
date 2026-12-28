@@ -1332,6 +1332,9 @@ Each of these was wrong in the first picture and right after the change named.
 * The classic experiments in animal behaviour are named by both judges with their books: the goose and the egg, the stickleback's nest, the bee's dance, the water flea's helmet.
 * A bird thrown back with its wings spread reads as a human hand; side on, veering away with both wings up, it is a bird.
 * Birds in a ring seen from above, tails to the middle, are a flower.
+* Weeds that pass behind a fish and reach the bottom are its legs: two judges out of two called a pike among weeds a tripod fish. Let weeds stand beside the fish, not under it.
+* In a cut block of ground, leave the ground out for a hand's width round whatever the picture is about; a thing drawn in front of tiles of its own colour is lost.
+* Hang small animals by their feet with a clear gap round each one: the honeypot ants were named by their round bellies.
 * **Leave air in a fringe.** Icicles side by side were fur. Half as many, in four lengths, were icicles, for half the prisms.
 * **Where a flat strip turns a sharp corner, step the next flight behind the last.** Plates that meet at a corner overlap, and the later one is dropped, which breaks the line. Lightning needs this.
 * **Turn it to its known side.** A breaking wave seen from in front was a dome. Turned side on, the curl named it at once. Choose the side a child would draw.
