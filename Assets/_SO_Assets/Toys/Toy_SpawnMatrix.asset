@@ -33769,6 +33769,90 @@ MonoBehaviour:
     - shelf: InThreePiecesFlora
       config: InThreePieces Flora Time
       id: 228b351033423b5948efc4417b52b8ff
+  - Name: OneOfHer
+    configs:
+    - shelf: OneOfHerFlora
+      config: OneOfHer Flora Charge
+      id: a87a004e6674ac609420e001bad4267e
+    - shelf: OneOfHerFlora
+      config: OneOfHer Flora Mass
+      id: e84bd45621d34e187f948330408a3ba9
+    - shelf: OneOfHerFlora
+      config: OneOfHer Flora Space
+      id: 3a6527049fdf35673c31ca056ea78451
+    - shelf: OneOfHerFlora
+      config: OneOfHer Flora Time
+      id: c19cf053045969bb396980f73584bd21
+  - Name: SomethingHadToGive
+    configs:
+    - shelf: SomethingHadToGiveFlora
+      config: SomethingHadToGive Flora Charge
+      id: 59af36e898f3109595f3453733408803
+    - shelf: SomethingHadToGiveFlora
+      config: SomethingHadToGive Flora Mass
+      id: c100ef17f819d463824934c1feec8d18
+    - shelf: SomethingHadToGiveFlora
+      config: SomethingHadToGive Flora Space
+      id: e88b2b85e977f476d3392bce7687ba95
+    - shelf: SomethingHadToGiveFlora
+      config: SomethingHadToGive Flora Time
+      id: a721c44641f8f64c3c1cc7fe958166ee
+  - Name: FourKindsOfFlake
+    configs:
+    - shelf: FourKindsOfFlakeFlora
+      config: FourKindsOfFlake Flora Charge
+      id: fd4e1b1ccbeee3b6409e1a220a2be3b3
+    - shelf: FourKindsOfFlakeFlora
+      config: FourKindsOfFlake Flora Mass
+      id: d2c91436b621d38a545a68c0ce59da43
+    - shelf: FourKindsOfFlakeFlora
+      config: FourKindsOfFlake Flora Space
+      id: 4097579108c54cea42bbf1763f404fd4
+    - shelf: FourKindsOfFlakeFlora
+      config: FourKindsOfFlake Flora Time
+      id: e586c7686cfdb7d0287b5d2340e256d8
+  - Name: LiftTheLid
+    configs:
+    - shelf: LiftTheLidFlora
+      config: LiftTheLid Flora Charge
+      id: be87a9cd0161538f940c71f4edb3e786
+    - shelf: LiftTheLidFlora
+      config: LiftTheLid Flora Mass
+      id: 16383540d5fba7deb60ef9d72d3fe62e
+    - shelf: LiftTheLidFlora
+      config: LiftTheLid Flora Space
+      id: 6f714d4e468b9e0b6297a8dc414b0f10
+    - shelf: LiftTheLidFlora
+      config: LiftTheLid Flora Time
+      id: 58512feeb49f2406c1a60138588be4d3
+  - Name: FourWaysDownhill
+    configs:
+    - shelf: FourWaysDownhillFlora
+      config: FourWaysDownhill Flora Charge
+      id: ef085d12bfdbf732803490380d05bcbe
+    - shelf: FourWaysDownhillFlora
+      config: FourWaysDownhill Flora Mass
+      id: b71a094e4b40861cb4e975b2ad5433e0
+    - shelf: FourWaysDownhillFlora
+      config: FourWaysDownhill Flora Space
+      id: 17085d0b96bfda6bc1e09fc155af21ef
+    - shelf: FourWaysDownhillFlora
+      config: FourWaysDownhill Flora Time
+      id: 82516101dad8823d8a5c212ecf01a229
+  - Name: FourWaysToPileSand
+    configs:
+    - shelf: FourWaysToPileSandFlora
+      config: FourWaysToPileSand Flora Charge
+      id: 6563cc5416394712785ce79a24b43bfe
+    - shelf: FourWaysToPileSandFlora
+      config: FourWaysToPileSand Flora Mass
+      id: a41c6391b8bdf64895aa07a140626fb4
+    - shelf: FourWaysToPileSandFlora
+      config: FourWaysToPileSand Flora Space
+      id: ef17036e473842a22af75f3c99d0f225
+    - shelf: FourWaysToPileSandFlora
+      config: FourWaysToPileSand Flora Time
+      id: 9baeeecdd0b110b282a562cf9940d3e7
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -38652,6 +38736,18 @@ MonoBehaviour:
     Description: "Do not call them that to their faces. Each element is its own plant."
   - Species: InThreePieces
     Description: "All the legs are in the middle box. Each element is its own plant."
+  - Species: OneOfHer
+    Description: "One lays, one works, one waits. Each element is its own plant."
+  - Species: SomethingHadToGive
+    Description: "Mind the gap. Each element is its own plant."
+  - Species: FourKindsOfFlake
+    Description: "Only one of them gets on the cards. Each element is its own plant."
+  - Species: LiftTheLid
+    Description: "Always look underneath. Each element is its own plant."
+  - Species: FourWaysDownhill
+    Description: "None of them asked for directions. Each element is its own plant."
+  - Species: FourWaysToPileSand
+    Description: "The wind has not finished. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

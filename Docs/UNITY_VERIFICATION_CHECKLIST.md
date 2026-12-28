@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 FourKindsOfFlake, SomethingHadToGive, LiftTheLid, FourWaysToPileSand, FourWaysDownhill, OneOfHer (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **FourKindsOfFlake**: do the needles read as snow?
+2. **SomethingHadToGive**: do the arrows agree with the broken layers?
+3. **LiftTheLid**: does the middle cap float?
+4. **FourWaysToPileSand**: dunes, or a moon, a starfish and a magnet?
+5. **FourWaysDownhill**: is the braided one a river, or DNA?
+6. **OneOfHer**: can the queen, the worker and the drone be told apart?
+
 ## 🔴 InThreePieces, CountThemTwice, TooBigForItsBoots, NotReallyWeeds, DifferentSizeOfCrate, ThoughtItWouldCatchOn (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
