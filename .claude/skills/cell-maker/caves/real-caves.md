@@ -214,3 +214,18 @@ More of the same (2026-12-28, batches 826 to 833), and what each one taught:
 - **A pit with steps** works when the top ring is at the height of the way in or lower, with a gap of 0.6 in front. With the top ring above the way in, all that the pilot sees is its underside.
 - **Shelves, books and window panes crush each other quietly.** Work out the width of one bay (angle times radius) and draw everything in it 6 to 8 units narrower than that.
 - **A big figure beside the core** needs its arm measured as well as its feet: an elbow with a nest on it was inside the core, and the nest was simply missing.
+
+## What the batches 1033 to 1105 taught
+
+- **Give the cave one very long or very big part that the story needs**, and let it go round the core: five blades of a ceiling fan with a cafe on each, a plate with sixty people on the rim, a table with a toy railway, eight arms in plaster, a giant's two arms in a checked shirt. This does more for a cave than any number of small things.
+- **Tip it towards the way in.** A plate whose axis is `UP * 0.93 + Z * 0.37` shows its whole pattern. The same plate lying flat is a line.
+- **One rising side and one low side** read at once: a hill of broken stone on one side with the core at the bottom of it, a village on the other side, and one stick between them. So do a tower on one side of the way in and a long stairs on the other.
+- **A letter on every roof**, with the roofs leaning in to the middle, makes a message that has to be flown round to be read. Seen from the inside, the words run from a large angle to a small one.
+- **People as a pattern.** Two hundred and sixty of the same man with a hand up, in six steep rows, is a strong sight. It needs about 90 units to a man and 20 to 25 prisms each, or it goes over the 11,000. The one who is different must have other colours and be larger.
+- **A path through set places** (a Catmull-Rom line through twenty angle, radius and height points) can go up steps, over the back on posts and down again. A thin line of one colour with something small on both sides of it is seen from everywhere.
+- **Bites and holes** are cut by leaving out every plate within a distance of a point, from the floor, its edge and the wall behind it alike. Leave the edge out a little further than the floor.
+- **A local frame for each thing that leans or repeats** (`at(x, y, z)` with its own across, out and up) keeps the tables on a blade, or the rooms of a tower, in the right place when the thing is tilted or moved.
+- **Something carried or lying down must be seen against the core or the floor, not in front of the way in.** Within 250 units of the way in it falls under the picture, and between 640 and 760 the start places take pieces out of it. At z 560 to 600, low, it is safe.
+- **A swirl, a tartan or a weave painted through the shell's colour** costs no prisms and is better than marks laid on top. For a swirl, add the angle from the front to the angle round it.
+- **White things vanish against the cave wall.** Snow, water, icing and washing need a second colour in every other piece, or the floor under them must be blue and the thing itself cyan.
+- **A thing that is a head** is worth having once in eight caves, with something in its mouth or on it. Tired eyes are a lid of five plates over a ring.
