@@ -621,6 +621,17 @@ SKIES.update({
     "Whichnumber": {**OUT, "_StandKind": 211.0, "_StandCount": 7, "_StandTall": 0.80, "_StandWarm": 0.4, "_StandLamps": 1.0, "_StandFull": 1.0},
     "Nearlycalm": {**OUT, "_StandKind": 212.0, "_StandCount": 7, "_StandTall": 0.76, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 1.0},
     "Mindyourheads": {**OUT, "_StandKind": 213.0, "_StandCount": 7, "_StandTall": 0.80, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Lessbrass": {**OUT, "_StandKind": 214.0, "_StandCount": 7, "_StandTall": 0.76, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Verylikeher": {**OUT, "_StandKind": 215.0, "_StandCount": 7, "_StandTall": 0.76, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Allfrill": {**OUT, "_StandKind": 216.0, "_StandCount": 7, "_StandTall": 0.76, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Goingupslowly": {**OUT, "_StandKind": 217.0, "_StandCount": 7, "_StandTall": 0.80, "_StandWarm": 0.4, "_StandLamps": 1.0, "_StandFull": 1.0, "_StandGround": 0.0,
+                 "_SeaStrength": 1.0, "_SeaHeight": -0.06, "_SeaScale": 3.0, "_SeaGlint": 0.6, "_SeaDirection": (-0.5, 0.0, 0.85)},
+    "Doyoumind": {**OUT, "_StandKind": 218.0, "_StandCount": 7, "_StandTall": 0.74, "_StandWarm": 0.4, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Knewhewouldcome": {**OUT, "_StandKind": 219.0, "_StandCount": 7, "_StandTall": 0.74, "_StandWarm": 0.5, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Nothingelseon": {**OUT, "_StandKind": 220.0, "_StandCount": 7, "_StandTall": 0.74, "_StandWarm": 0.7, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Neitherletgo": {**OUT, "_StandKind": 221.0, "_StandCount": 6, "_StandTall": 0.72, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Whosnext": {**OUT, "_StandKind": 222.0, "_StandCount": 7, "_StandTall": 0.76, "_StandWarm": 0.8, "_StandLamps": 1.0, "_StandFull": 1.0},
+    "Notafish": {**OUT, "_StandKind": 223.0, "_StandCount": 7, "_StandTall": 0.80, "_StandWarm": 0.6, "_StandLamps": 1.0, "_StandFull": 1.0},
 })
 
 
