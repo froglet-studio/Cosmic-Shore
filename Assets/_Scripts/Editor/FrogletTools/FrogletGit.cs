@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Text;
 using System.Threading;
+using UnityEditor;
 using UnityEngine;
 
 namespace CosmicShore.Editor.Froglet
@@ -92,6 +93,55 @@ namespace CosmicShore.Editor.Froglet
         static int _available = -1; // -1 unknown, 0 no, 1 yes
         static string _gitExe;
 
+        // ── Session cache ────────────────────────────────────────────────────────
+        // Which git to run, that it works, and where the working tree starts do not change while
+        // the editor is open, but the statics above are wiped by every domain reload. Until
+        // 2026-12-28 each reload therefore started three git processes on the main thread
+        // (`--version` twice, `rev-parse --show-toplevel` once) before any tool had asked for
+        // anything new. SessionState survives a reload and is cleared when the editor closes, so
+        // the answers are kept there. Only SUCCESS is kept: "no git" and "not a repository" are
+        // asked again after the next reload, as before, so installing git needs no editor restart.
+        // A kept path that no longer exists is dropped at the next reload: GitHub Desktop ships its
+        // git inside a versioned folder and removes the old one when it updates itself.
+
+        const string ExeKey = "FrogletGit.Exe";
+        const string AvailableKey = "FrogletGit.Available";
+        const string TopLevelKey = "FrogletGit.TopLevel";
+        const string ProjectPrefixKey = "FrogletGit.ProjectPrefix";
+
+        static int _mainThreadId;
+
+        // SessionState is main-thread only, and the Bug Ledger's worker threads run git too, so
+        // the cache is read here, once per reload on the main thread, and written only from it.
+        [InitializeOnLoadMethod]
+        static void RestoreSessionCache()
+        {
+            _mainThreadId = Thread.CurrentThread.ManagedThreadId;
+
+            var exe = SessionState.GetString(ExeKey, string.Empty);
+            if (exe.Length > 0 && exe != "git" && !File.Exists(exe))
+            {
+                // Resolve again on first use, as a fresh session would.
+                SessionState.EraseString(ExeKey);
+                SessionState.EraseBool(AvailableKey);
+            }
+            else
+            {
+                if (exe.Length > 0) _gitExe = exe;
+                if (SessionState.GetBool(AvailableKey, false)) _available = 1;
+            }
+
+            var top = SessionState.GetString(TopLevelKey, string.Empty);
+            if (top.Length > 0)
+            {
+                _topLevel = top;
+                _projectPrefix = SessionState.GetString(ProjectPrefixKey, string.Empty);
+            }
+        }
+
+        static bool OnMainThread =>
+            _mainThreadId != 0 && Thread.CurrentThread.ManagedThreadId == _mainThreadId;
+
         /// <summary>The folder that contains <c>Assets/</c>. Also the working directory git runs in.</summary>
         public static string RepoRoot
         {
@@ -148,6 +198,12 @@ namespace CosmicShore.Editor.Froglet
             if (project.Length > top.Length
                 && project.StartsWith(top + "/", StringComparison.OrdinalIgnoreCase))
                 _projectPrefix = project.Substring(top.Length + 1) + "/";
+
+            if (OnMainThread)
+            {
+                SessionState.SetString(TopLevelKey, _topLevel);
+                SessionState.SetString(ProjectPrefixKey, _projectPrefix);
+            }
         }
 
         /// <summary>Absolute path of a repo-relative path git gave us.</summary>
@@ -191,7 +247,7 @@ namespace CosmicShore.Editor.Froglet
         }
 
         /// <summary>Is a usable <c>git</c> on PATH or bundled with GitHub Desktop? Cached — this shells out
-        /// on first read.</summary>
+        /// on first read, and a yes is kept for the editor session (see the session cache above).</summary>
         public static bool IsAvailable
         {
             get
@@ -200,6 +256,7 @@ namespace CosmicShore.Editor.Froglet
                 {
                     try { _available = Run("--version").Ok ? 1 : 0; }
                     catch (Exception) { _available = 0; }
+                    if (_available == 1 && OnMainThread) SessionState.SetBool(AvailableKey, true);
                 }
                 return _available == 1;
             }
@@ -208,7 +265,7 @@ namespace CosmicShore.Editor.Froglet
         /// <summary>
         /// The git this runs: the one on PATH, else the copy GitHub Desktop ships inside itself (Desktop does not
         /// put its git on PATH, so a collaborator who only ever installed Desktop has no <c>git</c> command at
-        /// all), else a standard install location. Resolved once.
+        /// all), else a standard install location. Resolved once per editor session.
         /// </summary>
         public static string GitExecutable
         {
@@ -217,7 +274,12 @@ namespace CosmicShore.Editor.Froglet
                 if (_gitExe != null) return _gitExe;
                 _gitExe = "git";
                 foreach (var candidate in GitCandidates())
-                    if (Probe(candidate)) { _gitExe = candidate; break; }
+                {
+                    if (!Probe(candidate)) continue;
+                    _gitExe = candidate;
+                    if (OnMainThread) SessionState.SetString(ExeKey, candidate);
+                    break;
+                }
                 return _gitExe;
             }
         }

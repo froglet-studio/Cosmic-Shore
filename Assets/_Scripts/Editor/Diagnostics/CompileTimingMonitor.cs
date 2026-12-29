@@ -23,10 +23,19 @@ namespace CosmicShore.Editor
     ///
     /// <para><b>What is recorded.</b> One line per compile-and-reload cycle, appended to
     /// <c>Logs/CompileTiming/compile-timing.csv</c>: timestamp, compile seconds, reload seconds,
-    /// total, the number of assemblies Unity rebuilt, and their names. The assembly count is the
+    /// total, the number of assemblies Unity rebuilt, their names, and usable seconds. The assembly count is the
     /// half that the split moves — a one-line edit inside Assembly-CSharp rebuilds Assembly-CSharp
     /// no matter how the project is arranged, but an edit in an extracted leaf assembly should
     /// rebuild only that leaf and its dependents.</para>
+    ///
+    /// <para><b>Total is not the whole wait.</b> <c>total_seconds</c> ends at
+    /// <see cref="AssemblyReloadEvents.afterAssemblyReload"/>, but the editor is not usable yet at
+    /// that point: every <c>EditorApplication.delayCall</c> queued by an <c>[InitializeOnLoad]</c>
+    /// class and the first repaint of every open window still run after it, on the main thread
+    /// (found 2026-12-28: the wait a person feels was longer than the number this tool printed).
+    /// <c>usable_seconds</c> runs from the same start to the <see cref="SettleUpdates"/>-th editor
+    /// update after the reload, so that work is inside the measurement; usable minus total is what
+    /// the project's own post-reload callbacks cost.</para>
     ///
     /// <para><b>READER tool</b> per Docs/TOOLING.md: writes only machine-local files under
     /// <c>Logs/CompileTiming/</c> (gitignored), never assets — no change ledger, no ship panel.
@@ -44,8 +53,32 @@ namespace CosmicShore.Editor
 
         const string LogDirectory = "Logs/CompileTiming";
         const string LogFileName = "compile-timing.csv";
+        // usable_seconds is LAST so the columns older rows and readers know keep their positions.
         const string CsvHeader =
-            "utc,compile_seconds,reload_seconds,total_seconds,assemblies_rebuilt,assembly_names";
+            "utc,compile_seconds,reload_seconds,total_seconds,assemblies_rebuilt,assembly_names,usable_seconds";
+
+        /// <summary>Zero-based CSV column of <c>total_seconds</c>.</summary>
+        public const int TotalColumn = 3;
+
+        /// <summary>Zero-based CSV column of <c>usable_seconds</c>; empty when the cycle did not settle.</summary>
+        public const int UsableColumn = 6;
+
+        // Editor updates to wait after a reload before calling the editor usable. A delayCall queued
+        // during load runs on the first update and may queue another for the second, and each update
+        // is followed by a repaint of the open windows; the third update starts after all of that.
+        const int SettleUpdates = 3;
+
+        // The cycle whose row is waiting for the editor to settle. Plain statics: they are set after
+        // the reload and read a few updates later, with no reload in between unless another compile
+        // starts first, and OnBeforeAssemblyReload writes the row out in that case.
+        static bool _pending;
+        static DateTime _pendingReloadEndUtc;
+        static DateTime _pendingCompileStartUtc;
+        static double _pendingCompileSeconds;
+        static double _pendingReloadSeconds;
+        static double _pendingTotalSeconds;
+        static string[] _pendingAssemblies;
+        static int _updatesUntilUsable;
 
         /// <summary>
         /// Whether cycles are being recorded. Persisted per machine in <see cref="EditorPrefs"/>,
@@ -70,6 +103,13 @@ namespace CosmicShore.Editor
             CompilationPipeline.compilationFinished += OnCompilationFinished;
             AssemblyReloadEvents.beforeAssemblyReload += OnBeforeAssemblyReload;
             AssemblyReloadEvents.afterAssemblyReload += OnAfterAssemblyReload;
+            EditorApplication.quitting += OnQuitting;
+        }
+
+        // Closing the editor before the cycle settled must not lose the cycle.
+        static void OnQuitting()
+        {
+            if (_pending) FlushPending(null);
         }
 
         static void OnCompilationStarted(object _)
@@ -109,6 +149,10 @@ namespace CosmicShore.Editor
 
         static void OnBeforeAssemblyReload()
         {
+            // The next reload is here before the last cycle settled: write its row without a usable
+            // time, or the statics holding it are wiped and the cycle is lost.
+            if (_pending) FlushPending(null);
+
             if (!Enabled) return;
 
             SessionState.SetString(ReloadStartKey, NowStamp());
@@ -138,22 +182,58 @@ namespace CosmicShore.Editor
                 .ToArray();
 
             var now = DateTime.UtcNow;
-            var compileSeconds = (compileEnd.Value - compileStart.Value).TotalSeconds;
-            var reloadSeconds = (now - reloadStart.Value).TotalSeconds;
-            var totalSeconds = (now - compileStart.Value).TotalSeconds;
+
+            _pendingReloadEndUtc = now;
+            _pendingCompileStartUtc = compileStart.Value;
+            _pendingCompileSeconds = (compileEnd.Value - compileStart.Value).TotalSeconds;
+            _pendingReloadSeconds = (now - reloadStart.Value).TotalSeconds;
+            _pendingTotalSeconds = (now - compileStart.Value).TotalSeconds;
+            _pendingAssemblies = assemblies;
+            _updatesUntilUsable = SettleUpdates;
+            _pending = true;
 
             ClearCycle();
-            Append(now, compileSeconds, reloadSeconds, totalSeconds, assemblies);
+            EditorApplication.update += WaitUntilUsable;
+        }
+
+        static void WaitUntilUsable()
+        {
+            if (--_updatesUntilUsable > 0) return;
+
+            FlushPending((DateTime.UtcNow - _pendingCompileStartUtc).TotalSeconds);
+
+            // The row was written after the open window's first repaint since the reload, and the
+            // tab reads the CSV only when it draws: without this it shows one cycle too few until
+            // the mouse moves over it. The usable time is already taken, so this is not in it.
+            foreach (var window in Resources.FindObjectsOfTypeAll<DiagnosticsWindow>())
+                window.Repaint();
+        }
+
+        // usableSeconds is null when the editor never settled (a reload or a quit came first).
+        static void FlushPending(double? usableSeconds)
+        {
+            EditorApplication.update -= WaitUntilUsable;
+            _pending = false;
+
+            var assemblies = _pendingAssemblies ?? Array.Empty<string>();
+            Append(
+                _pendingReloadEndUtc, _pendingCompileSeconds, _pendingReloadSeconds, _pendingTotalSeconds,
+                assemblies, usableSeconds);
+
+            var usable = usableSeconds.HasValue
+                ? $"usable after {usableSeconds.Value.ToString("F2", CultureInfo.InvariantCulture)}s"
+                : "no usable time (the editor reloaded or closed before it settled)";
 
             Debug.Log(
-                $"[CompileTiming] compile {compileSeconds:F2}s + reload {reloadSeconds:F2}s = " +
-                $"{totalSeconds:F2}s, {assemblies.Length} assembl{(assemblies.Length == 1 ? "y" : "ies")} rebuilt " +
+                $"[CompileTiming] compile {_pendingCompileSeconds:F2}s + reload {_pendingReloadSeconds:F2}s = " +
+                $"{_pendingTotalSeconds:F2}s, {usable}, " +
+                $"{assemblies.Length} assembl{(assemblies.Length == 1 ? "y" : "ies")} rebuilt " +
                 $"({string.Join(", ", assemblies)})");
         }
 
         static void Append(
             DateTime utc, double compileSeconds, double reloadSeconds, double totalSeconds,
-            IReadOnlyList<string> assemblies)
+            IReadOnlyList<string> assemblies, double? usableSeconds)
         {
             try
             {
@@ -161,6 +241,8 @@ namespace CosmicShore.Editor
                 Directory.CreateDirectory(directory);
 
                 var path = Path.Combine(directory, LogFileName);
+                SetAsideOlderFormat(path);
+
                 var builder = new StringBuilder();
 
                 if (!File.Exists(path))
@@ -171,7 +253,10 @@ namespace CosmicShore.Editor
                     .Append(reloadSeconds.ToString("F3", CultureInfo.InvariantCulture)).Append(',')
                     .Append(totalSeconds.ToString("F3", CultureInfo.InvariantCulture)).Append(',')
                     .Append(assemblies.Count.ToString(CultureInfo.InvariantCulture)).Append(',')
-                    .Append(string.Join(" ", assemblies))
+                    .Append(string.Join(" ", assemblies)).Append(',')
+                    .Append(usableSeconds.HasValue
+                        ? usableSeconds.Value.ToString("F3", CultureInfo.InvariantCulture)
+                        : string.Empty)
                     .AppendLine();
 
                 File.AppendAllText(path, builder.ToString());
@@ -184,6 +269,28 @@ namespace CosmicShore.Editor
             {
                 Debug.LogWarning($"[CompileTiming] could not append to {LogPath}: {e.Message}");
             }
+        }
+
+        // A CSV written before a column was added has a shorter header than the rows that would now
+        // follow it. Keep those measurements beside the new file instead of mixing the two shapes.
+        // The name carries the time so setting a file aside never replaces one set aside earlier
+        // (Logs/ is shared by every branch of a checkout, and a branch without this column still
+        // writes the short header).
+        static void SetAsideOlderFormat(string path)
+        {
+            if (!File.Exists(path)) return;
+
+            string header;
+            using (var reader = new StreamReader(path))
+                header = reader.ReadLine();
+
+            if (header == CsvHeader) return;
+
+            var previous = Path.Combine(
+                Path.GetDirectoryName(path)!,
+                Path.GetFileNameWithoutExtension(path) + ".previous-" +
+                DateTime.UtcNow.ToString("yyyyMMdd'T'HHmmss'Z'", CultureInfo.InvariantCulture) + ".csv");
+            File.Move(path, previous);
         }
 
         static void ClearCycle()
