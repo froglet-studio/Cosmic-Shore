@@ -1,9 +1,9 @@
 {
     "scene": "Menu_Main",
-    "timestamp": "2026-12-29 21:47:02",
+    "timestamp": "2026-12-29 22:40:30",
     "label": "",
-    "secondsSinceSceneLoad": 80.56389617919922,
-    "floraObjectsInScene": 19,
+    "secondsSinceSceneLoad": 80.11311340332031,
+    "floraObjectsInScene": 21,
     "faunaObjectsInScene": 14,
     "cells": [
         {
@@ -18,9 +18,9 @@
             "postInitDeferred": false,
             "activeSpawner": "RandomLifeSpawner",
             "phase": "Calm",
-            "liveVolume": 1985002.375,
-            "liveEnvironmentVolume": 1944665.125,
-            "livePrismCount": 7199,
+            "liveVolume": 2097715.0,
+            "liveEnvironmentVolume": 2079418.75,
+            "livePrismCount": 8069,
             "floraPlantingEnabled": true,
             "faunaSpawningEnabled": true,
             "diagnosticHold": false,
@@ -37,17 +37,17 @@
             "floraPopulationScale": 1.0,
             "floraPrismScale": 1.0,
             "faunaPopulationScale": 1.0,
-            "floraLiveTotal": 19,
+            "floraLiveTotal": 21,
             "faunaLiveTotal": 14,
             "flora": [
                 {
                     "config": "Garland Arbor Flora Config Data",
                     "prefab": "ArborFlora",
-                    "live": 4,
+                    "live": 5,
                     "initialBatch": 3,
                     "seedFloor": 3,
                     "cap": 5,
-                    "atCap": false,
+                    "atCap": true,
                     "spawnProbability": 1.0
                 },
                 {
@@ -73,11 +73,11 @@
                 {
                     "config": "Garland Spire Flora Config Data",
                     "prefab": "SpireFlora",
-                    "live": 2,
+                    "live": 3,
                     "initialBatch": 2,
                     "seedFloor": 2,
                     "cap": 3,
-                    "atCap": false,
+                    "atCap": true,
                     "spawnProbability": 1.0
                 }
             ],
