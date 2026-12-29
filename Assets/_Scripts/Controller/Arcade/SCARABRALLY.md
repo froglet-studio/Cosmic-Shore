@@ -210,6 +210,9 @@ s at I2 and 162-172 s at I4, every race finished. This changes the mode's AI, ne
 - **The obstacles and the quicker Scarab (both 2026-12-29) have not been seen or flown in Unity**, and the AI times in the
   tables above were raced before either. The AI steers round danger prisms and flies through plain ones, so expect it to
   clip a few at I2 and I3. The hand test is in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+- **The obstacles must appear before the race can start**, and a laid prism waits on game time. A pause during the load
+  therefore stood the bar at 60% for three minutes (Bug Ledger E-9d9bb848ee, 2026-12-29). `PauseSystem.BeginMatchLoad`
+  now refuses pauses until the connecting screen is done, in every mode.
 - The obstacles add volume to the shared race cell, which reads volume for its phase. I4's field does the same already and
   nothing raises the threshold for either; if I2 or I3 starts in Frenzy, that is why.
 

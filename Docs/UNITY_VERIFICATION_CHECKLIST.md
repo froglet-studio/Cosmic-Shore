@@ -50325,3 +50325,17 @@ pass headless; the Unity compile and the look, feel and frame rate were not chec
 - [ ] Fly the Scarab, then the Squirrel, in the same mode: does the Scarab still feel slow to turn? Full speed from a stop takes about 1.8 s.
 - [ ] Scarab in Scarab Scramble, Tollway and Regatta: the quicker nose does not make it twitchy or change who wins.
 - [ ] Test Runner, EditMode: `ScarabRallyObstaclesTests`, `ScarabRallyCourseTests`, `ScarabRallyRuinsTests`.
+
+## 🔴 Pausing is off while a match loads (2026-12-29, `claude/upbeat-knuth-wyea8b`, NOT RUN IN EDITOR)
+
+beautifulb628's Scarab Rally stood at 60% on "Settling the arena" for three minutes (Bug Ledger E-9d9bb848ee): the game
+was paused while it loaded, and a laid prism waits on game time before it appears. The hang came back in Amoebius with one
+press of Escape as the race loaded, and is gone with the fix (14 presses, loaded in 3.7 s). `PauseSystem.BeginMatchLoad`
+now refuses a pause from the launch until the connecting screen is done, in every mode. Not run in Unity.
+
+- [ ] Launch Scarab Rally at I1 and press Escape several times while it loads: it loads past 60% and the race starts.
+- [ ] The same from a menu screen other than Home, and with LT / RT pressed on a pad while the splash is up.
+- [ ] Once the race is running, Escape and the pad's Select still open the pause menu and stop the race; Resume starts it.
+- [ ] Pause, then Main Menu, then launch another mode: it loads and is not frozen. The menu still pauses off Home.
+- [ ] A two-player match loads on both machines, and a guest can open the pause menu once the race runs.
+- [ ] Test Runner, EditMode: `PauseDuringLoadTests`.
