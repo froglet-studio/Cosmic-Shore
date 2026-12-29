@@ -5,7 +5,7 @@ using UnityEngine;
 namespace CosmicShore.Gameplay
 {
     /// <summary>
-    /// Friction's time limit scales per intensity level (120/150/180/210s). The table is the
+    /// Friction's time limit scales per intensity level (120/150/180/300s; I4 is five minutes, 2026-12-29). The table is the
     /// mode's AUTO-CALC - the answer when FrogletTools > Game Modes > End Game Conditions
     /// leaves Friction's run seconds at 0 - and a number authored there wins outright, for
     /// every intensity, the same way Drumfire's clock is authored. Resolved through
@@ -22,7 +22,7 @@ namespace CosmicShore.Gameplay
         [Tooltip("Run length in seconds per intensity (index 0 = intensity 1). Read only while " +
                  "the End Game Conditions tool has Friction's run seconds at 0 (auto).")]
         [SerializeField]
-        float[] timeLimitByIntensity = { 120f, 150f, 180f, 210f };
+        float[] timeLimitByIntensity = { 120f, 150f, 180f, 300f };
 
         public override void StartMonitor()
         {

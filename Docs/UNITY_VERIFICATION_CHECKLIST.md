@@ -31899,3 +31899,10 @@ scene line removed). Pure table read covered by `FrictionLivesTests`. Verified s
 - [ ] I1 and I2: the run starts on `Lives 3`. I3: `Lives 2`. I4: `Lives 1`.
 - [ ] Each Rhino catch drops the row by one; the catch that reaches 0 eliminates you and the run ends.
 - [ ] As a client in a 2-player session, the client's row also starts on the intensity's lives (it replicates).
+
+## Friction: I4 runs five minutes (2026-12-29, prototype-level)
+
+`FrictionTimeBasedTurnMonitor.timeLimitByIntensity` is now 120 / 150 / 180 / **300** s (I4 was 210 s), in the script
+default and in `MinigameFriction.unity`. Not compiled: the change is one number in a float array literal, and the
+headless check times out on this machine. End Game Conditions has no Friction run seconds set, so the table applies.
+- [ ] Friction I4: the clock starts at `5:00`. I1-I3 still start at 2:00, 2:30 and 3:00.
