@@ -15,8 +15,8 @@ namespace CosmicShore.Gameplay
     /// (<see cref="ICellFaunaCorridorSource"/>, steering and diet, never a wall); at I3 and I4 creatures may cross.</para>
     ///
     /// <para><b>Set pieces.</b> It lays the prism shapes <see cref="SkimRaceSetPieces"/> computes (arches, canopies,
-    /// rib tunnels, vines, slaloms, crystal clusters, jellyfish, fish schools, coral fans, shells) in Jade, Ruby and
-    /// Gold. They are ordinary prism mass. What they add to the cell is told to its phase ladder
+    /// rib tunnels, vines, slaloms, fences, jaws, stepping stones, crystal clusters, jellyfish, fish schools, coral
+    /// fans, shells) in Jade, Ruby and Gold. They are ordinary prism mass. What they add to the cell is told to its phase ladder
     /// (<see cref="ICellPhaseBaseline"/>), so the cell opens as calm as it did without them.</para>
     ///
     /// <para>The ribbon is read from <see cref="track"/>, the baked copy of the scene's waypoint track
@@ -42,12 +42,18 @@ namespace CosmicShore.Gameplay
                  "2026-12-26. How many are laid follows Density above; where each stands does not.")]
         [SerializeField] bool laySetPieces = true;
 
+        [Tooltip("Where the rings stand, per intensity: the scene CrystalManager's anchors, copied here by " +
+                 "author_skimrace_cell_life_assets.py so the set pieces know which ring comes next. An intensity with " +
+                 "no positions uses the track's crystal markers instead.")]
+        [SerializeField] List<CrystalPositionSet> ringAnchors = new();
+
         /// <summary>Bump when the sowing or set piece math changes, so a cached build is not served.</summary>
-        const int LayoutVersion = 3;
+        const int LayoutVersion = 4;
 
         readonly List<Vector3> _ribbon = new();
         readonly List<Vector3> _normals = new();
         readonly List<bool> _markers = new();
+        readonly List<bool> _rings = new();
         readonly List<SkimRaceSetPiecePart> _setPieces = new();
         readonly List<RaceGate> _ruinGates = new();
         readonly List<SpearlineRuinPart> _ruinParts = new(), _ruinsStanding = new();
@@ -108,7 +114,7 @@ namespace CosmicShore.Gameplay
                 if (_ruinLaid[i]) _ruinsStanding.Add(_ruinParts[i]);
 
             _setPieces.Clear();
-            SkimRaceSetPieces.Lay(_ribbon, _normals, _markers, Vector3.zero, Intensity, _noiseSeed, sites, _ruinsStanding,
+            SkimRaceSetPieces.Lay(_ribbon, _normals, RingBlocks(), Vector3.zero, Intensity, _noiseSeed, sites, _ruinsStanding,
                                   _setPieces, density);
             foreach (var part in _setPieces)
             {
@@ -131,6 +137,22 @@ namespace CosmicShore.Gameplay
             if (pathLocal == null || radius <= 0f || !ReadRibbon()) return false;
             SkimRaceLifeformSites.CorridorPath(_ribbon, pathLocal);
             return pathLocal.Count > 2;
+        }
+
+        /// <summary>The ring anchors of <paramref name="intensity"/> (1-4); empty when the set pieces go by the track's
+        /// crystal markers.</summary>
+        public IReadOnlyList<Vector3> RingAnchorsAt(int intensity) =>
+            intensity >= 1 && intensity <= ringAnchors.Count && ringAnchors[intensity - 1].positions is { } anchors
+                ? anchors
+                : System.Array.Empty<Vector3>();
+
+        /// <summary>Which ribbon blocks the rings stand at. Call after <see cref="ReadRibbon"/>.</summary>
+        List<bool> RingBlocks()
+        {
+            var anchors = RingAnchorsAt(Intensity);
+            if (anchors.Count == 0) return _markers;
+            SkimRaceSetPieces.RingBlocks(_ribbon, anchors, _rings);
+            return _rings;
         }
 
         bool ReadRibbon()

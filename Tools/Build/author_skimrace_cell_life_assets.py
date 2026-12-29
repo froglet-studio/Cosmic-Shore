@@ -30,6 +30,8 @@ flies in, the way Thresher Time's four cells were made (author_thresher_time_ass
   * I1 is half as crowded (Bidipta, 2026-12-29: "Intensity 1 in any time game is for introducing the player to the vessel
     rather than facing chalenges to win"): 5 plants, not 10, and its own copies of the two grazers at half the counts and
     live caps, all kept 250 u off the track (SkimRaceLifeformSites). Its set pieces are halved in SkimRaceSetPieces.
+  * From I2 the set pieces are choices (section 5e), so the prepared ground also carries a copy of the scene's ring
+    anchors: which face the next ring stands on decides which face a live roof hangs over.
   * The scene's Cell becomes IntensityWise over the four configs. Nothing else in the scene changes.
 
 The ecology law holds by construction: plants roll Jade, Ruby or Gold, creatures take the cell's controlling domain,
@@ -41,6 +43,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import arcade_mode_lib as lib  # noqa: E402
+import skimrace_track_fingerprint as track_facts  # noqa: E402
 
 ROOT = lib.ROOT
 guid = lib.guid
@@ -62,6 +65,8 @@ SCRIPTS = {
     # The set pieces the prepared ground also lays (SKIMRACE.md section 5d, 2026-12-27).
     "SkimRaceSetPieces": "Assets/_Scripts/Controller/Arcade/SkimRaceSetPieces.cs",
     "SkimRaceSetPieceShapes": "Assets/_Scripts/Controller/Arcade/SkimRaceSetPieceShapes.cs",
+    # The pieces that ask the pilot a question (section 5e, 2026-12-29).
+    "SkimRaceSetPieceChoices": "Assets/_Scripts/Controller/Arcade/SkimRaceSetPieceChoices.cs",
     "SkimRaceSetPiecesTests": "Assets/_Scripts/Tests/Editor/SkimRaceSetPiecesTests.cs",
 }
 G_SCRIPT = {k: guid(f"script/{k}") for k in SCRIPTS}
@@ -174,6 +179,20 @@ for key, rel in SCRIPTS.items():
 
 # ── The prepared ground: one prefab, its intensity set by each cell config ───
 go, tr, mb = SITES_IDS
+
+
+def ring_anchors():
+    """The scene's ring anchors per intensity, so the set pieces know which ring comes next. I1 is left empty: its set
+    pieces keep the crystal markers they were laid by (nothing there asks where the next ring is)."""
+    facts = track_facts.read_scene(os.path.join(ROOT, SCENE))
+    out = "  ringAnchors:\n  - positions: []\n"
+    for intensity in (2, 3, 4):
+        points = track_facts.resolved(facts, intensity)[3]
+        assert points, f"the scene has no ring anchors for intensity {intensity}"
+        out += "  - positions:\n" + "".join(f"    - {{x: {x}, y: {y}, z: {z}}}\n" for x, y, z in points)
+    return out
+
+
 SITES_PREFAB_TEXT = f"""%YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
 --- !u!1 &{go}
@@ -235,7 +254,7 @@ MonoBehaviour:
   track: {{fileID: {TRACK_COMPONENT}, guid: {EXISTING['Track']}, type: 3}}
   faunaCorridorStandoff: 50
   laySetPieces: 1
-"""
+{ring_anchors()}"""
 emit(SITES_PREFAB, SITES_PREFAB_TEXT)
 emit(SITES_PREFAB + ".meta", lib.prefab_meta_text(G_SITES_PREFAB))
 if f"&{PRISM_COMPONENT}\nMonoBehaviour:" not in read("Assets/_Prefabs/Trails/SpawnablePrism.prefab"):

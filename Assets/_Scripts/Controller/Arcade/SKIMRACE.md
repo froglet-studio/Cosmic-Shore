@@ -400,13 +400,14 @@ Yash, 2026-12-27: the environments are "still too empty and the flora doesn't lo
 colors using our jade, gold and ruby crystals, and in intensity 2, 3, 4 things need to be more closer to the track",
 with "more objects made out of prisms, whether it be fauna, flora or random object shapes", so "we can use either the
 track or the objects to skim faster". The tracks, crystal anchors, rings, garden ruins and the cell's life (§5c) are
-kept. What is added is laid mass, by `SpawnableSkimRaceLifeformSites` from `SkimRaceSetPieces` (pure, two files):
+kept. What is added is laid mass, by `SpawnableSkimRaceLifeformSites` from `SkimRaceSetPieces` (pure, three files):
 
-- **On the track** (at I1 only a few wide arches since 2026-12-29; from I2 one shape per free stretch between two rings, never the same twice running):
+- **On the track** (at I1 only a few wide arches; from I2 one shape per free stretch between two rings, seldom the same
+  twice running; since 2026-12-29 which shapes a rung draws, and on which side they stand, is section 5e):
   an **arch** (a ring of beams the track runs through, with a crown), a **canopy** (slats a skimmer's reach above one
   face of the ribbon, with eaves and a ridge: skim the track and the roof at once), a **rib tunnel** (a skull ring,
-  ribs that narrow along the track, a spine and a tail), **vines** (three strands wound round the ribbon, from I2) and
-  a **slalom** (spires alternating either side, from I3; every third one is live at I4).
+  ribs that narrow along the track, a spine and a tail), **vines** (three strands wound round the ribbon, I4), a
+  **slalom** (spires alternating either side, I4, all live), a **fence** (I2, I3) and **jaws** (I4).
 - **Beside the track**: **crystal clusters**, **jellyfish** (a bell with tentacles trailing toward the track), **fish
   schools**, **coral fans** and **shells**, standing as near as the rung's lane allows. They are prism sculptures of
   creatures, not creatures: nothing here is alive, hunts or feeds.
@@ -418,27 +419,65 @@ kept. What is added is laid mass, by `SpawnableSkimRaceLifeformSites` from `Skim
 
   | | I1 | I2 | I3 | I4 |
   |---|---|---|---|---|
-  | Set piece prisms | 756 | 2,447 | 3,408 | 2,916 (plus 516 ruin prisms) |
-  | Sculptures stand off the track by at least | 110 u | 26 u | 16 u | 12 u |
-  | Arch radius | 90 u | 46 u | 34 u | 26 u |
-  | Nearest prism | 86.7 u | 12.2 u | 10.8 u | 9.3 u |
-  | Live (danger) prisms | 0 | 23 | 51 | 52 |
+  | Set piece prisms | 756 | 1,586 | 3,048 | 3,086 (plus 516 ruin prisms) |
+  | Sculptures stand off the track by at least | 110 u | 50 u | 34 u | 12 u |
+  | Arch radius | 90 u | 60 u | 44 u | none laid |
+  | Nearest prism | 86.7 u | 10.7 u | 10.2 u | 8.2 u |
+  | Live (danger) prisms | 0 | 39 | 115 | 282 |
+  | Before 2026-12-29: prisms / live | 1,706 / 0 | 2,447 / 22 | 3,408 / 50 | 2,916 / 52 |
 
   The skimmer reaches 7.5 u and a hull rides about 6 u over the plate, so the roof and the spires are skimmed from the
   track; a sculpture is skimmed by leaving it. Live prisms slow every colour and pay ten times once Live Wire is on.
 - **Rules every prism keeps**: its piece's lane off the whole ribbon (the other pass of a dumbbell or knot too);
-  nothing within 42 u of the ribbon for four blocks either side of a crystal marker, so every ring's water is open;
+  nothing within 42 u of the ribbon for four blocks either side of a ring, so every ring's water is open (since
+  2026-12-29 measured from the ring anchors; the crystal markers it used before miss them at I2 and I3);
   off the planting sites, the garden ruins and (I4) the nucleus; every size inside the shared prism's 0.5..100 window.
-- **The cell's phases**: the set pieces are 290,000 to 530,000 units of volume, against a Frenzy threshold of 32,000.
+- **The cell's phases**: the set pieces are 270,000 to 450,000 units of volume, against a Frenzy threshold of 32,000.
   The environment tells the cell what it laid (`ICellPhaseBaseline`, as Regatta's course genomes do), so the ladder
   is raised by that much and the cell opens as calm as before. Without it the plants would stop growing at the start.
 - **Tests**: `SkimRaceSetPiecesTests` (the shipped ribbons: budget, lane, ring water, sizes, colour share, the ladder,
   determinism, the prefab). Written, not run in the editor. The numbers above are from a headless run of the same
-  two files against the baked ribbons.
+  files against the baked ribbons.
 
-**Not yet checked in the editor:** how it looks and flies, the frame rate (I3 adds 3,408 prisms; the low-end budget
+**Not yet checked in the editor:** how it looks and flies, the frame rate (I3 adds 3,048 prisms, I4 3,602 with its ruins; the low-end budget
 is in `Docs/Reports/SKIM_RACE_LOW_END_2026-12-27.md`), and the AI: `SkimRacePilot` treats every nearby prism as an
 obstacle, so it will fly round the arches and under the roofs more slowly than a person. It was not retrained.
+
+### 5e. I2 to I4 ask the pilot a question (2026-12-29, not run in Unity)
+
+Bidipta, 2026-12-29: "4 is the real challenge boss, so it's difficulty should sweat people with adrenaline. But 2 and 3
+can be more of strategical and smart plays. Environmental objects should be placed in such a way that it needs brain and
+thinking to take the best advantage to win the race." The tracks, rings, crystals, ruins and the vessel are unchanged,
+and so is I1.
+
+**One language on every rung: live prisms mark the line that pays.** Every Squirrel starts I2 to I4 with Live Wire: a live
+prism skimmed pays ten times a plain one (+1.5 boost), and one touched stops the hull and costs petals. Where the live
+prisms stand is therefore the question, and it changes from rung to rung (`SkimRaceSetPieceChoices.cs`):
+
+| | I2: read the track | I3: think two moves ahead | I4: the boss |
+|---|---|---|---|
+| Live roof | over the face the NEXT RING stands on; the other face is open | over the face the next ring is NOT on, so the pilot must cross back in time (9 blocks or more, about 108 u) | over both faces |
+| Fence of live and plain posts | along the inside of the bend | starts on the outside, changes to the inside halfway | none; a slalom with every spire live |
+| Stepping stones straight across a bend | 4 cuts, every 4th stone live | 8 cuts, every 3rd live | 9 cuts, every 2nd live |
+| Jaws (ribs with live teeth, left then right) | none | none | 16 a lap |
+| End of the lap | as the rest | as the rest | the last quarter is slaloms and jaws alone, one on every stretch |
+| Arches, tunnels | a few wide arches | a few arches and tunnels, for breath | one vine |
+
+- **The stones are a trade.** The straight line is shorter, but boost decays between stones. By a small model of
+  the skim rules (not a flight), a pilot who arrives fast and takes the live stones gains a little or breaks even; one who
+  arrives slow at I2 loses time, and so does one on any rung who flies wide of the live stones, unless already near full
+  boost. So it is a choice, not a free road.
+- **Hard, not unfair.** Through every piece on every rung one straight line inside the skim band touches nothing. Its
+  gap to the nearest prism, past the wing tip, is never less than 7 u at I2 and I3 and 2.3 u at I4 (under the double
+  roof).
+- **The ring anchors are copied to the prefab** (`SpawnableSkimRaceLifeformSites.ringAnchors`) by
+  `Tools/Build/author_skimrace_cell_life_assets.py`, because which face a ring stands on is read from its place on the lap
+  (`SkimRaceHoops.FaceAt`). Move an anchor in the scene and run it again; its `--check` fails until then.
+- **To tune**: everything is a field of the rung in `SkimRaceSetPieces.ForIntensity` (`Roof`, `LiveSlatEvery`,
+  `FenceSwaps`, `ToothReach`, `CutoffSaving`, `LiveStoneEvery`, `Finale`). Bump `LayoutVersion` after a change.
+
+**Not yet checked:** any flight, by a person or the AI. The AI pilot reads every prism as an obstacle and does not know a
+live one pays, so it neither takes the cuts nor plays for the roofs, and I4 may stop it more often than before.
 
 ### 6. Ready State & Countdown
 
