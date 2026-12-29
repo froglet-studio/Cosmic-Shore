@@ -4,6 +4,10 @@
 > bolt fires and this game has nothing to score. Its card is off `ArcadeGames`, `OrganicRematchGames` and
 > `MaelstromData` until the Stoat's Mass-Space game is settled. The scene, controller, scoring rule, toasts and
 > generator are kept (`author_fulmen_assets.py`, `PARKED = True`). The text below describes the game as it was.
+>
+> **2026-12-27 (Yash): Brood Rush for now.** Until a Mass-Space game of its own is decided, the Stoat's Mass and Space
+> are tested in Brood Rush, which already seats it. Fulmen stays parked; a rework is a new design and is shown in an
+> artifact first.
 
 The Stoat's **SPACE** game: a burn race through Rampage's cactus forest. Every omni crystal you take throws a **Fulmen**
 bolt from the heart of the cell: its branching streams set the forest burning, and every omni crystal a branch reaches

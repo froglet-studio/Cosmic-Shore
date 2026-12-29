@@ -22,10 +22,11 @@ leaves exactly what to test and the result to expect. Unity keeps shipping on NG
 
 **Rules (the owner's decisions; the words are START_HERE's):**
 - **A party is 4. Never 6, anywhere** (B25: the session's own seat count is the authority).
-- **Push only to `Ys-bleeding-edge`.** No pull request unless the owner asks. Fetch before pushing; merge (never
+- **Push only to `Ys-work`.** No pull request unless the owner asks. Fetch before pushing; merge (never
   rebase or force-push) someone else's commits. *Dated note: that is START_HERE of 2026-10-09; since 2026-10-26 only
-  Yash's sessions build on `Ys-bleeding-edge` and everyone else lands on `bleeding-edge` through PRs (`/ship`; B36's
-  boot fix was PR #1713, 2026-11-02; B38-again `93765d6aa8` is on `bleeding-edge`). Say which branch you are on.*
+  Yash's sessions build on `Ys-work` and everyone else lands on `bleeding-edge` through PRs (`/ship`; B36's
+  boot fix was PR #1713, 2026-11-02; B38-again `93765d6aa8` is on `bleeding-edge`). Say which branch you are on.
+  Until 2026-12-26 Yash's branch was `Ys-bleeding-edge`.*
 - **Do not change Unity versions or packages.** A new dependency in Amoebius (for example Steamworks.NET) is flagged to
   the owner first.
 - **Never accept consent or a privacy prompt on the owner's or a player's behalf** (harnesses press "No thanks").

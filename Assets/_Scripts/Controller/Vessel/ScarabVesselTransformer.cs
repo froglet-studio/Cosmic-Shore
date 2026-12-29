@@ -61,9 +61,9 @@ namespace CosmicShore.Gameplay
 
         [Tooltip("The throttle ceiling at element level 0. The EFFECTIVE ceiling is this × " +
                  "ThrottleScalerMultiplier.EvaluateLive — author that ElementalFloat on the " +
-                 "prefab as the TIME element, 1 → 1.5 (SCARAB.md §7: Time = top speed of the " +
+                 "prefab as the TIME element, 0.95 → 1 since the Regatta retune of 2026-11-18, was 1 → 1.5 (SCARAB.md §7: Time = top speed of the " +
                  "throttle ramp; the map's generic Time multiplier stays pinned to 1), so the " +
-                 "shipped band is 216 → 324. NOTE this initializer IS the authored value: the " +
+                 "shipped band is 205 → 216. NOTE this initializer IS the authored value: the " +
                  "Scarab prefab's transformer block was last written by Unity before these " +
                  "fields existed, so it carries no override for any of them (SCARAB.md §13). " +
                  "At accelerationPerSecond 90 the ramp to 216 is 2.4s, and coastDragPerSecond " +
@@ -173,7 +173,7 @@ namespace CosmicShore.Gameplay
 
         /// <summary>The Time-scaled throttle ceiling. ThrottleScalerMultiplier is the base
         /// class's existing ElementalFloat (dormant fleet-wide until now) — authored on the
-        /// Scarab prefab as element Time, 1 → 1.5.</summary>
+        /// Scarab prefab as element Time, 0.95 → 1 (205 → 216 u/s; 1 → 1.5 until 2026-11-18).</summary>
         float ThrottleCeiling()
             => baseTopSpeed * ThrottleScalerMultiplier.EvaluateLive(VesselStatus);
 

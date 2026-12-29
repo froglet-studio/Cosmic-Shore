@@ -29,6 +29,8 @@ namespace CosmicShore.Editor
         static double _thumbnailAt;
         static bool _thumbnailTaken;
         static readonly List<(string from, string to, double since)> Renames = new();
+        static readonly List<(string path, double since)> Discards = new();
+        static readonly LiveVideoFrameFloor FrameFloor = new();
 
         static ReplayLiveRecorder()
         {
@@ -77,13 +79,38 @@ namespace CosmicShore.Editor
             }
             _thumbnailAt = EditorApplication.timeSinceStartup + ThumbnailAfterSeconds;
             _thumbnailTaken = false;
+            FrameFloor.Begin(EditorApplication.timeSinceStartup);
+            FrameStallWatch.VideoCaptureRunning = true;
         }
 
         static void StopCapture()
         {
             if (_recorder == null) return;
             ReplayMp4Capture.Stop(ref _recorder);
+            FrameStallWatch.VideoCaptureRunning = false;
             _finishedVideo = _video;
+        }
+
+        /// <summary>
+        /// The game cannot afford the film (<see cref="LiveVideoFrameFloor"/>): stop it and throw the part away, so
+        /// the replay has no video and is rendered after Play like any replay that was not filmed.
+        /// </summary>
+        static void StandDown(double fps, float floor)
+        {
+            string partial = _video;
+            ReplayMp4Capture.Stop(ref _recorder);
+            FrameStallWatch.VideoCaptureRunning = false;
+            _video = null;
+            _finishedVideo = null;
+            if (!string.IsNullOrEmpty(partial))
+            {
+                double now = EditorApplication.timeSinceStartup;
+                Discards.Add((partial, now));
+                Discards.Add((Path.ChangeExtension(partial, ".jpg"), now));
+            }
+            ReplayUploadPump.Report(
+                $"live video stopped: the match ran at {fps:0} fps while filmed, under the {floor:0} fps floor " +
+                "(Replay Uploader > Stop live video under). It is rendered after Play instead.", error: true);
         }
 
         static void OnReplaySaved(string recordingPath)
@@ -104,7 +131,18 @@ namespace CosmicShore.Editor
                 {
                     // The recorder stopped by itself (it logs why): this match gets no live video.
                     ReplayMp4Capture.Stop(ref _recorder);
+                    FrameStallWatch.VideoCaptureRunning = false;
                     _video = null;
+                }
+                else if (EditorApplication.isPaused)
+                {
+                    // A paused editor draws no frames; that is not a slow match.
+                    FrameFloor.Begin(EditorApplication.timeSinceStartup);
+                }
+                else if (FrameFloor.Observe(EditorApplication.timeSinceStartup, Time.frameCount,
+                             ReplayUploaderSettings.instance.LiveVideoMinFps))
+                {
+                    StandDown(FrameFloor.LastFps, ReplayUploaderSettings.instance.LiveVideoMinFps);
                 }
                 else
                 {
@@ -115,6 +153,20 @@ namespace CosmicShore.Editor
                         ReplayMp4Capture.TakeThumbnail(Path.ChangeExtension(_video, ".jpg"));
                     }
                 }
+            }
+
+            // A stood-down film's part: the encoder lets go of the file a moment after it stops.
+            for (int i = Discards.Count - 1; i >= 0; i--)
+            {
+                var (path, since) = Discards[i];
+                bool expired = EditorApplication.timeSinceStartup - since > RenameGiveUpSeconds;
+                try
+                {
+                    if (File.Exists(path)) File.Delete(path);
+                    if (!File.Exists(path) && (expired || EditorApplication.timeSinceStartup - since > 5.0)) Discards.RemoveAt(i);
+                }
+                catch (IOException) { if (expired) Discards.RemoveAt(i); }
+                catch (System.UnauthorizedAccessException) { if (expired) Discards.RemoveAt(i); }
             }
 
             // The encoder finishes the file a moment after it stops: move it once it can be moved.

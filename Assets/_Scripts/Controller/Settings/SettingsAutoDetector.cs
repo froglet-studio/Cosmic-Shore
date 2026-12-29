@@ -282,6 +282,26 @@ namespace CosmicShore.Core
             long scale = d.RenderScalePercent;
             long effectivePixels = nativePixels > 0 ? nativePixels * scale * scale / 10_000L : 0L;
             d.AntiAliasing = integratedGpu ? AntiAliasingSetting.FXAA : RecommendAntiAliasing(d.QualityPreset, effectivePixels);
+            d.FitRenderScaleToScreen = integratedGpu;
+        }
+
+        /// <summary>
+        /// Fits <paramref name="d"/>'s render scale to a screen of <paramref name="screenPixels"/> on a GPU built into the
+        /// CPU, when <see cref="GraphicsSettingsData.FitRenderScaleToScreen"/> is on; true when it changed something. The
+        /// first-run fit saw the display once, and in the editor that was a small Game view: Bidipta's laptop kept 100%
+        /// and drew full 1080p from then on (Docs/Reports/SKIM_RACE_LOW_END_2026-12-27.md).
+        /// </summary>
+        public static bool RefitRenderScale(GraphicsSettingsData d, long screenPixels, int presetCeilingPercent = 100)
+        {
+            if (d == null || !d.FitRenderScaleToScreen || screenPixels <= 0) return false;
+
+            long budget = System.Math.Min(PixelBudgetFor(d.EffectivePreset), PixelBudgetIntegratedGpu);
+            int scale = Mathf.Min(RecommendRenderScalePercent(budget, screenPixels, MinRenderScalePercent), presetCeilingPercent);
+            if (scale == d.RenderScalePercent) return false;
+
+            d.RenderScalePercent = scale;
+            d.Upscaling = scale < 100 ? UpscalingSetting.Linear : UpscalingSetting.Auto;
+            return true;
         }
 
         /// <summary>CPU knobs scale with core count - the real lever on this engine.</summary>

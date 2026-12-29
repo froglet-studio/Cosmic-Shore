@@ -145,6 +145,12 @@ namespace CosmicShore.Tests
             FrameStallWatch.EndAsyncClone();
             FrameStallWatch.EndAsyncClone();
             StringAssert.Contains("async prism clones waiting 0", FrameStallWatch.DescribeContext());
+
+            // B45, 2026-12-22: the context also says whether the editor was filming the match (Unity Recorder).
+            StringAssert.Contains("match video filming no", FrameStallWatch.DescribeContext());
+            FrameStallWatch.VideoCaptureRunning = true;
+            try { StringAssert.Contains("match video filming yes", FrameStallWatch.DescribeContext()); }
+            finally { FrameStallWatch.VideoCaptureRunning = false; }
         }
 
         [Test]

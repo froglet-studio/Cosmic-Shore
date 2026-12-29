@@ -56,7 +56,7 @@ Press to seated: will 5.8 s (with a clear), Kyoki 3.7 s, Caleb 4.4 s and 4.9 s, 
 | # | What | Evidence | State |
 |---|---|---|---|
 | B58 | After a host drop, a Join on a bounced member is refused "party is full" | Not exercised: in both drops the only observers were bounced members themselves, whose lists refresh after their own re-host (rows turned 1/4 at 519.5-523.6 s, 4 s after each re-host); nobody pressed Join in the gap | 🟡 fixed 7 Dec; the leaver's half (a host or guest who presses Leave kept advertising the party for up to 17.5 s) fixed 19 Dec; hand tests owed |
-| B45 / B36 | Relay drops after a long freeze | Not seen; Kyoki's longest freeze 6.2 s | 🔴 / 🟠 as before |
+| B45 / B36 | Relay drops after a long freeze | Seen again 22 Dec: Soncub's editor froze 82.5 s and 142.2 s in Tollway, both in the GPU read-back (`UpdateAsyncReadbackManager`) while the editor filmed the match; both dropped Relay. Scene loads on current logs are 3-7 s | 🔴 a filmed match under 20 fps now stops its film (28 Dec), not played; cause not proven on a GPU |
 | B52 | Editor host + built guest: in-scene NetworkObject sync failure | Root-caused 20 Dec: cloned scenes carried their donor's network ids for `Game` and `Cell` (154 of 183 stale on 27 Nov); corrected 1 Dec, now a ship gate | 🟡 fixed, not retested (all tests since were editors only) |
 | B60-B64 | Relay "not connected" flood, Play stopped during a create, Lobby SDK event errors, an invite during a session swap, a crystal RPC during a restart | None of these situations came up | 🟡 fixed 8 Dec, not played |
 

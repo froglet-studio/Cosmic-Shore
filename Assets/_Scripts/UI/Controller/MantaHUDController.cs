@@ -42,6 +42,15 @@ namespace CosmicShore.UI
 
             Unbind();
             if (vesselStatus.IsInitializedAsAI || !vesselStatus.IsLocalUser) return;
+
+            // Either trigger turns the Manta and both together Soar, but the map's Time entry can name only one input
+            // (OnlyLeftStickAction), so the card's chip read LT alone. Name the pair: the two-trigger glyph on a pad,
+            // L+R SHIFT on a keyboard. Not on touch, where the chip is hidden and the card's tap presses this input.
+            if (view && !KitInputDevice.IsTouchPrimary)
+                view.SetAbilityControlGlyph(Element.Time,
+                    InputDeviceIconSetSwitcher.HintBinding.PadBothTriggers,
+                    InputDeviceIconSetSwitcher.HintBinding.KeyBothShifts);
+
             Rebind();
         }
 

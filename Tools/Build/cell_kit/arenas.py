@@ -8,6 +8,10 @@ any kit world (WorldLibrarySO.cs, Docs/WORLDS_IN_MODES.md).
 
 `cell.py write` runs this for the cells it wrote, and `cell.py --check` checks it, so a new cell needs nothing here.
 
+A world is named by KEY (ConfigKey: its cell config's guid), with the config's file name and its CellName beside it, not
+by reference: the menu's Cell loads this library as it starts, and 550 references loaded 550 worlds with it
+(Docs/ON_DEMAND_ASSETS.md). Tools/Build/on_demand.py writes the handle each key is loaded through; write() runs it.
+
 What it works out for each world is WHERE PILOTS START. A mode stands them on a ring round the core (CellSpawnFormation),
 and in a kit world that ring can pass through the scenery. For 1 to 9 pilots this turns the ring and moves it in or out,
 as little as it can, until every pilot has CLEAR units of room round them and all along the first RUN units ahead.
@@ -195,13 +199,18 @@ def asset(rows, old):
     out = cell.arboretum.HEADER % (cell.L.guid_of(os.path.join(cell.REPO, LIBRARY_CS)), "WorldLibrary")
     out += "  worlds:\n"
     for m, layout, ring in rows:
-        out += (f"  - Config: {{fileID: 11400000, guid: {cell.guid(m.KEY, f'{m.NAME} Cell Config')}, type: 2}}\n"
-                f"    Prisms: {len(layout['pos'])}\n    Volume: {volume(layout)}\n    Starts:\n")
+        out += world_head(cell.guid(m.KEY, f"{m.NAME} Cell Config"), m.NAME)
+        out += f"    Prisms: {len(layout['pos'])}\n    Volume: {volume(layout)}\n    Starts:\n"
         out += "".join(f"    - {{x: {r:g}, y: {t:g}}}\n" for r, t in ring)
     out += "  modes:\n"
     for name, own in MODES:
         out += f"  - Game: {game_id(name)}\n    Scene: {name}\n    KeepsOwnLife: {int(own)}\n"
     return out + words(old)
+
+
+def world_head(key, name):
+    """The lines that name one world: its config's key, the config asset's file name, and the CellName cell.py gives it."""
+    return f"  - ConfigKey: {key}\n    ConfigName: {name} Cell Config\n    CellName: {name}\n"
 
 
 def read_library():
@@ -217,7 +226,7 @@ def shipped_starts(text, m):
     at = text.find(cell.guid(m.KEY, f"{m.NAME} Cell Config"))
     if at < 0:
         return None
-    block = re.split(r"\n  - Config|\n  modes:", text[at:], maxsplit=1)[0]
+    block = re.split(r"\n  - Config|\n  modes:", text[at:], maxsplit=1)[0]     # "- ConfigKey", and "- Config" as it was
     return [(float(a), float(b)) for a, b in re.findall(r"- \{x: ([-\d.]+), y: ([-\d.]+)\}", block)]
 
 
@@ -295,6 +304,8 @@ def write(keys=None):
     with open(path + ".meta", "w", encoding="utf-8", newline="\n") as fh:
         fh.write(cell.arboretum.META % cell.guid("arenas", "library"))
     print(f"  wrote {LIBRARY}: {len(rows)} worlds, {len(MODES)} modes")
+    import on_demand
+    on_demand.sync(cell.REPO, quiet=True)                       # one handle per world, so a match can load it
     return ok
 
 

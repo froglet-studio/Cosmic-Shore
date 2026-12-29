@@ -395,8 +395,11 @@ namespace CosmicShore.Tests
             StringAssert.Contains("prism.AdmitTargetScale(scale);", stone, "its size survives the trail's scale clamp");
             StringAssert.Contains("prism.ActivateShield();", stone);
             StringAssert.Contains("prism.ActivateSuperShield();", stone);
-            // The Mass card's gauge is the feed toward the next petal.
-            StringAssert.Contains("view.SetMode(sling ? sling.FeedProgress01 : 0f);", Read("Assets/_Scripts/UI/Controller/StoatHUDController.cs"));
+            // The Mass card's gauge is how near a hole is to its stone; the feed toward the next petal only while the feed
+            // is on (it ships off, so a gauge on the feed alone never moved).
+            StringAssert.Contains("view.SetMode(sling ? sling.MassGauge01 : 0f);", Read("Assets/_Scripts/UI/Controller/StoatHUDController.cs"));
+            StringAssert.Contains("public float MassGauge01 => config != null && config.PrismsPerFeedLevel > 0 ? FeedProgress01 : StoneProgress01;",
+                Read("Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/StoatSlingExecutor.cs"));
         }
 
         // ------------------------------------------------------------------ Mass and Time 5 (Yash, 2026-12-04: "Use the proposals")

@@ -430,6 +430,21 @@ loop took ownership of the drift, nobody took the drift away from the cycler, an
 fought at 0.25 Hz forever after. Rampage inherits this fix for free, like the rest of the
 commit loop.
 
+### 2026-12-27 - the AI reads silence
+
+A bend silences its victim for 4.8 s (`VesselSilence`, SILENCE.md): the bent pilot's blast still fires and harms
+nothing. The mode was written before silence and its AI did not know. Two reads now, both in the aim provider
+(`BendsController.ArmAimHooks`, `FindNearestOpponent`), steering untouched:
+
+- **A silenced AI stops aiming at pilots.** While its own silence runs the provider returns `null`, so the commit
+  falls back to the platform default instead of spending a crystal on a rival it cannot bend.
+- **A silenced rival is preferred prey.** It reads as `aiAimSilencedFocus` (2) times closer than it is, the same shape
+  as the human focus and multiplying with it. It cannot bend back until its silence ends. The range gate still tests
+  true distance. `aiAimSilencedFocus: 1` turns the preference off.
+
+Not done: a silenced AI still flies to crystals (it has no other objective in this mode), so it can still waste one.
+Not run in the Unity editor.
+
 ---
 
 ## Everyone starts at zero

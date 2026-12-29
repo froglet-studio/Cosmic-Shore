@@ -1,0 +1,66 @@
+{
+  "id": "2026-12-28-risky-merge-pr-4412-merge-ys-work-the-sk-6f4ad9",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-28T19:47:26+00:00",
+  "area": "risky merges",
+  "summary": "Risky merge PR #4412 (merge(Ys-work): the sky compiles again, on-demand loading, party rejoin (B66), Skim Race set pieces) went in without waiting for you.",
+  "why": "vessel kit numbers (abilities, stats, element maps, hull prefabs): Assets/Resources/ElementalAbilityMaps/Dolphin.asset, Assets/Resources/ElementalAbilityMaps/Stoat.asset, Assets/_Prefabs/Spacevessels/Manta.prefab, Assets/_SO_Assets/Classes/SO_Class_Stoat.asset; multiplayer wire format (NetworkConfig.ProtocolVersion): Assets/_Prefabs/CORE/NetworkManager.prefab; UGS or the backend: Assets/_Scripts/System/AuthenticationServiceFacade.cs, Assets/_Scripts/System/CloudData/RoamingPreferences.cs, Assets/_Scripts/System/CloudData/RoamingRule.cs; an area another person owns (Docs/TEAM.json owners): UGS and the backend (Cloud Code, Cloud Save, Access Control, Moderation, authentication, deploys) (Shombith)",
+  "branch": "claude/focused-bohr-3cv32c",
+  "pr": 4412,
+  "commit": "8650edb67",
+  "paths": [
+    ".claude/skills/ability-icon/references/LESSONS.md",
+    ".claude/skills/bug-ledger/SKILL.md",
+    ".claude/skills/multiplayer/SKILL.md",
+    ".claude/skills/perf-hunt/SKILL.md",
+    ".claude/skills/phone-hunt/SKILL.md",
+    ".claude/skills/ship/SKILL.md",
+    ".claude/skills/swimlanes/lanes.json",
+    "Aboutthemenu.mat",
+    "Aboutthirtythousand.mat",
+    "Afteryounow.mat",
+    "Allatsea.mat",
+    "Allfrill.mat",
+    "Allofithis.mat",
+    "Allpoints.mat",
+    "Alongwaydown.mat",
+    "Alwaysasurprise.mat",
+    "Anemone",
+    "Anglers.mat",
+    "Apointtomake.mat",
+    "Aquarium.mat",
+    "Armsfolded.mat",
+    "Asagreed.mat",
+    "Askingforafriend.mat",
+    "Askmein.mat",
+    "Assets/Resources/ControlGlyphSet.asset",
+    "Assets/Resources/ElementalAbilityMaps/Dolphin.asset",
+    "Assets/Resources/ElementalAbilityMaps/Stoat.asset",
+    "Assets/Resources/OnDemand.meta",
+    "Assets/Resources/OnDemand/000241c5e23c9fae550a3dd51c3c4b57.asset",
+    "Assets/Resources/OnDemand/000241c5e23c9fae550a3dd51c3c4b57.asset.meta"
+  ],
+  "risky": [
+    {
+      "key": "vessel-kit",
+      "name": "vessel kit numbers (abilities, stats, element maps, hull prefabs)",
+      "detail": "Assets/Resources/ElementalAbilityMaps/Dolphin.asset, Assets/Resources/ElementalAbilityMaps/Stoat.asset, Assets/_Prefabs/Spacevessels/Manta.prefab, Assets/_SO_Assets/Classes/SO_Class_Stoat.asset"
+    },
+    {
+      "key": "protocol",
+      "name": "multiplayer wire format (NetworkConfig.ProtocolVersion)",
+      "detail": "Assets/_Prefabs/CORE/NetworkManager.prefab"
+    },
+    {
+      "key": "backend",
+      "name": "UGS or the backend",
+      "detail": "Assets/_Scripts/System/AuthenticationServiceFacade.cs, Assets/_Scripts/System/CloudData/RoamingPreferences.cs, Assets/_Scripts/System/CloudData/RoamingRule.cs"
+    },
+    {
+      "key": "owned-area",
+      "name": "an area another person owns (Docs/TEAM.json owners)",
+      "detail": "UGS and the backend (Cloud Code, Cloud Save, Access Control, Moderation, authentication, deploys) (Shombith)"
+    }
+  ]
+}
