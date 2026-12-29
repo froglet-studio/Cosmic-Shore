@@ -1,10 +1,10 @@
 {
     "scene": "Menu_Main",
-    "timestamp": "2026-12-29 21:46:29",
+    "timestamp": "2026-12-29 21:53:05",
     "label": "",
-    "secondsSinceSceneLoad": 47.944190979003909,
-    "floraObjectsInScene": 18,
-    "faunaObjectsInScene": 14,
+    "secondsSinceSceneLoad": 11.003094673156739,
+    "floraObjectsInScene": 13,
+    "faunaObjectsInScene": 0,
     "cells": [
         {
             "id": 0,
@@ -18,9 +18,9 @@
             "postInitDeferred": false,
             "activeSpawner": "RandomLifeSpawner",
             "phase": "Calm",
-            "liveVolume": 2077679.125,
-            "liveEnvironmentVolume": 2045795.625,
-            "livePrismCount": 6336,
+            "liveVolume": 2179268.5,
+            "liveEnvironmentVolume": 2162930.5,
+            "livePrismCount": 4381,
             "floraPlantingEnabled": true,
             "faunaSpawningEnabled": true,
             "diagnosticHold": false,
@@ -37,8 +37,8 @@
             "floraPopulationScale": 1.0,
             "floraPrismScale": 1.0,
             "faunaPopulationScale": 1.0,
-            "floraLiveTotal": 18,
-            "faunaLiveTotal": 14,
+            "floraLiveTotal": 13,
+            "faunaLiveTotal": 0,
             "flora": [
                 {
                     "config": "Garland Arbor Flora Config Data",
@@ -53,21 +53,21 @@
                 {
                     "config": "Garland Tendril Flora Config Data",
                     "prefab": "TendrilFlora",
-                    "live": 6,
+                    "live": 4,
                     "initialBatch": 4,
                     "seedFloor": 4,
                     "cap": 6,
-                    "atCap": true,
+                    "atCap": false,
                     "spawnProbability": 1.0
                 },
                 {
                     "config": "Garland Lantern Flora Config Data",
                     "prefab": "LanternFlora",
-                    "live": 7,
+                    "live": 4,
                     "initialBatch": 4,
                     "seedFloor": 4,
                     "cap": 7,
-                    "atCap": true,
+                    "atCap": false,
                     "spawnProbability": 1.0
                 },
                 {
@@ -85,20 +85,20 @@
                 {
                     "config": "Garland Brittlestar Fauna Config Data",
                     "prefab": "MassBrittlestarFauna",
-                    "live": 6,
+                    "live": 0,
                     "initialBatch": 3,
                     "cap": 6,
-                    "atCap": true,
+                    "atCap": false,
                     "spawnProbability": 1.0,
                     "releaseTier": 0
                 },
                 {
                     "config": "Garland QuadFish Fauna Config Data",
                     "prefab": "QuadFish",
-                    "live": 8,
+                    "live": 0,
                     "initialBatch": 4,
                     "cap": 8,
-                    "atCap": true,
+                    "atCap": false,
                     "spawnProbability": 1.0,
                     "releaseTier": 0
                 },
