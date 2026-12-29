@@ -1,0 +1,370 @@
+{
+  "schema": "cosmicshore.nettestlog.v1",
+  "engine": "unity",
+  "peer": "main",
+  "isVirtualPlayer": false,
+  "why": "client 1 approved",
+  "user": "belac",
+  "unityVersion": "6000.3.17f1",
+  "branch": "bleeding-edge",
+  "commit": "8c817a6c976",
+  "playStartedUtc": "2026-12-29T17:28:36.6428162Z",
+  "playEndedUtc": "2026-12-29T18:14:08.5622317Z",
+  "record": {
+    "schema": "cosmicshore.netsession.v1",
+    "startedUtc": "2026-12-29T17:28:42.2804871Z",
+    "durationSeconds": 2726.200439453125,
+    "buildGuid": "00000000000000000000000000000000",
+    "platform": "WindowsEditor",
+    "isOfflineSession": false,
+    "role": "host",
+    "counters": {
+        "requests": 259,
+        "lobbyReads": 500,
+        "retries": 0,
+        "coalesced": 0,
+        "budgetExhausted": 0,
+        "rateLimited": 0,
+        "transient": 0,
+        "benign": 0,
+        "conflict": 0,
+        "full": 0,
+        "gone": 0,
+        "fatal": 0,
+        "presenceForceReset": 0,
+        "offlineFallback": 0,
+        "partyRosterPush": 3,
+        "presencePush": 20,
+        "lobbyReadsPerSecond": 0.18340544402599336
+    },
+    "verdict": {
+        "offlineFallbacksWhileOnline": 0,
+        "forceResets": 0,
+        "budgetExhaustions": 0,
+        "rateLimited": 0
+    },
+    "lifecycle": [
+        {
+            "t": 0.00004510000144364312,
+            "e": "testPurpose",
+            "detail": "play"
+        },
+        {
+            "t": 15.894540786743164,
+            "e": "partyAdd",
+            "detail": "RedshirtBrownpants (you)"
+        },
+        {
+            "t": 15.896379470825196,
+            "e": "party",
+            "detail": "Disconnected->InPresenceLobby"
+        },
+        {
+            "t": 18.372766494750978,
+            "e": "party",
+            "detail": "InPresenceLobby->HostingParty"
+        },
+        {
+            "t": 24.479877471923829,
+            "e": "onlineAdd",
+            "detail": "beautiful B 1/4"
+        },
+        {
+            "t": 24.79149627685547,
+            "e": "clientApproved",
+            "detail": "0"
+        },
+        {
+            "t": 24.91111946105957,
+            "e": "netConfig",
+            "detail": "hash=22b01d1e0c406b4c prefabs=30 234294682:Rhino 297461143:Angler 336337177:BrittleStar 504450242:Termite 515096987:Grizzly 532772460:Honeyguide 758961507:StatsManager 873610668:Urchin 1012147755:Stoat 1066882345:NetworkVesselSpawner 1124080984:Sparrow 1234547654:AstroLeagueBall 1554866019:Serpent 1887398589:Thresher 1945657574:TigerMoth 2256742461:Squirrel 2437889963:Orca 2640575084:Jacks 2854954169:Falcon 3347286452:Goby 3392890734:Manta 3401243537:Shrike 3404334551:Dolphin 3630817127:Swordfish 3827091966:Scarab 3939330856:Player 3950253892:JewelWasp 4022926403:Starling 4044113297:Wrasse 4221370039:Meerkat"
+        },
+        {
+            "t": 27.082185745239259,
+            "e": "partyCleared",
+            "detail": ""
+        },
+        {
+            "t": 27.082311630249025,
+            "e": "partyAdd",
+            "detail": "RedshirtBrownpants (you)"
+        },
+        {
+            "t": 27.082386016845704,
+            "e": "party",
+            "detail": "HostingParty->InParty"
+        },
+        {
+            "t": 34.242462158203128,
+            "e": "onlineAdd",
+            "detail": "Meshak 1/4 no join"
+        },
+        {
+            "t": 38.760257720947269,
+            "e": "onlineRow",
+            "detail": "Meshak 1/4"
+        },
+        {
+            "t": 79.33841705322266,
+            "e": "onlineRow",
+            "detail": "Meshak 1/4 in match"
+        },
+        {
+            "t": 350.4273986816406,
+            "e": "onlineRow",
+            "detail": "Meshak 1/4"
+        },
+        {
+            "t": 569.475830078125,
+            "e": "partyAdd",
+            "detail": "beautiful B"
+        },
+        {
+            "t": 574.01904296875,
+            "e": "clientApproved",
+            "detail": "1"
+        },
+        {
+            "t": 582.0277099609375,
+            "e": "onlineRow",
+            "detail": "beautiful B 2/4 ours"
+        },
+        {
+            "t": 894.2935180664063,
+            "e": "stall",
+            "detail": "3.7s in Menu_Main"
+        },
+        {
+            "t": 894.2938842773438,
+            "e": "stallContext",
+            "detail": "focused yes; Unity reserved 4272 MB, managed 2078 MB, of 32664 MB RAM; async prism clones waiting 0; match video filming no"
+        },
+        {
+            "t": 894.380615234375,
+            "e": "stallFrame",
+            "detail": "no recorded marker held the frame (the time was outside the player loop)"
+        },
+        {
+            "t": 2500.714599609375,
+            "e": "partyRemove",
+            "detail": "beautiful B"
+        },
+        {
+            "t": 2502.498779296875,
+            "e": "clientLeft",
+            "detail": "1"
+        },
+        {
+            "t": 2521.677490234375,
+            "e": "trailRelease",
+            "detail": "cut short at 4.0s with 161322 of 171973 left"
+        },
+        {
+            "t": 2535.04833984375,
+            "e": "stall",
+            "detail": "9.6s in Menu_Main, ending in MinigameSkimRace"
+        },
+        {
+            "t": 2535.04833984375,
+            "e": "stallContext",
+            "detail": "focused yes; Unity reserved 7145 MB, managed 2671 MB, of 32664 MB RAM; async prism clones waiting 0; match video filming no"
+        },
+        {
+            "t": 2536.12353515625,
+            "e": "stallFrame",
+            "detail": "PlayerLoop 9838 ms; EarlyUpdate.UpdatePreloading 7756 ms; Loading.UpdatePreloading 7756 ms; Application.Integrate Assets in Background 7756 ms; Application.LoadLevelAsync Integrate 6058 ms; EarlyUpdate.ScriptRunDelayedStartupFrame 1507 ms; Loading.AwakeFromLoad 1206 ms; GC.Collect 1166 ms"
+        },
+        {
+            "t": 2539.9794921875,
+            "e": "stall",
+            "detail": "3.9s in MinigameSkimRace"
+        },
+        {
+            "t": 2539.9794921875,
+            "e": "stallContext",
+            "detail": "focused yes; Unity reserved 7141 MB, managed 2679 MB, of 32664 MB RAM; async prism clones waiting 0; match video filming no"
+        },
+        {
+            "t": 2540.6494140625,
+            "e": "stallFrame",
+            "detail": "PlayerLoop 5276 ms; Update.ScriptRunBehaviourUpdate 2945 ms; EarlyUpdate.UpdatePreloading 777 ms; Loading.UpdatePreloading 777 ms; Application.Integrate Assets in Background 777 ms; GarbageCollectAssetsProfile 777 ms; Update.ScriptRunDelayedDynamicFrameRate 501 ms; Destroy 416 ms"
+        },
+        {
+            "t": 2550.40283203125,
+            "e": "onlineRow",
+            "detail": "beautiful B 1/4 no join"
+        },
+        {
+            "t": 2558.819091796875,
+            "e": "readyGate",
+            "detail": "SkimRaceController: RedshirtBrownpants pressed Ready"
+        },
+        {
+            "t": 2559.0048828125,
+            "e": "onlineRow",
+            "detail": "beautiful B 1/4"
+        },
+        {
+            "t": 2647.470458984375,
+            "e": "onlineRemove",
+            "detail": "beautiful B"
+        },
+        {
+            "t": 2648.4765625,
+            "e": "onlineAdd",
+            "detail": "beautiful B 1/4"
+        },
+        {
+            "t": 2700.0556640625,
+            "e": "sceneExitDrain",
+            "detail": "7129 destroyed, 3344 parked in 0.9s"
+        },
+        {
+            "t": 2700.175048828125,
+            "e": "trailRelease",
+            "detail": "3319 still out when the cover ended, back in 0.1s"
+        },
+        {
+            "t": 2720.71142578125,
+            "e": "partyAdd",
+            "detail": "beautiful B"
+        },
+        {
+            "t": 2725.649658203125,
+            "e": "clientApproved",
+            "detail": "2"
+        }
+    ],
+    "lifecycleDropped": 0
+},
+  "console": {
+    "errors": 0,
+    "warnings": 41,
+    "dropped": 0,
+    "lines": [
+      {"t": 0.18, "type": "log", "msg": "[Adaptive Performance] Only default scaler profile available. Reset all scalers to default profile."},
+      {"t": 0.648, "type": "warning", "msg": "Entities.Graphics should be used with URP Forward+. Change Rendering Path on URP_Asset_Renderer for best compatibility.", "at": "Unity.Debug:LogWarning (object) (at ./Library/PackageCache/com.unity.entities@f6e02210e263/Unity.Entities/Stubs/Unity/Debug.cs:13)"},
+      {"t": 0.71, "type": "warning", "msg": "[DeveloperUnlockGate] ALL ENTITLEMENTS OPEN - every vessel, game mode, intensity and the Vessel Hangar are unlocked, and the quest graph is stood down. This is the shipped default until the FTUE is designed. Turn it off in the Froglet Toolbox (Quest Debug or Vessel Unlock tab) to test real progression or the FTUE itself.", "at": "CosmicShore.Core.DeveloperUnlockGate:AnnounceOnce () (at C:/Users/belac/source/repos/Cosmic-Shore/Assets/_Scripts/System/Progression/DeveloperUnlockGate.cs:152)"},
+      {"t": 0.753, "type": "log", "msg": "Reflex LogLevel set to Info"},
+      {"t": 0.755, "type": "log", "msg": "Root Bindings Installed from 'ContainerScope'"},
+      {"t": 0.762, "type": "log", "msg": "Root Bindings Installed from 'AppManager'"},
+      {"t": 0.764, "type": "log", "msg": "Scene (Bootstrap) Bindings Installed"},
+      {"t": 3.599, "type": "warning", "msg": "Failed to create material drawer Header with arguments 'Seamless mouth (a crystal wormhole, Docs CRYSTAL_WORMHOLE.md)'", "at": "UnityEditor.MaterialPropertyHandler:GetShaderPropertyDrawer (string,bool&)"},
+      {"t": 4.844, "type": "log", "msg": "Overriding environment to 'development' through InitializationOptions"},
+      {"t": 5.208, "type": "warning", "msg": "[DailyChallengeSystem] Arcade or TrainingGames not ready - daily challenge unavailable.", "at": "CosmicShore.Core.DailyChallengeSystem:TryFetchDailyChallenge (CosmicShore.Data.DailyChallenge&) (at C:/Users/belac/source/repos/Cosmic-Shore/Assets/_Scripts/System/DailyChallengeSystem.cs:147)"},
+      {"t": 5.209, "type": "warning", "msg": "[DailyChallengeSystem] Arcade or TrainingGames not ready - daily challenge unavailable.", "at": "CosmicShore.Core.DailyChallengeSystem:TryFetchDailyChallenge (CosmicShore.Data.DailyChallenge&) (at C:/Users/belac/source/repos/Cosmic-Shore/Assets/_Scripts/System/DailyChallengeSystem.cs:147)"},
+      {"t": 5.215, "type": "log", "msg": "<color=red><b>Gamepad Detected:</b> 'Xbox Controller' ()\n<b>Controller Type:</b> Other\n<b>[Details]</b>\nName: XInputControllerWindows\nProduct: \nManufacturer: \nInterface: XInput\nUsages: \n<b>Supported Controls:</b>\n   - dpad: /XInputControllerWindows/dpad [Dpad]\n   - start: /XInputControllerWindows/start [Button]\n   - select: /XInputControllerWindows/select [Button]\n   - leftStickPress: /XInputControllerWindows/leftStickPress [Button]\n   - rightStickPress: /XInputControllerWindows/rightStickPress [Button]\n   - leftShoulder: /XInputControllerWindows/leftShoulder [Button]\n   - rightShoulder: /XInputControllerWindows/rightShoulder [Button]\n   - buttonSouth: /XInputControllerWindows/buttonSouth [Button]\n   - buttonEast: /XInputControllerWindows/buttonEast [Button]\n   - buttonWest: /XInputControllerWindows/buttonWest [Button]\n   - buttonNorth: /XInputControllerWindows/buttonNorth [Button]\n   - leftTrigger: /XInputControllerWindows/leftTrigger [Button]\n   - rightTrigger: /XInputControllerWindo..."},
+      {"t": 6.335, "type": "log", "msg": "[UGSDataService] Vessel unlocks normalized to the starter set (Squirrel only)."},
+      {"t": 6.629, "type": "warning", "msg": "[Worker1] Import Error Code:(4)\nMessage: Build asset version error: assets/plugins/android/maintemplate.gradle in SourceAssetDB has modification time of '2026-12-28T20:13:10.2892577Z' while content on disk has modification time of '2026-12-29T17:27:34.8681707Z'\n"},
+      {"t": 6.629, "type": "warning", "msg": "[Worker2] Import Error Code:(4)\nMessage: Build asset version error: assets/plugins/android/settingstemplate.gradle in SourceAssetDB has modification time of '2026-12-28T20:13:10.2892577Z' while content on disk has modification time of '2026-12-29T17:27:34.8681707Z'\n"},
+      {"t": 6.661, "type": "log", "msg": "Container Bootstrap (-677679590) disposed"},
+      {"t": 6.665, "type": "log", "msg": "Scene (Authentication) Bindings Installed"},
+      {"t": 21.645, "type": "log", "msg": "Container Authentication (-1684554225) disposed"},
+      {"t": 21.989, "type": "warning", "msg": "[OfflineUIGate] 'Mission_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/belac/source/repos/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 21.99, "type": "warning", "msg": "[OfflineUIGate] 'ToyboxScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/belac/source/repos/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 21.991, "type": "warning", "msg": "[OfflineUIGate] 'MissionScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/belac/source/repos/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 21.992, "type": "warning", "msg": "[OfflineUIGate] 'Arena_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/belac/source/repos/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 21.992, "type": "warning", "msg": "[OfflineUIGate] 'Toybox_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/belac/source/repos/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 21.993, "type": "warning", "msg": "[OfflineUIGate] 'ArenaScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/belac/source/repos/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 21.995, "type": "warning", "msg": "[OfflineUIGate] 'Arcade_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/belac/source/repos/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 21.995, "type": "warning", "msg": "[OfflineUIGate] 'ArcadeScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/belac/source/repos/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 21.996, "type": "log", "msg": "Scene (Menu_Main) Bindings Installed"},
+      {"t": 24.133, "type": "log", "msg": "[GameModeProgressionService] ProgressionBackendGate closed — cloud record ignored; progression is session-local and starts fresh each launch."},
+      {"t": 27.224, "type": "warning", "msg": "[EnvironmentPrismPool] Async clone batch (2048 prisms) not integrated after 4s — forcing WaitForCompletion. The engine's async-instantiate budget is being starved by other loading.", "at": "CosmicShore.Gameplay.EnvironmentPrismPool/<GetBatchAsync>d__9:MoveNext () (at C:/Users/belac/source/repos/Cosmic-Shore/Assets/_Scripts/Utility/PoolsAndBuffers/EnvironmentPrismPool.cs:149)"},
+      {"t": 29.266, "type": "log", "msg": "QosJob: executing job with 10000ms timeout"},
+      {"t": 29.269, "type": "log", "msg": "QosJob: send to 34.146.99.138:7778 took 1ms"},
+      {"t": 29.272, "type": "log", "msg": "QosJob: send to 8.231.126.202:7778 took 2ms"},
+      {"t": 29.272, "type": "log", "msg": "QosJob: send to 34.142.230.217:7778 took 0ms"},
+      {"t": 29.274, "type": "log", "msg": "QosJob: send to 34.116.71.234:7778 took 2ms"},
+      {"t": 29.274, "type": "log", "msg": "QosJob: send to 34.116.187.244:7778 took 0ms"},
+      {"t": 29.277, "type": "log", "msg": "QosJob: send to 34.88.56.54:7778 took 3ms"},
+      {"t": 29.277, "type": "log", "msg": "QosJob: send to 34.90.19.193:7778 took 0ms"},
+      {"t": 29.28, "type": "log", "msg": "QosJob: send to 35.199.98.209:7778 took 4ms"},
+      {"t": 29.28, "type": "log", "msg": "QosJob: send to 35.194.37.245:7778 took 0ms"},
+      {"t": 29.282, "type": "log", "msg": "QosJob: send to 34.74.55.21:7778 took 2ms"},
+      {"t": 29.282, "type": "log", "msg": "QosJob: send to 34.169.230.114:7778 took 0ms"},
+      {"t": 29.999, "type": "log", "msg": "QosJob: not enough time to receive 44 outstanding responses"},
+      {"t": 30, "type": "log", "msg": "QosJob: received 11 responses of 11/55 in 717ms waiting avg 65ms per response"},
+      {"t": 30, "type": "log", "msg": "QosJob: took 735ms to process 11 servers"},
+      {"t": 31.108, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Squirrel_Charge_HullFusionBake' is STALE (the hull has 13239 vertices, the bake 13238). Solving Squirrel/Charge at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/belac/source/repos/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1490)"},
+      {"t": 31.12, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Squirrel_Mass_HullFusionBake' is STALE (the hull has 13239 vertices, the bake 13238). Solving Squirrel/Mass at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/belac/source/repos/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1490)"},
+      {"t": 31.121, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Squirrel_Space_HullFusionBake' is STALE (the hull has 13239 vertices, the bake 13238). Solving Squirrel/Space at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/belac/source/repos/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1490)"},
+      {"t": 31.122, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Squirrel_Time_HullFusionBake' is STALE (the hull has 13239 vertices, the bake 13238). Solving Squirrel/Time at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at C:/Users/belac/source/repos/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1490)"},
+      {"t": 73.408, "type": "warning", "msg": "[AudioSystem] No FMOD EventReference wired for GameplaySFXCategory.DriftStart. Wire it on the AudioSystem GameObject. (This warning fires once per category.)", "at": "CosmicShore.Core.AudioSystem:PlayGameplaySFXInternal (CosmicShore.Core.GameplaySFXCategory,bool,UnityEngine.Vector3) (at C:/Users/belac/source/repos/Cosmic-Shore/Assets/_Scripts/System/Audio/AudioSystem.cs:828)"},
+      {"t": 74.236, "type": "warning", "msg": "[AudioSystem] No FMOD EventReference wired for GameplaySFXCategory.DriftEnd. Wire it on the AudioSystem GameObject. (This warning fires once per category.)", "at": "CosmicShore.Core.AudioSystem:PlayGameplaySFXInternal (CosmicShore.Core.GameplaySFXCategory,bool,UnityEngine.Vector3) (at C:/Users/belac/source/repos/Cosmic-Shore/Assets/_Scripts/System/Audio/AudioSystem.cs:828)"},
+      {"t": 87.84, "type": "log", "msg": "[DiagnosticsHUD] capture S2-1min 15 → capture 'S2-1min': burst, diag 15s, prof 180 frames, renderers, cells → one file. Hands off the editor until it says saved."},
+      {"t": 102.966, "type": "log", "msg": "[DiagnosticsHUD] Diagnostic saved: C:\\Users\\belac\\OneDrive\\Documents\\CosmicShore Diagnostics\\diag_Menu_Main_S2-1min_20261229_093019.json"},
+      {"t": 105.943, "type": "log", "msg": "[DiagnosticsHUD] prof: 180 frames - main thread 9.5 ms avg (p99 12.6, max 26.4), PlayerLoop 7.6 (max 19.8) - top self: BehaviourUpdate 0.80, WaitForJobGroupID 0.53, UnityEngine.UIModule.dll!UnityEngine::Canvas.SendWillRenderCanvases() [Invoke] 0.51 - top alloc: UnityEngine.IMGUIModule.dll!UnityEngine::GUIUtility.BeginGUI() [Invoke] 1.4 KB/f - saved C:\\Users\\belac\\OneDrive\\Documents\\CosmicShore Diagnostics\\prof_Menu_Main_S2-1min_20261229_093022.json"},
+      {"t": 106.004, "type": "log", "msg": "[DiagnosticsHUD] cells: 1 | flora objects 20, fauna objects 14 | cell 0 'Garland Cell Config' Calm spawner=RandomLifeSpawner flora 20 fauna 14 planting on\n  saved C:\\Users\\belac\\OneDrive\\Documents\\CosmicShore Diagnostics\\cells_Menu_Main_20261229_093022.json"},
+      {"t": 106.128, "type": "log", "msg": "[DiagnosticsHUD] capture saved: C:\\Users\\belac\\OneDrive\\Documents\\CosmicShore Diagnostics\\capture_Menu_Main_S2-1min_20261229_093022.json — type 'capture copy' and paste it"},
+      {"t": 207.911, "type": "log", "msg": "[Screenshot] Low Chase → C:\\Users\\belac\\source\\repos\\Cosmic-Shore\\Recordings\\Low-Chase_2026-12-29_09-32.png"},
+      {"t": 267.529, "type": "log", "msg": "[DiagnosticsHUD] capture S2-4min 15 → capture 'S2-4min': burst, diag 15s, prof 180 frames, renderers, cells → one file. Hands off the editor until it says saved."},
+      {"t": 282.591, "type": "log", "msg": "[DiagnosticsHUD] Diagnostic saved: C:\\Users\\belac\\OneDrive\\Documents\\CosmicShore Diagnostics\\diag_Menu_Main_S2-4min_20261229_093319.json"},
+      {"t": 285.536, "type": "log", "msg": "[DiagnosticsHUD] prof: 180 frames - main thread 9.5 ms avg (p99 11.9, max 14.0), PlayerLoop 7.6 (max 10.7) - top self: BehaviourUpdate 0.78, UnityEngine.UIModule.dll!UnityEngine::Canvas.SendWillRenderCanvases() [Invoke] 0.52, WaitForJobGroupID 0.47 - top alloc: UnityEngine.IMGUIModule.dll!UnityEngine::GUIUtility.BeginGUI() [Invoke] 1.4 KB/f - saved C:\\Users\\belac\\OneDrive\\Documents\\CosmicShore Diagnostics\\prof_Menu_Main_S2-4min_20261229_093322.json"},
+      {"t": 285.605, "type": "log", "msg": "[DiagnosticsHUD] cells: 1 | flora objects 21, fauna objects 14 | cell 0 'Garland Cell Config' Calm spawner=RandomLifeSpawner flora 21 fauna 14 planting on\n  saved C:\\Users\\belac\\OneDrive\\Documents\\CosmicShore Diagnostics\\cells_Menu_Main_20261229_093322.json"},
+      {"t": 285.663, "type": "log", "msg": "[DiagnosticsHUD] capture saved: C:\\Users\\belac\\OneDrive\\Documents\\CosmicShore Diagnostics\\capture_Menu_Main_S2-4min_20261229_093322.json — type 'capture copy' and paste it"},
+      {"t": 507.94, "type": "log", "msg": "[DiagnosticsHUD] capture S2 15 → capture 'S2': burst, diag 15s, prof 180 frames, renderers, cells → one file. Hands off the editor until it says saved."},
+      {"t": 523.005, "type": "log", "msg": "[DiagnosticsHUD] Diagnostic saved: C:\\Users\\belac\\OneDrive\\Documents\\CosmicShore Diagnostics\\diag_Menu_Main_S2_20261229_093719.json"},
+      {"t": 526.216, "type": "log", "msg": "[DiagnosticsHUD] prof: 180 frames - main thread 10.4 ms avg (p99 14.3, max 18.2), PlayerLoop 8.4 (max 13.0) - top self: BehaviourUpdate 0.80, WaitForJobGroupID 0.54, UnityEngine.UIModule.dll!UnityEngine::Canvas.SendWillRenderCanvases() [Invoke] 0.53 - top alloc: UnityEngine.IMGUIModule.dll!UnityEngine::GUIUtility.BeginGUI() [Invoke] 1.4 KB/f - saved C:\\Users\\belac\\OneDrive\\Documents\\CosmicShore Diagnostics\\prof_Menu_Main_S2_20261229_093722.json"},
+      {"t": 526.323, "type": "log", "msg": "[DiagnosticsHUD] cells: 1 | flora objects 19, fauna objects 14 | cell 0 'Garland Cell Config' Calm spawner=RandomLifeSpawner flora 19 fauna 14 planting on\n  saved C:\\Users\\belac\\OneDrive\\Documents\\CosmicShore Diagnostics\\cells_Menu_Main_20261229_093722.json"},
+      {"t": 526.405, "type": "log", "msg": "[DiagnosticsHUD] capture saved: C:\\Users\\belac\\OneDrive\\Documents\\CosmicShore Diagnostics\\capture_Menu_Main_S2_20261229_093723.json — type 'capture copy' and paste it"},
+      {"t": 884.792, "type": "warning", "msg": "[MouseFlight] One-thumb mouse controls are NOT engaged: the vessel (Squirrel) is a TWO-stick hull — IsSingleStickControls is false, so it reads the dual-stick mix the mouse cannot drive without cross-talk. If this is a Sparrow, Serpent, Grizzly, Termite, Falcon, Shrike or Scarab, its VesselTransformer is not the SingleStick/Scarab one, or Initialize never ran on it. Flight stays on the dual-WASD keyboard scheme. See _Scripts/Controller/IO/ONE_THUMB_MOUSE_CONTROLS.md.", "at": "CosmicShore.Gameplay.MouseFlightDiagnostics:Decline (CosmicShore.Gameplay.MouseFlightDiagnostics/Reason,string) (at C:/Users/belac/source/repos/Cosmic-Shore/Assets/_Scripts/Controller/IO/MouseFlightDiagnostics.cs:79)"},
+      {"t": 897.269, "type": "log", "msg": "Unexpected timestamp values detected. This can occur in H.264 videos not encoded with the baseline profile. Timestamps will be skewed to correct the playback for C:\\Users\\belac\\source\\repos\\Cosmic-Shore\\Assets\\_Graphics\\Video\\Ark\\bench_Nocturne_loop.mp4"},
+      {"t": 897.56, "type": "warning", "msg": "Color primaries 0 is unknown or unsupported by WindowsMediaFoundation. Falling back to default may result in color shift. C:\\Users\\belac\\source\\repos\\Cosmic-Shore\\Assets\\_Graphics\\Video\\Ark\\bench_Nocturne_loop.mp4"},
+      {"t": 897.75, "type": "log", "msg": "Unexpected timestamp values detected. This can occur in H.264 videos not encoded with the baseline profile. Timestamps will be skewed to correct the playback for C:\\Users\\belac\\source\\repos\\Cosmic-Shore\\Assets\\_Graphics\\Video\\Ark\\converter_Nocturne_convert.mp4"},
+      {"t": 897.753, "type": "warning", "msg": "Color primaries 0 is unknown or unsupported by WindowsMediaFoundation. Falling back to default may result in color shift. C:\\Users\\belac\\source\\repos\\Cosmic-Shore\\Assets\\_Graphics\\Video\\Ark\\converter_Nocturne_convert.mp4"},
+      {"t": 897.965, "type": "log", "msg": "Unexpected timestamp values detected. This can occur in H.264 videos not encoded with the baseline profile. Timestamps will be skewed to correct the playback for C:\\Users\\belac\\source\\repos\\Cosmic-Shore\\Assets\\_Graphics\\Video\\Ark\\bench_Nocturne_held.mp4"},
+      {"t": 897.969, "type": "warning", "msg": "Color primaries 0 is unknown or unsupported by WindowsMediaFoundation. Falling back to default may result in color shift. C:\\Users\\belac\\source\\repos\\Cosmic-Shore\\Assets\\_Graphics\\Video\\Ark\\bench_Nocturne_held.mp4"},
+      {"t": 898.162, "type": "log", "msg": "Unexpected timestamp values detected. This can occur in H.264 videos not encoded with the baseline profile. Timestamps will be skewed to correct the playback for C:\\Users\\belac\\source\\repos\\Cosmic-Shore\\Assets\\_Graphics\\Video\\Ark\\bench_Nocturne_pickup.mp4"},
+      {"t": 898.164, "type": "warning", "msg": "Color primaries 0 is unknown or unsupported by WindowsMediaFoundation. Falling back to default may result in color shift. C:\\Users\\belac\\source\\repos\\Cosmic-Shore\\Assets\\_Graphics\\Video\\Ark\\bench_Nocturne_pickup.mp4"},
+      {"t": 898.352, "type": "log", "msg": "Unexpected timestamp values detected. This can occur in H.264 videos not encoded with the baseline profile. Timestamps will be skewed to correct the playback for C:\\Users\\belac\\source\\repos\\Cosmic-Shore\\Assets\\_Graphics\\Video\\Ark\\bench_Nocturne_putdown.mp4"},
+      {"t": 898.355, "type": "warning", "msg": "Color primaries 0 is unknown or unsupported by WindowsMediaFoundation. Falling back to default may result in color shift. C:\\Users\\belac\\source\\repos\\Cosmic-Shore\\Assets\\_Graphics\\Video\\Ark\\bench_Nocturne_putdown.mp4"},
+      {"t": 898.543, "type": "log", "msg": "First video frame not zero: 2 (0.066667s). Result may be out of sync. Please make sure tracks all start at 0 in C:\\Users\\belac\\source\\repos\\Cosmic-Shore\\Assets\\_Graphics\\Video\\Ark\\converter_Nocturne_loop.mp4"},
+      {"t": 898.546, "type": "warning", "msg": "Color primaries 0 is unknown or unsupported by WindowsMediaFoundation. Falling back to default may result in color shift. C:\\Users\\belac\\source\\repos\\Cosmic-Shore\\Assets\\_Graphics\\Video\\Ark\\converter_Nocturne_loop.mp4"},
+      {"t": 898.698, "type": "log", "msg": "Unexpected timestamp values detected. This can occur in H.264 videos not encoded with the baseline profile. Timestamps will be skewed to correct the playback for C:\\Users\\belac\\source\\repos\\Cosmic-Shore\\Assets\\_Graphics\\Video\\Ark\\converter_Nocturne_done.mp4"},
+      {"t": 898.701, "type": "warning", "msg": "Color primaries 0 is unknown or unsupported by WindowsMediaFoundation. Falling back to default may result in color shift. C:\\Users\\belac\\source\\repos\\Cosmic-Shore\\Assets\\_Graphics\\Video\\Ark\\converter_Nocturne_done.mp4"},
+      {"t": 2385.406, "type": "log", "msg": "[DiagnosticsHUD] capture Menu_Main-slow 15 → capture 'Menu_Main-slow': burst, diag 15s, prof 180 frames, renderers, cells → one file. Hands off the editor until it says saved."},
+      {"t": 2400.677, "type": "log", "msg": "[DiagnosticsHUD] Diagnostic saved: C:\\Users\\belac\\OneDrive\\Documents\\CosmicShore Diagnostics\\diag_Menu_Main_Menu_Main-slow_20261229_100837.json"},
+      {"t": 2414.715, "type": "log", "msg": "[DiagnosticsHUD] prof: 180 frames - main thread 55.9 ms avg (p99 140.6, max 148.3), PlayerLoop 52.5 (max 144.7) - top self: Idle 11.22, LightFauna.Tick.PrismScan 7.41, LightFauna.Feed 4.29 - top alloc: Vessel.Prism.CreateBlock 2.5 KB/f - saved C:\\Users\\belac\\OneDrive\\Documents\\CosmicShore Diagnostics\\prof_Menu_Main_Menu_Main-slow_20261229_100851.json"},
+      {"t": 2415.782, "type": "log", "msg": "[DiagnosticsHUD] cells: 1 | flora objects 21, fauna objects 14 | cell 0 'Garland Cell Config' Calm spawner=RandomLifeSpawner flora 21 fauna 14 planting on\n  saved C:\\Users\\belac\\OneDrive\\Documents\\CosmicShore Diagnostics\\cells_Menu_Main_20261229_100852.json"},
+      {"t": 2416.343, "type": "log", "msg": "[DiagnosticsHUD] capture saved: C:\\Users\\belac\\OneDrive\\Documents\\CosmicShore Diagnostics\\capture_Menu_Main_Menu_Main-slow_20261229_100852.json — type 'capture copy' and paste it"},
+      {"t": 2522.515, "type": "log", "msg": "[LoadInsights] ● Recording load — Game launch — SkimRace → MinigameSkimRace"},
+      {"t": 2530.478, "type": "log", "msg": "[DiagnosticsHUD] capture Menu_Main-slower 15 → capture 'Menu_Main-slower': burst, diag 15s, prof 180 frames, renderers, cells → one file. Hands off the editor until it says saved."},
+      {"t": 2534.535, "type": "log", "msg": "Container Menu_Main (1581007621) disposed"},
+      {"t": 2534.746, "type": "log", "msg": "Scene (MinigameSkimRace) Bindings Installed"},
+      {"t": 2538.76, "type": "log", "msg": "[SkimRaceAI] Bob flies the Skim Race pilot (skimrace-v4-time-arcade, I3, CrystalTrackObjective, Hard: reaction 0.12 s, mistake chance 0.02)."},
+      {"t": 2538.775, "type": "log", "msg": "[SkimRaceAI] Mark flies the Skim Race pilot (skimrace-v4-time-arcade, I3, CrystalTrackObjective, Hard: reaction 0.12 s, mistake chance 0.02)."},
+      {"t": 2540.686, "type": "warning", "msg": "[Net] The game froze for 9.6 s in Menu_Main, ending in MinigameSkimRace while online. Unity Relay drops a connection after about 10 s without traffic, so this session may end with 'player timed out due to inactivity' (Docs/PartySystem/BUGS.md B36).", "at": "CosmicShore.Utility.FrameStallWatch:ObserveFrame (string) (at C:/Users/belac/source/repos/Cosmic-Shore/Assets/_Scripts/Utility/FrameStallWatch.cs:172)"},
+      {"t": 2541.761, "type": "warning", "msg": "[Net] What held that frozen frame: PlayerLoop 9838 ms; EarlyUpdate.UpdatePreloading 7756 ms; Loading.UpdatePreloading 7756 ms; Application.Integrate Assets in Background 7756 ms; Application.LoadLevelAsync Integrate 6058 ms; EarlyUpdate.ScriptRunDelayedStartupFrame 1507 ms; Loading.AwakeFromLoad 1206 ms; GC.Collect 1166 ms", "at": "CosmicShore.Utility.FrameStallWatch:ObserveFrame (string) (at C:/Users/belac/source/repos/Cosmic-Shore/Assets/_Scripts/Utility/FrameStallWatch.cs:130)"},
+      {"t": 2546.413, "type": "log", "msg": "[DiagnosticsHUD] Diagnostic saved: C:\\Users\\belac\\OneDrive\\Documents\\CosmicShore Diagnostics\\diag_MinigameSkimRace_Menu_Main-slower_20261229_101103.json"},
+      {"t": 2551.172, "type": "log", "msg": "[LoadInsights] ■ Load report ready — 28.65s · Loaded — arena complete (laid + grown), connecting screen done → C:/Users/belac/AppData/LocalLow/Froglet Games/Cosmic Shore\\Benchmarks/LoadInsights\\load_MinigameSkimRace_20261229_181107_08eb5bf1a9be.json"},
+      {"t": 2568.312, "type": "log", "msg": "[SkimRacePilot] Bob: course built (824 prisms, 9846 u)."},
+      {"t": 2568.37, "type": "log", "msg": "[SkimRacePilot] Mark: course built (824 prisms, 9846 u)."},
+      {"t": 2571.011, "type": "log", "msg": "[DiagnosticsHUD] prof: 180 frames - main thread 121.6 ms avg (p99 465.3, max 1487.3), PlayerLoop 117.5 (max 1479.8) - top self: Destroy 70.45, Idle 6.13, UnityEngine.CoreModule.dll!::UpdateFunction.Invoke() [Invoke] 5.22 - top alloc: UnityEngine.CoreModule.dll!::UpdateFunction.Invoke() [Invoke] 109.6 KB/f - saved C:\\Users\\belac\\OneDrive\\Documents\\CosmicShore Diagnostics\\prof_MinigameSkimRace_Menu_Main-slower_20261229_101127.json"},
+      {"t": 2571.055, "type": "log", "msg": "[DiagnosticsHUD] cells: 1 | flora objects 28, fauna objects 16 | cell 0 'Skim Race I3 Cell Config' Calm spawner=IntensityWiseLifeSpawner flora 28 fauna 16 planting on\n  saved C:\\Users\\belac\\OneDrive\\Documents\\CosmicShore Diagnostics\\cells_MinigameSkimRace_20261229_101127.json"},
+      {"t": 2571.091, "type": "log", "msg": "[DiagnosticsHUD] capture saved: C:\\Users\\belac\\OneDrive\\Documents\\CosmicShore Diagnostics\\capture_MinigameSkimRace_Menu_Main-slower_20261229_101127.json — type 'capture copy' and paste it"},
+      {"t": 2631.138, "type": "log", "msg": "[DiagnosticsHUD] capture SkimRace 15 → capture 'SkimRace': burst, diag 15s, prof 180 frames, renderers, cells → one file. Hands off the editor until it says saved."},
+      {"t": 2646.221, "type": "log", "msg": "[DiagnosticsHUD] Diagnostic saved: C:\\Users\\belac\\OneDrive\\Documents\\CosmicShore Diagnostics\\diag_MinigameSkimRace_SkimRace_20261229_101242.json"},
+      {"t": 2650.753, "type": "log", "msg": "[DiagnosticsHUD] prof: 180 frames - main thread 16.4 ms avg (p99 26.0, max 34.8), PlayerLoop 14.0 (max 28.8) - top self: SkimRace.Driver.GuardMass 1.33, WaitForJobGroupID 0.74, SkimRace.Pilot.FillObstacles.Query 0.64 - top alloc: UnityEngine.CoreModule.dll!::UpdateFunction.Invoke() [Invoke] 1.9 KB/f - saved C:\\Users\\belac\\OneDrive\\Documents\\CosmicShore Diagnostics\\prof_MinigameSkimRace_SkimRace_20261229_101247.json"},
+      {"t": 2650.874, "type": "log", "msg": "[DiagnosticsHUD] cells: 1 | flora objects 28, fauna objects 57 | cell 0 'Skim Race I3 Cell Config' Calm spawner=IntensityWiseLifeSpawner flora 28 fauna 57 planting on\n  saved C:\\Users\\belac\\OneDrive\\Documents\\CosmicShore Diagnostics\\cells_MinigameSkimRace_20261229_101247.json"},
+      {"t": 2650.97, "type": "log", "msg": "[DiagnosticsHUD] capture saved: C:\\Users\\belac\\OneDrive\\Documents\\CosmicShore Diagnostics\\capture_MinigameSkimRace_SkimRace_20261229_101247.json — type 'capture copy' and paste it"},
+      {"t": 2677.653, "type": "log", "msg": "[GameModeProgressionService] SkimRace intensity-4 goal NOT met this game — WinMatch was 0, needs ≥ 1."},
+      {"t": 2677.664, "type": "log", "msg": "[SkimRaceBenchmark] race 0 I3 seed 1727558221: FAIL finish=109.56s ai=Gold 28/28 finish 109.56s > 70.0s"},
+      {"t": 2678.027, "type": "log", "msg": "[HumanFlightRecorder] 1018 samples (race over) -> C:\\Users\\belac\\OneDrive\\Documents\\CosmicShore Diagnostics\\Flights\\flight_SkimRace_Squirrel_20261229_101314.json"},
+      {"t": 2704.83, "type": "log", "msg": "[LoadInsights] ● Recording load — Return to menu — MinigameSkimRace → Menu_Main"},
+      {"t": 2704.997, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at C:/Users/belac/source/repos/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1143)"},
+      {"t": 2707.376, "type": "log", "msg": "Container MinigameSkimRace (-1163440491) disposed"},
+      {"t": 2707.778, "type": "warning", "msg": "[OfflineUIGate] 'Mission_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/belac/source/repos/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 2707.779, "type": "warning", "msg": "[OfflineUIGate] 'ToyboxScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/belac/source/repos/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 2707.779, "type": "warning", "msg": "[OfflineUIGate] 'MissionScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/belac/source/repos/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 2707.78, "type": "warning", "msg": "[OfflineUIGate] 'Arena_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/belac/source/repos/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 2707.781, "type": "warning", "msg": "[OfflineUIGate] 'Toybox_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/belac/source/repos/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 2707.781, "type": "warning", "msg": "[OfflineUIGate] 'ArenaScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/belac/source/repos/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 2707.784, "type": "warning", "msg": "[OfflineUIGate] 'Arcade_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/belac/source/repos/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 2707.785, "type": "warning", "msg": "[OfflineUIGate] 'ArcadeScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at C:/Users/belac/source/repos/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 2707.786, "type": "log", "msg": "Scene (Menu_Main) Bindings Installed"},
+      {"t": 2715.464, "type": "log", "msg": "[LoadInsights] ■ Load report ready — 10.63s · Menu shown - the splash faded → C:/Users/belac/AppData/LocalLow/Froglet Games/Cosmic Shore\\Benchmarks/LoadInsights\\load_Menu_Main_20261229_181352_3ae64c22c6b2.json"},
+      {"t": 2731.837, "type": "log", "msg": "[BugLedger] Validated & closed: \"[FMODOneShotVolumeHelper] '{59f0cd35-6a01-4476-9879-318f40186599} (event:/SFX/Oneshots/Gameplay sfx/Boost Activate)' is \" — silent across 2 clean PlayMode sessions (last: 2726s play run, exiting play mode). Archived to BugLedger/resolved/."}
+    ]
+  }
+}
