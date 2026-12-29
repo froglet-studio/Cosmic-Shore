@@ -13492,6 +13492,15 @@ spacing follows its body (`SeparationRadius` 30.66 -> 112.5, `FeedingClusterRadi
 102.2 -> 150 so it stays above separation); its senses stay world. Its SKIN's head basket is still the §64.8 cavity
 question.
 
+**The biggest shields are limited (play-tested in the default lava-lamp cell, 2026-12-29: "so humongous, we need to
+lower their max size by 50PERCENT").** The two largest shielded prisms of any creature both swim in Garland: the Mass
+shark's dorsal (28.7 u, an 86 u shield) and the Mass QuadFish's four fins (25.5 u, 76 u). `FaunaVariantTuning.
+MaxShieldedPrismSize` (shark 14.3, QuadFish 12.7, half of each) shrinks a longer prism whole, where it sits, when
+`ArmourBody` shields it (`Fauna.LimitShieldedSize`). The body scale is untouched, so the heart's swing is only clearer
+and `SpaceLengthOverMass` still holds; teeth and the other three elements keep their sizes. It holds in every cell that
+uses those two configs. Garland's own super-shielded cubes came down with them (terrace keys 11 -> 5.5, blossom bosses
+6 -> 5.5; `author_garland_cell.py`).
+
 `SwarmTadpoleFauna` and `SubstrateAgentFauna` are not armoured: their body's danger and shield are their behaviour (the
 swarm tiers).
 
