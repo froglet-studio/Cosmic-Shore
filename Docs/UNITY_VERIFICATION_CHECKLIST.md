@@ -44469,10 +44469,13 @@ compile, no EditMode test and no flight in Unity was run; `unity_refcompile` was
 Supersedes the entry below on this branch. `CoronaStinger`, `CoronaStingerPlan`, `CoronaSettings.asset`.
 Nothing was compiled, tested or flown in Unity; `CORONA.md`, "AI (step 3), 2026-12-29" has the headless results.
 
-1. The project compiles; EditMode `CoronaStingerPlanTests` passes (not run anywhere yet).
+1. The project compiles; EditMode `CoronaStingerPlanTests` passes (its 9 tests pass outside Unity, against
+   Amoebius's engine; not run in Unity).
 2. Arcade > Corona with AI seats: the Console no longer warns that the AI stingers are not armed.
 3. One match against Legendary: the AI Mantas come through the heart again and again, graze a bomb onto a rival they
    meet, and touch a crystal to set it off. They do not leave the cell or circle a crystal.
+4. The same match against Easy: it is clearly easier than Legendary, and still plants and cashes now and then.
+5. How long does a match last? AI against AI at Legendary it is about a minute headless, where the plan wants 3 to 5.
 
 ## 🔴 Corona: the AI stingers have never been armed; a fix exists and is held back (2026-12-28, `claude/ai-train-corona-1228`, NOT RUN IN EDITOR)
 
