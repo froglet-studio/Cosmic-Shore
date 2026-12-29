@@ -149,7 +149,7 @@ and was not touched.
   them unarmed.
 
 <!-- ai-step3-table:start -->
-Search seeds 1, 2, 3; 51 matches flown so far. I1-I4 are points a seat a minute; petals are taken a seat a minute.
+Search seeds 1, 2, 3; 52 matches flown so far. I1-I4 are points a seat a minute; petals are taken a seat a minute.
 
 | Candidate | Seeds | Composite | Shipped, same seeds | I1 | I2 | I3 | I4 | Petals I1-I4 | Mean match s | Ended on target | Result |
 |---|---|---:|---:|---:|---:|---:|---:|---|---:|---:|---|
@@ -181,6 +181,7 @@ The one-rung screen (I2, seed 1, 300 s). Shipped's own three I2 matches scored 0
 | `aiSkimStandoff=3.5` | 0.40 | 8 | 0.00 | 300 | ABOVE shipped's range: flown on all four rungs |
 | `aiSkimStandoff=14` | 0.05 | 1 | 0.00 | 300 | inside shipped's single-match range |
 | `aiGateError=0.05` | 0.00 | 0 | 0.00 | 300 | inside shipped's single-match range |
+| `aiGateError=0.2` | 0.05 | 1 | 0.00 | 300 | inside shipped's single-match range |
 <!-- ai-step3-table:end -->
 
 ## Known limits, to confirm in the editor
