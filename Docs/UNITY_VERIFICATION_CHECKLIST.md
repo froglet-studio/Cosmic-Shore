@@ -44464,6 +44464,16 @@ compile, no EditMode test and no flight in Unity was run; `unity_refcompile` was
    reached 12 points in about 20 s headless (was about 52 s).
 4. Does the AI still take wildlife when no rival is within 120 u?
 
+## 🔴 Corona: the AI stingers are armed and rewritten (2026-12-29, `claude/ai-corona-stinger-1229`, NOT RUN IN EDITOR)
+
+Supersedes the entry below on this branch. `CoronaStinger`, `CoronaStingerPlan`, `CoronaSettings.asset`.
+Nothing was compiled, tested or flown in Unity; `CORONA.md`, "AI (step 3), 2026-12-29" has the headless results.
+
+1. The project compiles; EditMode `CoronaStingerPlanTests` passes (not run anywhere yet).
+2. Arcade > Corona with AI seats: the Console no longer warns that the AI stingers are not armed.
+3. One match against Legendary: the AI Mantas come through the heart again and again, graze a bomb onto a rival they
+   meet, and touch a crystal to set it off. They do not leave the cell or circle a crystal.
+
 ## 🔴 Corona: the AI stingers have never been armed; a fix exists and is held back (2026-12-28, `claude/ai-train-corona-1228`, NOT RUN IN EDITOR)
 
 **What was found.** `CoronaController.OnCountdownTimerEnded` looks for a `SpawnableCorona` in the scene. The cell lays

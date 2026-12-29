@@ -91,33 +91,35 @@ margin. The shapes, the gate counts and the crystal ladder are the drawing's.
 
 `CoronaStinger` arms every AI Manta with `AIPilot.SetExternalTargetProvider` and **presses nothing**: every Charge verb
 is passive, and the hull's own autopilot drive Soars on a straight stick (`MantaAnalogTurnBoostExecutor`). It reads the
-bomb bay (`MantaStingActionExecutor`: `ArmedBombs`, `PlantedBombs`, `FuseRemaining`) to choose a goal:
+bomb bay (`MantaStingActionExecutor`) to choose a goal; the decisions are pure functions in `CoronaStingerPlan`
+(`CoronaStingerPlanTests`). Rewritten 2026-12-29.
 
-1. **Silenced** (the rung's chance to break off): the heart's nearest omni crystal.
-2. **Time to cash** (planted bombs at the rung's count, or the fuse at the rung's seconds): the nearest omni crystal.
-3. **A bomb of energy**: the cheapest rival not already carrying a bomb, led by its velocity, passed off its hull by
-   the rung's graze offset.
-4. **No energy**: along the nearest shell at the rung's standoff (inside skimmer reach, outside hull reach).
+1. **Heart / Cash**: the omni crystal it reaches soonest, one a team-mate is not nearer to. The touch blooms round its
+   own hull and sets off every bomb it has planted.
+2. **Plant**: with a bomb held and room on the board, a pass off a rival's hull, only when the two will really meet
+   within `aiPassSeconds`, near its course and inside `aiLeashRadius` of the heart. It never chases.
+3. **RunOut / Arm**: once the crystal is behind, straight out for a run-up; with no bomb, along the nearest shell at
+   the rung's standoff. A silenced pilot that breaks off waits out its silence here, up to `aiFurthestTurns`.
 
-**Routing through the gates.** A goal in another band (between other shells) is reached through the arena's own
-gates (`SpawnableCorona.GateDirection`, the geometry the C# lays): line up on the gate's axis outside it, fly through,
-and bend round the inner shell when a straight chord would cut it.
+**Gates.** Coming in, it goes through a gate (`SpawnableCorona.GateDirection`) when one lies within
+`aiGateDetourDegrees` of its straight line. Otherwise it flies straight and may clip a tile, as the platform steering does.
 
 | Ladder (Easy, Medium, Hard, Legendary) | |
 |---|---|
 | `aiRetargetSeconds` | 1.2, 0.9, 0.6, 0.4 |
-| `aiHuntRange` | 350, 500, 650, 850 u |
-| `aiLeadSeconds` | 0, 0.15, 0.3, 0.45 |
+| `aiHuntRange` | 150, 220, 300, 380 u |
+| `aiLeadFraction` | 0.4, 0.6, 0.8, 1 of the true lead |
 | `aiGrazeOffset` | 9, 7, 5, 4 u off the rival's hull |
 | `aiSkimStandoff` | 10, 9, 8, 7 u off a shell |
 | `aiGateError` | 0.5, 0.35, 0.2, 0.1 of a gate's radius |
-| `aiCashAtBombs` | 1, 2, 3, 3 |
+| `aiCrystalError` | 24, 14, 6, 0 u |
+| `aiCashAtBombs` | 1, 1, 2, 2, never more than there are rivals |
 | `aiCashAtFuseSeconds` | 11, 9, 7, 6 s |
 | `aiBreakOffWhenSilencedChance` | 0, 0.5, 1, 1 |
 | `aiSilencedPreyFocus` | 1, 1, 1.5, 2 |
 
 Difficulty is the seat's AI level (`GameDataSO.AIDifficultyFor`), never the intensity; the generator fails if the
-stinger reads `SelectedIntensity`, presses an input or stops routing through `GateDirection`.
+stinger reads `SelectedIntensity`, presses an input or stops using `GateDirection`.
 
 **Not an offline race model.** Corona has no offline sim of the Manta's flight, so a compute search cannot train its
 AI yet. The `charge-arcade` step of `Docs/AI_SYSTEM/AI_PLAN.md` is where a trained Manta genome would come from.
@@ -250,6 +252,21 @@ this branch's tip flies Corona exactly as bleeding-edge does (platform steering)
 the stinger, is Yash's and Shombith's call. Not checked: anything in Unity or against a person
 (`Docs/UNITY_VERIFICATION_CHECKLIST.md` has the editor checks); `StandoffController` finds its arena the same way and
 very likely has the same unarmed AI. No `loop.json` change was made.
+
+## AI (step 3), 2026-12-29: the stinger reworked and armed (IN PROGRESS)
+
+Plan step `charge-arcade`. The arming fix is back and the stinger is the one described under "AI: the stinger". Same
+match and score as 2026-12-28 (headless Amoebius, Legendary, 2v2, 300 s or the 15-point target). **Not confirmed yet:**
+seeds 1-3 and the fresh seeds 101-103 against the unarmed game are still to be flown. Do not merge before they are.
+
+| Seed 1, one match each | Armed, first build | Unarmed (what ships) |
+|---|---|---|
+| I2 | 4.42 points a seat a minute, ended at 75 s | 2.99 and 5.52 (the same seed twice), 116 s and 41 s |
+| I4 | 5.82, ended at 44 s | 4.11, ended at 80 s |
+
+No petals were taken in the two armed matches. The first build let a silenced pilot run out to 900 u; the committed
+code caps that and has not been scored. These are mirror matches: the score is how much combat the AI makes, not
+whether it is a better opponent for a person. The Manta is still one of the nine vessels flagged for redesign.
 
 ## Known limits, to confirm in the editor
 
