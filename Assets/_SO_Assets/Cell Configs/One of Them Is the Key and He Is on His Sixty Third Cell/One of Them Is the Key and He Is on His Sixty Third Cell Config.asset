@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One of Them Is the Key and He Is on His Sixty Third Cell Config
+  m_EditorClassIdentifier:
+  CellName: One of Them Is the Key and He Is on His Sixty Third
+  Description: It was only that he had hung it up on the tree while he had his sandwich. And there had been a bit of a breeze. And he took it down again and he thought, that is heavy. And he went down the steps with it. And there was a man in there, he was meant to have been let out at ten. And the jailer said good morning, and he put one in. And it bent. And he tried the next. And the man said, there is no rush. And they got to talking. And he had tried nineteen. And the man had a sister in the same town. And the ones that he had tried he was dropping on the floor, and there was a bit of damp, there was a crack in it with some earth. And they had their dinner through the bars. And it was sixty three. And that was in the March. And there were some small leaves. And neither of them liked to say anything. And it was a good strong tree by the time that they got to eighty. And it had come up under the door, and it was pushing. And one morning it went, ping. And the door was lying in the corridor. And the man said, have you got many more to do. And he counted, and it was ten. And the man sat down again. Fly round the ring and in and out of the keys, and see if you can hear one that is iron.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dc3397bb74bc3892000109a30b94d36d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90ebb8a17b90206c4c488446c6d6d8ff, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4a7adc6a7161d0033a9e178d5960f91e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 37c72778ea841dee19c14b0d8cfcbcea, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2600
+    RestlessExit: 2400
+    FrenzyEnter: 6900
+    FrenzyExit: 6300
+    RestlessEnterVolume: 20322200
+    RestlessExitVolume: 20319000
+    FrenzyEnterVolume: 20368600
+    FrenzyExitVolume: 20359000

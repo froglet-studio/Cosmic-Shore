@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Still Got the Hat Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Still Got the Hat
+  Description: It used to be horses. There'd be a bell, and they'd bring the horses out, and the dog went first. That was the job. He ran down the road in front of them barking, so people would get out of the way, and when they got there he sat with the horses and told them it was only a fire. And then one day it was an engine. It had its own bell. And somebody said, well, what about the dog, and nobody could think who'd tell him. So he's still here. He's got a basket under the coats. He's got a hat. He's in the photograph. He goes round the schools, and he lies down on the floor and shows them how you crawl out under the smoke, he's very good at that. And when the bell goes he gets up. He's at the door before anybody. And they go off up the road without him, and he sits by the hose, and he counts them back in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2c89fab229c414938808ff841e618fff, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5a198f8804a6ba88e47586716139fa4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 08096876bee83404aa1278cb00b82ab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: df9af09b205055c38ba02bfcd4966934, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2eb35c774de5b40e16859af2b9877979, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 18900
+    FrenzyExit: 18300
+    RestlessEnterVolume: 38586200
+    RestlessExitVolume: 38583000
+    FrenzyEnterVolume: 38635600
+    FrenzyExitVolume: 38626000

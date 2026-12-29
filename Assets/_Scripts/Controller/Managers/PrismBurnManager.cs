@@ -340,7 +340,8 @@ namespace CosmicShore.Gameplay
                 // Mass-5 plasma claw: fire STEALS — the prism joins the igniter's team.
                 // (Shielded prisms decay their shield instead — Steal's own semantics —
                 // giving a natural two-stage burn for shielded volume.)
-                prism.Steal(state.Igniter, state.IgniterDomain);
+                // In a Frenzy cell the fire destroys instead (FrenzyVesselRules).
+                FrenzyVesselRules.StealOrDestroy(prism, state.Igniter, state.IgniterDomain, Random.onUnitSphere * 0.5f);
             }
             else
             {

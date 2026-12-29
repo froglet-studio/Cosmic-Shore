@@ -45,7 +45,13 @@ namespace CosmicShore.Content.Textures
             loader.Importers[typeof(Texture2D)] = r => importer.LoadTexture(r);
         }
 
-        static bool IsImage(string path)
+        internal static ImageResult Decode(string path)
+        {
+            using var stream = File.OpenRead(path);
+            return ImageResult.FromStream(stream, ColorComponents.RedGreenBlueAlpha);
+        }
+
+        internal static bool IsImage(string path)
         {
             var ext = Path.GetExtension(path).ToLowerInvariant();
             return ext is ".png" or ".jpg" or ".jpeg" or ".tga" or ".psd" or ".bmp" or ".gif";
@@ -67,11 +73,7 @@ namespace CosmicShore.Content.Textures
                 var meta = _db.Meta(g);
                 var ti = meta?["TextureImporter"] as YMap ?? new YMap();
                 ImageResult img;
-                try
-                {
-                    using var stream = File.OpenRead(path);
-                    img = ImageResult.FromStream(stream, ColorComponents.RedGreenBlueAlpha);
-                }
+                try { img = _db.Ahead?.Image(g, path) ?? Decode(path); }
                 catch (Exception e)
                 {
                     Debug.LogWarning($"[Content] could not decode {path}: {e.Message}");

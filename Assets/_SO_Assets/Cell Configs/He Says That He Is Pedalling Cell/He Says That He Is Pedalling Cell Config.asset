@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Says That He Is Pedalling Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Says That He Is Pedalling
+  Description: It was going to be a tandem. There was her, and there was him, and it was a very nice afternoon. And then his brother said is there any room. And you can always weld a bit on. So then it was the brother, and the brother had a friend, and there was a poplar who did not say who he was with. And they set off in 1911. They can not stop, is the thing. There is one brake and it is at the front, and she did put it on once, by a pub, and the back half did not hear about it until Thursday. They have to pass it down. She says, left. And he says, left, and he says, left, and by the time that it gets to the beech it is, has anybody left. And they lean. And if you are in the middle you do not see anything at all, it is just the back of a larch. There is a fly in there that has been the whole way. And it is so heavy, and there is every one of them thinking that it is only them doing it. And there is one at the back. And he says that he is. You ask him. He says, I am, I am going like the clappers. He has got a sandwich. Fly along beside them, right round the light, from the bell to the back light, and look at his feet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0410d766a1cc1bf4016b381204d2fd7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6929d7e7688feea9a33443a212c6aeff, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 42d3489d65b24485282a6341d507fb53, type: 3}
+  Sky: {fileID: 2100000, guid: 2f0624a7a6a65a9bfd2214c84970f6da, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6aaf8f4731f41f600a4a1f0603e888ae, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 44c40581d0e1b5102930220439ad3c2c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 8500
+    FrenzyExit: 7900
+    RestlessEnterVolume: 7710200
+    RestlessExitVolume: 7707000
+    FrenzyEnterVolume: 7757600
+    FrenzyExitVolume: 7748000

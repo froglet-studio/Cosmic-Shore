@@ -1,0 +1,11 @@
+{
+  "id": "2026-12-20-the-hub-can-now-start-an-ai-seat-a-secon-466178",
+  "to": "Yash",
+  "by": "Shombith",
+  "date": "2026-12-20T13:08:27+00:00",
+  "area": "Amoebius multiplayer (Port player and launcher)",
+  "summary": "The Hub can now start an AI seat: a second warm player (--ai-pilot, warm link ai=1, profile hub-ai) that joins a party match like a guest, presses GO and is flown by the game's AI. Also fixes HubParty never ticking in the window loop (a windowed guest never took the invite). Your open PR 3015 touches the same launcher and player files, and its 'join SESSION' control verb clashes with Play together's merged 'join MODE' (PR 3018): one of them needs another name.",
+  "branch": "claude/project-thread-ypo8b1",
+  "pr": 3020,
+  "commit": "589575b8e"
+}

@@ -41,7 +41,7 @@ shut down on 2026-11-23 (Shombith): the last import ran, then the personal API k
 The importer (`import_posthog.py`, the `import-posthog` command) was removed with them, since there is no project left
 to read; it is in git history before that commit. The events themselves stay in `events.db` and its backups.
 
-## Updates (nightly, by itself)
+## Updates (nightly, by itself, or from GitHub Actions)
 
 `self-update.sh`, installed as `/usr/local/bin/froglet-analytics-update` and run by `froglet-analytics-update.timer`
 at 04:20 UTC: it fetches the branch the server follows (`/var/lib/froglet-analytics/branch`), switches to
@@ -49,6 +49,17 @@ at 04:20 UTC: it fetches the branch the server follows (`/var/lib/froglet-analyt
 only if they pass (a failure keeps the running code and is retried the next night). Log:
 `journalctl -u froglet-analytics-update`; run it now: `sudo froglet-analytics-update`. Checked in a sandbox through
 up to date, update, failing tests (kept the old code), merged branch (moved to bleeding-edge) and deleted branch.
+
+**From GitHub Actions, no terminal** (Shombith, 2026-12-23). The Cosmic-Shore workflow **Analytics update**
+(`.github/workflows/analytics-update.yml`) runs on every merge into `bleeding-edge` that changes this server, the
+console or `Docs/Analytics/EVENT_SCHEMA.json`, and by hand from Actions > Analytics update > Run workflow. It sends
+`POST /v1/update` with the repository secret `ANALYTICS_ADMIN_KEY` (a key in `admin_keys`); the server only writes
+`/var/lib/froglet-analytics/update-requested`, and the systemd unit `froglet-analytics-update.path` runs the same
+self-update as root (tests first). The job then waits until `/healthz`'s `commit` changes. The VM needs no GitHub
+token: Cosmic-Shore is public, and a refused token falls back to fetching without it (the `froglet-analytics-vm` token
+expired in 2026-12 and the old script stopped updating). `self-update.sh` installs the path unit itself, so a VM set
+up before it gets it at its first update on the new code.
+
 
 ## Pieces
 
@@ -487,6 +498,39 @@ Froglet's browser tabletop game (`froglet-studio/TumultTTG`); its web version se
 
 This replaced the plan of 2026-11-20 to run Tumult as a second instance of the server beside this one (its own service,
 port, keys and address): that instance was never set up, so its address never answered and no Tumult data was kept.
+
+## The website's traffic sources (Shombith, 2026-12-15)
+
+Asked for: "from where the traffic came from is it linkedin, tiktok, google and provide us with an analytics in the
+analytics console ... and the atlas too. We need to get all the data of the website in an authentic way."
+
+**The sender.** froglet.games (froglet-studio/Cosmic-Shore-landing-page) has its own counter, `js/traffic.js`, and is a
+third "game" here, `website` (`GAMES`, on by default in `games`): its own store, its event list and public key read
+nightly from that repository's `_analytics/` on `main`. Four events: `site_visit_started` (the first page of a visit,
+with its UTM tags, the referring host, which ad click id was present, which app's built-in browser it is),
+`page_viewed`, `page_engaged` (10 s in view, a quarter scrolled, or a click) and `link_clicked` (a store, the Toybox,
+Windrift, Discord, another site).
+
+**Authentic, by rules a reader can check** (`analytics_traffic.py`):
+- **Bots.** The page sends nothing from a browser that says it is automated (`navigator.webdriver`), a crawler or link
+  preview user agent, or a prerender nobody opened. Here, a visitor-day past 200 page views is set aside as scripted
+  and the page shows how many.
+- **Consent.** Nothing with Global Privacy Control, Do Not Track or after Reject. Before Accept the id lasts one visit
+  (sessionStorage); after Accept a random id is kept so a returning visitor counts once.
+- **Three numbers, never one.** Visits, engaged visits and unique visitors (counted per window here, never written
+  with an id to `aggregates.db`).
+- **Source, first rule that applies:** UTM tags; an ad click id (gclid, msclkid, ttclid, li_fat_id, twclid; fbclid is
+  Organic social); the referring host (search engines, social networks, mail, else Referral; froglet.games is not a
+  source); the in-app browser (LinkedIn and TikTok's apps often send no referrer); else Direct. The raw fields stay in
+  `events.db`, so a rule change re-counts every visit at the next rebuild.
+
+**Where to read it.** The console's game switch shows **froglet.games**; its **Traffic** page (`console/traffic.js`,
+`GET /v1/traffic?game=website&build&days&device`) has visits per day by channel, channels, sources, campaigns,
+landing pages, pages, countries, devices and clicks out by source. The Froglet Atlas's `data` view shows the same
+channels and sources as **Website traffic** (`fetch_analytics.py` writes `website.traffic` into its snapshot).
+
+**On the VM.** If `config.json` sets `games`, add `"website"` to it. The website's files must be on
+the landing page's `main` before the server can open it (it says "waiting" until then).
 
 ## Backups and restore
 

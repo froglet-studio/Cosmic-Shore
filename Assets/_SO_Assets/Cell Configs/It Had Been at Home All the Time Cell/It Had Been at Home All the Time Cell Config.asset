@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Been at Home All the Time Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Been at Home All the Time
+  Description: It was their little girl next door who was poorly, and a fairy came in and she said, she will not get better unless you get her the bluebird. The blue one that is happiness. And there were two of them, a boy and a girl, and they had not got any presents that year. And she gave him a hat with a diamond on it, and if you turn it round you can see what is inside of things. And the bread was a person, and so was the sugar, and the dog could talk. And they went off to look. They went where the dead grandmas and grandads are, and it was nice, they only wake up when you think about them. And they went to the night's house, and there were hundreds of blue ones in there. And they caught them, armfuls, and when they came out in the light they were all dead. And they went all over. And they woke up and it was morning, and there was their own one, in the cage in the kitchen, and it was quite blue. And it flew off.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3ab50f031ef207e18d5064f1e45dbd09, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: 2514a4252fd7f4a5bc01154f38b75de4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 99b631e1a5c57305ea7e132ff7f1f186, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2a2ee571612c716ef8a9626c13dfeaac, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 43160200
+    RestlessExitVolume: 43157000
+    FrenzyEnterVolume: 43206600
+    FrenzyExitVolume: 43197000

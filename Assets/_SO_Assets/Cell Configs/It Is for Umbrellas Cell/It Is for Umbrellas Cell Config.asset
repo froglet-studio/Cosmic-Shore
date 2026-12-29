@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is for Umbrellas Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is for Umbrellas
+  Description: The core is the pearl. There is a dragon goes after it, all the way round, he is painted on the inside. Nobody has ever seen him. They would have to put their head in. It says on the card that it is six hundred years old, and it is the only one, and there is a rope, and there is a man called Keith on a chair. They come by and they breathe on the glass. They say what it would fetch. There is a cricket in there called Mr. Lo, and he has read what it says at the bottom. It was the potter who put it, with his little finger, before it was dry. It does not say the emperor. It says, this one has come out a bit fat, it will do for the hall. And it had been so happy in the hall. It had rain in it, it had mud, there was a stick that had been to the mountains. And it was the Saturday, and it was coming down in rods. Keith had got the case open to do the glass. And there was a boy, he was about six and he was dripping. He looked all round Room Nine. He looked at the vase. Well, there is only one thing that it could be. He put it in ever so carefully, with the point down. There were a lot of bells after that. It had not felt like that since 1431. The dragon got a drop right on the nose.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5407cc506c6041474f24716fe98463d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 644126f3e525f503003deee35ad4f32b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e2a3e656d09aba0a1d1efa5157778f88, type: 3}
+  Sky: {fileID: 2100000, guid: e13523de815331c012243dfaf0f3bb75, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8284c18a803382d2b87e992c30ac983f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c1ebe54d06297b480f87de550c8078f1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 23000
+    FrenzyExit: 22400
+    RestlessEnterVolume: 113243200
+    RestlessExitVolume: 113240000
+    FrenzyEnterVolume: 113305600
+    FrenzyExitVolume: 113296000

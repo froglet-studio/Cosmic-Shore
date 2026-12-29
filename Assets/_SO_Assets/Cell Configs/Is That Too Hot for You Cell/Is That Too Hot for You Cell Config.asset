@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Is That Too Hot for You Cell Config
+  m_EditorClassIdentifier:
+  CellName: Is That Too Hot for You
+  Description: A tornado has got a Saturday job at the hairdresser's. It does the drying. Is that all right for you, it says, and four ladies go past the window still in their chairs with the magazines. It has only been told once about the budgie. Everybody comes out with the very same hair, straight up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 03c46dd319430fb8831cabde28c59e06, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cf3c644f587154be5e4b6976a46790e9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 596f23ff66406a5804e9d11f4eea7cbb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 24600
+    FrenzyExit: 24000
+    RestlessEnterVolume: 49340200
+    RestlessExitVolume: 49337000
+    FrenzyEnterVolume: 49392600
+    FrenzyExitVolume: 49383000

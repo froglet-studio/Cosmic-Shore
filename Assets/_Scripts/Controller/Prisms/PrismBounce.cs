@@ -50,6 +50,18 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
+        /// One key for the pair of prisms in index slots <paramref name="slotA"/> and <paramref name="slotB"/>, the same
+        /// whichever of them is the mover. When both move, each reports the contact, and <see cref="Impulse"/> already
+        /// changes both velocities: a mover of many prisms resolves each pair once per step, or the two part at
+        /// 1 + 2 x restitution times the closing speed instead of restitution times it.
+        /// </summary>
+        public static long PairKey(int slotA, int slotB)
+        {
+            int lo = Mathf.Min(slotA, slotB), hi = Mathf.Max(slotA, slotB);
+            return ((long)hi << 32) | (uint)lo;
+        }
+
+        /// <summary>
         /// A one-shot mover (the Rhino plough's throw, <paramref name="throwStep"/>) that met a prism at
         /// <paramref name="contactPoint"/>, a fraction <paramref name="t"/> of the way: where the rest of the throw ends,
         /// mirrored off the contact <paramref name="normal"/> and shortened by the restitution.

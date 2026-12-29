@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Puzzle Ball Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 691887aca8574c7f8efd4fa18f8a1974, type: 2}
+  - {fileID: 11400000, guid: 7402992bb08c6c676b27953c836c0ffe, type: 2}
+  - {fileID: 11400000, guid: b37922dba7f4e6ccba1475f7ecc59e6e, type: 2}
+  - {fileID: 11400000, guid: 92344411b0dca01b3fa4d82ba9f70d2d, type: 2}
+  - {fileID: 11400000, guid: 358ab01578d56fda7c8ef11171ebb86f, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: ca2696aa20bd63431b83189000747f71, type: 2}
+  - {fileID: 11400000, guid: 8c7ed57ef72ccc4cef52118e79f4d5d3, type: 2}
+  - {fileID: 11400000, guid: 61524ea0045693c9dbd3fa57c636adca, type: 2}
+  - {fileID: 11400000, guid: 834a27fa5fc35d7ca56cb7fbb3e3c63a, type: 2}
+  - {fileID: 11400000, guid: b5366216416d3717975993c2e0091d6a, type: 2}

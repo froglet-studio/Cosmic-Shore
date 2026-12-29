@@ -133,7 +133,8 @@ namespace CosmicShore.Gameplay
         {
             if (TryGetPlantPositionOverride(out var pinned)) transform.position = pinned;
             else transform.position = ResolveDispersalPoint(legacyRadius: 200f);
-            transform.rotation = Random.rotationUniform;
+            // a replicated copy stands in the attitude its server drew (Docs/ECOSYSTEM_NETWORK_SYNC.md §4)
+            transform.rotation = TryGetPlantRotationOverride(out var turned) ? turned : Random.rotationUniform;
             TakeAdoption();
         }
 

@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Not the Good Chair Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 4bd4a5a1d3e7576ea9abd405142abf3b, type: 2}
+  - {fileID: 11400000, guid: b0635722070d9ad3f50c1a9eecd2e058, type: 2}
+  - {fileID: 11400000, guid: 37b4953e57a286dd7d3d95812b210587, type: 2}
+  - {fileID: 11400000, guid: f87c95745a2105ef8605b5260e4a81c8, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 77567f83e6d5f5505fa7803631879283, type: 2}
+  - {fileID: 11400000, guid: f6ec89fc8b9c81f8e6d8b3e002143c2d, type: 2}
+  - {fileID: 11400000, guid: dd6f2115b6a018b2b500a9e28ceb7040, type: 2}
+  - {fileID: 11400000, guid: 2ade280b0eab3a0facf14e26267cd00a, type: 2}
+  - {fileID: 11400000, guid: 6d529e4932bd050a56f4c0a4bad1214e, type: 2}

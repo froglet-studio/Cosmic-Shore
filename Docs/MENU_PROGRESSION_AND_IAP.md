@@ -57,6 +57,8 @@ Do **not** remove `HangarScreen : IScreen` or the `_lastLoadFrame` double-load g
 > The active frontier of the quest chain also drives the **breadcrumb** (Call-to-Action) that
 > guides the player to the next thing to do — see `Docs/QUEST_TRACK_AND_BREADCRUMB.md`.
 
+> What each unlock and objective should PAY (Garrett, 2026-12-16): [`PROGRESSION_REWARDS.md`](PROGRESSION_REWARDS.md).
+
 ### 2a. Arcade game modes — quest chain
 
 A game card is **locked** iff `!GameModeProgressionService.IsGameModeUnlocked(mode)` (checked in `ArcadeExploreView.PopulateGameSelectionList`). `IsGameModeUnlocked(mode)` returns true when **any** of:

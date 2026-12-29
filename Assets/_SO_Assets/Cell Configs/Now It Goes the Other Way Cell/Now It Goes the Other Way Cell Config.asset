@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Now It Goes the Other Way Cell Config
+  m_EditorClassIdentifier:
+  CellName: Now It Goes the Other Way
+  Description: The core is the table top. It was only a small wobble. She put her elbow on it, and his coffee went into his lap. There is nothing to that, he said, you want a bit of card. He folded up the menu, and he got down underneath, and he told everybody to lift. Now it goes the other way. They have tried a beer mat, and two beer mats, and a sachet of brown sugar. Two engineers have come over from the bridge with a spirit level. They say that it is not the table, it is the square. The square goes down a bit at that side, and so does the town. There is a man under every leg now, and one of them is calling out numbers. Nobody has had any coffee since a quarter past ten. A waiter comes out, and he turns the table round by about an inch, and it stops. He goes back in. He does this nine times a day, and he has never told a soul.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8c72b6f488ccbd3b4da3559a9493195f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: 5c638d6de3be226e6a64153f372a5ddd, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 55ebccfde8414ee12fce04855e92a879, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f6014bb2aacab0620a6dba38aff8166f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 20800
+    FrenzyExit: 20200
+    RestlessEnterVolume: 163392200
+    RestlessExitVolume: 163389000
+    FrenzyEnterVolume: 163445600
+    FrenzyExitVolume: 163436000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Has Ever Got Past Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Has Ever Got Past Them
+  Description: There's acres of it. There's a shed as long as a street, and it's all barrels, and it's just sitting there in the dark getting better. So they'd got to have somebody. They'd a dog, and people were nice to the dog. And there was a brigadier, he kept birds, and he said, what you want is geese. They got six. They ended up with a hundred. And they walk round, they walk round all night in a line, and they've got very good eyes and they don't like anybody. They don't like the brigadier. There was a man got over the wall. He'd a sack and he'd a torch, he'd got it all planned. He'd got his wife outside with the engine running. And it's pitch black, and there's a sort of a hiss. And he shone the torch. He went back over that wall like a boy of nine. She said, did you get any. He said, drive. They got a medal, from the company. They tried to eat it. They did fifty-three years and there wasn't a bottle gone.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ed0944832f76ec2dc9fe92ab9dce759, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: da9205c5344b005f7222eff6480475d9, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7e6c527a30a48ce54a2f5a9e8aa37fc2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7a69fc73ba0a84ddc6a1d5a3839ab035, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 18100
+    FrenzyExit: 17500
+    RestlessEnterVolume: 54265200
+    RestlessExitVolume: 54262000
+    FrenzyEnterVolume: 54313600
+    FrenzyExitVolume: 54304000

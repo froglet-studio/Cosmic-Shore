@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only a Rug Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only a Rug
+  Description: He came in out of the rain. That was thirty years ago, and there was a fire, and he lay down in front of it, and he was very flat because he was very tired. The core is the tiger. The Colonel came down in the morning and said good heavens, I had forgotten that one. So he stayed. He keeps very still, and he keeps his mouth a bit open, because they expect it. It is a very nice house. There are kippers. They go down to the kitchen on the silver dish, and some of them do not get there, and the cook thinks that it is the vicar. The dog knows. The dog has always known, and she sleeps on him, because he is warm, and nobody has ever asked why a rug is warm. On Thursdays he has to be beaten. He goes out on the line, and he thinks about something else. The Colonel tells everybody how he shot him. It gets better every year. The tiger looks forward to it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f7059a9e144430493d7cf6e1f35b6720, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3c74e917fee5a4d884f7cbccd42fe895, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d380962abed5baf262560dc08f0686b4, type: 3}
+  Sky: {fileID: 2100000, guid: c8be0370283a5b415e4771066121566a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 049b4aa63fe718e7a900953f618074c1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 15e315a9871d1f0aa905150c17219aa6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 21700
+    FrenzyExit: 21100
+    RestlessEnterVolume: 50739200
+    RestlessExitVolume: 50736000
+    FrenzyEnterVolume: 50795600
+    FrenzyExitVolume: 50786000

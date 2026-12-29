@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Will Not Be Dry for a Hundred Years Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Will Not Be Dry for a Hundred Years
+  Description: A great curved wall being built across a gorge out of tall blocks, with buckets of wet concrete flying in on cables and men on ropes along the cliffs.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3c2d7613d950558624153e8a5f186705, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57d2d44ac33dc69378a512b0a51c3189, type: 3}
+  Sky: {fileID: 2100000, guid: 7046c01a03eec4843d76af11fe502f12, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 386c1a66f4cccc176c6c8e464203659e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 86573dde7f4d1a51183fb75da43e8434, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10000
+    RestlessExit: 9800
+    FrenzyEnter: 19500
+    FrenzyExit: 18900
+    RestlessEnterVolume: 73363200
+    RestlessExitVolume: 73360000
+    FrenzyEnterVolume: 73410600
+    FrenzyExitVolume: 73401000

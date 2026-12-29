@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Not One Orange in It Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Not One Orange in It
+  Description: The core is the one in the middle. It says oranges on the ticket. It is a very friendly net, they have all been in there since the shop, and he is sick with worry. He has been doing the voice. He is a clementine. He got in with them by mistake, at the depot, it was dark, and he thought, I will say something in the morning. And they are all so orange. The big one behind him never says a lot, but you can see that he is somebody. And there is a small fly who does the counting, she is called Miss Tolley, and she has got the list, and on Sunday she had a cold and it made her short. She went round. She said, name. And he could not do it any more. He said it quite loud. He said, I am so sorry, I am a clementine. And nobody breathed. And there was a cough. It was the one with the leaf. He said, I am a satsuma. There was a mandarin, he was crying. There were two tangerines and they had never told each other. And they all of them turned round and they looked at the big one, and he had a look at his feet. He said that he was a grapefruit. He said that he had thought it was a costume party. They have never laughed so much, the hook was going. There is one at the bottom who has not said yet. He is a tennis ball. He is waiting for the right moment.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2f8a02ca2a42fd8149a9bea802738d30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5f88fbadf79f87505b374b2642930136, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 93be1b7ace87d1d40790e98a53880217, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 208beba98a048a09c5225682aca90daf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 09f831d46d925f8858c02c1712f58e78, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 19900
+    FrenzyExit: 19300
+    RestlessEnterVolume: 158819200
+    RestlessExitVolume: 158816000
+    FrenzyEnterVolume: 158875600
+    FrenzyExitVolume: 158866000

@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Arches Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: b69fb0e4498e595b0a87252613630987, type: 2}
+  - {fileID: 11400000, guid: e0a8b63342f8403fcb4a92196b05b558, type: 2}
+  - {fileID: 11400000, guid: 22e1e8b1a85ffe663326252088b6796e, type: 2}
+  - {fileID: 11400000, guid: 67c848332a3f936dc1584f8f529fbd0a, type: 2}
+  - {fileID: 11400000, guid: 91a489ee440bf2867861117107d146b4, type: 2}
+  - {fileID: 11400000, guid: 69a1d4395474789ec54b6e538b0d77f9, type: 2}
+  - {fileID: 11400000, guid: ce5a5677c62e15d89087e9d186b810a7, type: 2}
+  - {fileID: 11400000, guid: 394e37c4e0e8d25ef16a318de692ab43, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 921ab84d0b9552f98f5a7a622dbacc91, type: 2}
+  - {fileID: 11400000, guid: 38e2e27838c11efe85ba93bc7f3b5e40, type: 2}
+  - {fileID: 11400000, guid: b5366216416d3717975993c2e0091d6a, type: 2}
+  - {fileID: 11400000, guid: d59e9684370023cd06b6cce4c6af9937, type: 2}
+  - {fileID: 11400000, guid: e8b95090ccf384373d569ba4147a25e3, type: 2}
+  - {fileID: 11400000, guid: 02ce77c35bf73311ca82088b0dccd20c, type: 2}

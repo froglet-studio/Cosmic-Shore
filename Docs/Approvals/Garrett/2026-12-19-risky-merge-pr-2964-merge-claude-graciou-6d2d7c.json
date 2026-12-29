@@ -1,0 +1,56 @@
+{
+  "id": "2026-12-19-risky-merge-pr-2964-merge-claude-graciou-6d2d7c",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-19T08:01:47+00:00",
+  "area": "risky merges",
+  "summary": "Risky merge PR #2964 (merge(claude/gracious-johnson-apjdmy): every flora and fauna networked, the lava lamp included (ecology sync S1-S5)) went in without waiting for you.",
+  "why": "multiplayer wire format (NetworkConfig.ProtocolVersion): Assets/_Prefabs/CORE/NetworkManager.prefab; a swim lane someone else occupies (approvals.py check exit 2): Home hub and Toybox",
+  "branch": "claude/gracious-johnson-apjdmy",
+  "pr": 2964,
+  "commit": "c2b84686f",
+  "paths": [
+    ".claude/skills/shapeshifter/SKILL.md",
+    "1",
+    "1.asset",
+    "2",
+    "2.asset",
+    "3",
+    "3.asset",
+    "4",
+    "4.asset",
+    "Ammon",
+    "Arbor",
+    "Assets/DefaultNetworkPrefabs.asset",
+    "Assets/_Models/Fauna/MassSharkFauna.prefab",
+    "Assets/_Prefabs/CORE/NetworkManager.prefab",
+    "Assets/_Prefabs/FloraAndFauna/Bees/BeeFauna.prefab",
+    "Assets/_Prefabs/FloraAndFauna/ShapeshifterColony.prefab",
+    "Assets/_Prefabs/FloraAndFauna/TadPoleFauna.prefab",
+    "Assets/_SO_Assets/Cell",
+    "Assets/_SO_Assets/Charge",
+    "Assets/_SO_Assets/Lifeforms/Ammon",
+    "Assets/_SO_Assets/Lifeforms/Bee",
+    "Assets/_SO_Assets/Lifeforms/Beetle",
+    "Assets/_SO_Assets/Lifeforms/Brittlestar",
+    "Assets/_SO_Assets/Lifeforms/Clawfish",
+    "Assets/_SO_Assets/Lifeforms/Copepod",
+    "Assets/_SO_Assets/Lifeforms/EcologySpeciesCatalog.asset",
+    "Assets/_SO_Assets/Lifeforms/EcologySpeciesCatalog.asset.meta",
+    "Assets/_SO_Assets/Lifeforms/Glasscud",
+    "Assets/_SO_Assets/Lifeforms/Heron",
+    "Assets/_SO_Assets/Lifeforms/Lantern"
+  ],
+  "risky": [
+    {
+      "key": "protocol",
+      "name": "multiplayer wire format (NetworkConfig.ProtocolVersion)",
+      "detail": "Assets/_Prefabs/CORE/NetworkManager.prefab"
+    },
+    {
+      "key": "lane",
+      "name": "a swim lane someone else occupies (approvals.py check exit 2)",
+      "detail": "Home hub and Toybox"
+    }
+  ]
+}

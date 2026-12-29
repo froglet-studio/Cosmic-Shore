@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Under One of Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Under One of Them
+  Description: The core is the one on the big table. They do it with a silver lid. He comes out with it, and he says who had the lamb, and he takes the lid off with a sort of a swing and everybody says, ah. There are forty of them tonight. And he was just coming through the door when the chef had him by the sleeve, and said, have you seen Monsieur. Monsieur is the cat. He likes it under there. It is warm, and it is dark, and nobody talks to him. So he is under one of them. And you can not go round and shout. So he is going from table to table, very slowly, and he says is everything all right, and he bends down, and he lifts it up about an inch, and he has a sniff. Everybody has seen him do it. So now they are doing it as well. Nobody has eaten a thing. And right over at the back, at number thirty-one, there is a man by himself. He had asked for the soup. And he has let it go cold, and he has missed his train, and he has got his hand up, and he does not like to wave it about. It has gone to sleep on him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: deeb31c205de14f443b39515387ede69, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6075dd2773d50ef8ee9a9a9e9e10748e, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ed86030cbf0ff80316664d0b7def9841, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 049a468e2b53526d875e28e5627afce9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13700
+    RestlessExit: 13500
+    FrenzyEnter: 25600
+    FrenzyExit: 25000
+    RestlessEnterVolume: 324322200
+    RestlessExitVolume: 324319000
+    FrenzyEnterVolume: 324377600
+    FrenzyExitVolume: 324368000

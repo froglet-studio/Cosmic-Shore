@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: If the Cat Goes Green Cell Config
+  m_EditorClassIdentifier:
+  CellName: If the Cat Goes Green
+  Description: Down here there is some rubbish that nobody is allowed to touch for ten thousand years. The trouble was the sign. In ten thousand years there will not be anybody who can read it. So they had a meeting, with a language man, and an artist, and a lady who knew about pyramids. Somebody said a skull, but a skull might mean pirates. Somebody said big thorns. Then two of them said, what about cats. This is true. People have always kept cats. So you make a kind of cat that changes colour when it is near the rubbish, and then you make up a song about it, and a story for bedtime, and you let the cats and the song go off and look after themselves. If the cat goes green then you pack up and move. The core is the cat. It has been very good about it all. It would like you to know that it was orange when you came in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c0980fb001e389e090f38e9a091003d7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f5e51a2118dbfd6726923db84882475, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0638665fe895f9efa8b030b2cb56e670, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1bc2444bb5b4c6b7352fd860866f69d7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14400
+    RestlessExit: 14200
+    FrenzyEnter: 29000
+    FrenzyExit: 28400
+    RestlessEnterVolume: 290934200
+    RestlessExitVolume: 290931000
+    FrenzyEnterVolume: 290987600
+    FrenzyExitVolume: 290978000

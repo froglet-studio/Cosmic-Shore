@@ -58,6 +58,9 @@ namespace CosmicShore.Game
         // Static local-space position of each capsule, relative to the membrane center.
         [HideInInspector, SerializeField] Vector3[] capsuleOffsets;
 
+        // Each piece's own size over the membrane's capsule scale (the cell kit's drawn walls). Empty: all alike.
+        [HideInInspector, SerializeField] Vector3[] pieceScales;
+
         // Per-frame, per-capsule rotations (frameCount * capsuleCount, frame-major),
         // packed as raw quaternion floats then Base64-encoded so the asset stores the
         // blob as one compact string instead of millions of YAML nodes.
@@ -70,6 +73,9 @@ namespace CosmicShore.Game
         public float LoopDuration => loopDuration;
         public Vector3[] CapsuleOffsets => capsuleOffsets;
         public BakeSignature Signature => signature;
+
+        /// <summary>Each piece's own size (multiplies the membrane's capsule scale), or null when all are alike.</summary>
+        public Vector3[] PieceScales => pieceScales != null && pieceScales.Length == capsuleCount ? pieceScales : null;
 
         /// <summary>True when this preset holds a complete, usable bake.</summary>
         public bool IsValid =>
@@ -118,6 +124,7 @@ namespace CosmicShore.Game
             frameCount = frames;
             loopDuration = duration;
             capsuleOffsets = offsets;
+            pieceScales = null;   // the icosphere bake makes every capsule alike
             signature = sig;
 
             int n = count * frames;

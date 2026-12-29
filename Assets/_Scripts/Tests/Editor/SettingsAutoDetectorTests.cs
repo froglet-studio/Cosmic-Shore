@@ -154,6 +154,102 @@ namespace CosmicShore.Tests
 
         #endregion
 
+        #region Built-in GPUs
+
+        [TestCase("AMD Radeon (TM) Graphics")]                // Ryzen 5 7530U, D3D11
+        [TestCase("AMD Radeon(TM) Graphics")]
+        [TestCase("AMD Radeon(TM) Vega 8 Graphics")]
+        [TestCase("AMD Radeon(TM) RX Vega 10 Graphics")]      // Ryzen 7 2700U
+        [TestCase("AMD Radeon(TM) R5 Graphics")]
+        [TestCase("AMD Radeon 780M Graphics")]
+        [TestCase("AMD Radeon Graphics (radeonsi, renoir)")]
+        [TestCase("Intel(R) UHD Graphics 620")]
+        [TestCase("Intel(R) Iris(R) Xe Graphics")]
+        [TestCase("Intel(R) Arc(TM) Graphics")]
+        [TestCase("Intel(R) Arc(TM) 140V GPU (16GB)")]
+        public void IntegratedGpu_IsRecognised(string name) =>
+            Assert.IsTrue(SettingsAutoDetector.IsIntegratedGpu(name));
+
+        [TestCase("AMD Radeon RX 6600")]
+        [TestCase("AMD Radeon RX 7900 XTX")]
+        [TestCase("Radeon RX Vega")]
+        [TestCase("Radeon RX Vega 56")]
+        [TestCase("AMD Radeon Pro 5500M")]
+        [TestCase("AMD Radeon RX 6800M")]
+        [TestCase("Intel(R) Arc(TM) A770 Graphics")]
+        [TestCase("Intel(R) Arc(TM) B580 Graphics")]
+        [TestCase("NVIDIA GeForce RTX 4070 Ti")]
+        [TestCase("NVIDIA GeForce RTX 4050 Laptop GPU")]
+        [TestCase("Apple M2")]
+        [TestCase("Adreno (TM) 740")]
+        [TestCase("")]
+        [TestCase(null)]
+        public void GraphicsCard_OrUnknown_IsNotIntegrated(string name) =>
+            Assert.IsFalse(SettingsAutoDetector.IsIntegratedGpu(name));
+
+        [Test]
+        public void IntegratedGpu_At1080p_DrawsFewerPixels_AndNoMsaa_OnTheSamePreset()
+        {
+            var d = new GraphicsSettingsData { QualityPreset = QualityPresetSetting.High };
+            SettingsAutoDetector.FitToPixels(d, Pixels1080p, integratedGpu: true);
+
+            Assert.AreEqual(QualityPresetSetting.High, d.QualityPreset, "what is in the picture is not the GPU's to cut");
+            Assert.AreEqual(79, d.RenderScalePercent);
+            Assert.AreEqual(UpscalingSetting.Linear, d.Upscaling);
+            Assert.AreEqual(AntiAliasingSetting.FXAA, d.AntiAliasing);
+            Assert.IsTrue(d.FitRenderScaleToScreen);
+        }
+
+        [Test]
+        public void IntegratedGpu_FirstSeenInASmallGameView_IsFittedWhenItGrows()
+        {
+            // Bidipta's laptop, December 2026: fitted in a 1194x672 Game view, then played at 1080p.
+            var d = new GraphicsSettingsData { QualityPreset = QualityPresetSetting.High };
+            SettingsAutoDetector.FitToPixels(d, 1194L * 672L, integratedGpu: true);
+            Assert.AreEqual(100, d.RenderScalePercent);
+
+            Assert.IsTrue(SettingsAutoDetector.RefitRenderScale(d, Pixels1080p));
+            Assert.AreEqual(79, d.RenderScalePercent);
+            Assert.AreEqual(UpscalingSetting.Linear, d.Upscaling);
+            Assert.AreEqual(QualityPresetSetting.High, d.QualityPreset);
+            Assert.IsFalse(SettingsAutoDetector.RefitRenderScale(d, Pixels1080p), "the same screen changes nothing");
+
+            Assert.IsTrue(SettingsAutoDetector.RefitRenderScale(d, 1194L * 672L));
+            Assert.AreEqual(100, d.RenderScalePercent);
+        }
+
+        [Test]
+        public void Refit_StaysUnderThePresetsCeiling_AndLeavesAHandPickedScaleAlone()
+        {
+            var low = new GraphicsSettingsData { QualityPreset = QualityPresetSetting.Low, FitRenderScaleToScreen = true };
+            SettingsAutoDetector.RefitRenderScale(low, 1194L * 672L, presetCeilingPercent: 80);
+            Assert.AreEqual(80, low.RenderScalePercent);
+
+            var picked = new GraphicsSettingsData { RenderScalePercent = 100 };
+            Assert.IsFalse(SettingsAutoDetector.RefitRenderScale(picked, Pixels4K));
+            Assert.AreEqual(100, picked.RenderScalePercent);
+        }
+
+        [Test]
+        public void GraphicsCard_KeepsTheRecommendationItHad()
+        {
+            foreach (var preset in new[] { QualityPresetSetting.Low, QualityPresetSetting.High, QualityPresetSetting.Ultra })
+            foreach (long pixels in new[] { 0L, Pixels1080p, Pixels1440p, Pixels4K })
+            {
+                var d = new GraphicsSettingsData { QualityPreset = preset };
+                SettingsAutoDetector.FitToPixels(d, pixels, integratedGpu: false);
+
+                int percent = SettingsAutoDetector.RecommendRenderScalePercent(preset, pixels);
+                Assert.AreEqual(percent, d.RenderScalePercent, $"{preset} at {pixels}");
+                Assert.AreEqual(percent < 100 ? UpscalingSetting.FSR : UpscalingSetting.Auto, d.Upscaling);
+                Assert.AreEqual(SettingsAutoDetector.RecommendAntiAliasing(preset, pixels * percent * percent / 10_000L),
+                    d.AntiAliasing);
+                Assert.IsFalse(d.FitRenderScaleToScreen);
+            }
+        }
+
+        #endregion
+
         #region Budgets
 
         [Test]

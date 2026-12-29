@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Long Walk Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Long Walk
+  Description: A herd of elephants winds round and round the core, trunk to tail, from the great leader to the smallest calf. Run between their legs, or ride the line of their backs.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: aa0ad7a55e8f7eb801d2b215e65a484e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c02ca24b48bd9056b3d14ff4d13ea1f0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b78f2bd7b21731da4d660360b0e39274, type: 3}
+  Sky: {fileID: 2100000, guid: 4b6aa61999442f0af12d23f6bb1cc700, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6cada43481ce467f3b49167108a192a8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: eaeda3eeb5b5823709e202229a4b8280, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 16200
+    RestlessExit: 16000
+    FrenzyEnter: 32200
+    FrenzyExit: 31600
+    RestlessEnterVolume: 17214200
+    RestlessExitVolume: 17211000
+    FrenzyEnterVolume: 17270600
+    FrenzyExitVolume: 17261000

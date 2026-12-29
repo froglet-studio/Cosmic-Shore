@@ -280,7 +280,14 @@ are untouched platform capabilities. **Time's L5 slot is therefore OPEN** (`Upgr
 empty on the map — the audit reads 3/4 upgrades); the proposal lives in
 `Docs/ElementalAbilitySystem/FLEET_MAPS.md`.
 
-**Yawstery** (`YawsteryActionSO` / `YawsteryActionExecutor`, Input 12): the hard flat turn. The
+**Yawstery** (`YawsteryActionSO` / `YawsteryActionExecutor`, Input 12): the hard flat turn.
+**Current (2026-12-27):** Time speeds the turn through `turnRateMultiplier` on the Yawstery assets
+(x1 at rest, x1.5 at Time 10; the table at the top of this file is the record). Two executors turn the hull and both
+read that one number: `YawsteryActionExecutor` on touch, and `MantaAnalogTurnBoostExecutor`
+(`yawsteryTuning`, wired on `Manta.prefab`) on the pad, the keyboard, both mouse schemes and the AI.
+Until 2026-12-27 the second one did not read it and named only the pad and the keyboard, so on PC
+Time did not speed the turn and a mouse-flown Manta had no turn or Soar. The rest of this paragraph
+is the remake's history. The
 remake moved its element read onto `turnRateElement` (default **None** — the turn rate is
 deliberately unscaled; Space was re-scoped to Kabloom, and an absent key on the shipped assets
 deserializes to None, which is why the field could be added without touching them). What the

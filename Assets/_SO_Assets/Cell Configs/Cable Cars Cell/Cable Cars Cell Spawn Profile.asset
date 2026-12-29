@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Cable Cars Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 688ed3bdc8d3650dfcd6d0e8d8de6f56, type: 2}
+  - {fileID: 11400000, guid: c76a6cc3e9db5dbecdf5fa300b0ebcaa, type: 2}
+  - {fileID: 11400000, guid: 5c0a72f979d56d1e65744766db87229a, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: e10e864915b4cfaeebb0010c92ba459d, type: 2}
+  - {fileID: 11400000, guid: 97927517be81216b81ac18945da47330, type: 2}
+  - {fileID: 11400000, guid: 391fd013288da25ead41c24e416bc1a5, type: 2}
+  - {fileID: 11400000, guid: bb9ea7596c3838beb0d119c07cb42a47, type: 2}
+  - {fileID: 11400000, guid: f084a95dbac3ef245a34b86136ff1608, type: 2}
+  - {fileID: 11400000, guid: 215ab3a34ed99adcb9496bb080a9cf09, type: 2}

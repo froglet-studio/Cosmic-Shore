@@ -344,6 +344,7 @@ namespace CosmicShore.Gameplay
             pilot.Arm(this, seat);
             _seatOf[vessel.VesselStatus] = seat;
             if (!_pilots.Contains(pilot)) _pilots.Add(pilot);
+            OfferClaim(pilot);
         }
 
         // ── The sea ──────────────────────────────────────────────────────────
@@ -598,7 +599,7 @@ namespace CosmicShore.Gameplay
                 if (status == null || !status.Transform) continue;
                 float seatLeash = leash;
                 if (status is Component sc && sc && sc.TryGetComponent(out ArkEscortPilot escortPilot))
-                    seatLeash = escortPilot.Leash(leash);
+                    seatLeash = IsClaiming(escortPilot) ? ClaimLeash(escortPilot.Leash(leash)) : escortPilot.Leash(leash);
                 if (!force && (status.Transform.position - ark.Position).sqrMagnitude <= seatLeash * seatLeash) continue;
                 // Back to its seat's slot beside the Ark (ArkFormation: clear of the hull's own extent).
                 if (TryWingmateSlot(status, out var slot))

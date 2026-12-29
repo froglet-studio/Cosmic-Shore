@@ -71,6 +71,20 @@ namespace CosmicShore.Gameplay
                  "above half intensity. Off on every vessel whose Mass 5 means something else.")]
         [SerializeField] bool turnUpgradeShieldsTrail = false;
 
+        [Header("Braker Maker (the Rhino's Mass, 2026-12-14)")]
+        [Tooltip("MASS 'Braker Maker' (rw-rhino-ubcxqh, R_VesselActions/RHINO_REWORK.md section 5): while the hull is " +
+                 "SLOWING (its transformer reports ITrailSlowingSource.Slowing01, 0..1) the trail's prisms are laid larger, " +
+                 "x(1 + (growth - 1) x slowing). The Rhino authors growth 1.5 at rest to 3.0 at Mass 10. Disabled (1x) on " +
+                 "every other hull. Read at the replicated level, so every peer lays the same prism.")]
+        [SerializeField] ElementalFloat brakeGrowth = new(1f);
+
+        [Tooltip("MASS level-5 'Berm' on the Rhino: prisms laid while slowing (Slowing01 at or above the threshold below) " +
+                 "arrive shielded once the Mass upgrade is live (regular shield only). Off on every other hull.")]
+        [SerializeField] bool brakeUpgradeShieldsTrail = false;
+
+        [Tooltip("How hard the hull must be slowing (0..1 of its bleed) for Berm to shield what it lays.")]
+        [SerializeField, Range(0.01f, 1f)] float brakeShieldThreshold = 0.25f;
+
         [Tooltip("How much fatter the OUTER lane's prisms get at full turn intensity (X " +
                  "multiplier; 1 disables the flare). Visual flare only — it exaggerates the " +
                  "bank without changing what the trail is worth.")]
@@ -310,6 +324,23 @@ namespace CosmicShore.Gameplay
         /// </summary>
         public void SetTierHold(bool held) => tierHold = held;
 
+        // Frenzy hold: a FOURTH independent axis, owned only by the spawn loop itself. While the cell around the hull is in
+        // a Frenzy that stops trails (FrenzyVesselRules, Garrett 2026-12-17), nothing is laid; it lifts the moment the
+        // Frenzy does. Re-read a few times a second, not every frame (the lookup walks the active cells).
+        const float FrenzyHoldRecheckSeconds = 0.25f;
+        bool frenzyHold;
+        float frenzyHoldCheckedAt = float.NegativeInfinity;
+
+        /// <summary>True while a Frenzy in the hull's cell holds its trail.</summary>
+        public bool FrenzyHoldsTrail => frenzyHold;
+
+        void RefreshFrenzyHold()
+        {
+            if (Time.time - frenzyHoldCheckedAt < FrenzyHoldRecheckSeconds) return;
+            frenzyHoldCheckedAt = Time.time;
+            frenzyHold = FrenzyVesselRules.HoldsTrail(transform.position);
+        }
+
         public void ToggleBlockWaitTime(bool extended)
         {
             waitTime = extended ? defaultWaitTime * 3f : defaultWaitTime;
@@ -351,6 +382,14 @@ namespace CosmicShore.Gameplay
         }
 
 
+        /// <summary>How hard the hull is slowing right now (0..1), from a transformer that reports it
+        /// (<see cref="ITrailSlowingSource"/>, the Rhino's); 0 on every other hull.</summary>
+        float BrakeSlowing01()
+        {
+            if (!brakeGrowth.Enabled && !brakeUpgradeShieldsTrail) return 0f;
+            return vesselStatus?.VesselTransformer is ITrailSlowingSource source ? Mathf.Clamp01(source.Slowing01) : 0f;
+        }
+
         /// <summary>Main spawn loop using UniTask.</summary>
         async UniTaskVoid SpawnLoopAsync(CancellationToken ct)
         {
@@ -388,7 +427,8 @@ namespace CosmicShore.Gameplay
                     travelled = float.PositiveInfinity;
                     moved = 0f;
                 }
-                if (spawnerEnabled && !trailPenUp && !tierHold && !vesselStatus.IsAttached && vesselStatus.Speed > 3f * warp)
+                RefreshFrenzyHold();
+                if (spawnerEnabled && !trailPenUp && !tierHold && !frenzyHold && !vesselStatus.IsAttached && vesselStatus.Speed > 3f * warp)
                 {
                     float step = moved;
                     sinceLay += Time.deltaTime;
@@ -591,9 +631,15 @@ namespace CosmicShore.Gameplay
             if (volumeMult > 0f && !Mathf.Approximately(volumeMult, 1f))
                 scale *= Mathf.Pow(volumeMult, 1f / 3f);
 
+            // Braker Maker (the Rhino's Mass): a slowing hull lays bigger prisms.
+            float slowing = BrakeSlowing01();
+            float brake = BrakerMaker.Scale(brakeGrowth.Enabled ? brakeGrowth.EvaluateReplicated(vesselStatus) : 1f, slowing);
+            bool braked = brake > 1.0001f;
+            if (braked) scale *= brake;
+
             bool thickened = ThicknessMultiplier > 1.0001f;
             if (thickened) scale.y *= ThicknessMultiplier;
-            bool widened = WidthMultiplier > 1.0001f || thickened || shaped;
+            bool widened = WidthMultiplier > 1.0001f || thickened || shaped || braked;
             if (WidthMultiplier > 1.0001f) scale.x *= WidthMultiplier;
 
             // Yawstery flare: the OUTER lane fattens with turn intensity, so a hard bank throws
@@ -706,6 +752,9 @@ namespace CosmicShore.Gameplay
                              && vesselStatus is { IsDrifting: true })
                          || (turnUpgradeShieldsTrail
                              && _turnFlare01 >= 0.5f
+                             && vesselStatus.ElementalAbilityHandler?.IsUpgradeActive(Element.Mass) == true)
+                         || (brakeUpgradeShieldsTrail
+                             && slowing >= brakeShieldThreshold
                              && vesselStatus.ElementalAbilityHandler?.IsUpgradeActive(Element.Mass) == true))
                 prism.prismProperties.IsShielded = true;
 
@@ -812,5 +861,20 @@ namespace CosmicShore.Gameplay
         {
             return delay;
         }
+    }
+
+    /// <summary>A transformer that knows how hard its hull is slowing (the Rhino's throttle): the trail's Braker Maker reads it.</summary>
+    public interface ITrailSlowingSource
+    {
+        /// <summary>0 holding speed or speeding up, 1 slowing at the hull's full bleed.</summary>
+        float Slowing01 { get; }
+    }
+
+    /// <summary>Braker Maker's rule, pure so <c>RhinoReworkTests</c> can hold it.</summary>
+    public static class BrakerMaker
+    {
+        /// <summary>The trail prism's scale while slowing: 1 + (growth - 1) x slowing.</summary>
+        public static float Scale(float growth, float slowing01) =>
+            1f + Mathf.Max(0f, growth - 1f) * Mathf.Clamp01(slowing01);
     }
 }

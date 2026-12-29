@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Lets Go and She Turns Over Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Lets Go and She Turns Over
+  Description: She has been on the nest since April, in the middle of the reeds, and she doesn't get out much. He comes over with the shopping. He doesn't land, because then everybody would know where it is. He calls, and she comes up under him, and he lets go of it, and just then she rolls right over on to her back in the air and puts up one foot. She doesn't look as if she's hurrying. Then she drops back into the reeds a good way off from the nest and walks the rest. He goes and gets another one. It's about eight times a day.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ddf0a83ffd95a2f02d9f92233b7db518, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 8813454061cb342c596ef710bb84dbb2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2553853294da216a290f9d38a41d2242, type: 3}
+  Sky: {fileID: 2100000, guid: c476947d9f6a02603b8cb26a3843845e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f3758ed6976ef43ab1fe637146c6d823, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2ba3e3a3fe9ee10bc7e544de5eb3e076, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 13900
+    FrenzyExit: 13300
+    RestlessEnterVolume: 15718200
+    RestlessExitVolume: 15715000
+    FrenzyEnterVolume: 15766600
+    FrenzyExitVolume: 15757000

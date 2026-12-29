@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: A Lot of Footprints, and They Were All the Left One Cell Config
+  m_EditorClassIdentifier:
+  CellName: A Lot of Footprints, and They Were All the Left One
+  Description: A newspaper had sent a famous hunter of big animals to find the monster. It took him two days. There were footprints in the soft ground at the edge of the water, quite new ones, about nine inches across, with four toes, and he said that they belonged to a very powerful animal about twenty feet long. It was on the front page. Special trains were put on. They made a plaster cast, and it was sent to the museum in London in a box, and everybody had to wait, because it was Christmas. The museum looked at it for a week. They said that it was a hippopotamus. They said that it was a dried one. They said that it was the same foot every time. In those days, if you had been to Africa and you had no sense, you could bring back the foot of a hippopotamus, and have it made into something for the hall. This one was for umbrellas. Two boys had borrowed it. The hunter went home and said that he had a cold. The core is the foot, and it has got the umbrellas in. The monster is over there, on the other side of the loch, where nobody is looking. She has got quite small feet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: de18f898b80e9cb3a3825bf4b7cfeff5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f6387f95d138aa58cf94bfd4566a81b5, type: 3}
+  Sky: {fileID: 2100000, guid: 51cd142c2bd22d52353c31121f95a075, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5402e7f03cea7a3c078e42f09fe3f595, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 29b9c1baf148e4a5d090ffc7378e4f53, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 16800
+    FrenzyExit: 16200
+    RestlessEnterVolume: 73185200
+    RestlessExitVolume: 73182000
+    FrenzyEnterVolume: 73245600
+    FrenzyExitVolume: 73236000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Just a Tidy Up, He Said, and Mind the Ears Cell Config
+  m_EditorClassIdentifier:
+  CellName: Just a Tidy Up, He Said, and Mind the Ears
+  Description: The core is what came off. He has it done once a year. He is a yeti, he is called Gerald, and there is a barber who comes up, Mr. Salvatore, from the shop by the station, and it takes him two days with a mule. He has got the chair up there, and the poles, and a cape that he made out of a tent. He does it with sheep shears. And Gerald sat down, and he said, just a tidy up. He always says that. You cannot see where he stops. He had not seen his own knees since October. And they talk about the football, and if he is going anywhere nice, and he is not, he is a secret. So Mr. Salvatore did the back, and he did the sides, and he did round the ears. He had to have a sandwich. It was up to the window sill by then. There was a tray in there, and a ski. There was a post card. And at about four o'clock he was doing under the left arm, and the shears stopped, and somebody said, ow. It was another one. She was only little. She had got a very good fringe. She said, is it May? It was his sister. She is called Pearl. They had all thought that she was at their aunt's. She had come over for a hug at Christmas and it was so nice and warm that she had gone right off. She has asked if she can have hers in a bob.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c79fc0b328a4f9f3b93f2b6a2f980612, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 538794c67392390926d3ba8dd7f58ad1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4717415c96b673354e99a4fd0e6e095c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0fe531af7187bf8c4dc8a95f3618e53a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12500
+    RestlessExit: 12300
+    FrenzyEnter: 25700
+    FrenzyExit: 25100
+    RestlessEnterVolume: 140611200
+    RestlessExitVolume: 140608000
+    FrenzyEnterVolume: 140663600
+    FrenzyExitVolume: 140654000

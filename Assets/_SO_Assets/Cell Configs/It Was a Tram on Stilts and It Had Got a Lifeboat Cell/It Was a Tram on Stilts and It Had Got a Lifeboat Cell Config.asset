@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was a Tram on Stilts and It Had Got a Lifeboat Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was a Tram on Stilts and It Had Got a Lifeboat
+  Description: It is a tram and it is in the sea, and it has got four legs and they are as long as a house. And there was a man who had a railway on the beach, and there was a cliff in the way. And he thought, I will go round it, in the water. And he put rails on the bottom of the sea. And he put a whole house on the top, with a balcony and a piano and palm trees. And you had your tea on it, and it went along, ever so slowly, with the waves going underneath. And it was a boat, it was the law, and so it had to have a captain and a lifeboat and a proper sailor hat. And it was made for six days and then there was a storm, and it fell over. And he mended it. And the Prince came on it twice. And when the tide was in it went slower than a person. And if you go when the tide is out you can see the blocks.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e31fc7329e20c670f340f285f9a3c7fb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f4bf767e218df38d7480c12fcb222f53, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 64515200
+    RestlessExitVolume: 64512000
+    FrenzyEnterVolume: 64561600
+    FrenzyExitVolume: 64552000

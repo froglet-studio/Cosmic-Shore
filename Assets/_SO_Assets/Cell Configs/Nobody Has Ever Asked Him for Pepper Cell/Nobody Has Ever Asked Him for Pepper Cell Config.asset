@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Has Ever Asked Him for Pepper Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Has Ever Asked Him for Pepper
+  Description: The core is his head. He does the grill. He is a dragon, and he does it by eye, and there is no toast like it on the line. He leans down, and he thinks of something that has annoyed him a little, and that is brown on one side. For a crumpet it has to be something from years ago. They all know him. They know not to bring in flowers, and there is a card on the counter about feathers. A new porter came once, and he had a cold. It was nobody's fault. They have got a very nice new roof. The night mail stops here for four minutes, and it does not need to, and they all get down in their caps and stand with their hands round a mug, and nobody says a word.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: deeb31c205de14f443b39515387ede69, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: 66b9393168d1f4b4f4f712d64fc27025, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f23984a1d9ef616c141b0a958361272b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 63c123bcc2d67a340edb322ea020b1a7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 19800
+    FrenzyExit: 19200
+    RestlessEnterVolume: 67617200
+    RestlessExitVolume: 67614000
+    FrenzyEnterVolume: 67673600
+    FrenzyExitVolume: 67664000

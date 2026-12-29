@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Planted It and He Never Saw the Umbrella Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Planted It and He Never Saw the Umbrella
+  Description: It is a garden and it is full of big green shapes, and there is one that is a chess king, and one that is a jug, and one that is an umbrella with a table under it, and one that is a judge's wig and you can walk through it. And there was a gardener and he was French, and he used to work for a king. And he planted them, and they were only as high as your knee. And he drew what he wanted them to be. And he knew that he would not see it. And that was more than three hundred years ago. And everybody else dug theirs up, because it was not the fashion, and they put in a lake. And nobody told these ones. And there have only been ten gardeners in all that time, and each one tells the next one. And it takes from September until after Christmas to cut them all, and they go up on a machine now, and they used to do it on a ladder with a very long pair of scissors. And you cut it with your eyes nearly shut. And one of them leans, and it is not on purpose, and they are going to leave it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ecb533a9b9b9fcbfc6c64a9adfeebfa3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a1688f6d35107ef660b900e4897ed73e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 54858200
+    RestlessExitVolume: 54855000
+    FrenzyEnterVolume: 54904600
+    FrenzyExitVolume: 54895000

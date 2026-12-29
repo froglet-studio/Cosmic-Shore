@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Meant to Be Medicine and It Went on the Curtains Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Meant to Be Medicine and It Went on the Curtains
+  Description: It is purple and it is everywhere. William Perkin, in London. It was at Easter in 1856, and he was eighteen, and he had got a sort of a laboratory at the top of his mum and dad's house. And his teacher had said that somebody ought to make the stuff that you have for malaria, out of coal tar, because there was a lot of coal tar. And he thought that he would do it in the holidays. And it went wrong. It went black. It was a horrible black sludge. And he was washing out the pot, and he put some spirit in it. And it went purple. It was the best purple that anybody had ever seen. And before that you had to have nine thousand snails, for a hem, and so it was only for emperors. And he put a bit of silk in, and he washed it, and he put it on the window sill in the sun, and it stayed purple. And he left school. And his dad gave him all of the money, and they built a factory by the canal, and the canal was a different colour every week. And then the Empress of France said that it went with her eyes. And then Queen Victoria wore it to a wedding. And then everybody had it. There were so many of them that a magazine said that it was the measles. He was thirty six and he stopped, and he went back in the shed.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4f29d7a73c1b73266038fb4ec6c42743, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ef3fd04f33da2d875d25d9a1f99357aa, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: af6493630b78d2af3e5c37d859fe712b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 31237200
+    RestlessExitVolume: 31234000
+    FrenzyEnterVolume: 31283600
+    FrenzyExitVolume: 31274000

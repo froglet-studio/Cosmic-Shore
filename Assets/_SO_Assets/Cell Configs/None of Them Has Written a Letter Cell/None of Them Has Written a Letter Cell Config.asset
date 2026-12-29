@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: None of Them Has Written a Letter Cell Config
+  m_EditorClassIdentifier:
+  CellName: None of Them Has Written a Letter
+  Description: The core is the stamp. There is a post office at the South Pole now. It is for the scientists. There are eleven of them, and they get a card on their birthday. It is down a tunnel, out of the wind, and it has got a counter, and a bell, and a lady called Jean, who has come from Swindon. She opened up at nine o'clock, and she had a look, and there was a queue. It goes right up the tunnel and round and out on to the ice, and it is eleven miles long, and it is all in black and white. They saw the picture. It is on the stamp. It is a very good likeness. And not one of them has written a letter. They have not got anybody to write to, they are all here. They each want one stamp. And they give her a small stone for it, a nice one, and they turn round, and she licks it for them, and she puts it on. They are so pleased. They go off with their chins up. And they walk to the end of the queue, and they get in again, to see if anybody has noticed.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d6db7ec70e61620e9b2716d166815722, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 538794c67392390926d3ba8dd7f58ad1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90a63a222deab3bdab0298c78598f563, type: 3}
+  Sky: {fileID: 2100000, guid: 9e480a544232303944ba6d6f6977a968, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d9355d9b86a84a567d8aee1b7cacd8a2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a059b38d61f5dc20c65f1850b41889a5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 23900
+    FrenzyExit: 23300
+    RestlessEnterVolume: 291261200
+    RestlessExitVolume: 291258000
+    FrenzyEnterVolume: 291312600
+    FrenzyExitVolume: 291303000

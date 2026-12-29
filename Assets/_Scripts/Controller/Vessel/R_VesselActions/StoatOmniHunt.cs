@@ -132,7 +132,10 @@ namespace CosmicShore.Gameplay
                 : _config.PrismScale;
             // It is always super-shielded, so the stone rule's size takes the super stone's own scale (the hole's Mass 5 stone does too).
             if (_config.PrismUsesStoneScale && slingConfig) scale *= slingConfig.SuperStoneScale;
-            var prism = StoatStone.Lay(_status, at, hull ? hull.rotation : Quaternion.identity, scale, SeedWallActionSO.ShieldMode.SuperShield);
+            // The stone's base size from the sling; a hull with no sling falls back to its trail prism.
+            Vector3 baseScale = slingConfig ? slingConfig.StoneBaseScale : _status.VesselPrismController.TrailBaseScale;
+            var prism = StoatStone.Lay(_status, at, hull ? hull.rotation : Quaternion.identity, baseScale, scale,
+                SeedWallActionSO.ShieldMode.SuperShield);
             CSDebug.LogVerbose(CSLogChannel.BlackHole, prism ? $"[Stoat] lookout: prism laid x{scale:F1}" : "[Stoat] lookout: the prism spawn was refused");
         }
 
@@ -480,7 +483,7 @@ namespace CosmicShore.Gameplay
         {
             if (reference.IsNull) return;
             var audio = AudioSystem.Instance;
-            if (audio) audio.PlaySFXEvent(reference, at);
+            if (audio) audio.PlayVesselSFXEvent(reference, at, _status);
         }
 
         // A vessel swap, a despawn or the round's end brings the view down and gives the pilot the controls back.

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Both Had the Letter Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Both Had the Letter
+  Description: The core is what they are arguing about. It is a rock. There are two countries, there is an Upper Dravia and there is a Lower Dravia, and there is a cave where they meet, and they both say that it is theirs. There is nothing in it. But they had a war, and nobody won, and so they painted a line. And there is one soldier on the one side and there is one soldier on the other side, and they are not to speak, and they are not to put a foot over. It has been Private Anton and Private Emil for thirty eight years. They do not speak. But Anton gets cheese and Emil gets pickle. And there is a table, it is exactly on the line, and if you put a sandwich down on it and you look at the wall then it is not your fault what happens. They have got a game of draughts going. It is in chalk. They have knitted each other a scarf, only in the wrong colours. And when a general comes they both stand up ever so straight and look dreadful. And it was in March, and there was a letter. It came to Anton. It said that the war had been settled, it was settled in the spring of last year, and he could go home. He read it. He looked over the line, and Emil was cutting the crusts off. So he folded it up small, and he put it under his hat. And he thought that Emil had been wearing his hat a bit high since about Tuesday.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 98e1c69944973605618d20cfd1bbe0dc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c02ca24b48bd9056b3d14ff4d13ea1f0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c8f520ccd0fd640b7a722b154238d102, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9ba9ea54a9387e82f9dd4d1fa8945c61, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b55db73c7fed9f4c1bdce6456eca57a9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 20400
+    FrenzyExit: 19800
+    RestlessEnterVolume: 119726200
+    RestlessExitVolume: 119723000
+    FrenzyEnterVolume: 119781600
+    FrenzyExitVolume: 119772000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is All in the Lavatory Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is All in the Lavatory
+  Description: Hyraxes are about as big as a rabbit, and look like one that has had some bad news. Their nearest relation is the elephant. They live under a dry overhang, and they are very clean, and they all use the same corner. They have always used the same corner. Their grandmothers did. It dries as hard as glass, and it is brown and gold, and it goes up a very little every year, and at the bottom of it is fifty thousand years ago. Everything that blew in has stuck. There is pollen in there, and there are bits of rain. A lady comes with a drill and takes out a long thin stripe of it, and she can tell you what the weather was like on any day you want. She is extremely happy. The core is the grandmother. She has been told that it is very important to science. She would like somebody to knock first.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 64a5051f9b8e72587b56147b85ad8267, type: 3}
+  Sky: {fileID: 2100000, guid: 7b1a1f4c2e3bcda8b50fd260b60a0fb1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2ca1e22117765805fc13921427d58d41, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9cec5b1a2fd43ea9c866de1d2f78333d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13300
+    RestlessExit: 13100
+    FrenzyEnter: 27900
+    FrenzyExit: 27300
+    RestlessEnterVolume: 233206200
+    RestlessExitVolume: 233203000
+    FrenzyEnterVolume: 233259600
+    FrenzyExitVolume: 233250000

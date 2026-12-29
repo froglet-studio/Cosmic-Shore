@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The King Had a Go and It Was a Little Bit Stuffy Cell Config
+  m_EditorClassIdentifier:
+  CellName: The King Had a Go and It Was a Little Bit Stuffy
+  Description: He was a Dutchman and he was a wizard, or he let them say so. And he made a boat, and he put a lid on it. And he covered it all over with leather, and he rubbed grease on the leather, and the oars came out through the sides, and they had leather round them like the end of a sleeve. And there were twelve men in it. And they all got in, and they shut the lid, and half of London was standing on the bank, and it went along for a bit, and then it was not there. And everybody waited. And they had their sandwiches. And it was one hour and then it was two hours, and people took their hats off. And under there it was green, and they were rowing, and there was a candle, and a fish came along at the side to see who it was. And it got very stuffy, twelve men and a candle. And he had a bottle, and he took the cork out, and it was as if somebody had opened a window. And he never told anybody what was in the bottle. And it was three hours. And up it came at Greenwich, and it was all shiny. And the king said that he would like a go. And nobody had ever done it before, and the navy came to look at it. And they said, but what would you use it for.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c2ec52d87b8cb902e399b7700c557b5d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6ca53049514eb36f9eab5d022b8bc0e1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4fa5bf57692a9d9aec7f2354b667280b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 43752200
+    RestlessExitVolume: 43749000
+    FrenzyEnterVolume: 43799600
+    FrenzyExitVolume: 43790000

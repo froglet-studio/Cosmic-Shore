@@ -35,9 +35,8 @@ for k, a in enumerate(K.angles(N, phase=0.0)):
                   girth=(0.5, 0.14), design="vein", sway=dict(beat, phase=0.15))
     hind = K.grown(f"HindRib{k}", "Core", [P(1.0, -8.0), P(6.0, -18.0), P(13.0, -25.0), P(22.0, -23.0), P(31.0, -3.5)],
                    girth=(0.5, 0.14), design="vein", sway=dict(beat, phase=0.3))
-    feeler = K.grown(f"Feeler{k}", "Core", [P(1.2, -1.6), P(3.0, 1.8), P(5.2, 5.4), P(7.5, 8.6)], girth=(0.25, 0.08), design="spar",
-                     sway={"dir": "radial", "amp": 0.6, "waves": 0.5},
-                     barbs={"count": 6, "length": [0.3, 1.4], "angle": 70.0, "sides": 2, "dir": [0, 0, 1], "flutter": 0.2})
+    feeler = K.grown(f"Feeler{k}", "Core", [P(1.2, -1.6), P(4.4, 2.2), P(8.6, 5.2), P(13.0, 6.6), P(15.4, 6.0), P(16.4, 7.4), P(15.0, 8.6), P(13.2, 7.6), P(13.4, 6.6)], girth=(0.35, 0.3), design="spar", step=1.2,
+                     sway={"dir": "radial", "amp": 0.6, "waves": 0.5})                          # smooth, a small loop for the club: feathered feelers say moth
     streamer = K.grown(f"Streamer{k}", "Core", [P(1.0, -10.0), P(8.0, -20.0), P(14.0, -27.0), P(17.0, -33.0)],
                        girth=(0.35, 0.1), design="vein", sway=dict(beat, amp=3.0, phase=0.45))
     limbs += [lead, mid, hind, feeler, streamer]
@@ -48,6 +47,14 @@ for k, a in enumerate(K.angles(N, phase=0.0)):
         prisms.append({"name": f"Scale{k}{tag}", "spindle": limb["name"], "kind": "health", "at": at, "size": [0.5, 1.8, 3.4], "axis": axis})
 prisms.append({"name": "Sting", "spindle": "Tail", "kind": "danger", "role": "stinger", "at": [0, 0, -38.5],
                "size": [0.5, 0.5, 4.5], "axis": [0, 0, 1]})
+
+FORMS = {
+    "Time": K.form(limbs, N, "the long migration: ribbons off its swallow tails.", grow=[("stream", "Streamer{k}", 0.97, (0.4, 0.0, -1.0), 40.0)]),
+    "Charge": K.form(limbs, N, "the warning: a blade along each wing.", grow=[("blade", "MidRib{k}", 0.6, (0.8, 0.5, 0.7), 26.0)], thorns=["LeadRib{k}"]),
+    "Mass": K.form(limbs, N, "stained glass: the panels leaded together.", struts=[("LeadRib{k}", 0.5, "MidRib{k}", 0.5), ("MidRib{k}", 0.55, "HindRib{k}", 0.6)],
+                   grow=[("prop", "Streamer{k}", 0.6, (1.0, -0.2, 0.0), 14.0)]),
+    "Space": K.form(limbs, N, "the cloud of thousands: threads to its neighbours.", grow=[("thread", "LeadRib{k}", 0.97, (1.0, 0.0, 0.5), 42.0), ("thread", "HindRib{k}", 0.6, (0.7, 0.0, -1.0), 40.0)]),
+}
 
 SPEC = {
     "species": "Butterfly",
@@ -67,6 +74,7 @@ SPEC = {
     "membranes": membranes,
     "prisms": prisms,
     "elements": K.elements(prisms),
+    "forms": FORMS,
     "possession": {"top_speed": 24.0, "mouth_reach": 34.0, "attack": "whip", "turn_rate": 4.0, "speed_ease": 1.0,
                    "feel": "Slow deep wingbeats, then a long drift: it migrates more than it chases."},
 }

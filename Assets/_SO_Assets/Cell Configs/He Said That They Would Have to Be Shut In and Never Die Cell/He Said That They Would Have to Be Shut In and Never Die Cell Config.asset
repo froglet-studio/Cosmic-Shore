@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said That They Would Have to Be Shut In and Never Die Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said That They Would Have to Be Shut In and Never Die
+  Description: There was a boy, and his father had a job in Africa, at the customs, with the hides and the candle wax. And there was a man there who taught him to count. And it only had nine things in it, and it had a round one, for when there was not any. And he thought, we have been doing it with letters, like the Romans, and it is horrible. And he went home to Pisa, and he wrote a big book. And in the middle of it there was a question about some rabbits. And he said, a man had two of them, and he had a wall all round. And they have to be two months old before they do it. And then they have two more every month. And how many are there at the end of the year. And he drew a little list down the side. And it went one, and one, and two, and three, and five. And you do the last one and the one before. And it was eight, and then it was thirteen. And he had not thought about the smell. And there was a rabbit on the wall, and it was looking over. And it was two hundred and thirty three pairs, and one more month, and it was three hundred and seventy seven. And he said, and you can go on like that for ever. And he turned over the page, and he did one about a lion in a pit. And he never said another thing about it. And it was six hundred years, and then somebody was counting the bits on a fir cone. And it was eight, and it was thirteen. And he counted a daisy. And he sat down. And the rabbits had known about it all along.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b8a56a20bbf3a3d09c2cff8de48f5495, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a6bd2a86b597b809bd06665fb01ae3eb, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7265a45713ea8d6572dfc464aa5768be, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b41b0fd30448a30fb79681f411ba8bb3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6900
+    RestlessExit: 6700
+    FrenzyEnter: 12100
+    FrenzyExit: 11500
+    RestlessEnterVolume: 22053200
+    RestlessExitVolume: 22050000
+    FrenzyEnterVolume: 22099600
+    FrenzyExitVolume: 22090000

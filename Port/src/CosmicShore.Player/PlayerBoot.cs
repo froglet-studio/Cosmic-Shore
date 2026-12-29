@@ -95,8 +95,14 @@ namespace CosmicShore.Player
             EnableVerboseChannels(Environment.GetEnvironmentVariable("CS_VERBOSE"));
             var sw = Stopwatch.StartNew();
             Loop = new GameLoop("Boot");
+            // Unity's main thread always carries its SynchronizationContext, also before the first frame: the game captures
+            // it in RuntimeInitializeOnLoadMethod(BeforeSceneLoad) (MainThreadDispatcher) and posts back to it later. Without
+            // it here that capture was null, and every SwitchToMainThreadAsync off the main thread threw (an invite's
+            // lobby save, the Hub's Play together).
+            System.Threading.SynchronizationContext.SetSynchronizationContext(Loop.SyncContext);
             Runtime = new ContentRuntime(root, new[] { GameAssembly, typeof(DG.Tweening.DOTween).Assembly });
             Runtime.Install();
+            if (firstScene == null && !NoScene) ReadAheadUntilTheMenu();
 
             if (NoScene)
             {
@@ -115,6 +121,23 @@ namespace CosmicShore.Player
             SceneManager.LoadScene(scene);
             RuntimeInitialize.Run(GameAssembly, RuntimeInitializeLoadType.AfterSceneLoad);
             Console.WriteLine($"[player] booted into '{scene}' in {sw.ElapsedMilliseconds} ms");
+        }
+
+        /// <summary>The pictures and models of an ordinary boot, up to the main menu, are read on the other cores.</summary>
+        void ReadAheadUntilTheMenu()
+        {
+            // two cores stay free: the loading thread's, and one for whatever the person is doing
+            int threads = Math.Clamp(Environment.ProcessorCount - 2, 0, 4);
+            if (threads == 0 || ReadAhead.Begin(Runtime.Db, threads) is not { } ahead) return;
+            Runtime.Db.Ahead = ahead;
+            SceneManager.sceneLoaded += SceneLoaded;
+            void SceneLoaded(Scene scene, LoadSceneMode mode)
+            {
+                if (scene.name != ArcadeAutoStart.MenuScene) { ahead.Keep(); return; } // a boot stopped at sign-in still helps the next
+                SceneManager.sceneLoaded -= SceneLoaded;
+                Runtime.Db.Ahead = null;
+                ahead.Finish();
+            }
         }
 
         /// <summary>Boot content only: no RuntimeInitialize, no root scopes, no first scene (the model viewer).</summary>

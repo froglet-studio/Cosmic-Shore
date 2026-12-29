@@ -712,6 +712,10 @@ namespace CosmicShore.Gameplay
                 transform.SetParent(detachedParent, true);
         }
 
+        /// <summary>True for a limb on its way out: dying, withered, or queued for its plant's ordered wither. It still
+        /// stands in the hierarchy while it fades, so growth must not hang anything from it.</summary>
+        public bool IsLeaving => dying || isPermanentlyWithered || isolatedForOrderedWither;
+
         public void CheckForLife()
         {
             if (dying || isPermanentlyWithered || isolatedForOrderedWither) return;

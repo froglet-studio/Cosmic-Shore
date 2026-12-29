@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Both Think That the Other One Is Steering Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Both Think That the Other One Is Steering
+  Description: The core is the piano. It has only got to go next door. Bert has the front end, and he is walking backwards, so he can not see where he is going. Len has the back end, and he can not see either, because there is a piano in the way. Bert thinks that Len is steering. Len thinks that Bert is. It is the smoothest that they have ever done it. They went through the hedge, and the greenhouse, and the wall of the bank, and out of the other side. All right your end, Bert says. Lovely, says Len. They have done nine miles. There is a line of washing on it now, and a chicken. Len did wonder about the river. But he does not like to say anything, because Bert has been doing this for thirty years. And Mrs. Hall at number nine saw them go by, and she thought how nice it must be to have a piano. She is stood at the gate. She is still waiting for hers.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 38d1eaa8667fad4ffb2c7ecc05670e91, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3dda20443531961876c85d4ddc77172b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 223ed0add4e119ae32fd92cf3bcf133d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 21000
+    FrenzyExit: 20400
+    RestlessEnterVolume: 360893200
+    RestlessExitVolume: 360890000
+    FrenzyEnterVolume: 360948600
+    FrenzyExitVolume: 360939000

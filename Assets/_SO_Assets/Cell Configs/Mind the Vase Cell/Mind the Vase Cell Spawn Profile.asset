@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Mind the Vase Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: f36c368f9e248d8b83aff4dc11a53bfd, type: 2}
+  - {fileID: 11400000, guid: a42748d2c729ceda1ced191f49f74446, type: 2}
+  - {fileID: 11400000, guid: 04c0852d1dd2c5ef613aaac4e0992257, type: 2}
+  - {fileID: 11400000, guid: d09e282e136fd3a71179ba259695ffea, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 01e68b93dd37b294f72f596784253345, type: 2}
+  - {fileID: 11400000, guid: 0f7726c040ec9676bb776441f84666e1, type: 2}
+  - {fileID: 11400000, guid: 82cb1f731208517582ad96563c9b02b5, type: 2}
+  - {fileID: 11400000, guid: 011ffd46824660f5ead56c0c3a0f3dee, type: 2}

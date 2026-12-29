@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: It Was Only Strawberry Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: e1a7bbfe4734b21dd1f57bf98d8e1681, type: 2}
+  - {fileID: 11400000, guid: c8bd0efd4ebca8556c46ef3916f264bf, type: 2}
+  - {fileID: 11400000, guid: 27614212652a0d2148b48e56a78ec962, type: 2}
+  - {fileID: 11400000, guid: a870146dccdb6b2968e74a8bc1573500, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 640490eebca61c17babfd14d9a462388, type: 2}
+  - {fileID: 11400000, guid: e2fb01cef47273f4755429140cce4ab1, type: 2}
+  - {fileID: 11400000, guid: 3835f7fe16bd8628035f8ac5c3d97633, type: 2}
+  - {fileID: 11400000, guid: e0942cbf631a74c8fb2992895ea49b21, type: 2}
+  - {fileID: 11400000, guid: 6d529e4932bd050a56f4c0a4bad1214e, type: 2}

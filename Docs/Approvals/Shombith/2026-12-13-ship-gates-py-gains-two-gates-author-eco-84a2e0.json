@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-13-ship-gates-py-gains-two-gates-author-eco-84a2e0",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-13T10:44:46+00:00",
+  "area": "tooling: ship gates and the generated-asset audit",
+  "summary": "ship_gates.py gains two gates (author_ecology_species_catalog.py --check and --self-test); check_generated_assets.py now counts a fauna config released by a VesselSpawnFaunaByCrystalEffectSO as a spawn path (it called the Jacks worm colony config never-spawned); author_wildlife_liberation_assets.py opts QuadFish, Brittlestar, Clawfish and the worm colony in to the fauna stream beside the Shark.",
+  "why": "The ecology sync work (Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md) names species by a generated catalog that must not drift, and opted-in configs came under the audit's never-spawns rule.",
+  "branch": "claude/gracious-johnson-apjdmy",
+  "commit": "16c3fd2bd",
+  "paths": [
+    "Tools/Build/author_wildlife_liberation_assets.py",
+    "Tools/Build/check_generated_assets.py",
+    "Tools/Build/ship_gates.py"
+  ]
+}

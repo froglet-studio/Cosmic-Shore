@@ -40,7 +40,7 @@ CLUSTERS = {
     "broad paired wings": (("silkmoth",), ("butterfly", "crane")),
     "a short swimmer": (("tadpole", "clawfish", "lantern"), ()),
     "a cross of plates": (("owl",), ("murmur", "siskin")),
-    "a curved shield": (("cicada",), ("locust", "waxwing")),
+    "a curved shield": (("cicada",), ("desertlocust", "waxwing")),
     "a rib-fan wing": (("manta",), ("lacewing", "nautilus")),
     "a lance with a pod": (("plowsnout",), ("dart",)),
     "a needle": (("copepod",), ("albatross",)),

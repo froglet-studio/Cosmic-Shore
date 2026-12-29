@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: The Good Earring Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: a579c7e837bb85ffe3bad1dce33ade7b, type: 2}
+  - {fileID: 11400000, guid: dadac3c9f3ee0463f858b72a6fa6dda4, type: 2}
+  - {fileID: 11400000, guid: 3fccd16c11df5e1d3213704cc24ead64, type: 2}
+  - {fileID: 11400000, guid: c75d57b524847dab585b4fd1cac70cd8, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: b13131f5dc3aaf9b37dc8cd053583014, type: 2}
+  - {fileID: 11400000, guid: 4e72dd884d9c2d152400a797bf61bfe8, type: 2}
+  - {fileID: 11400000, guid: 933916e56d00079a3d451f6b1f81d764, type: 2}
+  - {fileID: 11400000, guid: 0735060dcc211380d5317f95312ca0f6, type: 2}
+  - {fileID: 11400000, guid: 3f903e64fac6bab5b986c2419f3d1b9a, type: 2}

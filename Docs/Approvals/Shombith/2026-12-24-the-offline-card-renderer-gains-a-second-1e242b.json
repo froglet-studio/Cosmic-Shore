@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-24-the-offline-card-renderer-gains-a-second-1e242b",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-24T17:57:26+00:00",
+  "area": "Card art renderer",
+  "summary": "The offline card renderer gains a second look, Look.Game, that draws prisms, bloom and sky as the game does. Only the cell preview asks for it. The arcade cards' own path draws the same pixels as before.",
+  "why": "Cells were judged by a picture far brighter than the game.",
+  "branch": "claude/cell-look-true",
+  "pr": 3115,
+  "lane": "ecology",
+  "commit": "378b95d7a",
+  "paths": [
+    "Tools/Build/card_art_harness"
+  ]
+}

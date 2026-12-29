@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Come to Bring Some Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Come to Bring Some Back
+  Description: The core is the plaster. It has got a cross on it, and he has asked if they have one in a different shape. Count Vladislav has been coming up the steps of that hall for four hundred years, and he has never come up them on a Wednesday. He saw the notice. It said, could you spare a little. And he had gone home, and he had not been able to settle. He has had such a lot of it. He never asked, was the thing, he always went off without saying anything, he had usually got out by the window. So he has come to bring some back. Sister Hepzibah has got him on a chair. She asked him his date of birth, and she has written down what he said. She asked if he had been abroad at all. She has got a hundred and sixty bottles up on the ledges, they are all done by letter, and he has been round and had a look at them, very politely, with his hands behind his back. He knew quite a few. And she has done his arm, and she has looked at it, and she has tried the other arm. There is nothing in there. There has not been since about sixteen hundred and four. She has not liked to say. She told him that it was lovely, and that was plenty. And he has had to have a lie down. And he has got a biscuit, and a sticker that says that he was very brave.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4456f1a780c160dac6fbaf0f1d845d73, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 9592d3e28c5bbdb9765ace7b49f2a5c7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ac1ee13be21fb4c64b9a9165e80e4eea, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f73b43fff0cf8aca9b51a53153356c6d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14300
+    RestlessExit: 14100
+    FrenzyEnter: 28200
+    FrenzyExit: 27600
+    RestlessEnterVolume: 206055200
+    RestlessExitVolume: 206052000
+    FrenzyEnterVolume: 206110600
+    FrenzyExitVolume: 206101000

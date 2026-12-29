@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Made It on the Bus and It Is for Whoever Gets Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Made It on the Bus and It Is for Whoever Gets Off
+  Description: It takes four hundred. You have got to do them in the evening before they open, with a needle, and you must not look at them. And she did it on the bus. And there was a man next to her, and he was going to be home late, and he had got a speech ready. And he held the string. And she said, in and under, in and under. And by the bridge there were four people doing it. And the driver could smell it. And he had been going to go the usual way. And it was dark and they were all open, there was not anybody talking. And the man had stopped going over his speech. And there was a very old lady at the back who had begun to cry in a nice way, she was nineteen. And they came to the last stop. And there was nobody there to meet anybody. And there was a dog. And they all got off, and they looked at him. And she put it over his head, it went round three times. And he had only come to see about a bin. And he stood there very straight, and he had never been met before. And he walked them all home, one after another. Fly round the loops, from the top one to the bottom one, and hold on to the string.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a33e6ab900bdb75cab9ce90d9ac6cf21, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b46852b2872e5a947ac3bdb4a16e6015, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f8942071a74ebe0d68db1a861fe4e5e3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7500
+    RestlessExit: 7300
+    FrenzyEnter: 13700
+    FrenzyExit: 13100
+    RestlessEnterVolume: 29847200
+    RestlessExitVolume: 29844000
+    FrenzyEnterVolume: 29894600
+    FrenzyExitVolume: 29885000

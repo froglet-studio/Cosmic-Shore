@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Does the Inside Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Does the Inside
+  Description: The core is the window that he has just done. Eustace does the ice cave. It is all windows, that is what he says, it is twenty feet thick but it is a window, and somebody has got to keep on top of it. He does it on a Tuesday. He does the lot, and it comes up beautiful, and there is always a bit that he can not get off. It is about so big, and it moves. He has had vinegar on it. And one Tuesday he was up the ladder and it was a very bright day, and the bit came right up close. And it had got a hat on. He waved his cloth at it. It waved a cloth back, and he thought, oh, it is only me. But it was the wrong hand. So he got out his sandwich, and it got out a flask. Well, that was Solveig. She does the outside. She has been doing it since 1988, she comes over from the other valley, and there was always a bit that she could not get off. You can not hear a thing through it. He breathed on it and he wrote hello, and she had to read it backwards. They have a proper stop now, at eleven. He holds up his biscuit so that she can see what sort it is. And neither of them has ever said anything about it at home. They have asked him if he would like to do the school as well, and he has said that he would, but not on a Tuesday.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 538794c67392390926d3ba8dd7f58ad1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e82bb7fd920590f0402309f913675ad8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3490d2991228db4687e67f56bf7188bc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 20600
+    FrenzyExit: 20000
+    RestlessEnterVolume: 172346200
+    RestlessExitVolume: 172343000
+    FrenzyEnterVolume: 172405600
+    FrenzyExitVolume: 172396000

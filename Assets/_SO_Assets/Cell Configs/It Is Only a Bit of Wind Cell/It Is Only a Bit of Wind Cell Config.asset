@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only a Bit of Wind Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only a Bit of Wind
+  Description: The man on the radio said that it would not come. And then there was not a man on the radio. And the oak tree said, I am going to stand up to it. It said, I am not one to bend. And that is the last that anybody saw of him, he went by at about three o'clock with his shoes on. The palms do not stand up to things. They lie down in front of them. They get as low as they can, and they let go of anything that is not needed, and they put their hair back, and they wait. And everything else is going by. There is a roof. There is the other half of that roof. There is a chicken, and she is flying, she has always said that she could. There is a cow, and she is still chewing. And it goes very quiet, and the sun comes out, and there are birds sitting on everything. And people come out and say, well, that was not so bad. And the palm trees say, get down. It is only half way. It is the middle, and it is about to go past the other way. Fly round with all of it, under the palms, with the wind right behind you, and if you can get in by the light it is quite nice in there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6740117449ee9b4c62ae5ecef006df9a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 106bff7727181586b8a42822ec3a2c9e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79c46152bac201ae1e101aa494c6fcff, type: 3}
+  Sky: {fileID: 2100000, guid: 441fa0fef745893cc54a5290a70f2ff2, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c2a1d8f9d527d7e354abf9fe5f4651be, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e8a15f3d361a7d86b74e8f8d0d8a06e9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 12700
+    FrenzyExit: 12100
+    RestlessEnterVolume: 11602200
+    RestlessExitVolume: 11599000
+    FrenzyEnterVolume: 11650600
+    FrenzyExitVolume: 11641000

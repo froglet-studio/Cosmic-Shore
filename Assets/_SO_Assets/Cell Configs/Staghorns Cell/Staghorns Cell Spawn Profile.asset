@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Staghorns Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 02d42c1cd21de8a667c00f18f2bdc5d4, type: 2}
+  - {fileID: 11400000, guid: c7bddda6f8e19c551c7d55994c44850e, type: 2}
+  - {fileID: 11400000, guid: 6bb0d91101a1f7544ca5278c4a5f9d2c, type: 2}
+  - {fileID: 11400000, guid: 65ba101d362784875df14424ca00b544, type: 2}
+  - {fileID: 11400000, guid: 4562d81fa994cba268652bb660f205ea, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: f2f15870c554867dfe2adcad1b4e55b9, type: 2}
+  - {fileID: 11400000, guid: 6a39bba8a34877fa4f8524036902a655, type: 2}
+  - {fileID: 11400000, guid: 49fbf1eb4d0accb653a1e427ca7628c0, type: 2}
+  - {fileID: 11400000, guid: 832f0914848b0fd5535476b5e8272336, type: 2}
+  - {fileID: 11400000, guid: fa4d76632e7407a05d3ce6d54008adcb, type: 2}
+  - {fileID: 11400000, guid: c39d24b956ba92f1ee52bf07169874c6, type: 2}
+  - {fileID: 11400000, guid: 69c96a9dba9053558eae3a7b6847a33e, type: 2}

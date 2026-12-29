@@ -24,17 +24,16 @@ namespace CosmicShore.Utility
         [Header("Network replication (Docs/ECOSYSTEM_NETWORK_SYNC.md)")]
         [Tooltip("Replicate this species server-authoritatively: the host runs the ONE simulation " +
                  "and every peer renders the SAME creatures in the same places, instead of each " +
-                 "peer simulating its own divergent swarm. Off = today's client-local behaviour.\n\n" +
-                 "This is the per-species ROLLOUT GATE and it is authored data rather than prefab " +
-                 "surgery, because whether a species can afford replication is a property of its " +
-                 "POPULATION, not of its prefab: the same shark prefab is 32 creatures in one " +
-                 "biome's profile and could be 900 in another. One NetworkObject + " +
-                 "NetworkTransform per creature is the cost, so weigh MaxLivePopulation before " +
-                 "switching a species on, and switch them on one at a time.\n\n" +
-                 "The prefab must also carry NetworkObject + NetworkTransform + FaunaNetworkSync " +
-                 "and be registered in DefaultNetworkPrefabs; without that this flag is inert " +
-                 "(ServerSpawn no-ops), so a half-wired species degrades to local, never to " +
-                 "broken.")]
+                 "peer simulating its own divergent swarm. Off = every peer simulates its own.\n\n" +
+                 "Networked creatures ride their cell's ONE batched stream (FaunaPopulationSync): no " +
+                 "NetworkObject per creature, 12 bytes a pose at 4 Hz (~49 bytes a creature a second), " +
+                 "named by the species catalog (Tools/Build/author_ecology_species_catalog.py). A cell " +
+                 "with no stream keeps the species local on every peer, so a half-wired cell degrades " +
+                 "to local, never to empty.\n\n" +
+                 "The stream flies LightFauna and Boid species (and their subclasses), the shapeshifters " +
+                 "and the two colonies (the shapeshifter kaiju, the worm) today " +
+                 "(FaunaNetworkSync.StreamFlies); an opt-in on any other class is a DEAD opt-in that " +
+                 "FrogletTools > Utilities > Audit Stray Network Objects reports as an error.")]
         public bool NetworkSynced = false;
 
         [Header("Reproduction (the population driver - see Docs/ECOSYSTEM.md §6)")]

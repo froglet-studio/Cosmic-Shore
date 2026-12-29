@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Mind the Step, It Is Sticky Cell Config
+  m_EditorClassIdentifier:
+  CellName: Mind the Step, It Is Sticky
+  Description: The core is the bun. It is on the house. It is the biggest one that she has ever done, and there is a cherry on it, and it has been there since eleven. She has gone off flies. She wants to say that first. It was in the spring, she had one that disagreed with her, and she thought, I am not doing this any more. So she has had the whole place done out. There are little tables all the way down, and cloths, and there is a hand rail, she put that in, she does not want anybody to slip. She has taken up the hairs. She has put a notice up at the top that says that she is under new management, and it is only her. And they have come. There are nineteen of them. They are sitting right on the front edge of their chairs with their coats on, and they are all holding on to something. They have said that they had a big lunch. She says, is it draughty, shall I put the lid down. And they all said no. They said it together. But there is one small one, by the wall, and it is only his first week, and nobody has told him. He has got his feet up. He has asked if there is any jam.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d380962abed5baf262560dc08f0686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 1ac03e7f0a1b4d1939ecde1292af612a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a85399e2c06ede9ca15241a88a69fd00, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: eb5803bafad0fae9346c92bc7af23bbb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 16800
+    FrenzyExit: 16200
+    RestlessEnterVolume: 243611200
+    RestlessExitVolume: 243608000
+    FrenzyEnterVolume: 243674600
+    FrenzyExitVolume: 243665000

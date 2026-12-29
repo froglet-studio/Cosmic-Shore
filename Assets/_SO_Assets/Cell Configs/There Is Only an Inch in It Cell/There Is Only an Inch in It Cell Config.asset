@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Only an Inch in It Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Only an Inch in It
+  Description: The core is the drip. It goes from him to her. He comes down from the roof and she comes up from the floor, and they have been at it for ninety thousand years. It is about an inch in a hundred years, if it is wet. They were forty feet off when they started, and you could not hear what she said. They have got to know each other. All of the others have done it, the whole way round, they are all pillars now, they have been pillars since the ice. But these two had a dry spell. And now there is only an inch in it. There is a man called Wystan who does the tours, and he shines his lamp on it, and he says, ladies and gentlemen, come back in a hundred years. He has said it eleven times a day since he was nineteen. He can not look at it now, he looks at his boots. And on the Friday there was a girl at the front, she was about six, her name was Lowenna. She looked up at the one, and she looked down at the other. It says do not touch. And she put her finger in it. She had the top of it on him and the bottom of it on her. Nobody said anything, not even Wystan. It went as quiet as anything. She kept it there until her arm ached. And it has not stopped dripping since. Wystan has had to get a bucket.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 33e5dfff4094fd51ff6a6a22ac36fd6b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bf19b716b0f141d5e8505210f6537233, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fe18fbd7930d9ef2338bebcfa2061996, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11300
+    RestlessExit: 11100
+    FrenzyEnter: 22000
+    FrenzyExit: 21400
+    RestlessEnterVolume: 193072200
+    RestlessExitVolume: 193069000
+    FrenzyEnterVolume: 193126600
+    FrenzyExitVolume: 193117000

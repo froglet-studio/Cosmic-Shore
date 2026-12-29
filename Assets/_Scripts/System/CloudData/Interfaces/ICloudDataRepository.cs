@@ -22,6 +22,9 @@ namespace CosmicShore.Core
         bool IsDirty { get; }
         void MarkDirty();
         Task<bool> SaveAsync(CancellationToken ct = default);
+        /// <summary>Drops what is held in memory, unsaved changes included, because another player signed in. Touches
+        /// neither the cloud nor the local snapshot; the next load fills it.</summary>
+        void ForgetPlayer();
     }
 
     /// <summary>
@@ -33,6 +36,12 @@ namespace CosmicShore.Core
     public interface ICloudDataReloadable
     {
         Task LoadAsync(CancellationToken ct = default);
+        /// <summary>
+        /// Settles this record against the cloud after a late sign-in. With nothing unsaved it loads again. With unsaved
+        /// changes made on top of a load that FAILED (an offline start) it asks the cloud once more, and the player's
+        /// real record, if there is one, replaces the stand-in - now, instead of at the next debounced save.
+        /// </summary>
+        Task ReconcileAsync(CancellationToken ct = default);
     }
 
     /// <summary>

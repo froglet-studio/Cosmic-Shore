@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Has Made Any Batter Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Has Made Any Batter
+  Description: When the sea starts to freeze it does not do it all at once, not if there are waves. First it goes greasy. Then there are bits, and the bits are knocked together until they stick, and then those get knocked together, and in the end there are thousands of round white pancakes, all the way to the edge of the world, going up and down. They have got turned-up edges. That is from bumping into one another. If the waves stopped for one night they would all be one thing by the morning, and you could walk on it. They have been trying for a week. There is a seal who has found the best one. Fly low over the top, and then go under, where they are blue and it is very quiet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7bf1e5c8bd868dbbe2cbf9a069357b82, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b28c8efd6e8c4d23692bcce24e2d1352, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8c0ab8c9c523881d6f9d6cd3fbb58b57, type: 3}
+  Sky: {fileID: 2100000, guid: 51cd142c2bd22d52353c31121f95a075, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 535d8db148903fc637b9aeaecaf25e70, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b1546e07cf56e5a3504c0f3f30448cdd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 19900
+    FrenzyExit: 19300
+    RestlessEnterVolume: 48317200
+    RestlessExitVolume: 48314000
+    FrenzyEnterVolume: 48363600
+    FrenzyExitVolume: 48354000

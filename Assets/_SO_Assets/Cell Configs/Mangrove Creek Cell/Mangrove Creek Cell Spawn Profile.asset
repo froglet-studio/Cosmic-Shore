@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Mangrove Creek Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 889873ef42df59838937d7529d6a159b, type: 2}
+  - {fileID: 11400000, guid: a4a06070d7b99e9fe55dc0376c009246, type: 2}
+  - {fileID: 11400000, guid: e9d99490db833fd37680bc6fe4951536, type: 2}
+  - {fileID: 11400000, guid: 39fd783f366d1cec0825c3e0019dc3f2, type: 2}
+  - {fileID: 11400000, guid: 595be44030dfc3fcfefc0eeca3a605ac, type: 2}
+  - {fileID: 11400000, guid: dcfa7678ec1df8c7ec28f62f0a15c95b, type: 2}
+  - {fileID: 11400000, guid: 845ee5a92a56570ec3e1666a2277e8f7, type: 2}
+  - {fileID: 11400000, guid: 26032cb7fffd65ec4d8ecd25bbcc70c3, type: 2}
+  - {fileID: 11400000, guid: a5377585e015e312364b61e697b9c41b, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 207d599c999309347c54508e1ec9aa29, type: 2}
+  - {fileID: 11400000, guid: 790dcee38f153a64b9a04eae883fb5a0, type: 2}
+  - {fileID: 11400000, guid: acebb72b0c20dad6cfc0a5db6b7f575e, type: 2}
+  - {fileID: 11400000, guid: 9410b9265c2b4a32a5c5cad39bafa032, type: 2}
+  - {fileID: 11400000, guid: 62a30981533145a5b66304c04e7c50e0, type: 2}
+  - {fileID: 11400000, guid: 1c32a078bc597304ccee5137f4b98c84, type: 2}
+  - {fileID: 11400000, guid: 1243a8c0942c8abaf753cc507bdcd81e, type: 2}

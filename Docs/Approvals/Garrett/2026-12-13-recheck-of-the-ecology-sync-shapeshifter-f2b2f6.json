@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-13-recheck-of-the-ecology-sync-shapeshifter-f2b2f6",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-13T10:58:20+00:00",
+  "area": "the shapeshifters and the worm colony (their networking only)",
+  "summary": "Recheck of the ecology sync: ShapeshifterFauna, ShapeshifterColony and WormFauna re-publish their form or topology when taken onto a stream again (OnStreamBound clears the published latch), and a worm segment's id is chosen so no two segments of one chain share a 7-bit member key. No behaviour, tuning or body changes.",
+  "why": "A host's lava lamp grows before its Relay session starts, so the stream now adopts standing creatures; a shapeshifter adopted late (or after a host restart) never sent its form. Two segments 128 ids apart shared a key and prism losses on them were dropped on every peer.",
+  "branch": "claude/ecosync-recheck",
+  "lane": "ecology",
+  "commit": "16c3fd2bd",
+  "paths": [
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/Shapeshifter/ShapeshifterColony.cs",
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/Shapeshifter/ShapeshifterFauna.cs",
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/Shapeshifter/ShapeshifterWire.cs",
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/WormFauna.Replication.cs",
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/WormFauna.cs"
+  ]
+}

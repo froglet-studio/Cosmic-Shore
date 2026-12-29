@@ -1,6 +1,16 @@
 # Loop Atlas model: vessel Honeyguide. Docs/LoopAtlas/README.md explains the fields.
 # Edit here; Tools/Build/loop_atlas.py build rebuilds model.json and the page.
 label: Honeyguide
+identity:
+  playerPitch: 'Two seats, one hull, like the honeyguide bird and the honey badger it leads. The Honeyguide flies the hull and
+    rides trails: touch a trail of a domain the battery holds, nose along it, and slip to its end. The Ratel plays the Dynamo,
+    a hex puzzle: every pattern made charges the battery and fires its own card. D-pad left or right swaps seats; the AI
+    takes the empty one.'
+  controls:
+  - one-stick
+  - one-mouse
+  - keyboard
+  - one-thumb
 verbs:
   Time:
     ability: Slip

@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: The Band Room Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: db7cc9b3d27a7e66611c558a95761be2, type: 2}
+  - {fileID: 11400000, guid: 661de69c469baeeef9e4f55538490b77, type: 2}
+  - {fileID: 11400000, guid: 2fbea918209ef8e5fddfd2cc57ba47c5, type: 2}
+  - {fileID: 11400000, guid: 26e708349c833b1bb9c082bae90707a7, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 135db04ce40fe878b068a872cb44a710, type: 2}
+  - {fileID: 11400000, guid: 97bacb3ef8e23e8ef0bedecb5357cb3c, type: 2}
+  - {fileID: 11400000, guid: 6f8a38498ba4beb13626f4331dcfaf56, type: 2}
+  - {fileID: 11400000, guid: 9757106488c5d4895baefead6832b6d5, type: 2}
+  - {fileID: 11400000, guid: 05523f0248dff7d989ace5c0d291fe22, type: 2}

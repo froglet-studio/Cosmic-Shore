@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said Bang When He Did It and It Went in the Wall Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said Bang When He Did It and It Went in the Wall
+  Description: He had looked after that house for twenty-five years, and he had done all of the sums, and he had sent off the money. And it was for his sister's husband, because he was a professor, and he was very clever. And then the professor came to stay. And he had got his galoshes on, and his coat, and gloves, and it was boiling. And everybody had their dinner at the wrong time. And they had got the big teapot on all night. And he had read some of the professor's books now, and there was nothing in them. And the professor had got a new wife, and she was lovely, and they all sat and looked at her, and nobody did any work, and the hay got wet. And there was a doctor, and he liked trees. And then the professor called a meeting. And he said, I think we should sell the house. And he said, where will I go. And he said, I am sure that we will think of something. So he went and got a gun. And he ran in, and he shot at him. And he said, did I get him. And he had not got him. So he did it again, and he said bang. And it went in the wall, by the map of Africa. And then they said goodbye, and it was all just the same. And he sat down and he did the lamp oil.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 896f3a11ba7b8757042d2efbe864881e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5acf153ea37d85a4b468e9298d0fb9d3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 860c4e8745fc685a68d2258db9ddfa1c, type: 3}
+  Sky: {fileID: 2100000, guid: 904e11b4eddf523906362c864caedfe9, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0601d82ff5a9a125481fe3b5717d2681, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cd46f0e9c7d92837e3894e29d88a4b1f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 23505200
+    RestlessExitVolume: 23502000
+    FrenzyEnterVolume: 23552600
+    FrenzyExitVolume: 23543000

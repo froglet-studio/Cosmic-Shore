@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Everybody Who Was Here Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: adaeb840a8fc47842ffd63bc9c1f587a, type: 2}
+  - {fileID: 11400000, guid: 271f8e71a9b47d297db53781a825d144, type: 2}
+  - {fileID: 11400000, guid: f02f8084302c11364d942068378755c0, type: 2}
+  - {fileID: 11400000, guid: 61f9d13f34bff9f4e29d2b92c6b0a994, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: df14b48c2d152b641d295844a8e3613f, type: 2}
+  - {fileID: 11400000, guid: 8335e0318f57b3c7aea5c4a28bf7d6a2, type: 2}
+  - {fileID: 11400000, guid: ff9495cfce6b4621cc480b6fb04a060b, type: 2}
+  - {fileID: 11400000, guid: 73ad1cb62de47e99a72ced59e772e11c, type: 2}
+  - {fileID: 11400000, guid: 002ed3fc02d50d8b6a03c2177feb323e, type: 2}

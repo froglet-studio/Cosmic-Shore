@@ -59,13 +59,110 @@ namespace CosmicShore.Launcher.Tests
             Assert.NotNull(s);
             Assert.Equal("", err);
             Assert.Equal(new[] { "--arcade", "DogFight", "--arcade-intensity", "1", "--arcade-players", "2",
-                "--position", "-120,40", "--size", "1280x720", "--borderless" }, s!.PlayerArgs());
+                "--position", "-120,40", "--size", "1280x720", "--borderless", "--windowed" }, s!.PlayerArgs());
             var half = TestSceneLink.Parse("amoebius://play/DogFight?at=10,10", out _);
             Assert.Null(half!.At); // a place with no size is no placement: the window opens where it always does
         }
 
         [Fact]
+        public void Parse_Start_IsTheWholeGame_WithNoCard()
+        {
+            var s = TestSceneLink.Parse("amoebius://start/", out var err);
+            Assert.NotNull(s);
+            Assert.Equal("", err);
+            Assert.Empty(s!.PlayerArgs());
+            var placed = TestSceneLink.Parse("amoebius://start?at=10,20&size=800x600&i=3", out _);
+            Assert.Equal(new[] { "--position", "10,20", "--size", "800x600", "--borderless", "--windowed" }, placed!.PlayerArgs());
+            Assert.Null(TestSceneLink.Parse("amoebius://start/SkimRace", out _));
+        }
+
+        [Fact]
         public void IsLink_OnlyOurScheme() =>
             Assert.True(TestSceneLink.IsLink("amoebius://play/X") && !TestSceneLink.IsLink("--auto") && !TestSceneLink.IsLink(null));
+
+        const string Key = "0123456789abcdef0123456789abcdef";
+
+        [Fact]
+        public void Warm_WithTheHostsKey_BecomesAHiddenOwnedPlayerWithAControlPort()
+        {
+            var s = TestSceneLink.Parse("amoebius://warm?port=47833&owner=1312456&size=960x540", Key, out var err);
+            Assert.NotNull(s);
+            Assert.Equal("", err);
+            Assert.Equal(new[] { "--windowed", "--hidden", "--borderless", "--size", "960x540", "--owner", "1312456", "--control-port", "47833" }, s!.PlayerArgs());
+        }
+
+        [Fact]
+        public void Warm_PlaysOfflineUnlessTheHostAsksForOnline()
+        {
+            Assert.False(TestSceneLink.Parse("amoebius://warm?port=47833&owner=5", Key, out _)!.Warm!.Online);
+            Assert.False(TestSceneLink.Parse("amoebius://warm?port=47833&owner=5&online=yes", Key, out _)!.Warm!.Online);
+            var s = TestSceneLink.Parse("amoebius://warm?port=47833&owner=5&size=960x540&online=1", Key, out var err);
+            Assert.Equal("", err);
+            Assert.True(s!.Warm!.Online);
+            // online is the player's environment (START ONLINE's), never an argument a link could add
+            Assert.Equal(new[] { "--windowed", "--hidden", "--borderless", "--size", "960x540", "--owner", "5", "--control-port", "47833" }, s.PlayerArgs());
+        }
+
+        [Fact]
+        public void Warm_AiOne_IsAnOnlineAiSeatThatNeverUpdates()
+        {
+            var s = TestSceneLink.Parse("amoebius://warm?port=47834&owner=5&ai=1&update=1", Key, out var err);
+            Assert.Equal("", err);
+            Assert.True(s!.Warm!.Ai);
+            Assert.True(s.Warm.Online);    // an AI seat only plays in a party
+            Assert.False(s.Warm.Update);   // the person's own engine updates; the seat starts what is built
+            Assert.Equal(new[] { "--windowed", "--hidden", "--borderless", "--size", "1280x720", "--owner", "5", "--control-port", "47834", "--ai-pilot" }, s.PlayerArgs());
+            Assert.Null(TestSceneLink.Parse("amoebius://warm?port=47834&owner=5&ai=yes", Key, out err));
+            Assert.Contains("ai", err);
+            Assert.False(TestSceneLink.Parse("amoebius://warm?port=47834&owner=5", Key, out _)!.Warm!.Ai);
+        }
+
+        [Theory]
+        [InlineData("amoebius://warm?port=47833&owner=1312456", false)]
+        [InlineData("amoebius://warm?port=47833&owner=1312456&update=0", false)]
+        [InlineData("amoebius://warm?port=47833&owner=1312456&update=1", true)]
+        public void Warm_UpdateOne_AsksForTheNewestBuild_AndPlaysTheSameHiddenPlayer(string link, bool update)
+        {
+            var s = TestSceneLink.Parse(link, Key, out var err);
+            Assert.NotNull(s);
+            Assert.Equal("", err);
+            Assert.Equal(update, s!.Warm!.Update);
+            Assert.Equal(new[] { "--windowed", "--hidden", "--borderless", "--size", "1280x720", "--owner", "1312456", "--control-port", "47833" }, s.PlayerArgs());
+        }
+
+        [Theory]
+        [InlineData(null)]
+        [InlineData("")]
+        [InlineData("short")]
+        [InlineData("0123456789abcdef0123456789abcde!")]
+        public void Warm_WithoutAProperKey_IsRefused_SoAWebPageCannotOpenAControlPort(string? key)
+        {
+            Assert.Null(TestSceneLink.Parse("amoebius://warm?port=47833&owner=1312456", key, out var err));
+            Assert.NotEqual("", err);
+        }
+
+        [Theory]
+        [InlineData("amoebius://warm")]
+        [InlineData("amoebius://warm?port=47833")]
+        [InlineData("amoebius://warm?owner=5")]
+        [InlineData("amoebius://warm?port=80&owner=5")]
+        [InlineData("amoebius://warm?port=47833&owner=-5")]
+        [InlineData("amoebius://warm?port=47833%20--do&owner=5")]
+        [InlineData("amoebius://warm?port=47833&owner=5&size=1x1")]
+        [InlineData("amoebius://warm?port=47833&owner=5&update=yes")]
+        [InlineData("amoebius://warmer?port=47833&owner=5")]
+        [InlineData("amoebius://warm/extra?port=47833&owner=5")]
+        public void Warm_BadLinks_AreRefused_EvenWithAKey(string link)
+        {
+            Assert.True(TestSceneLink.IsWarm(link));
+            Assert.Null(TestSceneLink.Parse(link, Key, out _));
+        }
+
+        [Fact]
+        public void APlacedScene_IsNeverFullScreen()
+        {
+            var s = TestSceneLink.Parse("amoebius://play/Joust?at=10,20&size=800x600", out _);
+            Assert.Equal(new[] { "--arcade", "Joust", "--position", "10,20", "--size", "800x600", "--borderless", "--windowed" }, s!.PlayerArgs());
+        }
     }
 }

@@ -180,8 +180,15 @@ namespace CosmicShore.ScriptableObjects
         /// it.</para>
         /// </summary>
         public Pose ResolveSpawnPose(Vector3 cellCentre, float nucleusRadius, int seat = 0,
-                                     int intensity = 1)
+                                     int intensity = 1, WorldLibrarySO.World world = null)
         {
+            // A picked world says where there is room in it, as the match's own ring asks it to
+            // (ServerPlayerVesselInitializer.EnsureSpawnPosesReady).
+            if (SpawnFromCellRing && SpawnFormation == CellSpawnFormation.Formation.Symmetric
+                && WorldLibrarySO.TryGetStart(world, MatchSeats, out float worldRadius, out float worldTurn))
+                return CellSpawnFormation.Build(MatchSeats, cellCentre, worldRadius, SpawnFormation,
+                                                worldTurn)[Mathf.Clamp(seat, 0, MatchSeats - 1)];
+
             if (!SpawnFromCellRing && SpawnPoints is { Count: > 0 })
             {
                 var authored = SpawnPoints[Mathf.Clamp(seat, 0, SpawnPoints.Count - 1)];

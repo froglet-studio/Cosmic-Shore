@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Rope Bridges Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 965165760664455df7258597da1c4396, type: 2}
+  - {fileID: 11400000, guid: 7b7e15ad5ee9c59a1e279ea7fcca5a0f, type: 2}
+  - {fileID: 11400000, guid: 09052ba99e0b8f77f411610c024f1033, type: 2}
+  - {fileID: 11400000, guid: 3b4a1ecd31db9d69741daa9e8dd2f40f, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 4c28e04e27f1ddd7f7e4e3c3cefbf823, type: 2}
+  - {fileID: 11400000, guid: 38e2e27838c11efe85ba93bc7f3b5e40, type: 2}
+  - {fileID: 11400000, guid: b629653eb21cec345dce7e9c0a4ff814, type: 2}
+  - {fileID: 11400000, guid: c15de70e1919183de966432bbb0290ac, type: 2}
+  - {fileID: 11400000, guid: 9c6356731ff06f5774d5c5ab17115ac1, type: 2}
+  - {fileID: 11400000, guid: 305c80f2420ad633e1e60fe1e82d8971, type: 2}

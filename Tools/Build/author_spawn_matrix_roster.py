@@ -15,6 +15,10 @@ already there and appended to the end of its kingdom otherwise, so rows owned by
 order. Configs are resolved by PATH and read for their guid, so a renamed or deleted asset fails
 loudly here instead of leaving a dangling reference in the toy.
 
+FAUNA ROWS NAME THEIR CONFIGS BY KEY (ElementKeys: each config's guid), not by reference, so the toy - which the
+menu holds - loads no creature until its row is opened (Docs/ON_DEMAND_ASSETS.md). Tools/Build/on_demand.py writes
+the handle each key is loaded through; this script runs it. Flora rows stay references (ElementConfigs).
+
 A species may express fewer than four elements (most Swarm-cell species are one element each);
 the toy's variant row shows one station per element the species actually has.
 
@@ -31,6 +35,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.append(str(ROOT / "Tools" / "Build"))
+import on_demand  # noqa: E402
 SO = ROOT / "Assets/_SO_Assets"
 TOY = SO / "Toys/Toy_SpawnMatrix.asset"
 
@@ -151,6 +157,8 @@ FAUNA = [
     ("NCA Lizard", ["NCA Creatures/Swarm Middle NcaLizard Fauna Config Data.asset"]),
     ("Shapeshifter", [f"Lifeforms/Shapeshifter Fauna {e}.asset" for e in ELEMENTS]),
     ("Kaiju", ["Lifeforms/Shapeshifter Kaiju Fauna.asset"]),
+    # colonies born as one named giant (author_shapeshifter_cell.py NAMED): the living subjects of the fauna cells
+    *[(giant, [f"Lifeforms/{giant} Fauna.asset"]) for giant in ("Great Volvox", "Luna Moth", "Siphonophore Giant", "Kraken Kaiju")],
     # the pollinator (Docs/ECOSYSTEM.md 66): released without a hive a bee pollinates wherever it is; a hive raises its own
     ("Bee", [f"Lifeforms/Bee Fauna {e}.asset" for e in ELEMENTS]),
     # the first GROWN creature (Tools/Build/fauna_kit/unity_port.py ray; Docs/Studios/FAUNA_LAB.md round 7)
@@ -159,6 +167,12 @@ FAUNA = [
     ("Lantern", [f"Lifeforms/Lantern Fauna {e}.asset" for e in ELEMENTS]),
     ("Ammon", [f"Lifeforms/Ammon Fauna {e}.asset" for e in ELEMENTS]),
     ("Nettle", [f"Lifeforms/Nettle Fauna {e}.asset" for e in ELEMENTS]),
+    ("Spanish Dancer", [f"Lifeforms/SpanishDancer Fauna {e}.asset" for e in ELEMENTS]),
+    # the creatures of the Moth Court, Kraken and Urchins cells (2026-12-24)
+    *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("Silkmoth", "Octopus", "Diadem")],
+    # the dunes, forests and caves (2026-12-24): each element is its own body
+    *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("Flittermouse", "BarnOwl", "Ant", "Olm", "Stag", "Sidewinder", "Tumbleweed", "Deathstalker")],
+    *[(n, [f"Lifeforms/{n} Fauna {e}.asset" for e in ELEMENTS]) for n in ("TreeFrog", "Gecko", "SugarGlider", "Harvestman", "Jerboa", "FrilledLizard", "WhipSpider", "Toucan", "PeacockSpider", "Hummingbird", "Hornet", "Turtle", "Crocodile", "Crayfish", "Koi", "WeaverBird", "FanWorm", "Platypus", "WaterStrider", "Sawfish", "StarMole", "LeafInsect", "Armadillo", "Penguin", "Walrus", "Narwhal", "Seahorse", "Anglerfish", "Hammerhead", "Squid", "Axolotl", "Eurypterid", "Mola", "Crab", "Rhamphorhynchus", "Tardigrade", "Horsefly", "Cuttlefish", "Isopod", "Porcupine", "FeatherStar", "Moloch", "SeaSpider", "Centipede", "Trilobite", "StagBeetle", "Anomalocaris", "Plesiosaur", "Draco", "Glaucus", "HorseshoeCrab", "Ladybird", "CaveFish", "Gull", "Egret", "Puffin", "Mayfly", "Wolf", "Gazelle", "Pike", "Daphne", "Dumbo", "Lion", "Pelican", "Hare", "Scallop", "Owl", "Giraffe", "Raccoon", "Beaver", "Rhino", "Anteater", "Osprey", "Dart", "Arrow", "Stooper", "Hopper", "Hydra", "Tiger", "Ram", "Hippo", "Sloth", "Bear", "Skua", "Waxwing", "Starling", "Siphon", "Minnow", "Camel", "Badger", "Warthog", "Squirrel", "Moose", "Orca", "Skunk", "Seal", "Bison", "Panda", "Spoonbill", "Zebra", "Leopard", "Salamander", "Koala", "Swan", "Cinder", "Comet", "Hobby", "Otter", "Lemur", "Kingfisher", "Macaw", "WhaleShark", "Chameleon", "Manatee", "Vulture", "SeaDragon", "MantisShrimp", "AntLion", "MuskOx", "Kitten", "Mouse", "Moth", "Kestrel", "Mote", "Midge", "Fox", "Monitor", "Angelfish", "Paramecium", "Rotifer", "VelvetWorm", "Hedgehog", "Kangaroo", "Ostrich", "Earwig", "Weevil", "Longhorn", "Silverfish", "StickInsect", "MoleCricket", "Polliwog", "Backswimmer", "Scutiger", "Siskin", "Wasp", "Trapdoor", "DesertLocust", "Duskbat", "Solifuge", "Chelifer", "Flounder", "Sturgeon", "Triops", "Guitarfish", "Cockroach", "Tarsier", "Archaeopteryx", "Diplocaulus", "Dobsonfly", "Opabinia", "Hallucigenia", "Marrella", "Goose", "Cordylus", "Gharial", "Catfish", "Kabuto", "Lyrebird", "Stegosaur", "Dungbeetle", "Ichthyosaur", "Wobbegong", "Waterscorpion", "Mosasaur", "Cephalaspis", "Gulper", "Orthocone", "Cowfish", "Shieldbug", "SeaAngel", "Microraptor", "SlipperLobster", "Tully", "Paddlefish", "Remora", "StalkEyedFly", "ViolinBeetle", "Bocydium", "Spoonwing", "MoonMoth", "Nightjar", "HornWeaver", "Walliserops", "Gurnard", "Pipa", "Harlequin", "VampireSquid", "Fulgora", "Quetzal", "Cassida", "Colugo", "Matamata", "Snakefly", "CombJelly", "SpiderCrab", "Ichneumon", "FlyingFrog", "GiraffeWeevil", "BigfinSquid", "BlanketOctopus", "SpinyLobster", "YetiCrab", "Echidna", "OrchidMantis", "Arthropleura", "Sharovipteryx", "Bothriolepis", "EagleRay", "Bipalium", "Sunbittern", "CoconutCrab", "WaterBug", "Leatherback", "Deinopis", "Pteridophora", "Shoebill", "SwordBill", "LaceBug", "AngelShark", "Owlfly", "BoxJelly", "Porpita", "Haliclystus", "Aurelia", "SandDollar", "Phyllosoma", "Tipula", "Vinegaroon", "Uroplatus", "Fregata", "Puffer", "Dunkleosteus", "Oarfish", "Chlamyphorus", "Cetorhinus", "Mudskipper", "Sagittarius", "Pagurus", "Caddis", "Apteryx", "Weta", "Orycteropus", "Aphrodita", "Buceros", "Mitsukurina", "Macroglossum", "Opisthocomus", "Thylacinus", "Lybia", "Pegasus", "Mantispa", "Bathypterois", "Chimaera", "Watusi", "Tanystropheus", "Therizinosaurus", "Jacana", "Odontomachus", "Drongo", "Kudu", "Eunice", "Murex", "Theraphosa", "Chalcosoma", "Myrmecocystus", "Olindias", "Heterocentrotus", "Oryx", "Parthenope", "Wiwaxia", "Hymenocera", "Cheirotonus", "Styracosaurus", "Panorpa", "Tyrannosaurus", "Alopias", "Argusianus", "Physeter", "Nemichthys", "Myrmecobius", "Mammuthus", "Glyptodon", "Dickinsonia", "Cambroraster", "Heloderma", "Kerygmachela", "Carassius", "Pseudobiceros", "Leanchoilia", "Megaptera", "Perla", "Dimetrodon", "Stethacanthus", "Upupa", "Nyctosaurus", "Latimeria", "Parasaurolophus", "Gallus", "Zeus", "Basilisk", "Cacatua", "Helicoprion", "Longisquama", "Amargasaurus", "Tapejara", "Dynastes", "Chauliodus", "Physalia", "Clio", "Cestum", "Lampris", "Tomopteris", "Yi", "Babirusa", "Spinosaurus", "Casuarius", "Gerris", "Remipes", "Chlamydoselachus", "Megaloceros", "Polypterus", "Rupicola", "Ceratogaulus", "Alucita", "Duliticola", "Macrochelys", "Alectis", "Lophius", "Lepas", "Kentrosaurus", "Cucumaria", "Balistoides", "Deinocheirus", "Centrocercus", "Synthetoceras", "Gnathonemus", "Henodus", "Edestus", "Gerrothorax", "Cotylorhiza", "Cyanea", "Zanclus", "Caprella", "Apalone", "Betta", "Thunnus", "Hapalochlaena", "Amphiprion", "Dytiscus", "Nematistius", "Ceratophrys", "Anhinga", "Laphria", "Chelodina", "Triturus", "Calopteryx", "Actias", "Brachypelma", "Spirobranchus", "Balaena", "Caligo", "Musca", "Uca", "Tridacna", "Chiton", "Enhydra", "Myrmeleon", "Euprymna", "Solaster", "Acherontia", "Phrynosoma", "Symphysodon", "Chelmon", "Artemia", "Torpedo", "Scyliorhinus", "Macrotermes", "Argyroneta", "Colinus", "Lycosa", "Cymothoa", "Vipera", "Helostoma", "Cygnus", "Japonensis", "Helix", "Podiceps", "Tursiops", "Agapornis", "Giraffa", "Equus", "Amblyrhynchus", "Zalophus", "Aix", "Ceratotherium", "Bactrianus", "Phoenicopterus", "Diplodocus", "Smilodon", "Velociraptor", "Saiga", "Merops", "Delphinapterus", "Pachycephalosaurus", "Threskiornis", "Tapirus", "Dryocopus", "Micromys", "Ailurus", "Hylobates", "Litocranius", "Raphus", "Meleagris", "Dachshund", "Quetzalcoatlus", "Poodle", "Greyhound", "Geococcyx", "Antilope", "Llama", "Paradisaea", "Elasmotherium", "Carnotaurus", "Deinotherium", "Macrauchenia", "Corgi", "Corythosaurus", "Protoceratops", "Hydrochoerus", "Crane", "Stingray", "Starfish", "Elephant", "Triceratops", "Ankylosaur", "Cicada", "Lacewing", "Swallow", "Flyingfish", "Pterosaur", "Albatross", "Grasshopper", "Mantid", "Peafowl", "Fennec", "Cobra", "Scarab", "Firefish", "Manis", "Gorgon", "BoneSnake", "Phage", "Vorticella", "Tripos", "Krill", "Samara", "Umbrel", "Butterfly", "Marlin", "Firefly", "Eel")],
     # the untested-lifeforms batch (2026-12-09): twelve lab creatures taken to Unity with their own four forms
     ("Rootvole", [f"Lifeforms/Rootvole Fauna {e}.asset" for e in ELEMENTS]),
     ("Glasscud", [f"Lifeforms/Glasscud Fauna {e}.asset" for e in ELEMENTS]),
@@ -189,6 +203,17 @@ FLORA = [
     # the lab flora Garrett approved from the triage page (Tools/Build/author_lab_flora_assets.py, 2026-12-13):
     # untested, also in the Untested Lifeforms cell
     *[(n, lifeform_set(n)) for n in ("GiantKelp", "VeilLantern")],
+    # plants grown from the drawn cells (Tools/Build/author_drawn_flora_assets.py, 2026-12-23), each also in the
+    # cell it is the subject of
+    *[(n, lifeform_set(n)) for n in ("Peacock", "Thistledown", "Anemone", "Quill", "Fiddlehead", "Snowflake",
+                                             "Lotus", "Conifer", "Radiolarian", "Diatom", "Navicula", "Frogspawn")],
+    # the glowing fungi (Tools/Build/author_figure_flora_assets.py, 2026-12-24), each also in the cells they are the subject of
+    *[(n, lifeform_set(n)) for n in ("LanternCap", "GreatCap", "LatticeCage", "Morel", "Trumpet", "DevilsFingers", "Pagoda",
+                                     "GhostBells", "ShelfStair", "Earthstar")],
+    # the small of two cells (Tools/Build/bloom_figures.py, 2026-12-24), each also in its cell
+    *[(n, lifeform_set(n)) for n in ("Rose", "BrainCoral")],
+    # the subjects of four cells (Tools/Build/subject_figures.py, 2026-12-24)
+    *[(n, lifeform_set(n)) for n in ("VenusBasket", "TwinHelix", "Aurora", "SeaFan")],
     # the Swarm cell grows no Mass forest since the element law armoured Mass (Docs/ECOSYSTEM.md 65.7: its whale band
     # grazes Time), so the cell's row is its Space and Time forks; the canonical Borromean row still offers Mass
     ("Swarm Borromean", [
@@ -323,6 +348,494 @@ DESCRIPTIONS = {
     "Plume": "A feather star grown from woven wire: ten feathered arms round a cup, every one ending in a sting. It "
              "eats on every side through its plumes and whips all ten arms at a vessel. Each element is its own "
              "body.",
+    "Great Volvox": "Six living globes, each a wall of small cells round its young, that dance round the core. Untested.",
+    "Luna Moth": "A giant moth of many one-crystal bodies that circles outside the cell. Untested.",
+    "Siphonophore Giant": "A long chain of swimming bells and feeding threads that circles outside the cell. Untested.",
+    "Kraken Kaiju": "The great squid, the largest of the colonies, that circles outside the cell. Untested.",
+    "Silkmoth": "A soft broad-winged moth with feathered feelers. Untested: each element is its own body.",
+    "Crocodile": "A long toothed snout, a back of broad plates and more tail than anything else. It is in no hurry.",
+    "Crayfish": "Two great pincers with a jointed body behind them, long feelers, and a fan it can snap to be gone.",
+    "Koi": "A smooth fish in long silk, with patches of colour down its back. It turns slowly and is meant to be seen from above.",
+    "WeaverBird": "A small stout bird towing the nest it is still weaving. It will show it to anyone.",
+    "FanWorm": "A wheel of feathers round the crystal and a ringed tube behind. It opens slowly and shuts all at once.",
+    "Platypus": "A wide flat bill, four webbed paddles and a tail like a plate. It hunts with its eyes shut.",
+    "WaterStrider": "A sliver of a body on four enormous thin oars, a ring spreading under each foot.",
+    "Sawfish": "A flat blade of a snout with teeth down both sides, wide fins, and a shark's tail behind them.",
+    "StarMole": "Two great digging hands and a star of fat rays where its nose should be. It has no use for light.",
+    "LeafInsect": "A leaf that walks, with smaller leaves on its limbs. It rocks as it goes, in case you were watching.",
+    "Armadillo": "Two stiff shields joined by a row of sliding bands, tall ears and a ringed tail. It has thought about being hit.",
+    "Penguin": "A smooth bullet with a short beak and two hard flippers. It looks like nothing much until it moves.",
+    "Walrus": "Two long tusks under a brush of whiskers, and a great deal of walrus behind them.",
+    "Narwhal": "A long woven whale with one spiral tusk held level ahead of it like a lance.",
+    "Seahorse": "Two ringed riders joined at the crystal, each with a long snout and a tail wound up like a spring.",
+    "Anglerfish": "Mostly mouth, with a ring of fangs and two lamps held out in front on stalks. The light is not for you.",
+    "Hammerhead": "A long hunter behind a wide flat hammer. It sweeps the bar from side to side before it commits.",
+    "Squid": "An arrowhead that flies backwards, arms bunched behind it and two long clubs trailing on threads.",
+    "Axolotl": "A broad flat face between two ferny crowns, four small paddles and a tail like a leaf. Nothing worries it.",
+    "Eurypterid": "An old sea hunter in plated armour, with two swimming oars, two pincers and a spike for a tail.",
+    "Mola": "A great round disc of a fish that forgot to have a tail. It rows along on two tall fins and is in no hurry.",
+    "Crab": "A wide plated shell, a fan of thin striding limbs and two heavy claws held out in front.",
+    "Rhamphorhynchus": "A long-tailed glider on two scalloped sails, with a kite at the end of its tail to steer by.",
+    "Tardigrade": "A plump barrel of soft plates on eight stubby limbs, each with its own little claws. It has survived worse.",
+    "Horsefly": "Nearly all lens, on a stout blunt pod with two clear wings held flat. It sits perfectly still, and then it is somewhere else.",
+    "Cuttlefish": "A soft oval with a frill that never stops, and a face made of arms. It is deciding what to look like.",
+    "Isopod": "A row of plates that walks. Touch it and it is a ball. Leave it alone and it is a row of plates that walks.",
+    "FeatherStar": "Ten plumes on a knot, rowing by turns. It let go of its stalk a very long time ago.",
+    "Moloch": "A small slow lizard that is thorns all the way. It has never needed to hurry.",
+    "SeaSpider": "Eight stilts and almost nobody. It crosses the deep on its knees.",
+    "Centipede": "One long rope of limbs and two hooks. The wave runs down it and never seems to reach the end.",
+    "Trilobite": "Three lobes, a crescent and a great many ribs. It was here first.",
+    "StagBeetle": "A small knight carrying its own antlers. It has only ever fought other small knights.",
+    "Anomalocaris": "The first great hunter, all flaps and two barbed arms. Nothing before it had needed to be afraid.",
+    "Plesiosaur": "A very long neck with four wings behind it. The front of it arrives well before the rest.",
+    "Draco": "A small lizard that opens its ribs and flies. Closed, nobody looks twice. It counts on that.",
+    "Glaucus": "A dragon the length of a thumb, all fans. It eats things that sting and keeps the sting.",
+    "HorseshoeCrab": "A helmet, a hinge and a spike. It has not changed its mind in four hundred million years.",
+    "Cicada": "A blunt singer with clear wings laid back over its body. The whole evening is its one long note.",
+    "Lacewing": "Four long veined wings on almost nothing at all. It drifts more than it flies.",
+    "Swallow": "Swept wings and a forked tail with two long streamers. It turns where nothing else would try.",
+    "Flyingfish": "A dart of a fish that spreads two great ribbed fans and glides. It is never quite in one world or the other.",
+    "Pterosaur": "A spear of a beak, a crest, and wings each held out by a single finger. The oldest shadow in the sky.",
+    "Albatross": "A stout body between two endless narrow wings. It can go a week without beating them.",
+    "Grasshopper": "Narrow wings before, pleated fans behind, and two levers folded to spring. It eats, it listens, it is gone.",
+    "Elephant": "Two great veined sails, two curves of ivory and a hose that finds the way. The calm of something enormous walking past.",
+    "Triceratops": "Three spears set in a scalloped shield as wide as its body. It turns to face you, and then it comes.",
+    "Ankylosaur": "A wide studded oval with spikes down each side and a club behind. Nothing has ever hurried it.",
+    "Crane": "A long straight neck, broad fingered wings and two rods trailing behind. It is going somewhere far, and it does not stop.",
+    "Stingray": "A round disc with a ripple for an edge, rings within rings, and a barbed whip. The ground that lifts and glides away.",
+    "Starfish": "Five broad arms that curl one after another. Slow, but nothing has ever shaken it off.",
+    "Gull": "A long narrow span bent into an M, with dark bars at the tips. It hangs on the wind and circles, and it wants what you have.",
+    "Egret": "A dagger of a bill, broad bowed wings and two long shanks trailing behind. Slow, patient, and longer in reach than it looks.",
+    "Puffin": "A keg with a great striped bill and wings much too small for it. It whirrs in a straight line and will not be pushed.",
+    "Mayfly": "Two tall glassy sails and three hairs longer than all the rest of it. It has one evening and it spends it dancing.",
+    "Wolf": "A long blunt muzzle, two pricked ears, a deep ruff and a great brush. Never the fastest. It just doesn't stop.",
+    "Gazelle": "Two ringed horns laid back over the neck and four limbs like wires. It leaps, hangs, and is somewhere else.",
+    "Pike": "A long spotted shaft with a flat bill full of teeth and every fin at the back. It does nothing at all, and then everything.",
+    "Daphne": "A clear round shell with pearls inside, one great lamp, and two huge branched oars. Hop, sink, hop.",
+    "Osprey": "Long crooked wings, a dark line through each lamp, and a fish carried off behind it.",
+    "Dart": "A tall thin fish of two swept sails, striped, with a long streamer off each. It is still, then it is gone.",
+    "Arrow": "A glass needle with hooks round its mouth and two pairs of clear vanes. You will only see the strike.",
+    "Stooper": "A falcon folded for the drop, wings swept back like the barbs of an anchor.",
+    "Hopper": "Two enormous folded hind limbs, tiny hands, and a tail as heavy as the rest of it.",
+    "Hydra": "A slim cup on a stalk with five long arms thrown open, and small ones budding from its side.",
+    "Camel": "Two shaggy humps, a long bearded neck and pads as wide as plates. It was going before you came and it will be going after.",
+    "Badger": "A face with a bold stripe down each side, a low broad body in a long coat, and great digging hooks. This is its hill.",
+    "Warthog": "A flat disc of a nose, two tusks curled up beside it, and a mane down its back. It looks at you, and then it doesn't stop.",
+    "Squirrel": "Tufted lobes, quick little hands, and a tail bigger than the rest of it. It has hidden something here. It is almost sure.",
+    "Moose": "A long drooping face between two great open palms, taller than you had been told. Let it cross.",
+    "Orca": "A smooth heavy spindle with a pale patch behind each lamp and a pale saddle on its back. You are being discussed.",
+    "Skunk": "Two pale bands down its back that meet in a great plume. The plume goes up once. That was the warning.",
+    "Seal": "A smooth spotted spindle, a blunt whiskered face, two hands closed behind it. It watches you from ten units off, and then it is gone.",
+    "Bison": "All shoulders: a ragged mantle, a low broad face and two short hooks. It faces into the storm. You may go round.",
+    "Panda": "A great round face with two dark patches, and dark limbs hung from a dark yoke. It has sat down in the middle of everything.",
+    "Spoonbill": "A long straight front that opens into a flat round spoon, on broad fingered wings. It finds its supper by feel.",
+    "Zebra": "Bars round its barrel and down every limb, and a stiff crest. In a herd of them, try to follow one.",
+    "Leopard": "Dark rings all over a long low body, and a tail as long as the rest of it. It has been there for some time.",
+    "Salamander": "A face like a shovel, a frill of loose skin down each side, and a finned tail. It has lain on this river bed longer than you have been anywhere.",
+    "Koala": "Two great ragged lobes and a long smooth nose. It holds on to one thing and closes its lamps.",
+    "Swan": "A front as long as its body, stretched out thin and even, and heavy white wings. You hear it before you see it.",
+    "Cinder": "A magpie: short round wings with a pale window in every long feather, and a stepped wedge of a tail longer than the bird.",
+    "Comet": "A tiny body, a needle, a blur, and two banded ribbons three times as long as all the rest. It has gone, and its tail is still passing.",
+    "Hobby": "All sickle wings, with a dark drop under each lamp. It takes one thing out of a cloud of them, and eats it without landing.",
+    "Otter": "A long sleek body, webbed feet and a thick tail that tapers to a point. It would rather slide.",
+    "Lemur": "Two dark goggles, long leaping limbs and a tail in broad rings, longer than all the rest of it. Follow the flag.",
+    "Kingfisher": "A dagger of a bill on a head too big for it, and hardly any tail. By the time you see it, it has already dived.",
+    "Macaw": "A hooked bill, broad fingered wings and a train of long blades. You will hear the pair of them first.",
+    "WhaleShark": "A face as wide as a shovel and a broad back with pale spots in rows. Fly along it; it does not mind.",
+    "Chameleon": "Two turret eyes, mitten feet and a tail rolled up in spirals. One eye is on you. The other is on dinner.",
+    "Manatee": "A barrel that narrows both ways, two round paddles, and a tail like the blade of a great oar. It has nowhere to be.",
+    "Vulture": "Plank wings with long open fingers, and a thin bare neck out of a thick ruff. It is not in a hurry. It has seen how this ends.",
+    "SeaDragon": "More leaf than dragon: torn blades drift from every bend of it. You have flown past three of them already.",
+    "MantisShrimp": "Two eyes on stalks and two folded clubs. By the time you have seen it swing, it has finished.",
+    "AntLion": "A fat body behind a pair of hooked jaws, at the bottom of something that looked like a hollow. Mind the slope.",
+    "MuskOx": "A skirt of hair to the ground, and horns that meet in a helmet and hook up at the ends. It turns to face you, and then so do the others.",
+    "Kitten": "A head too big for it, two sharp triangles, long whiskers. Everything that moves is a toy. You are moving.",
+    "Mouse": "Two round lobes as big as its face, and a tail as long as the rest of it. You heard it before you saw it.",
+    "Moth": "A fat furred body, wavy bands on its sails and a comb on each feeler. It is not lost. It is looking for a light.",
+    "Kestrel": "Long pointed blades, and a tail spread to a full fan with a dark band along the end. It hangs still. Something below should not.",
+    "Mote": "A bright slip of a fish, all scales and one deep fork. Alone it is nothing. It is never alone.",
+    "Midge": "Six bent hairs, two glass blades and one long needle. You will hear it before you find it.",
+    "Fox": "A sharp face, two dark-tipped triangles and a brush as big as the rest of it. It saw you a long time ago.",
+    "Monitor": "Elbows out, claws down, and a forked tongue tasting where you have been. It does not hurry. It does not need to.",
+    "Angelfish": "A thin diamond with one long sail above and the same below, barred from sail to sail. Turn it a little and it is gone.",
+    "Paramecium": "A slipper of clear jelly, fringed all round with beating hairs. It bumps into things for a living.",
+    "Rotifer": "Two wheels of hairs on a clear trumpet, and a mill grinding away inside. The wheels are not turning. Look again.",
+    "VelvetWorm": "Soft rings, stump feet with two hooks each, and two thick feelers. It walks as quietly as cloth, and it carries glue.",
+    "Hedgehog": "A dome of spines with a small pointed face let into the front. It trundles, it snuffles, and it has already made up its mind about you.",
+    "Kangaroo": "Tall lobes, tiny forelimbs, and two long feet folded under great thighs. One push, and it is somewhere else.",
+    "Ostrich": "A great round of loose plumes with a small flat face a long way out in front of it. It cannot fly. Try to catch it.",
+    "Earwig": "A narrow banded body with a ring of pincers behind. The end that bites is the one you are chasing.",
+    "Weevil": "A ribbed pear on six feet with a drill for a face. It walks, it stops, and it leans on its nose.",
+    "Longhorn": "A slim beetle under two feelers twice as long as itself. It knew you were coming before you did.",
+    "Silverfish": "Fine scaled rings running down to nothing, and three long threads behind. Turn on the light and it pours away.",
+    "StickInsect": "A twig with a joint at every knot. You have been looking at it for some time.",
+    "MoleCricket": "Two toothed spades on a velvet barrel. It goes through things, and it sings from the other side.",
+    "Polliwog": "A round face, a leaf of a tail, and two limbs it did not have last night. It is on its way to being something else.",
+    "Backswimmer": "A boat with great round lamps and one pair of long fringed oars. One pull, one glide, and it is under you.",
+    "Scutiger": "A striped rod on thirty long limbs. It runs flat out or it does not move, and it stopped when you did.",
+    "Siskin": "A small round finch with a sharp cone of a bill and two bars on each wing. It goes along in bounds: up, up, up, and let go.",
+    "Wasp": "Two halves joined by a wire, and a sting on the far one. It does not kill what it catches. It keeps it.",
+    "Trapdoor": "A stout shield, fat fangs, eight short thick limbs. There was a door here a moment ago.",
+    "DesertLocust": "Two narrow banded vanes, two wide pleated fans, and no reason to stop. It has crossed three countries since breakfast.",
+    "Duskbat": "Two ribbed ears as long as its whole body, and short wide wings that hardly need to hurry. It heard you before you saw it.",
+    "Solifuge": "Two jaws bigger than its head, on the front of a long soft body that never stops running. It saws with one jaw, then the other.",
+    "Chelifer": "Two great pincers on bent arms, a flat ringed pear of a body, and no tail at all. It gets about by holding on to somebody else.",
+    "Flounder": "A flat oval with one frill all the way round it, and both its lamps on the same side of the bargain. It was the floor until a moment ago.",
+    "Sturgeon": "Rows of diamond plates down a long slow body, a shovel of a nose, and feelers that taste the bed. It has been up this river before.",
+    "Triops": "One round shield with a bite out of the back, a thin ringed tail, and two long threads behind that. It rained, so it has a month.",
+    "Guitarfish": "A pointed shovel of a snout, a flat heart of a disc, and behind it the whole back half of a shark. It never chose.",
+    "Cockroach": "A round shield over its face, wings crossed flat down a long oval back, and two feelers longer than the rest of it. It has already gone.",
+    "Tarsier": "Two lamps, each as big as its whole mind, and a small animal folded up behind them with pads on its fingers. It saw you first.",
+    "Archaeopteryx": "Round feathered wings with three hooked fingers still on them, and a tail with a pair of feathers at every joint. It was half way there and stayed.",
+    "Diplocaulus": "A boomerang with an animal behind it. It tips the crescent, the current does the rest, and it flies slowly along the bottom.",
+    "Dobsonfly": "Two long tusks that cross in front, and a cloak of netted wing far longer than the animal under it. The tusks are too long to bite with. It would rather you did not know.",
+    "Opabinia": "Five lamps on stalks and one long trunk with a claw on the end. The first time anyone described it, the whole room laughed. It has not changed.",
+    "Hallucigenia": "A soft thin tube with seven pairs of long spines and seven pairs of stilts. It was drawn upside down for years. It never minded.",
+    "Marrella": "Four great swept horns with a small face under them and a feathered fringe beating inside. Once it was the commonest thing in the sea.",
+    "Goose": "A stout neck in a dark stocking, held straight out, and two broad wings swept back in mid beat. It knows the way and it will tell everyone.",
+    "Cordylus": "Rings of keeled tiles from its neck to the end of a thick thorny tail. Frighten it and it will take its tail in its mouth and be a circle until you leave.",
+    "Gharial": "A snout as thin as a stick with a round pot on the end, lined with small even teeth, and a long sawn tail. The pot is for humming.",
+    "Catfish": "A head like a shovel, a mouth right across the front of it, and six long whiskers that never stop feeling about. It has already tasted you.",
+    "Kabuto": "One long horn that opens at the end like antlers, a smooth round shield, and two plain cases. It settles every argument by picking the other side up.",
+    "Lyrebird": "A small plain bird dragging a tail like a lyre: two great curls with a fan of threads between. It can do everyone's voice. Yours is next.",
+    "Stegosaur": "A back like an upturned boat, two files of tall kites standing off it, and four spikes at the end of the tail. It is all at the back.",
+    "Dungbeetle": "A face like a rake, two digging arms, and a ball twice its own size held behind it. It walks backwards in a perfectly straight line. Do not ask what is in the ball.",
+    "Ichthyosaur": "A long toothed beak, eyes like dinner plates and a crescent for a tail. It used to walk. It thought better of it.",
+    "Wobbegong": "A wide flat shark with a fringe of leafy tassels where its face should stop. You were about to say there was nothing there.",
+    "Waterscorpion": "A dead leaf with folding knives in front and a breathing straw behind, as long as the rest of it. Something always comes to look at a leaf.",
+    "Mosasaur": "A lizard the size of a street, with paddles. It has not noticed you. It has not noticed the street.",
+    "Cephalaspis": "A horseshoe with a fish behind it. It was here before jaws were invented and still thinks they are a fad.",
+    "Gulper": "A purse on a string, a mile down, held open. You are not in it yet. Look again.",
+    "Orthocone": "A squid in a spear. It moves into a bigger room every year and has never thrown one away.",
+    "Cowfish": "A box with horns. It hums when it is worried. It is quite often worried.",
+    "Shieldbug": "A walking shield, green in summer and bronze by autumn. It would rather you did not pick it up. You will know why.",
+    "SeaAngel": "A clear little bell with sleeves, rowing up through the dark. Everything it ate today is on show.",
+    "Microraptor": "A small black hunter with four wings and a diamond on its tail. It has never seen the need for the ground.",
+    "SlipperLobster": "A flat stone with four shovels for a face. It will clear the path. It did not ask whether you were using it.",
+    "Tully": "A ringed barrel with a claw on a hose and its eyes on a crossbar. Nobody has ever agreed what it is, least of all the Tully.",
+    "Paddlefish": "A third of it is paddle. It rows with the other end, and it will not be taking questions.",
+    "Remora": "It wears a sucker for a hat and it goes where the big ones go. It considers this an arrangement.",
+    "StalkEyedFly": "Its eyes are further apart than you would think wise. It settles arguments by standing still and being measured.",
+    "ViolinBeetle": "A violin that got up and walked off between the shelves of a fungus. It has not been tuned.",
+    "Bocydium": "It carries four hairy globes on a stalk and has never explained them. You could ask. Others have.",
+    "Spoonwing": "It has two wings and two ideas about wings. The ideas are three times as long and trail along behind.",
+    "MoonMoth": "It has a week, no mouth and two very long tails. It has decided not to waste any of them.",
+    "Nightjar": "Two small birds are chasing a larger one through the dusk. Look again. There is only the one.",
+    "HornWeaver": "A small polite spider, and then the horns. They are not for anything. They are for you.",
+    "Walliserops": "It came to dinner four hundred million years early and brought its own fork.",
+    "Gurnard": "It walks along the bottom like a brick, and then it opens. Nobody has told it that it can't fly.",
+    "Pipa": "It looks like something that was stepped on. There are fourteen small faces in its back, and they are all looking at you.",
+    "Harlequin": "A painted beetle with arms for a much larger one. It can shake your hand from over there.",
+    "VampireSquid": "It is not a vampire and it is not a squid. It has the cloak because it likes the cloak.",
+    "Fulgora": "The front half is a crocodile and the back half is an owl. It is an insect, and it eats sap.",
+    "Quetzal": "It leaves its house backwards, so as not to crease anything. It is right to.",
+    "Cassida": "You can see right through the edge of it, and it hopes that you will.",
+    "Colugo": "It is not a lemur and it does not fly. It has a face like a question and it has already left.",
+    "Matamata": "It looks like something that fell off a tree and it smiles like something that didn't.",
+    "Snakefly": "Somebody gave a fly the front of a cobra. It has never once apologised.",
+    "CombJelly": "It is mostly water and it is entirely covered in oars. It is never in a hurry and it is never still.",
+    "SpiderCrab": "A small thorny shell and ten very long arguments for keeping your distance.",
+    "Ichneumon": "It is a thin wasp for one third of its length. The other two thirds are what it came to do.",
+    "FlyingFrog": "It opened its hands on the way down and decided not to land yet.",
+    "GiraffeWeevil": "The head arrives, looks round, and sends word back to the box.",
+    "BigfinSquid": "It holds its arms out as if it were about to say something, and then lets them hang for eight metres instead.",
+    "BlanketOctopus": "She unrolls the cloak a little at a time, so that you have a chance to reconsider.",
+    "SpinyLobster": "It traded both claws for two very long opinions about where you are.",
+    "YetiCrab": "It waves its sleeves over the warm places until something grows on them, and then it eats its sleeves.",
+    "Echidna": "Four sensible feet, one straw, and a great many reasons to go round.",
+    "OrchidMantis": "Four petals, a pleasant scent, and a pair of arms folded very patiently in the middle.",
+    "Arthropleura": "A flat armoured ribbon, plate after three-lobed plate, with a fringe of limbs. It is a carpet with somewhere to be.",
+    "Sharovipteryx": "A little long-tailed glider with its wings on its hind limbs. Everyone told it that is not where wings go.",
+    "Bothriolepis": "A box of fitted plates with two jointed arms, and a small soft fish sticking out of the back.",
+    "EagleRay": "Long pointed wings covered in rings, a blunt bill, and a tail far longer than all of it.",
+    "Bipalium": "A striped ribbon with a half-moon for a head and nothing else at all. It has read about sharks.",
+    "Sunbittern": "A thin-necked bird with two setting suns on each wing, kept under its coat for emergencies.",
+    "CoconutCrab": "Great claws, thick pointed limbs and a round plated end. It has opened harder things than you.",
+    "WaterBug": "A leaf with crossed wing cases, fringed oars and two folding arms. It grew the arms because it wanted yours.",
+    "Leatherback": "A ridged teardrop with flippers as wide as it is long. It has crossed an ocean, and it was not looking for you.",
+    "Deinopis": "A twig of a spider holding a woven net between four limbs. It made you something.",
+    "Pteridophora": "A small round bird with two streamers on its brow, hung with little flags. Those are its eyebrows. It knows.",
+    "Shoebill": "Broad slow wings and a bill like a wooden clog with a hook on it. It has been staring since before you came in.",
+    "SwordBill": "A small swept-winged bird behind a bill longer than the rest of it. It has never once scratched its own nose.",
+    "LaceBug": "A lace hood, a lace frill and wide lace panels. It dressed for a much better party than this one.",
+    "AngelShark": "A shark somebody ironed: square wings, a notch behind the head, a plain shark's tail. You flew over it twice.",
+    "Owlfly": "Four veined wings and two long drumsticks. You thought it was a dragonfly. It gets that a lot.",
+    "BoxJelly": "A glass cube with a paddle at each corner and far too much ribbon. There is an eye on every wall.",
+    "Porpita": "A button the size of a room, with a fringe. Somebody's coat is open.",
+    "Haliclystus": "A trumpet with eight arms and a pompom on each. Do not ask it what it is cheering for.",
+    "Aurelia": "A moon jelly. A pale plate, four horseshoes and no horse.",
+    "SandDollar": "A flat round shell with a flower pressed into it and five holes to look through. Do not spend it.",
+    "Phyllosoma": "A sheet of clear glass on ten hairs. It will be a lobster one day. It has not been told.",
+    "Tipula": "A crane fly: a splinter with two narrow wings and six legs that belong to something much larger.",
+    "Vinegaroon": "A whip scorpion with boxing gloves, two canes and a bare whip. It had no sting. It does now.",
+    "Uroplatus": "A leaf-tailed gecko, frayed at every edge. You have been looking at it for some time.",
+    "Fregata": "A frigatebird: wire wings, a pair of scissors and a balloon at its throat. It waits for you to fish.",
+    "Puffer": "A fish blown up into a ball, spines out all over, rowing with two tiny fins",
+    "Dunkleosteus": "A helmet of bone plates with two shearing blades for a mouth, and a fish trailing behind it",
+    "Oarfish": "A ribbon of a fish longer than a bus, with a swept crest and two long oars",
+    "Chlamyphorus": "The pink fairy armadillo: a cape of narrow bands and a pair of enormous digging hands",
+    "Cetorhinus": "The basking shark: a mouth held open like a hoop, with a long quiet fish behind it",
+    "Mudskipper": "A fish on its elbows, with two big eyes standing clear of its head",
+    "Sagittarius": "The secretary bird: loose quills round its neck and legs that go on past its tail",
+    "Pagurus": "A hermit crab: open claws and eyes on stalks, spilling out of a borrowed turret shell",
+    "Caddis": "A caddisfly larva: a small keen head and six legs out of the end of a tube of rough stones",
+    "Apteryx": "The kiwi: a pear of loose hair on two stout legs, with a long straight bill",
+    "Weta": "The giant weta: a banded barrel, huge thorny hind legs and feelers that sweep right round it",
+    "Orycteropus": "The aardvark: a tube of a snout, a donkey's ears and nails like spades",
+    "Aphrodita": "The sea mouse: an oval of scales in a thick fringe of bristles that runs in waves",
+    "Buceros": "The great hornbill: a horned casque laid over a wedge of a bill, and wings with open fingers",
+    "Mitsukurina": "The goblin shark: a blade of a snout, and two jaws of needles thrown clear of its face",
+    "Macroglossum": "The hummingbird hawk-moth: a tongue as long as itself, narrow wings and a brush of a tail",
+    "Opisthocomus": "The hoatzin: a wild fan of a crest, a round tail, and two claws at the bend of each wing",
+    "Thylacinus": "The thylacine: dark bars that close up toward a thick stiff tail, and an unhurried trot",
+    "Lybia": "The pom-pom crab: a small tiled shield, and a shaggy anemone held out in each hand",
+    "Pegasus": "The seamoth: a fish in ringed armour, with a flat ribbed snout and two broad fans for wings",
+    "Mantispa": "The mantidfly: a mantis's folded arms on a lacewing's four netted wings",
+    "Bathypterois": "The tripod fish: stilts longer than the whole fish, and a spray of feelers held forward",
+    "Chimaera": "The ghost shark: great wings of fins, a stitched face, and a body that thins away to a whip",
+    "Watusi": "Horns wider than the cow is long, sweeping out and round to the front. It turns its head slowly, for good reason.",
+    "Tanystropheus": "A small web-footed lizard behind a neck as long as the rest of it. The head arrives first and the body follows later.",
+    "Therizinosaurus": "A barrel of a belly, a small head on a long neck, and three straight scythes on each hand. It eats leaves.",
+    "Jacana": "A small bird on enormous toes, every one as long as it is. It walks on whatever floats.",
+    "Odontomachus": "An ant with two toothed jaws locked open in a straight line. They shut faster than you can see.",
+    "Drongo": "A tufted bird towing two bare wires, each with a paddle at the end. The paddles turn a moment after it does.",
+    "Kudu": "A slim striped antelope with two corkscrew horns, wide apart. It stands very still, and then it is gone.",
+    "Eunice": "A long ringed worm with two pairs of toothed jaws held open at the front. It waits to be touched.",
+    "Murex": "The Venus comb: a small round shell with a long tube behind it and a comb of curved spines down each side.",
+    "Theraphosa": "A spider the size of a dinner plate, all of it hairy. Four feet move while the other four wait.",
+    "Chalcosoma": "The Atlas beetle: a smooth split shell, one horn on its nose and two great ones from its shoulders.",
+    "Myrmecocystus": "The honeypot ant: a small ant towing a glass globe of a belly, wider than its legs can reach.",
+    "Olindias": "The flower hat jelly: a low striped bell, and round the brim short stalks wound into curls with beads on the ends.",
+    "Heterocentrotus": "The slate pencil urchin: a round ball with twenty-four thick square-ended clubs where the needles should be.",
+    "Oryx": "The oryx: a masked antelope with two dead straight horns laid back over its body, as long as its back.",
+    "Parthenope": "The elbow crab: a small knobbed shield and two enormous toothed arms, bent hard at the elbow.",
+    "Wiwaxia": "Wiwaxia of the Burgess Shale: an oval mound shingled in leaf scales, with ten broad sword blades swept up and back.",
+    "Hymenocera": "The harlequin shrimp: a small banded shrimp behind two great spotted plates, with leaf feelers at its brow.",
+    "Cheirotonus": "The long-armed chafer: a round spotted beetle whose forelegs are longer than the rest of it and bow to a hook.",
+    "Styracosaurus": "A horned dinosaur with one long horn on its nose and a round frill edged with great spears, swept back like rays.",
+    "Panorpa": "The scorpionfly: a long beak of a face, four narrow banded wings, and a jointed tail that swells to a bulb. This one stings.",
+    "Tyrannosaurus": "The great theropod seen from above: a wide toothed head, tiny two-fingered arms, thighs as broad as its body, three-toed feet.",
+    "Alopias": "The thresher shark: two notched tail blades, each longer than the rest of it. It stops, and the tail arrives.",
+    "Argusianus": "The great argus: a plain bird that opens two fans of eye-spotted feathers and trails two long plumes.",
+    "Physeter": "The sperm whale: a square block of a head, a thin toothed jaw down the middle of it, and a broad fluke. One third of it is forehead.",
+    "Nemichthys": "The snipe eel: a thread with an enormous eye and a beak whose tips curl away from each other. It has never once closed.",
+    "Myrmecobius": "The numbat: a pointed face, pale bars over the hind half only, and a tail like a bottle brush. It has an appointment.",
+    "Mammuthus": "The woolly mammoth: a hill in a coat, a trunk, and two tusks that sweep out and curl back until the tips nearly meet.",
+    "Glyptodon": "A mammal like a parked car: a dome of bone rosettes, a small capped face, and a ringed tail with a spiked club. It brought its own ceiling.",
+    "Dickinsonia": "A quilted oval from before there were faces: a line down the middle and ribs out to a rippling rim. It lies there. Then it is elsewhere.",
+    "Cambroraster": "A Cambrian hunter under a great horseshoe shield with an eye in each back notch, a row of flaps behind it and a rake for each hand.",
+    "Heloderma": "The Gila monster: a fat banded lizard in a coat of beads, with its winter stored in its tail. It does not bite often. It does not let go often either.",
+    "Kerygmachela": "A hunter from the oldest rocks: eight pairs of soft flaps rowing in a wave, two spiny arms that end in whips, and a tail that is one long needle.",
+    "Carassius": "The telescope goldfish: an egg in round scales with two astonished eyes out on stalks, towing a gown of four long veils.",
+    "Pseudobiceros": "The tiger flatworm: a striped leaf with a ruffled rim and two folded ears, that swims by being a flag.",
+    "Leanchoilia": "A hooded hunter from the oldest seas with two great arms, each ending in three whips longer than it is. It has already felt you.",
+    "Megaptera": "The humpback whale: two enormous knobbed flippers, a pleated throat and ragged flukes. Everybody it knows is singing the same song.",
+    "Perla": "The stonefly: long netted wings folded flat, two long feelers in front and two long tails behind. It has four good wings. It is walking.",
+    "Dimetrodon": "A low hunter older than the dinosaurs with a tall sail on spines, and a second sail below, because there is no up here.",
+    "Stethacanthus": "A small shark of the coal seas with an anvil on its back, its flat top set with teeth, and a long whip behind each side fin.",
+    "Upupa": "The hoopoe: round barred wings one way and a crest like an open fan the other. It is named for the only thing it says.",
+    "Nyctosaurus": "A long-winged glider under a forked crest taller than it is long. Everybody asks about the sail. There is no sail.",
+    "Latimeria": "The coelacanth: a heavy old fish in big scales that rows with paddles on stalks. It was extinct. It has asked not to be told.",
+    "Parasaurolophus": "A duck-billed giant with a trombone built into its head. Nobody has ever heard the note. Everybody would like to.",
+    "Gallus": "A cockerel with a saw for a hat and a fountain for a tail. He crows a little before dawn, so that he can say he caused it.",
+    "Zeus": "A John Dory: a fish like a dinner plate, trailing its own rigging. There is a thumbprint on it. Nobody will say whose.",
+    "Basilisk": "A lizard with three sails, one behind another, that runs across water. Nobody told it not to.",
+    "Cacatua": "A cockatoo: broad round wings, a hooked bill, and a crest that goes up when it has an opinion. It screams at sunset. It will not say why.",
+    "Helicoprion": "A shark that kept every tooth it ever had, in a spiral saw in its jaw. Mind the oldest ones.",
+    "Longisquama": "A small lizard with a row of tall paddles standing on its back. They have been called wings, feathers and a fern. It has not said.",
+    "Amargasaurus": "A small one, for a long-necked giant. It has put two rows of railings up its own neck. You may not hold them.",
+    "Tapejara": "A flying reptile that is mostly the sail on its own head. It flies with this. In wind.",
+    "Dynastes": "A Hercules beetle: two great horns, one above and one below, that he closes by nodding. All of this is about a rotten log.",
+    "Chauliodus": "A viperfish: a mouth it cannot shut, a light on a long bent ray, and two rows of small lamps. It hangs in the dark, being interesting.",
+    "Physalia": "A Portuguese man o' war: a balloon with a frill along the top, and thirty metres of regret underneath. It goes where the wind goes.",
+    "Clio": "A sea butterfly: a snail that unrolled its shell into a clear cone and flies on what used to be its foot.",
+    "Cestum": "Venus's girdle: a comb jelly pulled out sideways into one long waving ribbon. It is all edge. The mouth is in the middle, if you need it.",
+    "Lampris": "An opah: a round spotted fish with red edges that flies on its side fins, and the only fish with a warm heart. It has not told the others.",
+    "Tomopteris": "A gossamer worm: glass from end to end, two whiskers as long as its body, and eighteen oars with nobody to call the time.",
+    "Yi": "A dinosaur the size of a magpie with a bat's wings, four long ribbons for a tail, and a crest it is rather proud of.",
+    "Babirusa": "A smooth round pig whose top teeth have grown up through its own snout and are curling back to see it.",
+    "Spinosaurus": "A crocodile's face, a ship's sail and a newt's tail on the largest hunter that ever walked. It wanted fish.",
+    "Casuarius": "A tall bird in a black haystack, with a helmet on and a dagger in each boot. It plants forests by walking about.",
+    "Gerris": "A pond skater: four long legs, a rumour of a body, and the four rings it stands in. It felt you land.",
+    "Remipes": "A blind white rower out of a flooded cave: a long even row of forked oars, and fangs that are hollow.",
+    "Chlamydoselachus": "A frilled shark: an eel's body, a blunt toothed face, six standing gill frills, and every fin crowded at the far end.",
+    "Megaloceros": "The giant deer: a new pair of doors every spring, a narrow head to carry them, and four fine legs to get them through the trees.",
+    "Polypterus": "A bichir: scale armour, a row of little flags down each edge, and two fins on stout arms. It can walk if it must.",
+    "Rupicola": "A cock-of-the-rock: a bird that has shut its own beak in a disc of feathers and is delighted with the effect.",
+    "Ceratogaulus": "A gopher with two horns on its nose, two great spades for hands, and no idea why it has the horns.",
+    "Alucita": "A many-plumed moth: no wings, only twenty-four feathers that have agreed to act as if it did.",
+    "Duliticola": "A trilobite beetle, who decided not to grow up: a great shield, a tiny head, and a spike at the side of every plate.",
+    "Macrochelys": "An alligator snapping turtle: a rock with a mountain range on it, a saw for an edge, and a mouth.",
+    "Alectis": "A pennant fish: a mirror the shape of a kite that turns edge on and is not there. Its streamers still are.",
+    "Lophius": "A goosefish: a mouth, with enough fish behind it to move it about, and a flag on a rod to bring you closer.",
+    "Lepas": "A goose barnacle: a shrimp standing on its head in a china box, kicking food into its mouth. It has let go.",
+    "Kentrosaurus": "A Kentrosaurus: plates in front, spikes behind, and a tail that knows where you are.",
+    "Cucumaria": "A sea apple: ten trees for a mouth, licked clean one at a time, and four rows of feet that hold on to nothing.",
+    "Balistoides": "A clown triggerfish: half of it is spots, the other half was not told, and its first spine is up and locked.",
+    "Deinocheirus": "A Deinocheirus: for forty years it was a pair of arms, and everybody was right to worry.",
+    "Centrocercus": "A sage grouse: a fan of needles behind, two bare round sacs in front, and a noise like a cork.",
+    "Synthetoceras": "A Synthetoceras: a slingshot with a deer behind it.",
+    "Gnathonemus": "An elephantnose fish: it hums, and feels what bends the hum with one long finger.",
+    "Henodus": "A Henodus: a table that eats. It is not a turtle, and the corners are sharp.",
+    "Edestus": "An Edestus: a shark with a pair of pinking shears where the mouth goes. The oldest teeth arrive first.",
+    "Gerrothorax": "A Gerrothorax: a lid that opens upward, with three feathered gills a side that it never grew out of.",
+    "Cotylorhiza": "a fried egg jelly: a round dome on a wide flat dish, with buttons on stalks below",
+    "Cyanea": "a lion's mane jelly: a bell cut into eight lobes, and eight bundles of long hair",
+    "Zanclus": "a Moorish idol: a round flat plate with a tube of a mouth, two broad bars and one long curling ribbon",
+    "Caprella": "a skeleton shrimp: a thin jointed stick with two great folded claws and hooked feet at the back",
+    "Apalone": "a softshell turtle: a flat round disc with a soft rim, a long neck and a nose like a pipe",
+    "Betta": "a Siamese fighting fish: a small body, a flared collar and three enormous veils of fin",
+    "Thunnus": "a yellowfin tuna: a deep smooth body, long sickle fins, a row of small flags and a crescent tail",
+    "Hapalochlaena": "a blue-ringed octopus: a small round body and eight short curled arms, with rings on all of it",
+    "Amphiprion": "a clownfish: a stout body crossed by three broad bars, with round fins that wobble it along",
+    "Dytiscus": "a great diving beetle: a smooth oval with a line round its edge, sucker feet in front and two fringed oars",
+    "Nematistius": "a roosterfish: a strong silver body, a comb of seven long loose plumes and a deep forked tail",
+    "Ceratophrys": "a horned frog: a round body, the front half all mouth, a horn each side and folded legs",
+    "Anhinga": "an anhinga: a needle of a bill on a thin neck, wings held wide open and a long ridged fan of a tail",
+    "Laphria": "a robber fly: two great round eyes, a stiff beak, a furry ringed body and one pair of narrow wings",
+    "Chelodina": "a snake-necked turtle: a neat oval shell laid out in plates, a bare neck as long as the shell, a small flat face and four clawed feet",
+    "Triturus": "a great crested newt: a tall ragged crest, a gap at the hips, a deep blade of a tail, and four thin legs with long fingers",
+    "Calopteryx": "a damselfly: an eye at each end of a short bar, four narrow wings on stalks with a dark band, and a body like a pin",
+    "Actias": "a luna moth: broad wings with a round window in each, hind wings that run out into long twisting ribbons, feathered feelers",
+    "Brachypelma": "a tarantula: eight thick furred legs, a round flat front with two heavy jaws, a great round sack behind",
+    "Spirobranchus": "a Christmas tree worm: two spiral crowns like fir trees, a small round door between them, a long ringed pipe",
+    "Balaena": "a bowhead whale: a mouth a third of its length with bowed lips and a curtain of bristle, a fat body with no fin on it, broad paddles and flukes",
+    "Caligo": "an owl butterfly: four very broad round wings with one huge ringed eye on each hind wing, and knobbed feelers",
+    "Musca": "a housefly: two huge eyes with a narrow face between, a striped chest, one pair of broad clear wings held back, six bristled legs",
+    "Uca": "a fiddler crab: a great claw on each side, two eyes on long stalks, a square shell wide at the front",
+    "Tridacna": "a giant clam: two great ridged shells gaping in front, zigzag lips that fit each other, a soft frilled edge inside",
+    "Chiton": "a chiton: eight arched plates in a row, overlapping, with a wide belt round them",
+    "Enhydra": "a sea otter on its back: a round whiskered face with small ears, short arms holding a shell on its chest, two great webbed hind feet",
+    "Myrmeleon": "an antlion larva: two long curved jaws with teeth inside, a small square face on a thin neck, a fat ringed body with tufts of bristle",
+    "Euprymna": "a bobtail squid: a short round body with two round fins like ears, two enormous eyes, eight short arms",
+    "Solaster": "a sun star: nine broad arms round a middle, each narrowing to a point that curls up as it feels ahead",
+    "Acherontia": "a death's-head hawk moth: long narrow swept wings, a fat ringed body, and a skull between the wings",
+    "Phrynosoma": "a horned lizard: a wide flat body with a saw-toothed rim, and a blunt face under a crown of long horns",
+    "Symphysodon": "a discus fish: a thin round plate with nine bars, a long low fin above and below, and two small rowing fins",
+    "Chelmon": "a copperband butterflyfish: a flat round body, a very long thin snout, four broad bands and a false eye in the corner of each fin",
+    "Artemia": "a brine shrimp: two eyes on stalks, eleven rowing leaves down each side, a bag of eggs and a feathered fork",
+    "Torpedo": "an electric ray: a thick round disc with a honeycomb kidney either side of the head, two sails and a fan on a stout tail",
+    "Scyliorhinus": "a mermaid's purse: a long flat egg case with a curling string at every corner and a small shark asleep inside on its yolk",
+    "Macrotermes": "a termite queen: a very small head and shoulders on an enormous pale ringed bag, with six small attendants touching her",
+    "Argyroneta": "a diving bell spider: a round bell of threads held out by long lines, with the spider in its mouth, front legs out",
+    "Colinus": "a nest of three quail eggs: a deep bowl wound of rings and laid sticks, with three smooth eggs in it",
+    "Lycosa": "a wolf spider: two very large eyes, eight thick legs, and a crowd of small round young riding on her back",
+    "Cymothoa": "a deep fish with its jaws wide open and a fat ringed louse sitting where its tongue should be",
+    "Vipera": "two adders dancing: two long snakes wound round one another like a rope, crossing at the heart, heads leaning apart with their tongues out",
+    "Helostoma": "two kissing gouramis: two deep flat fish lip to lip, a long low fin above and below each, the heart where they touch",
+    "Cygnus": "two black-necked swans greeting: bills touching, necks bowed out so that they close a shape between them, wings lifted like sails",
+    "Japonensis": "two red-crowned cranes dancing: bills touching, necks bent like hooks, wings thrown up, a drooping bustle and one leg lifted",
+    "Helix": "two Roman snails courting: horns touching, a coiled shell on each back, a long flat foot tapering out behind each",
+    "Podiceps": "two great crested grebes in the weed dance: up on the water breast to breast, bills touching, a beard of weed between them",
+    "Tursiops": "two bottlenose dolphins beak to beak: each arched like a bow, hooked fin, curved flippers, broad flat flukes",
+    "Agapornis": "two lovebirds: stout little parrots with big round heads and hooked bills touching, a short square tail each",
+    "Giraffa": "two giraffes leaning head to head: long necks, knobbed horns, sloping backs, four long legs and a tufted tail each",
+    "Equus": "two horses nose to nose: ears pricked, arched necks, a mane down one side, four legs and a long full tail each",
+    "Amblyrhynchus": "two marine iguanas forehead to forehead: blunt faces, a tall ragged crest from crown to tail, bent clawed legs, a very long tail each",
+    "Zalophus": "two California sea lions nose to nose: sitting up, ear flaps and whiskers, long front flippers propped like arms, a pair of hind flippers each",
+    "Aix": "two mandarin ducks bill to bill: a crest swept back, a ruff on the cheeks, a pair of sails standing up out of each back, the tail cocked",
+    "Ceratotherium": "two white rhinos horn to horn: a long thin horn on a square muzzle and a short one behind it, a shoulder hump, a barrel body on four thick legs",
+    "Bactrianus": "two Bactrian camels nose to nose: necks that dip down and up again, two tall humps on each back, shaggy throats, long legs with wide soft feet",
+    "Phoenicopterus": "two flamingos courting: bent bills touching, very long necks bowed out and in, small high bodies, one leg down and one tucked up",
+    "Diplodocus": "two Diplodocus, small heads together: long necks, barrel bodies on four pillars, a tail that ends in a whip each",
+    "Smilodon": "two sabre-toothed cats nose to nose: long curved teeth below each jaw, high shoulders, a low rump, thick legs and a bobbed tail",
+    "Velociraptor": "two feathered Velociraptors jaw to jaw: quills down the neck, a fan of feathers on each arm, a sickle claw lifted, a long straight tail each",
+    "Saiga": "two saiga antelopes with their swollen, drooping noses touching: two ringed horns like a lyre on each, a ruff at the throat, thin legs",
+    "Merops": "two European bee-eaters bill to bill: long down-curved bills meeting at the tips, a mask through the eye, folded pointed wings, two long feathers past the tail",
+    "Delphinapterus": "two belugas nose to nose: a round bulb of a brow over a short beak, a pinched neck, no fin on the back, short paddles and broad curved flukes",
+    "Pachycephalosaurus": "two dome-crowned dinosaurs butting heads: a great smooth dome with a ring of knobs behind it, a short snout, little arms, a stiff tail",
+    "Threskiornis": "two sacred ibises bill tip to bill tip: long sickle bills, bare round heads and necks, plump bodies, loose lacy plumes over the tail",
+    "Tapirus": "two Malayan tapirs trunk to trunk: stout barrel bodies, small round ears, a pale blanket edged round the middle, short sturdy legs",
+    "Dryocopus": "two black woodpeckers on opposite sides of one trunk: chisel bills striking the same spot, swept crests, folded wings, gripping feet, stiff tails propped against the bark",
+    "Micromys": "two harvest mice climbing opposite sides of one stalk, noses at the same grain: big round ears, whiskers, small hands and long feet on the stem, tails wound round it",
+    "Ailurus": "two red pandas climbing opposite sides of one trunk, noses touching: blunt faces, wide pointed ears, thick arms and legs round the bark, a long ringed tail swinging clear of the tree",
+    "Hylobates": "two gibbons hanging from one hold, each by one very long arm: the other arm flung wide, round faces ringed with pale fur, knees drawn up, no tail",
+    "Litocranius": "two gerenuks standing upright on their hind legs at one tree: tiny wedge heads, wide leaf ears, lyre horns, necks as thin as an arm, forelegs folded in the air",
+    "Raphus": "two dodos bill to bill: great swollen hooked bills, a hooded bare face, a round body, a tiny useless wing, a curly tuft for a tail and thick short legs",
+    "Meleagris": "two wild turkeys in full strut, face to face: a huge round fan of tail behind each, a small bare head with the snood over the bill, a beard of bristles, wings dragged",
+    "Dachshund": "two sausage dogs nose to nose: long noses touching, big soft hanging ears, very long level bodies on four absurdly short legs, thin tails held up",
+    "Quetzalcoatlus": "two giant pterosaurs standing on their folded wings, bill to bill: huge pointed bills, very long stiff necks, small high bodies, the wing finger folded up and back",
+    "Poodle": "two show poodles nose to nose: a puff of a topknot, a great round ruff, a bare waist, a ball of wool above each foot and one at the tip of the upright tail",
+    "Greyhound": "two greyhounds at full stretch, nose to nose: a keel of a chest, a waist of almost nothing, an arched loin, legs flung fore and aft, a whip of a tail",
+    "Geococcyx": "two roadrunners at a sprint, bill to bill: level bodies, long bills touching, ragged crests, very long straight tails, legs in full stride with feet like an X",
+    "Antilope": "two blackbucks brow to brow: long straight corkscrew horns in a V, small narrow ears, slender necks, very thin legs with one forefoot lifted",
+    "Llama": "two llamas nose to nose: ears like two bananas, a fringe between them, a tall neck like a post, a level body with shaggy wool under it, a tuft of a tail",
+    "Paradisaea": "two birds of paradise in display, bill to bill: a fountain of plumes over the back of each, two long bare tail wires, wings held half open, strong feet",
+    "Elasmotherium": "two Siberian unicorns lip to lip: one enormous horn standing up from the brow of each, a great hump, shaggy hair along the belly, pillars of legs",
+    "Carnotaurus": "two Carnotaurus brow to brow: short deep muzzles, two thick bull's horns, tiny useless arms, two great striding legs, a long stiff tail",
+    "Deinotherium": "two hoe-tuskers trunk tip to trunk tip: tall long-legged beasts with a low flat skull and two hooked tusks curving down and back from the point of the chin",
+    "Macrauchenia": "two Macrauchenia trunk to trunk: a very long straight thick neck, a short soft trunk hanging from the brow, no hump, broad three-toed feet",
+    "Corgi": "two corgis nose to nose: stout low dogs with two enormous upright ears each, a deep chest, a round rump with no tail and four stubs of legs",
+    "Corythosaurus": "two helmeted duckbills bill to bill: a round plate of bone standing on each head, a bent neck, a high arched back, slim arms and great hind legs",
+    "Protoceratops": "two sheep-sized dinosaurs beak to beak: deep hooked beaks, a tall plain frill with no horn anywhere, four short sturdy legs and a deep tail",
+    "Hydrochoerus": "two capybaras nose to nose: tall blunt square muzzles, tiny round ears far back on a long flat head, a barrel of a body with no tail",
+    "Skua": "Broad bent wings with one bright pane in each, a deep hooked bill, and two long points in its tail. That was your dinner.",
+    "Waxwing": "A swept crest, a dark mask, and a drop of wax on the end of every inner feather. They come for the fruit and leave together.",
+    "Starling": "A small quick dart with three-cornered wings, covered in points of light. One is a flicker. Ten thousand are weather.",
+    "Siphon": "A clear float with a crimped sail, and a curtain of coiled lines behind it. You notice it after you have crossed the strings.",
+    "Minnow": "Three small silver fish in close order, one ahead and one at each shoulder, turning as one.",
+    "Tiger": "Stripes that close in from both flanks, a wide pale face, and a long ringed tail that is still thinking about it.",
+    "Ram": "Two ridged horns curled all the way round, and a thick coat behind them. It backs up first.",
+    "Hippo": "A mouth wider than the rest of its face, with tusks in it, on a body like a barrel. Do not get between it and home.",
+    "Sloth": "Four long arms, three hooks on each, and a coat hanging in strands. It will get there.",
+    "Bear": "A great hump of shoulder, round lobes, and five long claws to a paw. It was here first.",
+    "Giraffe": "A small face with two knobs, at the end of a neck as long as the rest of it, patched all the way down.",
+    "Raccoon": "A dark mask across a pointed face, clever hands, and a fat tail of rings. Count your crystals.",
+    "Beaver": "Two long front teeth, webbed paddles, and a tail like the blade of an oar. It has plans for this place.",
+    "Rhino": "A great horn, a small one behind it, and a body in plates. It has chosen a direction.",
+    "Anteater": "A face drawn out into a long thin tube, hooked hands, and a tail like a great broom.",
+    "Lion": "A face in the middle of a great ring of tufts, on a long low body with a tassel behind. It is not in a hurry.",
+    "Pelican": "A bill as long as its body with a full bag under it. It looks absurd until it opens its wings.",
+    "Hare": "Two ears as long as its body, over haunches folded like springs. Look away and it is gone.",
+    "Scallop": "A ribbed fan with a waved rim and a fringe of feelers. It claps, and it flies.",
+    "Owl": "Two great round lamps under two tufts, and its wings folded. It has been awake all along.",
+    "Dumbo": "A soft bell with two great round flaps, two big lamps, and a skirt that ends in eight curls. Weightless, and a long way down.",
+    "CaveFish": "No sight, and no need of it. Long feelers ahead, wide walking fins, and ribs that show through its skin.",
+    "Ladybird": "Two spotted half shells, thrown open, and wings too big for them. It is always just leaving.",
+    "Porcupine": "A small mild face at the front of an enormous opinion.",
+    "Mantid": "A three-cornered face, a neck like a stalk and two folded blades. All the rest of it is patience.",
+    "Peafowl": "A small neat bird towing a wheel of eyes. It knows exactly how much room it takes up.",
+    "Fennec": "Two enormous ears, a small sharp face between them, and a brush that arrives a moment later. It heard you an hour ago.",
+    "Cobra": "A hood like an open hand, and a long smooth argument behind it.",
+    "Scarab": "A round armoured beetle with a rake for a brow, rolling the whole world along behind it.",
+    "Firefish": "A small stout fish in the middle of a burst of quills. It hangs perfectly still, because nothing has ever made it move.",
+    "Manis": "A walking pine cone, scaled from its brow to the end of its tail, with two digging claws and a tongue like a loose thread.",
+    "Gorgon": "Five arms that fork and fork until the ends are lace. It opens like a bowl and closes on whatever drifts in.",
+    "BoneSnake": "A long skull, a string of beads and more ribs than it can count, going about its business without the rest of the snake.",
+    "Phage": "A faceted lantern on six jointed stilts, with a needle underneath. Small, exact and not on your side.",
+    "Vorticella": "A bell with a beating fringe on a long coiled spring. Come too close and the spring snaps shut.",
+    "Tripos": "One armoured cell with a long straight horn and two curved ones, turning slowly as it drifts.",
+    "Krill": "A small combed swimmer with rows of feathered oars and long streaming feelers. It is happiest as one of thousands.",
+    "Samara": "Two veined wings joined at the seed they carry. It spins, and it never quite lands.",
+    "Umbrel": "A woven hood under an umbrella of long arms. It opens, snaps shut, and trails its curls behind it.",
+    "Butterfly": "Two great painted sails and a pair of curled feelers. A few slow beats, then a long drift.",
+    "Marlin": "A bill like a rapier, a swept sail and a crescent for a tail. A spear that has to be thrown well.",
+    "Firefly": "A soft beetle with its wing cases thrown open and a caged lamp for a tail. It blinks, and somewhere another one blinks back.",
+    "Eel": "A long muscle with two small fins at the neck and one great one that runs round the end of its tail and never stops.",
+    "PeacockSpider": "A tiny square-faced hunter with two great lenses and no web. It throws open a painted fan behind it and dances.",
+    "Hummingbird": "A needle of a bill, a bead of a body and wings too quick to see. The only thing here that can stop.",
+    "Hornet": "A waist like a thread, a fat banded pod and a sting exactly where you expect it. One is a warning.",
+    "Turtle": "A sea turtle in flight: a shell domed on both sides and two long flippers that beat together. Slow, steady and far.",
+    "TreeFrog": "A tree frog with a round pad on every toe and long hind limbs folded under it. It gathers, kicks and hangs in the air.",
+    "Gecko": "A gecko flat on a wall: four hands with every toe spread and a fat banded tail. Every side is up.",
+    "SugarGlider": "A small face, a square sail of skin from wrist to ankle, and a plume of a tail. All glide.",
+    "Harvestman": "A bead of a body slung between eight long thin limbs, every knee held high. It bobs when it stops.",
+    "Jerboa": "A desert mouse at the top of its leap: ears longer than its face, limbs like springs, and a flag at the end of its tail.",
+    "FrilledLizard": "A slender lizard in a great ribbed ruff, thrown open. A small thing pretending, very well, to be a large one.",
+    "WhipSpider": "A flat shield, two spined arms folded like a gate, and feelers three times its length. It touches you before you see it.",
+    "Toucan": "A bill almost as big as the bird that follows it, short round wings and a long square tail. Flap, flap, dip.",
+    "Flittermouse": "A bat with ears as long as its body and scalloped wings on long fingers. It hears all round and turns on a coin.",
+    "BarnOwl": "A great heart of a face with two round lamps in it, between two broad soft wings. Slow, silent, and it sees far ahead.",
+    "Ant": "Three beads on a thread: open jaws, bent feelers, six quick limbs and a great striped bulb. Best in a crowd.",
+    "Olm": "A pale blind cave salamander: feathered gills, tiny limbs, and a body that goes on and on. Slow and sure.",
+    "Stag": "A deer in full leap, wearing a crown wider than he is long. He gathers, throws himself forward and hangs there.",
+    "Sidewinder": "A horned viper that throws itself along in loops, a diamond-backed body behind an arrow of a head, and a rattle.",
+    "Tumbleweed": "An open ball of thorny twigs with a light caught in it, that never stops rolling. Harmless until you meet its sting.",
+    "Deathstalker": "A scorpion seen from above: two great pincers held wide, eight limbs, a tail of beads and its needle.",
+    "Octopus": "Eight arms round a soft head, that crawls, jets and curls. Untested: each element is its own body.",
+    "Diadem": "A sea urchin, a ball of long needles that whips the longest at what comes near. Untested: each element is its own body.",
+    "Spanish Dancer": "A sea slug that is all skirt: a wide ruffled mantle that swims by a wave running down its hem, "
+                      "two ringed horns ahead, a flower of gills behind. Each element is its own body.",
     "Lantern": "A lit comb jelly: eight rows of beating combs round a woven body, two long stinging lines behind. "
                "The smoothest swimmer here and quick to turn; it lunges. Each element is its own body.",
     "Ammon": "Twin coiled shells either side of its heart, like a ram's horns, with six stinging feelers between. "
@@ -338,10 +851,10 @@ DESCRIPTIONS = {
     "Spore": "A sluggish cloud of fuzzy puffballs round its crystal, trailing wisps of spore. It barely moves. Untested: each element is its own body.",
     "Weaver": "A slow hunter whose body is its web: a wheel of spokes with rings of thread spread across its path. Untested: each element is its own body.",
     "Salp": "A wheel of clear jet-pulsing barrels linked round one short hub. It swims in pulses. Untested: each element is its own body.",
-    "Beetle": "An armoured grazer shut inside two great clamshell plates. Slow to start, slow to turn, hard to stop. Untested: each element is its own body.",
+    "Beetle": "An armoured grazer shut inside two great ridged shells. Slow to start, slow to turn, hard to stop. Untested: each element is its own body.",
     "Heron": "A wading hunter with a spear bill straight ahead and three tall stilt spars thrown wide. It waits, then stabs. Untested: each element is its own body.",
     "Copepod": "A teardrop drifter held between two enormous sideways feelers; it hangs still, then jumps. Untested: each element is its own body.",
-    "Tern": "A long-reach grazer that is all wing and fine lattice: four long swept wings and a forked tail. Untested: each element is its own body.",
+    "Tern": "A light white grazer of the open water: narrow swept wings, a dark cap, a dagger of a bill and a tail drawn out into two streamers. Untested: each element is its own body.",
     "Swift": "The sprinter of a murmuration: a short cigar of light with three crescent blades and a forked tail. Untested.",
     "Dragonfly": "A tandem-winged darter: four glassy vanes across a bright hub and a long straight tail. It hangs, then dashes. Untested.",
     "Spindle Swifts": "A flock of swifts in twin whirlpools spinning against each other, trading birds through the waist. Release several.",
@@ -362,6 +875,34 @@ DESCRIPTIONS = {
     "GlacierMouse": "An untested alpine plant: A free-rolling moss ball: fourteen tips thrown out on every side of its axis, wandering and wearing small whorls, so the plant is a fuzzy puff. Each element is its own plant.",
     "GiantKelp": "An untested reef plant from the NCA lab: A tall swaying stipe with alternating golden blades: one thin stalk ten nodes high, one broad flat blade at every node, each turned almost half a turn from the last. Each element is its own plant.",
     "VeilLantern": "An untested glowing fungus from the NCA lab: A small cap with a lace skirt hanging below it: three rings of ten thin strands pitched steeply down, widening as they go. Each element is its own plant.",
+    "Peacock": "A fan of eyed feathers in one plane: fifteen bare stalks side by side, each opening one round eye that faces the way the fan faces. Each element is its own plant.",
+    "Thistledown": "A ball of seeds on hair-fine stalks: forty-four shoots spread over a whole sphere, each ending in an open cup of seven bristles. Each element is its own plant.",
+    "Anemone": "A crown of tentacles round an open mouth: thirty shoots leaning out all round, each curling back up and ending in a small open star. Each element is its own plant.",
+    "Quill": "One feather: a bare quill, then a vane of paired barbs that swells and closes to a point, bowing back at its tip. Each element is its own plant.",
+    "Fiddlehead": "A young fern: a thick stem that leaves the ground straight and winds up into a coil, small leaves standing out in pairs on both sides. Each element is its own plant.",
+    "Snowflake": "A flat six-armed crystal: every arm carries the same side branches, longest near its middle, and the hub stands open. Each element is its own plant.",
+    "Rose": "A garden rose: petals a golden angle apart, cupped round the light with their lips rolled back, on a thorned stem with two leaves. Each element is its own plant.",
+    "BrainCoral": "A brain coral: a dome of walls that wind and never cross, lit from inside. Each element is its own plant.",
+    "LanternCap": "A glowing mushroom: a round cap over a wheel of tall gills, lit from inside, on a stem with a torn ring. Each element is its own plant.",
+    "GreatCap": "The great glowing mushroom of Gill Hall: a broad scaled dome over three rings of gills, on a tall fluted stem with a skirt. Each element is its own plant.",
+    "LatticeCage": "A basket stinkhorn: a round open cage of thick ridged bars with its crystal hanging in the middle. Each element is its own plant.",
+    "Morel": "A glowing morel: a tall hollow egg of honeycomb pits between thin standing walls, on a pale stem. Each element is its own plant.",
+    "Trumpet": "A glowing chanterelle: a deep ruffled funnel to fly into, ridges down its outside and the light in its throat. Each element is its own plant.",
+    "DevilsFingers": "An octopus stinkhorn: six studded arms that rise from a split egg, arch over and curl at the tips. Each element is its own plant.",
+    "Pagoda": "A tiered fungus: four caps with hanging fringes on one stem, wide at the foot, the light cradled on the spire. Each element is its own plant.",
+    "GhostBells": "A tuft of little glowing bells on long bowed stems, each at its own height, over one lit foot. Each element is its own plant.",
+    "ShelfStair": "Bracket fungi: half-moon shelves winding up a hollow trunk like a stair, the light inside the trunk. Each element is its own plant.",
+    "Earthstar": "An earthstar: a paper globe with a pursed mouth on six rays that curl back under it. Each element is its own plant.",
+    "VenusBasket": "A glass sponge: a woven basket you can dive into, ledges winding up its outside, its crystal in the foot. Each element is its own plant.",
+    "TwinHelix": "Two strands wound round one line with a rung at every step; it climbs, then leans over. Each element is its own plant.",
+    "SeaFan": "A lace fan: thick limbs dividing into twigs in one plane, spread square to the current, with two windows in it. Each element is its own plant.",
+    "Aurora": "A folded curtain of light: ribbons standing on a winding runner, with a gate at the crystal. Each element is its own plant.",
+    "Lotus": "An open lotus: sixteen broad petals over a bowl, the inner ones standing and the outer ones lying back. Each element is its own plant.",
+    "Conifer": "A pine cone: broad scales in two sets of spirals, each lapping the one above. Each element is its own plant.",
+    "Diatom": "A round glass shell, flat: spokes from an open hub, tied by rings that widen to the rim. Each element is its own plant.",
+    "Navicula": "A glass boat: one straight keel with ribs either side, closing to a point at both ends. Each element is its own plant.",
+    "Frogspawn": "A clear egg: a hollow ball of flat stars standing round its crystal, mostly windows. Each element is its own plant.",
+    "Radiolarian": "A glass globe with a smaller globe inside it, both hung on needles that run out from the crystal. Each element is its own plant.",
     "Bee": "A pollinator. It eats no plants: it makes the plants it visits, of every colour, grow faster. Released "
            "on its own it pollinates wherever it is; predators hunt it.",
     "Gyroid Topiary": "A clipped gyroid specimen for garden beds: 30-prism tiles with smaller leaves in "
@@ -401,7 +942,8 @@ def element_of(rel):
     return int(m.group(1)) if m else 0
 
 
-def row_text(name, paths):
+def row_text(name, paths, by_key=False):
+    """One roster row. `by_key` (fauna): the configs as ElementKeys, their guids; else as ElementConfigs references."""
     seen = set()
     for p in paths:
         e = element_of(p)
@@ -410,8 +952,26 @@ def row_text(name, paths):
         if e in seen:
             sys.exit(f"author_spawn_matrix_roster: row '{name}' has two configs for element {e}")
         seen.add(e)
+    if by_key:
+        body = "\n".join(f"    - {guid_of(p)}" for p in paths)
+        return f"  - Name: {name}\n    ElementKeys:\n{body}\n"
     body = "\n".join(f"    - {{fileID: 11400000, guid: {guid_of(p)}, type: 2}}" for p in paths)
     return f"  - Name: {name}\n    ElementConfigs:\n{body}\n"
+
+
+def fauna_by_key(toy):
+    """Any fauna row still written as references (a row another script appended) becomes keys. Changes nothing twice."""
+    start, end = section_bounds(toy, "faunaSpecies")
+    section = toy[start:end].replace("    ElementConfigs: []\n", "    ElementKeys: []\n")
+
+    def keyed(m):
+        guids = re.findall(r"guid: ([0-9a-f]{32}), type: 2", m.group(0))
+        return "    ElementKeys:\n" + "".join(f"    - {g}\n" for g in guids)
+
+    section = re.sub(r"    ElementConfigs:\n(?:    - \{fileID: \d+, guid: [0-9a-f]{32}, type: 2\}\n)+", keyed, section)
+    if "ElementConfigs" in section:
+        sys.exit("author_spawn_matrix_roster: a fauna row holds a reference this script cannot read as a key")
+    return toy[:start] + section + toy[end:]
 
 
 def section_bounds(toy, key):
@@ -437,10 +997,23 @@ def upsert(toy, key, name, row):
     return toy[:start] + section + toy[end:]
 
 
+def add_drawn_plants():
+    """A plant drawn as a figure (Tools/Build/*_figures.py) that no row above names gets its row here, with the third entry of
+    its own SPECIES row as the player's description. A new plant so touches no shared list, and two branches do not collide."""
+    import flora_figure
+    named = {n for n, _paths in FLORA}
+    for n, row in flora_figure.drawings().items():
+        if n not in named:
+            FLORA.append((n, lifeform_set(n)))
+        if n not in DESCRIPTIONS and len(row) > 2:
+            DESCRIPTIONS[n] = row[2]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
+    add_drawn_plants()
 
     # Bench-only configs first: the rows below resolve their guids from the metas on disk.
     drifted = []
@@ -455,7 +1028,7 @@ def main():
         drifted.append(path.relative_to(ROOT))
         if not args.check:
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(text)
+            path.write_text(text, newline="\n")    # the repo holds LF; Windows would write CRLF
     if drifted and args.check:
         print("author_spawn_matrix_roster: bench configs drifted: " + ", ".join(map(str, drifted)))
         sys.exit(1)
@@ -466,7 +1039,8 @@ def main():
         for p in paths:
             if "Flora" in Path(p).name:
                 sys.exit(f"author_spawn_matrix_roster: flora config listed as fauna: {p}")
-        toy = upsert(toy, "faunaSpecies", name, row_text(name, paths))
+        toy = upsert(toy, "faunaSpecies", name, row_text(name, paths, by_key=True))
+    toy = fauna_by_key(toy)
     for name, paths in FLORA:
         for p in paths:
             if "Fauna" in Path(p).name:
@@ -516,7 +1090,7 @@ def main():
         m = re.search(r"^guid: ([0-9a-f]{32})$", meta.read_text(errors="ignore"), re.M)
         if m:
             known.add(m.group(1))
-    dangling = [g for g in re.findall(r"guid: ([0-9a-f]{32}), type: 2", toy) if g not in known]
+    dangling = [g for g in re.findall(r"guid: ([0-9a-f]{32}), type: 2", toy) + on_demand.keys_named(toy) if g not in known]
     if dangling:
         sys.exit(f"author_spawn_matrix_roster: toy references missing assets: {dangling}")
 
@@ -525,12 +1099,15 @@ def main():
 
     if toy == original:
         print(f"author_spawn_matrix_roster: up to date ({fauna_rows} fauna, {flora_rows} flora rows)")
+        if not args.check:
+            on_demand.sync(str(ROOT))
         return
     if args.check:
         print("author_spawn_matrix_roster: Toy_SpawnMatrix.asset has drifted; run without --check")
         sys.exit(1)
-    TOY.write_text(toy)
+    TOY.write_text(toy, newline="\n")
     print(f"author_spawn_matrix_roster: wrote Toy_SpawnMatrix.asset ({fauna_rows} fauna, {flora_rows} flora rows)")
+    on_demand.sync(str(ROOT))   # one handle per fauna key, so the toy can load it
 
 
 if __name__ == "__main__":

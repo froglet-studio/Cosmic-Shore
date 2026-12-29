@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Pull Here and Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Pull Here and Here
+  Description: It has got to go up in a rocket, and it is as big as a tennis court, and the rocket is only as big as a cupboard. So you have got to fold it. But nobody is going to be there. There is nobody to do the corners. So it has got to be a sort of folding that comes undone all at once, when you pull it, in one go, and never gets stuck. And there was a man who was a star scientist, and he liked folding paper. And he folded one in a lot of little slanty squares, all leaning, one row this way and one row that way. And you take hold of two corners. You pull, and it all opens. And you push, and it all shuts. There is not one bit that you have to do first. It is not possible to do it wrong. He said that it was not his, it was how a leaf does it, when it comes out of the bud. And it is how a wing does it, on a beetle. And when they sent it up it was folded as small as a pillow, and it went round the world, and they told it. And it opened, like that. It was there in the sun. They do it with maps now as well. You can have a whole town, and shut it with one hand in the rain. I have got one. I have opened it four hundred times and it has not got a hole in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 64e13a942e66981377bd19dbd490db1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a958f3ce1cdce8cd2aaa376de7aafd59, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c1f4178af6d7cbc99f7df63425812599, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 50dfdc0eb7e5f5f96dffb5290272b00f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 12100
+    FrenzyExit: 11500
+    RestlessEnterVolume: 37002200
+    RestlessExitVolume: 36999000
+    FrenzyEnterVolume: 37049600
+    FrenzyExitVolume: 37040000

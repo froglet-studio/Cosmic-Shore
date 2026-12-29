@@ -27,6 +27,33 @@ Geometry that bounds what is possible (route = anchor-to-anchor, top speed 300 u
 | 3 dumbbell | 56 | ~37,000 u | **124 s — 70 s is physically impossible for one pilot** |
 | 4 Relativity knot (2026-10-08) | 52 | ~23,500 u (crystal chords; ribbon 24,700 u) | 78 s chords / 82 s on the ribbon |
 
+**Ring placement changed on 2026-12-01** (`SKIMRACE.md`, "Rings on the skim line"): rings stand on the track's skim
+line, not on a random 35 u shell. Every result in this document was measured on the old shell, and the shipped
+configs were tuned on it. The simulator has two new switches, both 0 by default (the old model): `ph.RingMouth=1`
+takes a ring by crossing its mouth, as the game does, and `ph.Hoops=1` places rings with the shipped rule. Neither
+had been compiled or run until 2026-12-27 (below). The map fingerprint does not include placement, so it does not
+notice this change.
+
+**First run of the two switches (2026-12-27, the simulator, not the editor).** The shipped policy of each rung, one
+seat, 10 races a rung, default seeds, once on the old model (both switches 0) and once with
+`ph.RingMouth=1 ph.Hoops=1`. The simulator was built on Windows from `run.sh`'s own steps (`run.sh` itself does not
+run there).
+
+| Rung | Policy | Old shell: median, races inside the limit | Shipped rings: median, races inside the limit | Finished | What changed in the boost resets a race |
+|---|---|---|---|---|---|
+| I1 | `SkimRaceAIConfig_I1` | 64.6 s, 8 of 10 (limit 70 s) | 79.1 s, 1 of 10 | 10 of 10 both | own trail 1.6 to 15.1, pickup ring 1.4 to 3.7 |
+| I2 | `SkimRaceAIConfig_I2` | 75.2 s, 7 of 10 (limit 80 s) | 84.3 s, 3 of 10 | 10 of 10 both | pickup ring 0.7 to 4.4 |
+| I3 | `SkimRaceAIConfig` | 88.1 s, 0 of 10 (limit 70 s) | 89.1 s, 0 of 10 | 10 of 10 both | own trail 0.3 to 2.4, pickup ring 0.5 to 2.3 |
+| I4 | `SkimRaceAIConfig_I4` | 76.9 s, 3 of 10 (limit 70 s) | 80.1 s, 3 of 10 | 10 of 10 both | none worth naming |
+
+What it says: every AI still finishes with the rings on the skim line, and it is 22 percent slower on I1 and
+12 percent slower on I2 with policies that were tuned on the old shell. On I1 the cause is the pilot's OWN TRAIL: the
+rings now stand within 4 u of the same line every lap, so laps 2 and 3 run into the two rails lap 1 left 9.66 u
+either side of it. On I2 it is the shielded ring a pickup spawns 8 u ahead. A person flying I1 down the middle may
+meet the same trail, so look for it in the first Unity flight before retuning anything. Not done: a retune on the
+new placement (`tune` / `tuneall` with the two switches), more than 10 races a cell, more than one seat, and any
+editor run.
+
 ## 2. The Squirrel, measured
 
 Read from the prefab and from an in-editor probe (`SkimRaceRaceRecorder.WriteProbe`):

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Has Everybody Washed Their Feet Cell Config
+  m_EditorClassIdentifier:
+  CellName: Has Everybody Washed Their Feet
+  Description: They have picked all of it, and it is in the big tub, and nine people are walking about on it and singing. It runs out of a hole at the bottom. You will have had some.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3705914d53e1e5c944daa6f867221051, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 092d951af7cbd439a968a92eb269f2a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7fd91d13e0a29fd6aacfe529733c9809, type: 3}
+  Sky: {fileID: 2100000, guid: 66b9393168d1f4b4f4f712d64fc27025, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2ec3c7260017149c03c0aebdee3d545f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 31d34b117a6a1054e7428df7ff6f6a91, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11500
+    RestlessExit: 11300
+    FrenzyEnter: 21000
+    FrenzyExit: 20400
+    RestlessEnterVolume: 77558200
+    RestlessExitVolume: 77555000
+    FrenzyEnterVolume: 77605600
+    FrenzyExitVolume: 77596000

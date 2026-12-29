@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Shed Skin Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: ffc2f59a1eb131dff4fcea3bb4c862a1, type: 2}
+  - {fileID: 11400000, guid: 7cb226c89b49447b8f4e856cecd1119f, type: 2}
+  - {fileID: 11400000, guid: 951f70dee748a4da03ac6b17fa45c927, type: 2}
+  - {fileID: 11400000, guid: c446168d460b417b0bc8aaaff0f6d61e, type: 2}
+  - {fileID: 11400000, guid: 81aeadb519e39bc8b7fffa2f4def9fd7, type: 2}
+  - {fileID: 11400000, guid: 6684cd045fbbf02421f06438cbc0401f, type: 2}
+  - {fileID: 11400000, guid: 1d404181e236bbe6bf257996ab43f338, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: b73f085162bbb0bfb2a3aaed0982030c, type: 2}
+  - {fileID: 11400000, guid: 8c7ed57ef72ccc4cef52118e79f4d5d3, type: 2}
+  - {fileID: 11400000, guid: 3f95e6a514b724b38a172ff3b8c95b51, type: 2}
+  - {fileID: 11400000, guid: 1b98a4aa7249d09a45f895c2431fac9f, type: 2}
+  - {fileID: 11400000, guid: 672a2be6102783cc6089d7b78eff146a, type: 2}
+  - {fileID: 11400000, guid: 9410b9265c2b4a32a5c5cad39bafa032, type: 2}

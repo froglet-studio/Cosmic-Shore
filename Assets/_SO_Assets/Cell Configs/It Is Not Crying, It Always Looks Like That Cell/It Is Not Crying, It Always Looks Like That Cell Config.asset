@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not Crying, It Always Looks Like That Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not Crying, It Always Looks Like That
+  Description: It is the smartest thing in the garden. It is three feet high and it has got a crown on, and hair. And it is orange. And there are eight bells, all hanging down in a ring, all the same, and you would think, now there is somebody who is pleased with themselves. And you get down on the path, and you look up inside. And there is a tear in every one. A big round one. There are six in some of them. And you say, oh, what is the matter. And it says, nothing. And you give it a shake, just gently, and they do not fall. They swing. And you put your finger on one and it is sweet. And it goes, and you feel awful. And you look up, and it has got another one. And everybody has asked it. The vicar has asked it. And it has said, it is just how my face is. And the wren comes, and she hangs on the bottom of a bell and she drinks every single one, and she says, better out than in. And it does smell of fox, quite a lot, and so nobody has ever put it in a vase. And that is not what it is upset about. It is not upset. Fly up inside a bell and round the tear, and out, and into the next, all round the light, and up through the hair, and do not say anything about it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0193108bb03eb5159039a63b4b45198a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4d2506310fc2f5efdd3c46874bcfd51f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b1267b6ee5be762a3a3ae171b95addd9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 68819c780356715db45401a0a9e828b4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 13629200
+    RestlessExitVolume: 13626000
+    FrenzyEnterVolume: 13677600
+    FrenzyExitVolume: 13668000

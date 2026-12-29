@@ -1,0 +1,12 @@
+menu
+hud off
+colorset photic
+sky _CellOverlayStrength 0.04
+vessel Grizzly
+spawn vessel all 4
+autopilot on
+sec 8
+tq local 36 30 15
+slowmo 4
+record lib-hero-grizzly 480
+menu

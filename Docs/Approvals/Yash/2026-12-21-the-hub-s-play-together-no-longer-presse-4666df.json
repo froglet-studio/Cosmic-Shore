@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-21-the-hub-s-play-together-no-longer-presse-4666df",
+  "to": "Yash",
+  "by": "Shombith",
+  "date": "2026-12-21T19:23:51+00:00",
+  "area": "multiplayer: the party's arcade launch",
+  "summary": "The Hub's Play together no longer presses Start for both players: the host opens the card held (party lobby), the guest waits for it (party wait), and each person presses Ready (party ready); the game's own lobby gate starts the match. A held guest whose host card was closed by its menu loading is re-opened by clearing the modal's _appliedLobbyGeneration (seen with two engines, 2026-12-21).",
+  "why": "Shombith, 2026-12-21: unless both are ready the match cannot be started",
+  "branch": "claude/project-thread-8oa5ot",
+  "commit": "47e46c118",
+  "paths": [
+    "Port/src/CosmicShore.Player/ArcadeAutoStart.cs",
+    "Port/src/CosmicShore.Player/HubParty.cs"
+  ]
+}

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Wind Does Not Like to Make a Fuss Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Wind Does Not Like to Make a Fuss
+  Description: The core is a compass. Mr. Cope found it on the roof. He is a sparrow, he got in by a rivet that had gone, and it is a very nice place, it is all copper. But he likes to have the sun on his breakfast. So he found that if you get your shoulder against the tail, and push, it goes round. He has it to the east first thing, and he has it on the south for his lunch. He did not think that anybody would mind. And they all look up at it, down there. If it says north then they get their coats. And the wind came round the corner by the bank one day, it was going to the west, and it looked up, and it said east. And the wind does not like to make a fuss. It thought that it must have got it wrong. It went back and it did it again the other way. And it has looked up first ever since. They have had very good weather for that church for eleven years, it is never wrong. And then Mr. Cope went to his sister's. It was only for the fortnight. He left it how it was. And there was not a leaf that moved. The washing hung there. There was a boy with a kite, he just stood there with it. And it was at the end of the lane, by the gate. It was waiting to be told.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 09a57da9f84a080d8dd64e2760d0ac60, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e0a3b7820d20e0cf2b8e77f4cc5e30d6, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fc02b7d7b60267b637226f5724035fb8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 688e15d99880a05f4a1921b558f080a5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 20900
+    FrenzyExit: 20300
+    RestlessEnterVolume: 93678200
+    RestlessExitVolume: 93675000
+    FrenzyEnterVolume: 93732600
+    FrenzyExitVolume: 93723000

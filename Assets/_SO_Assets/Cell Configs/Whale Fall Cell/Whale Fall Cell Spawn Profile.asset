@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Whale Fall Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: b9b11416f768c2fdd9461dc632bc20b5, type: 2}
+  - {fileID: 11400000, guid: 8853ce33a516ed2c17529fd253d70c5b, type: 2}
+  - {fileID: 11400000, guid: dede86441dcae5afe890efa1c15a4484, type: 2}
+  - {fileID: 11400000, guid: 0cfc5b1caa7168409158c1c712326f70, type: 2}
+  - {fileID: 11400000, guid: 3f3f0a7d9b589e4044dc1d37ce25ad40, type: 2}
+  - {fileID: 11400000, guid: 940a20e704d60a8305129491cbb46a79, type: 2}
+  - {fileID: 11400000, guid: 586ce39728e22001ab85690ec61ca4ee, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 64c3cfbbf38bd1674b6a13818e35e13b, type: 2}
+  - {fileID: 11400000, guid: 2d79b73212b14538f57ae3dae1e0beb6, type: 2}
+  - {fileID: 11400000, guid: 99dbb302fee3606ae0d3e96e5b77f218, type: 2}
+  - {fileID: 11400000, guid: b5366216416d3717975993c2e0091d6a, type: 2}
+  - {fileID: 11400000, guid: 8c7ed57ef72ccc4cef52118e79f4d5d3, type: 2}
+  - {fileID: 11400000, guid: 834a27fa5fc35d7ca56cb7fbb3e3c63a, type: 2}
+  - {fileID: 11400000, guid: 457bcaee5d2173e130aca9fc2a3ad75b, type: 2}

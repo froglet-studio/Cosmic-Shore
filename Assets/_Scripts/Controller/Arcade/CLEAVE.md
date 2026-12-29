@@ -994,7 +994,7 @@ kept: churning a shared, serialized surface twice costs more than an unused-but-
 | `SliceArenaGeometry` | **new** — the one envelope all four arenas and the AI are built to |
 | `SpawnablePanes` / `SpawnableSwell` / `SpawnableTwistbands` | **new** arena generators |
 | `SpawnableRibcage` | reads `SliceArenaGeometry.OuterRadiusI3`; its `ShellRadius` const is retired (the controller now reads the envelope table), and it asserts its rung authors no gap scale |
-| `Cell` | `SetModeControlOverride` (+ live-swarm re-colour), `ModePhaseFloor`, `FaunaReleaseTier`, fauna containment, `NotifyBlockShieldStateChanged`, shielded mass excluded from the targeting grids |
+| `Cell` | `SetModeControlOverride` (+ live-swarm re-colour), `FaunaReleaseTier`, fauna containment, `NotifyBlockShieldStateChanged`, shielded mass excluded from the targeting grids |
 | `HapticController` | `PlayAlert()` — the third feel, gate extended per `Docs/HAPTICS.md` |
 | `GameDataSO` | `SyncFromArcadeGame` clamps `selectedVesselClass` into `SO_ArcadeGame.Vessels` |
 | `ServerPlayerVesselInitializer` | `spawnRingRadiusFloor` — lets the computed ring serve a cell whose core is a STRUCTURE rather than a nucleus; **`spawnRingRadiusFloorByIntensity`** — a per-rung override for a mode whose intensities are different PLACES |

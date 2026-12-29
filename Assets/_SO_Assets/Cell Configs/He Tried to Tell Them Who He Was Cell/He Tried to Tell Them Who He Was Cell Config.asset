@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Tried to Tell Them Who He Was Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Tried to Tell Them Who He Was
+  Description: He had been out hunting, and they had got plenty, so he told everybody to stop because it was hot. And he went for a walk by himself. And there was a wood that he did not know, and a pool. And there was a lady having a bath in it. Only it was the goddess, the one who does hunting, and all of her friends tried to stand in front of her but she was taller. And her bow was over there with her clothes. So she threw some water at him. And she said, go and tell everybody that you saw me, if you can. And his head felt funny. And there was something growing out of it. And he put his hand up, and it was not a hand. And he ran, and he was surprised at how quick he was. And he looked in a stream, and he tried to say, oh no, and it was only a noise. And then his dogs saw him. He had fifty. He knew all of their names. And he stopped and he tried to say it, it is me. And his friends were shouting, where is he, he is missing the best bit.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f1f259c4a77610bb9da6a275cd0851a6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3c74e917fee5a4d884f7cbccd42fe895, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 506ab1b3bd6fd3d74e92bdbf6ea2a2e5, type: 3}
+  Sky: {fileID: 2100000, guid: c476947d9f6a02603b8cb26a3843845e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1cabfac3610cbff3959621c0962b86d4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a0ac04af2f1dbaf6fe8e71ba366c5620, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 12800
+    FrenzyExit: 12200
+    RestlessEnterVolume: 55487200
+    RestlessExitVolume: 55484000
+    FrenzyEnterVolume: 55533600
+    FrenzyExitVolume: 55524000

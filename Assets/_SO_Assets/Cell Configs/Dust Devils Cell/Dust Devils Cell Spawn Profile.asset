@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Dust Devils Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 77bf634dfc35a46df36333477a660215, type: 2}
+  - {fileID: 11400000, guid: 416fa8e5307693667bb3541ce8164f0b, type: 2}
+  - {fileID: 11400000, guid: 8220900c504bf2aa2e6c1915f65ac9d0, type: 2}
+  - {fileID: 11400000, guid: 60341665bd6cd72714723071e95cac01, type: 2}
+  - {fileID: 11400000, guid: a32c733c45dca2f86e7b9633a2df5032, type: 2}
+  - {fileID: 11400000, guid: bd635ee4477d213b1765af5948aa08be, type: 2}
+  - {fileID: 11400000, guid: cfccb659c0e8972979a14bcf1bdf332e, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: b73f085162bbb0bfb2a3aaed0982030c, type: 2}
+  - {fileID: 11400000, guid: 9410b9265c2b4a32a5c5cad39bafa032, type: 2}
+  - {fileID: 11400000, guid: 99dbb302fee3606ae0d3e96e5b77f218, type: 2}
+  - {fileID: 11400000, guid: 53e9327b0461f4149bc721082ebeefe2, type: 2}
+  - {fileID: 11400000, guid: 17fb0fcc69883cad7b8b53d40f8baf4d, type: 2}
+  - {fileID: 11400000, guid: b542b188a990995317b63c0d8c37e5bc, type: 2}
+  - {fileID: 11400000, guid: f3b8c18ec8daf07a52a5a3ce6b26076a, type: 2}

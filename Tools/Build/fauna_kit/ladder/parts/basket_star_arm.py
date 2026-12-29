@@ -22,35 +22,10 @@ for k, a in enumerate(K.angles(N, phase=0.0)):
     # the arm plates: a toothed ribbon down each side of the column, its plates paired across it
     rows.append(K.grown(f"Plates{k}", "Column", [P(1.0, -1.0), P(4.6, -7.0), P(5.2, -50.0), P(5.0, -98.0), P(4.2, -L + 2.0)], girth=(0.5, 0.3),
                         design="frond", step=1.7, sway=dict(curl, phase=0.4)))
-    for i in range(7):
-        z = -12.0 - i * 19.0
-        prisms.append({"name": f"Plate{k}_{i}", "spindle": f"Plates{k}", "kind": "health", "at": P(5.1, z), "size": [1.4, 3.0, 5.6], "axis": [0, 0, 1]})
+    for i in range(8):
+        z = -10.0 - i * 17.0
+        prisms.append({"name": f"Plate{k}_{i}", "spindle": f"Plates{k}", "kind": "health", "at": P(6.2, z), "size": [2.2, 5.6, 9.0], "axis": [0, 0, 1]})
 
-# a pair of branchlets near the reach's end, one each side, each coiling one turn: the fork pattern at its finest
-# scale, so EVERY end of the tree curls (exaggerated: a real arm's branchlets are this fine only at its tips)
-
-
-def _branchlet(sign_a):
-    pts = [(1.0, -102.0), (9.0, -110.0), (18.0, -118.0)]
-    cx, cz, n = 22.0, -108.0, 16
-    a0 = math.atan2(-118.0 - cz, 18.0 - cx)
-    for i in range(1, n + 1):
-        f = i / n
-        ang = a0 + 2 * math.pi * 1.2 * f
-        r = 10.8 * (2.6 / 10.8) ** f
-        pts.append((cx + r * math.cos(ang), cz + r * math.sin(ang)))
-    return pts
-
-
-twigs = []
-for k, a in enumerate(K.angles(N, phase=0.0)):
-    P = lambda r, z, a=a: K.polar(r, a, z)
-    tw = K.grown(f"Branchlet{k}", "Column", [P(r, z) for r, z in _branchlet(k)], girth=(0.9, 0.3), design="whip", step=1.6,
-                 sway=dict(curl, phase=0.5 + 0.2 * k))
-    twigs.append(tw)
-    at, axis = K.along(tw, 0.3)
-    prisms.append({"name": f"Hooklet{k}", "spindle": tw["name"], "kind": "health", "at": at, "size": [1.0, 2.0, 3.4], "axis": axis})
-
-PART = member("BasketStarArm", N, [column] + rows + twigs, prisms,
-              premise="A reach of the basket star's arm: a jointed column ringed with hooklets, plates paired down its sides; it forks at its end.",
+PART = member("BasketStarArm", N, [column] + rows, prisms,
+              premise="A reach of the basket star's arm: a jointed column ringed with hooklets, broad plates paired down its sides; it forks at its end.",
               feel="It spreads, and grips.", rear=L)

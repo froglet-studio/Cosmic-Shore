@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Bait Ball Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 969cd3ccb75e64ac60633539ce6f3dff, type: 2}
+  - {fileID: 11400000, guid: f195c4700dd7b7eae95d99f0b9972343, type: 2}
+  - {fileID: 11400000, guid: f711862882759e1e5a79ff2f7d9acf8a, type: 2}
+  - {fileID: 11400000, guid: aaca1c0e1a4f1cf0e8727bf3714a8eb3, type: 2}
+  - {fileID: 11400000, guid: 80c2a1817e3fb193580160534479a5ce, type: 2}
+  - {fileID: 11400000, guid: a9b972a230e00c2eb781849e2ce44195, type: 2}
+  - {fileID: 11400000, guid: 4110e47d24764f41cee0da9488be6e09, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 78ce842bb8554d748af1e96abf430137, type: 2}
+  - {fileID: 11400000, guid: 38e2e27838c11efe85ba93bc7f3b5e40, type: 2}
+  - {fileID: 11400000, guid: e641a7ec164bd52f1150bdd0ca0db52d, type: 2}
+  - {fileID: 11400000, guid: 1c32a078bc597304ccee5137f4b98c84, type: 2}
+  - {fileID: 11400000, guid: 5a08cd257568cdbec6a4a51c62709d97, type: 2}
+  - {fileID: 11400000, guid: 1243a8c0942c8abaf753cc507bdcd81e, type: 2}

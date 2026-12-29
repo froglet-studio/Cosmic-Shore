@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Stepped Out of Them for a Minute and There Is His Hat Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Stepped Out of Them for a Minute and There Is His Hat
+  Description: They are for walking on the top. It is eleven feet down, and you would not know, it is all flat and white, and it squeaks. And he had come a long way on them, he had come from the post office. And he had got a stone in his sock. And he thought, I will just step out of them. And he stood them up one on each side, very neat. And then there was the hat. It sat there on the snow. And there was a jay who came down and had a look at it, and the hat said, good afternoon. And the jay said that it was. And the hat said that it wondered if he might be going past anybody. And he was, he was going by the mill. And there was a fox who came along on the top, she only weighs as much as a loaf. And she looked at the shoes, and she looked at the hat. And she got into them. She did a bit of a turn. And the hat said, they suit you. And they got him out in the end with a clothes prop. And he said that it was very quiet down there, and quite blue, and there was a shop. Fly through the net of one of them, round the middle, and through the net of the other.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9406a77679509d39345fd740f7776096, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0e749a1d66a26e4cd7118bfd466b7104, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7dbea939941881ebaba45495a67b6ffd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2700
+    RestlessExit: 2500
+    FrenzyEnter: 6800
+    FrenzyExit: 6200
+    RestlessEnterVolume: 20169200
+    RestlessExitVolume: 20166000
+    FrenzyEnterVolume: 20217600
+    FrenzyExitVolume: 20208000

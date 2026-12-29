@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Drew It Like Wires and They Gave Him Ten Guineas Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Drew It Like Wires and They Gave Him Ten Guineas
+  Description: It is a map and it is not really a map, it is all straight lines and there is a man in the middle of it with a ruler. And there were trains under the ground, and there was a map, and it was like a plate of spaghetti. And he did the electric for them, he drew the wires. And he had lost his job. And he thought, when you are down there you do not care where you are. You only want to know which one is next. And he did it all straight, or on a slant, and he put all of the stops the same bit apart. And they said, no, thank you, it is too odd. And he asked them again. And they printed some to see, and people took all of them in an hour. And he kept on mending it, for years, on the floor at home, and his wife had to step over it. And now everybody in the world has got one. And they put somebody else's name on it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a6bd2a86b597b809bd06665fb01ae3eb, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c1939c98ec7990a102d30c7a52f639d6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 11b86c42ac237123b4edabbb6da0763a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 8200
+    FrenzyExit: 7600
+    RestlessEnterVolume: 37602200
+    RestlessExitVolume: 37599000
+    FrenzyEnterVolume: 37649600
+    FrenzyExitVolume: 37640000

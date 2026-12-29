@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Spiral Worms Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 760627b691e0aa43567bb92d96917871, type: 2}
+  - {fileID: 11400000, guid: f8b8fb74848c509d1b71ee71860795f9, type: 2}
+  - {fileID: 11400000, guid: 4398ce04739ff980b02e4a4161ff732a, type: 2}
+  - {fileID: 11400000, guid: 8bf79ccf2e9fe08bf3ab0251de19cf1b, type: 2}
+  - {fileID: 11400000, guid: dd8b0fcfd59faa950b39945764b2e415, type: 2}
+  - {fileID: 11400000, guid: ff2f036b78145f105920c4177ca36d6e, type: 2}
+  - {fileID: 11400000, guid: ddae7ab5e3511740ff578737e2173190, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: c7ff7791587d4467ba9fbe88358b2119, type: 2}
+  - {fileID: 11400000, guid: 834a27fa5fc35d7ca56cb7fbb3e3c63a, type: 2}
+  - {fileID: 11400000, guid: 672a2be6102783cc6089d7b78eff146a, type: 2}
+  - {fileID: 11400000, guid: eaf56c14345740849f35fc84467059e9, type: 2}
+  - {fileID: 11400000, guid: 9fb1926fde68fc5515017796b97b0620, type: 2}
+  - {fileID: 11400000, guid: 38382646eaef4faeedab20a9138eedcb, type: 2}

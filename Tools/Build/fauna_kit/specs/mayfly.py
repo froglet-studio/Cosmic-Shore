@@ -1,111 +1,77 @@
-"""Mayfly: a dancing swarm-flyer of the HyperSea, a slender rod trailing three long filaments.
+"""Mayfly: a dancing swarm-flyer of the HyperSea: a slim ringed rod, two tall sails, two small ones, and three hairs longer than all the rest of it.
 
-THE REAL ANIMAL: a thin curved body, upright glassy wings, and two or three very long tail filaments (cerci); it
-rises and falls in a swarm dance at dusk.
-THE HYPERSEA'S: the signature (the long trailing filaments) goes straight behind, and as no up allows no one-sided
-feature it becomes a triskelion: three filaments round one slender rod, each carrying its own sting at the tip.
-Three small woven sails near the crystal are the glassy wings, repeated three times.
-Step 1: child draws a thin stick, small sail wings, three long hairs behind. Moves: rise and fall, filaments trailing.
-No up: three filaments and three sails round the rod; a real mayfly already trails three cerci, so it stays a mayfly.
-Plan: a SLENDER ROD with small sails up front and three very long trailing filaments, each its own sting;
-distinct from the Ray (broad wing), the Nettle (bell + tendrils) and the Moth (double wings).
+THE REAL ANIMAL: big triangular glassy forewings held well forward, hindwings a tenth of their size, a slim ringed body curving up, long forelegs held out in front like feelers, and three very long tail hairs.
+THE HYPERSEA'S: N = 2, seen from above, the sails spread. (Until 2026-12-24 it was three leaves on a stick.)
+
+PRISMS: 1 on each sail + 2 down each outer hair + 3 stings, one to a hair = 9, the count and sizes it always had.
+MOTION: a pulse up and a slow drift down; the hairs trail the dance.
 """
+import math
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _kit as K  # noqa: E402
 
-N = 3
-core = K.grown("Core", None, [[0, 0, -1.6], [0, 0, -8.0], [0, 0, -16.0], [0, 0, -24.0]], girth=(0.9, 0.3), design="core")
-limbs, membranes, prisms, cerci = [], [], [], []
+N, LONG = 2, 30.0
+BEAT = {"dir": [1, 0, 0], "amp": 5.0, "waves": 0.25, "pow": 1.3}
+HAIR = {"dir": [0, 1, 0], "amp": 4.0, "waves": 0.8, "pow": 1.4}
+core = K.grown("Core", None, [[0, 0, -1.6], [0, 0, -11.0], [0, 0, -21.0], [0, 0, -LONG]], girth=(1.3, 0.6), design="core", step=2.4)
+tail = K.grown("Hair", "Core", [[0, 0, -LONG], [0, 0, -46.0], [0, 0, -62.0], [0, 0, -78.0]], girth=(0.7, 0.12), design="spar", section=2, step=4.0, sway=HAIR)
+limbs, membranes, prisms = [], [], []
 for k, a in enumerate(K.angles(N)):
     P = lambda r, z, a=a: K.polar(r, a, z)
-    beat = {"dir": "radial", "amp": 2.5, "waves": 0.6, "pow": 1.4}
-    sl = K.grown(f"SailLead{k}", "Core", [P(0.8, -2.5), P(6.0, -2.8), P(13.0, -6.0), P(16.0, -11.0)],
-                 girth=(0.4, 0.1), design="spar", sway=beat)
-    st = K.grown(f"SailTrail{k}", "Core", [P(0.8, -9.0), P(6.0, -12.5), P(12.0, -13.0), P(16.0, -11.0)],
-                 girth=(0.3, 0.08), design="vein", sway=dict(beat, phase=0.4))
-    cercus = K.grown(f"Line{k}", "Core", [P(0.4, -24.0), P(3.5, -36.0), P(7.0, -50.0), P(10.0, -64.0), P(12.5, -76.0)],
-                     girth=(0.24, 0.06), design="whip",
-                     sway={"dir": "tangent", "amp": 4.0, "waves": 1.4, "pow": 1.3, "phase": 0.3 * k})
-    limbs += [sl, st]
-    cerci.append(cercus)
-    membranes.append({"name": f"Sail{k}", "a": f"SailLead{k}", "b": f"SailTrail{k}", "across": 6})
-    for tag, limb, t in (("a", cercus, 0.45), ("b", sl, 0.75)):
-        at, axis = K.along(limb, t)
-        prisms.append({"name": f"Bead{k}{tag}", "spindle": limb["name"], "kind": "health", "at": at, "size": [0.5, 1.0, 3.0], "axis": axis})
-    prisms.append({"name": f"Sting{k}", "spindle": f"Line{k}", "kind": "danger", "role": "stinger", "at": P(12.6, -78.5),
-                   "size": [0.5, 0.5, 5.0], "axis": [0, 0, 1]})
-
-# ---- THE FOUR ELEMENT FORMS: the mayfly's own anatomy for each element ----
-def dun():
-    """TIME: a second, finer filament streams from each sail tip, flung out wide, showing its speed."""
-    add = []
-    for k, a in enumerate(K.angles(N)):
-        P = lambda r, z, a=a: K.polar(r, a, z)
-        add.append(K.grown(f"Streamer{k}", f"SailLead{k}", [P(16.0, -11.0), P(19.0, -22.0), P(21.0, -34.0), P(22.0, -46.0)],
-                           girth=(0.16, 0.03), design="whip", sway={"dir": "tangent", "amp": 3.5, "waves": 1.8, "phase": 0.9}))
-    return {"feeling": "the dun: joy. Fine streamers fly from its sails as it dances.", "add": add}
-
-
-def lance():
-    """CHARGE: a great forward-hooked horn runs from each sail tip, the outline turned into a blade."""
-    add = []
-    for k, a in enumerate(K.angles(N)):
-        P = lambda r, z, a=a: K.polar(r, a, z)
-        add.append(K.grown(f"Horn{k}", f"SailLead{k}", [P(16.0, -11.0), P(21.0, -10.0), P(25.0, -6.0), P(27.0, -0.5)],
-                           girth=(0.3, 0.05), design="spar", step=2.0))
-    return {"feeling": "the lance: danger. Hooked horns sweep forward from its sails.", "add": add}
-
-
-def nymph():
-    """MASS: struts brace each sail to the next filament root, and a short fan spreads between sail edges."""
-    add = []
-    for k, a in enumerate(K.angles(N)):
-        sl, st = K.find(limbs, f"SailLead{k}"), K.find(limbs, f"SailTrail{k}")
-        p, q = K.along(sl, 0.6)[0], K.along(st, 0.6)[0]
-        mid = [(p[c] + q[c]) / 2 for c in range(3)]
-        rib = K.grown(f"Brace{k}", sl["name"], [p, mid, q], girth=(0.32, 0.22), design="rib", step=2.0)
-        rib["to_limb"] = st["name"]
-        add.append(rib)
-        P = lambda r, z, a=a: K.polar(r, a, z)
-        add.append(K.grown(f"Gill{k}", "Core", [P(0.6, -14.0), P(4.0, -16.0), P(8.0, -19.0), P(10.0, -23.0)],
-                           girth=(0.5, 0.15), design="spar", step=2.0))
-    return {"feeling": "the nymph: calm. Braced sails and gill-fans, heavy in the water.", "add": add}
-
-
-def spinner():
-    """SPACE: the spent spinner: threads hang from each sail edge and drift, with gaps between."""
-    add = []
-    for k, a in enumerate(K.angles(N)):
-        P = lambda r, z, a=a: K.polar(r, a, z)
-        st = K.find(limbs, f"SailTrail{k}")
-        for i, (t, drop) in enumerate(((0.6, 14.0), (0.95, 24.0))):
-            r, z = K.rz(K.along(st, t)[0])
-            add.append(K.grown(f"Thread{k}{i}", st["name"], [P(r, z), P(r + 2.0, z - drop * 0.4), P(r + 4.0, z - drop * 0.75), P(r + 5.0, z - drop)],
-                               girth=(0.12, 0.02), design="vein", sway={"dir": "tangent", "amp": 3.0, "waves": 1.4, "phase": 0.6 * i}))
-    return {"feeling": "the spinner: longing. Spent and drifting, threads trailing.", "add": add}
+    U = lambda r, z, h=0.18, a=a: K.lifted(r, a, z, h * r)
+    face = K.grown(f"Face{k}", None, [P(0.6, -2.8), P(3.0, -2.6), P(3.8, 0.0), P(3.0, 2.6), P(0.3, 3.4)], girth=(1.0, 0.8), design="rib", section=2, step=1.6)
+    side = K.grown(f"Side{k}", "Core", [P(0.6, -2.6), P(3.6, -5.0), P(3.8, -10.0), P(2.2, -14.0), P(1.9, -22.0), P(1.0, -LONG + 0.4)], girth=(0.8, 0.5), design="rib", section=2, step=2.2)
+    reach = K.grown(f"Reach{k}", f"Side{k}", [K.along(side, 0.10)[0], P(6.6, 2.0), P(5.6, 9.0), P(7.6, 17.0)], girth=(0.9, 0.15), design="spar", section=2, step=2.4, sway={"dir": [0, 1, 0], "amp": 1.0, "waves": 0.3})
+    limbs += [face, side, reach]
+    for j in range(5):                                                                                # the rings of the slim body
+        z = -14.6 - 3.2 * j
+        w = 2.15 - 0.2 * j
+        limbs.append(K.grown(f"Ring{k}_{j}", "Core", [[0, 0, z], P(0.5 * w, z - 0.3), P(w, z)], girth=(0.9, 0.9), design="rib", section=2, step=1.4))
+    lead = K.grown(f"Pinion{k}", "Core", [P(0.6, -4.4), U(8.0, -3.4), U(17.0, -2.6), U(26.0, -3.6), U(33.0, -7.4)], girth=(1.1, 0.4), design="rib", section=2, step=2.6, sway=BEAT)
+    ribs = [lead]
+    for j, (r, z) in enumerate(((35.4, -12.4), (32.6, -18.0), (25.0, -21.6), (15.0, -20.6), (6.6, -14.6))):  # a tall sail, fan-veined and round at the corner
+        ribs.append(K.grown(f"Vein{k}_{j}", "Core", [P(0.6, -4.9 - 0.5 * j), U(0.5 * r, -5.0 + 0.5 * (z + 5.0) + 1.6 - 0.5 * j), U(r, z)], girth=(0.6, 0.35), design="rib", section=2, step=2.8, sway=BEAT))
+    limbs += ribs
+    membranes += [K.web(p, q, 2) for p, q in zip(ribs, ribs[1:])]
+    small = K.grown(f"Flap{k}", "Core", [P(0.6, -9.6), U(6.0, -15.0), U(11.0, -20.6), U(11.4, -25.0), U(7.0, -24.6), U(2.4, -17.6), P(0.6, -11.6)], girth=(0.8, 0.5), design="rib", section=2, step=2.0, sway=BEAT)
+    limbs.append(small)
+    line = K.grown(f"Line{k}", "Core", [P(0.5, -LONG + 0.6), P(6.0, -44.0), P(13.0, -60.0), P(22.0, -78.0)], girth=(0.7, 0.12), design="spar", section=2, step=4.0, sway=HAIR)
+    limbs.append(line)
+    prisms += K.plates(lead, (0.62,), (0.5, 1.0, 3.0)) + K.plates(line, (0.34, 0.66), (0.5, 1.0, 3.0))
+    prisms.append({"name": f"Sting{k}", "spindle": f"Line{k}", "kind": "danger", "role": "stinger", "at": P(22.2, -80.3), "size": [0.5, 0.5, 5.0], "axis": [0, 0, 1]})
+membranes += [K.web("Face0", "Face1", 2), K.web("Side0", "Side1", 2)]
+prisms.append(K.sting(tail, -77.8, 5.0))
+SKIN = ["Side{k}", "Flap{k}"] + [f"Vein{{k}}_{j}" for j in range(5)]
+FORMS = {
+    "Time": K.form(limbs, N, "the dun: one evening, and all of it dancing.", grow=[("stream", "Pinion{k}", 0.96, (0.5, 0.0, -1.0), 24.0)]),
+    "Charge": K.form(limbs, N, "the lance: the sails go up like blades.", grow=[("blade", "Pinion{k}", 0.55, (0.3, 0.0, 1.0), 9.0)], thorns=["Pinion{k}"], bare=SKIN),
+    "Mass": K.form(limbs, N, "the nymph: a year under the stones first.", grow=[("prop", "Pinion{k}", 0.80, (0.4, 0.0, 1.0), 8.0)]),
+    "Space": K.form(limbs, N, "the spinner: spent, and drifting down.", grow=[("thread", "Vein{k}_1", 0.96, (0.5, 0.0, -1.0), 26.0)]),
+}
 
 
 SPEC = {
     "species": "Mayfly",
-    "premise": "A slender dancer grown round its crystal: three small glassy sails and three filaments trailing far "
+    "premise": "A slender dancer grown round its crystal: two tall glassy sails, two small ones, and three hairs trailing far "
                "behind, each with a sting at its tip. It is for the brief joy of a dusk swarm rising and falling.",
     "role": "herbivore",
     "symmetry": N,
     "sway_hz": 0.7,
+    "lead": 17.4,
     "steering_up": "carried",
     "mouth": "front",
     "clade": {"real": "Ephemeroptera (mayflies)",
               "kept": ["a slender body", "small upright glassy wings", "very long trailing tail filaments", "the rise-and-fall dance"],
-              "changed": ["three-fold: three sails, three filaments, no up", "each filament ends in a sting"],
+              "changed": ["both faces are the same: no up", "each hair ends in a sting"],
               "vessel": "no hull is a mayfly"},
-    "spindles": [core] + limbs + cerci,
+    "spindles": [core] + limbs + [tail],
     "membranes": membranes,
     "prisms": prisms,
     "elements": K.elements(prisms),
-    "forms": {"Time": dun(), "Charge": lance(), "Mass": nymph(), "Space": spinner()},
+    "forms": FORMS,
     "possession": {"top_speed": 28.0, "mouth_reach": 30.0, "attack": "whip", "turn_rate": 7.0,
                    "motion": {"kind": "pulse", "period": 1.4, "kick": 1.6, "glide": 0.7, "glide_turn": 8.0},
                    "feel": "A dancer: it bobs up in bursts and drifts, filaments trailing long behind."},

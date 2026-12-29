@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Ghosts Cannot Do Corners Cell Config
+  m_EditorClassIdentifier:
+  CellName: Ghosts Cannot Do Corners
+  Description: A teahouse on legs in the middle of a pond full of lilies, with a red bridge going out to it that turns a corner every few steps so that no ghost can follow you. Several have tried. They are still standing in the water where it bent.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0842c4fc5e553b7af4140d8f5806e238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a028600873712edba6710feb259402ca, type: 3}
+  Sky: {fileID: 2100000, guid: 514243553627e077ae11247796786a54, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 57a47113fd37d373cf81fa9ae6d25a3b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1112fb3ead18fe719fbe8bb812c6c8b0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11700
+    RestlessExit: 11500
+    FrenzyEnter: 21200
+    FrenzyExit: 20600
+    RestlessEnterVolume: 54299200
+    RestlessExitVolume: 54296000
+    FrenzyEnterVolume: 54346600
+    FrenzyExitVolume: 54337000

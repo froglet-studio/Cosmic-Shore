@@ -175,7 +175,18 @@ namespace CosmicShore.Engine
         /// and a RectTransform's re-derives its anchored position, so per point that was three chain
         /// walks. Bit-identical to calling TransformPoint per point while the pose holds.
         /// </summary>
-        public PointToWorldMap PointToWorld => new(position, rotation, lossyScale);
+        public PointToWorldMap PointToWorld
+        {
+            get
+            {
+                // The three reads are one pose: nothing runs between them, so inside a pass of their own the
+                // parent chain is validated once, not three times. A caller's own pass is left as it is.
+                if (s_passEpoch != 0) return new(position, rotation, lossyScale);
+                BeginReadOnlyPass();
+                try { return new(position, rotation, lossyScale); }
+                finally { EndReadOnlyPass(); }
+            }
+        }
 
         /// <summary>World point → local point.</summary>
         public Vector3 InverseTransformPoint(Vector3 point)

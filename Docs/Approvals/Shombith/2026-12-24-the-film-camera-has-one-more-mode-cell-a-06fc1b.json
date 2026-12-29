@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-24-the-film-camera-has-one-more-mode-cell-a-06fc1b",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-24T15:43:11+00:00",
+  "area": "Amoebius film camera",
+  "summary": "The film camera has one more mode, cell: a fixed place in the cell looking at a fixed point. The other modes are unchanged.",
+  "why": "Tools/Build/cell_kit/fly.py photographs each cell in the real game from the shots its own file names.",
+  "branch": "claude/polish-cells-3",
+  "lane": "ecology",
+  "commit": "d8037ef80",
+  "paths": [
+    "Port/src/CosmicShore.Player/FilmCamera.cs",
+    "Port/src/CosmicShore.Player/InputScript.cs"
+  ]
+}

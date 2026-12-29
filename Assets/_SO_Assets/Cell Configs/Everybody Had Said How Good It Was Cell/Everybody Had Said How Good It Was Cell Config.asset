@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Had Said How Good It Was Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Had Said How Good It Was
+  Description: She was a cook, and she was a very good one. And she used to go and work for rich people in the summer, and they loved her. And then they would all get poorly. Not at once. It was after about three weeks. And she would be so kind. She stopped up all night with them and she put flannels on their heads. And then she went and she got another job. And it was seven houses. And a man was working it out, and he was good at drains. And it was not the drains. And it was not the clams. And he said, who did the cooking. And there was a thing that she did on Sundays, and it was ice cream, and it had cut up peaches in it. And if you cook a thing then it kills them, but you do not cook ice cream. And he went to see her in her kitchen, and he said, I need some of your, and he said what of. And she got a big fork. And she chased him down the passage, and out of the gate. And they sent a lady, and they sent five policemen, and they found her in a cupboard, because a bit of her dress was in the door. And she said, I have never been ill in my life. And that was true. That was the trouble with it. And they put her on an island by herself, in a little house, for twenty-six years. And she had a dog.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8c20324f0e6689321d0afe109341fc53, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 667111a1d24ba07ac133b60684ba2f56, type: 3}
+  Sky: {fileID: 2100000, guid: 3a3eda96430e3c4cdb88fd478a5fad87, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 22e34b47ff22aab32eb0707e622d4760, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4390ff1cc2e91c156d6366a71a664759, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 45186200
+    RestlessExitVolume: 45183000
+    FrenzyEnterVolume: 45232600
+    FrenzyExitVolume: 45223000

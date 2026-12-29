@@ -31,7 +31,9 @@ namespace CosmicShore.Gameplay
 
                 // The lure: hostile, unpacified worlds only (a pacified world's fauna are the squad's own colour).
                 float share = AssaultLure(leg, lure);
-                if (held || share <= 0f) cell.SetFeedingLure(null, squad, 0f);
+                // A world in a Frenzy lures nothing: its grazers go to the densest mass like every cell's, so the
+                // ecology brings the Frenzy down here too (Garrett, 2026-12-17).
+                if (held || share <= 0f || cell.IsInFrenzy) cell.SetFeedingLure(null, squad, 0f);
                 else cell.SetFeedingLure(ark.transform, squad, share);
 
                 // A world in a Frenzy heals no Ark, held or not (ArkReactor.MayHeal; the Ark re-checks its own cell).

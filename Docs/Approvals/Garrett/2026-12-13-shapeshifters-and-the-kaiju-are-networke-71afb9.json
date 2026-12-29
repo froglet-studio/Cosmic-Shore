@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-13-shapeshifters-and-the-kaiju-are-networke-71afb9",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-13T00:23:56+00:00",
+  "area": "the shapeshifters (ShapeshifterFauna, the kaiju colony)",
+  "summary": "Shapeshifters and the kaiju are networked on the fauna stream: the host decides every drift, step down, step up and closing of ranks as before and sends it (form on channel 16, colony topology on channel 17); a guest applies it through the same change code and decides nothing itself. Their configs are opted in (NetworkSynced 1).",
+  "why": "Yash: every flora and fauna networked, the lava lamp included (Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md S4). Alone or offline nothing changes; the body now re-indexes its prisms at every change, and Change was split into Change (decide) + ApplyChange (the one path).",
+  "branch": "claude/ecosync-s4-shapeshifters",
+  "commit": "a33999627",
+  "paths": [
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/Shapeshifter",
+    "Tools/Build/author_shapeshifter_cell.py"
+  ]
+}

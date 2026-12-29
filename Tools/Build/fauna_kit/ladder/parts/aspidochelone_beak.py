@@ -29,14 +29,14 @@ for k, a in enumerate(K.angles(N)):
     top = K.find(wall, f"Stave0_{k}")
     r0, z0 = K.rz(K.along(top, 0.3)[0])
     # the mandible: up and forward from the brow in one high hook, its point curling in past the axis to meet the other
-    hooks.append(K.grown(f"Hook{k}", top["name"], [P(r0, z0), P(R * 1.02, 6.0), P(R * 0.8, 18.0), P(R * 0.48, 29.0), P(R * 0.12, 38.0), P(-0.12 * R, 37.0), P(-0.3 * R, 32.0)],
-                         girth=(0.9, 0.3), design="spar", step=2.6, sway={"dir": "radial", "amp": 0.8, "waves": 0.3, "pow": 1.2}))
+    hooks.append(K.grown(f"Hook{k}", top["name"], [P(r0, z0), P(R * 1.1, 6.0), P(R * 0.95, 20.0), P(R * 0.6, 32.0), P(R * 0.2, 40.0), P(-0.18 * R, 40.0), P(-0.42 * R, 34.0)],
+                         girth=(1.0, 0.3), design="spar", step=3.0, sway={"dir": "radial", "amp": 0.8, "waves": 0.3, "pow": 1.2}))
     side = K.find(wall, f"Stave1_{k}")
     p1 = K.along(side, 0.25)[0]
     b = math.atan2(p1[1], p1[0])
     r1, z1 = K.rz(p1)
     # the gape: the cheek's edge carried forward to the beak's point
-    hooks.append(K.grown(f"Gape{k}", side["name"], [p1, K.polar(R * 0.9, b, 6.0), K.polar(R * 0.6, b, 22.0), K.polar(1.0, b, 34.0)],
+    hooks.append(K.grown(f"Gape{k}", side["name"], [p1, K.polar(R * 0.9, b, 6.0), K.polar(R * 0.65, b, 26.0), K.polar(1.0, b, 39.0)],
                          girth=(0.5, 0.2), design="vein", step=2.2, sway={"dir": "radial", "amp": 0.6, "waves": 0.3, "phase": 0.6}))
     membranes.append({"name": f"Sheath{k}", "a": f"Hook{k}", "b": f"Gape{k}", "across": 3})
 

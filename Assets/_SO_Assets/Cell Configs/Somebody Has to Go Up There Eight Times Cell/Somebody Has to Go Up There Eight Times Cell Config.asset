@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Has to Go Up There Eight Times Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Has to Go Up There Eight Times
+  Description: You think that they just happen. They do not. It is a lot of work, is a date. In the spring he has got to go up and do the flowers, because the boys are on one tree and the girls are on another tree, and there is not a bee in the world who can be bothered. So he does it. He has a bunch of it down the back of his shirt. And then up again to thin them out, and up again to tie them on, and up again to put them all in a bag because of the birds. He has got one rope and it goes round him and it goes round the tree, and he leans back on it, and walks. He is sixty eight. And his grandson has come out from the town, with his shoes on, and he is stood at the bottom and he says is there not a machine. And the old man says, there is. He sent it home. Fly up past the bunches, in through the leaves, and round the light. And there is a donkey in this and he has not moved.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e5d39059eff350b4afe9efaeeda0f891, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: bf60e96191f61de9b91c28825dace239, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5f78bd00500d4d7d4af958800cbf6ef7, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2ef4614571e060cc90141dcd9941c7e4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ed15ce4a503657523c02f58fe0b281f7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 12100
+    FrenzyExit: 11500
+    RestlessEnterVolume: 7128200
+    RestlessExitVolume: 7125000
+    FrenzyEnterVolume: 7175600
+    FrenzyExitVolume: 7166000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: I Think That It Is Filming Cell Config
+  m_EditorClassIdentifier:
+  CellName: I Think That It Is Filming
+  Description: The core is the camera. Everybody say cheese, he said, and they said it, and they put it on, and that was two minutes ago. There are sixty of them, on five steps, and nobody has moved. The bride has got a leaf in her teeth. It is not going click. He is holding it out at the end of both his arms, and he has got his head back, and he says hold on, and he turns it round to have a look, and he takes a very good one of his own nose. The smiles have set. Down at the end there is an uncle who has gone on to somewhere else behind his, you can see it in the eyes. There is a boy who did a rabbit, with two fingers, and his arm has begun to shake. I think that it is filming, says somebody, without moving anything. It is. It has got all of it. Later on they will watch it with the sound up, and it will be the best thing that anybody has ever made.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 59cd606cff93e2e7fa89cf65357010b6, type: 3}
+  Sky: {fileID: 2100000, guid: 9dbd0f9ea45f8da5c13cf52bf2bafcef, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 32fea62a87e7512512eb3333a3cf6c03, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ba52d4d02ab2e14c2c0b6446540a80bd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 21400
+    FrenzyExit: 20800
+    RestlessEnterVolume: 76287200
+    RestlessExitVolume: 76284000
+    FrenzyEnterVolume: 76349600
+    FrenzyExitVolume: 76340000

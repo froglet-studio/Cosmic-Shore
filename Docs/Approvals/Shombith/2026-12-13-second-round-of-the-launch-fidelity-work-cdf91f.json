@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-13-second-round-of-the-launch-fidelity-work-cdf91f",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-13T12:31:57+00:00",
+  "area": "the arcade and arena launch panel (weekly challenge card, the seat lineup, the Vessels row)",
+  "summary": "Second round of the launch fidelity work, three more rules: (1) a weekly challenge's pinned domain is requested AFTER the card's commit (it was requested before, and the commit put the pilot back on Jade: every challenge off Jade was flown on Jade); (2) on an arena card the lineup is redrawn when any pilot's hull claim changes (a guest who picked after the host stood in their old hull on the host's panel); (3) a re-opened card restores the pilot's remembered domain, and a squad's, whenever the card seats that team, not only when the remembered domain count reaches it.",
+  "why": "Found by the launch fidelity matrix (Docs/Reports/ARCADE_LAUNCH_FIDELITY.md, section 5, rows 5-7).",
+  "branch": "claude/arcade-fidelity-s2-matrix",
+  "pr": 2973,
+  "lane": "arcade-screen",
+  "commit": "eddae78c5",
+  "paths": [
+    "Assets/_Scripts/System/Preferences/LaunchPreference.cs",
+    "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.ShownIsFlown.cs",
+    "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.cs"
+  ]
+}

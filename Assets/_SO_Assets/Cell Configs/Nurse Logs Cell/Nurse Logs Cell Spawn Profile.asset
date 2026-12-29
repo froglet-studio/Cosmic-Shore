@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Nurse Logs Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: d41d237573f562c6ae1b2e2876fda159, type: 2}
+  - {fileID: 11400000, guid: e26af9dfb4f4c241560c80ed70f17a6d, type: 2}
+  - {fileID: 11400000, guid: 3d72f229a4b7593cfdbf9cfda45ebd26, type: 2}
+  - {fileID: 11400000, guid: ade5b92769a8c8a842ec73ce85e10e00, type: 2}
+  - {fileID: 11400000, guid: 4562d81fa994cba268652bb660f205ea, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 4778bd0aa6d07a9d5e9b4871f9319d10, type: 2}
+  - {fileID: 11400000, guid: 406edb28bcc3878ed47e5fa19d501b5d, type: 2}
+  - {fileID: 11400000, guid: f0f9ff54c4e841a0afdb845374aba91f, type: 2}
+  - {fileID: 11400000, guid: f365467c1a78caaf43ba6d9e8494d87e, type: 2}
+  - {fileID: 11400000, guid: e2188fcb45ac73d620440878baf8ae09, type: 2}
+  - {fileID: 11400000, guid: cd389f684390af18a8d58a5dffd120d2, type: 2}
+  - {fileID: 11400000, guid: fa4d76632e7407a05d3ce6d54008adcb, type: 2}

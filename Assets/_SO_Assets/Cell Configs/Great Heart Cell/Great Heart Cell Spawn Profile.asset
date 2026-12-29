@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Great Heart Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 48f81856559e0256a6e2a3122932ffe7, type: 2}
+  - {fileID: 11400000, guid: 6bd3a4a260d69c34132b8111275edfec, type: 2}
+  - {fileID: 11400000, guid: ca8ec01eb60c095f1724da4defc7e6cb, type: 2}
+  - {fileID: 11400000, guid: 6b29c529b146b29db678b8c04d3f671c, type: 2}
+  - {fileID: 11400000, guid: bb9ad62df2bf3da3d9a640efe6c92ca5, type: 2}
+  - {fileID: 11400000, guid: e806b029f34c6771bc69046fd5c6c559, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 62a30981533145a5b66304c04e7c50e0, type: 2}
+  - {fileID: 11400000, guid: 28c9a96388684fa0b3b10b9dbea56c70, type: 2}
+  - {fileID: 11400000, guid: 3b9f0cbdd57bbd482d63f1be75daf694, type: 2}
+  - {fileID: 11400000, guid: 99dbb302fee3606ae0d3e96e5b77f218, type: 2}
+  - {fileID: 11400000, guid: 38382646eaef4faeedab20a9138eedcb, type: 2}
+  - {fileID: 11400000, guid: 921ab84d0b9552f98f5a7a622dbacc91, type: 2}

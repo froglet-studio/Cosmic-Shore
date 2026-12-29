@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Will Say Whose Hand It Is Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Will Say Whose Hand It Is
+  Description: Somebody leaned on the office copier to see what would happen, and it is still happening. The machine is on the top of the core with its lid up and its light on, and the copies are coming out of the slot and going round the whole sky, one behind another. Every one has the same hand on it. It was a very dark hand to begin with, and there is less of it each time, and the last few sheets are only the ends of the fingers. One went through upside down. Fly along the line of paper from the machine to the end.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e49515e8ac9f9df630fbafd8cf96daea, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 914d032acdfdb7b68611e2336a28cb22, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1f02c09c0d03936b4c23237f432fabdd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 14300
+    FrenzyExit: 13700
+    RestlessEnterVolume: 41139200
+    RestlessExitVolume: 41136000
+    FrenzyEnterVolume: 41186600
+    FrenzyExitVolume: 41177000

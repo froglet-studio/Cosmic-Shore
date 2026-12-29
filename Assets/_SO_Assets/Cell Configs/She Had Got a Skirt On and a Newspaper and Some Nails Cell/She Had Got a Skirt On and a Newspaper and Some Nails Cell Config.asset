@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Got a Skirt On and a Newspaper and Some Nails Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Got a Skirt On and a Newspaper and Some Nails
+  Description: She was rich, and she had got a bicycle, and she had gone right across India on it with a kettle. And then she saw the mountains, and she left the bicycle at the bottom. And she went up in a long skirt, and there was a little bit of string, and you pulled it, and the skirt went up like a blind. And she had nails in her boots, and she had a tin hat. And she went up higher than any lady had ever been. And she got out a newspaper. And it said on it, Votes for Women. And she held it up, and she said to her husband, take it now, before I fall off. And he took it. And there was not anybody there to read it, only a big bird. And there was another lady, and she said that she had been up a higher one, and it was in Peru. And they were not friends. And so the first lady sent some men to Peru, and they had a tape measure and a lot of chains, and it cost her thirteen thousand dollars. And they measured it. And it was not. And she had it printed. And all of that was a long time ago, and the mountain has not said which of them it liked. And there is a bit of newspaper up there, I should think, under the snow, and it still says so.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 170a7d11b8a120877771c2fa104f60c8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c7a601991fb920c91ba141a5bd46cc3f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9cf23e5b78a8bd21267567c58bb34aa7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 30550200
+    RestlessExitVolume: 30547000
+    FrenzyEnterVolume: 30597600
+    FrenzyExitVolume: 30588000

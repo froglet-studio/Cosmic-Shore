@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Do Not Answer Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Do Not Answer Back
+  Description: A village where somebody made a doll for everybody who left, and put them at the bus stop.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5bad7a374339172558016591cd5256d6, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cbde59a237aa4d5d9193e12a549c1497, type: 3}
+  Sky: {fileID: 2100000, guid: a8efd25298be800bc75bdda55328837e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 405c4ab7d4af2da311b709c653a82575, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9ccaf7f6b24d59024b436a91a03a142b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 19600
+    FrenzyExit: 19000
+    RestlessEnterVolume: 72572200
+    RestlessExitVolume: 72569000
+    FrenzyEnterVolume: 72619600
+    FrenzyExitVolume: 72610000

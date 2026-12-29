@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: There Goes the Cow Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 8d15e6b07a54e19f3d1dfc59b3a13657, type: 2}
+  - {fileID: 11400000, guid: de345db5b1756c826ebc735040b9e697, type: 2}
+  - {fileID: 11400000, guid: 307617dff976150ee7b16ebf444f859f, type: 2}
+  - {fileID: 11400000, guid: fbef8d9df2a14120476662cdc39ccd27, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: df14b48c2d152b641d295844a8e3613f, type: 2}
+  - {fileID: 11400000, guid: b97bc06d7f186b18d702a52582955166, type: 2}
+  - {fileID: 11400000, guid: 55fa5110c2b318716ad8e3f0c2c01dad, type: 2}
+  - {fileID: 11400000, guid: 12ecabbecc1379cc7b7599f528719f05, type: 2}
+  - {fileID: 11400000, guid: 134685e62385e7932eb6241a0fac5253, type: 2}

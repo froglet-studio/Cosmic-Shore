@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Bag Has Got the Seat Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Bag Has Got the Seat
+  Description: The core is the bag. It has got a seat by the window. There are three hundred people standing up in this carriage, and they have all got one arm in the air and somebody else's elbow in the ear, and there is one seat, and there is a bag on it. It is his bag, he is next to it. He has shut his eyes. He shut them as soon as he heard feet. Nobody is going to say anything. They are all looking at the bag, and then at him, and then out of the window, where it is dark. One man has coughed. One lady has said to nobody at all that it is very full tonight. That was quite strong. And then at the next stop a small girl gets on, and she looks at it, and she says is that bag tired. It goes very quiet. He opens one eye. He puts it on his knee. Three hundred people breathe out, and all the windows go white, and not one of them will sit down in it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ef05a7f7d975055d74067b9ae85a361b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e156e3691224213c729889e78392ce22, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 74e25ae882c4f4ff7753180b921c33a8, type: 3}
+  Sky: {fileID: 2100000, guid: 9dbd0f9ea45f8da5c13cf52bf2bafcef, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: eb11b01fc07d32578eda1d071a73223b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2d0517433b0ca6cd60dedb9aa418d9e7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10300
+    RestlessExit: 10100
+    FrenzyEnter: 21300
+    FrenzyExit: 20700
+    RestlessEnterVolume: 84297200
+    RestlessExitVolume: 84294000
+    FrenzyEnterVolume: 84351600
+    FrenzyExitVolume: 84342000

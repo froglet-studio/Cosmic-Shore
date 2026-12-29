@@ -12,20 +12,20 @@ from _env import K, member
 N = 2
 prisms, membranes, limbs = [], [], []
 grip = {"dir": "radial", "amp": 2.0, "waves": 0.5, "pow": 1.2}
-palm = K.grown("Palm", None, [[0, 0, 2.4], [0, 0, -6.0], [0, 0, -12.0]], girth=(3.0, 2.0), design="spar", step=1.6,
+palm = K.grown("Palm", None, [[0, 0, 2.4], [0, 0, -6.0], [0, 0, -12.0]], girth=(5.0, 3.4), design="spar", step=1.6,
                sway={"dir": [1, 0, 0], "amp": 0.6, "waves": 0.4})
 prisms.append({"name": "Pad", "spindle": "Palm", "kind": "health", "at": [0, 0, -8.0], "size": [3.2, 3.2, 4.0], "axis": [0, 0, 1]})
 for k, a in enumerate(K.angles(N, phase=0.0)):
     P = lambda r, z, a=a: K.polar(r, a, z)
-    finger = K.grown(f"Finger{k}", "Palm", [P(0.8, -10.0), P(10.0, -16.0), P(19.0, -28.0), P(22.0, -42.0), P(18.0, -56.0), P(10.0, -65.0), P(5.0, -68.0)],
-                     girth=(2.4, 0.5), design="spar", step=1.5, sway=grip)
-    teeth = K.grown(f"Teeth{k}", "Palm", [P(0.8, -9.0), P(6.0, -16.0), P(13.0, -28.0), P(16.0, -42.0), P(13.0, -54.0), P(8.0, -62.0)],
+    finger = K.grown(f"Finger{k}", "Palm", [P(1.0, -10.0), P(11.0, -17.0), P(22.0, -30.0), P(27.0, -45.0), P(26.0, -60.0), P(20.0, -72.0), P(14.0, -78.0)],
+                     girth=(3.2, 0.6), design="spar", step=1.5, sway=grip)
+    teeth = K.grown(f"Teeth{k}", "Palm", [P(0.8, -9.0), P(7.0, -17.0), P(16.0, -30.0), P(21.0, -45.0), P(21.0, -58.0), P(17.0, -69.0)],
                     girth=(0.5, 0.2), design="frond", step=1.6, sway=dict(grip, phase=0.4))
     limbs += [finger, teeth]
     membranes.append({"name": f"Web{k}", "a": f"Finger{k}", "b": f"Teeth{k}", "across": 3})
     for i, t in enumerate((0.22, 0.38, 0.52, 0.66, 0.8)):
         at, axis = K.along(finger, t)
-        prisms.append({"name": f"Plate{k}_{i}", "spindle": f"Finger{k}", "kind": "health", "at": at, "size": [1.2, 3.0, 4.4], "axis": axis})
+        prisms.append({"name": f"Plate{k}_{i}", "spindle": f"Finger{k}", "kind": "health", "at": at, "size": [1.6, 3.6, 5.0], "axis": axis})
     at, axis = K.along(finger, 0.985)
     prisms.append({"name": f"Sting{k}", "spindle": f"Finger{k}", "kind": "danger", "role": "stinger", "at": at, "size": [0.5, 0.5, 6.0], "axis": axis})
 

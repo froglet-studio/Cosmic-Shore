@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Midwinter Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 036369c0ccec8ad10814914e158299a1, type: 2}
+  - {fileID: 11400000, guid: 9678af78b733527fdccbeb6a5e4bb46c, type: 2}
+  - {fileID: 11400000, guid: c66d94f4099633da461bb0cd86fb0003, type: 2}
+  - {fileID: 11400000, guid: a149b5046627fd866822ca78d3fea7ee, type: 2}
+  - {fileID: 11400000, guid: fa6b587a3f12ad6b3ca82d4a85234345, type: 2}
+  - {fileID: 11400000, guid: 7e9243c6406d07a3b0d31e37fcac1a25, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 0cf7b9cc50bece67f8d7c45fef51e07f, type: 2}
+  - {fileID: 11400000, guid: 9aeaa2c84f16218bcfc3ef9520e2d04a, type: 2}
+  - {fileID: 11400000, guid: d3ba9dc469539df5c6e730a0689c16a3, type: 2}
+  - {fileID: 11400000, guid: 81f11d910b0182d0ef33f7f1bf266863, type: 2}
+  - {fileID: 11400000, guid: 030766e042a7a02a9341d29e183e8a60, type: 2}
+  - {fileID: 11400000, guid: 0e7a80ea44974a5e20b2258cb200eba5, type: 2}

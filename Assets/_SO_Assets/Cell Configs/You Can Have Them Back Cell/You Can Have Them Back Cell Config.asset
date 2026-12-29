@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Can Have Them Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Can Have Them Back
+  Description: This is where they keep all the corners that people have cut. There is a mountain. They are off tables and carpets and there is one off a church. There is a man who sorts them. A builder has come in with his cap in his hands. He says have you got one about so big. It has started to lean.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 304bbc0cccad85b693cb091282100be5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ae2c44cb5b1911a71ec575e5868fe312, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 37660bb3b0bbf7afadbe38fbd0d58d69, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 63a665253d1ad2cb1acec0f64afd413b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12200
+    RestlessExit: 12000
+    FrenzyEnter: 27300
+    FrenzyExit: 26700
+    RestlessEnterVolume: 56725200
+    RestlessExitVolume: 56722000
+    FrenzyEnterVolume: 56782600
+    FrenzyExitVolume: 56773000

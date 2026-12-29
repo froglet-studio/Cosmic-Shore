@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-13-the-audit-now-counts-shapeshifter-shapes-5f3c33",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-13T12:48:19+00:00",
+  "area": "the generated-asset audit (check_generated_assets.py)",
+  "summary": "The audit now counts Shapeshifter Shapes.asset (its colonyConfig and freeConfigs) as a spawn list, because the shapeshifter code spawns those configs at runtime; without it the audit would call the five network opt-ins on them dead.",
+  "why": "The canonical shapeshifter configs are spawned by code since Garrett's 2026-12-13 work and must ride the fauna stream.",
+  "branch": "claude/gracious-johnson-apjdmy",
+  "commit": "1e332db81",
+  "paths": [
+    "Tools/Build/check_generated_assets.py"
+  ]
+}

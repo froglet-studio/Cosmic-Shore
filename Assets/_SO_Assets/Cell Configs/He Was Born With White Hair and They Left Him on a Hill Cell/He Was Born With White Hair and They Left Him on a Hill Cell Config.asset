@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Born With White Hair and They Left Him on a Hill Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Born With White Hair and They Left Him on a Hill
+  Description: There was a baby and he was perfect, and he had white hair, like an old man. And his dad was a big soldier, and he was worried what people would think. And so he had him taken up a mountain and left. And there was a bird that lived at the top. And she was as big as thirty birds, and she had a dog's face, and she had seen the world end three times, and she had every colour on her. And she had her own babies up there and they were hungry. And she came down and she picked him up, to give them. And they looked at him. And they did not want to eat him. And so she put him in the nest with the others. And it was made of sandalwood, and it was as big as a castle. And she taught him to talk, and she taught him everything that there is. And he grew up. And his dad had a dream and he was very ashamed, and he came to the bottom of the mountain and he said sorry. And she told him that he had to go. And he did not want to. And she gave him some of her feathers. And she said, if it is ever really bad, burn one. And he did it two times. And she came.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5f88fbadf79f87505b374b2642930136, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 699c0a50054e82f58daa16c1dd31419b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 91e6562d52c195c844d5d536ae080fa5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4d2698b4e5e956bbba90bff4ee37ee5b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 25482200
+    RestlessExitVolume: 25479000
+    FrenzyEnterVolume: 25529600
+    FrenzyExitVolume: 25520000

@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-24-thirteen-voyage-locations-now-name-a-sho-d0ac03",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-24T02:02:10+00:00",
+  "area": "Voyages worlds and the launch panel",
+  "summary": "Thirteen voyage locations now name a showcase cell as their world, the open sea can draw all twelve, and light worlds are laid whole instead of one prism in four; the arena and arcade launch panel has a World line in the preview's corner",
+  "why": "Garrett wants the showcase cells usable in voyages, arena and arcade",
+  "branch": "claude/worlds-in-every-mode",
+  "commit": "25bc62016",
+  "paths": [
+    "Assets/_Scenes/Voyage.unity",
+    "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.WorldPicker.cs",
+    "Docs/Voyages/voyage_slice.json"
+  ]
+}

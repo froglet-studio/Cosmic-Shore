@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is a Horseshoe on the Twig and There Was No Horse Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is a Horseshoe on the Twig and There Was No Horse
+  Description: There had been a leaf there. It had been a very good one, it had seven fingers. And it had gone at about ten past four, on a Wednesday. And there was no fuss, there was a small click. And there was the place. And it was very tidy, it had all been closed up, and somebody had put a horseshoe on the door. And people came by and they said, that is for luck. And there was a horse heard about it. He was in the next field, and he was a big old brown one, and he did not do anything any more. He had pulled a cart with milk on. And he had lost a shoe, it was in the snow, it was the winter of 1963, and he had been thinking about it on and off. And he came over to the fence. He came every day for a week. And it was rather small, it was about as big as his eyelash. And he looked at it for a long time with one eye and then he did it with the other. And he knew that it was not. He was not a fool. And he breathed on it. And it was February, and it was cold, and there was a bud there, over the top, all done up in glue. And it had been thinking of giving up. And something warm came by. Fly in under the bud, through the open end of the shoe, round the core, and out past the horse.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1d1231280970b9f536b89da1733c2054, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4d6aa768424674d70e403e4ba4d69811, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 8200
+    FrenzyExit: 7600
+    RestlessEnterVolume: 21934200
+    RestlessExitVolume: 21931000
+    FrenzyEnterVolume: 21983600
+    FrenzyExitVolume: 21974000

@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Six Houses a Day Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 0258e4f6caeb7d8cb2a66102cde10f89, type: 2}
+  - {fileID: 11400000, guid: f72aa249946bca58d9fea0175f06c650, type: 2}
+  - {fileID: 11400000, guid: a917393ddddc6db16be4f0faa87bfff5, type: 2}
+  - {fileID: 11400000, guid: f6892d324da6aa5a0233a39ba2866115, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 42c38eb30a324d4ce192f3e43e989107, type: 2}
+  - {fileID: 11400000, guid: 0f7726c040ec9676bb776441f84666e1, type: 2}
+  - {fileID: 11400000, guid: 22d9748768114a56eb4f3a0723b73e7f, type: 2}
+  - {fileID: 11400000, guid: ffc2774cbbf6ae192890f4ea1f646c71, type: 2}

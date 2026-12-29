@@ -3,6 +3,31 @@
 Project branch: `claude/caleb-arena`. Start each thread from it and read
 [`GARRETT_HANDOFF_2026-11-25.md`](GARRETT_HANDOFF_2026-11-25.md) first. Newest entry on top.
 
+## 2026-12-29: reorient onto bleeding-edge (merge only, nothing tuned)
+
+Merged bleeding-edge `8c817a6c97` with `claude/caleb-arena` `8b7cd390cb` on `claude/project-thread-n8zj5u`. One conflict,
+`Docs/UNITY_VERIFICATION_CHECKLIST.md`: both sides kept. `Grizzly.prefab` merged cleanly (upstream changed its HUD, we
+changed its trail); the one-block trail (0.5 x 5 x 3, every 9, min 7.6, Gap 0) and the Sky Burst's 1.95 x 1.95 x 10 are intact.
+
+**Brood Rush's old numbers no longer describe the game.** What changed upstream since 2026-12-14:
+- **Frenzy now stops trails** (Garrett, 2026-12-17/19, `FrenzyVesselRules`, no cell or mode opts out): in a Frenzy
+  vessels lay no trail, steals destroy, and weapons hit your own prisms. Brood Rush's cell enters Frenzy at 1,500 volume
+  (`Nucleus Rush Cell Config`) and leaves at 1,275, while single pilots booked 2,000 to 50,000 in Caleb's December
+  runs. Read from code and config, not seen running: the cell should sit in Frenzy for most of a match, with nobody
+  laying trail. Regatta is not exposed the same way: the four course lines read run from about 1.0 to 2.7 million.
+  Broadside's line was not checked. The Frenzy rule is Garrett's; what Brood Rush's line should be is a question for Garrett.
+- **Stoat Mass rebalanced** (Yash, 2026-12-19): stones hold about 1/11 of their old volume, the hole no longer levels
+  Mass. This answers Caleb's huge-stones reports. Yash (2026-12-27) uses Brood Rush as the Stoat's Mass-Space game.
+- **Rhino reworked** (Garrett, #2924): new throttle, Plow and Braker Maker trail. The **Grizzly** AI aims its bomb
+  launch (Regatta judge 250 to 180 s) and has a new HUD. The **Stoat** lays one trail.
+
+Noted, not acted on (cleanup rows):
+- `FrenzyExitVolume` is authored in 9,023 cell config assets but overwritten in play (`WithUniformFrenzyRules`).
+  Measured: `grep -rl 'FrenzyExitVolume:' "Assets/_SO_Assets/Cell Configs" --include=*.asset | wc -l`.
+- PR #2865 (four missing `.meta` files) looks obsolete: `check_meta_files.py --tracked` is clean on this merge.
+
+Where it stopped: next is one Brood Rush match (Unity or judge) to see how long the cell is in Frenzy, before any re-measure.
+
 ## 2026-12-17: Grizzly trail thickness sweep (judge only, nothing written)
 
 Caleb's Unity runs: a human Grizzly takes ~2.6x a fair share once the Stoat is set aside. Its trail volume knob is at

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Will Only Want It if It Does Not Rain Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Will Only Want It if It Does Not Rain
+  Description: A frog sat in the top of a watering can with its arms over the side, and the core's what's left in the bottom. It's a good one, it's galvanised, it's got a proper rose on. It fills up when it rains, and she only wants it when it doesn't. So that's worked out. And it's been in there since May. It's got a leaf, and it's got a view of the peas. And she's come down the path in her gloves, and she's picked it up, and it's heavier. And she's tipped it, and there's been a bit of water, and there's been a bit more. And then there's been a sort of a cough. And there's a leg come out of the spout. And she's put it down again very gently. And she's looked at the sky, and she's said, it'll probably rain.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bcbc0f57ce8eae01e2c3007f132dc3eb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1d4f2f5dfab4740acb266d1d31f4b031, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 18400
+    FrenzyExit: 17800
+    RestlessEnterVolume: 60021200
+    RestlessExitVolume: 60018000
+    FrenzyEnterVolume: 60069600
+    FrenzyExitVolume: 60060000

@@ -32,7 +32,7 @@ WHAT IT CHECKS (per changed asset; modified files report only findings their bas
     override  PrefabInstance modifications: the target exists in the source prefab and the
               propertyPath's first segment is a field of the target's class
     deleted   no asset references the guid of a file deleted since the base
-    swarm     the Swarm cell is in the Cell Selector's CellConfigs, its config points at its spawn
+    swarm     the Swarm cell is in the Cell Selector's catalog, its config points at its spawn
               profile, and every new fauna/flora config-data asset is listed by a spawn profile
               or a Spawn Matrix row (the bench-only configs spawn nowhere else)
 
@@ -609,7 +609,15 @@ SWARM_PROFILE = "Assets/_SO_Assets/Cell Configs/Swarm Cell/Swarm Cell Spawn Prof
 SPAWN_MATRIX_TOY = "Assets/_SO_Assets/Toys/Toy_SpawnMatrix.asset"
 # The wildlife standards (WildlifeStandardSO: ChargeWildlifeSO, MassSpaceWildlifeSO; Garrett 2026-12-09) are the
 # third spawn path: Cell.ChargeWildlifeRoster swaps an arcade game's arena species for the standard's Species list.
+# A vessel's crystal effect releases one exact fauna config when the vessel collects a crystal (Jacks' omni worm).
+SPAWN_FAUNA_EFFECT_SCRIPT = "1652fc4c50694c5c9ed22cc8ad7014cf"   # VesselSpawnFaunaByCrystalEffectSO
 WILDLIFE_STANDARDS = ("Assets/Resources/ChargeWildlife.asset", "Assets/Resources/MassSpaceWildlife.asset")
+# The shapeshifters' library asset (ShapeshifterLibraryAsset) names the configs its own code spawns in play: the colony
+# a swarm merges into or a mother buds (colonyConfig) and the free shapeshifter a colony member becomes (freeConfigs).
+SHAPESHIFTER_SHAPES = "Assets/_SO_Assets/Shapeshifters/Shapeshifter Shapes.asset"
+# The Cell Selector offers the menu Cell's worlds, which are this catalog's keys (author_cell_catalog.py): until
+# 2026-12-28 they were a list of references in Menu_Main, which loaded every world with the menu.
+CELL_SELECTOR_CATALOG = "Assets/_SO_Assets/Cell Catalogs/Menu Cell Catalog.asset"
 CELL_SELECTOR_SCENE = "Assets/_Scenes/Menu_Main.unity"
 
 
@@ -625,18 +633,12 @@ def check_swarm(audit, changed):
     cell, prof = meta_guid(tree, SWARM_CELL), meta_guid(tree, SWARM_PROFILE)
     if not cell or not prof:
         return [("swarm", SWARM_CELL, "Swarm cell config or spawn profile is missing")]
-    # 1. the Cell Selector lists the Swarm cell (scene override on CellConfigs)
-    text = tree.read(CELL_SELECTOR_SCENE)
-    size = re.findall(r"propertyPath: CellConfigs\.Array\.size\s*\n\s*value: (\d+)", text)
-    slots = re.findall(r"propertyPath: '?CellConfigs\.Array\.data\[(\d+)\]'?\s*\n\s*value:[^\n]*\n\s*objectReference: "
-                       r"\{fileID: 11400000, guid: ([0-9a-f]{32})", text)
-    hit = [int(i) for i, g in slots if g == cell]
-    if not hit:
-        out.append(("swarm", CELL_SELECTOR_SCENE, "no CellConfigs.Array.data[i] override references the Swarm cell "
-                    "config (%s) - the Cell Selector cannot reach it" % cell))
-    elif not size or max(hit) >= max(int(s) for s in size):
-        out.append(("swarm", CELL_SELECTOR_SCENE, "the Swarm cell sits in CellConfigs[%d] but CellConfigs.Array.size is %s"
-                    % (max(hit), size or "not overridden")))
+    # 1. the Cell Selector lists the Swarm cell (a key of the menu Cell's catalog)
+    text = tree.read(CELL_SELECTOR_CATALOG) if tree.exists(CELL_SELECTOR_CATALOG) else ""
+    keys = re.search(r"(?m)^  cells:\n    keys:\n((?:    - .*\n)*)", text)
+    if not keys or ("    - %s\n" % cell) not in keys.group(1):
+        out.append(("swarm", CELL_SELECTOR_CATALOG, "no key of the menu Cell's catalog is the Swarm cell config (%s) - "
+                    "the Cell Selector cannot reach it" % cell))
     # 2. the cell config points at its spawn profile
     if prof not in tree.read(SWARM_CELL):
         out.append(("swarm", SWARM_CELL, "does not reference the Swarm Cell Spawn Profile"))
@@ -682,11 +684,29 @@ def check_swarm(audit, changed):
     if tree.exists(SPAWN_MATRIX_TOY):
         listed.update(re.findall(r"^    - \{fileID: 11400000, guid: ([0-9a-f]{32}), type: 2\}$",
                                  tree.read(SPAWN_MATRIX_TOY), re.M))
+        # A creature row names its configs by KEY (the config's guid, loaded on demand: Tools/Build/on_demand.py).
+        listed.update(re.findall(r"^    - ([0-9a-f]{32})$", tree.read(SPAWN_MATRIX_TOY), re.M))
     # ...and a wildlife standard's Species list releases its configs into every arcade game it lists.
     for std in WILDLIFE_STANDARDS:
         if tree.exists(std) and "Species:" in tree.read(std):
             block = re.match(r"(?:\n  [- ] .*)*", tree.read(std).split("Species:", 1)[1])
             listed.update(re.findall(r"guid: ([0-9a-f]{32})", block.group(0)))
+    # ...and the shapeshifters' library asset spawns its colonyConfig and its freeConfigs in play.
+    if tree.exists(SHAPESHIFTER_SHAPES):
+        shapes = tree.read(SHAPESHIFTER_SHAPES)
+        listed.update(re.findall(r"(?m)^  colonyConfig: \{fileID: 11400000, guid: ([0-9a-f]{32}), type: 2\}$", shapes))
+        if "freeConfigs:" in shapes:
+            block = re.match(r"(?:\n  [- ] .*)*", shapes.split("freeConfigs:", 1)[1])
+            listed.update(re.findall(r"guid: ([0-9a-f]{32})", block.group(0)))
+    # ...and a vessel crystal effect (VesselSpawnFaunaByCrystalEffectSO) releases its `fauna` config in play.
+    for dirpath, _, names in os.walk(os.path.join(ROOT, "Assets", "_SO_Assets")):
+        for name in names:
+            rel = os.path.relpath(os.path.join(dirpath, name), ROOT)
+            if not name.endswith(".asset") or not tree.exists(rel):
+                continue
+            text = tree.read(rel)
+            if SPAWN_FAUNA_EFFECT_SCRIPT in text:
+                listed.update(re.findall(r"(?m)^  fauna: \{fileID: 11400000, guid: ([0-9a-f]{32}), type: 2\}$", text))
     for rel in changed:
         if not rel.endswith(".asset") or not tree.exists(rel):
             continue
@@ -893,8 +913,9 @@ def self_test(schema, base):
         if row in block:
             unlisted[rel] = head + "SupportedFaunas:" + block.replace(row, "", 1) + rest[len(block):]
     assert SWARM_PROFILE in unlisted, "self-test fixture drifted: %s does not list %s" % (SWARM_PROFILE, species)
-    if ("  " + member) in tree0.read(SPAWN_MATRIX_TOY):
-        unlisted[SPAWN_MATRIX_TOY] = tree0.read(SPAWN_MATRIX_TOY).replace("  " + member, "")
+    key_row = "    - %s\n" % meta_guid(tree0, species)
+    if ("  " + member) in tree0.read(SPAWN_MATRIX_TOY) or key_row in tree0.read(SPAWN_MATRIX_TOY):
+        unlisted[SPAWN_MATRIX_TOY] = tree0.read(SPAWN_MATRIX_TOY).replace("  " + member, "").replace(key_row, "")
 
     controls = [
         ("field", "renamed serialized key", sub(cfg, "  TickHz:", "  TickHertz:")),
@@ -911,7 +932,7 @@ def self_test(schema, base):
         ("meta", "duplicate guid", {"Assets/_SO_Assets/Swarm Fauna/Dup.asset.meta": tree0.read(cfg + ".meta")}),
         # Dropped from every spawn profile AND the Spawn Matrix: a matrix row is a spawn path too.
         ("swarm", "species config dropped from the spawn profile and the Spawn Matrix", unlisted),
-        ("swarm", "Swarm cell removed from the Cell Selector", sub(CELL_SELECTOR_SCENE, "guid: " + cell_guid, "guid: " + "f" * 32)),
+        ("swarm", "Swarm cell removed from the Cell Selector", sub(CELL_SELECTOR_CATALOG, "    - " + cell_guid, "    - " + "f" * 32)),
     ]
     ok = True
     clean, _ = run_audit(Tree(ROOT), schema, base, added, [], [], lambda r: None)
@@ -938,7 +959,7 @@ def self_test(schema, base):
     def base_scene(rel):
         r = subprocess.run(["git", "show", "%s:%s" % (base, rel)], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
         return r.stdout.decode("utf-8-sig", "replace") if r.returncode == 0 else None
-    ov = sub(CELL_SELECTOR_SCENE, "propertyPath: 'CellConfigs.Array.data[12]'", "propertyPath: 'CellConfig.Array.data[12]'")
+    ov = sub(CELL_SELECTOR_SCENE, "propertyPath: cellCatalog\n", "propertyPath: cellCatalogue\n")
     found, _ = run_audit(Tree(ROOT, ov), schema, base, [], [CELL_SELECTOR_SCENE], [], base_scene)
     hit = [f for f in found if f[0] == "override"]
     print("  [%s] %-60s %s" % ("ok" if hit else "MISSED", "scene override naming no field (modified file)", hit[0][2][:110] if hit else ""))

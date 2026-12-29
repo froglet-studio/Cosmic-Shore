@@ -21,6 +21,10 @@ namespace CosmicShore.Gameplay
         [Min(0f)] public float minSpeed = 3f;
         [Min(0f)] public float maxSpeed = 6f;
         [Min(0f)] public float rotationLerpSpeed = 5f;
+        [Tooltip("Seconds over which the body's swim direction and heading follow its steering (school/flock ticks, " +
+                 "nudges). 0 = off: the body swims each tick's velocity as it comes (today's behaviour). Around 0.2 " +
+                 "takes the shiver out of the learned turn field while the body still answers real turns.")]
+        [Min(0f)] public float steeringSmoothingSeconds = 0f;
 
         [Header("Intentional Feeding (herbivore)")]
         [Tooltip("A herbivore must be facing its meal within this many degrees before the " +

@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Moth Court Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: c2e8598c518d93aacf0a38d6865bd8d3, type: 2}
+  - {fileID: 11400000, guid: e43c4a8cde9410a51b0df2902ec808c2, type: 2}
+  - {fileID: 11400000, guid: 25bac8a7b07ba796bb8e6cd64deee211, type: 2}
+  - {fileID: 11400000, guid: ed046858a56e7293d82c21c5e95fdcf2, type: 2}
+  - {fileID: 11400000, guid: bd80e8e7259dbd2c721a75c13db31049, type: 2}
+  - {fileID: 11400000, guid: 01512d0be6e9aef329f7115ea935bcbc, type: 2}
+  - {fileID: 11400000, guid: 93ce237604d8e4a3451052cc49fb0e68, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 02ce77c35bf73311ca82088b0dccd20c, type: 2}
+  - {fileID: 11400000, guid: b629653eb21cec345dce7e9c0a4ff814, type: 2}
+  - {fileID: 11400000, guid: 3f95e6a514b724b38a172ff3b8c95b51, type: 2}
+  - {fileID: 11400000, guid: e90f47d6fb742ea4dfc490cd0ede8f77, type: 2}
+  - {fileID: 11400000, guid: a3ec550203b4428ddab87a1cb992e324, type: 2}
+  - {fileID: 11400000, guid: acebb72b0c20dad6cfc0a5db6b7f575e, type: 2}
+  - {fileID: 11400000, guid: 399e07e5f6f73d36f6f9860c863743b0, type: 2}

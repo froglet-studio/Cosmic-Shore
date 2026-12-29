@@ -2,7 +2,12 @@
 """The blind naming set: one unlabelled picture of every Small body, and the key that says which is which.
 
     python3 Tools/Build/fauna_kit/ladder/blind.py [out_dir] [--only a,b,c] [--new] [--lists N]   # make the set
+    python3 Tools/Build/fauna_kit/ladder/blind.py [out_dir] --colonies whale,atlas_beetle@2 [--lists N]   # colonies
     python3 Tools/Build/fauna_kit/ladder/blind.py score [out_dir] [--md]                          # score the answers
+
+`--colonies` draws ONLY the named colonies (a colony at its top count, or at the count after `@`), three views, no
+words. Put the one under test among four or more it could not be confused with, and never one colony twice in a set.
+Their word lists are the `colony:<key>` rows of blind_meant.py.
 
 MAKE writes <out_dir>/<random id>.png (four views, no name, no prism count, no span) and the KEY, {id: name}, to a
 SIBLING folder <out_dir>key/key.json (default /tmp/ladder/blindkey/): a judge is told to read only the pictures, and
@@ -33,6 +38,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import ladder as L  # noqa: E402
 import view as V  # noqa: E402
+import colony as CO  # noqa: E402
 import curation as CUR  # noqa: E402  (ladder put the kit on the path)
 
 
@@ -56,7 +62,7 @@ def new_keys():
 
 def verdict_of(M, name, a):
     """One answer under blind_meant's stated rule: (verdict, what the body is meant to be)."""
-    meant = M.MEANT.get(name, "?")
+    meant = M.MEANT.get(name.split("@")[0], "?")      # a colony's name carries its count: colony:whale@10
     label = meant[0] if isinstance(meant, tuple) else ("no real-world referent" if meant is None else "?")
     if a is None:
         return "no answer", label
@@ -147,11 +153,24 @@ def score(argv):
     return 0
 
 
+def draw_colony(name, out):
+    """One colony, unlabelled, at `key@count` crystals (its top count when none is given): (its key name, its prisms)."""
+    from PIL import ImageDraw
+    k, _, c = name.partition("@")
+    c = int(c or CO.load_colony(k).COLONY["crystals"][1])
+    words, ImageDraw.ImageDraw.text = ImageDraw.ImageDraw.text, lambda *a, **kw: None      # the sheet's titles name the animal
+    try:
+        CO.sheet_colony(k, c, out)
+    finally:
+        ImageDraw.ImageDraw.text = words
+    return f"colony:{k}@{c}", sum(len(CO.load_part(s["part"])["prisms"]) for s in CO.stations(k, c))
+
+
 def main(argv):
     if argv and argv[0] == "score":
         return score(argv[1:])
     skip = set()
-    for flag in ("--only", "--lists"):
+    for flag in ("--only", "--lists", "--colonies"):
         if flag in argv:
             skip.add(argv.index(flag) + 1)
     args = [a for i, a in enumerate(argv) if not a.startswith("--") and i not in skip]
@@ -172,7 +191,12 @@ def main(argv):
         os.replace(os.path.join(kd, "key.json"), os.path.join(kd, f"old_{stamp}_key.json"))
     flag = {v: k for k, v in L.FLAGSHIP.items()}
     key, skipped = {}, []
-    for k in L.keys():
+    colonies = [k for k in argv[argv.index("--colonies") + 1].split(",") if k] if "--colonies" in argv else []
+    for k in colonies:
+        i = secrets.token_hex(4)
+        name, prisms = draw_colony(k, os.path.join(out, i + ".png"))
+        key[i] = {"name": name, "prisms": prisms}
+    for k in ([] if colonies else L.keys()):
         if only and k not in only:
             continue
         spec, why = L.load(k)

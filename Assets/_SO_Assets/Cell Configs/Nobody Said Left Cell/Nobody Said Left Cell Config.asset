@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Said Left Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Said Left
+  Description: They were on the mud. There were four hundred of them, all with their heads down, going like sewing machines, and then they're not on the mud. They're a thing. It goes along low over the water, and it's brown, and it leans, and it goes white, the whole of it, like somebody turning over a tablecloth, and then it's brown again and it's round behind you. Nobody's in charge. They've filmed it, and they've slowed it right down, and there isn't one that goes first, or there is, and it's a different one every time, and it doesn't know. Each of them's only watching about seven of the others. They've never bumped. And then they come down, and every one of them puts its head down where it left off, and one of them says, what was that? And the one next to it says, what was what?
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 67aa05e398fc7d149a4b48efe55002c0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5b1bc920e21303541b789951402d943d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: 16c09f19c233d86d2a361f7c23251be4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e1ff9ed70126dfe55d4dce5cfe478387, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ed71b726ce51276830ce3536d9e2dab8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 16800
+    FrenzyExit: 16200
+    RestlessEnterVolume: 39194200
+    RestlessExitVolume: 39191000
+    FrenzyEnterVolume: 39243600
+    FrenzyExitVolume: 39234000

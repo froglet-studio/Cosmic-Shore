@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Is to Slam the Door Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Is to Slam the Door
+  Description: The core is the bubble. It came up at about eleven. It is the biggest that anybody has ever had, and it is getting bigger, you can hear it. They only came in to give it a stir. That was Mr Batch, and the two girls, and the boy with the bicycle, and it was up to their knees. And then somebody said, is it warm in here, and they looked round, and the door was a good bit lower down than it had been. It goes up all morning, and in the afternoon it goes up faster. It is lovely stuff. You can lean on it. They have had to put the ladders in, and then ladders on the ladders, and the boy is on the top one with his cap against the cloth. It smells like Sunday. And Mr Batch has taken off his clogs. He has told them all to whisper. He says that nobody is to sneeze, and nobody is to laugh, and nobody is to slam the door, because if that goes, he says, we are all of us a pancake. They have been standing on one leg since ten past three. And they can hear somebody coming down the yard. She is singing. She always gives it a good shove, with her hip, because it sticks.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bf145a9dd0c35baeaaf411c8ffa4ff82, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a6ea56298497f496bfa91ebe65862661, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 22800
+    FrenzyExit: 22200
+    RestlessEnterVolume: 116925200
+    RestlessExitVolume: 116922000
+    FrenzyEnterVolume: 116979600
+    FrenzyExitVolume: 116970000

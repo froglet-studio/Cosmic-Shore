@@ -126,12 +126,10 @@ namespace CosmicShore.Gameplay
                 if (!_skippedName)
                 {
                     var auth = FindAnyObjectByType<CosmicShore.Core.AuthenticationSceneController>();
-                    var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
-                    if (auth && auth.GetType().GetField("_awaitingPlayerInput", flags)?.GetValue(auth) is true)
+                    if (auth && auth.SkipUsernameStepUnattended())
                     {
                         _skippedName = true;
                         CSDebug.Log("[SwitchbackSoak] skipping the username step (no name claimed)");
-                        auth.GetType().GetMethod("NavigateToMainMenu", flags)?.Invoke(auth, null);
                     }
                 }
                 yield return new WaitForSecondsRealtime(0.25f);

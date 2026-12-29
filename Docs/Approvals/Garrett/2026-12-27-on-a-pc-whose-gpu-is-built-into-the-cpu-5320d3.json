@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-27-on-a-pc-whose-gpu-is-built-into-the-cpu-5320d3",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-27T15:34:41+00:00",
+  "area": "device tiers, quality presets and the cell skies on a PC",
+  "summary": "On a PC whose GPU is built into the CPU, presets Very Low to High now draw the cell's own sky once into a cubemap instead of on every frame, and the render scale follows the screen (79% at 1080p). The sky's drift and twinkle stand still there. Graphics cards, phones and the web are unchanged.",
+  "why": "Yash asked for 60 fps in Skim Race on Bidipta's Ryzen 5 7530U with the same mechanics and feel. The captures put the time in the GPU: full 1080p, mostly sky. PLATFORM_UNIFICATION section 3.10 left it to you whether built-in GPUs should lose the sky's motion: this change takes it out there, on his ask for frame rate, and one tick per preset row brings it back. Docs/Reports/SKIM_RACE_LOW_END_2026-12-27.md",
+  "branch": "Ys-work",
+  "commit": "5eceff694",
+  "paths": [
+    "Assets/Resources/QualityPresetCuts.asset",
+    "Assets/_Scripts/Controller/Settings/DisplayGraphicsSettings.cs",
+    "Assets/_Scripts/System/Platform/GraphicsCuts.cs",
+    "Assets/_Scripts/System/Platform/SkyCubeBake.cs"
+  ]
+}

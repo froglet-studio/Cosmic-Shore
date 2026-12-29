@@ -29,8 +29,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import colony as CO  # noqa: E402
 
 K = CO.KAIJU
-HEAD = 1.5                          # the head's scale over K
-GILL = [1.56, 1.52, 1.42, 1.28, 1.12, 0.94, 0.76]   # the trunk bands' scales over K, by place: the disc's diamond, widest
+HEAD = 2.0                          # the head's scale over K
+GILL = [2.1, 2.05, 1.9, 1.7, 1.45, 1.15, 0.85]   # the trunk bands' scales over K, by place: the disc's diamond, widest
                                     # behind the head, narrowing to the tail (parts/leviathan_gill.py: 54 u half-width at 1)
 GILLS = len(GILL)
 FLANK = 0.9                         # where a spar's root sits: this share of the trunk's half-width (inside its flank)
@@ -39,12 +39,12 @@ L_P, R_P = PANEL["rear"], 22.0      # a panel's length along its spar and half-w
 TAPER = 0.72                        # each panel is TAPER times the one inside it (parts/leviathan_panel.py ends that narrow)
 SPARS = 4                           # spars across the chord, leading (0) to trailing (3)
 REACH = 10                          # members on each spar: 9 panels, then a tip
-SWEEP = math.radians(46.0)          # how far the wing's mid-chord line has turned back by the tip (chosen: the crescent)
+SWEEP = math.radians(54.0)          # how far the wing's mid-chord line has turned back by the tip (chosen: the crescent)
 SWEEP_POW = 2.0                     # the turn grows outward (convex leading edge, concave trailing edge)
-ARCH = 0.11                         # the tips stand this share of the semispan above the root at rest (chosen: a shallow smile)
+ARCH = 0.22                         # the tips stand this share of the semispan above the root at rest (chosen: a shallow smile)
 PELVIC = 1.7                        # the tail root's scale over K
 TAIL = 100 - 1 - GILLS - 2 * SPARS * REACH - 1
-TAIL_ROOT, TAIL_TAPER = 1.45, 0.95
+TAIL_ROOT, TAIL_TAPER = 1.8, 0.93
 STAGGER = 1.0                       # a spar behind withers as if it reached this many panels further out (the crescent narrows)
 
 

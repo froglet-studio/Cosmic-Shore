@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was a Very Tall Maid and He Kept Treading on It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was a Very Tall Maid and He Kept Treading on It
+  Description: It is a prince and he has got a frock on with little flowers. And there were soldiers looking for him everywhere, and there was thirty thousand pounds if you found him. And Flora said that he could be her maid. And he was called Betty Burke. And he was from Ireland and she was good at spinning. And he was ever so tall. And he had a bonnet on, with a big hood, so you could not see his chin. And he wanted to have a pistol under it, and she said no, what if they look, and he said if they look there they will find out anyway. And they went over the sea in a little boat. And there was a stream, and he pulled his skirt right up, and they said do not do that. And the next stream he let it all go in the water.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: fc7efb050b88b921aa7cc4ac88055abc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: eb0fa962bdb1568fc13754f0309e6184, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a8477188053a80c22e90d466a02770a7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 33834200
+    RestlessExitVolume: 33831000
+    FrenzyEnterVolume: 33880600
+    FrenzyExitVolume: 33871000

@@ -42,6 +42,53 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
+        /// The roll that keeps a one-thumb hull's UP as square as it can be to a line - the rail it grinds (1D), or the
+        /// strut or bond the network guides it along (3D) - turning only about the hull's own forward, so the pilot's
+        /// aim never moves (Garrett 2026-12-14: "the up vector is as orthogonal as it can get, by rotating around the
+        /// urchin's forward vector, to the attached prism's forward vector"). A sphere has no roll input; this is
+        /// what rolls it on a prismscape.
+        ///
+        /// Rolling by phi about the forward carries up to <c>up cos phi + (forward x up) sin phi</c>, so its lean
+        /// along the line is <c>d cos phi + g sin phi</c> with d = up.line and g = (forward x up).line, square at
+        /// <c>atan2(-d, g)</c> and that minus a half turn. The nearer of the two is taken. Where both are a quarter
+        /// turn away (the nose pitched straight off the line, both ways round equally near) the roll keeps the way
+        /// it last went (<paramref name="side"/>), so holding the pitch walks the hull on round the line instead of
+        /// flickering between the two.
+        ///
+        /// Returns this frame's roll in radians: an exponential approach at <paramref name="ratePerSecond"/>, scaled
+        /// by how far the nose is off the line (full at <paramref name="fullAtDegrees"/>). Looking along the line,
+        /// every roll is already square, so nothing turns.
+        /// </summary>
+        public static float RollToClearRadians(Vector3 forward, Vector3 up, Vector3 line, float ratePerSecond,
+                                               float fullAtDegrees, float dt, ref int side)
+        {
+            float lineLen = line.magnitude;
+            if (lineLen < 1e-6f || ratePerSecond <= 0f || dt <= 0f) return 0f;
+            Vector3 z = line / lineLen;
+            float off = Vector3.ProjectOnPlane(z, forward).magnitude;   // sin of the nose's angle off the line
+            float d = Vector3.Dot(up, z);
+            if (off < 1e-4f || Mathf.Abs(d) < 1e-5f) return 0f;
+
+            float g = Vector3.Dot(Vector3.Cross(forward, up), z);
+            float a = Mathf.Atan2(-d, g);
+            float b = a > 0f ? a - Mathf.PI : a + Mathf.PI;
+            float phi;
+            if (Mathf.Abs(Mathf.Abs(a) - Mathf.Abs(b)) < AmbiguousRollRadians)
+                phi = (a > 0f ? 1 : -1) == (side >= 0 ? 1 : -1) ? a : b;
+            else
+                phi = Mathf.Abs(a) < Mathf.Abs(b) ? a : b;
+            if (Mathf.Abs(phi) > 1e-3f) side = phi > 0f ? 1 : -1;
+
+            float fullAt = Mathf.Sin(Mathf.Clamp(fullAtDegrees, 1f, 90f) * Mathf.Deg2Rad);
+            float weight = Mathf.Clamp01(off / fullAt);
+            return phi * (1f - Mathf.Exp(-ratePerSecond * weight * dt));
+        }
+
+        /// <summary>Both square rolls within this of each other (20 degrees): a quarter turn either way, the
+        /// last way taken wins.</summary>
+        const float AmbiguousRollRadians = 20f * Mathf.Deg2Rad;
+
+        /// <summary>
         /// The support (distance from centre to surface) of a box ROUNDED toward a pipe, along a unit direction whose
         /// components on the box's three axes are <paramref name="dirOnAxes"/>. <paramref name="cornerRound"/> 0 is the
         /// exact box (the shipped ride: a 3 x 3 rail holds you 1.5 u out on a face, 2.12 over an edge); 1 rounds the

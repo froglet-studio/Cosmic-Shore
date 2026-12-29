@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is a Long Way to Go for the Spoon Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is a Long Way to Go for the Spoon
+  Description: They went up there because of the wet. That was somebody's great great grandfather, and it was only going to be for the winter. And then he put a door on. You are born up there, and you go to school, two bridges along, and the baker is over by the bell, and you can smell him from anywhere. The bridges move a bit. You get so as you do not notice. If somebody is cross you can feel them coming. Nobody has got a ball. Nobody has ever had a ball for very long. They have a rule about it, and the rule is, if you drop it, it was not yours. It is quite a kind rule, when you think about it. There is a very old lady in the round house who says that she went down once, for a bet. She says that it was hard, and it did not move, and she could not sleep. Fly in along a bridge with the lamps going by, hop over the baker, once round the light, down through the ropes, and have a look for the spoon. They would never ask.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c994e9e747b37653e4610ab1545a9e48, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2432e20661ded8aabecd4f913fa4e7a1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e111a0c05da9a0d927a569552faffb21, type: 3}
+  Sky: {fileID: 2100000, guid: 453f5a194975ed99a0ca2bb51d2d7bcc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e643cb7957387da067596487657999d1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f348635253fad52ca11e92efe69a46be, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 13700
+    FrenzyExit: 13100
+    RestlessEnterVolume: 38775200
+    RestlessExitVolume: 38772000
+    FrenzyEnterVolume: 38821600
+    FrenzyExitVolume: 38812000

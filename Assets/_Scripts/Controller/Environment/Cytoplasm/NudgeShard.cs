@@ -40,7 +40,8 @@ namespace CosmicShore.Gameplay
                     shipStatus.ResourceSystem.ChangeResourceAmount(energyResourceIndex, energyAmount);
                     foreach (var prism in Prisms)
                     {
-                        prism.Steal(shipStatus.Player.Name, shipStatus.Player.Domain);
+                        FrenzyVesselRules.StealOrDestroy(prism, shipStatus.Player.Name, shipStatus.Player.Domain,
+                                                         shipStatus.Course * shipStatus.Speed);
                     }
                 }
             }

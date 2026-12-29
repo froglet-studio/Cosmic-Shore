@@ -29,9 +29,12 @@ namespace CosmicShore.Gameplay
             ExecuteJoust_ServerRpc(impactorNetImpactor);
         }
 
-        [ServerRpc]
-        void ExecuteJoust_ServerRpc(NetworkBehaviourReference impactorRef) =>
+        [ServerRpc(RequireOwnership = false)] // the owner's check is ours, silent (B59): OwnerOnlyRpc
+        void ExecuteJoust_ServerRpc(NetworkBehaviourReference impactorRef, ServerRpcParams rpc = default)
+        {
+            if (!OwnerOnlyRpc.Accept(this, rpc)) return;
             ExecuteJoust_ClientRpc(impactorRef);
+        }
 
         // The confirmed joust reads BOTH pilots (the local-player audio, the toast's names and
         // domains), so it keeps the crystal broadcasts' rule below for both hulls: a client still
@@ -59,9 +62,12 @@ namespace CosmicShore.Gameplay
             ExecuteCrystalImpact_ServerRpc(data);
         }
         
-        [ServerRpc]
-        void ExecuteCrystalImpact_ServerRpc(CrystalImpactData data) =>
+        [ServerRpc(RequireOwnership = false)] // B59: OwnerOnlyRpc
+        void ExecuteCrystalImpact_ServerRpc(CrystalImpactData data, ServerRpcParams rpc = default)
+        {
+            if (!OwnerOnlyRpc.Accept(this, rpc)) return;
             ExecuteCrystalImpact_ClientRpc(data);
+        }
 
         // A joining client can hold this hull before its pilot is paired with it
         // (ClientPlayerVesselInitializer's pending pairs). The local trigger path already keeps a
@@ -80,9 +86,12 @@ namespace CosmicShore.Gameplay
             ExecuteElementalCrystalImpact_ServerRpc(data);
         }
 
-        [ServerRpc]
-        void ExecuteElementalCrystalImpact_ServerRpc(CrystalImpactData data) =>
+        [ServerRpc(RequireOwnership = false)] // B59: OwnerOnlyRpc
+        void ExecuteElementalCrystalImpact_ServerRpc(CrystalImpactData data, ServerRpcParams rpc = default)
+        {
+            if (!OwnerOnlyRpc.Accept(this, rpc)) return;
             ExecuteElementalCrystalImpact_ClientRpc(data);
+        }
 
         [ClientRpc]
         void ExecuteElementalCrystalImpact_ClientRpc(CrystalImpactData data)
@@ -227,9 +236,12 @@ namespace CosmicShore.Gameplay
 
         // Owner-only (the default): only the owner settled anything, so only the owner may
         // announce crystals. The levels themselves travel on NetElementLevels, not here.
-        [ServerRpc]
-        void PublishEject_ServerRpc(uint packedPetals, Vector3 impactVelocity) =>
+        [ServerRpc(RequireOwnership = false)] // B59: OwnerOnlyRpc
+        void PublishEject_ServerRpc(uint packedPetals, Vector3 impactVelocity, ServerRpcParams rpc = default)
+        {
+            if (!OwnerOnlyRpc.Accept(this, rpc)) return;
             PublishEject_ClientRpc(packedPetals, impactVelocity);
+        }
 
         [ClientRpc]
         void PublishEject_ClientRpc(uint packedPetals, Vector3 impactVelocity)
@@ -290,9 +302,12 @@ namespace CosmicShore.Gameplay
             PetalsTaken_ServerRpc(WireName(attackerName), petals);
         }
 
-        [ServerRpc]
-        void PetalsTaken_ServerRpc(FixedString128Bytes attackerName, int petals) =>
+        [ServerRpc(RequireOwnership = false)] // B59: OwnerOnlyRpc
+        void PetalsTaken_ServerRpc(FixedString128Bytes attackerName, int petals, ServerRpcParams rpc = default)
+        {
+            if (!OwnerOnlyRpc.Accept(this, rpc)) return;
             PetalLedger.Record(attackerName.ToString(), VesselStatusHere?.PlayerName, petals);
+        }
 
         /// <summary>A player name on the wire, the width <c>Player.NetName</c> carries; an over-long
         /// name is cut rather than throwing inside a hit.</summary>

@@ -17,7 +17,7 @@ namespace CosmicShore.Player
     static class ShaderCheck
     {
         public static int Run(Func<CosmicShore.Engine.ShaderGraphProgram, bool, string> link, Func<UiCustomShaders.Def, bool, string> linkUi,
-            (string Name, Func<bool, string> Link)[] passes = null)
+            (string Name, Func<bool, string> Link)[] passes = null, Func<string, bool, string> linkScreen = null)
         {
             var root = AssetDatabase.FindProjectRoot();
             if (root == null) { Console.WriteLine("[shader-check] no project root (set COSMIC_SHORE_PROJECT)"); return 1; }
@@ -70,7 +70,31 @@ namespace CosmicShore.Player
                     if ((error = linkPass(asEs)) != null) { Console.WriteLine($"[shader-check] FAIL {name} ({(asEs ? "GLSL ES 3.00" : "GLSL 3.30")}): {error}"); break; }
                 if (error == null) passOk++; else failed++;
             }
-            Console.WriteLine($"[shader-check] {ok} of {ok + failed} graphs and hand shaders linked ({approximate} with approximations), {uiOk} of {UiCustomShaders.ByName.Count} UI shaders, {passOk} of {passes?.Length ?? 0} renderer passes{(es ? ", desktop and ES" : ", desktop only (no GL_ARB_ES3_compatibility)")}; {failed} failed");
+            // The game's full-screen pass shaders (lenses a ScriptableRenderPass draws), translated per pass from their HLSL.
+            int screenOk = 0, screenAll = 0, screenMesh = 0;
+            if (linkScreen != null)
+                foreach (var path in db.AllAssetPaths.Where(p => p.EndsWith(".shader", StringComparison.OrdinalIgnoreCase)
+                                                             && p.StartsWith(db.AssetsRoot, StringComparison.OrdinalIgnoreCase))
+                                                    .OrderBy(p => p, StringComparer.OrdinalIgnoreCase))
+                {
+                    string text;
+                    try { text = File.ReadAllText(path); } catch (IOException) { continue; }
+                    if (!text.Contains("GetFullScreenTriangleVertexPosition", StringComparison.Ordinal)) continue;
+                    int passCount = System.Text.RegularExpressions.Regex.Matches(text, @"\bPass\s*\{").Count;
+                    for (int pi = 0; pi < passCount; pi++)
+                    {
+                        var sp = ScreenPassShaders.For(path, pi);
+                        if (sp.MeshPass) { screenMesh++; continue; }
+                        screenAll++;
+                        string error = sp.Error;
+                        if (error == null)
+                            foreach (bool asEs in es ? new[] { false, true } : new[] { false })
+                                if ((error = linkScreen(sp.Fragment, asEs)) != null) { error = $"({(asEs ? "GLSL ES 3.00" : "GLSL 3.30")}) {error}"; break; }
+                        if (error == null) screenOk++;
+                        else { failed++; Console.WriteLine($"[shader-check] FAIL {db.ProjectRelative(path)} pass {pi}: {error}"); }
+                    }
+                }
+            Console.WriteLine($"[shader-check] {ok} of {ok + failed} graphs and hand shaders linked ({approximate} with approximations), {uiOk} of {UiCustomShaders.ByName.Count} UI shaders, {passOk} of {passes?.Length ?? 0} renderer passes, {screenOk} of {screenAll} full-screen pass shaders ({screenMesh} mesh passes not translated){(es ? ", desktop and ES" : ", desktop only (no GL_ARB_ES3_compatibility)")}; {failed} failed");
             return failed;
         }
     }

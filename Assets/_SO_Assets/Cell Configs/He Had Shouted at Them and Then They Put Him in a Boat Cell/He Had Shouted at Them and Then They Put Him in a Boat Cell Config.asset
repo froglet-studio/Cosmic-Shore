@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Shouted at Them and Then They Put Him in a Boat Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Shouted at Them and Then They Put Him in a Boat
+  Description: They had come for some trees. It was a thousand of them, and they were in pots, and they had the best cabin, and they had more to drink than anybody else did. And it was very nice on that island. And they had been there for six months, and they did not want to go home. And the captain was one of those who shouts. And he had counted his coconuts. And he said that somebody had been at them. And one morning it was still dark, and they came in and they got him, and he was in his nightshirt. And they put him in a little boat. And eighteen more of them got in as well, and it was for about ten. And the edge of it was that far out of the water. And they had some bread, and they had some pork, and somebody threw a cutlass in. And the rest of them waved, and they threw all of the trees over the side. And he had not got a map. And he had a pair of scales, and he had made them out of two coconut shells, and he used a bullet for the weight, and that is how much bread you had. And they caught a bird, and it was one bird. And it was three thousand six hundred miles. And it was forty one days. And he got them there. And he was still shouting.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8217b68baaa323948808cc8ed58b665e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 47551c9463cf5465018740cb01f08b7c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e8f2706cc7440103fa280515248de50d, type: 3}
+  Sky: {fileID: 2100000, guid: 8a769cd3050a797192b6f1d1154d38d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e919d0d60233c0c1687861782e8bc252, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 20eb50709bf4f821936ccc1352a9d03d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 45278200
+    RestlessExitVolume: 45275000
+    FrenzyEnterVolume: 45324600
+    FrenzyExitVolume: 45315000

@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: It Was Made to Look Like Wood Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: bcf1b2e88517d9482e0d97e2af0dcb8a, type: 2}
+  - {fileID: 11400000, guid: 95d5145cf097c05ccad2bd325fafbaeb, type: 2}
+  - {fileID: 11400000, guid: 3a7599c1428a2bef5cf982d7c4c5aac6, type: 2}
+  - {fileID: 11400000, guid: 59f2dd6298b39b32bd27296760d3362d, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 5f4721ef33d2ee135a43661391495c07, type: 2}
+  - {fileID: 11400000, guid: b73f085162bbb0bfb2a3aaed0982030c, type: 2}
+  - {fileID: 11400000, guid: f4952e818a79c74fe09569ee9055ebce, type: 2}
+  - {fileID: 11400000, guid: cab27979c16a528dfe00020da31f8c32, type: 2}
+  - {fileID: 11400000, guid: 5442dc9f2154f2a2daac8d2d72efd84a, type: 2}
+  - {fileID: 11400000, guid: e9cd5e24a37dca338302c40167224d61, type: 2}

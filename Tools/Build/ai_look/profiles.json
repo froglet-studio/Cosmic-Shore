@@ -1,0 +1,149 @@
+{
+  "_comment": "House rules the audit scores against. 'default' is any UI; 'froglet' adds Docs/UI_STYLE_GUIDE.md; a project profile extends one of them. 'off' lists signal ids a project has decided to keep (say why in 'kept'). A free_* number is how many of a thing a page may have before it costs points.",
+  "default": {
+    "own_fonts": [],
+    "allowed_fonts": [],
+    "max_font_families": 3,
+    "max_font_sizes": 14,
+    "corners": "any",
+    "spacing_scale": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      32,
+      40,
+      48,
+      64,
+      80,
+      96
+    ],
+    "free_glass": 1,
+    "free_glows": 2,
+    "free_pills": 0,
+    "free_eyebrows": 4,
+    "free_centred": 8,
+    "free_card_grids": 2,
+    "free_loops": 3,
+    "free_hover_lifts": 2,
+    "free_stock_keyframes": 1,
+    "free_arrows": 3,
+    "allowed_glyphs": "",
+    "allowed_words": [],
+    "exclude": [],
+    "words_exclude": [],
+    "off": [],
+    "kept": {},
+    "fix": {
+      "gradient": "Use one flat colour from the colour set, or a ramp inside one colour family. Keep a gradient only where it shows something real (light on a hull, depth of water).",
+      "gradient_text": "Set the heading in one solid colour. If one word needs weight, give it the accent colour, flat.",
+      "tokens": "Name each colour once as a custom property and use the name everywhere. Delete near-duplicates.",
+      "white_alpha": "Give panels and lines their own named colours (a surface and a line colour), not white at low opacity.",
+      "fonts": "Pick a display face and a text face that belong to the project and set everything in them.",
+      "font_sprawl": "Keep one face to read and one to press, plus a mono face only for data.",
+      "type_scale": "Choose eight or so sizes and use only those.",
+      "eyebrow": "Keep the small capital label for the few places that need a category; drop it elsewhere.",
+      "glass": "Make panels opaque, in a surface colour, with a 1px line. Keep blur for one overlay at most.",
+      "glow": "Remove the halo. Show state with a colour change or a 2px line.",
+      "pill": "Use the project's own button and chip shape.",
+      "corners": "Choose one corner treatment for the whole UI and apply it on purpose.",
+      "blob": "Replace blurred colour orbs with a picture from the game, or a flat ground.",
+      "centred": "Set text on a left edge against a picture or a column. Centre only short titles.",
+      "cards": "Break the row: vary the size by importance, lead with a real screenshot, or make it a list.",
+      "spacing": "Use only the spacing scale.",
+      "hero": "Open on the game itself: a real frame or clip, the name, one line in the team's own words, one action.",
+      "emoji": "Draw an icon in the project's own icon set, or use a word.",
+      "icons": "Draw the handful of icons the UI needs in the project's own style.",
+      "placeholder": "Replace with the project's own art, or remove the block.",
+      "arrows": "Let the link's own words carry it; draw a chevron in the icon set if one is needed.",
+      "words": "Say the plain fact a player can check: what you do, how many, on what. Cut the adjective.",
+      "dashes": "Split the sentence in two, or use a comma or a colon.",
+      "not_just": "State what the thing is. Drop the half that says what it is not.",
+      "three_beat": "Write one sentence that says something only this game can say.",
+      "loops": "Stop anything that moves while someone reads. Keep a loop only for loading or for teaching the next control.",
+      "hover": "On hover change the colour or the line, not the position.",
+      "transition": "Name the property and use a motion token (120, 200 or 320 ms).",
+      "reduced_motion": "Add an @media (prefers-reduced-motion: reduce) rule that stops the animations."
+    }
+  },
+  "froglet": {
+    "extends": "default",
+    "own_fonts": [
+      "Aldrich",
+      "Chakra Petch"
+    ],
+    "allowed_fonts": [
+      "JetBrains Mono"
+    ],
+    "corners": "cut",
+    "spacing_scale": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48,
+      64,
+      96
+    ],
+    "fix": {
+      "gradient": "Style guide 14: no gradient washes. Use a flat token from Docs/UI/froglet.css, or a real picture from the game.",
+      "gradient_text": "Set the heading in --fs-text; give one word a family colour (flat) only where it means that family.",
+      "tokens": "Style guide: use the tokens, never type a colour. Copy Docs/UI/froglet.css and use its --fs-* names.",
+      "white_alpha": "Use --fs-surface for panels and --fs-line for lines (style guide 2 and 6).",
+      "fonts": "Style guide 3: Aldrich to read, Chakra Petch SemiBold to press. Replace the stock face with these.",
+      "font_sprawl": "Style guide 3: Aldrich and Chakra Petch only, plus a mono face for data.",
+      "type_scale": "Style guide 3: Display 48, H1 36, H2 28, H3 22, Body 18, Body small 15, Button 18 / 14.",
+      "glass": "Style guide 6: panels are opaque --fs-surface with a 1px --fs-line. No blur.",
+      "glow": "Style guide 14: no glows. Selection is --fs-selection as a 2px line.",
+      "pill": "Style guide 4: nothing is rounded. Use the corner sliver (two opposite corners cut, 10 on buttons and chips).",
+      "corners": "Style guide 4: nothing is rounded. Cut two opposite corners: 14 on large surfaces, 10 on buttons and chips.",
+      "spacing": "Style guide 4: spacing only from 4 8 12 16 24 32 48 64 96.",
+      "emoji": "Use a glyph from the game's own icon set (the element symbols, the ability icons), or a word.",
+      "loops": "Style guide 7: nothing moves for its own sake while someone reads or plays. Allowed: the sea lines (45 s or slower), a spinner, the hint that teaches the next control.",
+      "transition": "Style guide 7: name the property and use micro 120 ms, std 200 ms or panel 320 ms.",
+      "hover": "Style guide 5: a hover is a tint at 120 ms, not a lift."
+    }
+  },
+  "website": {
+    "extends": "froglet",
+    "exclude": [
+      "tumult/play/",
+      "screensaver/preview.html",
+      "fleet-codex/",
+      "js/vendor/",
+      "admin/",
+      "studio"
+    ],
+    "words_exclude": [
+      "_data/",
+      "privacy.html",
+      "delete-my-data.html",
+      "tools/"
+    ]
+  },
+  "windrift": {
+    "extends": "froglet",
+    "allowed_fonts": [
+      "JetBrains Mono",
+      "Consolas",
+      "Menlo",
+      "Segoe UI",
+      "Georgia"
+    ],
+    "exclude": [
+      "playtest."
+    ],
+    "words_exclude": [],
+    "allowed_words": [
+      "^empower"
+    ],
+    "_note": "Windrift keeps a serif (Georgia) for flavour text and a system face for dense rules text; 'Empowered' is a game keyword."
+  },
+  "cosmic-shore": {
+    "extends": "froglet"
+  }
+}

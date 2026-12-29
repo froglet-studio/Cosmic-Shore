@@ -187,5 +187,23 @@ the engine.
      asset history before touching the test: `UnreliableDeltasPrefabTests.NoVessel_OptsIn` failed because 17 vessel
      prefabs opted in on 2026-11-01 and 6 did not. That is a question for the multiplayer owner, not a test to flip.
 
+18. **Traps from the Unity look-parity session (2026-12-21, `claude/project-thread-bsxmt3`).**
+   - **Match the quality preset before judging a look** (`Port/CLAUDE.md` § Things that bite): a fresh profile under
+     xvfb lands on Low, and Low looks like a broken renderer. Then `--check-shaders` (82 of 82 linked after the fix):
+     a GLSL port that takes fewer arguments than its HLSL draws nothing, with no error in a normal run.
+     `ShaderGraphCompilerTests.EveryCustomFunctionCall_PassesAsManyArgumentsAsItsGlslPortTakes` pins the count.
+   - **TextMesh Pro measures an auto-sized text's preferred width at `fontSizeMax`, and every setter marks the layout
+     dirty.** A port that measured at the shrunk size and never re-laid out drew titles and chips in layout groups
+     small (the arcade's "Explore games", GAMES: ALL, the Toy Box's activity line). Copy TMP's rule, not a guess.
+   - **A script's `Shader` field needs its own importer** (`Assets.Importers[typeof(Shader)]`). Without one it loads
+     null with no error and the feature quietly falls back: the Ark's converter room vanished behind the combine.
+   - **An always-present script Gamepad turns every `Gamepad.current` check into pad hints** (LT, A, "Right stick to
+     turn") where Unity on a PC shows keys. `InputScript` adds the pad only when a step drives it.
+   - **Unity frames come from the owner's PC through computer use** on the Unity editor only (Game view maximized,
+     Play mode), never their files. Their Unity checkout can be far behind `bleeding-edge`: a different card order,
+     arcade list or Skim card is content, not the engine. Compare commits before calling a difference a port bug.
+   - **`play MODE` without an intensity takes the card's own.** From I2 a hull starts at level 5 in the game's
+     element, which lights that slot on the HUD; pass the intensity the Unity run used (`play SkimRace 1`).
+
 Report what you saw (attach the screenshot path) and what you verified; say plainly if a check
 did not run.

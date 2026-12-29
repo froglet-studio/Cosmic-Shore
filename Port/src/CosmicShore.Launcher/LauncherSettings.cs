@@ -113,6 +113,14 @@ namespace CosmicShore.Launcher
         /// <summary>The agent's mode for new messages: 0 PLAN or 1 EDIT. AUTO is per chat and never saved (ClaudeChat.AutoAllowed).</summary>
         public int ChatMode { get; set; }
 
+        // The new window (FOCUS): its layout (0 Theater, 1 Duet, 2 Reel), its mark, and the level the engines open.
+        public int AmoebiusLayout { get; set; } = 1;
+        public int AmoebiusMark { get; set; }
+        public string AmoebiusLevel { get; set; } = "";
+        public int AmoebiusIntensity { get; set; } = 1;
+        /// <summary>A picture of the game goes with each request (the dock's Frame toggle).</summary>
+        public bool AmoebiusSendFrame { get; set; } = true;
+
         // TIME page: the benchmark's scenes and run shape.
         public List<string> BenchScenes { get; set; } = new();
         public int BenchFrames { get; set; } = 1800;

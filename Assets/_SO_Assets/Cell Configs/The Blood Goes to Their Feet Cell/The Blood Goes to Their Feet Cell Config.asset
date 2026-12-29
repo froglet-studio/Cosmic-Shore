@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Blood Goes to Their Feet Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Blood Goes to Their Feet
+  Description: The core is the head girl. She has got a book on her head, and she has had it on there since lunch. It is a very good school. Their mothers send them. It is where a bat goes to learn how to come down off the ceiling and be nice, and Miss Quennell has had it for thirty years. There are a hundred and sixty of them, and they have got a chair each. You sit up. You put your feet on the floor. It does feel funny, all of the blood goes down to them, and some of the little ones have gone quite pale at the top. They have done handing round the sandwiches. They have done laughing, but not so high that only a dog can hear it. The tea is a worry. They will pour it up. And every afternoon at ten past four Miss Quennell turns round, and she writes something on the board, and she takes her time about it. And there is a sort of a rustle. And when she turns back again there is nobody on the chairs. They are all up there, in rows, with their eyes shut, and they are ever so happy. She has never said anything. She has been wondering, though. She stayed behind on Friday, when they had all gone out, and she took her shoes off, and she had a go. And it is lovely. You can see the tops of all the cupboards.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0fef3d1e4042ae2424ff958027f08c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b325688c3a0939e0bfabb09ceeb4a25, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3f087faba89063cb22c07f2b4f0ec97e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ffc5b45ea006c1650b91d81db013c02f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13300
+    RestlessExit: 13100
+    FrenzyEnter: 27100
+    FrenzyExit: 26500
+    RestlessEnterVolume: 215680200
+    RestlessExitVolume: 215677000
+    FrenzyEnterVolume: 215741600
+    FrenzyExitVolume: 215732000

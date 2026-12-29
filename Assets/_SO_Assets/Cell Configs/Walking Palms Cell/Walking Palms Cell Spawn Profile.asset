@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Walking Palms Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 194075f72a3ab64b46212cc8017c1f8f, type: 2}
+  - {fileID: 11400000, guid: 32977d587add3fe82b5c58e21769ec64, type: 2}
+  - {fileID: 11400000, guid: b4385543eb21b69814c7bb4ca73ec33c, type: 2}
+  - {fileID: 11400000, guid: 219ea56467586262293d25b1702e0ed6, type: 2}
+  - {fileID: 11400000, guid: 4562d81fa994cba268652bb660f205ea, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 228cfc03083f1001c14d38827dbd1c1b, type: 2}
+  - {fileID: 11400000, guid: 2619f489ef3258de19fc34543ae145de, type: 2}
+  - {fileID: 11400000, guid: 3e9dae4f6cdeda863e369bf6af023b11, type: 2}
+  - {fileID: 11400000, guid: d18b6bcbec5f7068b77d411c650fc3d8, type: 2}
+  - {fileID: 11400000, guid: 53e9327b0461f4149bc721082ebeefe2, type: 2}
+  - {fileID: 11400000, guid: ae10d3dfbcae9564d8a3aecac132d050, type: 2}
+  - {fileID: 11400000, guid: 5cf5fccfc01982aa386230e9cc1d78cf, type: 2}

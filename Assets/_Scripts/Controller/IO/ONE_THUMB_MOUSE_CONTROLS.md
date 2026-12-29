@@ -14,6 +14,7 @@ else:
 | Scarab | `ScarabVesselTransformer` (single-stick steering, its own throttle integrator) |
 | Brittle Star | `BrittleStarVesselTransformer` (a `SingleStickVesselTransformer` subclass: Speed Mode's multiplier on the throttle target) |
 | Angler | `AnglerVesselTransformer` (a `SingleStickVesselTransformer` subclass since 2026-10-17: the lure brake caps the throttle target, to a stop) |
+| Rhino | `RhinoVesselTransformer` (2026-12-14, rw-rhino-ubcxqh: left-stick flight on the vector model, which keeps its inertia, and a set-and-hold throttle on the wheel, LT / RT on a pad, or the HUD bar; LMB and Space rush, RMB / Left Shift hold the throttle down) |
 
 ## 1. Why these vessels needed their own scheme
 

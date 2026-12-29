@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Will Not Go through the Wall Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Will Not Go through the Wall
+  Description: The core is the sofa. They have never had to think about a door. You just go through. They have been in the same house since it was built, and it has been turned into flats, and they found this, it is dry, it has got a view. And they have packed. And Wulfric went straight in with his end, right through the rock, he was telling him about the curtains, and there was a bang. It was the sofa. It has stopped outside. They stood and they looked at it. They tried it on its end. They tried it with the feet off. They have had a run at it. You would not believe how solid things are. And the other one is Bartram, and he said, to me, and Wulfric said, to you, and then he let go of it to have a scratch, and it went right through the both of them and down the hill. They have fetched it back eleven times. They have got all the small things in, there is a clock, there are the lamps, there are forty chairs, there are only the two of them. And a man came by with a dog, and he saw a sofa on its own, going round and round in the air in the rain and swearing. He has taken his hat off to it. He got the other end. He was ever so white. He said that it was a lovely bit of cloth, and he has never told anybody.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 551c3f22cd80735bf77b634db1bc896a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 860c4e8745fc685a68d2258db9ddfa1c, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f6689e3e74c2ce9b46ec0e3450130b64, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ac0f8e319e6f5b097c1ef30defeed9a2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 24200
+    FrenzyExit: 23600
+    RestlessEnterVolume: 181862200
+    RestlessExitVolume: 181859000
+    FrenzyEnterVolume: 181922600
+    FrenzyExitVolume: 181913000

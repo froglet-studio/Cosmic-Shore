@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Will Dig You Out in Ten Minutes Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Will Dig You Out in Ten Minutes
+  Description: You lie down in the hole in your cotton dressing gown, with a towel on your head, and the lady shovels the beach over you until there is only your face. It is as hot as a bath, because of the volcano. It is also very heavy. You can hear your own heart. Then your nose itches. There is a clock on a pole, where everybody can see it, and there are forty of you, all in rows, looking at it. Go along between the heads, under the umbrellas, and up to have a look into the volcano that is doing it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5407cc506c6041474f24716fe98463d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6f210459d2bbf8fe1ab1a1c9b5929d00, type: 3}
+  Sky: {fileID: 2100000, guid: 887f86579c56e5ea685087ea4465d554, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6c66f73a69e6fd3883ba53c5892a3f1e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2bdd10c1ce0adc5ee973c6a477d45a04, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 19900
+    FrenzyExit: 19300
+    RestlessEnterVolume: 73956200
+    RestlessExitVolume: 73953000
+    FrenzyEnterVolume: 74003600
+    FrenzyExitVolume: 73994000

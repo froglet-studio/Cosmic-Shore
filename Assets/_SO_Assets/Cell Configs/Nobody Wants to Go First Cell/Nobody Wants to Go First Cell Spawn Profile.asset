@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Nobody Wants to Go First Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: d6fd727c4a886bf08812c9e256bf6ed2, type: 2}
+  - {fileID: 11400000, guid: af5bdfe78010327731d7209855eb1614, type: 2}
+  - {fileID: 11400000, guid: 42e94d9694cccd383c90264b7c91fe46, type: 2}
+  - {fileID: 11400000, guid: 9b5bf4e16f8b49ed81ad4082f77cefab, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 60a2575168da5c70604f27850f336586, type: 2}
+  - {fileID: 11400000, guid: 155d56c67c32af82f92ad6e8aff62806, type: 2}
+  - {fileID: 11400000, guid: 223363c2b45b90a06635af02262ae1de, type: 2}
+  - {fileID: 11400000, guid: 63ea8448197154931a11446224f6e9d6, type: 2}
+  - {fileID: 11400000, guid: edfa7f1a49106f557a6a1cbd3127c04d, type: 2}

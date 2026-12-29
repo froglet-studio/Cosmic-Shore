@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Win What She Weighs and It Is All Beer Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Win What She Weighs and It Is All Beer
+  Description: It is a man and he is running, and there is a lady on his back, and she is upside down, and her legs are round his neck. And it is a race. And there are two logs and there is a pond. And her nose is just by the water. And it is from Finland, and there was a robber there and he made his men practise by carrying big sacks, and they stole people's wives, or perhaps it was only the sacks. And it does not have to be your wife, it can be next door's. And she has to weigh enough, and if she does not then she has a rucksack with stones in. And you can have her on your back like a piggy, or over your shoulder like a fireman, or upside down, and upside down is the fastest, it is because of your hands. And if you drop her you have to stop and pick her up again. And if you win you get as much beer as she weighs, they have a seesaw, and she sits on one end and they put the crates on the other end.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 345e3b8ee3fb3f101d621060c19f2edd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: aa9712b49156644925225c2bd37fefba, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fc18df9f1ed5c14b29171182ee855c1a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 8400
+    FrenzyExit: 7800
+    RestlessEnterVolume: 59495200
+    RestlessExitVolume: 59492000
+    FrenzyEnterVolume: 59542600
+    FrenzyExitVolume: 59533000

@@ -31,6 +31,8 @@ import threading
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 GATE_TIMEOUT_S = 600
+# The cell kit re-measures every shipped cell: 390 on 2026-12-25, when a busy four-core machine no longer finished in ten minutes.
+SLOW_GATES_S = {'Tools/Build/cell_kit/cell.py': 1800}
 
 # (label, script, arguments). Run with this interpreter from the repo root.
 STATIC = [
@@ -47,8 +49,30 @@ STATIC = [
     ('economy_catalog', 'Tools/Build/author_economy_catalog.py', ['--check']),
     ('economy_catalog_self_test', 'Tools/Build/author_economy_catalog.py', ['--self-test']),
     ('colour_set_catalog', 'Tools/Build/author_colour_set_catalog.py', ['--check']),
+    ('ecology_species_catalog', 'Tools/Build/author_ecology_species_catalog.py', ['--check']),
+    ('ecology_species_catalog_self_test', 'Tools/Build/author_ecology_species_catalog.py', ['--self-test']),
+    # The long lists name their assets by KEY, so the menu loads none of them as it starts (Docs/ON_DEMAND_ASSETS.md;
+    # 573 worlds and 1,111 creatures by reference stopped the loading bar at "creating session", 2026-12-28). The
+    # catalog check fails when a freestyle scene's Cell lists configs by reference again, or a listing has drifted
+    # from its config; the handles check fails when a key has no handle to load it through.
+    ('sky_shader', 'Tools/Build/check_sky_shader.py', []),
+    ('sky_shader_self_test', 'Tools/Build/check_sky_shader.py', ['--self-test']),
+    ('cell_catalog', 'Tools/Build/author_cell_catalog.py', ['--check']),
+    ('cell_catalog_self_test', 'Tools/Build/author_cell_catalog.py', ['--self-test']),
+    ('on_demand_handles', 'Tools/Build/on_demand.py', ['--check']),
+    ('on_demand_handles_self_test', 'Tools/Build/on_demand.py', ['--self-test']),
+    # The ecology sync's logic, run headless (Docs/Multiplayer/ECOLOGY_SYNC_RECHECK.md): the shipped stream, slot list,
+    # config seam and wire against stand-ins, the slices' EditMode files, fuzz, and a two-peer simulation. Skips
+    # (exit 0, and says so) on a machine with no dotnet SDK or no bash.
+    ('ecology_sync_harness', 'Tools/Build/check_ecology_sync.py', []),
+    ('ecology_sync_harness_self_test', 'Tools/Build/check_ecology_sync.py', ['--self-test']),
     ('colour_set_catalog_self_test', 'Tools/Build/author_colour_set_catalog.py', ['--self-test']),
     ('gamelist_scenes', 'Tools/Build/check_gamelist_scenes.py', []),
+    # Every card on the Arcade and Arena rosters has the standard arcade architecture (controller, spawner, shared
+    # canvas with HUD / scoreboard / results / pause, turn monitors, scoring) and its configure-panel numbers agree
+    # with its scene (Yash, 2026-12-13; Docs/Reports/ARCADE_CONTRACT.md). ~2 s; known findings are in its baseline.
+    ('arcade_contract', 'Tools/Build/check_arcade_contract.py', ['--findings']),
+    ('arcade_contract_self_test', 'Tools/Build/check_arcade_contract.py', ['--self-test']),
     # Every arcade card is playable in exactly one Maelstrom intensity tier (Garrett, 2026-11-16;
     # Docs/MaelstromSystem/INTENSITY_TIERS.md). A new card fails until `maelstrom_tiers.py --write` puts it in the Floor.
     ('maelstrom_tiers', 'Tools/Build/maelstrom_tiers.py', ['--check']),
@@ -62,6 +86,11 @@ STATIC = [
     ('graphic_canvas_renderer', 'Tools/Build/check_graphic_canvas_renderer.py', []),
     ('ai_no_state_writes', 'Tools/Build/check_ai_no_state_writes.py', ['--check']),
     ('arcade_mode_lib', 'Tools/Build/arcade_mode_lib.py', ['--self-test']),
+    # Netcode keys every network prefab and in-scene NetworkObject on GlobalObjectIdHash. A prefab or scene copied on
+    # disk keeps its donor's hash: two prefabs collide, or an editor and a build disagree on a scene's "Game" and "Cell"
+    # and the guest never gets them (B52, Docs/PartySystem/BUGS.md; 154 stale scene hashes on 27 Nov). ~0.5 s.
+    ('network_prefab_hashes', 'Tools/Build/check_network_prefab_hashes.py', []),
+    ('network_prefab_hashes_self_test', 'Tools/Build/check_network_prefab_hashes.py', ['--self-test']),
     ('crew_vessels', 'Tools/Build/check_crew_vessels.py', []),
     ('crew_vessels_self_test', 'Tools/Build/check_crew_vessels.py', ['--self-test']),
     ('ship_gates_self_test', 'Tools/Build/ship_gates.py', ['--self-test']),
@@ -102,7 +131,9 @@ GENERATOR_EXTRA = ['Tools/Build/author_skimrace_ai_config.py', 'Tools/Build/auth
                    'Tools/Build/author_untested_lifeforms_cell.py',   # the Cell Selector's untested-lifeforms world
                    # the shapeshifters' prefabs, species table and cell (Garrett, 2026-12-12; /shapeshifter). It fails when
                    # a fauna species gains configs and the table was not regenerated: run the script (no --check).
-                   'Tools/Build/author_shapeshifter_cell.py']
+                   'Tools/Build/author_shapeshifter_cell.py',
+                   # every cell made by the cell kit: layout flush and balanced, assets equal to its Python (/cell-maker)
+                   'Tools/Build/cell_kit/cell.py']
 
 
 def generators(root=ROOT):
@@ -123,8 +154,9 @@ def tail(text, lines=3, width=220):
     return ' '.join(last)[:width]
 
 
-def run_one(script, args, root=ROOT, env=None, timeout=GATE_TIMEOUT_S):
+def run_one(script, args, root=ROOT, env=None, timeout=None):
     """(exit code, combined output). A missing script or a timeout is a failure, never a pass."""
+    timeout = timeout or SLOW_GATES_S.get(script, GATE_TIMEOUT_S)
     try:
         p = subprocess.run([sys.executable, script] + list(args), cwd=root, env=env, capture_output=True,
                            text=True, encoding='utf-8', errors='replace', timeout=timeout)

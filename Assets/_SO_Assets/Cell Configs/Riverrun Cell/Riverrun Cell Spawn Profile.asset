@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Riverrun Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 9f755b9f09d5f44b38e534c97fcba32a, type: 2}
+  - {fileID: 11400000, guid: 31ade43f8bca7dd515f7c8573a58e06c, type: 2}
+  - {fileID: 11400000, guid: cee1983f3dc53874930857c16e682a85, type: 2}
+  - {fileID: 11400000, guid: 8d8f6174b0e31868b75aa0e7123285f5, type: 2}
+  - {fileID: 11400000, guid: ac39a9ec7d69ba7aab95d919dd306cad, type: 2}
+  - {fileID: 11400000, guid: feafa3af4cf1e98966c694130e4a750d, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: bdcd6ea24409a0849e61ff0876594c8b, type: 2}
+  - {fileID: 11400000, guid: e8e40703b0140df807ce92326dd44900, type: 2}
+  - {fileID: 11400000, guid: 227cb6382568dcd8ce2634655232804a, type: 2}
+  - {fileID: 11400000, guid: 5582e34155a65c66c9048ef016acac34, type: 2}
+  - {fileID: 11400000, guid: 35a5a2ff010ae24a1208b188db4b6a5f, type: 2}
+  - {fileID: 11400000, guid: b201e8ba1b2037b6b6873f7828929acb, type: 2}
+  - {fileID: 11400000, guid: a3ec550203b4428ddab87a1cb992e324, type: 2}

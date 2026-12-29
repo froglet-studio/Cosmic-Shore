@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were on the Ladder and She Was Doing the Soup Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were on the Ladder and She Was Doing the Soup
+  Description: It was a town, and it had a wall all round it, and there was a duke outside and he wanted it. And it was the middle of the night, and it was the longest one there is. And they all had ladders, and they had blacked their faces. And there was a bell and nobody rang it, because they were all in bed. And there was a lady, and she had fourteen children, and so she was up. And she was doing the vegetables. And she heard something, and she looked out of the window, and there was a man's head. And she had a big pot on the fire, and it had got rice in it, and leeks, and it was boiling. And she tipped it on him. And he went down, and he took the ladder with him, and all the ones who were on it. And there was still the pot. And she threw the pot. And it made a noise like a bell, and everybody woke up. And they came out in their night shirts, and they had pokers, and there was a baker with a shovel. And there was a secret little passage in the wall, and they went through it one at a time and came out behind. And the duke went home, and he was so cross that he cried. And every year since, they have a pot, and it is made of chocolate, and it is full of vegetables, and they are marzipan. And the oldest one and the youngest one break it. And somebody always says that it was a waste of soup.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 889a02cde610022a2d4e5fabf5b4850c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 20cbe4e560fa1d180c69166b31c07c85, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f0177b9c2f06f1d9e7e7baab654faaf1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 23395200
+    RestlessExitVolume: 23392000
+    FrenzyEnterVolume: 23441600
+    FrenzyExitVolume: 23432000

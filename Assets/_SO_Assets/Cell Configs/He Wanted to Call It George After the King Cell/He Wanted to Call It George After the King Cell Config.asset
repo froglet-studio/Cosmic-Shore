@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Wanted to Call It George After the King Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Wanted to Call It George After the King
+  Description: There was a man and he played the organ in a church at Bath, and at night he made telescopes. And he did it in the kitchen, and once the floor blew up because the metal went everywhere. And you have to rub the mirror, and you cannot stop, and he rubbed it for sixteen hours. And his sister read to him, and she put the food in his mouth. And one night in March he was in the back garden, and he was just counting the stars. And there was one that was a bit fat. And he looked again, and it had moved. And he thought, it is a comet. And everybody else had a look, and they said, it has not got a tail. And it was a planet. And there had been six for ever, since anybody was anybody, and now there were seven. And it was twice as far away as the end. And he said, can we call it George. And the king was called George, and he was very pleased and he gave him two hundred pounds a year. And everybody else said, no, we cannot call it George. And it goes round lying on its side. And his sister found eight comets, and she got paid as well, and nobody had ever paid a lady for that.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4a78f07180c43994ba283175751392a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: fdf763ce6a05fd8b83cc2eeffd95928c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ec2228dba11ff2f37aed43aa44a02594, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 354e9d7d92075a4c84aeace4d0158153, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 8400
+    FrenzyExit: 7800
+    RestlessEnterVolume: 80308200
+    RestlessExitVolume: 80305000
+    FrenzyEnterVolume: 80354600
+    FrenzyExitVolume: 80345000

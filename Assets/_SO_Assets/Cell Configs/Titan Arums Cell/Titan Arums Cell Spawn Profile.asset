@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Titan Arums Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 1822117554b1f180ba0ba547fae40e5b, type: 2}
+  - {fileID: 11400000, guid: f44a238436c5169716115517bd560b67, type: 2}
+  - {fileID: 11400000, guid: a9d7e5927cf990276e9c5d76c650c0c7, type: 2}
+  - {fileID: 11400000, guid: 230fd8d8b0b774b5044af3dc062a942d, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 42fdd7b6d2f9eb297913b61675933aa1, type: 2}
+  - {fileID: 11400000, guid: 184a13bddd7dadd9a986119a0558fc50, type: 2}
+  - {fileID: 11400000, guid: 228cfc03083f1001c14d38827dbd1c1b, type: 2}
+  - {fileID: 11400000, guid: 49fbf1eb4d0accb653a1e427ca7628c0, type: 2}
+  - {fileID: 11400000, guid: 8335e0318f57b3c7aea5c4a28bf7d6a2, type: 2}
+  - {fileID: 11400000, guid: 135db04ce40fe878b068a872cb44a710, type: 2}
+  - {fileID: 11400000, guid: 18d36c840b2d9ba4faaf1fa0605b8d93, type: 2}

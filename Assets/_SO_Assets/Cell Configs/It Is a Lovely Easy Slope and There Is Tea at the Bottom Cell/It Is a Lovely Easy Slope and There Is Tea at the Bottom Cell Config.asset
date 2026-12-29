@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is a Lovely Easy Slope and There Is Tea at the Bottom Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is a Lovely Easy Slope and There Is Tea at the Bottom
+  Description: There were two paths. And the one had got stones on it, and a thing that bit you, and it went up. And there was somebody at the top of it shouting about shoes. And the other one had got primroses. And it had got a seat. And she had been good since she was four. And she thought, well, I will only go as far as the seat. And from the seat you could see another seat. And it was so easy on the knees. And there was a smell of toast. And it got a bit warmer, and she undid her coat, and then she took it off, and there was a hook. And there were a good many coats. And at the bottom there was a door with a bell on it. And he opened it, and he had got an apron, and he was red all over. And he said, you have come all this way. And she sat down. And there was butter right to the edges. And they were all in there, there was her piano teacher. And she looked round for the catch. And he said that there was not one, it was only that nobody ever wanted to walk back up. And she had a look at it. And it was very steep from there. And she held out her cup. Fly down between the primroses, round and round, and see how far the first seat is.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 143cff35a7affae17b44ceed9cc9561d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 256565b3a3f236417c52530d5ae1091a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f235aa77139c77e963c41683b992fc31, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c88b435fd9396b64c9e519b1c6305d51, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 7400
+    FrenzyExit: 6800
+    RestlessEnterVolume: 25722200
+    RestlessExitVolume: 25719000
+    FrenzyEnterVolume: 25768600
+    FrenzyExitVolume: 25759000

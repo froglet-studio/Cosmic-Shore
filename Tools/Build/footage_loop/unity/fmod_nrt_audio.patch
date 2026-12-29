@@ -1,0 +1,32 @@
+--- a/Assets/Plugins/FMOD/src/RuntimeManager.cs
++++ b/Assets/Plugins/FMOD/src/RuntimeManager.cs
+@@ -295,6 +295,11 @@
+             int dspBufferCount = currentPlatform.DSPBufferCount;
+             FMOD.SPEAKERMODE speakerMode = currentPlatform.SpeakerMode;
+             FMOD.OUTPUTTYPE outputType = currentPlatform.GetOutputType();
++            // TRAILER-SHOOT (local only, never commit): CS_FMOD_NRT=path.wav renders the mix non-realtime into that file,
++            // one 800-sample block (1/60 s at 48 kHz) per studio update, so audio stays in step with stepped capture frames.
++            string nrtWav = Environment.GetEnvironmentVariable("CS_FMOD_NRT");
++            bool nrt = !string.IsNullOrEmpty(nrtWav);
++            if (nrt) { outputType = FMOD.OUTPUTTYPE.WAVWRITER_NRT; sampleRate = 48000; speakerMode = FMOD.SPEAKERMODE.STEREO; dspBufferLength = 800; dspBufferCount = 4; }
+ 
+             FMOD.ADVANCEDSETTINGS advancedSettings = new FMOD.ADVANCEDSETTINGS();
+             advancedSettings.randomSeed = (uint)DateTime.UtcNow.Ticks;
+@@ -322,6 +327,7 @@
+             #endif
+ 
+             FMOD.Studio.INITFLAGS studioInitFlags = FMOD.Studio.INITFLAGS.NORMAL | FMOD.Studio.INITFLAGS.DEFERRED_CALLBACKS;
++            if (nrt) studioInitFlags |= FMOD.Studio.INITFLAGS.SYNCHRONOUS_UPDATE;
+             if (currentPlatform.IsLiveUpdateEnabled)
+             {
+                 studioInitFlags |= FMOD.Studio.INITFLAGS.LIVEUPDATE;
+@@ -381,7 +387,8 @@
+                 callbackHandler.PreInitialize(studioSystem, CheckInitResult);
+             }
+ 
+-            result = studioSystem.initialize(virtualChannels, studioInitFlags, FMOD.INITFLAGS.NORMAL, IntPtr.Zero);
++            IntPtr nrtPath = nrt && outputType == FMOD.OUTPUTTYPE.WAVWRITER_NRT ? System.Runtime.InteropServices.Marshal.StringToHGlobalAnsi(nrtWav) : IntPtr.Zero;
++            result = studioSystem.initialize(virtualChannels, studioInitFlags, FMOD.INITFLAGS.NORMAL, nrtPath);
+             if (result != FMOD.RESULT.OK && initResult == FMOD.RESULT.OK)
+             {
+                 initResult = result; // Save this to throw at the end (we'll attempt NO SOUND to shield ourselves from unexpected device failures)

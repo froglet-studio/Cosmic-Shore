@@ -307,6 +307,10 @@ namespace CosmicShore.Data
         public float GalaxyX, GalaxyY, GalaxyZ;
         /// <summary>The location's own world: an index into the content asset's cell pool.</summary>
         public int Cell;
+        /// <summary>The location's own world by name (<c>CellConfigDataSO.CellName</c>), which wins over
+        /// <see cref="Cell"/> so that a place keeps its world as the pool grows. Empty, or a name the pool does not
+        /// have, leaves the index in charge.</summary>
+        public string WorldName = string.Empty;
         /// <summary>Vault shells standing on each visit (vault fields and hoards).</summary>
         public int Vaults;
         /// <summary>The artifact ids this location's vaults can hold.</summary>

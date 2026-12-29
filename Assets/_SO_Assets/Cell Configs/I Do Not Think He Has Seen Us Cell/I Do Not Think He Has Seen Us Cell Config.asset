@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: I Do Not Think He Has Seen Us Cell Config
+  m_EditorClassIdentifier:
+  CellName: I Do Not Think He Has Seen Us
+  Description: A very big dog hiding behind a very small chair at the vet's, with the core on the seat. It's only for its nails. It was all right in the car. It had its head out. And then they've turned left at the garage, and it knows left at the garage. And it's come in backwards. And it's gone behind a chair. And there's dog all round this chair. And he's come out with the clipboard, he's looked at the chair, and he's said, is Tiny here. And she's looked at the dog and the dog's looked at the wall. And she's gone, he was here a minute ago.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c10c73cb8f0648c86f3bd97b9486c93a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: eaa2cc8d2fce9fa41984a64fcd4f4bc1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c2656d314f41ccb1dc4b27b8201e4218, type: 3}
+  Sky: {fileID: 2100000, guid: ed00e47ac7b098047ae8998f18a8862e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f0d97fd55b0d7ba2d5b8927b575cfdb0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2f0104d05c22abcc90c9a38cccd74d1f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 19400
+    FrenzyExit: 18800
+    RestlessEnterVolume: 32990200
+    RestlessExitVolume: 32987000
+    FrenzyEnterVolume: 33040600
+    FrenzyExitVolume: 33031000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not Your Turn Until Four Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not Your Turn Until Four
+  Description: The core is the rock. There is something hot a long way down, and it comes up just here, and nowhere else. Every animal on the mountain knows about it. There used to be a good deal of shoving. So the owl made a list. It is on the wall, and it goes hour by hour, and you wipe your feet. The marmots have it from two to three. There are thirty-one marmots, and they all go on at once, and nobody can say that it is not allowed. The bear has one hour, on a Sunday, and he cries a bit. And the snake is down for four o'clock. It is ten past two. The snake says that he is not on the rock. He says that he is just going past it. He has been going past it since about Thursday. He is very long, and he has been round it three times now, and he is not in any hurry, and his eyes are shut. The goat has gone to get the owl. The owl knows. The owl has got her feet on his tail, and she has never once told anybody how warm it is.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4c390edfc2520638367b12cf2388269c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9d67752f72baf0ec229699c99e75b4de, type: 3}
+  Sky: {fileID: 2100000, guid: 0482fc16c8ca675aa4f665ce30cbbc8d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 269fe2e3be76e8ddac33cbf2e3e4ce42, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 039774b88e414110b3ab7c504b39654a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 17100
+    FrenzyExit: 16500
+    RestlessEnterVolume: 86178200
+    RestlessExitVolume: 86175000
+    FrenzyEnterVolume: 86240600
+    FrenzyExitVolume: 86231000

@@ -285,6 +285,12 @@ REPORT_ONLY_MODES = {
     ("Serpent", "SerpentGulag"): _STEERED.format("SerpentGulagMarksman, to a sniper post"),
     ("Serpent", "SerpentHood"): _STEERED.format("SerpentHoodMarksman, round the rim to a perch"),
     ("Thresher", "Jackstraw"): _STEERED.format("JackstrawHunter, at its rival"),
+    # Landslide (the Rhino's Space game) is a CleaveController: its AI cage-breakers steer each Rhino to stations
+    # OUTSIDE the arena and every 4th beat to a raid target (SetExternalTargetProvider), never at a crystal. Its first
+    # learned variant (2026-12-16: alignDegrees 113.7 off the crystal, clamped to 90) was held back by the sweep.
+    ("Rhino", "Landslide"): ("its controller steers the AI (CleaveController's cage-breakers: SetExternalTargetProvider, "
+                             "to stations outside the arena and raid targets), not at the crystal the learner measures "
+                             "against: reported, never written"),
 }
 
 
@@ -704,16 +710,23 @@ def measure_generic(flights, spec, held=False):
     return m
 
 
+# What the recorder wrote before its 2026-10-24 fix for every match short of a ring target, run out or not. The fixed
+# recorder writes "left before the end", and only when the person quit. The words name the build; the date does not
+# (a 2026-10-25 flight still came from the old one).
+OLD_RECORDER_LEFT = "race left before the finish"
+
+
 def completed(f):
-    """A race finished, or a match without rings that ran to its end (ended "race over"; flights before the recorder's
-    2026-10-24 fix called every match without rings "left", so one of a minute or more counts too)."""
+    """A race finished, or a match without rings that ran to its end (ended "race over"). Flights before the recorder's
+    2026-10-24 fix called every match without rings "left" (OLD_RECORDER_LEFT), so one of those of a minute or more
+    counts too. The fixed recorder's "left before the end" never does: a match someone abandoned teaches nothing."""
     from learn_from_flights import finished_of
     if is_race(f):
         return finished_of(f)
     if f.get("result") or f.get("ended") == "race over":
         return True
     rows = f.get("samples") or []
-    return bool(rows) and "left" in str(f.get("ended")) and (rows[-1][0] - rows[0][0]) >= 60.0
+    return bool(rows) and f.get("ended") == OLD_RECORDER_LEFT and (rows[-1][0] - rows[0][0]) >= 60.0
 
 
 # ---------------------------------------------------------------- what each hull's numbers are, measured
@@ -1164,6 +1177,18 @@ def fmt(v):
     return "-" if v is None else (f"{v:.2f}" if isinstance(v, float) else str(v))
 
 
+def written_cell(hull, learned, measure):
+    """The Written cell of a measure's row. A policy's field often has another name than the measure that sets it
+    (POLICY_CLASSES "fields": the boost ring's ringAlignDegrees is the measure alignDegrees), so the row looks its
+    fields up through that map and names each one that differs."""
+    spec = HULLS[hull]
+    if "fields" not in spec:
+        return fmt(learned.get(measure))
+    fields = [f for f, k in spec["fields"].items() if k == measure]
+    fields += [f for f, k in (spec.get("extra") or {}).get("fields", {}).items() if "rocket " + k == measure]
+    return ", ".join(fmt(learned[f]) + ("" if f == measure else f" (`{f}`)") for f in fields if f in learned) or "-"
+
+
 def report(results, wrote):
     lines = []
     for R in results:
@@ -1190,7 +1215,7 @@ def report(results, wrote):
         if keys:
             lines += ["| Measure | You (fastest finished races) | The AI today (seconds it held your hull) | Written |", "|---|---:|---:|---:|"]
             for k in keys:
-                lines.append(f"| `{k}` | {fmt(person.get(k))} | {fmt(ai.get(k))} | {fmt(learned.get(k))} |")
+                lines.append(f"| `{k}` | {fmt(person.get(k))} | {fmt(ai.get(k))} | {written_cell(R['hull'], learned, k)} |")
             lines.append("")
     lines.append("Written: " + (", ".join(os.path.relpath(p, REPO) for p in wrote) if wrote else "nothing") + ".")
     if UNWRITTEN:
@@ -1421,6 +1446,29 @@ def self_test_rocket_and_rings():
     few = measure_presses([({"buttonEvents": events[:6]}, S)], extra)
     assert "pressDistHigh" not in few, "under MIN_EPISODES presses nothing is learned"
     self_test_aimed_launch()
+    self_test_written_column()
+
+
+def self_test_written_column():
+    """The report's Written column shows each number under the measure it came from (Codex on #3010: the Scurry report
+    read "-" for a boost ring whose asset had both numbers written)."""
+    def rows(hull, spec, person, learned):
+        HULLS[hull] = spec
+        try:
+            text = report([{"hull": hull, "flights": 3, "finished": 3, "used": [], "why": None, "person": person, "ai": {},
+                            "learned": learned}], [])
+        finally:
+            del HULLS[hull]
+        return {r.split("`")[1]: r.split(" | ")[-1].rstrip(" |") for r in text.splitlines() if r.startswith("| `")}
+
+    ring = rows("SelfTestRing", dict(POLICY_CLASSES["SkimRingAIPolicySO"]),
+                {"alignDegrees": 73.27, "stickBand": 0.862, "minRestSeconds": 3.68}, {"ringAlignDegrees": 10.0, "ringStickBand": 0.862})
+    assert ring == {"alignDegrees": "10.00 (`ringAlignDegrees`)", "stickBand": "0.86 (`ringStickBand`)", "minRestSeconds": "-"}, ring
+    hold = rows("SelfTestHold", dict(POLICY_CLASSES["HoldBoostAIPolicySO"]),
+                {"alignDegrees": 36.0, "engageAngleLow": 5.0, "rocket pressDistLow": 47.0}, {"alignDegrees": 36.0, "rocketMinRange": 47.0})
+    assert hold == {"alignDegrees": "36.00", "engageAngleLow": "-", "rocket pressDistLow": "47.00 (`rocketMinRange`)"}, hold
+    held = rows("SelfTestRing", dict(POLICY_CLASSES["SkimRingAIPolicySO"]), {"alignDegrees": 73.27}, {})
+    assert held == {"alignDegrees": "-"}, ("negative control: nothing written reads -", held)
 
 
 def self_test_aimed_launch():
@@ -1642,6 +1690,8 @@ def self_test():
         assert g and g["alignDegrees"] <= 10.5 and g["stickBand"] <= 0.31 and g["engageRunwaySeconds"] >= 1.15, R
         assert g["minSecondsBetweenPellets"] >= 1.45, g
         assert completed(fl[0]) and not is_race(fl[0]), "a match without rings that ran out is complete"
+        assert completed(dict(fl[0], ended=OLD_RECORDER_LEFT)), "the old recorder called every match left"
+        assert not completed(dict(fl[0], ended="left before the end")), "a match the person left is not finished"
         # Matches the person WON teach first: three won rule-flights plus a lost random one learn the rule's numbers.
         wins = [dict(crystal_flight("rule", 120 + i), result={"youWon": True}) for i in range(3)]
         lost = dict(crystal_flight("random", 130), result={"youWon": False})

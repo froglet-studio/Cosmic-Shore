@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Going Anywhere Nice for the Winter Cell Config
+  m_EditorClassIdentifier:
+  CellName: Going Anywhere Nice for the Winter
+  Description: Just a trim, she said. And that was in the spring. And she is a weeping willow. And they have got her in the chair and they have put a thing round her neck and they have swept up nine times and you can not tell. And there is a hawthorn next to her having a perm. She has been under there for an hour, she can not hear a word, she shouts. And there is a yew, he comes in every Friday, he is having a peacock. It is always a peacock. And he says, going anywhere nice for the winter. And there is a sort of a silence. Because they are trees. And the swallow, she is doing the sweeping, she says, I am. And there is an old oak in the corner, they have taken his hat off, and there is nothing there. There are just four leaves and they have gone a bit brown. And he says, the usual. And they get the little mirror, and they hold it up at the back. And he looks at it for ages. And he says, lovely. Fly round behind the mirrors, right round the light, in under the dryers, and mind the wet bit.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d28f50af0246a2c648da7d66cd121689, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7cfe89339b4f0f3ff04a46676cc98989, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b233e8daab40e4ace6e5009fd58e95a8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 25748bd817aa94c0b650b067ed0c59ba, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 7974200
+    RestlessExitVolume: 7971000
+    FrenzyEnterVolume: 8021600
+    FrenzyExitVolume: 8012000

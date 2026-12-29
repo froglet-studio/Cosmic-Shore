@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Puffer Circles Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 388c18255904856205f20aaf6d79214a, type: 2}
+  - {fileID: 11400000, guid: 1ef912790485b5b891d48f8f3337ddc0, type: 2}
+  - {fileID: 11400000, guid: b4ac35915e0711883727a308261e1587, type: 2}
+  - {fileID: 11400000, guid: e5937ac37f286af9c910f52fa63bfc84, type: 2}
+  - {fileID: 11400000, guid: 050e1be73cfeb63fe28a70bde15698d4, type: 2}
+  - {fileID: 11400000, guid: 639f1d6cfa681aa2ef5df8cbd588765f, type: 2}
+  - {fileID: 11400000, guid: 253828ca22c3cf38a211201f142c446c, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 38382646eaef4faeedab20a9138eedcb, type: 2}
+  - {fileID: 11400000, guid: c7ff7791587d4467ba9fbe88358b2119, type: 2}
+  - {fileID: 11400000, guid: 26691ece54c94157aba5b832451ec2a2, type: 2}
+  - {fileID: 11400000, guid: 1c32a078bc597304ccee5137f4b98c84, type: 2}
+  - {fileID: 11400000, guid: 5a08cd257568cdbec6a4a51c62709d97, type: 2}
+  - {fileID: 11400000, guid: ede43cd3ab5943c58c646065c1f57a1f, type: 2}

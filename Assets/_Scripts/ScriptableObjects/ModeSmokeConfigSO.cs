@@ -70,6 +70,30 @@ namespace CosmicShore.ScriptableObjects
         [Tooltip("Per-mode intensity, seats or budget, where the defaults do not suit a mode.")]
         [SerializeField] List<ModeOverride> overrides = new();
 
+        [Header("Fidelity run (the real launch panel, Docs/LAUNCH/SMOKE_TEST.md)")]
+        [Tooltip("The short set the fidelity 'quick' run plays: cards that differ in what their panel offers (an AI " +
+                 "difficulty row, teams, a gate race, an arena card with a hull carousel).")]
+        [SerializeField] List<GameModes> fidelityQuickModes = new();
+        [Tooltip("Seeded-random setups per card in the full fidelity run, after the default one (open the card, touch " +
+                 "nothing, press Start). The quick run plays the default and one random.")]
+        [Min(0)] [SerializeField] int fidelityRandomSetups = 2;
+        [Tooltip("The base seed. A setup's seed is this + the mode's id x 1000 + the setup's number, so a failure is " +
+                 "replayed from the seed its report names.")]
+        [SerializeField] int fidelityBaseSeed = 20261213;
+        [Tooltip("Presses a random setup makes on the panel before Start (intensity, add / kick AI, teams, AI levels, hulls).")]
+        [Range(1, 20)] [SerializeField] int fidelityPresses = 6;
+        [Tooltip("The full run ends each card by opening it once more and pressing Start untouched: what the panel " +
+                 "REMEMBERS from the last launch must also be what plays.")]
+        [SerializeField] bool fidelityRememberedSetup = true;
+        [Tooltip("The default setup also presses Play Again on the end screen and checks the rematch seats the same pilots.")]
+        [SerializeField] bool fidelityRematch = true;
+        [Tooltip("A match that has not ended by itself within its budget is ended through the game's own turn-end event, " +
+                 "so its end screen is still read (the result says the run ended it). Off: the setup stops there, with " +
+                 "no end screen. The plain smoke run never ends a match.")]
+        [SerializeField] bool fidelityEndsMatchAtBudget = true;
+        [Tooltip("Real seconds the end screen may take to draw its pilot rows after the game-over event.")]
+        [Min(5f)] [SerializeField] float endScreenTimeoutSeconds = 60f;
+
         [Header("Budgets (seconds)")]
         [Tooltip("Game seconds a match may run before it counts as a timeout. Matches are designed around 90 s.")]
         [Min(30f)] [SerializeField] float matchBudgetSeconds = 600f;
@@ -96,6 +120,16 @@ namespace CosmicShore.ScriptableObjects
         public float StartTimeoutSeconds => startTimeoutSeconds;
         public float ExitTimeoutSeconds => exitTimeoutSeconds;
         public float MovingDistance => movingDistance;
+        public IReadOnlyList<GameModes> FidelityQuickModes => fidelityQuickModes;
+        public int FidelityRandomSetups => fidelityRandomSetups;
+        public int FidelityPresses => fidelityPresses;
+        public bool FidelityRememberedSetup => fidelityRememberedSetup;
+        public bool FidelityRematch => fidelityRematch;
+        public bool FidelityEndsMatchAtBudget => fidelityEndsMatchAtBudget;
+        public float EndScreenTimeoutSeconds => endScreenTimeoutSeconds;
+
+        /// <summary>The seed of random setup <paramref name="number"/> (1-based) of <paramref name="mode"/>.</summary>
+        public int FidelitySeedFor(GameModes mode, int number) => fidelityBaseSeed + (int)mode * 1000 + number;
 
         /// <summary>The reason <paramref name="mode"/> is excluded, or null when it is played.</summary>
         public string ExclusionReason(GameModes mode)

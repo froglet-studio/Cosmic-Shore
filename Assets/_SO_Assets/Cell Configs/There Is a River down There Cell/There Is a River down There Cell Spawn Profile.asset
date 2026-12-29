@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: There Is a River down There Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 5b9491c58c6e4aa9b0ae0c1ae1759381, type: 2}
+  - {fileID: 11400000, guid: 8d7977655128f165742f823b1040699c, type: 2}
+  - {fileID: 11400000, guid: 3ec7c1f3b55bd64260d95f22e507adb8, type: 2}
+  - {fileID: 11400000, guid: a9935b1158ef2d2ef7455a1e889789ec, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: b02e6cec6e1758913e26cd1feaa33e59, type: 2}
+  - {fileID: 11400000, guid: 55c5f0e4895dcab524b62becdbbfbdee, type: 2}
+  - {fileID: 11400000, guid: ad809f4e16c52ab62e63171cfbb8b676, type: 2}
+  - {fileID: 11400000, guid: d29620a6e8e057253ba49eefc3d18a48, type: 2}
+  - {fileID: 11400000, guid: acebb72b0c20dad6cfc0a5db6b7f575e, type: 2}

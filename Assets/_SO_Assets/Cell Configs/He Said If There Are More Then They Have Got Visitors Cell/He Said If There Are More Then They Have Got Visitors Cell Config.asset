@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said If There Are More Then They Have Got Visitors Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said If There Are More Then They Have Got Visitors
+  Description: There was an emperor, and he was on the roof, and he was bored. And he had a friend who always knew what to say. And there were some crows. And he said, how many crows are there in my city. And everybody else looked at their shoes. And his friend did not even look up. And he said, there are ninety five thousand, four hundred and sixty three. And the emperor said, are you sure. And he said, you can have them counted. And there was one on the wall, and there was one on the emperor's lunch. And the emperor thought, I have got him now. And he said, and what if there are more than that. And he said, then some of them have got their cousins staying. And he said, what if there are not as many. And he said, then some of them have gone to stay with their cousins. And nobody said anything. And then the emperor laughed, and he laughed so much that he had to hold on to somebody. And he gave him a ring off his finger. And there was an old man there with a very long beard, and he had been working it out on paper, and he put it away. And all the crows had gone up, because of the noise. And they went round and round, and they all came down again somewhere else. And there was one on the end who had only come for the weekend.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e4d7316d219e9f89fe0ecfd690fd1d4d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 416b1717264ef6d1d7bbb752faedf954, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 14914f0d1ff4d985bbf1f4afcd93b417, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: aea27ddd852b2c5492cea9f7b3ac8cc0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 69469200
+    RestlessExitVolume: 69466000
+    FrenzyEnterVolume: 69516600
+    FrenzyExitVolume: 69507000

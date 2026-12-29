@@ -612,6 +612,10 @@ number is a field there):
 **Known limits.**
 - Picking a preset ABOVE Low does not put AA or render scale back. The player sets them, or presses
   Auto-Detect. High+ rows write nothing, so desktop players who pick High keep their settings exactly.
+- PC GPUs built into the CPU (`SettingsAutoDetector.IsIntegratedGpu`, 2026-12-23) keep their preset, so its content,
+  but are drawn at a 1.3 M pixel budget (79% at 1080p, Linear) with FXAA instead of full resolution at 4x MSAA.
+  Settings v4 moves a machine whose graphics were never changed by hand. Since 2026-12-27 their sky is drawn once
+  (§3.11).
 - First-run auto-detect is unchanged: MobileLow still recommends Very Low with **4x MSAA** (Garrett's
   Round 8: with HDR off it fits tile memory), and the render cuts of Very Low apply on top. Only a hand
   pick of Very Low or Low writes AA Off. Which one a MobileLow phone should start on is Garrett's call.
@@ -622,6 +626,27 @@ number is a field there):
 **Tests:** `QualityPresetCutsTests` (edit mode): the shipped table, every lower preset cutting at least
 as much as the one above, High+ cutting nothing, the pick writes, Custom keeping its base, and the
 asset not holding the 4096x2048 bake resident.
+
+### 3.11 A GPU built into the CPU: the sky drawn once, and a scale that follows the screen (2026-12-27)
+
+**Why.** Yash asked for 60 fps in Skim Race on Bidipta's Ryzen 5 7530U, with the same mechanics and feel. The captures put
+the time in the GPU: full 1080p, most of it procedural sky (`Docs/Reports/SKIM_RACE_LOW_END_2026-12-27.md`).
+
+- **The sky.** `GraphicsCuts.DrawsSkyOnce` is true for a built-in GPU on a preset whose row has `drawSkyOnceOnBuiltInGpu`
+  (Very Low to High as shipped). `SkyCubeBake` then draws the live material into a 1024 cubemap, one face a frame, and
+  `PlatformRenderApplier` shows `BakedSkyCube.mat` in its place: one texture sample. Unlike the `bakedSky` panorama this
+  works for every cell's sky (`CellConfigDataSO.Sky`) and for the worn colour set: a change to the material (its CRC) shows
+  the live sky at once and draws the cubemap again. The drift and the twinkle stand still. A corridor's blend
+  (`SkyPassage`) and a view with a 2D camera (`TwoDCameraSky`) keep the live sky. A failed bake keeps it too, with one
+  warning.
+- **The scale.** The v4 fit read `Display.main` once. In the editor that is the Game view, so a small one saved 100%.
+  `GraphicsSettingsData.FitRenderScaleToScreen` (settings v5) refits when `Screen.width x Screen.height` has held for half a
+  second. Setting the render scale or the upscaler by hand turns it off.
+- **Measure.** Console: `sky`, `sky once`, `sky live`, `sky auto`; `ab "sky live" "sky once" 20 4` gives the GPU time
+  between them. Records carry `renderScale` and `sky` (`RunEnvironment`).
+
+**Tests:** `SkyCubeBakeTests` (face layout against the Direct3D lookup, the assets, the preset rows),
+`SettingsAutoDetectorTests` (refit), `QuietImportsInPlayTests`.
 
 ---
 

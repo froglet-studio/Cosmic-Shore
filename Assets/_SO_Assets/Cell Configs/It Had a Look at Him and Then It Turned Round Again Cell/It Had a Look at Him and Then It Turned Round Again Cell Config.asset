@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had a Look at Him and Then It Turned Round Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had a Look at Him and Then It Turned Round Again
+  Description: There was a cart, and it had got flags on, and it was coming down the road. And there were two lions in it, and they were for the king, and they were a present. And they had not had their dinner. And there was a thin man on a thin horse, and he had read too many books. And he said, open it. And the man on the cart said, no. And he said, they are the biggest ones that have ever come over. And the thin man said, lion cubs, to me. So everybody ran up a hill, and they took the donkey. And he had got some cheese in his hat, only he did not know, and it was running down his face, and he thought that it was his brains. And they opened the door. And it was enormous. And it stretched, and it had a yawn, and it washed its face with its tongue, and it was half a yard long. And it put its head out and it looked all round. And its eyes were like hot coals. And he stood there with his sword, and he was not even shaking. And it looked at him. And then it turned round and it showed him its bottom. And it lay down. And he said, right, you all saw that. And after that he was called the Knight of the Lions.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 054e97cbf5d677d31bd395f93b3ae639, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2b777c05f597ae73cb7fee0b057b14b4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 99af48b3595b3e55cc338e98b35bf982, type: 3}
+  Sky: {fileID: 2100000, guid: c2b794ecd472d7b847f2a40c71dcc8d4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6707f5ce1d8b76af61859793615977b4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 53f89d4e27d98cc03881e287e08fe4d7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 63064200
+    RestlessExitVolume: 63061000
+    FrenzyEnterVolume: 63111600
+    FrenzyExitVolume: 63102000

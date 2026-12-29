@@ -11,11 +11,11 @@ N = 2
 L = 60.0
 prisms, membranes, limbs = [], [], []
 lash = {"dir": [0, 1, 0], "amp": 1.6, "waves": 0.6, "pow": 1.2}
-core = K.grown("Lash", None, [[0, 0, 2.6], [0, 0, -20.0], [0, 0, -40.0], [0, 0, -L]], girth=(1.6, 1.3), design="whip", step=1.6, sway=lash)
+core = K.grown("Lash", None, [[0, 0, 2.6], [0, 0, -20.0], [0, 0, -40.0], [0, 0, -L]], girth=(2.2, 1.8), design="whip", step=1.6, sway=lash)
 limbs.append(core)
 for k, a in enumerate(K.angles(N, phase=0.0)):
     P = lambda r, z, a=a: K.polar(r, a, z)
-    fin = K.grown(f"Fin{k}", "Lash", [[0, 0, 0.4], P(3.0, -2.0), P(6.0, -14.0), P(5.4, -40.0), P(3.6, -L)], girth=(0.4, 0.25), design="frond",
+    fin = K.grown(f"Fin{k}", "Lash", [[0, 0, 0.4], P(7.0, 2.0), P(10.0, -14.0), P(9.4, -40.0), P(8.0, -L)], girth=(0.4, 0.25), design="frond",
                   step=1.8, sway=dict(lash, phase=0.5))
     limbs.append(fin)
     membranes.append({"name": f"Web{k}", "a": "Lash", "b": f"Fin{k}", "across": 2})
@@ -25,4 +25,4 @@ for k, a in enumerate(K.angles(N, phase=0.0)):
 
 PART = member("LeviathanTail", N, limbs, prisms, membranes,
               premise="A reach of the leviathan's whip tail, finned thinly down both sides.",
-              feel="It trails, and the beat runs out along it.", rear=L, nest=2.0)
+              feel="It trails, and the beat runs out along it.", rear=L, nest=6.0)

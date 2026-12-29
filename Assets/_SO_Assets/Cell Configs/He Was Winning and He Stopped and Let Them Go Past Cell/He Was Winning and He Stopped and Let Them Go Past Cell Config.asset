@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Winning and He Stopped and Let Them Go Past Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Winning and He Stopped and Let Them Go Past
+  Description: It is a rowing boat and it is in a race, and those are ducks. And he was a very big man, and he was in front. And he looked round, and everybody on the side was shouting and pointing. And there was a mum duck, and she had got her ducklings, and they were in a line, and they were going across. So he stopped. And he leaned on his oars and he waited until the last one had gone. And the other man went past, he was miles in front. And so then he started again. And he caught him up and he won. And he won the whole thing, and he had the fastest time that anybody had done. And a girl who saw it said that all of the children liked him the best. I should think that they did.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ff9cbf275aec0f903500d1644d9ce1ff, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e682fc049f53f4a201ca3c7c62f78d72, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 20918200
+    RestlessExitVolume: 20915000
+    FrenzyEnterVolume: 20964600
+    FrenzyExitVolume: 20955000

@@ -108,7 +108,22 @@ namespace CosmicShore.Content.Shaders
             }
         }
 
-        /// <summary>Unity's BlendMode value for a factor name (UnityEngine.Rendering.BlendMode), or -1 for a property reference.</summary>
+        /// <summary>
+        /// The property a state value hands itself to (<c>[_ZWrite]</c> is <c>_ZWrite</c>) with that property's
+        /// default, or null when the value is a plain one or names no number this shader declares.
+        /// </summary>
+        public string StateProperty(string value, out int fallback)
+        {
+            fallback = -1;
+            if (value == null || value.Length < 3 || value[0] != '[' || value[^1] != ']') return null;
+            string name = value[1..^1];
+            var property = Properties.Find(p => p.Name == name);
+            if (property == null || !float.TryParse(property.Default, NumberStyles.Float, CultureInfo.InvariantCulture, out float number)) return null;
+            fallback = (int)number;
+            return name;
+        }
+
+        /// <summary>Unity's BlendMode value for a factor name (UnityEngine.Rendering.BlendMode), or -1 for a property reference (<see cref="StateProperty"/> reads those).</summary>
         public static int BlendFactor(string name) => name switch
         {
             "Zero" => 0, "One" => 1, "DstColor" => 2, "SrcColor" => 3, "OneMinusDstColor" => 4, "SrcAlpha" => 5,

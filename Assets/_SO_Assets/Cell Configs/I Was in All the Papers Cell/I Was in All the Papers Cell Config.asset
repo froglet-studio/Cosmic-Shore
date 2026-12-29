@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: I Was in All the Papers Cell Config
+  m_EditorClassIdentifier:
+  CellName: I Was in All the Papers
+  Description: An old volcano is telling the young ones about the time it went off. It is doing it with its hands. The young ones have all heard it. They are sitting round in a ring with their knees drawn up, and one is asleep, and one has started to smoke and been told not to.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 143cff35a7affae17b44ceed9cc9561d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6631aee3afa0efd792d4f49912b7da5e, type: 3}
+  Sky: {fileID: 2100000, guid: f0d370629b44fc34e43c9b98b3d70a17, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 32468838a6d985bb830ba573cbf67a11, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3dd132c1b7eb336c923bc2513b8432f6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13600
+    RestlessExit: 13400
+    FrenzyEnter: 23100
+    FrenzyExit: 22500
+    RestlessEnterVolume: 66686200
+    RestlessExitVolume: 66683000
+    FrenzyEnterVolume: 66733600
+    FrenzyExitVolume: 66724000

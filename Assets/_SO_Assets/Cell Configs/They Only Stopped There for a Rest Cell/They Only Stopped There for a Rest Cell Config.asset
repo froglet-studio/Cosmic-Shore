@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Only Stopped There for a Rest Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Only Stopped There for a Rest
+  Description: A wide green river in a gorge, and on a single rock in the middle of it a one roomed house with a pointed roof, planks for a veranda and nobody next door. The last one was washed away, and the six before it. Fly up the river and round the rock.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a5bbe936e135d59a21dd543ef7e33188, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 51e529fd72228e3a7526252a6852ed7c, type: 3}
+  Sky: {fileID: 2100000, guid: ea5809cef41413fa6cf9cf2ef54ab8b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 424ae44d9f8b31e2349d61593c9a6856, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 360683b80711c33af441653f111e2d1e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12400
+    RestlessExit: 12200
+    FrenzyEnter: 21900
+    FrenzyExit: 21300
+    RestlessEnterVolume: 59584200
+    RestlessExitVolume: 59581000
+    FrenzyEnterVolume: 59630600
+    FrenzyExitVolume: 59621000

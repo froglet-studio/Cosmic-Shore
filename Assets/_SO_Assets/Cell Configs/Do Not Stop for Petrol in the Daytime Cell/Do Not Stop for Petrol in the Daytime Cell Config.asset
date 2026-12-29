@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Stop for Petrol in the Daytime Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Stop for Petrol in the Daytime
+  Description: Lorries in the night, with two thousand million bees asleep on the back, going to an orchard that comes out tomorrow. The almond trees are in straight lines for forty miles, and all of them flower in the same ten days. There are not enough bees in the whole of that country, so they have to come from the other side of it. The boxes are put down in fours. In the morning somebody takes the lids off, and stands well back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 26dbab663bce4a01a2ae5a7616d29be3, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 37e5b1b609fb86b077132de53bc3c85b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0e8ddd8cb9ae3678583796c0b62ee8e4, type: 3}
+  Sky: {fileID: 2100000, guid: d059b3376584f04aee00786401e50ec7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bd583073284fb74dc3ab99c9d6046ce4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6ba37e8f9e1864823c2f098b6f36efc2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12700
+    RestlessExit: 12500
+    FrenzyEnter: 22200
+    FrenzyExit: 21600
+    RestlessEnterVolume: 81820200
+    RestlessExitVolume: 81817000
+    FrenzyEnterVolume: 81866600
+    FrenzyExitVolume: 81857000

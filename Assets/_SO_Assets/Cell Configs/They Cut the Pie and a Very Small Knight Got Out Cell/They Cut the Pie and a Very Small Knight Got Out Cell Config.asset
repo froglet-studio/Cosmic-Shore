@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Cut the Pie and a Very Small Knight Got Out Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Cut the Pie and a Very Small Knight Got Out
+  Description: There was a dinner, and the king was there and he was only just married, and the queen was fifteen, and she did not know anybody. And they brought in a pie. And it was cold, and it was as big as a bath. And the duke said, would you like to cut it, ma'am. And the crust went up by itself. And there was a hand. And there was a little man, and he was eighteen inches high, and he was seven, and he had a suit of armour on, and it was real. And he stood up on the table, and he walked along between the plates, and he had a little sword, and he bowed. And she said, can I keep him. And he had a horse after that, and they made him a captain. And he went to France to get a doctor, and pirates got him. And he had an argument with a turkey, and somebody wrote a poem about it, and he did not like it. And there was a war. And he went all over with the queen, and he carried her letters. And a man was rude to him, and they had a duel on horses, and the other man brought a water squirt. And he brought a pistol. And he got pirates again. And when they let him go he had grown. He was three foot nine. And he said that it was because of all the worry.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57422aefa0a5359f044ce96b450dd36e, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0d8dc30472c1e565f92c342346a7b323, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1e36b10c0230fd266eacb6c93b866164, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 22646200
+    RestlessExitVolume: 22643000
+    FrenzyEnterVolume: 22692600
+    FrenzyExitVolume: 22683000

@@ -39,12 +39,19 @@ namespace CosmicShore.Editor
                 if (go && go.GetComponent<NetworkObject>()) networked.Add(go);
             }
 
-            // Group by PREFAB, never by config: four fauna prefabs are referenced by 42 configs,
-            // and a line per config reports one fact 42 times. The prefab is the thing an author
-            // would actually change.
-            var staged = new Dictionary<GameObject, List<string>>();   // rig present, opt-in off - fine
-            var bare = new Dictionary<GameObject, List<string>>();     // NetworkObject, no rig - a real stray
-            var broken = new Dictionary<GameObject, List<string>>();   // opt-in ON, rig incomplete - dead opt-in
+            // Group by PREFAB, never by config: a handful of fauna prefabs are referenced by hundreds of configs,
+            // and a line per config reports one fact hundreds of times. The prefab is what an author would change.
+            //
+            // The rule since the fauna stream (Docs/ECOSYSTEM_NETWORK_SYNC.md §3, §5; 2026-12-12): a creature carries
+            // NO network layer of its own - a networked species rides its cell's ONE stream (FaunaPopulationSync).
+            //   - a fauna prefab with a NetworkObject is a stray: pure liability (B16), remove it;
+            //   - an opt-in (NetworkSynced) is DEAD when the stream cannot fly it: its config is missing from the
+            //     species catalog (the stream names a species by its catalog index), or its creature class is one the
+            //     stream does not fly yet (FaunaNetworkSync.StreamFlies: today LightFauna and Boid and their subclasses).
+            var strays = new Dictionary<GameObject, List<string>>();
+            var deadOptIns = new Dictionary<GameObject, List<string>>();
+            var flown = new Dictionary<GameObject, List<string>>();
+            var catalog = AssetDatabase.LoadAssetAtPath<EcologySpeciesCatalog>(EcologySpeciesCatalogPath);
 
             foreach (var guid in AssetDatabase.FindAssets("t:FaunaConfigurationSO"))
             {
@@ -53,46 +60,37 @@ namespace CosmicShore.Editor
                 if (!cfg || !cfg.FaunaPrefab) continue;
 
                 var prefabGo = cfg.FaunaPrefab.gameObject;
-                bool hasNetObj = prefabGo.GetComponentInChildren<NetworkObject>(true);
-                bool hasRig = prefabGo.GetComponentInChildren<FaunaNetworkSync>(true);
+                if (prefabGo.GetComponentInChildren<NetworkObject>(true)) Add(strays, prefabGo, cfg.name);
+                if (!cfg.NetworkSynced) continue;
 
-                if (cfg.NetworkSynced)
-                {
-                    if (!hasNetObj || !hasRig) Add(broken, prefabGo, cfg.name);
-                    continue;
-                }
-
-                if (!hasNetObj) continue;                       // nothing to say - no network layer at all
-                Add(hasRig ? staged : bare, prefabGo, cfg.name);
+                bool listed = catalog && catalog.IndexOf(cfg) != EcologySpeciesCatalog.None;
+                if (!listed || !FaunaNetworkSync.StreamFlies(cfg.FaunaPrefab)) Add(deadOptIns, prefabGo, cfg.name);
+                else Add(flown, prefabGo, cfg.name);
             }
 
-            // The expected, correct state: the replication rig is staged on the prefab and every
-            // config leaves the opt-in off (Docs/ECOSYSTEM_NETWORK_SYNC.md). Creatures are stripped
-            // at birth by NetworkSceneObjectGuard, so this costs a little work per spawn and
-            // nothing else. Informational - NOT a defect to go fix.
-            foreach (var pair in staged)
-                Debug.Log($"[StrayNetworkObjects] '{pair.Key.name}' carries the staged replication rig " +
-                          $"(NetworkObject + FaunaNetworkSync) and all {pair.Value.Count} of its config(s) leave " +
-                          "NetworkSynced OFF - the documented pre-rollout state. Creatures are stripped at birth " +
-                          "by NetworkSceneObjectGuard; nothing to do.", pair.Key);
+            if (!catalog)
+                Debug.LogError($"[StrayNetworkObjects] the species catalog is missing ({EcologySpeciesCatalogPath}): " +
+                               "run python3 Tools/Build/author_ecology_species_catalog.py. Every opt-in is dead without it.");
 
-            foreach (var pair in bare)
-                Debug.LogWarning($"[StrayNetworkObjects] '{pair.Key.name}' carries a NetworkObject but NO " +
-                                 "FaunaNetworkSync - it is not staged for replication, so the NetworkObject is " +
-                                 "pure liability and should be removed from the prefab. Configs: " +
-                                 string.Join(", ", pair.Value), pair.Key);
+            foreach (var pair in strays)
+                Debug.LogWarning($"[StrayNetworkObjects] '{pair.Key.name}' carries a NetworkObject. No creature needs " +
+                                 "one since the fauna stream (a networked species rides FaunaPopulationSync), so it is " +
+                                 "pure liability: remove it from the prefab. Configs: " + string.Join(", ", pair.Value), pair.Key);
 
-            foreach (var pair in broken)
-                Debug.LogError($"[StrayNetworkObjects] '{pair.Key.name}' is opted IN (NetworkSynced) but its " +
-                               "replication rig is incomplete - it needs BOTH a NetworkObject and a " +
-                               "FaunaNetworkSync, or the opt-in silently does nothing. Configs: " +
+            foreach (var pair in deadOptIns)
+                Debug.LogError($"[StrayNetworkObjects] '{pair.Key.name}' is opted IN (NetworkSynced) but the stream " +
+                               "cannot fly it: its config is not in the species catalog (regenerate it) or its class " +
+                               $"({(pair.Key.TryGetComponent(out Fauna f) ? f.GetType().Name : "no Fauna")}) is not one the stream flies yet " +
+                               "(FaunaNetworkSync.StreamFlies). The opt-in would leave guests with no creature. Configs: " +
                                string.Join(", ", pair.Value), pair.Key);
 
             Debug.Log($"[StrayNetworkObjects] {networked.Count} prefab(s) carry a root NetworkObject: " +
                       string.Join(", ", networked.Select(g => g.name).OrderBy(n => n)));
-            Debug.Log($"[StrayNetworkObjects] Fauna: {staged.Count} prefab(s) staged for rollout (OK), " +
-                      $"{bare.Count} unstaged stray(s), {broken.Count} broken opt-in(s).");
+            Debug.Log($"[StrayNetworkObjects] Fauna: {flown.Count} prefab(s) flown on the stream, {strays.Count} " +
+                      $"stray NetworkObject(s), {deadOptIns.Count} dead opt-in(s).");
         }
+
+        const string EcologySpeciesCatalogPath = "Assets/_SO_Assets/Lifeforms/EcologySpeciesCatalog.asset";
 
         static void Add(Dictionary<GameObject, List<string>> map, GameObject key, string value)
         {

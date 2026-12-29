@@ -69,18 +69,28 @@ namespace CosmicShore.Engine
             return new Bounds((min + max) * 0.5f, max - min);
         }
 
+        // Never written in place and never handed out: an array two renderers share would let a change to one
+        // recolour the other (a crystal kept the see-through material of the pickup effect that copied it).
         Material[] _materials = System.Array.Empty<Material>();
 
+        /// <summary>Port: the material slots without Unity's copy, for the renderer's per-frame reads. Read only.</summary>
+        public System.ReadOnlySpan<Material> MaterialSlots => _materials;
+
+        static Material[] CopyOf(Material[] slots) =>
+            slots is { Length: > 0 } ? (Material[])slots.Clone() : System.Array.Empty<Material>();
+
+        /// <summary>As in Unity, the array is a copy both ways: changing an element does nothing until it is set back.</summary>
         public Material[] materials
         {
-            get => _materials;
-            set { _materials = value ?? System.Array.Empty<Material>(); MarkRenderDirty(); }
+            get => sharedMaterials;
+            set => sharedMaterials = value;
         }
 
+        /// <inheritdoc cref="materials"/>
         public Material[] sharedMaterials
         {
-            get => _materials;
-            set { _materials = value ?? System.Array.Empty<Material>(); MarkRenderDirty(); }
+            get => CopyOf(_materials);
+            set { _materials = CopyOf(value); MarkRenderDirty(); }
         }
 
         public Material material
@@ -88,8 +98,10 @@ namespace CosmicShore.Engine
             get => _materials.Length > 0 ? _materials[0] : null;
             set
             {
-                if (_materials.Length == 0) _materials = new Material[1];
-                _materials[0] = value;
+                // A new array, because an instantiated renderer may still hold its source's.
+                var slots = _materials.Length == 0 ? new Material[1] : (Material[])_materials.Clone();
+                slots[0] = value;
+                _materials = slots;
                 MarkRenderDirty();
             }
         }

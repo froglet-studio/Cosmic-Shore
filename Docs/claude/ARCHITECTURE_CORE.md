@@ -214,7 +214,8 @@ Bootstrap Scene (build index 0)
 │   ├─ StartAuthentication()  ← fire-and-forget
 │   │   ├─ UnityServices.InitializeAsync()
 │   │   ├─ WireAuthEventsOnce()
-│   │   ├─ SignInAnonymouslyAsync()
+│   │   ├─ SignInAnonymouslyAsync(), only with a saved session, a platform sign-in or an automatic run
+│   │   │   (BootSignsIn); otherwise the Authentication scene's sign-in window asks the player
 │   │   └─ OnSignInSuccess() → AuthenticationData SOAP events
 │   │       └─ OnSignedIn.Raise() ──► PlayerDataService.HandleSignedIn()
 │   │                                  └─ CloudSave load/merge → IsInitialized = true

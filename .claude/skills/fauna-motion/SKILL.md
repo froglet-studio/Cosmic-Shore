@@ -20,7 +20,7 @@ Read `/fauna` §3-4 first (the four motion tiers, and what silently denies sway)
 | **stroke** | `FaunaGait.StrokeThrust`, `GrownLimbDriver.ThrustPhase` | one cos | a pulse swimmer surges on its power stroke, read off the wave the shader draws |
 | **wave** | `SpindleGrownSway.hlsl` (`S sin t + C cos t` baked per vertex by `unity_port.py`) | zero CPU | every vertex's own stroke, a limb's wave adding to its parent's |
 | **gait** | `GrownLimbDriver.AdvanceGait` | MPB writes only while it changes | the mood's / a surge's beat and size on the wave, phase-continuous |
-| **turn** | `GrownLimbDriver.AnswerTheTurn` | one MPB while turning | lag, stroke asymmetry, aileron twist, bank |
+| **turn** | `FaunaTurnField` in `GrownLimbDriver`; `ShapeshifterRagdoll` for a morph skin | one MPB while turning | the body bends through its turn instead of pivoting (section 3.5); stroke asymmetry and bank on top |
 | **riders** | `GrownLimbDriver.CarryRiders` | per prism | prisms (colliders) ride the same wave on the CPU |
 | **triggers** | `FaunaAttackDriver` (added on demand) | only while playing | attack (wind-up, strike, recoil) and boost (streamline) |
 | **path** | `ShapeshifterSerpent` + `ShapeshifterColony.SwimThePath` (PR #2902) | per member | a long body traces the head's own trail |
@@ -75,6 +75,28 @@ for a jet `possession.motion = {"kind": "pulse", ...}` - and its prisms must sit
 power stroke is read off them (`GrownLimbDriver.FindTheStroke`; a body whose riders don't open and close has no stroke
 and swims at the mood's speed alone).
 
+## 3.5 Turning: the body follows its head
+
+Garrett, 2026-12-17: "right now the weakest part of the fauna is their animations". A model that rotates about one point
+looks like a toy; a shark turns its head and the body follows. Three answers were compared on a playable page and he
+picked by eye: "the learned field balanced is perfect for the fauna and the ragdoll chain is perfect for the
+shapeshifters."
+
+| body | what bends it | what you do |
+|---|---|---|
+| a grown creature (`unity_port.py`) | the learned turn field, `offset = A(turn history) x phi(vertex)`; zero when it swims straight | nothing: the port bakes `phi` into the mesh. `"unity": {"turn_field": "smooth"}` in a spec picks the calmer field, `"off"` none. Re-run the port after any reshape |
+| a shapeshifter's skin, a colony member | the ragdoll chain (`ShapeshifterRagdoll`, stiffness 0.5): hand-made, not learned | nothing |
+| a serpent | its own path (rule 3) | nothing on the spine |
+
+- **A wobble while turning comes from the STEERING, not the bend.** Four fixes to the network failed; low-passing the
+  creature's motion AND heading over 0.2 s fixed it (`LightFaunaDataSO.steeringSmoothingSeconds`: wobble down 44%, slip
+  down 29%; the port writes it). Check it is set before touching a field.
+- Judge a turn by five numbers: slip (skin sliding sideways), limb drag, edge stretch, head drift, jerk. Following the
+  path exactly has the least slip and folds a brittlestar's arms, so less slip alone is not better.
+- A single matrix fitted to the network explains 99% of it, and Garrett says it "seems just as good". PR #3026
+  (open on 2026-12-21) makes it the default with a switch: read its state before changing this layer.
+- The trainers are not in the repository (`fauna_kit/turn_field/` holds the shipped fields and the bake).
+
 ## 4. The Jewel Wasp's triggers on any host
 
 RT (attack) calls `Fauna.PlayPossessionAttack(target, seconds)`; LT (boost) calls `Fauna.PlayPossessionBoost(seconds)`
@@ -105,6 +127,7 @@ run `gait.py --golden`, and paste the numbers into `Assets/_Scripts/Tests/Editor
 - [ ] `animate.py <key>` rendered and looked at; for a jet, LOCK >= 0.65.
 - [ ] `gait.py --check` passes (only if the arithmetic changed).
 - [ ] Nothing new runs per frame at rest (rule 9); no allocation in Update/LateUpdate (rule 8).
+- [ ] It bends through a turn, and `steeringSmoothingSeconds` is set on its data asset.
 - [ ] Attack and boost look right on it (`--triggers`), or it overrides them with its own.
 - [ ] A long body: the path carries the S (rule 3; `/shapeshifter`, `ShapeshifterSerpent`).
 - [ ] What only Unity can judge is a row in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.

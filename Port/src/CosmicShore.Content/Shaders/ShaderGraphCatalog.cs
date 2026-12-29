@@ -53,6 +53,20 @@ namespace CosmicShore.Content.Shaders
             });
         }
 
+        readonly ConcurrentDictionary<(string, int), ScreenPassProgram> _screenPasses = new();
+
+        /// <summary>The <see cref="Shader.ScreenPassCompiler"/> hook: pass N of a hand-written .shader, translated once.</summary>
+        public ScreenPassProgram ScreenPass(Shader shader, int pass)
+        {
+            if (shader?.Guid == null) return null;
+            return _screenPasses.GetOrAdd((shader.Guid, pass), k =>
+            {
+                var path = _db.PathOf(k.Item1);
+                if (path == null || IsGraphPath(path) || !File.Exists(path)) return new ScreenPassProgram { Error = $"{shader.name}: no .shader source" };
+                return ScreenPassShaders.For(path, k.Item2);
+            });
+        }
+
         /// <summary>The <see cref="Shader.GraphCompiler"/> hook.</summary>
         public ShaderGraphProgram For(Shader shader) => shader?.Guid == null ? null : For(shader.Guid, shader.name);
 

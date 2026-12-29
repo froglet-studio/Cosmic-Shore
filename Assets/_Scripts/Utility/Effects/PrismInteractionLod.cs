@@ -178,6 +178,8 @@ namespace CosmicShore.Utility
             // A device without Entities Graphics draws consumptions on the capped MeshRenderer carrier (§4.11).
             if (CosmicShore.ECS.PrismMeshRendererStamps.Active) return false;
             if (!PrismDebris.TryGetImplosionDuration(out float life) || life <= 0f) return false;
+            // A black hole's meal is drawn as its accretion disk (Docs/BLACK_HOLE.md §5.6): same cut, ladder and caps.
+            BlackHoleWarp.TryGetDisk(target, out var disk);
 
             if (PrismCollisionBurst.CanAccept(cfg) && TryMeasure(position, scale, out float fraction))
             {
@@ -187,7 +189,8 @@ namespace CosmicShore.Utility
                 {
                     var mesh = MeshOfLevel(depth, cfg);
                     if (!PrismCollisionBurst.FitsTriangles(cfg, PrismCollisionBurst.TrianglesOf(mesh))) continue;
-                    if (PrismCollisionBurst.TryRequestSuction(position, rotation, scale, bright, dark, target, life, mesh))
+                    if (PrismCollisionBurst.TryRequestSuction(position, rotation, scale, bright, dark, target, life, mesh,
+                            disk: disk))
                         return true;
                     break;
                 }
@@ -195,7 +198,7 @@ namespace CosmicShore.Utility
 
             return cfg.SuctionAsFragments &&
                    PrismCollisionBurst.TryRequestSuction(position, rotation, scale, bright, dark, target, life,
-                       MeshOfLevel(0, cfg), level0: true);
+                       MeshOfLevel(0, cfg), level0: true, disk: disk);
         }
 
         /// <summary>

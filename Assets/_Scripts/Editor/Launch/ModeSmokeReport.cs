@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 using System.Text.RegularExpressions;
+using CosmicShore.RealPlay;
 using UnityEngine;
 
 namespace CosmicShore.Editor
@@ -47,6 +48,9 @@ namespace CosmicShore.Editor
         public string harnessFault = "";
 
         // Context for a person reading a failure.
+        /// <summary>A fidelity setup only: how many times the run raised the game's turn-end event because the match
+        /// had not ended by itself within its budget (<see cref="RealPlayResult.turnEndsRaised"/>). 0: it ended by itself.</summary>
+        public int turnEndsRaised;
         public int turnsEnded;
         public bool winnerCalculated;
         public float gameSeconds;
@@ -58,6 +62,20 @@ namespace CosmicShore.Editor
         public int errorsInMatch;
         public int errorsAtExit;
         public List<string> firstErrors = new();
+
+        // The fidelity run (Docs/LAUNCH/SMOKE_TEST.md): this entry is ONE setup of the card, launched from the real
+        // launch panel. "" for a plain smoke entry.
+        /// <summary>"" (plain smoke), "default", "random" or "remembered".</summary>
+        public string setup = "";
+        /// <summary>The setup's place in the card's list ("default", "r1", "r2", "remembered"): with the mode, the entry's name.</summary>
+        public string setupLabel = "";
+        public int seed;
+        public bool rematch;
+        /// <summary>What the panel showed, what was launched, what the match seated and what the end screen reported.</summary>
+        public RealPlayResult fidelity = new();
+
+        /// <summary>The entry's name in files and reports: the mode, and the setup for a fidelity entry.</summary>
+        public string Label => string.IsNullOrEmpty(setupLabel) ? mode : mode + "." + setupLabel;
 
         /// <summary>Sets <see cref="status"/> and <see cref="failure"/> from the facts. Skipped results stay skipped.</summary>
         public void Evaluate()
@@ -78,9 +96,26 @@ namespace CosmicShore.Editor
             if (aiSeats < seats) return $"{seats - aiSeats} of {seats} seats were not flown by the AI";
             if (movingSeats < 1) return "no AI vessel moved";
             if (!gameEnded) return $"the game-over event never fired within {matchBudgetSeconds:0} game seconds";
+            string unfaithful = FidelityFailure();
+            if (unfaithful != null) return unfaithful;
             if (exceptions > 0) return $"{exceptions} exception(s) logged";
             if (errors > 0) return $"{errors} error(s) logged";
             return "";
+        }
+
+        /// <summary>The fidelity check of a setup entry: every stage was read, and none differs from what the panel showed.</summary>
+        string FidelityFailure()
+        {
+            if (string.IsNullOrEmpty(setup)) return null;
+            if (fidelity == null || !fidelity.ran) return "the fidelity run did not record this setup";
+            if (!fidelity.shown.read) return "what the launch panel showed was not read";
+            if (!fidelity.launched.read) return "the launch data was not read";
+            if (!fidelity.seated.read) return "the seats in the game scene were not read";
+            if (!fidelity.reported.read) return "the end screen's scoreboard was not read";
+            if (fidelity.mismatches.Count == 0) return null;
+            var m = fidelity.mismatches[0];
+            return $"{fidelity.mismatches.Count} fidelity mismatch(es); first: {m.stage} {m.field} is '{m.actual}', the panel showed '{m.shown}' " +
+                   $"(card {mode}, setup {setupLabel}, seed {seed})";
         }
 
         /// <summary>The launch-status component id for <paramref name="modeName"/>: "smoke-" + kebab-case ("SkimRace" -> "smoke-skim-race").</summary>
@@ -110,6 +145,10 @@ namespace CosmicShore.Editor
         public float timeScale;
         public string aiDifficulty = "";
         public bool batchMode;
+        /// <summary>"" for the plain smoke; "quick" or "full" for a fidelity run (every entry is one setup of a card).</summary>
+        public string fidelity = "";
+        /// <summary>What played the run: "unity" (this editor) or "amoebius" (Tools/Launch/realplay_amoebius.py).</summary>
+        public string engine = "unity";
         /// <summary>False when the editor's Live end-condition counts differ from the Build baseline a player build ships.</summary>
         public bool endConditionsMatchBuild = true;
         public List<ModeSmokeResult> modes = new();
@@ -162,7 +201,7 @@ namespace CosmicShore.Editor
             File.WriteAllText(Path.Combine(directory, "summary.json"), JsonUtility.ToJson(summary, true));
             foreach (var m in summary.modes)
                 if (m.status != ModeSmokeResult.NotRun)
-                    File.WriteAllText(Path.Combine(directory, "modes", m.mode + ".json"), JsonUtility.ToJson(m, true));
+                    File.WriteAllText(Path.Combine(directory, "modes", m.Label + ".json"), JsonUtility.ToJson(m, true));
             File.WriteAllText(Path.Combine(directory, "junit.xml"), JUnit(summary));
         }
 
@@ -193,7 +232,7 @@ namespace CosmicShore.Editor
 
             foreach (var m in summary.modes)
             {
-                sb.Append("    <testcase classname=\"ModeSmoke\" name=\"").Append(Xml(m.mode))
+                sb.Append("    <testcase classname=\"ModeSmoke\" name=\"").Append(Xml(m.Label))
                   .Append("\" time=\"").Append(m.wallSeconds.ToString("F1", inv)).Append("\">\n");
                 if (m.status == ModeSmokeResult.Skipped)
                     sb.Append("      <skipped message=\"").Append(Xml(m.skipReason)).Append("\"/>\n");
@@ -218,12 +257,21 @@ namespace CosmicShore.Editor
               .Append(" phase=").Append(m.phaseReached).Append('\n');
             sb.Append("seats=").Append(m.seats).Append(" ai=").Append(m.aiSeats).Append(" moving=").Append(m.movingSeats)
               .Append(" gameEnded=").Append(m.gameEnded ? "yes" : "no").Append(" turnsEnded=").Append(m.turnsEnded)
+              .Append(" turnEndsRaised=").Append(m.turnEndsRaised)
               .Append(" gameSeconds=").Append(m.gameSeconds.ToString("F1", inv))
               .Append(" wallSeconds=").Append(m.wallSeconds.ToString("F1", inv)).Append('\n');
             sb.Append("errors=").Append(m.errors).Append(" exceptions=").Append(m.exceptions)
               .Append(" (boot ").Append(m.errorsAtBoot).Append(", match ").Append(m.errorsInMatch)
               .Append(", exit ").Append(m.errorsAtExit).Append(")\n");
             if (!string.IsNullOrEmpty(m.notes)) sb.Append("notes: ").Append(m.notes).Append('\n');
+            if (!string.IsNullOrEmpty(m.setup) && m.fidelity != null)
+            {
+                sb.Append("setup=").Append(m.setupLabel).Append(" seed=").Append(m.seed)
+                  .Append(" presses: ").Append(string.Join("; ", m.fidelity.actions)).Append('\n');
+                foreach (var x in m.fidelity.mismatches)
+                    sb.Append("MISMATCH ").Append(x.stage).Append(' ').Append(x.field).Append(": shown '").Append(x.shown)
+                      .Append("', actual '").Append(x.actual).Append("'\n");
+            }
             foreach (var e in m.firstErrors) sb.Append(e).Append('\n');
             return sb.ToString();
         }

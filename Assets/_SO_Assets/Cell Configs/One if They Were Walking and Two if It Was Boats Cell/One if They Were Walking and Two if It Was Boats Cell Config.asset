@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One if They Were Walking and Two if It Was Boats Cell Config
+  m_EditorClassIdentifier:
+  CellName: One if They Were Walking and Two if It Was Boats
+  Description: There were soldiers in the town, and they were going to go and get all of the gunpowder in the middle of the night, and nobody knew which way. They could walk round, or they could go over the water. So he said to the man who does the church, you go up the tower, and when you know, you put a lantern in the window. Put one if they are walking and put two if it is boats. And he went and he stood on the other side. And somebody had rowed him right past a big ship with guns on, and they had wrapped a petticoat round the oars so that they did not squeak. And he waited. And there was one. And then there was another one. So he got on a horse, and it was not even his horse, and he went and banged on everybody's door. And there was another man who did it as well, and he got further, and nobody knows his name because it does not go with anything. And they pinched the horse.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c8e49f58fb2a87d303cffb4bb4d97027, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: de9c3115a9148a9e750d84f584bf8e35, type: 3}
+  Sky: {fileID: 2100000, guid: c2e1362e8a1c77ac5b539fd0c6242819, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 61e812aa9134856f37f38cb7fb7a34f9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 11e8f35da78453924fbc401114e34a50, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 87503200
+    RestlessExitVolume: 87500000
+    FrenzyEnterVolume: 87550600
+    FrenzyExitVolume: 87541000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is the One Next Door That Is for Sale Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is the One Next Door That Is for Sale
+  Description: The core is the bath. He gets in it at two on a Saturday, with the paper. And he heard the door go. It was open for the cat. There are ninety of them, and they have all got the bit of paper, and it says three bedrooms and a nice light landing. They have been through the front room, and somebody has knocked on the wall and somebody else has nodded. They have been in the cupboards. A man with a tape has measured the cat. They came through here at about ten past, and a lady said that she would have all of this out, and she was looking at him. So he moved his duck. He did not like to say. It is number thirty-two. They have been so nice about the landing. And he has had a look at the bit of paper, somebody had left one on the side, and he did not know that it got the sun in the morning. He has put in an offer.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 06a3704c41c27f9ca887f555c38757ad, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 551c3f22cd80735bf77b634db1bc896a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: cdf1e3f16521e0ae28c3506fcfc51e93, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b60feab70c67cab412fa9cbea987c72c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 37911bb6fa5966b15833cf2e74e76b06, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12400
+    RestlessExit: 12200
+    FrenzyEnter: 25900
+    FrenzyExit: 25300
+    RestlessEnterVolume: 339796200
+    RestlessExitVolume: 339793000
+    FrenzyEnterVolume: 339857600
+    FrenzyExitVolume: 339848000

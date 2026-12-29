@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Put That Sign Up Himself Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Put That Sign Up Himself
+  Description: The core is the bump. It is today's. There is a giant in the side of Hart Fell and he is called Big Lennard, and it is a nice dry cave, only there is a beam. It is right across where you come out of the bedroom. He hit his head on it the first morning. So he put a sign up, he did it very carefully, it says DUCK, and he did it in gold. And he has hit his head on it every morning since. It is four hundred and eleven years. There is a dent in the beam and it fits him. You can hear it in the village, they put their clocks right by it. And there is a small man next door, a Mr. Tibb, and he could not stand it. So he went in at night, with a jack, when Lennard was snoring. He put that beam up by the width of one penny, and he did it the next night, and the next. He never said. He did eleven years of that. And it was this morning, and it was high enough at last, you could have got a horse through on its back legs. Mr. Tibb was behind the coal to watch. And Lennard came out of the bedroom, and he stopped, and he looked at the sign. And he remembered. He was so pleased. It was the first time in his life. He ducked. He went right down, he did it beautifully, and he hit his head on the table.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fb47b19a23aca15d7ae64bbc4543d306, type: 3}
+  Sky: {fileID: 2100000, guid: 6b415a39143a6efb7562bc36d3cb6a4a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4bd6dff281466ca572f23f370a0a7ce9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a1fdd2a06560511e85c15012614924cf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 20900
+    FrenzyExit: 20300
+    RestlessEnterVolume: 151482200
+    RestlessExitVolume: 151479000
+    FrenzyEnterVolume: 151535600
+    FrenzyExitVolume: 151526000

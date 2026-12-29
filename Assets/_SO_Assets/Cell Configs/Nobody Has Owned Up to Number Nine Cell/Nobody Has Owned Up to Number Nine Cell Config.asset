@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Has Owned Up to Number Nine Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Has Owned Up to Number Nine
+  Description: The core is number nine. They have all got a number, and a label. There is rain on a hot road. There is the inside of the car that you went on your holidays in. There is a match, just after, and there is the box that new shoes come in, and there is Sunday, which is gravy, and ironing, and something wet on the radiator. People come up from the village, and they go along with their hands behind them, and Mr Pettifer has got the key. You can have the lid off for as long as it takes to count to three, or it wears out. And nobody has owned up to number nine. It was here before he was. It has got two lids on, and a brick. And on Thursday there was a lady, and she had come on two buses. She said that it was for her gran. They have got nineteen grans. There is lavender, and there is soap, and mothballs, and a very good one with pastry. And she went along all of them. And she said, no, thank you, it is not one of those, and never mind. And she had got her gloves on. And Mr Pettifer had only taken the brick off for a minute so that he could dust. And she stopped. It is cabbage. It is cabbage, and paraffin, and an old wet dog, and something has boiled over. And he counted to three. And he looked at her, and he counted to three again, and he has gone and put the kettle on, and he has not put back the lid.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 42bbd212958efb65347413dc921aa089, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57904862ee81b64a55302f57728d785f, type: 3}
+  Sky: {fileID: 2100000, guid: 1ac03e7f0a1b4d1939ecde1292af612a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d397cbc35be60c2d1277836c8306508c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e24e1a7949ae780c82d55e8e76fb26c8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11500
+    RestlessExit: 11300
+    FrenzyEnter: 23400
+    FrenzyExit: 22800
+    RestlessEnterVolume: 196778200
+    RestlessExitVolume: 196775000
+    FrenzyEnterVolume: 196840600
+    FrenzyExitVolume: 196831000

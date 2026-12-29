@@ -11,6 +11,62 @@
 - **SOAP tests**: `Assets/_Scripts/Tests/Editor/SoapCoreTests.cs` (behaviour) and `SoapFormatTests.cs` (the asset format our SOAP shares with the Obvious plugin it replaced on 2026-11-06; `Docs/claude/ARCHITECTURE_CORE.md` § SOAP)
 - **Test scenes**: `Assets/_Scenes/TestInput/`, `Assets/_Scenes/Game_TestDesign/`
 
+### Headless: one command, no Unity editor (2026-12-13)
+
+**`python3 Tools/Build/headless_check.py`** (fast tier, every commit) and **`--full`** (before a merge) run every
+headless layer and print one table: the `/ship` gates and the reference compile, every discovered
+`Tools/Build/*_harness`, and, in the full tier, **every EditMode test file executed on Amoebius and judged against the
+merge base** (`Tools/Build/editmode_headless/run.py`: 7,071 tests ran on 2026-12-13, where none ran headless before).
+A layer that could not run is never reported as passed. `bash Tools/Build/ensure_dotnet.sh [--sdk]` installs the .NET
+roots a cloud session lacks (27 s). The measured inventory, what each layer proves and does not, the gap ranking and
+the next upgrades: [`Docs/Testing/HEADLESS.md`](../Testing/HEADLESS.md). It does not replace the verify rule below or
+the real editor.
+
+### Arcade and arena cards: one headless command (2026-12-13)
+
+`python3 Tools/Build/arcade_fidelity.py` (or `bash Tools/Build/arcade_fidelity_harness/run.sh`) checks every card on
+the Arcade and Arena rosters with no Unity and no per-game code, so a new card is covered the moment it is listed:
+
+- **contract** (about 3 s): the card has the standard architecture, launch panel, spawner, scoreboard, results, domains
+  (`check_arcade_contract.py`, `Docs/Reports/ARCADE_CONTRACT.md`).
+- **matrix** (about 100 s for 91 cards, 25 s of it the tests and the rest the build; about 3 minutes for the first
+  build after a merge): the card is opened on the real configure modal on
+  the engine port, a player's presses (or none) are made, Start is pressed, and what was PRESSED = what the panel
+  SHOWED = what its pedestals DREW = what was LAUNCHED = what was SEATED = what the scoreboard REPORTS; Play Again
+  must seat the same match, and the card opened again must show what was last launched
+  (`ArcadeLaunchFidelityMatrixTests`, `Docs/Reports/ARCADE_LAUNCH_FIDELITY.md`).
+- **real play** (`--realplay`, minutes): the game is started headless on Amoebius and plays the card from the menu to
+  the end screen, reading the panel's widgets, the vessels in the scene and the scoreboard's text
+  (`Tools/Launch/realplay_amoebius.py`, `Docs/LAUNCH/SMOKE_TEST.md` "The fidelity run",
+  `Docs/Reports/ARCADE_REALPLAY_FIDELITY.md`). A played setup is a MISMATCH, UNFINISHED (a stage was never read, most
+  often because the player stopped: not a pass) or clean; errors a match logged are listed and do not change the
+  verdict. A match that has not ended by itself within its budget is ended through the game's own turn-end event, so
+  its end screen is still read and judged; those matches are counted, not failed. A race (a gate race, Skim Race) is
+  never ended that way, because a turn end nobody finished restarts it: it keeps the full budget to finish by itself.
+  `--match-seconds 90` makes a sweep of every card fast on that basis, and `--share K/N` splits that sweep over N
+  machines. The same run in Unity:
+  `FrogletTools > Build > Mode Smoke Test > Run Fidelity Quick Set`, and `--only realplay --played <its -smokeOut
+  folder>` judges that run with the same rules.
+
+**Inside the full headless check.** `headless_check.py --full` (the section above) finds
+`Tools/Build/arcade_fidelity_harness` and runs it with the other harnesses (contract and matrix; 135 s on 2026-12-19
+beside three others), and its EditMode layer runs the matrix's test class among every other test file (120 cases).
+`python3 Tools/Build/headless_check.py --harness arcade_fidelity` runs the harness alone. It is in the full tier
+only: the fast tier takes recorded harnesses quickest first inside a 75 s budget, which is spent before this one.
+Real play and the mutation audit are in neither tier.
+
+**Does the matrix notice a broken game?** `python3 Tools/Build/arcade_fidelity_mutations.py --jobs 2` (about 48
+minutes; not part of the one command) breaks the game's launch chain one line at a time, 44 breaks, runs the
+matrix on each and fails when a break leaves every card green (`Docs/Reports/ARCADE_FIDELITY_MUTATIONS.md`). Run it
+after a change to the matrix, the rig or the launch chain, and add a mutation with every new line that carries a
+launch term (a new setting on the panel). `--list` says whether each mutation still applies to the code;
+`--only <id>` runs one, in about two minutes.
+
+`--card <Mode>` checks one card and lists what each played setup's panel showed at Start (`[r1, seed 20349214] I1,
+4 seats: Jade (you, AI Medium, AI Medium); Ruby (AI Medium)`); a mismatch prints the card, the setup, its seed and
+the field, and the same arguments reproduce it. Exit 0 clean, 1 a finding or mismatch, 2 a layer could not run or a
+played setup did not finish. A pass on the engine port is not a Unity pass.
+
 ### Build & CI
 
 Workflows in `.github/workflows/` (2026-10-29):

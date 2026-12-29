@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everything You Ever Dropped Off a Boat Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everything You Ever Dropped Off a Boat
+  Description: If you drop something off a boat, it is his. It does not matter if it was an accident. He has got a big box down there, and it goes on for miles, and it is where it all goes. There are anchors and there are spoons. There is somebody's glasses. There are three hundred and one cannons and there is a piano. And there are quite a lot of sailors. They do not mind. It is ever so quiet. And he has got great big round eyes like saucers and three rows of teeth, and horns, and a tail, and blue smoke comes out of his nose. And when there is going to be a storm he goes and sits up in the rigging, just to have a look at what is coming. And nobody knows what his first job was. Some people say that he had a pub, and that you went in for a drink, and you woke up at sea. And he had a big cupboard, and that was where he put you. So it is the same sort of thing really. He has just got a bigger one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5c650e50e6b35d23314d8bebe0da1921, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3ef7b8f109f31aebb362347f856bc47a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fcaec8110a9b28062e28e0794de7bc22, type: 3}
+  Sky: {fileID: 2100000, guid: 1f3d27148372bd7ce9d6c30b0a23fd7c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f119c375dc1db19cc030764f8ab85aa7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 494041f9026ce37196f541568e5484eb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 80255200
+    RestlessExitVolume: 80252000
+    FrenzyEnterVolume: 80301600
+    FrenzyExitVolume: 80292000

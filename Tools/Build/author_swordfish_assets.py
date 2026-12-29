@@ -74,12 +74,15 @@ RHINO_VESSEL_CONTAINER = os.path.join(VESSEL_CONTAINERS, "RhinoImpactorDataConta
 SWORDFISH_VESSEL_CONTAINER = os.path.join(VESSEL_CONTAINERS, "SwordfishImpactorDataContainer.asset")
 RHINO_SKIMMER_CONTAINER = os.path.join(SKIMMER_CONTAINERS, "RhinoSkimmerImpactorDataContainer.asset")
 ACTION_DIR = os.path.join(SO, "VesselActions", "Rhino")
-STEER_RIGHT = os.path.join(ACTION_DIR, "RhinoPloughSteerRightAction.asset")
+# The 2026-12-14 Rhino rework (rw-rhino-ubcxqh, RHINO_REWORK.md) retired the trigger steer: the right steer's asset,
+# script and executor became Rush IN PLACE (same guids) and the left steer was deleted. The authoring pass below is
+# history (it ran once, 2026-11-07); --check now holds the Rhino to the reworked kit.
+STEER_RIGHT = os.path.join(ACTION_DIR, "RhinoRushAction.asset")
 STEER_LEFT = os.path.join(ACTION_DIR, "RhinoPloughSteerLeftAction.asset")
 SCRIPTS = os.path.join(ROOT, "Assets", "_Scripts", "Controller", "Vessel")
-STEER_SO_META = os.path.join(SCRIPTS, "R_VesselActions", "Data Containers", "RhinoPloughSteerActionSO.cs.meta")
-STEER_EXEC_META = os.path.join(SCRIPTS, "R_VesselActions", "Executors", "RhinoPloughSteerExecutor.cs.meta")
-BLADE_META = os.path.join(SCRIPTS, "RhinoPloughBlade.cs.meta")
+STEER_SO_META = os.path.join(SCRIPTS, "R_VesselActions", "Data Containers", "RhinoRushActionSO.cs.meta")
+STEER_EXEC_META = os.path.join(SCRIPTS, "R_VesselActions", "Executors", "RhinoRushExecutor.cs.meta")
+BLADE_META = os.path.join(SCRIPTS, "RhinoPloughCone.cs.meta")
 
 # 24-27 are claimed on in-flight branches (Flea, Warden, Bulwark, Tempest), 28 is the Meerkat, 29 the Tiger Moth; 30 was
 # free on every origin branch on 2026-11-07.
@@ -520,7 +523,7 @@ def errors() -> list:
         if not cond:
             out.append(what)
 
-    for p in (PREFAB, MAP, CLASS_ASSET, SWORDFISH_VESSEL_CONTAINER, RHINO_SKIMMER_CONTAINER, STEER_RIGHT, STEER_LEFT):
+    for p in (PREFAB, MAP, CLASS_ASSET, SWORDFISH_VESSEL_CONTAINER, RHINO_SKIMMER_CONTAINER, STEER_RIGHT):
         need(os.path.exists(p) and os.path.exists(p + ".meta"), f"missing {os.path.relpath(p, ROOT)} (+ .meta)")
     if out:
         return out
@@ -549,10 +552,10 @@ def errors() -> list:
     for name, meta in SWORD_SCRIPTS.items():
         need(f"guid: {script_guid(meta)}, type: 3" not in rh, f"the Rhino still carries {name}")
     need(f"guid: {SWIPE_RIGHT_GUID}" not in rh and f"guid: {SWIPE_LEFT_GUID}" not in rh, "a sword swing is still bound on the Rhino")
-    need(rh.count(f"guid: {STEER_RIGHT_GUID}, type: 2") == 2 and rh.count(f"guid: {STEER_LEFT_GUID}, type: 2") == 2,
-         "LT / RT do not steer the plough on both the pad and touch")
-    need(f"guid: {guid_of(STEER_EXEC_META)}, type: 3" in rh, "the Rhino has no plough steer executor")
-    need(f"guid: {guid_of(BLADE_META)}, type: 3" in rh, "the Rhino has no plough blade (Space)")
+    need(f"guid: {STEER_RIGHT_GUID}, type: 2" in rh, "Rush is not bound on the Rhino (pad A / Space / the phone's Time card)")
+    need(f"guid: {STEER_LEFT_GUID}, type: 2" not in rh, "the retired plough steer is still bound on the Rhino")
+    need(f"guid: {guid_of(STEER_EXEC_META)}, type: 3" in rh, "the Rhino has no Rush executor")
+    need(f"guid: {guid_of(BLADE_META)}, type: 3" in rh, "the Rhino has no plough cone (Space)")
     need(f"  _nearFieldSkimmer: {{fileID: {NEAR_SKIMMER_ID}}}\n" in rh, "the Rhino lost its near-field skimmer (no crystals)")
     need(f"guid: {RHINO_SKIMMER_CONTAINER_GUID}," in rh and f"guid: {SWORD_SKIMMER_CONTAINER_GUID}," not in rh,
          "the Rhino's skimmer still cuts like the sword")
@@ -568,7 +571,8 @@ def errors() -> list:
     need(f"  vesselClass: {CLASS_ID}\n" in mp and "AbilityLabel: 'Energize'" in mp and "UpgradeLabel: 'Shield Breaker'" in mp,
          "the Swordfish map is not the sword kit on class 30")
     rm = read(RHINO_MAP)
-    for label in ("'Gore'", "'Gore Steal'", "'Heft'", "'Berm'", "'Blade'", "'Avalanche'", "'Momentum'", "'Slingshot'"):   # 2026-11-19 kit
+    for label in ("'Energize Prisms'", "'Recharge'", "'Braker Maker'", "'Berm'", "'Plow'", "'Avalanche'", "'Rush'",
+                  "'Invulnerable'"):   # the 2026-12-14 rework (rw-rhino-ubcxqh)
         need(label in rm, f"the Rhino's map has no {label}")
     need("'Energize'" not in rm and "'Afterimage'" not in rm and "'Blade Reach'" not in rm, "a sword card is on the Rhino's map")
     need(f"  Class: {CLASS_ID}\n" in read(CLASS_ASSET), "SO_Class_Swordfish is not class 30")
@@ -583,10 +587,7 @@ def errors() -> list:
     need(f"Prefab: {{fileID: {ROOT_GO}, guid: {PREFAB_GUID}, type: 3}}" in read(NETWORK_PREFABS),
          "DefaultNetworkPrefabs does not list the Swordfish's root GameObject")
     need(read(FUSION).count(f"  - vessel: {CLASS_ID}\n") == 4, "the Swordfish does not fuse all four elements")
-    for path, side in ((STEER_RIGHT, 0), (STEER_LEFT, 1)):
-        a = read(path)
-        need(f"guid: {guid_of(STEER_SO_META)}" in a and f"  side: {side}\n" in a,
-             f"{os.path.basename(path)} is not a {'right' if side == 0 else 'left'} plough steer")
+    need(f"guid: {guid_of(STEER_SO_META)}" in read(STEER_RIGHT), "RhinoRushAction.asset is not a RhinoRushActionSO")
     return out
 
 
@@ -610,7 +611,7 @@ def self_test() -> int:
         ("rhino surge back", RHINO_VESSEL_CONTAINER, read(RHINO_VESSEL_CONTAINER),
          read(RHINO_VESSEL_CONTAINER).replace("  vesselCrystalEffects:\n",
                                               f"  vesselCrystalEffects:\n  - {{fileID: 11400000, guid: {SURGE_EFFECT_GUID}, type: 2}}\n", 1)),
-        ("rhino map sword", RHINO_MAP, read(RHINO_MAP), read(RHINO_MAP).replace("'Furrow'", "'Blade Reach'", 1)),
+        ("rhino map sword", RHINO_MAP, read(RHINO_MAP), read(RHINO_MAP).replace("AbilityLabel: 'Plow'", "AbilityLabel: 'Blade Reach'", 1)),
     ]
     failed = 0
     for name, path, good, bad in cases:

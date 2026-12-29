@@ -196,6 +196,33 @@ namespace CosmicShore.UI
             return TemplateText.Fill(aiDifficultyLine, "difficulty", name);
         }
 
+        // ── What the lineup draws now (read back by RealPlayProbe; read-only) ──
+
+        /// <summary>How many pedestals the lineup has.</summary>
+        public int PedestalCount => pedestals.Length;
+
+        /// <summary>Pedestal <paramref name="index"/>, or null.</summary>
+        public ConfigureSeatPedestal Pedestal(int index) =>
+            index >= 0 && index < pedestals.Length ? pedestals[index] : null;
+
+        /// <summary>
+        /// The level an AI seat's status line names, read from the drawn text against the authored names. False when
+        /// the line names no level (the card offers no difficulty and the seat says only "AI").
+        /// </summary>
+        public bool TryReadShownLevel(string status, out AIDifficulty level)
+        {
+            level = 0;
+            if (string.IsNullOrEmpty(status) || difficultyNames == null) return false;
+            for (int i = 0; i < difficultyNames.Length; i++)
+            {
+                if (string.IsNullOrEmpty(difficultyNames[i])) continue;
+                if (status != TemplateText.Fill(aiDifficultyLine, "difficulty", difficultyNames[i])) continue;
+                level = (AIDifficulty)(i + 1);
+                return true;
+            }
+            return false;
+        }
+
         /// <summary>A stable portrait for an AI seat: the same seat shows the same face while the lobby is open.</summary>
         Sprite AiPortrait(int ordinal)
         {

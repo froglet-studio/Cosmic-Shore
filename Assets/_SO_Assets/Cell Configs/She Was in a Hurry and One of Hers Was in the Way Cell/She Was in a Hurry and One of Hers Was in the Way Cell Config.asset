@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Was in a Hurry and One of Hers Was in the Way Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Was in a Hurry and One of Hers Was in the Way
+  Description: It is a ship and it has got a great big spike on the front, and it is going in the side of another one. Queen Artemisia. It was at Salamis, and it was in four hundred and eighty BC, and it was the Persians and the Greeks. And she was on the Persian side and she had brought five ships. And she had said do not do it in the sea, they are better than us in the sea. And the King had said that is very interesting, and then he did it in the sea. And it was very thin there. And everybody was stuck. And there was a Greek one right behind her and it was getting nearer, and there was a prize for catching her, it was ten thousand, because they did not like it that she was a lady. And she looked in front. And there was a ship in the way, and it was one of hers, he was a king from round the corner, and they had had a row once. And she thought about it, and it did not take long. And she went straight in the side of him. And he went down. And the Greek one said oh, she must be one of ours. And he went off to chase somebody else. And King Xerxes was on a hill, on a gold chair, with a man to write it down. And he said who was that. And they said it is Artemisia, and she has sunk one. And nobody on it was left to say. And he said, my men have turned into women and my women have turned into men. And he gave her a suit of armour.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d594f79187bf68eefa8aaa686748505c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cad8fc2c6f785bae4e4e107660ec9eee, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 20390200
+    RestlessExitVolume: 20387000
+    FrenzyEnterVolume: 20436600
+    FrenzyExitVolume: 20427000

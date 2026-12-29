@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Gone Outside So That Nothing Would Fall on Him Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Gone Outside So That Nothing Would Fall on Him
+  Description: He wrote plays, and they were sad ones, and he had done about eighty. And he had got no hair left at all. And somebody who could tell the future had said to him, something is going to fall on your head. And he thought, it will be a roof. So he did not go indoors any more. He went and sat in a field, and there was nothing over him, it was only sky. And he had got his pen. And he was having a lovely time. And there was an eagle, and it had got a tortoise. And you cannot get into a tortoise. You have to take it up as high as you can go, and you have to find a rock, and it has to be a nice smooth one, and you let go. And it had been round twice, and it was all grass. And then it saw one, and the sun was on it, and it was very shiny. And it thought, that will do. And the tortoise had never been up there before, and it could see the sea. And it was not worried, because it did not know. And it was all right, it had got its shell on. And it walked off afterwards, and it did not look back. And they put on his gravestone that he had been in a battle, and they did not say about the tortoise.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d7fdd4e20141fad9c40b1149453f54a7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 7989283c7acc96e7d9981d2717a813dc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b15b0c108e6da549a65c8d45e7ef3bfb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0437a1246588f6436c6df3838259816b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 31579200
+    RestlessExitVolume: 31576000
+    FrenzyEnterVolume: 31625600
+    FrenzyExitVolume: 31616000

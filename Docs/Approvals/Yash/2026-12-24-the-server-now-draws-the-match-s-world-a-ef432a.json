@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-24-the-server-now-draws-the-match-s-world-a-ef432a",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-24T02:02:10+00:00",
+  "area": "Multiplayer config sync and arcade modes",
+  "summary": "The server now draws the match's world and sends it with the game config (protocol 57 to 58), and nine arena and arcade modes can be played in a showcase cell; the home arena stays the default",
+  "why": "Garrett wants the showcase cells usable in arena and arcade",
+  "branch": "claude/worlds-in-every-mode",
+  "commit": "25bc62016",
+  "paths": [
+    "Assets/Resources/WorldLibrary.asset",
+    "Assets/_Prefabs/CORE/NetworkManager.prefab",
+    "Assets/_Scripts/Controller/Arcade/MultiplayerMiniGameControllerBase.cs"
+  ]
+}

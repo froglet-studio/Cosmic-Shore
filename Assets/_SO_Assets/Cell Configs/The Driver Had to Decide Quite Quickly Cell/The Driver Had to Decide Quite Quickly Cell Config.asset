@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Driver Had to Decide Quite Quickly Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Driver Had to Decide Quite Quickly
+  Description: Somebody did not ring the bell. It is a number seventy-eight, and it is ten past nine at night, and there are twenty people on it, and one of them has a cake. The road in front has begun to go up. There is a ship waiting underneath, and that is what the road does for ships. If he stops now they will slide back down it, and if he does not stop there is a gap. He has put his foot down. That is the whole bus, up there, with nothing under it. It lands six feet lower down on the other side, and they gave him ten pounds and the day off.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 139b90a29c9c41f025764265bbe9939a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 1880bfc53f6b3ac62c09005aebc83c32, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 68ec4b417d2cdb3143416f9512870557, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8ceac6079c6c09105b94ccbc68fa8db4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 19900
+    FrenzyExit: 19300
+    RestlessEnterVolume: 97118200
+    RestlessExitVolume: 97115000
+    FrenzyEnterVolume: 97165600
+    FrenzyExitVolume: 97156000

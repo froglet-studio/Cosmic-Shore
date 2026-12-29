@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Touch Him Either Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Touch Him Either
+  Description: It is a goose, and all of its feathers are gold. And there is a boy, and he has got it under his arm, and he is only walking along. He has not noticed. And there is a girl who has got hold of it by the wing, because she only wanted one, and she can not let go. And there is her sister, and she said, let go, and she got hold of her. And there is the other one. And then there is a vicar! He said, you ought to be ashamed, running after a boy, and he got hold of her by the back of her cardigan. And now he is running after a boy. And there is another man who only wanted to tell him that it was time for the christening. And two men with a spade. And they all have to go wherever he goes. They go through a hedge and they go through a pond and he sits down for his sandwich and they all fall over. And there is a king who has got a girl who never laughs. She has not ever laughed, not once, and he has had all the clowns in. And she looks out of the window. And that did it! She could not stop. And it was the vicar that did it, he had one shoe. And you know how he got the goose? There was a little grey man in the wood, and he asked for a bit of cake. And his brothers had said no. That is all. It was ash cake, and it was horrible, and he said, you can have half.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5b8e6ef23481e5f50154b77a4bbdf06f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5f88fbadf79f87505b374b2642930136, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a78de6ac03d77f2a05dd352f34433963, type: 3}
+  Sky: {fileID: 2100000, guid: 7989283c7acc96e7d9981d2717a813dc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: aac88619fbe67d48f7c23cf82c888945, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2f7f8267f8611d9a86269b2b249cfcff, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 29533200
+    RestlessExitVolume: 29530000
+    FrenzyEnterVolume: 29580600
+    FrenzyExitVolume: 29571000

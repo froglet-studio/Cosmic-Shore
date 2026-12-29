@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Wanted Somewhere to Sit Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Wanted Somewhere to Sit
+  Description: He asked first. He knelt down in the road and asked through the letter box, very quietly, and it blew all of the leaflets off the desk. Miss Quill said that the library was for everybody. That took some courage, and it also took the back wall off. The core is his reading glass. The part in the middle is his eye. He has got the smallest finger of each hand on a corner of the book, and he is holding his breath at the bottom of each page. It is a book about ships in bottles. He wants to know how they get them in. The children from the reading corner have gone to sit on his boots, since they are warm. He has been here since two o'clock and has only sneezed once. Miss Quill has had a word with him about the ceiling. She has put his name on the ticket, and it goes over onto the back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e472130b92bfaa40c35c843cf8ff9f1e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 10ecc27a1c2930b95107d35887d8fd56, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b9bc856b9761c1ca93dbdfc0d86f5ac1, type: 3}
+  Sky: {fileID: 2100000, guid: bc5fc59bebd40dd6cc77c0c393031e40, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7b47220347e22c95af1a173c51cfa2ab, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7d11e74a0d2fbce125cd312f19598e63, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 21900
+    FrenzyExit: 21300
+    RestlessEnterVolume: 118012200
+    RestlessExitVolume: 118009000
+    FrenzyEnterVolume: 118067600
+    FrenzyExitVolume: 118058000

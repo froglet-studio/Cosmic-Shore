@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have the Night Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have the Night Off
+  Description: The core is the engine in the middle, still warm. All day long they go up and down and round, and nobody has ever once asked them where they would like to go. So at night they get down off the poles, and they put the lamp on, and they play cards. The grey one cheats. He keeps an ace behind his ear. The ostrich has never understood the rules and she has won eleven weeks running. They could all go anywhere. There is nothing to stop them. The little one went once, as far as the road, and she came back in ten minutes, and she said that it just goes straight on. They thought about that for a long time. Then somebody dealt. They have to be back up by nine, with their feet off the ground and their teeth showing, and there is always one who cannot remember which is his pole.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c483856e4415c5d991e2a636ab45e823, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fb47b19a23aca15d7ae64bbc4543d306, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 96d246994444c7380d0aec5ef63cba08, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 73eb52430622c6417d11d1b9d966e41f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 20500
+    FrenzyExit: 19900
+    RestlessEnterVolume: 83210200
+    RestlessExitVolume: 83207000
+    FrenzyEnterVolume: 83269600
+    FrenzyExitVolume: 83260000

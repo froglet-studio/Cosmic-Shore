@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-17-new-control-action-do-arcade-autopilot-t-dd6e9e",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-17T20:18:14+00:00",
+  "area": "Amoebius control port and amoebius_scenes.py",
+  "summary": "New control action 'do arcade autopilot' (the local pilot's vessel flies itself through the game's ToggleAIPilot) and amoebius_scenes.py render --clip/--atlas/--missing, which films each scene the Froglet Atlas plays into Docs/LoopAtlas/previews-out/amoebius/ so a zoomed-in circle shows its ability in use. Additive; stills-only render is unchanged except the .exe name on Windows.",
+  "branch": "hub/6b2436d7-pulsefire-cannons",
+  "commit": "b19ac667b"
+}

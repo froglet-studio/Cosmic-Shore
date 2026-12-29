@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Two Men and Some Bricks and That Was the Bridge Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Two Men and Some Bricks and That Was the Bridge
+  Description: It is a bridge and it is made of people. And there had been another bridge and it had fallen down, so nobody would believe him. And he said, I will show you. And he put two men on two chairs, and they held their arms out, and they had a stick each side. And at the ends there were some bricks on a rope. And in the middle there was a little seat, and it was not on anything. And there was a man called Kaichi, and he had come all the way from Japan to learn about bridges, and he sat on it. And he did not fall down. And you could feel your arms pull and the sticks push. And that is what the big red one does, it has got three of them. And he is on the money.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b8a56a20bbf3a3d09c2cff8de48f5495, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a45abb9e8e8608ee9e97b1559cac000b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ed5512458e8a29a7a88ab242e0b33fa6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 46077200
+    RestlessExitVolume: 46074000
+    FrenzyEnterVolume: 46123600
+    FrenzyExitVolume: 46114000

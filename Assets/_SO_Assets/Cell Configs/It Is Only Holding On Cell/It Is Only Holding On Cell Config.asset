@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only Holding On Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only Holding On
+  Description: The core is a house. There is a man in it called Bernard. He found the cave, and it was dry, and it had such a pretty roof, all roots, and he put up a small round house in the middle and he planted some beans by the door. That was in June. It is November now. There is a tree on the top of the hill, and it is six hundred years old, and it is blowing very hard up there. It has got to hold on to something. It took hold of the chimney first, and it said nothing, and then it had the gutter. It has got the table. It has got the wheelbarrow, and the bicycle, and a gate. When the big ones come you can hear it all creak, and everything in the cave goes up about an inch and comes down again. Bernard is in the doorway with his soup. There is a root round his middle. It is quite a gentle one. He has given it a pat. He has told it that it is all right, and that he is not going anywhere, and he has been saying it since about two o'clock, and it has let go of the soup.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8ccd42cc165c78f652b84f7763844769, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3de5c9bbb7f50360a04ad2afdee1c4e5, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 415fcdb513eafdb59c3bb9ebdca0b60e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e1a8a5bd26792036471fdf596ee706da, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 18300
+    FrenzyExit: 17700
+    RestlessEnterVolume: 127188200
+    RestlessExitVolume: 127185000
+    FrenzyEnterVolume: 127242600
+    FrenzyExitVolume: 127233000

@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Two Caves Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 61b89cf390bcdefaf9e374528ac73505, type: 2}
+  - {fileID: 11400000, guid: 2cb801aa7121671f54f8e69bc04c5150, type: 2}
+  - {fileID: 11400000, guid: 442f499cdb74e882be67e677a3d7cf30, type: 2}
+  - {fileID: 11400000, guid: 0a40633a2c9a810a34d0df6e4a8e88a2, type: 2}
+  - {fileID: 11400000, guid: 0c3bb4215374cc75110c25ffce16b345, type: 2}
+  - {fileID: 11400000, guid: 51a29e9a434b97b7d9d28c79aeace13b, type: 2}
+  - {fileID: 11400000, guid: ea7af38074b250e09134d45cb5a9511e, type: 2}
+  - {fileID: 11400000, guid: d9306d3ae21bee6bf7c06b0bb3ea6765, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 834a27fa5fc35d7ca56cb7fbb3e3c63a, type: 2}
+  - {fileID: 11400000, guid: 3f95e6a514b724b38a172ff3b8c95b51, type: 2}
+  - {fileID: 11400000, guid: 0ece654edee9a838a53e64ca953e6108, type: 2}
+  - {fileID: 11400000, guid: 5a08cd257568cdbec6a4a51c62709d97, type: 2}
+  - {fileID: 11400000, guid: 135c28565d034815adaadd2e66233711, type: 2}
+  - {fileID: 11400000, guid: 5fd3aba07924f30857c622fd80aa3b57, type: 2}
+  - {fileID: 11400000, guid: 2f14f72d5bde369f10569db40ed41401, type: 2}

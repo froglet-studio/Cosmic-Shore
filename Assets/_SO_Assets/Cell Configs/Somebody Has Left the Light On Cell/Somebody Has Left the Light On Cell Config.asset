@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Has Left the Light On Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Has Left the Light On
+  Description: The core is the lamp in the front room. It is only a paper one, they are going to get a proper shade. It is forty miles to anywhere. It was a terrible big thing once, it had a name with eleven letters in it, and it went about on two legs and everybody was afraid of it. And it lay down here. Then the wind had it for a very long time, and then a mouse called Pauline came past in a sandstorm, and she put her head in at the ear. She has got nine of them now. They have got the two round windows at the front, with a view, and she has done curtains. They dry the washing on the teeth. There is an upstairs. The baby is asleep in the bit where the nose was. She has knocked through where it used to do its thinking, it was only a small room. And on some nights a man comes over the top of the hill on a camel, on his own, singing a bit, to keep his spirits up. And he looks down. And it is looking at him, with both eyes, bright yellow, and one of them goes out, and then it comes on again. That is only Pauline. She is saying good night.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 234cf4da348347f07a6f7d5482733a32, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2f106389f1bf80f153e702d9519864ec, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f6d67dc78d8e633b9ef9888dd28c95ad, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 22500
+    FrenzyExit: 21900
+    RestlessEnterVolume: 105354200
+    RestlessExitVolume: 105351000
+    FrenzyEnterVolume: 105408600
+    FrenzyExitVolume: 105399000

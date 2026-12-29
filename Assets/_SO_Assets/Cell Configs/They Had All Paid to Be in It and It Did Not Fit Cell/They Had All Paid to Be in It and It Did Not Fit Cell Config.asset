@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had All Paid to Be in It and It Did Not Fit Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had All Paid to Be in It and It Did Not Fit
+  Description: There were some men, and they had a sort of club, and it was for looking after the town. And there was not a lot to do by then, so it was mostly dinners. And they wanted their picture done. And they had all put the same amount in. And everybody else had theirs done in a row, so that you could see who it was. And he did not do a row. He did them all getting up to go. And there was one loading a gun, and there was one blowing down a gun, and there was one whose gun had just gone off. And there was a drum, and there was a dog, and it did not like the drum. And there was a little girl, and she was all lit up, and she had got a chicken on her belt. And nobody knew who had asked her. And there was one you could only see his eye. And he had paid for all of him. And they put it up. And then they moved it, and it was a bit too wide for the new wall, it was in between two doors. So somebody got a knife. And they took a big strip off the one end, and two of them were on it. And they took a bit off the top and a bit off the bottom. And they threw it away. And it had got so dirty that everybody said that it was the middle of the night. And it was dinner time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1c1bde58967ce3fb0112f8c38da512d1, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5bad7a374339172558016591cd5256d6, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0a2fb0156e627fc227908d676e9e8208, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8bbb319d29a7f7995b88b1b1d23f9436, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cd8905ce1d79d974de3c546a654959c2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 50275200
+    RestlessExitVolume: 50272000
+    FrenzyEnterVolume: 50321600
+    FrenzyExitVolume: 50312000

@@ -1,0 +1,27 @@
+# Cosmic Shore replay uploads (Tools/ReplayUploads/README.md). Deploy from this folder: npx wrangler deploy
+# Secret (npx wrangler secret put REPLAY_KEYS): JSON of key hashes and roles, made by scripts/make_key.mjs.
+name = "cosmic-shore-replays-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+keep_vars = true
+
+[vars]
+BUCKET_NAME = "cosmic-shore-replays"
+
+# The private bucket. The Worker reaches it only through this binding, so no R2 access key is needed anywhere.
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "cosmic-shore-replays"
+
+# A separate bucket for trying changes: npx wrangler deploy --env dev
+[env.dev]
+name = "cosmic-shore-replays-api-dev"
+[env.dev.vars]
+BUCKET_NAME = "cosmic-shore-replays-dev"
+[[env.dev.r2_buckets]]
+binding = "BUCKET"
+bucket_name = "cosmic-shore-replays-dev"
+
+[observability]
+enabled = true

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said It Had Been Three Weeks at the Most Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said It Had Been Three Weeks at the Most
+  Description: A lady came over the sea on a white horse and it did not get its feet wet. And she had a gold crown on and she said, which one of you is him. And he got up behind her. And they went right out over the top of the waves, and there was a deer going the other way, and a dog after it. And they came to a place where nobody got old. And there was honey, and there was always somebody playing something. And he was there for three weeks. And he said, I would just like to go and see my dad. And she looked at him. And she said, you can have the horse, but do not get off it. She said it three times. Do not put one foot on the ground. And he said, no, all right. And he came up the beach, and it was all different. The house had grass on it. And the people were very small. And he said, where is everybody. And they said, who. And he told them the names. And an old one said, I think there was a story about somebody called that. And there were some men in a valley, a lot of them, and they had a big stone and they could not shift it, and it was going to come down on them. And he said, here, let me. And he leant down out of the saddle and he got one hand under it and he threw it. And there was a strap. And it was gold, and it broke. And the horse looked round. And he was in the air for a little while. And he was three hundred years old before he had finished falling off.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13576aa3603b3465161c540189ede60c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7f0b69ebe06e76b9fe54d683eb997dd8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 34a49f1071c1c8d8151e7506b7b3c9dd, type: 3}
+  Sky: {fileID: 2100000, guid: 8712e35a6bb95adc2b61cc53a8949341, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2dd869ed9c718fbdc61fb2b1ab3a2c52, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1a87a1321e99bb9ea06d6f7d1509405c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 44857200
+    RestlessExitVolume: 44854000
+    FrenzyEnterVolume: 44903600
+    FrenzyExitVolume: 44894000

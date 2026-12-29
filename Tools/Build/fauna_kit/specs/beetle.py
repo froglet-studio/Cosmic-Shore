@@ -1,10 +1,12 @@
-"""Ion Beetle: a slow, armoured grazer of the HyperSea that shuts itself inside two great clamshell plates.
+"""Ion Beetle: a slow, armoured grazer of the HyperSea shut inside two great ridged shells.
 
-THE REAL ANIMAL: a child draws a beetle as a fat oval split down the middle by two wing-cases, and a stubby rear.
-It plods; when it moves the cases part a little and close again.
-THE HYPERSEA'S: with no up, the two wing-cases become TWO mirrored clamshells round the travel axis (N = 2), each a
-broad domed shell woven between an outer rim and an inner seam, opened out wide. The heavy plates ride the rims; a
-short blunt spur on the axis carries the sting. No hull is this (no Beetle vessel).
+THE REAL ANIMAL (Carabus, a ground beetle): seen from above, a fat oval split down the middle by two wing-cases with ridges running their whole length, a broad
+shield in front of them, a small face with two jaws and two jointed feelers, and six thin limbs: the first pair forward, the others back.
+THE HYPERSEA'S: N = 2, seen from above; both faces are the same. The Scarab rolls a ball, the StagBeetle has the great jaws and the Ladybird throws its shells
+open; this one keeps them shut. (Until 2026-12-24 it was two open clamshells on a wire, which nobody could name.)
+
+PRISMS: 3 plates along each outer edge (6) + 1 on each inner ridge (2) + 1 sting = 9.
+MOTION (science): the shells part a little and close again; the limbs step in two sets of three.
 """
 import math
 import os
@@ -13,126 +15,56 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _kit as K  # noqa: E402
 
-N = 2
-
-core = K.grown("Core", None, [[0, 0, -1.6], [0, 0, -10.5], [0, 0, -21.0], [0, 0, -30.0]], girth=(1.7, 0.6), design="core")
-spur = K.grown("Spur", "Core", [[0, 0, -30.0], [0, 0, -35.0], [0, 0, -40.0]], girth=(0.6, 0.18), design="spar",
-               sway={"dir": [0, 1, 0], "amp": 1.0, "waves": 0.6})
+N, LONG = 2, 37.0
+CLAP = {"dir": "radial", "amp": 1.2, "waves": 0.4}
+core = K.grown("Core", None, [[0, 0, -1.6], [0, 0, -13.0], [0, 0, -25.0], [0, 0, -LONG]], girth=(1.5, 0.7), design="core", step=3.0)
+spur = K.grown("Spur", "Core", [[0, 0, -LONG], [0, 0, -LONG - 4.0], [0, 0, -LONG - 7.0]], girth=(0.6, 0.18), design="spar", step=2.4, sway={"dir": [0, 1, 0], "amp": 1.0, "waves": 0.6})
 limbs, membranes, prisms = [], [], []
-clap = {"dir": "radial", "amp": 1.6, "waves": 0.5}
-for k, a in enumerate(K.angles(N, phase=0.0)):
+for k, a in enumerate(K.angles(N)):
     P = lambda r, z, a=a: K.polar(r, a, z)
-    # each case is long and swept: the rim twists a little one way round the axis and the seam the other, so the
-    # shell opens as a broad plate across the angle between them
-    Q = lambda r, z, f, a=a: K.polar(r, a + math.radians(f), z)
-    rim = K.grown(f"Rim{k}", None, [P(1.6, -1.8), Q(10.8, -4.5, 2.4), Q(19.8, -12.0, 5.6), Q(20.7, -24.0, 8.0), Q(13.5, -33.0, 8.0)],
-                  girth=(1.0, 0.35), design="spar", sway=clap)
-    seam = K.grown(f"Seam{k}", None, [P(1.8, -2.4), Q(12.6, -7.5, -2.4), Q(19.8, -15.0, -5.6), Q(18.9, -24.0, -8.0), Q(10.8, -30.0, -8.0)],
-                   girth=(0.7, 0.25), design="rib", sway=dict(clap, phase=0.4))
-    limbs += [rim, seam]
-    membranes.append({"name": f"Shell{k}", "a": f"Rim{k}", "b": f"Seam{k}", "across": 8})
-    for i, t in enumerate((0.45, 0.68, 0.9)):
-        at, axis = K.along(rim, t)
-        prisms.append({"name": f"Plate{k}{i}", "spindle": f"Rim{k}", "kind": "health", "at": at,
-                       "size": [0.9, 3.4, 5.0], "axis": axis})
-    at, axis = K.along(seam, 0.7)
-    prisms.append({"name": f"Scute{k}", "spindle": f"Seam{k}", "kind": "health", "at": at, "size": [0.7, 2.0, 3.6], "axis": axis})
-prisms.append({"name": "Sting", "spindle": "Spur", "kind": "danger", "role": "stinger", "at": [0, 0, -43.0],
-               "size": [0.7, 0.7, 6.0], "axis": [0, 0, 1]})
-
-rims = [K.find(limbs, f"Rim{k}") for k in range(N)]
-seams = [K.find(limbs, f"Seam{k}") for k in range(N)]
-
-
-def scarab():
-    """TIME, the scarab in flight: joy. From the widest point of each shell two streamers are flung out sideways and
-    back, rippling as it hurries; nothing else changes, because a Time body is the base body going faster."""
-    add = []
-    for k, a in enumerate(K.angles(N, phase=0.0)):
-        P = lambda r, z, a=a: K.polar(r, a, z)
-        for i, (t, reach, fall, fan) in enumerate(((0.5, 32.0, 8.0, -24.0), (0.78, 28.0, 6.0, 24.0))):
-            at = K.along(rims[k], t)[0]
-            r, z = K.rz(at)
-            P = lambda rr, zz, f=0.0, a=a: K.polar(rr, a + math.radians(f), zz)
-            add.append(K.grown(f"Stream{k}{i}", rims[k]["name"],
-                               [at, P(r + reach * 0.35, z - fall * 0.4, fan * 0.3), P(r + reach * 0.7, z - fall * 0.8, fan * 0.7), P(r + reach, z - fall, fan)],
-                               girth=(0.2, 0.03), design="whip",
-                               sway={"dir": "radial", "amp": 4.0, "waves": 2.2, "pow": 1.3, "phase": 0.7 * i}))
-    return {"feeling": "the scarab in flight: joy. Its shells fling streamers out as it hurries.", "add": add}
-
-
-def stag():
-    """CHARGE, the stag beetle: beautiful and dangerous. Each shell's rim runs out into one great hooked mandible
-    that curls a quarter turn round the body like a closing pincer, and thorns stand outward along every rim."""
-    add, change = [], {}
-    for k, a in enumerate(K.angles(N, phase=0.0)):
-        P = lambda r, z, a=a: K.polar(r, a, z)
-        at = K.along(rims[k], 0.55)[0]
-        r, z = K.rz(at)
-        hook = [(r, 0.0, z), (r + 6.0, 20.0, z + 2.0), (r + 12.0, 45.0, z + 2.0), (r + 14.0, 70.0, z - 2.0), (r + 10.0, 90.0, z - 6.0)]
-        add.append(K.grown(f"Mandible{k}", rims[k]["name"],
-                           [at] + [K.polar(rr, a + math.radians(d), zz) for rr, d, zz in hook[1:]],
-                           girth=(0.8, 0.05), design="spar", barbs=False))
-        change[rims[k]["name"]] = {"barbs": {"count": 10, "length": [2.6, 0.8], "angle": 64.0, "sides": 1,
-                                             "dir": K.polar(1.0, a, 0.0), "flutter": 0.2}}
-    return {"feeling": "the stag beetle: do not touch. Hooked mandibles and thorned rims.", "add": add, "change": change}
-
-
-def tortoise():
-    """MASS, the tortoise beetle: heavy, calm, old. Ribs vault each shell from rim to seam, and a short broad flange
-    of armour stands out from the back of every rim."""
-    add, webs = [], []
-    for k, a in enumerate(K.angles(N, phase=0.0)):
-        P = lambda r, z, a=a: K.polar(r, a, z)
-        for i, t in enumerate((0.35, 0.65)):
-            p, q = K.along(rims[k], t)[0], K.along(seams[k], t)[0]
-            mid = [(p[c] + q[c]) / 2 for c in range(3)]
-            rib = K.grown(f"Rib{k}{i}", seams[k]["name"], [q, mid, p], girth=(0.45, 0.32), design="rib", step=2.0)
-            rib["to_limb"] = rims[k]["name"]
-            add.append(rib)
-        for i, (t, dz, fan) in enumerate(((0.3, 6.0, -40.0), (0.9, -6.0, 40.0))):
-            at = K.along(rims[k], t)[0]
-            r, z = K.rz(at)
-            Q = lambda rr, zz, f, a=a: K.polar(rr, a + math.radians(f), zz)
-            add.append(K.grown(f"Flange{k}{i}", rims[k]["name"], [at, Q(r + 14.0, z + dz * 0.5, fan * 0.4), Q(r + 28.0, z + dz, fan)],
-                               girth=(0.8, 0.5), design="spar", step=2.0))
-        webs.append({"name": f"FlangeWeb{k}", "a": f"Flange{k}0", "b": f"Flange{k}1", "across": 6})
-    return {"feeling": "the tortoise beetle: heavy, calm, old. Ribbed shells, broad flanges.", "add": add, "membranes": webs}
-
-
-def husk():
-    """SPACE, the husk: vast, thin, lonely. From the outer rim of each shell long threads hang out and drift apart,
-    a shed skin coming loose, with wide gaps between them."""
-    add = []
-    for k, a in enumerate(K.angles(N, phase=0.0)):
-        for i, (t, off, reach) in enumerate(((0.35, -26.0, 34.0), (0.85, 26.0, 30.0))):
-            b = a + math.radians(off)
-            P = lambda r, z, b=b: K.polar(r, b, z)
-            at = K.along(rims[k], t)[0]
-            r, z = K.rz(at)
-            pts = [at, P(r + reach * 0.35, z - 3.0), P(r + reach * 0.7, z - 5.0), P(r + reach, z - 6.0)]
-            add.append(K.grown(f"Thread{k}{i}", rims[k]["name"], pts, girth=(0.14, 0.02), design="vein",
-                               sway={"dir": [0, 1, 0], "amp": 4.0, "waves": 1.4, "pow": 1.2, "phase": 0.9 + 0.8 * i}))
-    return {"feeling": "the husk: vast, thin, lonely. Loose threads drifting off the shells.", "add": add}
-
-
+    Q = lambda r, z, a=a: K.polar(r, a + math.pi / 2, z)
+    face = K.grown(f"Face{k}", None, [P(1.0, -2.6), P(3.4, -3.0), P(4.4, -0.6), P(3.4, 2.0), P(0.3, 3.0)], girth=(0.8, 0.5), design="rib", section=2, step=1.7)
+    jaw = K.grown(f"Nip{k}", f"Face{k}", [K.along(face, 0.78)[0], P(3.0, 5.0), P(0.9, 7.0)], girth=(1.0, 0.2), design="spar", section=2, step=1.8)
+    feeler = K.grown(f"Feeler{k}", f"Face{k}", [K.along(face, 0.56)[0], P(6.6, 4.4), P(10.0, 8.0), P(14.4, 9.6)], girth=(0.45, 0.2), design="spar", section=2, step=2.4, sway={"dir": "radial", "amp": 1.0, "waves": 0.6})
+    shield = K.grown(f"Shield{k}", None, [P(0.6, -3.0), P(5.4, -3.8), P(8.4, -6.0), P(8.6, -9.4), P(6.8, -12.0), P(0.6, -12.6)], girth=(0.9, 0.7), design="rib", section=2, step=2.0)
+    rim = K.grown(f"Rim{k}", f"Shield{k}", [P(0.6, -13.2), P(8.0, -13.2), P(11.6, -17.0), P(12.8, -24.0), P(11.0, -32.0), P(6.0, -39.0), P(0.8, -42.4)], girth=(1.3, 0.7), design="rib", section=2, step=2.4, sway=CLAP)
+    ridge = K.grown(f"Ridge{k}", f"Rim{k}", [P(0.6, -13.6), P(4.6, -14.6), P(7.0, -20.0), P(7.2, -27.0), P(5.2, -34.0), P(0.8, -40.4)], girth=(0.8, 0.5), design="rib", section=2, step=2.8, sway=CLAP)
+    seam = K.grown(f"Seam{k}", f"Ridge{k}", [P(0.6, -14.0), P(1.5, -17.0), P(1.7, -27.0), P(1.2, -35.0), P(0.6, -LONG + 0.4)], girth=(0.6, 0.4), design="rib", section=2, step=3.2, sway=CLAP)
+    dome = K.grown(f"Dome{k}", None, [Q(0.6, -2.8), Q(5.0, -9.0), Q(7.4, -20.0), Q(6.0, -32.0), Q(0.6, -LONG)], girth=(0.7, 0.4), design="rib", section=2, step=3.4)
+    limbs += [face, jaw, feeler, shield, rim, ridge, seam, dome]
+    membranes += [K.web(rim, ridge, 3), K.web(ridge, seam, 3)]
+    prisms += K.plates(rim, (0.36, 0.55, 0.73), (0.9, 3.4, 5.0)) + K.plates(ridge, (0.52,), (0.7, 2.0, 3.6))
+    for s, way in enumerate((((12.4, -6.4), (18.6, -5.4), (22.6, -0.6), (27.0, 0.4)), ((14.0, -17.0), (20.0, -17.4), (25.4, -23.0), (30.0, -24.0)), ((11.6, -26.0), (20.0, -31.0), (24.0, -39.6), (28.6, -42.4)))):
+        host = (shield, rim, ridge)[s]                                                       # no limb carries more than two others, so it lunges as it always has
+        limbs.append(K.grown(f"Pace{k}_{s}", host["name"], [K.along(host, (0.42, 0.30, 0.40)[s])[0]] + [P(*q) for q in way], girth=(1.5, 0.4), design="spar", section=2, step=2.6, sway={"dir": [0, 0, 1], "amp": 1.6, "waves": 0.2, "phase": math.pi * ((s + k) % 2)}))
+membranes += [K.web("Face0", "Face1", 3), K.web("Shield0", "Shield1", 4)]
+prisms.append(K.sting(spur, -LONG - 9.0, 6.0))
+for p in prisms[-1:]:
+    p["size"] = [0.7, 0.7, 6.0]
+FORMS = {
+    "Time": K.form(limbs, N, "late for something, for once.", grow=[("stream", "Pace{k}_2", 0.95, (0.5, 0.0, -1.0), 16.0)]),
+    "Charge": K.form(limbs, N, "do not turn it over.", grow=[("blade", "Pace{k}_1", 0.45, (0.5, 0.0, 1.0), 6.0)], thorns=["Rim{k}"], bare=["Ridge{k}", "Seam{k}", "Dome{k}", "Shield{k}"]),
+    "Mass": K.form(limbs, N, "a stone that eats.", grow=[("prop", "Pace{k}_1", 0.45, (0.5, 0.0, 1.0), 6.0)]),
+    "Space": K.form(limbs, N, "a husk, still walking.", grow=[("thread", "Feeler{k}", 0.97, (1.0, 0.0, -0.2), 24.0)]),
+}
 SPEC = {
     "species": "Beetle",
-    "premise": "The Ion Beetle: a slow grazer shut inside two great clamshells, heavy with plates. It is for "
+    "premise": "The Ion Beetle: a slow grazer shut inside two great ridged shells, heavy with plates. It is for "
                "patience and toughness: few of them, hard to crack, plodding through the flora.",
     "role": "herbivore",
     "symmetry": N,
+    "lead": 10.0,
     "sway_hz": 0.3,
     "steering_up": "carried",
     "mouth": "front",
-    "clade": {"real": "beetles (Coleoptera), clams", "kept": ["two wing-cases", "a plodding clap"],
-              "changed": ["the cases are mirrored round the axis and opened wide as clamshells", "no legs or head"],
+    "clade": {"real": "beetles (Coleoptera), the ground beetle Carabus", "kept": ["two ridged wing-cases that meet in one seam", "a shield behind the face", "six walking limbs", "a plodding clap"],
+              "changed": ["both faces are the same: no up", "the tip of the shells carries a sting"],
               "vessel": "no hull is this"},
     "spindles": [core] + limbs + [spur],
     "membranes": membranes,
     "prisms": prisms,
     "elements": K.elements(prisms),
-    "forms": {"Time": scarab(), "Charge": stag(), "Mass": tortoise(), "Space": husk()},
+    "forms": FORMS,
     "possession": {"top_speed": 19.0, "mouth_reach": 34.0, "attack": "lunge", "turn_rate": 4.0, "speed_ease": 1.6,
                    "feel": "Heavy and armoured: slow to start, slow to turn, and very hard to stop."},
 }

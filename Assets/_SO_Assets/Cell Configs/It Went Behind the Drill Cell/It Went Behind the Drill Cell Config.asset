@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Went Behind the Drill Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Went Behind the Drill
+  Description: It is dinner time, and nobody is hungry. The floor down here is salt and it is as flat as a table, and somebody got some white paint. It is a proper pitch. It is thirty-eight degrees. There are eleven on one side and nine on the other, because two of them are holding up the lights, and the goals are pit props, and the net is a net. You have to play with your hat on. If you kick it high it comes back down with salt on it, off the roof. The day shift have not beaten the night shift since they opened the new seam, and it is two all, and there is a minute to go. And now it has gone behind the drill. The core is the ball. It knows exactly where it is. It is having a lie down. It has been kicked by twenty people since twelve o'clock and it would like everybody to look for it a little bit longer.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 24bcdae24fea30f0b1637bcaefd959ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 4f029b285d8a1149d97231c8ea933d5e, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d1b2c18603748ccfd17da6974e4ac73a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 97953e7d201482ca17fda2e7cecae6ab, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11600
+    RestlessExit: 11400
+    FrenzyEnter: 24100
+    FrenzyExit: 23500
+    RestlessEnterVolume: 275313200
+    RestlessExitVolume: 275310000
+    FrenzyEnterVolume: 275450600
+    FrenzyExitVolume: 275441000

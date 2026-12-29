@@ -40,6 +40,13 @@ namespace CosmicShore.Gameplay
 
         const string ActionHandler = "Assets/_Scripts/Controller/Vessel/R_VesselActionHandler.cs";
         const string Vessel = "Assets/_Scripts/Controller/Vessel/VesselController.cs";
+        // B59's second half (2026-12-20): the same race on the vessel's other owner-only RPCs. Bug Ledger E-50783a381f
+        // (a Serpent, 8 Dec, on a build that had the first half) was NetworkBehaviourId 5 there: NetworkVesselImpactor.
+        const string Impactor = "Assets/_Scripts/Controller/ImpactEffects/Impactors/NetworkVesselImpactor.cs";
+        const string Rearm = "Assets/_Scripts/Controller/Vessel/VesselRearmOnPrismDestruction.cs";
+        const string StoatLatch = "Assets/_Scripts/Controller/Vessel/StoatLatchNetworkRelay.cs";
+        const string MantaBomb = "Assets/_Scripts/Controller/Vessel/MantaBombNetworkRelay.cs";
+        const string ScarabJuke = "Assets/_Scripts/Controller/Vessel/ScarabJukeController.cs";
 
         /// <summary>
         /// The defect was <c>[ServerRpc]</c> with Netcode's ownership check on an RPC a guest sends every few frames.
@@ -50,13 +57,23 @@ namespace CosmicShore.Gameplay
         [TestCase(ActionHandler, "SendButtonReleased_ServerRpc")]
         [TestCase(ActionHandler, "AutopilotAction_ServerRpc")]
         [TestCase(Vessel, "SetPose_ServerRpc")]
+        [TestCase(Impactor, "ExecuteJoust_ServerRpc")]
+        [TestCase(Impactor, "ExecuteCrystalImpact_ServerRpc")]
+        [TestCase(Impactor, "ExecuteElementalCrystalImpact_ServerRpc")]
+        [TestCase(Impactor, "PublishEject_ServerRpc")]
+        [TestCase(Impactor, "PetalsTaken_ServerRpc")]
+        [TestCase(Rearm, "PublishAmmo_ServerRpc")]
+        [TestCase(StoatLatch, "BiteFauna_ServerRpc")]
+        [TestCase(StoatLatch, "BiteRival_ServerRpc")]
+        [TestCase(MantaBomb, "ReportBloom_ServerRpc")]
+        [TestCase(ScarabJuke, "NotifyJukeFired_ServerRpc")]
         public void OwnerOnlyVesselRpc_ChecksTheSenderItself(string path, string method)
         {
             Assert.IsTrue(File.Exists(path), $"{path} moved; update this test.");
             string source = File.ReadAllText(path);
 
             var declaration = Regex.Match(source,
-                @"\[ServerRpc(?<args>\([^\]]*\))?\]\s*(?:private\s+)?void\s+" + Regex.Escape(method) +
+                @"\[ServerRpc(?<args>\([^\]]*\))?\](?:[ \t]*//[^\r\n]*)?\s*(?:private\s+)?void\s+" + Regex.Escape(method) +
                 @"\((?<params>[^)]*)\)\s*\{\s*(?<first>[^\r\n]*)");
             Assert.IsTrue(declaration.Success, $"{method} not found in {path}; update this test.");
 
@@ -64,17 +81,24 @@ namespace CosmicShore.Gameplay
                 $"{method} uses Netcode's ownership check again: a press that lands after the host took the ship back logs an error on the host (B59).");
             StringAssert.Contains("ServerRpcParams", declaration.Groups["params"].Value,
                 $"{method} cannot tell who sent it without ServerRpcParams (B59).");
-            StringAssert.StartsWith("if (!OwnerOnlyRpc.Accept(this, rpc)) return;", declaration.Groups["first"].Value.Trim(),
+            StringAssert.StartsWith("if (!OwnerOnlyRpc.Accept(this, rpc", declaration.Groups["first"].Value.Trim(),
                 $"{method} must drop a call from anyone but the owner before it does anything (B59).");
         }
 
-        /// <summary>A new ServerRpc on the action handler with Netcode's ownership check has the same defect.</summary>
-        [Test]
-        public void ActionHandler_HasNoRpcOnNetcodesOwnershipCheck()
+        /// <summary>A new ServerRpc on a vessel component with Netcode's ownership check has the same defect.</summary>
+        [TestCase(ActionHandler)]
+        [TestCase(Vessel)]
+        [TestCase(Impactor)]
+        [TestCase(Rearm)]
+        [TestCase(StoatLatch)]
+        [TestCase(MantaBomb)]
+        [TestCase(ScarabJuke)]
+        public void VesselComponent_HasNoRpcOnNetcodesOwnershipCheck(string path)
         {
-            string source = File.ReadAllText(ActionHandler);
-            Assert.IsFalse(Regex.IsMatch(source, @"\[ServerRpc\]"),
-                "R_VesselActionHandler has a bare [ServerRpc]: use [ServerRpc(RequireOwnership = false)] and OwnerOnlyRpc.Accept (B59).");
+            Assert.IsTrue(File.Exists(path), $"{path} moved; update this test.");
+            string source = File.ReadAllText(path);
+            Assert.IsFalse(Regex.IsMatch(source, @"\[ServerRpc(\(\s*\))?\]|RequireOwnership\s*=\s*true"),
+                $"{Path.GetFileName(path)} has a ServerRpc on Netcode's ownership check: use [ServerRpc(RequireOwnership = false)] and OwnerOnlyRpc.Accept (B59).");
         }
     }
 }

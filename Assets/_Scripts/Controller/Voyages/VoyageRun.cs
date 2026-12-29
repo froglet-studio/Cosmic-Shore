@@ -511,7 +511,7 @@ namespace CosmicShore.Gameplay
             // A named voyage's sea (Milestone 2): its hostile cells, breach line and life from its difficulty, on the host, before
             // the leg is sent to the party.
             LaySea(job);
-            var route = FitLeg(job, VoyageRules.Corridor(Content, job.From, job.To, _state.Day, _worlds, _state));
+            var route = FitLeg(job, VoyageRules.Corridor(Content, job.From, job.To, _state.Day, _worlds, _state, _worldNames));
             if (route.Count == 0)
             {
                 CSDebug.LogWarning($"[Voyage] No course from {job.From} to {job.To} ({_worlds} worlds to sail) - the job stays on the board.");
@@ -1378,10 +1378,10 @@ namespace CosmicShore.Gameplay
         {
             var cell = Cell.FindCellContaining(at, sceneCellsOnly: true);
             if (!cell) cell = Cell.FindNearestActiveCell(at, sceneCellsOnly: true);
-            var worlds = new List<CellConfigDataSO>();
+            var worlds = new List<CellConveyor.TraversalWorld>();
             CellConveyor.TraversalWorlds(_arkCfg?.Cells, cell, worlds);
             _worldNames.Clear();
-            foreach (var w in worlds) _worldNames.Add(w ? w.CellName : string.Empty);
+            foreach (var w in worlds) _worldNames.Add(w.Listing.CellName);   // by listing: no world is loaded to be named
             if (worlds.Count == 0)
                 CSDebug.LogWarning("[Voyage] No worlds to sail through (no cell pool and no host cell configs) - no leg can be set.");
             return worlds.Count;

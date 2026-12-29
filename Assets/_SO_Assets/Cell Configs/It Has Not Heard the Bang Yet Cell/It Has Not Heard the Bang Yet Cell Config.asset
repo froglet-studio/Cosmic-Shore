@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Not Heard the Bang Yet Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Not Heard the Bang Yet
+  Description: There is an apple, and it is on a stick. And there is a bullet, and it has just been through the apple, and it is over there. You can see the hole that it went in at. And you can see the hole that it came out of. And it is not a tidy hole, on this side or on that side, because some of the apple is coming out after it, and some of it is coming out at the front. That is the bit that nobody expected. It comes back out the way that the bullet came in. And the apple is still sitting there. It is still quite red. It is still very nearly an apple, for a very little bit longer. The bang has not got there. So it does not know. You could not see that, not ever, not if you looked all day with your eyes wide open. You would only see an apple, and then you would see a mess. But a man had a lamp that came on for a millionth of a second. He turned off all the lights, and it was quite dark, and he let the bang turn on the lamp. He did it with a banana as well, and a balloon, and a playing card. And they said to him, how do you make apple sauce at the college, and he said, well, like this.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 97121e98216bd05ba9174f20e087b331, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0a5ee7f4544132115280ac5eac51ef35, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 98c181378d4ea5e4ac9d1adf05e70e3c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9ee40a504bbc6588043e8e6f675d5b0c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 29362200
+    RestlessExitVolume: 29359000
+    FrenzyEnterVolume: 29409600
+    FrenzyExitVolume: 29400000

@@ -7,6 +7,8 @@ is `serverUrl` in Assets/Resources/FrogletAnalyticsConfig.asset). Reading needs 
 
 - A read key gets the console's pages (overview, retention, FTUE, economy, social, Toybox, data health) and the
   switchable charts split by game mode, vessel and element.
+- The website's traffic (game `website`, Tools/Analytics/server/analytics_traffic.py): channels and sources (LinkedIn,
+  TikTok, Google, ...), campaigns, landing pages and clicks out, under `website.traffic`. Counts only.
 - An admin key also gets every event's weekly row counts and the plays per game mode and vessel by week, through the
   server's read-only SQL guard on aggregates.db (which holds no player ids).
 
@@ -108,6 +110,10 @@ def fetch(base: str, key: str, days: int) -> dict:
     for measure in FREESTYLE:
         snap["series"][f"{measure}.vessel_class"] = scrub(call(
             base, key, f"/v1/series?measure={measure}&by=vessel_class&over=none&build=release&days={days}"))
+    # the website's visits and where they came from (Shombith, 2026-12-15); a server without the website says so
+    tdays = days if days in (1, 7, 14, 30, 90, 365) else 90
+    traffic = call(base, key, f"/v1/traffic?game=website&build=release&days={tdays}")
+    snap["website"] = {"traffic": scrub(traffic)}
     snap["series"]["events.week"] = scrub(call(base, key, f"/v1/series?measure=events&by=none&over=week&build=all&days={days}"))
     if snap["admin"]:
         for name, sql in SQL.items():

@@ -34,6 +34,12 @@ namespace CosmicShore.Utility
         public static bool IsActive => Recording != null;
 
         /// <summary>
+        /// True from the replayed match's Go to the moment it leaves: the span a video of it should cover (the
+        /// Editor-only Replay Uploader's renderer records exactly this).
+        /// </summary>
+        public static bool IsPlaying { get; internal set; }
+
+        /// <summary>
         /// Launch <paramref name="card"/>'s scene to watch <paramref name="recording"/>. False (nothing changed)
         /// when the recording has no vessels or there is no card for its mode.
         /// </summary>
@@ -58,6 +64,7 @@ namespace CosmicShore.Utility
             StartAt = Mathf.Clamp(seconds, 0f, Recording.Duration);
             CourseSeedOverride.Forced = Summary != null ? Summary.CourseSeed : 0;
             CourseVariantOverride.Forced = Summary != null ? Summary.CoursePoolEntry - 1 : -1;
+            WorldOverride.Forced = Recording.CellConfigName ?? string.Empty;
             gameData.InvokeGameLaunch();
         }
 
@@ -66,9 +73,11 @@ namespace CosmicShore.Utility
         {
             Recording = null;
             Summary = null;
+            IsPlaying = false;
             StartAt = 0f;
             CourseSeedOverride.Forced = 0;
             CourseVariantOverride.Forced = -1;
+            WorldOverride.Forced = null;
         }
 
         /// <summary>The seat the local player takes: the recording's first human pilot, else its first track.</summary>
@@ -119,6 +128,7 @@ namespace CosmicShore.Utility
 
             CourseSeedOverride.Forced = Summary != null ? Summary.CourseSeed : 0;
             CourseVariantOverride.Forced = Summary != null ? Summary.CoursePoolEntry - 1 : -1;
+            WorldOverride.Forced = Recording.CellConfigName ?? string.Empty;
             MenuReturnCard.Clear();
         }
     }

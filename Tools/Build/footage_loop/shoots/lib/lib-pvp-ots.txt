@@ -1,0 +1,12 @@
+menu
+hud off
+colorset photic
+sky _CellOverlayStrength 0.04
+spawn vessel all 2
+autopilot on
+sec 6
+headon ai0 ai1 60 4 2
+ots ai0 ai1 30 6 0
+slowmo 3
+record lib-pvp-ots 480
+menu

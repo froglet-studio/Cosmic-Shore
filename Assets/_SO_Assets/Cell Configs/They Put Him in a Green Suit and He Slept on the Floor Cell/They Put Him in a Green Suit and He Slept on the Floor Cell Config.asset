@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Put Him in a Green Suit and He Slept on the Floor Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Put Him in a Green Suit and He Slept on the Floor
+  Description: It is a boy and he is in the corner of a picture. Peter. They found him in a field in Germany, in 1725, and he was about twelve, and he had been living in a wood, and he ate leaves. He did not say anything. And the King was on his holidays there, he was King of England but he was German, and they sat him down to dinner with a napkin. And he did not want the bread. He wanted the beans, raw, and he ate them with his hands, and he put his face in the dish. And the King thought that he was very funny. And they took him home to London, to the palace. And they put him in a green suit with red stockings, and it was hard work to get it on him. And he would not have a bed. He went round all the dukes and he looked in their pockets, and if there was a nut he had it. And he kissed people. He put on somebody's hat in front of the King. And they had a clever man to teach him, and he learned two things, and they were Peter and King George. And then they got tired of it. And a farmer had him, and he lived there until he was an old man, and he liked the fire, and he liked music, and he used to stand and look at the stars. He had a collar on, with his address.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 74996c6f154760b5cd2a29ca179e4f42, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 84fb1919288743f4d65bb5ef79b82ba7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 40259200
+    RestlessExitVolume: 40256000
+    FrenzyEnterVolume: 40306600
+    FrenzyExitVolume: 40297000

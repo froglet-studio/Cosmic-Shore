@@ -16,6 +16,12 @@
     <ConcurrentGarbageCollection>true</ConcurrentGarbageCollection>
   </PropertyGroup>
 
+  <!-- Amoebius builds into a folder beside the usual one while a game runs from it (PlayerFolders.cs in the launcher). -->
+  <PropertyGroup Condition="'$(AmoebiusPlayerFolder)' != ''">
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>bin/$(Configuration)/$(AmoebiusPlayerFolder)/</OutputPath>
+  </PropertyGroup>
+
   <ItemGroup>
     <ProjectReference Include="../CosmicShore.Engine/CosmicShore.Engine.csproj" />
     <ProjectReference Include="../CosmicShore.Compat/CosmicShore.Compat.csproj" />
@@ -36,6 +42,8 @@
     <Compile Include="../CosmicShore.Client/MiniPng.cs" Link="MiniPng.cs" />
     <!-- The online test log's format, shared with the launcher that sends it to Claude. -->
     <Compile Include="../Shared/NetTestLogFormat.cs" Link="Shared/NetTestLogFormat.cs" />
+    <Compile Include="../Shared/ToyBoxPlan.cs" Link="Shared/ToyBoxPlan.cs" />
+    <Compile Include="../Shared/LevelFrame.cs" Link="Shared/LevelFrame.cs" />
   </ItemGroup>
 
   <!-- Same native-copy workaround as CosmicShore.Client (Silk's loader does not probe

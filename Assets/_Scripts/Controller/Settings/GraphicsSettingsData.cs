@@ -30,6 +30,8 @@ namespace CosmicShore.Core
         public AntiAliasingSetting AntiAliasing = AntiAliasingSetting.SMAA;
         public int RenderScalePercent = 100;   // 25..200
         public UpscalingSetting Upscaling = UpscalingSetting.Auto;
+        // Render scale follows the screen's size (a GPU built into the CPU). A hand-picked scale turns it off.
+        public bool FitRenderScaleToScreen = false;
         public int TextureQuality = 0;         // globalTextureMipmapLimit: 0 full, 1 half, 2 quarter, 3 eighth
 
         // ── Performance (CPU) ──

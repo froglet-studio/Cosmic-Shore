@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Only Does It in October Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Only Does It in October
+  Description: You come round the bend and there it is. It is all just trees, it is all wet, it is Tuesday, you have been driving behind the same lorry since breakfast. And the whole hill is smiling at you. It is not a sign, there is not a phone number on it. It is trees. Two men planted it, in 2011. One of them tied a rope to a stick in the middle and the other one walked round. And they had to do the eyes in fir, and the mouth, and all the rest in larch, and larch is a fir tree that has not read the instructions, it goes gold and all of it drops off. They did not tell anybody. They told their wives. And then they went and stood in the road every October, and nothing, it was knee high, it just looked like some trees. And then one year a lorry had stopped. Both of them have gone now, and it has got about thirty years left in it. It is getting fatter in the face. Fly in along the road, straight up the hill, along the smile from one end to the other, and out through an eye.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2a6664ecacc491d6505298142bfc6219, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c59f329c1e7f234d2cfeb87991836502, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 43554249fb45b5fa74bb8eaf7c7d601d, type: 3}
+  Sky: {fileID: 2100000, guid: 5a09aaa87577ed8e5a8a2c687049990a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ca22965b670505bb3f89f07f98c6f89c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ea26974fea7ce1e42a18b9abd7ca5acc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7500
+    RestlessExit: 7300
+    FrenzyEnter: 11100
+    FrenzyExit: 10500
+    RestlessEnterVolume: 26828200
+    RestlessExitVolume: 26825000
+    FrenzyEnterVolume: 26875600
+    FrenzyExitVolume: 26866000

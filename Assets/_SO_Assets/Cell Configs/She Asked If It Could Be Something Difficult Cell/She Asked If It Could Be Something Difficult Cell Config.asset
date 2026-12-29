@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Asked If It Could Be Something Difficult Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Asked If It Could Be Something Difficult
+  Description: She had eight sisters and they all had horses, and they went about in the sky and they picked people up. And her dad was in charge. And he told her to do a thing, and she did not do it, because she could see that he did not want her to. And he said, I know, but I said it out loud. So he had to do something about it. And he said, you will go to sleep on a rock, and anybody who comes along can have you. And she said, dad, not just anybody. Make it something hard. And he thought. And he took his spear, and he hit the rock with it, and he called for the fire. And it came up out of a crack, and it ran round, and it met itself at the back. And he had put her helmet down over her face, and he had put her big shield on the top of her, and he kissed her on both her eyes. And he went, and he had a look round, and he went. And the horse lay down as well. And it was about twenty years. And there was a boy, and he had never been frightened, and it was not because he was brave, it was because nobody had ever told him about it. And he had a horn and he blew it, and he walked up into the fire, and he said, that is nice and warm. And he thought it was a soldier. And he lifted up the shield. And he cut the straps down the side of the armour, very carefully. And he jumped back about six feet. And he said, that is not a man. And he looked at his hand and it was shaking. And he said, so that is what it is.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 143cff35a7affae17b44ceed9cc9561d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cf5ee72445ad4091ffdc02172b7363c7, type: 3}
+  Sky: {fileID: 2100000, guid: 99ae0b7cfab12a71019c8d0e61041acf, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5b362a159490f075da032224c49aad6b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c24ddaa0b4c3122c66f27cc5bd66366c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 32243200
+    RestlessExitVolume: 32240000
+    FrenzyEnterVolume: 32289600
+    FrenzyExitVolume: 32280000

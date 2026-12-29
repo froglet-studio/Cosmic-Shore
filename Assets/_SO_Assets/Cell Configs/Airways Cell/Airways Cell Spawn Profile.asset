@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Airways Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: cfe19c4a1042e305dd944b1680e105c2, type: 2}
+  - {fileID: 11400000, guid: ac911a62333934db7ed7bb8dfd1d5830, type: 2}
+  - {fileID: 11400000, guid: ad8c66faebbe54f1c4557c508c753028, type: 2}
+  - {fileID: 11400000, guid: 8bddb2f8dab33e0877c99a5117ed7813, type: 2}
+  - {fileID: 11400000, guid: d2ad26b2470e762b04c4e2fea052b8d2, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 1e0240c4d0d24a2f2628aed9bf95f96f, type: 2}
+  - {fileID: 11400000, guid: 9d8c4f665b1662b38e8262723020b2e0, type: 2}
+  - {fileID: 11400000, guid: 5a08cd257568cdbec6a4a51c62709d97, type: 2}
+  - {fileID: 11400000, guid: 1c32a078bc597304ccee5137f4b98c84, type: 2}
+  - {fileID: 11400000, guid: 6be5b32e6be73e7b2ac8298755738ad1, type: 2}
+  - {fileID: 11400000, guid: 3392780b79c3d0da6a618d38ece987c2, type: 2}

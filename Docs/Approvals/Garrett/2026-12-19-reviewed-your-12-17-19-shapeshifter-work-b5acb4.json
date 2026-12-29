@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-19-reviewed-your-12-17-19-shapeshifter-work-b5acb4",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-19T16:51:16+00:00",
+  "area": "the shapeshifter colonies, the Murmurations and Shifting Sea cells, the Swift and Dragonfly ports",
+  "summary": "Reviewed your 12-17/19 shapeshifter work against the network sync. Two gaps fixed: (1) 29 creature configs (the four murmuration flocks, the Shifting Sea shapeshifters and kaiju, Swift and Dragonfly) were off the network stream, because they were generated from donors before the opt-in; re-running unity_port.py, author_murmuration_cell.py and author_showcase_cell.py opts them in, one line each, nothing else changed. (2) A merged colony's growth into its size (fromScale, then growth paid for by eating) never reached a guest, who drew it full size; the colony topology now carries its size now, the paid-for size and the birth size, and is resent when the paid-for size rises. Also: one stale comment in unity_port.py corrected. Not changed, a question for you: minted crystals that drop as lime are freed on the host only, so a guest never sees them.",
+  "why": "Every flora and fauna networked (Yash, 2026-12-12). Solo play is unchanged.",
+  "branch": "claude/gracious-johnson-apjdmy",
+  "commit": "33e35542f",
+  "paths": [
+    "Assets/_SO_Assets/Cell Configs/Murmurations Cell",
+    "Assets/_SO_Assets/Cell Configs/Showcase Cell",
+    "Assets/_SO_Assets/Lifeforms",
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/Shapeshifter/ShapeshifterColony.cs",
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/Shapeshifter/ShapeshifterWire.cs",
+    "Tools/Build/fauna_kit/unity_port.py"
+  ]
+}

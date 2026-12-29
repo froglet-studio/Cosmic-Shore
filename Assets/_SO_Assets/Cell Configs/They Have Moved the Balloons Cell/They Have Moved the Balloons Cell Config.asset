@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Moved the Balloons Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Moved the Balloons
+  Description: The core is the hedgehog. Somebody asked him this year. He has brushed himself, and that has only made it worse. Everybody is so pleased to see him. There were some balloons over the door, and they have been moved. There was a bouncy castle, and it has been let down, and they have all said that they were tired of it anyway. The rabbit has put herself between him and the sofa, and she is being very natural about it. The little dog who is made of balloons has come over by himself and has put out a paw. He is shaking all over and he squeaks. It is far and away the bravest thing that anybody will do today. They are going to play pass the parcel, and they have told the hedgehog that he can be the one who does the music.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0dfbbd8430e5ed7af44fcf1f9384c5b2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ef14449657cf659822d7d1dd8db02b00, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d289ead73e5a35517115529a2805dc9e, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d3d749da5f034d745149b3ba53300e8a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dd47b9f8c5aa407bd1fc530c8455dfa2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 22500
+    FrenzyExit: 21900
+    RestlessEnterVolume: 95936200
+    RestlessExitVolume: 95933000
+    FrenzyEnterVolume: 95989600
+    FrenzyExitVolume: 95980000

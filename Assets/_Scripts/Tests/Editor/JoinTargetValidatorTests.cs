@@ -93,6 +93,41 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void B58_ALeaveOnPurpose_VacatesOurRow_UntilANewSessionIsLive()
+        {
+            // 8 Dec: Dragun, the host, left at 501.6 s and his new solo party was up at 519.1 s; his row kept the old
+            // party for those 17.5 s. A leave now vacates the row at once, as a bounce does.
+            DroppedPartySession.MarkVacated("LEFT");
+            Assert.AreEqual(string.Empty, DroppedPartySession.Advertised("LEFT"), "no session to join while leaving");
+            Assert.AreEqual(1, DroppedPartySession.AdvertisedCount("LEFT", 4), "a party of one while leaving");
+            Assert.AreEqual(1, DroppedPartySession.AdvertisedCount(null, 4), "also between the leave and the new session");
+            Assert.AreEqual("SOLO", DroppedPartySession.Advertised("SOLO"), "the new solo session is advertised as usual");
+            Assert.AreEqual(1, DroppedPartySession.AdvertisedCount("SOLO", 1));
+
+            DroppedPartySession.RecoveryEnded();
+            Assert.AreEqual("LEFT", DroppedPartySession.Advertised("LEFT"), "a later rejoin of that party is advertised");
+        }
+
+        [Test]
+        public void B58_ALeaveOnPurpose_IsNotADrop_ThePartyMayGoOn()
+        {
+            // The party a guest leaves goes on with the others: a full row of it is still full, not "no longer available".
+            DroppedPartySession.MarkVacated("S1");
+            Assert.IsFalse(DroppedPartySession.SawDrop("S1"));
+            Assert.AreEqual(JoinTargetVerdict.PartyFull,
+                Validate(new[] { Player("A", "S1", count: 4, max: 4) }, "A", "S1", expectMessageContains: "is full"));
+        }
+
+        [Test]
+        public void B58_NoSessionAtTheLeave_ChangesNothing()
+        {
+            DroppedPartySession.MarkVacated(null);
+            DroppedPartySession.MarkVacated(string.Empty);
+            Assert.AreEqual(3, DroppedPartySession.AdvertisedCount("S1", 3));
+            Assert.AreEqual("S1", DroppedPartySession.Advertised("S1"));
+        }
+
+        [Test]
         public void B58_TheDropIsRemembered_ForTheWindow_PastTheRecovery()
         {
             var t0 = new System.DateTime(2026, 12, 5, 19, 0, 0, System.DateTimeKind.Utc);

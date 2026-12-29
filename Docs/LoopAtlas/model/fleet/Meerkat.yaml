@@ -1,6 +1,16 @@
 # Loop Atlas model: vessel Meerkat. Docs/LoopAtlas/README.md explains the fields.
 # Edit here; Tools/Build/loop_atlas.py build rebuilds model.json and the page.
 label: Meerkat
+identity:
+  playerPitch: Digs its own way. The reticle on its nose is the tunnel it would form; bend it with the right stick, shorten it
+    with LT, and RT ripples the wormhole open and dives you through it, out the far end with the speed you went in with.
+    Everyone sees the bridge it leaves.
+  controls:
+  - one-stick
+  - one-mouse
+  - keyboard
+  - one-thumb
+  - gyro
 verbs:
   Time:
     ability: Ride

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Is Looking In at the Windows Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Is Looking In at the Windows
+  Description: A giant girl made out of wood walking down a street, with thirty people in red coats jumping off a scaffold on ropes to lift up her feet, one and then the other.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 95f9afc74a4b03450300a5f95ba9a9ac, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aecb92b71876e02d8d9481f45ca31c45, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c3c2a834071aeb857c7584a521c3b00d, type: 3}
+  Sky: {fileID: 2100000, guid: e8474c2cee17c4c46f2df355588a5e5c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b65ba2d63f4cd3042ac800143bef2e72, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 59cbc1f727b2f793356c4ae651cd9e5a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12000
+    RestlessExit: 11800
+    FrenzyEnter: 21500
+    FrenzyExit: 20900
+    RestlessEnterVolume: 88146200
+    RestlessExitVolume: 88143000
+    FrenzyEnterVolume: 88193600
+    FrenzyExitVolume: 88184000

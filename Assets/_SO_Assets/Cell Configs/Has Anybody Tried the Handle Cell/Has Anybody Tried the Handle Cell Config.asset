@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Has Anybody Tried the Handle Cell Config
+  m_EditorClassIdentifier:
+  CellName: Has Anybody Tried the Handle
+  Description: The core is the door. It is a very great door. It has got writing on it that comes up when the moon is out. There was a wizard called Ansgar who found it, he said, stand back, and he put up his arms and he said a word. That was three hundred years ago. There are four hundred of them now. They have done all the words there are in seven languages, and they have done them backwards. They have had thunder in there. They have got tents. There is a man who comes on a Friday for the beards. And they have all got a way of doing it, with the hands, and they do not like each other very much. And Minna came up with the sandwiches. She is nine, it is her uncle who does the sandwiches. She had a tray in one hand. She said, has anybody tried the handle. Well, there was a bit of a cough. Somebody dropped a book. Nobody had liked to say that there was a handle. So she turned it, and she gave it a push with her foot, and it went round like a top, it did not even squeak. And there was a little room with a lamp lit. There was a very old lady in it, she was sitting up straight in a chair, and she had got a tray on her knees with four cups on it. And she said, come in. She said, I have been saying it and saying it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4a78f07180c43994ba283175751392a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fb47b19a23aca15d7ae64bbc4543d306, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b4c9cd794ee8926a6bd2af8db53d6cbb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6062013d0da9e384c7b7ca4981b4d87e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 15800
+    RestlessExit: 15600
+    FrenzyEnter: 29100
+    FrenzyExit: 28500
+    RestlessEnterVolume: 188973200
+    RestlessExitVolume: 188970000
+    FrenzyEnterVolume: 189025600
+    FrenzyExitVolume: 189016000

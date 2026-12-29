@@ -1,0 +1,89 @@
+# The Cosmic Shore economy as data: every way of earning, what a player and a crew hold, what it buys or can be lost
+# to, and the petals inside a match, with the flows between them. The Froglet Atlas reads this file into its Economy
+# map (froglet-tools atlas/froglet_atlas/views/economy.py), drawn by the Atlas's four views. ECONOMY_MAP.md and
+# ECONOMY_MAP.png are the same content as a document and a picture, kept as the reference (Garrett, 2026-12-16).
+#
+# state: live = in the game today; designed = decided, not built yet. src: the doc each line comes from.
+# flows: from -> to, carrying `what` (one of the currencies below). Edit here; the doc and picture follow by hand.
+schema: 1
+currencies:
+  omnicrystals: {name: Omnicrystals, color: "#B9A8FF"}
+  elemental: {name: Elemental crystals, color: "#7FD36B"}
+  loot: {name: Artifacts and information, color: "#C9A46A"}
+  achievements: {name: Achievements, color: "#8A94AD"}
+  credibility: {name: Credibility, color: "#0EC0B6"}
+  notoriety: {name: Notoriety, color: "#C800C3"}
+  wealth: {name: Wealth, color: "#FF9B11"}
+  petals: {name: Petals, color: "#7FD36B"}
+groups:
+  - {id: earn, name: Earn, is: Every way of playing and what it pays.}
+  - {id: hold, name: Hold, is: The wallet and the standings a player and a crew keep.}
+  - {id: spend, name: Spend, is: What it buys, and what can be lost.}
+  - {id: match, name: Inside a match, is: "Petals: one petal is one element level is one elemental crystal. They live only for the run and never reach the wallet."}
+items:
+  # earn
+  - {id: arcade-play, group: earn, name: "Arcade, any game", is: Every arcade game counts toward achievements., state: designed, src: PROGRESSION_REWARDS.md}
+  - {id: intensity-objective, group: earn, name: Arcade intensity objective, is: "Unlocks the next intensity (at level 3 also the next game in the unlock chain, at level 4 an achievement) and pays omnicrystals.", state: designed, src: PROGRESSION_REWARDS.md}
+  - {id: maelstrom-team, group: earn, name: Maelstrom won as a team against AI, is: "Needs a team of two or more players against AI. Every member of the winning team gets omnicrystals; harder AI pays more. Today Maelstrom pays crystals {2, 1, 0} by placement.", state: live, src: PROGRESSION_REWARDS.md}
+  - {id: competitive, group: earn, name: Maelstrom against people, is: Competitive play pays achievements only., state: designed, src: PROGRESSION_REWARDS.md}
+  - {id: arena, group: earn, name: Arena games, is: Achievements only., state: designed, src: PROGRESSION_REWARDS.md}
+  - {id: arena-daily, group: earn, name: Arena daily and tournament modes, is: "Mirror the arcade's, and reward discovery and teamwork against AI. What they pay is to be set.", state: designed, src: PROGRESSION_REWARDS.md}
+  - {id: daily-challenge, group: earn, name: Daily challenge, is: "Pays omnicrystals. Today it is the Weekly Challenge, one try a day.", state: designed, src: WEEKLY_CHALLENGE.md}
+  - {id: jade-voyage, group: earn, name: Jade voyage, is: "Loot, and the most credibility.", state: designed, src: PROGRESSION_REWARDS.md}
+  - {id: ruby-voyage, group: earn, name: Ruby voyage, is: "The best information and artifacts, and notoriety.", state: designed, src: PROGRESSION_REWARDS.md}
+  - {id: gold-voyage, group: earn, name: Gold voyage, is: "Loot, and the most crystals.", state: designed, src: PROGRESSION_REWARDS.md}
+  # hold
+  - {id: omnicrystals, group: hold, name: Omnicrystals, is: "The one spendable currency. Today's wallet calls it crystals (ProfileEconomy.CrystalBalance).", state: live, src: ECONOMY_AND_PRICING.md}
+  - {id: elemental-crystals, group: hold, name: Elemental crystals, is: "Charge, Mass, Space and Time, held between runs. They upgrade vessels and artifacts; the Ark's converter turns four into one omnicrystal (it plays, with no balances yet).", state: designed, src: ECONOMY_MAP.md}
+  - {id: artifacts-info, group: hold, name: Artifacts and information, is: Carried aboard the Ark until it docks home., state: live, src: Voyages/SLICE.md}
+  - {id: achievements, group: hold, name: Achievements, is: Steam achievements are planned., state: designed, src: STEAM_BUSINESS_SETUP.md}
+  - {id: credibility, group: hold, name: Credibility, is: "Jade standing: rise within Jade and gain Hypersea authority. Lost by taking certain voyages, which grow more enticing the more credibility a crew has.", state: designed, src: PROGRESSION_REWARDS.md}
+  - {id: notoriety, group: hold, name: Notoriety, is: "Ruby standing: rise within Ruby; at 3 a bounty is posted on the crew. Lost on getting caught.", state: live, src: Voyages/DEPTH.md}
+  - {id: wealth, group: hold, name: Wealth, is: "Gold standing: the crystals the crew holds. Spent and risked on more lucrative Gold missions.", state: designed, src: PROGRESSION_REWARDS.md}
+  # spend
+  - {id: faction-share, group: spend, name: A share in a faction, is: Gold factions are bought into with wealth., cost: Large, state: designed, src: PROGRESSION_REWARDS.md}
+  - {id: vessel, group: spend, name: A vessel, is: "The Hangar unlock (today 4000 crystals).", cost: Medium, state: live, src: ECONOMY_AND_PRICING.md}
+  - {id: episode, group: spend, name: An episode, is: "Today real-money tokens, with no store wired.", cost: Medium, state: designed, src: ECONOMY_AND_PRICING.md}
+  - {id: upgrades, group: spend, name: Upgrades to vessels and artifacts, is: Paid in elemental crystals., state: designed, src: ECONOMY_MAP.md}
+  - {id: ark-crew, group: spend, name: Ark bunks and pilot search, is: Recruit one pilot of three., state: designed, src: Voyages/VOYAGES.md}
+  - {id: better-jobs, group: spend, name: Better jobs, is: "Standing opens richer, riskier voyages.", state: live, src: Voyages/DEPTH.md}
+  - {id: gold-missions, group: spend, name: Lucrative Gold missions, is: Wealth spent and put at risk., state: designed, src: PROGRESSION_REWARDS.md}
+  - {id: fall, group: spend, name: Lost on a fall, is: "The stake aboard is lost; a felled Ark's hold goes to the squad that felled it.", state: live, src: Voyages/DEPTH.md}
+  - {id: rescue-fee, group: spend, name: Rescue fee to Jade, is: "Paid when the Ark's omnicrystal is captured.", state: designed, src: Voyages/SOURCES.md}
+  - {id: standings-lost, group: spend, name: Standings lost, is: "Notoriety when caught; credibility on tempting voyages.", state: designed, src: ECONOMY_MAP.md}
+  # inside a match
+  - {id: lifeforms, group: match, name: Lifeforms spawn and breed, is: The only source of petals in a match., state: live, src: ELEMENTAL_ECONOMY.md}
+  - {id: pickup, group: match, name: Pick up a crystal, is: One petal to that element., state: live, src: ELEMENTAL_ECONOMY.md}
+  - {id: steal-eject, group: match, name: Steal and eject, is: "Contact steals, ranged ejects: petals move between pilots, nothing is made or lost.", state: live, src: ELEMENTAL_ECONOMY.md}
+  - {id: danger-prism, group: match, name: Hostile danger prism, is: "Burns petals: the only sink.", state: live, src: ELEMENTAL_ECONOMY.md}
+flows:
+  - [arcade-play, achievements, achievements]
+  - [competitive, achievements, achievements]
+  - [arena, achievements, achievements]
+  - [intensity-objective, achievements, achievements]
+  - [intensity-objective, omnicrystals, omnicrystals]
+  - [maelstrom-team, omnicrystals, omnicrystals]
+  - [daily-challenge, omnicrystals, omnicrystals]
+  - [jade-voyage, credibility, credibility]
+  - [jade-voyage, artifacts-info, loot]
+  - [ruby-voyage, notoriety, notoriety]
+  - [ruby-voyage, artifacts-info, loot]
+  - [gold-voyage, wealth, wealth]
+  - [gold-voyage, elemental-crystals, elemental]
+  - [gold-voyage, omnicrystals, omnicrystals]
+  - [elemental-crystals, omnicrystals, elemental]
+  - [wealth, faction-share, wealth]
+  - [omnicrystals, vessel, omnicrystals]
+  - [omnicrystals, episode, omnicrystals]
+  - [omnicrystals, ark-crew, omnicrystals]
+  - [omnicrystals, rescue-fee, omnicrystals]
+  - [elemental-crystals, upgrades, elemental]
+  - [credibility, better-jobs, credibility]
+  - [notoriety, better-jobs, notoriety]
+  - [wealth, gold-missions, wealth]
+  - [artifacts-info, fall, loot]
+  - [notoriety, standings-lost, notoriety]
+  - [credibility, standings-lost, credibility]
+  - [lifeforms, pickup, petals]
+  - [pickup, steal-eject, petals]
+  - [steal-eject, danger-prism, petals]

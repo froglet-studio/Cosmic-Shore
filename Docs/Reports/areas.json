@@ -897,6 +897,136 @@
         "Set sail on the Lantern Keeper's first chapter and follow it to the relic (Docs/UNITY_VERIFICATION_CHECKLIST.md, 2026-11-07, steps 4-6).",
         "Sail to a place a rival crew is bound for and meet them; let a laden Ark fall to a pirate crew (steps 10-12)."
       ]
+    },
+    "arcade-contract": {
+      "title": "Arcade contract",
+      "aliases": [
+        "arcade contract",
+        "arcade architecture",
+        "arcade game config validation",
+        "arcade fidelity",
+        "check arcade games"
+      ],
+      "owner": "Yash",
+      "people": [],
+      "audience": [
+        "Yash",
+        "the core four"
+      ],
+      "branch": "claude/gifted-lovelace-i8i86f",
+      "branchNote": "pull request 2973 into bleeding-edge, opened 2026-12-19",
+      "summary": "A static checker that reads every card on the Arcade and Arena rosters (91) and says, in a few seconds with no Unity, whether its scene has the standard arcade architecture (controller, AI spawner, the shared canvas with HUD, scoreboard, results and pause, turn monitors, scoring) and whether the card's intensity, domain, seat, AI and hull numbers agree with the scene. It also checks the menu side: that every card opens on the right configure panel and that the three panels have their controls wired. 86 cards are clean, 1 defect fixed (Joust's lower-is-better flag), the Maelstrom hub accepted (18 exceptions), 15 known open findings listed (four older scenes without the cell, flora and fauna network syncs, and a lower-is-better switch that names 3 of 66 modes). It also fails a race whose controller the real-play run does not know it must never end. Never run in the Unity editor.",
+      "paths": [
+        "Tools/Build/check_arcade_contract.py",
+        "Tools/Build/arcade_contract_baseline.txt",
+        "Docs/Reports/ARCADE_CONTRACT.md"
+      ],
+      "docs": [
+        "Docs/Reports/ARCADE_CONTRACT.md",
+        ".claude/skills/arcadegame/SKILL.md",
+        "Docs/GAMECANVAS.md"
+      ],
+      "artifacts": [],
+      "report": "Docs/Reports/ARCADE_CONTRACT.md",
+      "test": [
+        "python3 Tools/Build/check_arcade_contract.py",
+        "python3 Tools/Build/check_arcade_contract.py --self-test"
+      ]
+    },
+    "arcade-launch-fidelity": {
+      "title": "Arcade launch fidelity",
+      "aliases": [
+        "launch fidelity",
+        "arcade fidelity",
+        "config panel matches the game",
+        "fidelity matrix",
+        "arcade config validation",
+        "mutation audit",
+        "arcade fidelity mutations"
+      ],
+      "owner": "Yash",
+      "people": [
+        "Shombith",
+        "dbrutus"
+      ],
+      "audience": [
+        "Yash",
+        "the core four"
+      ],
+      "branch": "claude/gifted-lovelace-i8i86f",
+      "branchNote": "pull request 2973 into bleeding-edge, opened 2026-12-19",
+      "summary": "A no-Unity test matrix that opens every Arcade and Arena card on the real configure modal and panel, launches it under default, named and seeded random setups (1,915 setups for 91 cards in about 23 seconds of tests, 110 with the build), and holds what was pressed equal to what the panel shows and draws, what the launch writes, what the spawn seats and what the scoreboard reports; Play Again and the re-opened card are held too. Eleven mismatches and a dead panel were found and fixed in the game's launch chain, each kept as a named test: ten found by the matrix, one by the review of pull request 2973 (a remembered AI on a team the card does not seat). A mutation audit breaks the launch chain one line at a time (44 breaks) and shows the checks notice every one: 41 through the matrix's cards, 2 through a named test of the run, 1 through real play only. One command runs it with the contract and real play: python3 Tools/Build/arcade_fidelity.py. Never run in the Unity editor.",
+      "paths": [
+        "Assets/_Scripts/Tests/Editor/ArcadeLaunchFidelityMatrixTests.cs",
+        "Assets/_Scripts/Tests/Editor/ArcadeLaunchFidelityRoutesTests.cs",
+        "Assets/_Scripts/Tests/Editor/ArcadeLaunchFidelityHolesTests.cs",
+        "Assets/_Scripts/Tests/Editor/ArcadeLaunchRig.cs",
+        "Assets/_Scripts/Controller/Multiplayer/ArcadeLaunchTerms.cs",
+        "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.ShownTerms.cs",
+        "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.ShownIsFlown.cs",
+        "Tools/Build/arcade_fidelity.py",
+        "Tools/Build/arcade_fidelity_mutations.py",
+        "Docs/Reports/ARCADE_LAUNCH_FIDELITY.md",
+        "Docs/Reports/ARCADE_FIDELITY_MUTATIONS.md"
+      ],
+      "docs": [
+        "Docs/Reports/ARCADE_LAUNCH_FIDELITY.md",
+        "Docs/Reports/ARCADE_FIDELITY_MUTATIONS.md",
+        "Docs/claude/TESTING_AND_CI.md",
+        ".claude/skills/arcadegame/SKILL.md"
+      ],
+      "artifacts": [],
+      "report": "Docs/Reports/ARCADE_LAUNCH_FIDELITY.md",
+      "test": [
+        "python3 Tools/Build/arcade_fidelity.py",
+        "python3 Tools/Build/arcade_fidelity.py --card <Mode>",
+        "python3 Tools/Build/arcade_fidelity_mutations.py --jobs 2   (about 48 minutes; after a change to the matrix, the rig or the launch chain)"
+      ]
+    },
+    "arcade-realplay-fidelity": {
+      "title": "Arcade real-play fidelity",
+      "aliases": [
+        "real play",
+        "realplay",
+        "real-play fidelity",
+        "fidelity run",
+        "play every arcade game",
+        "headless arcade play",
+        "arcade smoke fidelity"
+      ],
+      "owner": "Yash",
+      "people": [
+        "Shombith",
+        "Garrett"
+      ],
+      "audience": [
+        "Yash",
+        "the core four"
+      ],
+      "branch": "claude/gifted-lovelace-i8i86f",
+      "branchNote": "pull request 2973 into bleeding-edge, opened 2026-12-19",
+      "summary": "Every playable Arcade and Arena card (90; the Maelstrom hub is not played) is launched from its real launch panel on Amoebius, the no-Unity engine, four times: nothing pressed and then Play Again, two seeded-random setups, and the card opened again. What the panel showed at Start is compared with what was launched, what the match seated and what the end screen reports. 2026-12-13: 360 setups, 0 mismatches; the end screen was read in all 360; Play Again and the re-opened card held on all 90 cards; 349 setups clean, 11 with an error logged during the match. One defect found and fixed (a remembered roster lost a seat). Two decisions are listed for Garrett (Play Again deals an unpicked arena AI another hull; more than three AI can be put on one team). The same run exists for Unity batchmode (ModeSmokeLauncher, -smokeFidelity) and has never been run there.",
+      "paths": [
+        "Assets/_Scripts/System/RealPlayFidelity",
+        "Assets/_Scripts/Tests/Editor/RealPlayCompareTests.cs",
+        "Assets/_Scripts/Tests/Editor/RealPlaySmokeEntryTests.cs",
+        "Tools/Launch/realplay_amoebius.py",
+        "Tools/Launch/smoke_report.py",
+        "Docs/Reports/ARCADE_REALPLAY_FIDELITY.md"
+      ],
+      "docs": [
+        "Docs/Reports/ARCADE_REALPLAY_FIDELITY.md",
+        "Docs/LAUNCH/SMOKE_TEST.md",
+        "Docs/claude/TESTING_AND_CI.md"
+      ],
+      "artifacts": [],
+      "report": "Docs/Reports/ARCADE_REALPLAY_FIDELITY.md",
+      "test": [
+        "python3 Tools/Build/arcade_fidelity.py --card <Mode> --realplay",
+        "python3 Tools/Build/arcade_fidelity.py --only realplay --realplay full --match-seconds 90   (every card; --share K/N splits it over N machines)",
+        "python3 Tools/Launch/smoke_report.py fidelity <the run's folder> --setups",
+        "In Unity: FrogletTools > Build > Mode Smoke Test > Run Fidelity Quick Set (Docs/UNITY_VERIFICATION_CHECKLIST.md, 2026-12-13 \"Arcade real-play fidelity\")"
+      ]
     }
   }
 }

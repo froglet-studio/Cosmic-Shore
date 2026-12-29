@@ -1,0 +1,9 @@
+# EditMode tests a BRANCH ADDS that are correct in the Unity editor and cannot pass on Amoebius, one per line:
+#
+#   <Class>.<TestName>   the reason, and how it was checked in the real editor
+#
+# run.py judges a branch against its base on the same engine, so a test that fails on BOTH sides needs no entry here:
+# it is counted as "failing on base too" and never blamed on the branch. This file is only for a NEW test whose
+# failure is the engine's (Amoebius has no Edit Mode: AddComponent runs Awake, Destroy destroys). A listed test still
+# runs; it is reported apart and kept out of the exit code, and a listed test that PASSES fails the run until its
+# line is removed, so the list cannot outlive the divergence it describes. Never list a test to get a green run.

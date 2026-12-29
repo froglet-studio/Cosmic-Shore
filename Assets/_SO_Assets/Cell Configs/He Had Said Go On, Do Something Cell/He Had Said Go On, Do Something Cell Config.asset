@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Said Go On, Do Something Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Said Go On, Do Something
+  Description: A camel that's just spat at a man with a camera, and the core's the spit. He'd said, go on, do something. It was only stood there. He'd done it from the front and he'd done it with his wife in it. And he said, it's not doing anything. And there was a boy with it who said, sir. And he said, no, go on, make it do a face. And the boy's said, sir, he is doing the face. And it's gone very quiet, and its cheeks have gone out. It's the best photograph he's ever took. You can't see a thing on it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 75c4a88efd9c483428449b87a006cef1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 03eb042f1415d544a51ad2e0e7aa8f33, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 21000
+    FrenzyExit: 20400
+    RestlessEnterVolume: 37668200
+    RestlessExitVolume: 37665000
+    FrenzyEnterVolume: 37719600
+    FrenzyExitVolume: 37710000

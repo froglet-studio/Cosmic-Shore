@@ -1,6 +1,14 @@
 # Loop Atlas model: vessel Scarab. Docs/LoopAtlas/README.md explains the fields.
 # Edit here; Tools/Build/loop_atlas.py build rebuilds model.json and the page.
 label: Scarab
+identity:
+  playerPitch: Roll a ball you made yourself. Analog throttle and drift, a side-bump juke, and crystal-funded switch rings - the
+    Rocket League vessel, tuned for Astro League.
+  controls:
+  - one-stick
+  - one-mouse
+  - keyboard
+  - one-thumb
 verbs:
   Time:
     ability: Throttle

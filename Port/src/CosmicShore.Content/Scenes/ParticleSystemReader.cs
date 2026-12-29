@@ -147,11 +147,16 @@ namespace CosmicShore.Content.Scenes
                 n.scrollSpeed = Curve(noise["scrollSpeed"], 0f);
                 n.octaveCount = noise.Int("octaves", 1);
                 n.positionAmount = Curve(noise["positionAmount"], 1f);
+                n.separateAxes = noise.Int("separateAxes") != 0;
+                n.strengthY = Curve(noise["strengthY"], 1f);
+                n.strengthZ = Curve(noise["strengthZ"], 1f);
+                n.octaveMultiplier = noise.Float("octaveMultiplier", 0.5f);
+                n.octaveScale = noise.Float("octaveScale", 2f);
             }
             var toggles = new (string Key, ParticleSystem.ToggleModule Module)[]
             {
                 ("CollisionModule", ps.collision), ("UVModule", ps.textureSheetAnimation), ("LightsModule", ps.lights),
-                ("SubModule", ps.subEmitters), ("InheritVelocityModule", ps.inheritVelocity), ("ForceModule", ps.forceOverLifetime),
+                ("SubModule", ps.subEmitters), ("ForceModule", ps.forceOverLifetime),
                 ("ExternalForcesModule", ps.externalForces), ("TriggerModule", ps.trigger),
             };
             foreach (var (key, module) in toggles)
@@ -161,6 +166,40 @@ namespace CosmicShore.Content.Scenes
                 var t = ps.trails;
                 t.enabled = trail.Int("enabled") != 0;
                 if (trail["colorOverLifetime"] != null) t.colorOverLifetime = Gradient(trail["colorOverLifetime"]);
+                if (trail["colorOverTrail"] != null) t.colorOverTrail = Gradient(trail["colorOverTrail"]);
+                t.mode = (ParticleSystemTrailMode)trail.Int("mode");
+                t.ratio = trail.Float("ratio", 1f);
+                t.lifetime = Curve(trail["lifetime"], 1f);
+                t.widthOverTrail = Curve(trail["widthOverTrail"], 1f);
+                t.minVertexDistance = trail.Float("minVertexDistance", 0.2f);
+                t.textureMode = (ParticleSystemTrailTextureMode)trail.Int("textureMode");
+                t.ribbonCount = trail.Int("ribbonCount", 1);
+                t.worldSpace = trail.Int("worldSpace") != 0;
+                t.dieWithParticles = trail.Int("dieWithParticles", 1) != 0;
+                t.sizeAffectsWidth = trail.Int("sizeAffectsWidth", 1) != 0;
+                t.sizeAffectsLifetime = trail.Int("sizeAffectsLifetime") != 0;
+                t.inheritParticleColor = trail.Int("inheritParticleColor", 1) != 0;
+            }
+            if (b["InheritVelocityModule"] is YMap inherit)
+            {
+                var iv = ps.inheritVelocity;
+                iv.enabled = inherit.Int("enabled") != 0;
+                iv.mode = (ParticleSystemInheritVelocityMode)inherit.Int("m_Mode");
+                iv.curve = Curve(inherit["m_Curve"], 0f);
+            }
+            if (b["LifetimeByEmitterSpeedModule"] is YMap lbs)
+            {
+                var l = ps.lifetimeByEmitterSpeed;
+                l.enabled = lbs.Int("enabled") != 0;
+                l.curve = Curve(lbs["m_Curve"], 1f);
+                if (lbs["m_Range"] is YMap range) l.range = new Vector2(range.Float("x"), range.Float("y", 1f));
+            }
+            if (b["SizeBySpeedModule"] is YMap sbs)
+            {
+                var z = ps.sizeBySpeed;
+                z.enabled = sbs.Int("enabled") != 0;
+                z.size = Curve(sbs["curve"], 1f);
+                if (sbs["range"] is YMap range) z.range = new Vector2(range.Float("x"), range.Float("y", 1f));
             }
             if (b["ColorBySpeedModule"] is YMap bySpeed)
             {

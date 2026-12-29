@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-23-two-bug-fixes-found-in-a-code-review-sha-eac3d7",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-23T20:19:36+00:00",
+  "area": "shapeshifters; the black-hole and vortex lenses",
+  "summary": "Two bug fixes found in a code review: ShapeshifterFauna.ReportEaten no longer throws in a cell with no ecology (a grazing colony aborted its Update every bite), and the full lens's CameraSupport now takes each camera's depth texture through a shared counted BlackHoleLens.DepthClaims, so a Goby vortex ring ending no longer switches depth off under a lens-lite hole (or leaves it on for the session).",
+  "why": "Both were real defects: an exception per bite, and two depth owners undoing each other. Behaviour is otherwise unchanged; nothing re-tuned.",
+  "branch": "claude/bughunt-1223",
+  "commit": "d9696cc5b",
+  "paths": [
+    "Assets/_Scripts/Controller/Environment/BlackHole/BlackHoleLens.cs",
+    "Assets/_Scripts/Controller/Environment/BlackHole/BlackHoleLensLite.cs",
+    "Assets/_Scripts/Controller/Environment/FloraAndFauna/Shapeshifter/ShapeshifterFauna.cs"
+  ]
+}

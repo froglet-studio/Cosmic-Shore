@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Get in Front of Grandmother Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Get in Front of Grandmother
+  Description: It has to be done before the sun gets on it, while it is wet. They start at the top corner. The first one swings and steps, and when there is room the next one swings and steps, so it goes down the hill like a staircase lying on its side, and behind them the grass is lying in twelve neat stripes. Nobody is saying anything. You can hear it, though, all of them together, like the sea breathing in. At the end of the row they stop and sharpen, and that sounds like twelve small birds. Grandmother is ninety and she is in the front. Fly low along the edge where the long grass stops, behind the slanting line, and over the stripes to the hut with the breakfast in it
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4beadef0bc791bf34171f302dbddb267, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 689fb064e5e709a5e14fc2082a7dd098, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1973111ff73e97fb79613bf531eab8c6, type: 3}
+  Sky: {fileID: 2100000, guid: 904e11b4eddf523906362c864caedfe9, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6c440eddc850cfebbdbeb28eb1ce2686, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f5198e45e7ebd1229c8d55852a781f3b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12100
+    RestlessExit: 11900
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 68542200
+    RestlessExitVolume: 68539000
+    FrenzyEnterVolume: 68589600
+    FrenzyExitVolume: 68580000

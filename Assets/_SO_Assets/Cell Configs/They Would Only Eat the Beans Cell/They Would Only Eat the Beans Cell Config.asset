@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Would Only Eat the Beans Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Would Only Eat the Beans
+  Description: It was harvest and everybody was in the field. And there were some holes there, that somebody had dug to catch wolves in. And there were two children in one. It was a boy and a girl. And they were green. They were green all over, their hands and everything, and they had got funny clothes on, and nobody knew what they were saying. And they were crying. And a knight took them home, and they gave them bread and they would not touch it. They gave them meat. And they did not eat anything for days. And then somebody went past with some beans, just pulled up, and they went mad for them. And they looked in the stalks, and there is nothing in the stalks, and they cried again until somebody showed them the pods. And after a while they ate other things and they went the usual colour. And the girl learned to talk, and she said that where they lived there was not any sun, it was always like just after tea. And they had heard some bells, and they went in a cave.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 435fee683185892a3591d2f12cfc88b3, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: cb4c63ceb8df93a5bc2708565f449dcb, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 49bbf4ba7fad548ffe23c1fd8006a1dc, type: 3}
+  Sky: {fileID: 2100000, guid: b467aea5448384da622d96ff3f5d5bdc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c682663b88c7113089a4219864dc1167, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 256c1ccbad916858625ac6524a848f8f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 50411200
+    RestlessExitVolume: 50408000
+    FrenzyEnterVolume: 50457600
+    FrenzyExitVolume: 50448000

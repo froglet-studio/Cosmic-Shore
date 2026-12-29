@@ -59,6 +59,8 @@ namespace CosmicShore.ScriptableObjects
         [SerializeField] string createFailedLine = "That username is taken, or the account could not be made. Try another username.";
         [SerializeField] string alreadyHasUsernameLine = "This pilot already has a username.";
         [SerializeField] string offlineLine = "No connection. Check your network and try again.";
+        [Tooltip("The sign-in service timed out, is down, or is refusing requests for now: the username and password may be right.")]
+        [SerializeField] string serviceBusyLine = "The sign-in service is not answering. Wait a moment and try again.";
 
         [Header("Settings > Account")]
         [Tooltip("The row's line when this pilot has no username yet.")]
@@ -101,6 +103,7 @@ namespace CosmicShore.ScriptableObjects
         public string CreateFailedLine => createFailedLine ?? string.Empty;
         public string AlreadyHasUsernameLine => alreadyHasUsernameLine ?? string.Empty;
         public string OfflineLine => offlineLine ?? string.Empty;
+        public string ServiceBusyLine => serviceBusyLine ?? string.Empty;
         public string NotSavedLine => notSavedLine ?? string.Empty;
         public string GuestSignOutTitle => guestSignOutTitle ?? string.Empty;
         public string GuestSignOutBody => guestSignOutBody ?? string.Empty;

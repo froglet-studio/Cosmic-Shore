@@ -37,6 +37,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import glob
 import hashlib
 import os
 import re
@@ -56,6 +57,7 @@ TESTS = "Assets/_Scripts/Tests/Editor/ShapeshifterTests.cs"
 SO_DIR = "Assets/_SO_Assets/Shapeshifters"
 LIBRARY = SO_DIR + "/ShapeshifterLibrary.bytes"
 RECIPES = SO_DIR + "/ShapeshifterRecipes.bytes"
+MURMURATION_FIELDS = SO_DIR + "/ShapeshifterMurmurationFields.bytes"   # fauna_kit/shapeshifter/murmuration/bake_fields.py
 # the hearts of the largest (Garrett, 2026-12-13): a Giant's is an omni crystal, a Kaiju's a little cell round one
 OMNI_CRYSTAL = "{fileID: 5535990081244205891, guid: 54802b89e00a0ed4281025fa5e770811, type: 3}"     # Crystal.prefab's Crystal
 SEED_MEMBRANE = "{fileID: 4706187880104436496, guid: 14ec7ac4b3edad84fbda809cbd91f3a5, type: 3}"    # MembraneBase.prefab
@@ -79,7 +81,8 @@ BODY_TR, BODY_MF, BODY_SPINDLE = 9092437090346515695, 1812955174408973593, 79473
 
 CLASSES = ("ShapeshifterLibrary", "ShapeshifterGenome", "ShapeshifterColonyPose", "ShapeshifterOrbit",
            "ShapeshifterLibraryAsset", "ShapeshifterBody", "ShapeshifterFauna", "ShapeshifterMember", "ShapeshifterColony",
-           "ShapeshifterFixer", "ShapeshifterKin", "ShapeshifterSerpent", "ShapeshifterTour", "ShapeshifterRecipes")
+           "ShapeshifterFixer", "ShapeshifterKin", "ShapeshifterSerpent", "ShapeshifterTour", "ShapeshifterRecipes",
+           "ShapeshifterWire", "ShapeshifterNetClock")   # S4: the form and topology on the fauna stream
 ELEMENTS = ("Charge", "Mass", "Space", "Time")
 ELEMENT_ID = {"Charge": 1, "Mass": 2, "Space": 3, "Time": 4}
 
@@ -95,6 +98,7 @@ SEED_FLOOR = 1
 CAP_EACH = 12
 STANDING_DRAWS = 20000        # draws of the cell's standing volume (the ladder's baseline is their 99th percentile)
 KAIJU = 1                     # one colony; the seeder brings another when the last member of this one has died
+NETWORK_SYNCED = 1            # the form rides channel 16 and the kaiju's topology channel 17 (S4); StreamFlies admits both
 KAIJU_CRYSTALS = (50, 100)    # the Kaiju bracket of the size ladder
 HEARTBEAT = 30.0
 SPACE_STRAND_WIDTH = 0.6      # a Space body's strands, a share of the genome's own (Garrett, 2026-12-13, decision 4B)
@@ -315,7 +319,7 @@ def free_prefab():
         ("crowdedAt", "1.5"), ("sparseAt", "0.5"), ("mergeReach", "2"), ("moods", "1"), ("largeMoodDamping", "0.5"),
         # Garrett, 2026-12-13, items 5 and 12: a swarm merges into a colony whose recipe it holds, so the cell's free
         # shapeshifters are born in all four domains (the colonies are many-domain); see SHAPESHIFTERS.md
-        ("bornInAnyDomain", "1"), ("gatherReach", "600"), ("convergeSeconds", "6"), ("colonyTiers", "7"),
+        ("bornInAnyDomain", "1"), ("gatherReach", "600"), ("convergeSeconds", "6"), ("colonyTiers", "7"), ("leastBigSwarm", "6"), ("shedSkeletonOnMerge", "0"),
         ("spindleAuthoredEroded", "1")], keep_data=True)
     return with_fixer(t)
 
@@ -346,6 +350,35 @@ MonoBehaviour:
 def member_prefab():
     return from_donor("ShapeshifterMember", "ShapeshifterMember", body_fields() + [
         ("heartElement", "2"), ("leastChangeSeconds", "1.5"), ("spindleAuthoredEroded", "1")], keep_data=False)
+
+
+# A colony a CELL is made for (ShapeshifterColony.Seat.cs; the cell kit's COLONIES, Docs/ECOSYSTEM.md section 72): always the
+# same giant, circling outside its cell, or, with a seat radius, one of up to six inside it that never meet.
+#   library key: (name, tier, crystals it is born with, how many a cell holds, seat radius, wears its seat's team, speed)
+NAMED = {
+    "great_volvox": ("Great Volvox", 2, (30, 30), 6, 800, 1, 30),
+    "luna_moth": ("Luna Moth", 2, (20, 30), 1, 0, 0, 60),
+    "siphonophore": ("Siphonophore Giant", 2, (20, 30), 1, 0, 0, 60),
+    "kraken": ("Kraken Kaiju", 3, (50, 60), 1, 0, 0, 90),
+}
+
+
+def named_prefab(key):
+    """The colony prefab, born as one colony: the Kaiju's own but for the lines a named giant states."""
+    name, tier, born, _count, seat, team, speed = NAMED[key]
+    t = colony_prefab().replace("m_Name: ShapeshifterColony", f"m_Name: {name.replace(' ', '')}Colony")
+    for field, value in (("tier", tier), ("bornWithCrystals", f"{{x: {born[0]}, y: {born[1]}}}"), ("swimSpeed", speed),
+                         ("bornAs", key), ("seatRadius", seat), ("wearsItsTeam", team)):
+        t = sub1(t, rf"^  {field}:.*$", f"  {field}: {value}", name)
+    return t
+
+
+def named_config(key):
+    name, _tier, _born, count, *_ = NAMED[key]
+    t = kaiju_config(f"{name} Fauna").replace(guid("prefab:ShapeshifterColony"), guid(f"prefab:{name.replace(' ', '')}Colony"))
+    for field in ("InitialSpawnCount", "PopulationSize", "MaxLivePopulation"):
+        t = sub1(t, rf"^  {field}: .*$", f"  {field}: {count}", name)
+    return t
 
 
 def colony_prefab():
@@ -423,11 +456,18 @@ MonoBehaviour:
   attackStrikers: 6
   insideShare: 0.8
   kaijuLingerSeconds: 20
+  growSeconds: 10
+  biteSeconds: 1
+  biteReach: 60
   leaveRadiusRate: 150
   leftAtMembranes: 5
   absorbSeconds: 4
   absorbReach: 300
   ripenSeconds: 90
+  orbitResyncSeconds: 10
+  bornAs:
+  seatRadius: 0
+  wearsItsTeam: 0
 """
 
 
@@ -446,6 +486,17 @@ def species_rows(forms):
     return rows
 
 
+RAGDOLL_STIFFNESS = 0.5    # the vertex-turns lab page's chain, the one Garrett picked
+BENDS_A_FRAME = 10         # chain steps a frame, all shapeshifters together (about 0.2 ms each)
+BEND_REACH = 700           # farther from the camera than this a body turns rigidly
+# Garrett, 2026-12-17: a swarm "swims as a mimic of a bigger form ... then combines into it" (ShapeshifterMimic)
+MIMIC_STEPS_A_SECOND = 20  # murmuration steps a second (its speeds and its 240-step swim cycle are in steps)
+MIMIC_SECONDS = 16         # how long a swarm holds the colony's shape before it becomes it (the lab: shape in 120-240 steps)
+# Garrett, 2026-12-17: "the ecology test was great" (ShapeshifterEcology; only in a cell that grows flora)
+ECOLOGY_TARGET = 0.5       # flora stock held, a share of the cell's Frenzy volume (the lab's target)
+ECOLOGY_STEPS_A_SECOND = 20  # the lab's controller steps a game second (its time constants were learned in steps)
+
+
 def shapes_asset(forms):
     ref = lambda g: f"{{fileID: 11400000, guid: {g}, type: 2}}" if g else "{fileID: 0}"
     rows = "".join(f"  - Form: {name}\n" + "".join(f"    {e}: {ref(g.get(e))}\n" for e in ELEMENTS)
@@ -454,6 +505,11 @@ def shapes_asset(forms):
         f"  library: {{fileID: 4900000, guid: {meta_guid(LIBRARY)}, type: 3}}\n"
         f"  prism: {{fileID: {health_prism_id()}, guid: {meta_guid(HEALTH_BLOCK)}, type: 3}}\n"
         "  decodesAFrame: 8\n"
+        # Garrett, 2026-12-17: "the ragdoll chain is perfect for the shapeshifters" (ShapeshifterRagdoll)
+        f"  ragdollTurns: 1\n  ragdollStiffness: {RAGDOLL_STIFFNESS}\n  bendsAFrame: {BENDS_A_FRAME}\n  bendReach: {BEND_REACH}\n"
+        f"  murmurationFields: {{fileID: 4900000, guid: {meta_guid(MURMURATION_FIELDS)}, type: 3}}\n"
+        f"  mimicMurmuration: 1\n  mimicStepsPerSecond: {MIMIC_STEPS_A_SECOND}\n  mimicSeconds: {MIMIC_SECONDS}\n"
+        f"  ecology: 1\n  ecologyTarget: {ECOLOGY_TARGET}\n  ecologyStepsPerSecond: {ECOLOGY_STEPS_A_SECOND}\n  ecologyTuned20261224: 1\n"
         f"  spaceStrandWidth: {SPACE_STRAND_WIDTH}\n"
         f"  recipes: {{fileID: 4900000, guid: {meta_guid(RECIPES)}, type: 3}}\n"
         f"  colonyConfig: {{fileID: 11400000, guid: {guid('config:kaiju')}, type: 2}}\n"
@@ -481,7 +537,22 @@ def sub1(text, pat, rep, what):
     return out
 
 
-def free_config(e, name, population):
+def network_synced(t, name, synced=True):
+    """The stream opt-in (Docs/ECOSYSTEM_NETWORK_SYNC.md §5) is OURS to state, never the donor's: QuadFish is opted in
+    since the fauna stream (ECOLOGY_SYNC_PLAN S2), and a shapeshifter may fly on the stream only once its form rides
+    channel 16 and FaunaNetworkSync.StreamFlies admits its class (S4). Set, or inserted after SpawnProbability.
+    The canonical Lifeforms configs are opted in too: Shapeshifter Shapes.asset names them (colonyConfig, freeConfigs),
+    and a colony a swarm merges into, a budded daughter and a member that goes free are born under them
+    (ShapeshifterFauna.MergeIntoColony, ShapeshifterColony.Bud and GoFree), so without the opt-in a guest would see the
+    swarm die and no colony. synced=False writes a config with no opt-in line at all (kept for a config nothing spawns)."""
+    if not synced:
+        return re.sub(r"(?m)^  NetworkSynced: .*\n", "", t)
+    if re.search(r"(?m)^  NetworkSynced: ", t):
+        return sub1(t, r"^  NetworkSynced: .*$", f"  NetworkSynced: {NETWORK_SYNCED}", name)
+    return sub1(t, r"^(  SpawnProbability: .*)$", rf"\g<1>\n  NetworkSynced: {NETWORK_SYNCED}", name)
+
+
+def free_config(e, name, population, synced=True):
     t = read(DONOR_CFG.format(e=e))
     t = re.sub(r"m_Name: .*", f"m_Name: {name}", t, count=1)
     t = sub1(t, r"(FaunaPrefab: \{fileID: )\d+(, guid: )\w+", rf"\g<1>{FAUNA_MB}\g<2>{guid('prefab:Shapeshifter')}", name)
@@ -494,10 +565,10 @@ def free_config(e, name, population):
     t = re.sub(r"(?m)^    (BaseBodyScale|HeartWorldScale): .*\n", "", t)
     if not re.search(r"(?m)^  Variant:\n    \w", t):
         t = sub1(t, r"^  Variant:\n", "  Variant:\n    Enabled: 0\n", name)
-    return t
+    return network_synced(t, name, synced)
 
 
-def kaiju_config(name):
+def kaiju_config(name, synced=True):
     # one config, every element: SpreadElements with an empty palette rolls the element at each birth and applies
     # this config's own block to it, so the kaiju is a random colony AND a random element
     t = read(DONOR_CFG.format(e="Time"))
@@ -509,7 +580,7 @@ def kaiju_config(name):
         t = sub1(t, r"^  SpreadElements: .*$", "  SpreadElements: 1", name)
     else:
         t = sub1(t, r"^(  Element: .*)$", r"\g<1>\n  SpreadElements: 1", name)
-    return t
+    return network_synced(t, name, synced)
 
 
 def cell_name(e=None):
@@ -649,6 +720,12 @@ def emit(forms, st):
     n = "Shapeshifter Kaiju Fauna"
     out[f"{LIFEFORMS}{n}.asset"] = kaiju_config(n)
     out[f"{LIFEFORMS}{n}.asset.meta"] = arboretum.META % guid("config:kaiju")
+    for key, (named, *_rest) in NAMED.items():
+        file = named.replace(" ", "") + "Colony"
+        out[f"{PREFABS}{file}.prefab"] = named_prefab(key)
+        out[f"{PREFABS}{file}.prefab.meta"] = PREFAB_META % guid("prefab:" + file)
+        out[f"{LIFEFORMS}{named} Fauna.asset"] = named_config(key)
+        out[f"{LIFEFORMS}{named} Fauna.asset.meta"] = arboretum.META % guid("config:named:" + key)
     n = cell_name()
     out[f"{CELL_DIR}/{n}.asset"] = kaiju_config(n)
     out[f"{CELL_DIR}/{n}.asset.meta"] = arboretum.META % guid("cell:" + n)
@@ -663,7 +740,8 @@ def emit(forms, st):
 
 def serialized_fields(cls):
     """A class's own serialized field names (a [SerializeField] or public field), read from its source."""
-    src = read(f"{SS_DIR}/{cls}.cs")
+    src = "".join(open(p, encoding="utf-8").read() for p in sorted(glob.glob(os.path.join(REPO, SS_DIR, f"{cls}*.cs")))
+                  if os.path.basename(p)[len(cls)] == ".")     # the class and its partials (ShapeshifterColony.Seat.cs)
     src = re.sub(r"\[Tooltip\((?:[^()]|\([^()]*\))*\)\]", "", src, flags=re.S)
     names = set(re.findall(r"\[SerializeField[^\]]*\]\s*(?:\[[^\]]*\]\s*)*[\w<>\[\], .]+?\s+(\w+)\s*(?:=|;)", src))
     return names
@@ -681,6 +759,7 @@ def verify(out, forms, colonies, st):
             problems.append(f"guid {g} is given to {len(ps)} files: {', '.join(ps)}")
     owners.setdefault(meta_guid(LIBRARY), [LIBRARY + ".meta"])   # the library is unity_export.py's, written beside these
     owners.setdefault(meta_guid(RECIPES), [RECIPES + ".meta"])   # and so is the recipe table
+    owners.setdefault(meta_guid(MURMURATION_FIELDS), [MURMURATION_FIELDS + ".meta"])   # and the murmuration bank
     known = set(owners)
     # every .meta the repository tracks (the index, so a sparse checkout sees them all), read once
     tracked = {}
@@ -700,7 +779,8 @@ def verify(out, forms, colonies, st):
             problems.append(f"guid {g} ({owners[g][0]}) is already another file's in the repository")
     # 2. the prefabs: no reference to a document that was removed, no key stated twice in a component, and every
     #    field authored on a shapeshifter component is a field of its class
-    for name, cls in (("Shapeshifter", "ShapeshifterFauna"), ("ShapeshifterMember", "ShapeshifterMember"), ("ShapeshifterColony", "ShapeshifterColony")):
+    for name, cls in (("Shapeshifter", "ShapeshifterFauna"), ("ShapeshifterMember", "ShapeshifterMember"), ("ShapeshifterColony", "ShapeshifterColony"),
+                      *((n.replace(" ", "") + "Colony", "ShapeshifterColony") for n, *_ in NAMED.values())):
         t = out[f"{PREFABS}{name}.prefab"]
         ids = set(int(i) for i in re.findall(r"(?m)^--- !u!\d+ &(-?\d+)", t))
         for ref in set(int(i) for i in re.findall(r"\{fileID: (-?\d+)\}", t)):
@@ -722,7 +802,7 @@ def verify(out, forms, colonies, st):
         for k in own:
             if k not in keys:
                 problems.append(f"{name}.prefab: {cls}.{k} is not authored (it would take its C# initializer silently)")
-        if name != "ShapeshifterColony":
+        if cls != "ShapeshifterColony":
             if "m_Mesh: {fileID: 0}" not in t or f"guid: {SPINDLE_MATERIAL}" not in t:
                 problems.append(f"{name}.prefab: the body is not an empty skin on the shared spindle material")
             if re.search(r"guid: %s" % meta_guid(HEALTH_BLOCK), t):
@@ -779,7 +859,7 @@ def verify(out, forms, colonies, st):
 
 
 def listed():
-    return guid(f"cell:{PREFIX} Cell Config") in read(MENU_SCENE)
+    return arboretum.listed_in_menu(guid(f"cell:{PREFIX} Cell Config"))
 
 
 def report(forms, colonies, st):
@@ -816,7 +896,7 @@ def main():
     if args.check:
         drift = [p for p, text in out.items() if not exists(p) or read(p) != text]
         if not listed():
-            drift.append(f"{MENU_SCENE} (Cell.CellConfigs)")
+            drift.append(f"{arboretum.MENU_CATALOG} (does not list the cell)")
         if drift or problems:
             print("\nFAIL")
             for p in problems:
@@ -840,10 +920,8 @@ def main():
     if listed():
         print("  Cell Selector: already listed in Menu_Main")
     else:
-        text = open(os.path.join(REPO, MENU_SCENE), encoding="utf-8", newline="").read()
-        with open(os.path.join(REPO, MENU_SCENE), "w", encoding="utf-8", newline="") as fh:
-            fh.write(arboretum.scene_patch(text, guid(f"cell:{PREFIX} Cell Config")))
-        print("  Cell Selector: appended to Menu_Main's Cell.CellConfigs")
+        arboretum.list_in_menu(guid(f"cell:{PREFIX} Cell Config"))
+        print(f"  Cell Selector: appended to {arboretum.MENU_CATALOG}")
     return 0
 
 

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: First Prize Went to a Marrow That Had Not Even Tried Cell Config
+  m_EditorClassIdentifier:
+  CellName: First Prize Went to a Marrow That Had Not Even Tried
+  Description: It has been up since five. It has been combed. He did it himself, he did it with his own moustache comb, he did every petal. And he put it in the car with the belt on. And they went at eleven miles an hour. And there is a tent, and it is hot in there, it smells of grass and tea. And they are all standing in a row in jam jars, they are not looking at each other. And the zinnia breathes in. And the man comes. He has got a ruler. He looks at it from the side, and he measures it, and he says, hmm. And he goes away. And he comes back. And you can hear a wasp. And he looks inside a petal, with the end of a pencil. And then he goes over there, where there is this marrow. It is asleep. It has got mud on it. It is just lying there on a plate like somebodys leg. And he puts down the red card. And there is a great silence, in the tent, and then the marrow says, what. Fly up the steps of it, one row at a time, and look as if you would have given it first.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: da2e2527426c41714d6f98bf21f70095, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 963d88126e7952e908c6ddbbe1b3fbc5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ef2229477cfa8bd2b796ab124c7600d6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 8100
+    FrenzyExit: 7500
+    RestlessEnterVolume: 33315200
+    RestlessExitVolume: 33312000
+    FrenzyEnterVolume: 33362600
+    FrenzyExitVolume: 33353000

@@ -727,6 +727,26 @@ Yash confirmed the artifact and said "all recommended, let's play it", with two 
       full pitch loops, either side of vertical, rolls of 90 and 180, a mixed pose) and
       `TheCamerasFrame_IsWhatFlipped_AndTheShippedSettingIsTheHulls`. Not flown.
 
+21. **The bite aims where the reticle aims** (Garrett, via Yash, 2026-12-19: one reticle for fauna and holes alike).
+    - **Before.** LT locked the prey nearest the middle of the screen (a 12 degree cone round the chase camera's
+      forward), whatever the right stick did. The reticle aimed only the hole.
+    - **Now.** The cone's axis turns from the middle of the screen toward the line from the camera through the reticle's
+      world point (the hole a press would place, `StoatSlingExecutor.TryGetPilotAim`), by how far the right stick is
+      pushed (`StoatLatchMath.ReticleAxis`). At full tilt it passes through the reticle, even while the chase camera
+      still trails a sharp swing (first built as the nose-to-reticle turn applied to the camera's forward; Codex's
+      review on #2965 showed a lagging camera then aimed off the reticle). Full tilt is 22 degrees off the nose (85
+      ahead, 35 out), past the 12 degree cone, so a pushed stick bites what is beside the reticle and no longer what is
+      straight ahead. The existing lock ring shows the pick; no new UI.
+    - **At rest it is exactly the old aim**: the stick's tilt is zero, so is the turn.
+    - **One dial:** `latchReticleShare` in `StoatLatchConfig.asset` (1 = through the reticle at full tilt, 0 = the old
+      middle of the screen). The cone, range and score are unchanged.
+    - **Unchanged:** the AI's latch (no reticle: its nose, as before), a remote peer (only the hull's simulating
+      machine aims), a mode that does not fly the swing (no reticle drawn: the middle of the screen), and the Lookout's
+      omni hunt reticle (its own code, picks on the screen in its own camera; the latch stands down while it is up).
+    - Tests: `StoatLatchReticleAimTests` (stick left, right, up, down picks the fauna along the reticle; at rest the
+      fauna ahead and the exact old axis; the same after a half turn, a roll and a pitched pose; a camera 15 degrees
+      off the nose still bites under the reticle; at full tilt the axis is the eye-to-reticle line). Not flown.
+
 ---
 
 Affects: Yash's Stoat swing and reticle (#2565, #2596, settled 2026-12-04, changed here at Yash's request); the sibling

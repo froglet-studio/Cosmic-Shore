@@ -33,29 +33,29 @@ import colony as CO  # noqa: E402
 K = CO.KAIJU
 SCUTE = CO.load_part("aspidochelone_scute")
 TOP, SIDE = 60.0, 100.0                        # the scute's half-height and half-width at scale 1 (parts/aspidochelone_scute.py)
-BEAK, NECK = 3.8, [2.1, 2.4]                  # scales over K
+BEAK, NECK = 4.6, [2.6, 3.0]                  # scales over K
 SHELL = [1.35, 2.3, 2.95, 3.25, 3.35, 3.25, 2.95, 2.3, 1.3]   # the bands, nose to tail: an oval from above, a lens from the side
 TAIL = [2.0, 2.3]                              # the tail crag and its point
-FRONT_ROOT, FRONT_N, FRONT_TAPER = 2.7, 5, 0.82            # paddles, then a tip
+FRONT_ROOT, FRONT_N, FRONT_TAPER = 3.2, 5, 0.82            # paddles, then a tip
 HIND_ROOT, HIND_N, HIND_TAPER = 1.7, 2, 0.82
-DROOP = 0.12                                   # the flippers hang a little below the shell's plane at rest (chosen)
+DROOP = 0.22                                   # the flippers hang a little below the shell's plane at rest (chosen)
 SPIRE_TAPER = 0.78                             # each crag 0.78 the one below (parts/aspidochelone_crag.py narrows by that)
 # the range: (name, x as a share of the shell's half-width there (+ right), the band it stands on, a fraction along
 # that band, base scale over K, members (crags + the summit), how far it leans out from straight up (degrees))
 SPIRES = [
-    ("pk", 0.0, 4, 0.5, 3.4, 9, 0.0),          # the great peak, over the shell's widest band
+    ("pk", 0.0, 4, 0.5, 3.9, 9, 0.0),          # the great peak, over the shell's widest band: one summit leads
     ("pf", 0.06, 2, 0.4, 2.8, 6, -10.0),       # the fore peak
     ("pa", -0.05, 6, 0.6, 2.9, 7, 8.0),        # the aft peak
     ("hf", 0.0, 1, 0.3, 2.0, 3, -25.0),        # the foothills fore and aft
     ("ha", 0.0, 8, 0.3, 2.0, 3, 25.0),
-    ("rr1", 0.38, 3, 0.3, 2.6, 6, 16.0),       # the right ridge, fore to aft
-    ("rr2", 0.42, 4, 0.9, 2.5, 5, 20.0),
-    ("rr3", 0.38, 6, 0.2, 2.4, 5, 18.0),
-    ("rr4", 0.32, 7, 0.7, 2.1, 4, 16.0),
-    ("lr1", -0.38, 2, 0.65, 2.5, 5, 18.0),      # the left ridge, staggered against the right (a range, not a mirror)
-    ("lr2", -0.40, 4, 0.3, 2.6, 6, 20.0),
-    ("lr3", -0.40, 5, 0.9, 2.4, 5, 18.0),
-    ("lr4", -0.34, 7, 0.4, 2.1, 4, 16.0),
+    ("rr1", 0.52, 3, 0.3, 2.6, 6, 28.0),       # the right ridge, fore to aft, spread out over the shell's flanks
+    ("rr2", 0.55, 4, 0.9, 2.5, 5, 32.0),
+    ("rr3", 0.52, 6, 0.2, 2.4, 5, 30.0),
+    ("rr4", 0.46, 7, 0.7, 2.1, 4, 28.0),
+    ("lr1", -0.50, 2, 0.65, 2.5, 5, 30.0),      # the left ridge, staggered against the right (a range, not a mirror)
+    ("lr2", -0.55, 4, 0.3, 2.6, 6, 32.0),
+    ("lr3", -0.53, 5, 0.9, 2.4, 5, 30.0),
+    ("lr4", -0.46, 7, 0.4, 2.1, 4, 28.0),
 ]
 assert sum(s[5] for s in SPIRES) == 68
 

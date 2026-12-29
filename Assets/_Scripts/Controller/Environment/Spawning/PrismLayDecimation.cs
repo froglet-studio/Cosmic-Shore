@@ -77,10 +77,37 @@ namespace CosmicShore.Gameplay
             if (_stride <= 1 || lays == null || lays.Count < MinPointsToDecimate)
                 return lays;
 
-            int count = (lays.Count + _stride - 1) / _stride;
+            return Every(lays, _stride);
+        }
+
+        /// <summary>The prisms of the heaviest world a scope is sized for (Caldera and Medusae times 4 are 41-44k): at
+        /// stride N a world is meant to cost at most this many over N.</summary>
+        public const int HeaviestWorld = 44000;
+
+        /// <summary>The thinning a world of <paramref name="count"/> prisms needs to cost no more than the heaviest world
+        /// does at <paramref name="stride"/>: 1 (laid whole) for a world already that light, never more than the stride.</summary>
+        public static int StrideFor(int count, int stride)
+        {
+            if (stride <= 1 || count <= 0) return 1;
+            long needed = ((long)count * stride + HeaviestWorld - 1) / HeaviestWorld;
+            return (int)Math.Min(stride, Math.Max(1L, needed));
+        }
+
+        /// <summary><see cref="Apply(List{PrismLay})"/> for a world whose figure is drawn prism by prism, where a strided
+        /// copy is a scatter of dots: it is thinned only as far as <see cref="StrideFor"/> asks.</summary>
+        public static List<PrismLay> ApplyWithinBudget(List<PrismLay> lays)
+        {
+            if (lays == null) return null;
+            int stride = StrideFor(lays.Count, _stride);
+            return stride <= 1 || lays.Count < MinPointsToDecimate ? lays : Every(lays, stride);
+        }
+
+        static List<PrismLay> Every(List<PrismLay> lays, int stride)
+        {
+            int count = (lays.Count + stride - 1) / stride;
             var strided = new List<PrismLay>(count);
             for (int i = 0; i < count; i++)
-                strided.Add(lays[i * _stride]);
+                strided.Add(lays[i * stride]);
             return strided;
         }
     }

@@ -603,6 +603,135 @@ void PrismLitCompose(
     Color = BaseColor + (weighted / total) * (peak * PRISM_LIT_PEER_GAIN);
 }
 
+// =================================================================================================
+// THE PATH LIGHT (Urchin, 2026-12-14; Docs/LIT.md "Path light"). The faces your controls, held as
+// they are, will carry you over light up ahead of you on a prismscape: round a rail as a helix when
+// the held stick carves you round it, as a contour across a half-pipe when the swing does, and the
+// struts a volume's network is guiding you along. PrismPathLight.cs runs the ride itself forward
+// (to 100 prisms, or until it would leave the prismscape) and publishes the path once a frame.
+//
+// ITS OWN CHANNEL, NOT A PEER SLOT. The skim field was cut for being an always-on, own-pilot-only
+// light borrowing the shared slots (LIT.md). The path light is both of those things by design, so
+// it takes none of the shared slots: one point list, one strength, read by nothing else.
+//
+// FACES, NOT WHOLE PRISMS. Unlike every light above, this one lights the FACE you will roll over,
+// so a carve round a rail reads as a stripe winding round it. The face is found per fragment from
+// the object matrix: the prism mesh is the unit cube (PrismMesh.cs), so the largest object-space
+// coordinate names the face, and the matrix's columns give its centre, normal and half-extents.
+// The matrix is rotation and scale (no shear), so object space is a projection on each column and
+// no inverse is needed. The test itself is the lab's (UrchinControlsLab.html, faceLight): the
+// point of the path nearest the face centre, measured in the face's frame, lights the face when it
+// runs over it within (above) of it, with a soft rim of (margin) so the light slides
+// from face to face rather than popping.
+//
+// COST. Off: one compare. On: up to sixteen sphere rejects per fragment (one per chunk of eight path
+// segments), and segment tests only for a face whose chunk the path actually passes near.
+//
+// UNIFORMS (PrismPathLight.cs):
+//   float4 _PrismPathPoints[PRISM_PATH_POINTS] — the path, xyz; w = how bright it is there (it
+//                                                dims with distance ahead).
+//   float4 _PrismPathChunks[PRISM_PATH_CHUNKS] — chunk c covers points c*8 .. c*8+8: xyz its
+//                                                centre, w its radius.
+//   float4 _PrismPathParams — (point count, above, margin, strength). Count < 2 or strength 0 = off.
+// =================================================================================================
+
+#define PRISM_PATH_POINTS 128
+#define PRISM_PATH_CHUNK 8
+#define PRISM_PATH_CHUNKS 16
+
+// How bright a fully lit face is, against the own sight's PRISM_SIGHT_GAIN. The colour is the own
+// sight's pale cast: this is your light, like your aim.
+#ifndef PRISM_PATH_GAIN
+#define PRISM_PATH_GAIN 0.8
+#endif
+
+float4 _PrismPathPoints[PRISM_PATH_POINTS];
+float4 _PrismPathChunks[PRISM_PATH_CHUNKS];
+float4 _PrismPathParams;
+
+// 0-1: how lit the face of this prism under PositionWS is.
+float PrismPathFaceFill(float3 PositionWS)
+{
+    int n = (int)_PrismPathParams.x;
+    if (n < 2)
+        return 0.0;
+    float above = _PrismPathParams.y;
+    float m = max(_PrismPathParams.z, 0.001);
+
+    float3 origin = float3(GetObjectToWorldMatrix()._m03, GetObjectToWorldMatrix()._m13, GetObjectToWorldMatrix()._m23);
+    float3 cx = float3(GetObjectToWorldMatrix()._m00, GetObjectToWorldMatrix()._m10, GetObjectToWorldMatrix()._m20);
+    float3 cy = float3(GetObjectToWorldMatrix()._m01, GetObjectToWorldMatrix()._m11, GetObjectToWorldMatrix()._m21);
+    float3 cz = float3(GetObjectToWorldMatrix()._m02, GetObjectToWorldMatrix()._m12, GetObjectToWorldMatrix()._m22);
+    float lx = max(dot(cx, cx), 0.000001);
+    float ly = max(dot(cy, cy), 0.000001);
+    float lz = max(dot(cz, cz), 0.000001);
+
+    // Object-space position, one projection per column (rotation and scale, no shear).
+    float3 rel = PositionWS - origin;
+    float ox = dot(rel, cx) / lx;
+    float oy = dot(rel, cy) / ly;
+    float oz = dot(rel, cz) / lz;
+    float ax = abs(ox);
+    float ay = abs(oy);
+    float az = abs(oz);
+
+    float3 nAx = cz;
+    float3 t1Ax = cx;
+    float3 t2Ax = cy;
+    float sgn = oz >= 0.0 ? 1.0 : -1.0;
+    if (ax >= ay && ax >= az)
+    {
+        nAx = cx; t1Ax = cy; t2Ax = cz;
+        sgn = ox >= 0.0 ? 1.0 : -1.0;
+    }
+    else if (ay >= az)
+    {
+        nAx = cy; t1Ax = cz; t2Ax = cx;
+        sgn = oy >= 0.0 ? 1.0 : -1.0;
+    }
+
+    float3 C = origin + nAx * (0.5 * sgn);
+    float3 N = nAx * (sgn / length(nAx));
+    float e1 = 0.5 * length(t1Ax);
+    float e2 = 0.5 * length(t2Ax);
+    float3 t1 = t1Ax / max(2.0 * e1, 0.0001);
+    float3 t2 = t2Ax / max(2.0 * e2, 0.0001);
+    float reach = sqrt(e1 * e1 + e2 * e2) + above + m;
+
+    float best = 0.0;
+    [loop]
+    for (int c = 0; c < PRISM_PATH_CHUNKS; c++)
+    {
+        int i0 = c * PRISM_PATH_CHUNK;
+        if (i0 >= n - 1)
+            break;
+        float4 chunk = _PrismPathChunks[c];
+        float3 dc = C - chunk.xyz;
+        float r = chunk.w + reach;
+        if (dot(dc, dc) > r * r)
+            continue;
+        int i1 = min(i0 + PRISM_PATH_CHUNK, n - 1);
+        [loop]
+        for (int i = i0; i < i1; i++)
+        {
+            float4 A = _PrismPathPoints[i];
+            float4 B = _PrismPathPoints[i + 1];
+            float3 AB = B.xyz - A.xyz;
+            float L2 = dot(AB, AB);
+            float u = L2 > 0.000000001 ? saturate(dot(C - A.xyz, AB) / L2) : 0.0;
+            float3 d = A.xyz + AB * u - C;
+            float up = dot(d, N);
+            if (up < -0.5 || up > above + m)
+                continue;
+            float s = (1.0 - smoothstep(e1, e1 + m, abs(dot(d, t1))))
+                    * (1.0 - smoothstep(e2, e2 + m, abs(dot(d, t2))))
+                    * (1.0 - smoothstep(above, above + m, up));
+            best = max(best, s * lerp(A.w, B.w, u));
+        }
+    }
+    return best;
+}
+
 void PrismDestructionSight_float(
     float3 PositionWS,
     float3 Apex,
@@ -616,6 +745,12 @@ void PrismDestructionSight_float(
     out float3 Color)
 {
     PrismLitCompose(PositionWS, Apex, Axis, Gape, Params, Strength, BaseColor, Domain, SuperShielded, Color);
+
+    // The path light: one compare when no prismscape is being ridden.
+#if !defined(SHADERGRAPH_PREVIEW)
+    if (_PrismPathParams.w > 0.0)
+        Color += PRISM_SIGHT_COLOR * (PrismPathFaceFill(PositionWS) * _PrismPathParams.w * PRISM_PATH_GAIN);
+#endif
 
     // Pilot vision: one compare when LB is not held.
     if (_PilotVisionStrength <= 0.0)

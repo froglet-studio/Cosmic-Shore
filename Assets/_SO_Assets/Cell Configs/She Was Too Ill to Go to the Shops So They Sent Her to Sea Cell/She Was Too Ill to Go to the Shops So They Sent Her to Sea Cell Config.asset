@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Was Too Ill to Go to the Shops So They Sent Her to Sea Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Was Too Ill to Go to the Shops So They Sent Her to Sea
+  Description: She had a very bad back, and she had to lie on a sofa. And the doctor said, go on a boat. And so she did, and there was a hurricane, and she felt so much better. And then she went up a volcano. And then she got on a horse, and she did not sit sideways, and a newspaper said that she wore trousers, and she was so cross that she said somebody ought to hit him. And she got frozen into her clothes. And she rode all by herself in the snow, eight hundred miles. And there was a man in a hut and he had one eye, and he had been in a fight with a bear, and he did poems. And he was not a man that any lady could marry, and she did think about it. And when she got home her back was bad again. And so she went out. And she went to Japan, and there were so many fleas. And she went on a yak, and it fell off something. And there was a river in China, and she had a boat, and seventy men pulled it up on a rope. And she was sixty. And she had a chair with poles, and a camera, and she washed the pictures in the river at night. And they let her in the Society, she was the first lady. And when she was seventy she got a tricycle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e4d7316d219e9f89fe0ecfd690fd1d4d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4faebd08cd7df99b4e40a175f3c3d5b7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 996825ecb209ef6c3b21ea0dcf41ebbb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 30cab72f8d6559f641a5e0352a8ae9a4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 18178200
+    RestlessExitVolume: 18175000
+    FrenzyEnterVolume: 18224600
+    FrenzyExitVolume: 18215000

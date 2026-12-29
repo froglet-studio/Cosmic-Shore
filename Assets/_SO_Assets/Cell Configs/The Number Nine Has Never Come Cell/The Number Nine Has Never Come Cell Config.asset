@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Number Nine Has Never Come Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Number Nine Has Never Come
+  Description: The core is the sign for the bus. They had to come down here in a hurry, all of them, with their blankets, and it was dark, and it went on for months. So somebody chalked a number on a wall. Somebody else had brought their curtains. There was a barber by the Thursday. There was a cinema with one film and a church with a real bell, there was a hospital, and a lady at number forty had a doorstep and she scrubbed it. Eleven babies had it on their papers, born at the Caves. And a man who used to be an inspector put up a stop for the bus. He did it for a joke. But people went and stood at it. They would stand there for ten minutes, of an evening, with a hat on, and they looked along the tunnel, and somebody would say that it was late. And somebody always said, you wait, there will be two at once.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4a17f5c204e17568157b25f3b27f2917, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c63830ae9715dffa5f1dd7db5bfd490c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ce07f60671cdef0e15c0b58354579fa8, type: 3}
+  Sky: {fileID: 2100000, guid: 9287623278d220c8ac06aa1eddbf53cb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d7c7cce2ee87bbb13f379149476ccc05, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 39dfca229002b8677a6e6c554eeb9455, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 20200
+    FrenzyExit: 19600
+    RestlessEnterVolume: 130566200
+    RestlessExitVolume: 130563000
+    FrenzyEnterVolume: 130619600
+    FrenzyExitVolume: 130610000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Cello Has Gone Home on the Bus by Itself Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Cello Has Gone Home on the Bus by Itself
+  Description: Looking down into a cello case with a cat asleep in it, wound round the core, down where it's widest. It's lined, that case. It's velvet, and it's got the shape of a cello in it, and it turns out that it's the shape of a cat. He'd only put the cello down on the bed. He plays at ten past seven. And he's come in with his bow tie on, and she's in it. And he's coughed. And he's said her name in the voice that he does for the vet. She's opened the one eye. So he's gone on the bus with the cello, he's got it on the seat with a belt round, and there wasn't a case. A lady's asked who it is. And he played, and it was very good, and he was covered in fur. And the case has got an extra strap on now. It's for her.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 15cf69873c6e677aa62a41da84e71d96, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ca37ce9a775a98e4637020f89ef948bb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f183349436de064509e4896c230b3981, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 17100
+    FrenzyExit: 16500
+    RestlessEnterVolume: 73814200
+    RestlessExitVolume: 73811000
+    FrenzyEnterVolume: 73862600
+    FrenzyExitVolume: 73853000

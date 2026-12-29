@@ -1,6 +1,15 @@
 # Loop Atlas model: vessel Manta. Docs/LoopAtlas/README.md explains the fields.
 # Edit here; Tools/Build/loop_atlas.py build rebuilds model.json and the page.
 label: Manta
+identity:
+  playerPitch: Soar at high speed through open spaces to create the biggest blocks in the Hypersea, or skim your opponents trail
+    to steal theirs.
+  controls:
+  - two-stick
+  - two-mice
+  - keyboard
+  - two-thumbs
+  - gyro
 verbs:
   Time:
     ability: Yawstery

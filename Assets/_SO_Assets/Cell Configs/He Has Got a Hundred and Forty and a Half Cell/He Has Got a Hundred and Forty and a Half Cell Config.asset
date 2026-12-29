@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Got a Hundred and Forty and a Half Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Got a Hundred and Forty and a Half
+  Description: The core is how many there are, so far. It is the census. It is only every ten years, you have to put down whoever slept there on the Sunday. And nobody sleeps there, but Hector said that rules were rules, and he went round with his lamp and his clip board and a big bag of labels. You would not think it was hard. But they will not keep still. They go through the wall and they come out behind you and you have them twice. And they go through one another. There was one who was only the top. So he did it with string, he gave everybody a number, and it took him all night, and they were very good, they said that it was nice to be asked. And it came to a hundred and forty and a half. He did it again. It is always the half. They have all been round looking for the other half of it. And in the end there was an old lady, she is number seven, she is called Perpetua, and she said, dear, how long have you been doing this. And he said, since last night. He said, since the Sunday. And she asked him very gently which one. There was a label with nothing on it left in the bag. He has written it out himself. He has got ever such neat writing. She tied it on for him. And it has come out right.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a958f3ce1cdce8cd2aaa376de7aafd59, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 09f75e7632030ad1e1b8b06a1a7620cf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 50bc5260fcf7ee64a705a9d83dc53594, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11500
+    RestlessExit: 11300
+    FrenzyEnter: 25700
+    FrenzyExit: 25100
+    RestlessEnterVolume: 155133200
+    RestlessExitVolume: 155130000
+    FrenzyEnterVolume: 155188600
+    FrenzyExitVolume: 155179000

@@ -371,8 +371,17 @@ namespace CosmicShore.Core
         // Event Wiring
         // ─────────────────────────────────────────────────────────────────────
 
+        // FriendsService.Instance THROWS before UnityServices is up (it never returns null), so the
+        // old `if (Service == null) return;` guard could not do its job. Unwire only what was wired:
+        // by then the instance exists. The flag also stops a retried InitializeAsync (one that failed
+        // after wiring) from subscribing every handler a second time.
+        bool _eventsWired;
+
         void WireEvents()
         {
+            if (_eventsWired) return;
+            _eventsWired = true;
+
             Service.RelationshipAdded += OnRelationshipAdded;
             Service.RelationshipDeleted += OnRelationshipDeleted;
             Service.PresenceUpdated += OnPresenceUpdated;
@@ -380,7 +389,8 @@ namespace CosmicShore.Core
 
         void UnwireEvents()
         {
-            if (Service == null) return;
+            if (!_eventsWired) return;
+            _eventsWired = false;
 
             Service.RelationshipAdded -= OnRelationshipAdded;
             Service.RelationshipDeleted -= OnRelationshipDeleted;

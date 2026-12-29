@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Whoever Had Got It Was the King So He Would Not Get Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: Whoever Had Got It Was the King So He Would Not Get Down
+  Description: There was a big gun, and it was outside the museum, and it was up on some bricks. And it was as long as a bus, and it was green, and it had got writing on. And they used to say that whoever had got that gun had got the whole country. So everybody had had it. And they had had a fight every time. And now there was a boy on it. He had got one leg each side, and he was kicking it with his heels. And there were two other boys, and they wanted a go, and one of them was the son of a man who was worth ever such a lot, and he had got a gold hat. And he pushed them off. And there was a policeman, and he was having a look at his shoes. And there was a sign, and it said, do not. And then a man came round the corner, and nobody had ever seen one like him. And he had got a hat like a tea cosy, and it had flaps, and he was about six foot, and he was all wrinkles. And he was looking for a river. And he did not know where it was, only that it was there. And he said, what is in the big house. And the boy thought about it. And he got down off the gun, and he had said that he never would.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13cfb85cb2b77346275296b9ab865b00, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3a5de24d42ad40e63e6e664ac332b089, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 96df0cf645a53a9c1a1e20d8c8494d96, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b4c47f541034d5cbef9fcafb91cc93a4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 08a6eb0dee904a977ea2775ad7f0288a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 107009200
+    RestlessExitVolume: 107006000
+    FrenzyEnterVolume: 107055600
+    FrenzyExitVolume: 107046000

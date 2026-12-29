@@ -220,7 +220,8 @@ namespace CosmicShore.Gameplay
             bool pinned = TryGetPlantPositionOverride(out var at);
             // No cell: a plant dropped into a scene by hand (a test scene) roots where it was placed.
             if (!pinned) at = cell ? ResolveDispersalPoint(legacyRadius: 200f) : transform.position;
-            var rotation = cell || pinned ? Random.rotationUniform : transform.rotation;
+            var rotation = TryGetPlantRotationOverride(out var replicated) ? replicated
+                : cell || pinned ? Random.rotationUniform : transform.rotation;
 
             // A seeded plant JOINS its species' living colony at a random open tile, so the population stays one
             // periodic structure; a pinned one (the Spawn Matrix station) founds its own where it was asked to be.

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Got a Ship on Her Head and She Could Not Sit Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Got a Ship on Her Head and She Could Not Sit Up
+  Description: It is some hair and there is a ship on top of it. It was in Paris, in 1778. There had been a battle, and there was a ship in it called the Belle Poule, and she had not really won, but she had not lost. And all the ladies wanted one. So the man came, and he had a ladder. And he put a cushion on her head, and it was stuffed with horse hair, and he put her own hair over it, and then he put some more that was somebody else's. And he stuck it with some fat, and he blew flour all over it with some bellows, and she held a paper cone on her face. And then he put on the sea, that was curls. And then he put on the ship. She had three masts, and there was all the string, and there were little guns, and some of them had a little sailor. And she could not get in her carriage. She had to kneel on the floor, with her head out of the window. And she could not lie down, for three weeks, she had to go to sleep sitting up. And there was something living in it. You could get a little stick for that, it was ivory, and it had a hand on the end. And there was a fire, at a party, because the lights hung down. And the Queen had one with a garden on it. Her mother wrote her a letter.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5bfd184ea9e39b641be154238483e1d9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1e4cfe6b5bb548917986c2af06d3c400, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 29e96fcb2ac33a0aa97389439cca37a1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 33289200
+    RestlessExitVolume: 33286000
+    FrenzyEnterVolume: 33335600
+    FrenzyExitVolume: 33326000

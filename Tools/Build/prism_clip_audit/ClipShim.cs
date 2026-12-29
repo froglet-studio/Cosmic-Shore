@@ -25,7 +25,6 @@ namespace CosmicShore.Gameplay
 
     public abstract partial class SpawnableBase
     {
-        public SpawnTrailData[] GetTrailData() => GenerateTrailData();
         /// <summary>A composite's points place its children; the game resolves leaves only.</summary>
         public bool AuditIsComposite => children.Count > 0;
     }

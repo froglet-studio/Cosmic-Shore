@@ -24,7 +24,7 @@ namespace CosmicShore.Core
         /// Schema version of the persisted snapshot. Bump it whenever a saved value needs a
         /// one-time fix-up, and handle that bump in <see cref="Migrate"/>.
         /// </summary>
-        const int SettingsVersion = 3;
+        const int SettingsVersion = 5;
 
         GraphicsSettingsData _data = new();
 
@@ -88,6 +88,7 @@ namespace CosmicShore.Core
             PlayerPrefs.SetInt(P + "AA", (int)_data.AntiAliasing);
             PlayerPrefs.SetInt(P + "RenderScale", _data.RenderScalePercent);
             PlayerPrefs.SetInt(P + "Upscale", (int)_data.Upscaling);
+            PlayerPrefs.SetInt(P + "FitScale", _data.FitRenderScaleToScreen ? 1 : 0);
             PlayerPrefs.SetInt(P + "Texture", _data.TextureQuality);
 
             PlayerPrefs.SetInt(P + "Adaptive", (int)_data.AdaptivePerformance);
@@ -123,6 +124,7 @@ namespace CosmicShore.Core
             d.AntiAliasing = (AntiAliasingSetting)PlayerPrefs.GetInt(P + "AA", (int)d.AntiAliasing);
             d.RenderScalePercent = PlayerPrefs.GetInt(P + "RenderScale", d.RenderScalePercent);
             d.Upscaling = (UpscalingSetting)PlayerPrefs.GetInt(P + "Upscale", (int)d.Upscaling);
+            d.FitRenderScaleToScreen = PlayerPrefs.GetInt(P + "FitScale", 0) == 1;
             d.TextureQuality = PlayerPrefs.GetInt(P + "Texture", d.TextureQuality);
 
             d.AdaptivePerformance = (AdaptivePerformanceSetting)PlayerPrefs.GetInt(P + "Adaptive", (int)d.AdaptivePerformance);
@@ -171,6 +173,87 @@ namespace CosmicShore.Core
             // hold exactly what that old auto-detect wrote, i.e. the player never touched them.
             if (version < 3)
                 ReseedUntouchedTierGraphics();
+
+            // v4: a GPU built into the CPU was seeded like a graphics card (1080p at 4x MSAA). Same rule as
+            // v3: only while the fields still hold exactly what that auto-detect wrote.
+            if (version < 4)
+                ReseedUntouchedIntegratedGpuGraphics();
+
+            // v5: that fit saw the display once, and in the editor "the display" was the Game view's size at that
+            // moment. From here a built-in GPU's scale follows the screen (Update), unless the player set it.
+            if (version < 5)
+                FollowScreenOnIntegratedGpu();
+        }
+
+        /// <summary>
+        /// Lets the render scale of a PC whose GPU is built into the CPU follow the screen's size. FXAA on a named preset
+        /// is what <see cref="SettingsAutoDetector.FitToPixels"/> wrote there; anything else was picked by the player.
+        /// </summary>
+        void FollowScreenOnIntegratedGpu()
+        {
+            if (!UsesHeuristicOnIntegratedGpu()) return;
+            if (_data.QualityPreset == QualityPresetSetting.Custom || _data.AntiAliasing != AntiAliasingSetting.FXAA) return;
+            _data.FitRenderScaleToScreen = true;
+        }
+
+        /// <summary>False for a tier with its own recommendation, which never used the heuristic, and for a simulated
+        /// tier, which must not rewrite this machine's saved graphics (<see cref="ReseedUntouchedTierGraphics"/>).</summary>
+        static bool UsesHeuristicOnIntegratedGpu()
+        {
+            if (!SettingsAutoDetector.IsIntegratedGpu(SystemInfo.graphicsDeviceName)) return false;
+            var profile = PlatformProfile.Current;
+            if (profile && !profile.AutoDetect.UseCapabilityHeuristic) return false;
+            return !PlatformProfile.TierOverride.HasValue;
+        }
+
+        // The screen size last fitted, and since when (unscaled time) the current one has held still.
+        long _fittedPixels, _seenPixels;
+        float _seenSince;
+
+        /// <summary>Seconds a new screen size holds before the scale follows it: dragging a window makes one a frame.</summary>
+        const float ScreenSettleSeconds = 0.5f;
+
+        void Update()
+        {
+            if (!_data.FitRenderScaleToScreen) return;
+
+            long pixels = (long)Screen.width * Screen.height;
+            if (pixels != _seenPixels)
+            {
+                _seenPixels = pixels;
+                _seenSince = Time.unscaledTime;
+            }
+            if (pixels == _fittedPixels || Time.unscaledTime - _seenSince < ScreenSettleSeconds) return;
+
+            _fittedPixels = pixels;
+            int ceiling = GraphicsCuts.For(_data.EffectivePreset)?.MaxRenderScalePercent ?? 100;
+            if (!SettingsAutoDetector.RefitRenderScale(_data, pixels, ceiling)) return;
+            Commit(reapplyQuality: true);
+            CSDebug.LogVerbose(CSLogChannel.Boot,
+                $"[Settings] {Screen.width}x{Screen.height} on a built-in GPU: render scale {_data.RenderScalePercent}% {_data.Upscaling}.");
+        }
+
+        /// <summary>
+        /// Moves a PC whose GPU is built into the CPU from the old auto-detected render scale, upscaler and AA to the
+        /// ones <see cref="SettingsAutoDetector.FitToPixels"/> gives it now. The preset stays, and a machine whose
+        /// player changed any of the four keeps all of them.
+        /// </summary>
+        void ReseedUntouchedIntegratedGpuGraphics()
+        {
+            if (!UsesHeuristicOnIntegratedGpu()) return;
+
+            var old = SettingsAutoDetector.RecommendByCapability(integratedGpu: false);
+            bool untouched = _data.QualityPreset == old.QualityPreset
+                             && _data.AntiAliasing == old.AntiAliasing
+                             && _data.RenderScalePercent == old.RenderScalePercent
+                             && _data.Upscaling == old.Upscaling;
+            if (!untouched) return;
+
+            SettingsAutoDetector.FitToPixels(_data, SettingsAutoDetector.NativePixelCount(), integratedGpu: true);
+
+            CSDebug.LogVerbose(CSLogChannel.Boot,
+                $"[Settings] Re-seeded graphics for the built-in GPU '{SystemInfo.graphicsDeviceName}': " +
+                $"{_data.QualityPreset}, {_data.RenderScalePercent}% {_data.Upscaling}, {_data.AntiAliasing}.");
         }
 
         /// <summary>
@@ -190,7 +273,7 @@ namespace CosmicShore.Core
             // migration stamps the settings version and never runs again.
             if (PlatformProfile.TierOverride.HasValue) return;
 
-            var old = SettingsAutoDetector.RecommendByCapability();
+            var old = SettingsAutoDetector.RecommendByCapability(integratedGpu: false);
             bool untouched = _data.QualityPreset == old.QualityPreset
                              && _data.AntiAliasing == old.AntiAliasing
                              && _data.RenderScalePercent == old.RenderScalePercent
@@ -271,13 +354,14 @@ namespace CosmicShore.Core
             {
                 _data.BasePreset = preset;
                 GraphicsCuts.For(preset)?.ApplyPickTo(_data);
+                _fittedPixels = 0;   // another preset, another pixel budget
             }
             Commit(reapplyQuality: true);
         }
 
         public void SetAntiAliasing(AntiAliasingSetting aa) { _data.AntiAliasing = aa; MarkCustomPreset(); Commit(reapplyQuality: true); }
-        public void SetRenderScalePercent(int pct) { _data.RenderScalePercent = Mathf.Clamp(pct, 25, 200); MarkCustomPreset(); Commit(reapplyQuality: true); }
-        public void SetUpscaling(UpscalingSetting u) { _data.Upscaling = u; MarkCustomPreset(); Commit(reapplyQuality: true); }
+        public void SetRenderScalePercent(int pct) { _data.RenderScalePercent = Mathf.Clamp(pct, 25, 200); _data.FitRenderScaleToScreen = false; MarkCustomPreset(); Commit(reapplyQuality: true); }
+        public void SetUpscaling(UpscalingSetting u) { _data.Upscaling = u; _data.FitRenderScaleToScreen = false; MarkCustomPreset(); Commit(reapplyQuality: true); }
         public void SetTextureQuality(int mipLimit) { _data.TextureQuality = Mathf.Clamp(mipLimit, 0, 3); MarkCustomPreset(); Commit(reapplyQuality: true); }
 
         #endregion

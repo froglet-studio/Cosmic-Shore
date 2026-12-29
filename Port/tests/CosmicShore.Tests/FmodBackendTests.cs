@@ -54,6 +54,25 @@ public class FmodBackendTests
     }
 
     [Fact]
+    public void MuteAllEvents_KeepsTheMasterBusVolumeTheGameSet()
+    {
+        var rec = new Recorder();
+        RuntimeManager.ResetForTests();
+        FmodBackend.Current = rec;
+        try
+        {
+            RuntimeManager.GetBus("bus:/").setVolume(0.4f);     // the SFX slider (AudioSystem drives the master bus)
+            RuntimeManager.MuteAllEvents(true);                  // a hidden warm player
+            Assert.Equal("bus bus:/ 0.4 True", rec.Calls[^1]);
+            RuntimeManager.GetBus("bus:/").setVolume(0.5f);     // the slider moved while hidden: still muted
+            Assert.Equal("bus bus:/ 0.5 True", rec.Calls[^1]);
+            RuntimeManager.MuteAllEvents(false);                 // shown again
+            Assert.Equal("bus bus:/ 0.5 False", rec.Calls[^1]);
+        }
+        finally { FmodBackend.Current = null; RuntimeManager.ResetForTests(); }
+    }
+
+    [Fact]
     public void AttachedOneShot_FollowsItsObjectUntilItStops_ThenTheRuntimeUpdates()
     {
         using var loop = new GameLoop();

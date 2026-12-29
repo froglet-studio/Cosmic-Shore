@@ -9,6 +9,8 @@ prompts that start the build (the text comes from `model/rework.yaml`, the same 
 A rework can also change the vessel's own game cards: a change key `game:<Asset>` with the `game_fields` of
 `model/rework.yaml` (pitch, rules, players, teams, scoring, intensity); the workbench's game pages write them, and the
 `game` work order (/arcadegame) changes the card and the mode. Current card values: Tools/Build/game_cards.py.
+And it can change who the vessel is to players: the change key `vessel` with the `vessel_fields` (superlative, vibe,
+identity, player pitch, supported controls), kept in the vessel's `identity` (Tools/Build/vessel_identity.py).
 
   python3 Tools/Build/vessel_rework.py prompt <rework id>          # print the prompts of one rework
   python3 Tools/Build/vessel_rework.py page --html DIR [--repo R]  # write vessels.html (the workbench) into DIR
@@ -50,6 +52,32 @@ def _today() -> str:
 
 
 GAME = "game:"  # a change key for one of the vessel's own game cards: game:<Asset>
+VESSEL = "vessel"  # the change key for the vessel's identity (vessel_fields): superlative, vibe, controls, ...
+
+
+def vessel_field_ids(sp: dict | None = None) -> list[str]:
+    return [f[0] for f in (sp or spec()).get("vessel_fields", [])]
+
+
+def control_ids(sp: dict | None = None) -> list[str]:
+    return [c[0] for c in (sp or spec()).get("controls", [])]
+
+
+def _clean_vessel(ch: dict, sp: dict) -> dict:
+    """A `vessel` change, checked: known fields only, controls as known ids joined by ', ' (empty = support none is
+    not allowed: a vessel always flies somehow)."""
+    import vessel_identity  # noqa: PLC0415  (Tools/Build, beside this file)
+    out = {f: str(v).strip() for f, v in (ch or {}).items() if str(v).strip()}
+    bad = set(out) - set(vessel_field_ids(sp))
+    if bad:
+        raise ReworkError(f"vessel: {sorted(bad)} are not vessel fields ({', '.join(vessel_field_ids(sp))})")
+    if "controls" in out:
+        ids = vessel_identity.as_list(out["controls"])
+        unknown = [c for c in ids if c not in control_ids(sp)]
+        if unknown:
+            raise ReworkError(f"vessel: controls {unknown} are not in rework.yaml controls")
+        out["controls"] = ", ".join(c for c in control_ids(sp) if c in ids)
+    return out
 
 
 def game_field_ids(sp: dict | None = None) -> list[str]:
@@ -80,9 +108,13 @@ def check(model: dict, sp: dict | None = None) -> list[str]:
     """Problems with the reworks in the model, one line each."""
     sp = sp or spec()
     fields, els, gfields = set(field_ids(sp)), set(sp["elements"]), set(game_field_ids(sp))
+    vfields, cids = set(vessel_field_ids(sp)), set(control_ids(sp))
     arch = set(model["archetypes"])
     errors, seen = [], set()
     for name, v in model["fleet"].items():
+        for c in (v.get("identity") or {}).get("controls") or []:
+            if c not in cids:
+                errors.append(f"vessel '{name}' identity: control '{c}' is not in rework.yaml controls")
         for i, r in enumerate(v.get("reworks", [])):
             where = f"vessel '{name}' rework {r.get('id', i)}"
             if r["id"] in seen:
@@ -99,6 +131,14 @@ def check(model: dict, sp: dict | None = None) -> list[str]:
                     bad = set(ch) - gfields
                     if bad or not el[len(GAME):]:
                         errors.append(f"{where}: {el} {sorted(bad)} are not game fields ({', '.join(sorted(gfields))})")
+                    continue
+                if el == VESSEL:
+                    bad = set(ch) - vfields
+                    if bad:
+                        errors.append(f"{where}: vessel {sorted(bad)} are not vessel fields ({', '.join(sorted(vfields))})")
+                    for c in [x.strip() for x in str(ch.get("controls", "")).split(",") if x.strip()]:
+                        if c not in cids:
+                            errors.append(f"{where}: control '{c}' is not in rework.yaml controls")
                     continue
                 if el not in els:
                     errors.append(f"{where}: '{el}' is not an element")
@@ -134,7 +174,7 @@ def changes_text(vessel: dict, rework: dict, sp: dict, now_extra: dict | None = 
             was = ((vessel.get("verbs") or {}).get(el) or {}).get(f)
             if was is None:
                 was = ((now_extra or {}).get(el) or {}).get(f)
-            was = f'"{was}"' if was else ("(as in the ability map)" if f.startswith("upgrade") else "(nothing)")
+            was = f'"{was}"' if was else ("(as in the ability map)" if f.startswith("upgrade") or f == "blurb" else "(nothing)")
             lines.append(f'- {el} / {label.get(f, f)}: {was} -> "{val}"')
     glabel = {f[0]: f[1] for f in sp.get("game_fields", [])}
     for key in sorted(k for k in rework["changes"] if k.startswith(GAME)):
@@ -143,7 +183,29 @@ def changes_text(vessel: dict, rework: dict, sp: dict, now_extra: dict | None = 
             was = now.get(f)
             was = f'"{was}"' if was else "(nothing)"
             lines.append(f'- Game {now.get("name") or key[len(GAME):]} / {glabel.get(f, f)}: {was} -> "{val}"')
+    lines += identity_lines(vessel, rework, sp)
     return "\n".join(lines)
+
+
+def _identity_now(vessel: dict, f: str) -> str:
+    val = (vessel.get("identity") or {}).get(f)
+    return ", ".join(val) if isinstance(val, list) else (val or "")
+
+
+def identity_lines(vessel: dict, rework: dict, sp: dict) -> list[str]:
+    """'- Vessel / Vibe: "(nothing)" -> "heavy and unstoppable"' lines for the rework's `vessel` change."""
+    vlabel = {f[0]: f[1] for f in sp.get("vessel_fields", [])}
+    out = []
+    for f, val in (rework["changes"].get(VESSEL) or {}).items():
+        was = _identity_now(vessel, f)
+        out.append(f'- Vessel / {vlabel.get(f, f)}: {chr(34) + was + chr(34) if was else "(nothing)"} -> "{val}"')
+    return out
+
+
+def controls_words(ids, sp: dict) -> str:
+    names = {c[0]: c[1] for c in sp.get("controls", [])}
+    lst = [x.strip() for x in (ids.split(",") if isinstance(ids, str) else ids or []) if x.strip()]
+    return ", ".join(f"{names.get(c, c)} ({c})" for c in lst) or "none"
 
 
 def prompts(vessel_name: str, vessel: dict, rework: dict, sp: dict | None = None, now_extra: dict | None = None) -> dict:
@@ -151,6 +213,7 @@ def prompts(vessel_name: str, vessel: dict, rework: dict, sp: dict | None = None
     sp = sp or spec()
     els = [e for e in sp["elements"] if rework["changes"].get(e)]
     games = sorted(k[len(GAME):] for k in rework["changes"] if k.startswith(GAME))
+    ident = rework["changes"].get(VESSEL) or {}
     touched = {f for ch in rework["changes"].values() for f in ch}
     combos = affected_combos(vessel, els)
     sources = sorted({((vessel.get("verbs") or {}).get(e) or {}).get("source", "") for e in els} - {""})
@@ -162,7 +225,9 @@ def prompts(vessel_name: str, vessel: dict, rework: dict, sp: dict | None = None
             "branch": (rework.get("build") or {}).get("branch") or "claude/re" + rework["id"].replace("rw-", "work-", 1),
             "state": {"proposed": "proposed, not yet decided", "planned": "planned", "building": "enacted",
                       "done": "built", "dropped": "dropped"}.get(rework.get("stage"), rework.get("stage", "")),
-            "sources": ", ".join(sources) or "the vessel's ability docs"}
+            "sources": ", ".join(sources) or "the vessel's ability docs",
+            "identity": "\n".join(identity_lines(vessel, rework, sp)) or "(no change)",
+            "controls": controls_words(ident.get("controls") or (vessel.get("identity") or {}).get("controls") or [], sp)}
 
     def fill(t):
         return re.sub(r"\{(\w+)\}", lambda m: str(vals.get(m.group(1), m.group(0))), t).strip()
@@ -244,6 +309,11 @@ def propose(vessel: str, changes: dict, by: str, title: str = "", why: str = "",
     sp = spec()
     clean = {}
     for el, ch in (changes or {}).items():
+        if el == VESSEL:
+            ch = _clean_vessel(ch, sp)
+            if ch:
+                clean[el] = ch
+            continue
         if el.startswith(GAME):
             ch = {f: str(v).strip() for f, v in (ch or {}).items() if str(v).strip()}
             bad = set(ch) - set(game_field_ids(sp))
@@ -263,8 +333,15 @@ def propose(vessel: str, changes: dict, by: str, title: str = "", why: str = "",
     if not clean:
         raise ReworkError("the rework changes nothing")
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    taken = {r["id"] for r in data.get("reworks", [])}
+    if not rid and not ref:  # two proposals in one second (the clock is the id's tail): step to a free one
+        rid = new_id(vessel)
+        n = 0
+        while rid in taken:
+            n += 1
+            rid = new_id(vessel, f"{datetime.datetime.now():%m%d%H%M%S}{n}")
     rid = rid or new_id(vessel, ref)
-    if any(r["id"] == rid for r in data.get("reworks", [])):
+    if rid in taken:
         raise ReworkError(f"rework '{rid}' already exists")
     r = {"id": rid, "title": (title or f"{', '.join(k.replace(GAME, '') for k in clean)} rework")[:80], "stage": "proposed", "why": why or "",
          "by": by, "at": _today(), "changes": clean}
@@ -306,6 +383,11 @@ def move(verb: str, rid: str, by: str, note: str | None = None, branch: str | No
         name = path.stem
         verbs = data.setdefault("verbs", {})
         for el, ch in r["changes"].items():
+            if el == VESSEL:  # the identity the rework gave it becomes the vessel's Current identity
+                ident = data.setdefault("identity", {})
+                for f, v in ch.items():
+                    ident[f] = [x.strip() for x in v.split(",") if x.strip()] if f == "controls" else v
+                continue
             kit = {f: v for f, v in ch.items() if f in VERB_FIELDS}
             if kit and el in verbs:
                 verbs[el].update(kit)
@@ -449,6 +531,7 @@ def page_data(model: dict, repo: Path = REPO) -> dict:
             now[el] = {"ability": vb.get("ability") or am.get("label", ""), "does": vb.get("does", ""),
                        "trigger": vb.get("trigger", ""), "scales": vb.get("scales", ""), "arch": vb.get("arch", ""),
                        "upgrade": am.get("upgrade", ""), "upgradeDoes": am.get("upgradeDesc", ""),
+                       "blurb": am.get("desc", ""),
                        "source": vb.get("source", ""), "input": am.get("input", ""),
                        "games": (v.get("games") or {}).get(el, []),
                        "codex": bool((codex.get(name) or {}).get(el)),
@@ -458,7 +541,19 @@ def page_data(model: dict, repo: Path = REPO) -> dict:
                        "combos": [{"name": c["name"], "genome": (c.get("gene") or {}).get("genome"),
                                    "els": sorted({s[0] for s in c.get("chain", []) if s[0]}),
                                    "in": c.get("in", "npx")} for c in v.get("combos", [])],
-                       "reworks": v.get("reworks", [])}
+                       "reworks": v.get("reworks", []),
+                       "identity": {f: (", ".join(x) if isinstance(x, list) else x)
+                                    for f, x in (v.get("identity") or {}).items()}}
+    try:  # what the game ships for each vessel's player pitch and controls, and where the model's identity differs
+        import vessel_identity
+        shipped = vessel_identity.game(repo, list(fleet))
+        names = {c[0]: c[1] for c in sp.get("controls", [])}
+        for name, v in fleet.items():
+            g = shipped.get(name) or {}
+            v["identityGame"] = {"playerPitch": g.get("playerPitch", ""), "controls": ", ".join(g.get("controls", []))}
+            v["identityDrift"] = vessel_identity.drift((model["fleet"][name].get("identity") or {}), g, names)
+    except Exception as e:  # noqa: BLE001
+        print(f"vessels.html: no shipped identity ({e})", file=sys.stderr)
     try:  # the icons the HUD and the Hangar show (Tools/Build/hud_icons.py), and where the three sources disagree
         import hud_icons
         hud = hud_icons.icons()

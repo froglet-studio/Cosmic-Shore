@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Traveller's Fans Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 5d0c814958a2e16079f916137618a684, type: 2}
+  - {fileID: 11400000, guid: 0df6df8bfbce5c04ed2ac2c1bbe14f29, type: 2}
+  - {fileID: 11400000, guid: 17dbc75c9f9d3e628b32f905033f0198, type: 2}
+  - {fileID: 11400000, guid: 9b6060752bddb02527bbcbf3ca8b7dfa, type: 2}
+  - {fileID: 11400000, guid: 79dbad8ab0e206ec245ad4ba1c96a9ac, type: 2}
+  - {fileID: 11400000, guid: 55356d743b2cbc1a59d78cb389351e76, type: 2}
+  - {fileID: 11400000, guid: a5377585e015e312364b61e697b9c41b, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 49a451ec86a48deb9355b5ef3629fc34, type: 2}
+  - {fileID: 11400000, guid: 34612b4f2a09c5bfa95746cf5c244953, type: 2}
+  - {fileID: 11400000, guid: 228cfc03083f1001c14d38827dbd1c1b, type: 2}
+  - {fileID: 11400000, guid: fa4d76632e7407a05d3ce6d54008adcb, type: 2}
+  - {fileID: 11400000, guid: 07cd7bdd16f0c62ccbef3f7237dfa518, type: 2}
+  - {fileID: 11400000, guid: 207d599c999309347c54508e1ec9aa29, type: 2}
+  - {fileID: 11400000, guid: 49fbf1eb4d0accb653a1e427ca7628c0, type: 2}

@@ -17,6 +17,12 @@ namespace CosmicShore.Engine
     public enum ParticleSystemCustomData { Custom1 = 0, Custom2 = 1 }
     /// <summary>What a custom-data stream holds (original: UnityEngine.ParticleSystemCustomDataMode; values match).</summary>
     public enum ParticleSystemCustomDataMode { Disabled = 0, Vector = 1, Color = 2 }
+    /// <summary>Original: UnityEngine.ParticleSystemTrailMode (values match).</summary>
+    public enum ParticleSystemTrailMode { PerParticle = 0, Ribbon = 1 }
+    /// <summary>Original: UnityEngine.ParticleSystemTrailTextureMode (values match).</summary>
+    public enum ParticleSystemTrailTextureMode { Stretch = 0, Tile = 1, DistributePerSegment = 2, RepeatPerSegment = 3 }
+    /// <summary>Original: UnityEngine.ParticleSystemInheritVelocityMode (values match).</summary>
+    public enum ParticleSystemInheritVelocityMode { Initial = 0, Current = 1 }
 
     /// <summary>
     /// UnityEngine.ParticleSystem, simulated: each particle is born from the shape module with the
@@ -25,7 +31,9 @@ namespace CosmicShore.Engine
     /// time and distance plus bursts. The renderer reads the live particles through
     /// <see cref="GetRenderParticles"/> and draws them as billboards. Modules are proxy structs over
     /// shared per-system state, as in the original: <c>var main = ps.main; main.startSize = 2;</c>
-    /// writes through. Not simulated: noise, collision, sub-emitters, trails, texture-sheet frames.
+    /// writes through. Also simulated: noise (a gradient-noise velocity field), inherit velocity, lifetime and
+    /// size by emitter or particle speed, colour by speed, and trails (per particle and ribbon), which the renderer
+    /// reads through <see cref="GetRenderTrails"/>. Not simulated: collision, sub-emitters, texture-sheet frames.
     /// Adding one adds its ParticleSystemRenderer, as the original does (AstroLeagueBall builds
     /// its sparks with AddComponent and styles GetComponent&lt;ParticleSystemRenderer&gt;()).
     /// </summary>
@@ -153,8 +161,13 @@ namespace CosmicShore.Engine
             public bool colorOverLifetimeEnabled; public MinMaxGradient colorOverLifetime = Color.white;
             public bool sizeOverLifetimeEnabled, sizeSeparateAxes; public MinMaxCurve sizeOverLifetime = 1f, sizeX = 1f, sizeY = 1f, sizeZ = 1f; public float sizeMultiplier = 1f;
             public bool velocityEnabled; public MinMaxCurve velX = 0f, velY = 0f, velZ = 0f, orbitalX = 0f, orbitalY = 0f, orbitalZ = 0f, radial = 0f, speedModifier = 1f; public ParticleSystemSimulationSpace velSpace;
-            public bool noiseEnabled, noiseSeparateAxes; public MinMaxCurve noiseStrength = 1f, scrollSpeed = 0f; public float frequency = 0.5f; public int octaveCount = 1; public ParticleSystemNoiseQuality noiseQuality = ParticleSystemNoiseQuality.High; public MinMaxCurve positionAmount = 1f;
+            public bool noiseEnabled, noiseSeparateAxes; public MinMaxCurve noiseStrength = 1f, noiseStrengthY = 1f, noiseStrengthZ = 1f, scrollSpeed = 0f; public float octaveMultiplier = 0.5f, octaveScale = 2f; public float frequency = 0.5f; public int octaveCount = 1; public ParticleSystemNoiseQuality noiseQuality = ParticleSystemNoiseQuality.High; public MinMaxCurve positionAmount = 1f;
             public bool trailsEnabled; public MinMaxCurve trailLifetime = 1f, widthOverTrail = 1f; public float ratio = 1f; public MinMaxGradient colorOverTrail = Color.white, trailColorOverLifetime = Color.white;
+            public ParticleSystemTrailMode trailMode; public ParticleSystemTrailTextureMode trailTextureMode; public float minVertexDistance = 0.2f; public int ribbonCount = 1;
+            public bool trailWorldSpace, dieWithParticles = true, sizeAffectsWidth = true, sizeAffectsLifetime, inheritParticleColor = true;
+            public ParticleSystemInheritVelocityMode inheritMode; public MinMaxCurve inheritCurve = 0f;
+            public bool lifetimeBySpeedEnabled; public MinMaxCurve lifetimeBySpeed = 1f; public Vector2 lifetimeBySpeedRange = new(0f, 1f);
+            public bool sizeBySpeedEnabled; public MinMaxCurve sizeBySpeed = 1f; public Vector2 sizeBySpeedRange = new(0f, 1f);
             public bool colorBySpeedEnabled; public MinMaxGradient colorBySpeed = Color.white; public Vector2 colorBySpeedRange = new(0f, 1f);
             public readonly ParticleSystemCustomDataMode[] customDataMode = new ParticleSystemCustomDataMode[2];
             public readonly MinMaxGradient[] customDataColor = { Color.white, Color.white };
@@ -179,6 +192,53 @@ namespace CosmicShore.Engine
             public float Age, Life, Rot0, RotZ;
             public Color Col0;
             public float R0, R1; // per-particle randoms for two-curve / two-colour lerps over lifetime
+            public uint Birth;    // emission order (ribbons join particles in it)
+            public bool InRibbon; // drawn in a ribbon (trails.ratio, decided at birth)
+            public Vector3 SimVel; // the velocity the particle moved at last step (velocity over lifetime, inherit velocity and noise included)
+            public float TrailLife; // seconds a trail vertex lives; 0 = no trail (trails.ratio)
+            public TrailHistory Trail; // kept with the slot when the particle dies, reused by the next birth
+        }
+
+        /// <summary>A particle trail's vertices, oldest first, in the trail's space, with each vertex's birth age.</summary>
+        internal sealed class TrailHistory
+        {
+            public Vector3[] Points = new Vector3[16];
+            public float[] Ages = new float[16];
+            public int Start, Count;
+            public void Reset() { Start = 0; Count = 0; }
+            public void Push(Vector3 p, float age)
+            {
+                if (Start + Count == Points.Length)
+                {
+                    if (Start > 0) { Array.Copy(Points, Start, Points, 0, Count); Array.Copy(Ages, Start, Ages, 0, Count); Start = 0; }
+                    else if (Points.Length < MaxTrailPoints) { Array.Resize(ref Points, Points.Length * 2); Array.Resize(ref Ages, Ages.Length * 2); }
+                    else { Array.Copy(Points, 1, Points, 0, Count - 1); Array.Copy(Ages, 1, Ages, 0, Count - 1); Count--; }
+                }
+                Points[Start + Count] = p; Ages[Start + Count] = age; Count++;
+            }
+        }
+        const int MaxTrailPoints = 256;
+        uint _births;
+        Vector3 _emitterVel, _prevEmitterPos;
+        bool _hasPrevEmitterPos;
+        float _noiseScroll; // noise scroll accumulated step by step, so a looping system's field does not jump back each loop
+
+        /// <summary>A per-particle trail whose particle died while trails.dieWithParticles is off: it fades on its own clock.</summary>
+        struct OrphanTrail
+        {
+            public TrailHistory Trail;
+            public float Age, Life, Width, R0;
+            public Color Color;
+        }
+        readonly List<OrphanTrail> _orphans = new();
+        readonly Stack<TrailHistory> _spareTrails = new();
+        internal int orphanTrailCount => _orphans.Count;
+        internal float noiseScrollOffset => _noiseScroll;
+
+        void ClearOrphans()
+        {
+            foreach (var o in _orphans) { o.Trail.Reset(); _spareTrails.Push(o.Trail); }
+            _orphans.Clear();
         }
         Live[] _p = new Live[16];
         int _n;
@@ -198,7 +258,9 @@ namespace CosmicShore.Engine
         public ToggleModule textureSheetAnimation => new(this, 1);
         public ToggleModule lights => new(this, 2);
         public ToggleModule subEmitters => new(this, 3);
-        public ToggleModule inheritVelocity => new(this, 4);
+        public InheritVelocityModule inheritVelocity => new(this);
+        public LifetimeByEmitterSpeedModule lifetimeByEmitterSpeed => new(this);
+        public SizeBySpeedModule sizeBySpeed => new(this);
         public ToggleModule forceOverLifetime => new(this, 5);
         public ToggleModule externalForces => new(this, 6);
         public ToggleModule trigger => new(this, 7);
@@ -220,7 +282,7 @@ namespace CosmicShore.Engine
         {
             if (!_playing || !_emitting)
             {
-                if (!_playing) { _time = 0; _emitAccumulator = 0; _distanceAccumulator = 0; _burstCyclesDone.Clear(); _hasLastPos = false; }
+                if (!_playing) { _time = 0; _emitAccumulator = 0; _distanceAccumulator = 0; _burstCyclesDone.Clear(); _hasLastPos = false; _hasPrevEmitterPos = false; _noiseScroll = 0f; }
                 _delayLeft = s.startDelay.Evaluate(0f, Rand()) * s.startDelayMultiplier;
             }
             _playing = true; _emitting = true; _paused = false; _justPlayed = true;
@@ -232,12 +294,12 @@ namespace CosmicShore.Engine
         public void Stop(bool withChildren, ParticleSystemStopBehavior stopBehavior)
         {
             _emitting = false;
-            if (stopBehavior == ParticleSystemStopBehavior.StopEmittingAndClear) { _n = 0; Finish(); }
+            if (stopBehavior == ParticleSystemStopBehavior.StopEmittingAndClear) { _n = 0; ClearOrphans(); Finish(); }
             if (withChildren) foreach (var c in Children()) c.Stop(false, stopBehavior);
         }
         public void Pause(bool withChildren = true) { _paused = true; if (withChildren) foreach (var c in Children()) c.Pause(false); }
-        public void Clear(bool withChildren = true) { _n = 0; if (withChildren) foreach (var c in Children()) c.Clear(false); }
-        public bool IsAlive(bool withChildren = true) => _playing && (_emitting || _n > 0);
+        public void Clear(bool withChildren = true) { _n = 0; ClearOrphans(); _hasPrevEmitterPos = false; if (withChildren) foreach (var c in Children()) c.Clear(false); }
+        public bool IsAlive(bool withChildren = true) => _playing && (_emitting || _n > 0 || _orphans.Count > 0);
         public void Emit(int count)
         {
             for (int i = 0; i < count; i++) Spawn(null);
@@ -250,7 +312,7 @@ namespace CosmicShore.Engine
         }
         public void Simulate(float t, bool withChildren = true, bool restart = true, bool fixedTimeStep = true)
         {
-            if (restart) { _time = 0; _n = 0; _emitAccumulator = 0; _burstCyclesDone.Clear(); _playing = true; _emitting = true; }
+            if (restart) { _time = 0; _n = 0; ClearOrphans(); _emitAccumulator = 0; _burstCyclesDone.Clear(); _hasPrevEmitterPos = false; _noiseScroll = 0f; _playing = true; _emitting = true; }
             const float step = 1f / 30f;
             for (float done = 0; done < t; done += step) Step(Math.Min(step, t - done));
             _paused = true;
@@ -284,7 +346,7 @@ namespace CosmicShore.Engine
                 float life = Math.Max(1e-4f, src.startLifetime);
                 _p[i] = new Live
                 {
-                    Pos = src.position, Vel = src.velocity, Life = life, Age = Math.Clamp(life - src.remainingLifetime, 0f, life),
+                    Pos = src.position, Vel = src.velocity, SimVel = src.velocity, InRibbon = true, Life = life, Age = Math.Clamp(life - src.remainingLifetime, 0f, life),
                     Col0 = src.startColor, Size0 = src.startSize3D == Vector3.zero ? new Vector3(src.startSize, src.startSize, src.startSize) : src.startSize3D,
                     Rot0 = src.rotation * Mathf.Deg2Rad, R0 = 0.5f, R1 = 0.5f,
                 };
@@ -324,8 +386,10 @@ namespace CosmicShore.Engine
             _lastTick = s_tickId;
             if (activated)
             {
-                // Back from inactive: Unity cleared it then (an explicit Play since keeps its particles).
-                if (everTicked && !_justPlayed) { _n = 0; _playing = false; }
+                // Back from inactive: Unity cleared it then (an explicit Play since keeps its particles). Where it was
+                // before going inactive says nothing about its speed now.
+                _hasPrevEmitterPos = false;
+                if (everTicked && !_justPlayed) { _n = 0; ClearOrphans(); _playing = false; }
                 if (s.playOnAwake && !_playing) Play(false);
             }
             _justPlayed = false;
@@ -355,11 +419,20 @@ namespace CosmicShore.Engine
             // Age, move and retire.
             var gravity = Physics.gravity * (s.gravityModifier.Evaluate(Norm(), 0.5f) * s.gravityModifierMultiplier);
             if (!world) gravity = Quaternion.Inverse(transform.rotation) * gravity;
+            // The emitter's own velocity (inherit velocity, lifetime by emitter speed), from its world motion.
+            var emitterPos = transform.position;
+            _emitterVel = _hasPrevEmitterPos ? (emitterPos - _prevEmitterPos) / dt : Vector3.zero;
+            _prevEmitterPos = emitterPos; _hasPrevEmitterPos = true;
+            bool trailHistory = s.trailsEnabled && s.trailMode == ParticleSystemTrailMode.PerParticle;
+            bool trailWorld = s.trailWorldSpace && !world;
+            float noiseScroll = _noiseScroll;
+            if (s.noiseEnabled) _noiseScroll += s.scrollSpeed.Evaluate(Norm(), 0.5f) * dt;
+            AgeOrphans(dt);
             for (int i = 0; i < _n; i++)
             {
                 ref var q = ref _p[i];
                 q.Age += dt;
-                if (q.Age >= q.Life) { _p[i] = _p[--_n]; i--; continue; }
+                if (q.Age >= q.Life) { Retire(i); i--; continue; }
                 float t = q.Age / q.Life;
                 q.Vel += gravity * dt;
                 if (s.limitVelocityEnabled)
@@ -375,8 +448,21 @@ namespace CosmicShore.Engine
                         extra = world ? transform.TransformDirection(extra) : transform.InverseTransformDirection(extra);
                     v = (v + extra) * s.speedModifier.Evaluate(t, q.R1);
                 }
+                // Unity: inherit velocity only has an effect in world space (a local particle already moves with its emitter).
+                if (world && s.inheritVelocityEnabled && s.inheritMode == ParticleSystemInheritVelocityMode.Current)
+                    v += _emitterVel * s.inheritCurve.Evaluate(t, q.R1);
+                if (s.noiseEnabled) v += NoiseVelocity(q.Pos, noiseScroll, t, q.R1);
+                q.SimVel = v;
                 q.Pos += v * dt;
                 if (s.rotationOverLifetimeEnabled) q.RotZ += s.rotationZ.Evaluate(t, q.R1) * dt;
+                if (trailHistory && q.TrailLife > 0f && q.Trail != null)
+                {
+                    var tp = trailWorld ? transform.TransformPoint(q.Pos) : q.Pos;
+                    var h = q.Trail;
+                    float life = q.TrailLife * (s.sizeAffectsLifetime ? Math.Max(q.Size0.x, 0f) : 1f);
+                    while (h.Count > 0 && q.Age - h.Ages[h.Start] > life) { h.Start++; h.Count--; }
+                    if (h.Count == 0 || (tp - h.Points[h.Start + h.Count - 1]).magnitude >= s.minVertexDistance) h.Push(tp, q.Age);
+                }
             }
 
             if (_delayLeft > 0f) { _delayLeft -= dt; if (_delayLeft > 0f) { CheckFinished(); return; } }
@@ -427,7 +513,189 @@ namespace CosmicShore.Engine
             }
         }
 
-        void CheckFinished() { if (!_emitting && _n == 0 && _delayLeft <= 0f) Finish(); }
+        void CheckFinished() { if (!_emitting && _n == 0 && _orphans.Count == 0 && _delayLeft <= 0f) Finish(); }
+
+        /// <summary>Ages the orphaned trails: drops points past the trail's life, and the trail once fewer than two remain.</summary>
+        void AgeOrphans(float dt)
+        {
+            for (int o = 0; o < _orphans.Count; o++)
+            {
+                var ot = _orphans[o];
+                ot.Age += dt;
+                var h = ot.Trail;
+                while (h.Count > 0 && ot.Age - h.Ages[h.Start] > ot.Life) { h.Start++; h.Count--; }
+                if (h.Count < 2)
+                {
+                    h.Reset(); _spareTrails.Push(h);
+                    _orphans[o] = _orphans[^1]; _orphans.RemoveAt(_orphans.Count - 1); o--;
+                    continue;
+                }
+                _orphans[o] = ot;
+            }
+        }
+
+        /// <summary>
+        /// Removes particle <paramref name="i"/>; its trail history stays with the freed slot for reuse, unless
+        /// trails.dieWithParticles is off: then the trail is orphaned and fades out over its own remaining life.
+        /// </summary>
+        void Retire(int i)
+        {
+            ref var q = ref _p[i];
+            var spare = q.Trail;
+            if (!s.dieWithParticles && s.trailsEnabled && s.trailMode == ParticleSystemTrailMode.PerParticle
+                && q.TrailLife > 0f && spare is { Count: >= 2 })
+            {
+                _orphans.Add(new OrphanTrail
+                {
+                    Trail = spare, Age = q.Age, Life = TrailLifeOf(q), R0 = q.R0,
+                    Width = s.sizeAffectsWidth ? TrailSizeOf(q, 1f) : 1f, Color = TrailColourOf(q, 1f),
+                });
+                spare = _spareTrails.Count > 0 ? _spareTrails.Pop() : null;
+            }
+            _p[i] = _p[--_n];
+            _p[_n].Trail = spare;
+        }
+
+        /// <summary>How long a per-particle trail's vertices live (trails.lifetime, sizeAffectsLifetime).</summary>
+        float TrailLifeOf(in Live q) => q.TrailLife * (s.sizeAffectsLifetime ? Math.Max(q.Size0.x, 0f) : 1f);
+
+        /// <summary>A particle's size as its trail's width (size over lifetime, the emitter's scale in local space).</summary>
+        float TrailSizeOf(in Live q, float t)
+        {
+            float size = q.Size0.x;
+            if (s.sizeOverLifetimeEnabled) size *= s.sizeSeparateAxes ? s.sizeX.Evaluate(t, q.R1) : s.sizeOverLifetime.Evaluate(t, q.R1) * s.sizeMultiplier;
+            return s.simulationSpace == ParticleSystemSimulationSpace.World ? size : size * Math.Abs(transform.lossyScale.x);
+        }
+
+        /// <summary>A trail's colour at its particle's age (inherit particle colour, colour over lifetime).</summary>
+        Color TrailColourOf(in Live q, float t)
+        {
+            var c = s.inheritParticleColor ? ParticleColour(q, t) : Color.white;
+            return c * s.trailColorOverLifetime.Evaluate(t, q.R1);
+        }
+
+        /// <summary>
+        /// The noise module as a velocity: three channels of fractal gradient noise sampled at the particle's position
+        /// (frequency, scroll, octaves), times strength and position amount. Unity's noise texture is its own; this
+        /// field has the same scale, smoothness and range (-1..1 per channel), not the same pattern.
+        /// </summary>
+        Vector3 NoiseVelocity(Vector3 pos, float scroll, float t, float r)
+        {
+            float f = Math.Max(s.frequency, 1e-4f);
+            float sx = s.noiseStrength.Evaluate(t, r);
+            float sy = s.noiseSeparateAxes ? s.noiseStrengthY.Evaluate(t, r) : sx, sz = s.noiseSeparateAxes ? s.noiseStrengthZ.Evaluate(t, r) : sx;
+            float amp = 1f, freq = f, nx = 0f, ny = 0f, nz = 0f, total = 0f;
+            for (int o = 0; o < Math.Clamp(s.octaveCount, 1, 4); o++)
+            {
+                float x = pos.x * freq + scroll, y = pos.y * freq + scroll, z = pos.z * freq + scroll;
+                nx += amp * ParticleNoise.Gradient(x, y, z, 0);
+                ny += amp * ParticleNoise.Gradient(x, y, z, 1);
+                nz += amp * ParticleNoise.Gradient(x, y, z, 2);
+                total += amp; amp *= s.octaveMultiplier; freq *= s.octaveScale;
+            }
+            float k = s.positionAmount.Evaluate(t, r) / Math.Max(total, 1e-4f);
+            return new Vector3(nx * sx * k, ny * sy * k, nz * sz * k);
+        }
+
+        /// <summary>One vertex of a drawn trail: world position, full width and colour.</summary>
+        public struct TrailVertex
+        {
+            public Vector3 Position;
+            public float Width;
+            public Color Color;
+        }
+
+        /// <summary>
+        /// Port hook for the renderer: this system's trails as strips of world-space vertices, head (particle) first.
+        /// <paramref name="strips"/> receives each strip's vertex count; returns the vertices written.
+        /// </summary>
+        public int GetRenderTrails(ref TrailVertex[] buffer, List<int> strips)
+        {
+            strips.Clear();
+            if (!s.trailsEnabled || (_n == 0 && _orphans.Count == 0)) return 0;
+            bool world = s.simulationSpace == ParticleSystemSimulationSpace.World;
+            int count = 0;
+            void Put(ref TrailVertex[] b, in TrailVertex v)
+            {
+                if (b == null || count == b.Length) Array.Resize(ref b, Math.Max(64, count * 2));
+                b[count++] = v;
+            }
+            Vector3 ToWorld(Vector3 p) => world ? p : transform.TransformPoint(p);
+            if (s.trailMode == ParticleSystemTrailMode.PerParticle)
+            {
+                bool trailWorld = s.trailWorldSpace && !world;
+                for (int i = 0; i < _n; i++)
+                {
+                    ref var q = ref _p[i];
+                    var h = q.Trail;
+                    if (q.TrailLife <= 0f || h == null || h.Count == 0) continue;
+                    float t = q.Age / q.Life, width = s.sizeAffectsWidth ? TrailSizeOf(q, t) : 1f;
+                    var col = TrailColourOf(q, t);
+                    float life = TrailLifeOf(q);
+                    int start = count;
+                    // Head: the particle itself; then the history, newest first. u = vertex age over the trail's life.
+                    Put(ref buffer, new TrailVertex { Position = ToWorld(q.Pos), Width = width * s.widthOverTrail.Evaluate(0f, q.R0), Color = col * s.colorOverTrail.Evaluate(0f, q.R0) });
+                    for (int k = h.Count - 1; k >= 0; k--)
+                    {
+                        float u = Math.Clamp((q.Age - h.Ages[h.Start + k]) / Math.Max(life, 1e-4f), 0f, 1f);
+                        var pt = h.Points[h.Start + k];
+                        Put(ref buffer, new TrailVertex { Position = trailWorld ? pt : ToWorld(pt), Width = width * s.widthOverTrail.Evaluate(u, q.R0), Color = col * s.colorOverTrail.Evaluate(u, q.R0) });
+                    }
+                    if (count - start >= 2) strips.Add(count - start); else count = start;
+                }
+                // Trails whose particles died (dieWithParticles off): the history alone, newest first.
+                foreach (var ot in _orphans)
+                {
+                    var h = ot.Trail;
+                    int start = count;
+                    for (int k = h.Count - 1; k >= 0; k--)
+                    {
+                        float u = Math.Clamp((ot.Age - h.Ages[h.Start + k]) / Math.Max(ot.Life, 1e-4f), 0f, 1f);
+                        var pt = h.Points[h.Start + k];
+                        Put(ref buffer, new TrailVertex { Position = trailWorld ? pt : ToWorld(pt), Width = ot.Width * s.widthOverTrail.Evaluate(u, ot.R0), Color = ot.Color * s.colorOverTrail.Evaluate(u, ot.R0) });
+                    }
+                    if (count - start >= 2) strips.Add(count - start); else count = start;
+                }
+                return count;
+            }
+            // Ribbon: the particles trails.ratio picked at birth, joined in emission order, newest first, into ribbonCount ribbons.
+            _ribbonOrder.Clear();
+            for (int i = 0; i < _n; i++) if (_p[i].InRibbon) _ribbonOrder.Add(i);
+            _ribbonOrder.Sort((a, b) => _p[b].Birth.CompareTo(_p[a].Birth));
+            int ribbons = Math.Max(1, s.ribbonCount);
+            for (int rb = 0; rb < ribbons; rb++)
+            {
+                int start = count, inRibbon = 0;
+                for (int k = 0; k < _ribbonOrder.Count; k++) if (_p[_ribbonOrder[k]].Birth % (uint)ribbons == rb) inRibbon++;
+                int j = 0;
+                for (int k = 0; k < _ribbonOrder.Count; k++)
+                {
+                    ref var q = ref _p[_ribbonOrder[k]];
+                    if (q.Birth % (uint)ribbons != rb) continue;
+                    float t = q.Age / q.Life, u = inRibbon > 1 ? j / (float)(inRibbon - 1) : 0f;
+                    float width = (s.sizeAffectsWidth ? TrailSizeOf(q, t) : 1f) * s.widthOverTrail.Evaluate(u, 0.5f);
+                    Put(ref buffer, new TrailVertex { Position = ToWorld(q.Pos), Width = width, Color = TrailColourOf(q, t) * s.colorOverTrail.Evaluate(u, 0.5f) });
+                    j++;
+                }
+                if (count - start >= 2) strips.Add(count - start); else count = start;
+            }
+            return count;
+        }
+        readonly List<int> _ribbonOrder = new();
+
+        /// <summary>A particle's colour as drawn: start colour, then colour over lifetime and colour by speed.</summary>
+        Color ParticleColour(in Live q, float t)
+        {
+            var col = q.Col0;
+            if (s.colorOverLifetimeEnabled) col *= s.colorOverLifetime.Evaluate(t, q.R1);
+            if (s.colorBySpeedEnabled)
+            {
+                var range = s.colorBySpeedRange;
+                float k = Math.Clamp((q.SimVel.magnitude - range.x) / Math.Max(range.y - range.x, 1e-4f), 0f, 1f);
+                col *= s.colorBySpeed.Evaluate(k, q.R1);
+            }
+            return col;
+        }
 
         void Spawn(EmitParams? param)
         {
@@ -456,11 +724,24 @@ namespace CosmicShore.Engine
             var live = new Live
             {
                 Pos = pos, Vel = vel, Size0 = size,
-                Life = Math.Max(1e-4f, s.startLifetime.Evaluate(t, Rand())),
+                Life = Math.Max(1e-4f, s.startLifetime.Evaluate(t, Rand()) * LifetimeByEmitterSpeed()),
                 Rot0 = s.startRotation.Evaluate(t, Rand()),
                 Col0 = s.startColor.Evaluate(t, Rand()),
                 R0 = Rand(), R1 = Rand(),
             };
+            if (world && s.inheritVelocityEnabled && s.inheritMode == ParticleSystemInheritVelocityMode.Initial)
+                live.Vel += _emitterVel * s.inheritCurve.Evaluate(t, live.R1);
+            live.Birth = _births++;
+            live.Trail = _p[_n].Trail;
+            if (s.trailsEnabled && Rand() < s.ratio)
+            {
+                if (s.trailMode == ParticleSystemTrailMode.Ribbon) live.InRibbon = true;
+                else
+                {
+                    live.TrailLife = s.trailLifetime.Evaluate(t, Rand()) * live.Life;
+                    (live.Trail ??= new TrailHistory()).Reset();
+                }
+            }
             if (param is { } e)
             {
                 if (e.applyShapeToPosition) live.Pos += e.position; else if (e.position != Vector3.zero) live.Pos = e.position;
@@ -469,7 +750,17 @@ namespace CosmicShore.Engine
                 if (e.startSize > 0f) live.Size0 = Vector3.one * e.startSize;
                 if (e.startColor.a != 0 || e.startColor.r != 0 || e.startColor.g != 0 || e.startColor.b != 0) live.Col0 = e.startColor;
             }
+            live.SimVel = live.Vel;
             _p[_n++] = live;
+        }
+
+        /// <summary>The lifetime-by-emitter-speed multiplier for a particle born now (1 when the module is off).</summary>
+        float LifetimeByEmitterSpeed()
+        {
+            if (!s.lifetimeBySpeedEnabled) return 1f;
+            var range = s.lifetimeBySpeedRange;
+            float k = Math.Clamp((_emitterVel.magnitude - range.x) / Math.Max(range.y - range.x, 1e-4f), 0f, 1f);
+            return Math.Max(0f, s.lifetimeBySpeed.Evaluate(k, Rand()));
         }
 
         /// <summary>A birth point and direction in the emitter's local space, from the shape module.</summary>
@@ -574,13 +865,17 @@ namespace CosmicShore.Engine
             {
                 ref var q = ref _p[i];
                 float t = q.Age / q.Life;
-                var col = q.Col0;
-                if (s.colorOverLifetimeEnabled) col *= s.colorOverLifetime.Evaluate(t, q.R1);
+                var col = ParticleColour(q, t);
                 var size = new Vector2(q.Size0.x, q.Size0.y);
                 if (s.sizeOverLifetimeEnabled)
                 {
                     if (s.sizeSeparateAxes) size = new Vector2(size.x * s.sizeX.Evaluate(t, q.R1), size.y * s.sizeY.Evaluate(t, q.R1));
                     else size *= s.sizeOverLifetime.Evaluate(t, q.R1) * s.sizeMultiplier;
+                }
+                if (s.sizeBySpeedEnabled)
+                {
+                    var range = s.sizeBySpeedRange;
+                    size *= s.sizeBySpeed.Evaluate(Math.Clamp((q.SimVel.magnitude - range.x) / Math.Max(range.y - range.x, 1e-4f), 0f, 1f), q.R1);
                 }
                 buffer[i] = new RenderParticle
                 {
@@ -597,7 +892,7 @@ namespace CosmicShore.Engine
         void Finish()
         {
             if (!_playing) return;
-            _playing = false; _n = 0;
+            _playing = false; _n = 0; ClearOrphans();
             switch (s.stopAction)
             {
                 case ParticleSystemStopAction.Disable: gameObject.SetActive(false); break;
@@ -737,6 +1032,11 @@ namespace CosmicShore.Engine
             public int octaveCount { get => s.octaveCount; set => s.octaveCount = value; }
             public ParticleSystemNoiseQuality quality { get => s.noiseQuality; set => s.noiseQuality = value; }
             public MinMaxCurve positionAmount { get => s.positionAmount; set => s.positionAmount = value; }
+            public MinMaxCurve strengthX { get => s.noiseStrength; set => s.noiseStrength = value; }
+            public MinMaxCurve strengthY { get => s.noiseStrengthY; set => s.noiseStrengthY = value; }
+            public MinMaxCurve strengthZ { get => s.noiseStrengthZ; set => s.noiseStrengthZ = value; }
+            public float octaveMultiplier { get => s.octaveMultiplier; set => s.octaveMultiplier = value; }
+            public float octaveScale { get => s.octaveScale; set => s.octaveScale = value; }
         }
 
         public readonly struct TrailModule
@@ -748,13 +1048,54 @@ namespace CosmicShore.Engine
             public MinMaxCurve lifetime { get => s.trailLifetime; set => s.trailLifetime = value; }
             public MinMaxCurve widthOverTrail { get => s.widthOverTrail; set => s.widthOverTrail = value; }
             public MinMaxGradient colorOverTrail { get => s.colorOverTrail; set => s.colorOverTrail = value; }
-            /// <summary>Data only: the port's trail draw uses <see cref="colorOverTrail"/> alone.</summary>
             public MinMaxGradient colorOverLifetime { get => s.trailColorOverLifetime; set => s.trailColorOverLifetime = value; }
+            public ParticleSystemTrailMode mode { get => s.trailMode; set => s.trailMode = value; }
+            public ParticleSystemTrailTextureMode textureMode { get => s.trailTextureMode; set => s.trailTextureMode = value; }
+            public float minVertexDistance { get => s.minVertexDistance; set => s.minVertexDistance = value; }
+            public int ribbonCount { get => s.ribbonCount; set => s.ribbonCount = Math.Max(1, value); }
+            public bool worldSpace { get => s.trailWorldSpace; set => s.trailWorldSpace = value; }
+            public bool dieWithParticles { get => s.dieWithParticles; set => s.dieWithParticles = value; }
+            public bool sizeAffectsWidth { get => s.sizeAffectsWidth; set => s.sizeAffectsWidth = value; }
+            public bool sizeAffectsLifetime { get => s.sizeAffectsLifetime; set => s.sizeAffectsLifetime = value; }
+            public bool inheritParticleColor { get => s.inheritParticleColor; set => s.inheritParticleColor = value; }
+            public float lifetimeMultiplier { get => s.trailLifetime.constantMax; set => s.trailLifetime = value; }
+            public float widthOverTrailMultiplier { get => s.widthOverTrail.constantMax; set => s.widthOverTrail = value; }
+        }
+
+        /// <summary>Original: ParticleSystem.InheritVelocityModule.</summary>
+        public readonly struct InheritVelocityModule
+        {
+            readonly State s;
+            internal InheritVelocityModule(ParticleSystem ps) { s = ps.s; }
+            public bool enabled { get => s.inheritVelocityEnabled; set => s.inheritVelocityEnabled = value; }
+            public ParticleSystemInheritVelocityMode mode { get => s.inheritMode; set => s.inheritMode = value; }
+            public MinMaxCurve curve { get => s.inheritCurve; set => s.inheritCurve = value; }
+            public float curveMultiplier { get => s.inheritCurve.constantMax; set => s.inheritCurve = value; }
+        }
+
+        /// <summary>Original: ParticleSystem.LifetimeByEmitterSpeedModule.</summary>
+        public readonly struct LifetimeByEmitterSpeedModule
+        {
+            readonly State s;
+            internal LifetimeByEmitterSpeedModule(ParticleSystem ps) { s = ps.s; }
+            public bool enabled { get => s.lifetimeBySpeedEnabled; set => s.lifetimeBySpeedEnabled = value; }
+            public MinMaxCurve curve { get => s.lifetimeBySpeed; set => s.lifetimeBySpeed = value; }
+            public Vector2 range { get => s.lifetimeBySpeedRange; set => s.lifetimeBySpeedRange = value; }
+        }
+
+        /// <summary>Original: ParticleSystem.SizeBySpeedModule (uniform size).</summary>
+        public readonly struct SizeBySpeedModule
+        {
+            readonly State s;
+            internal SizeBySpeedModule(ParticleSystem ps) { s = ps.s; }
+            public bool enabled { get => s.sizeBySpeedEnabled; set => s.sizeBySpeedEnabled = value; }
+            public MinMaxCurve size { get => s.sizeBySpeed; set => s.sizeBySpeed = value; }
+            public Vector2 range { get => s.sizeBySpeedRange; set => s.sizeBySpeedRange = value; }
         }
 
         /// <summary>
-        /// Original contract: ParticleSystem.ColorBySpeedModule. Data only - the port's simulation does not tint by
-        /// speed yet; the values are kept so game code that reads or repaints them (WorldColorTrace) round-trips.
+        /// Original contract: ParticleSystem.ColorBySpeedModule: the particle's colour times the gradient at its speed
+        /// within <c>range</c> (WorldColorTrace also reads and repaints it).
         /// </summary>
         public readonly struct ColorBySpeedModule
         {
@@ -820,7 +1161,13 @@ namespace CosmicShore.Engine
     {
         public ParticleSystemRenderMode renderMode { get; set; }
         public Mesh mesh { get; set; }
-        public Material trailMaterial { get; set; }
+        Material _trailMaterial;
+        /// <summary>The trail material: set, or the renderer's second material slot (where Unity serializes it).</summary>
+        public Material trailMaterial
+        {
+            get => _trailMaterial ?? (MaterialSlots.Length > 1 ? MaterialSlots[1] : null);
+            set => _trailMaterial = value;
+        }
         public float lengthScale { get; set; } = 2f;
         public float velocityScale { get; set; }
         public float minParticleSize { get; set; }

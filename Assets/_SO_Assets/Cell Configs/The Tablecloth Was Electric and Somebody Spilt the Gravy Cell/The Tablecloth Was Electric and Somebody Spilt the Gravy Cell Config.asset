@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Tablecloth Was Electric and Somebody Spilt the Gravy Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Tablecloth Was Electric and Somebody Spilt the Gravy
+  Description: It is a dinner party and all of the lights are stuck in the tablecloth. And it was a very big house, and they had just had the electric put in, and it was made by the river, with a wheel. And there was no wires on the table. And that was because there was a special cloth, and it was electric underneath, all of it. And you had a little lamp with two pins on the bottom, and you just stuck it in, anywhere you liked, and it went on. And you could move it next to the salt. And everybody said, oh. And then a footman was reaching over, and he had a spoon, it was a metal one. And he jumped. And there was a splash of gravy, and it went fizz. And all the lights went out in the whole house. And everybody sat in the dark, and nobody said anything, they could hear it dripping. And he had a policy after that and it was candles.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57422aefa0a5359f044ce96b450dd36e, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f563779c45409c7da6863862f9452378, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b7c3ea8b340b19cd2807cef334fc7bcd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 11100
+    FrenzyExit: 10500
+    RestlessEnterVolume: 58410200
+    RestlessExitVolume: 58407000
+    FrenzyEnterVolume: 58456600
+    FrenzyExitVolume: 58447000

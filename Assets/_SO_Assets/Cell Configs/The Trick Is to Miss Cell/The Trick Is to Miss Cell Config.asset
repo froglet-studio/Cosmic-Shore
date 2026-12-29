@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Trick Is to Miss Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Trick Is to Miss
+  Description: She stands in front of the board and puts her arms out. And he goes all the way back over there, and he has got twelve knives, and he throws them at her. Only he does not. He throws them at the bits where she is not. There goes one by her ear. There is one under her arm. And when he has thrown all of them she steps out, and the shape of her is still there, all done in knives. Then they strap her on to a big round wheel, and somebody spins it, and he does it again. She has to go round upside down and smile. And I said, he must be ever so good. And my mum said, she is the good one. He only has to throw. She has to not move. They are married, and they had a row in the van on the way here. You could tell, because there was one a little bit closer than the rest.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 07dcf77d4e65f8cdd85de1fcb5807953, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 24bd1c3915c2c6c52acd24ca94a13bdc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6d9c1fde336ca6bc608fc0670b77b272, type: 3}
+  Sky: {fileID: 2100000, guid: 73b06aa3f7e5f8ec2fcc5d62bcefa97f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 629b054bda82ff6ac11448f7b8fe7eb9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 34bdcca084bcdf8e44144f946784043c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8000
+    FrenzyExit: 7400
+    RestlessEnterVolume: 53354200
+    RestlessExitVolume: 53351000
+    FrenzyEnterVolume: 53400600
+    FrenzyExitVolume: 53391000

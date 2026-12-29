@@ -54,10 +54,12 @@ def spindle_chains(spec):
     its parent spindle, with a Braid child (a renderer, so never a chain) and its prisms (renderers too). The hub is
     the spindle with the most child spindles that themselves have a child; three such chains or the body lunges.
     A chain runs down each such child by its FIRST child, which build.py writes as the Braid: so a limb is
-    [the spindle, its Braid] unless the spindle's first child is another spindle (`first_child_chain`)."""
+    [the spindle, its Braid] unless the spindle's first child is another spindle (`first_child_chain`).
+    A limb marked `shell` (the kit's hoops and back lines) is the body's own wall: it is never whipped."""
     kids = {}
     for s in spec["spindles"]:
-        kids.setdefault(s.get("parent"), []).append(s)
+        if not s.get("shell"):
+            kids.setdefault(s.get("parent"), []).append(s)
     best, hub = 0, None
     for s in spec["spindles"]:
         k = len(kids.get(s["name"], []))      # every child spindle has a child (its Braid): each is a chain

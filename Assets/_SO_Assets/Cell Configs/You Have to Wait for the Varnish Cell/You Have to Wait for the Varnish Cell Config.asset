@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have to Wait for the Varnish Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have to Wait for the Varnish
+  Description: There are two hundred and eighty of them out today. Every roof has got a line, and the ones that are finished are orange and the ones that are not are white, and if the wind gets up they all hum. Nobody will tell you what is in the varnish. They will tell you that it is not what the people next door say it is. In the square they are doing a big one, for the festival, and there are two men inside it with a lamp.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d1ef34e8b6e9db28e21d0301d214ff22, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7fdfb18353f55bb89614992b4aa0edef, type: 3}
+  Sky: {fileID: 2100000, guid: 195b42d1112ecd37cf22d56a221f0299, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1144a44e5f1bf73ff57438e4dc487990, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1be72478bf79f7d8f7b7ea01e8eb6030, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11600
+    RestlessExit: 11400
+    FrenzyEnter: 21100
+    FrenzyExit: 20500
+    RestlessEnterVolume: 68914200
+    RestlessExitVolume: 68911000
+    FrenzyEnterVolume: 68961600
+    FrenzyExitVolume: 68952000

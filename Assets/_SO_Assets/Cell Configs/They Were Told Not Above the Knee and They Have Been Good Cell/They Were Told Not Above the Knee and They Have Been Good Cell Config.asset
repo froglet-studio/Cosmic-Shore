@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were Told Not Above the Knee and They Have Been Good Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were Told Not Above the Knee and They Have Been Good
+  Description: It was a hot day and they were small. And there was some water, it was only a bit, it was brown. And their mother said that they could go in up to their knees. And she said, not above. And she sat down on the bank. And they rolled up. And they went in, all five, and they squealed. And they stood there. And they were growing at the time, and they thought about it. And they grew upwards, so as not to get it above the knee. And it rained, and it came up. And they grew a bit more. And they are two hundred feet high. And it is still at their knees, and it is a thing that they are proud of. And the bank has gone, and their mother is a hill now, with sheep on. And every evening the wind comes down off the hill, and it says, that is long enough. And they all say, five more minutes. And there is a duck who can go right in between them and does, she has a round. She does one a day. She has never been to the top. Fly in at the knees, in and out, and then go up, and up, and tell her.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3c74e917fee5a4d884f7cbccd42fe895, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0c1e043c2172cb7b8d97a8cd8734cdb2, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cf3430e48715ff578d1840ffbdcc2958, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6ffc03f813b9636a9ba1fd9ec459eb08, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 6900
+    FrenzyExit: 6300
+    RestlessEnterVolume: 41136200
+    RestlessExitVolume: 41133000
+    FrenzyEnterVolume: 41182600
+    FrenzyExitVolume: 41173000

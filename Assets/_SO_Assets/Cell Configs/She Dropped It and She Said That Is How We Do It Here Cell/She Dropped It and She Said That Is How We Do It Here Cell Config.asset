@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Dropped It and She Said That Is How We Do It Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Dropped It and She Said That Is How We Do It Here
+  Description: There were two sisters and they had a hotel, and it was over the road from the station. And one of them did the talking, and the other one did the cooking. And it was the first day of the hunting, and everybody was hungry, and they had all still got their boots on. And she was behind. And she had put the apples in the pan with the butter and the sugar, and she had forgotten to put the pastry under. And there was a smell. And she looked at it, and it had gone brown, and it had gone too brown. And there were thirty people. And she did not say anything. And she got the pastry, and she put it on the top, like a hat, and she put it back in. And then she had to get it out. And she put a plate on it, and she shut her eyes, and she turned the whole thing over. And there was a noise. And she took off the pan. And it was all the apples, and they were standing up in a ring, and they were shiny, and it was like a church window. And her sister took it in. And she said, it is a speciality. And they had three more. And a man came from a very smart place in Paris and he pretended to be the gardener. And she sacked him for being no good, but he had got it by then.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: c723a4910bbf38c01f15a9c44bafbf92, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c3363909531050a6e8ac49f0485b3df2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: aecf3f54935e94b640bdb2c97f5202a1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 48479200
+    RestlessExitVolume: 48476000
+    FrenzyEnterVolume: 48526600
+    FrenzyExitVolume: 48517000

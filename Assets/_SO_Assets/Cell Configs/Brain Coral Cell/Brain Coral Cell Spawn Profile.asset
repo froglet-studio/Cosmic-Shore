@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Brain Coral Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 97b07d20467ba2ae83a726c57807159b, type: 2}
+  - {fileID: 11400000, guid: c71005870f10a2bea4b181a3dba12cd6, type: 2}
+  - {fileID: 11400000, guid: 8e8b46110fdf7f9766e2fad69093194f, type: 2}
+  - {fileID: 11400000, guid: fb9cb5462df122c0fbb6f71ccd0ecdc9, type: 2}
+  - {fileID: 11400000, guid: ed368dd67951569c6bd2c0972bad6d20, type: 2}
+  - {fileID: 11400000, guid: 0de13583745d16dcf39b995097d3d93a, type: 2}
+  - {fileID: 11400000, guid: f614de3bb12846a11094b81234ab9cf4, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: c7ff7791587d4467ba9fbe88358b2119, type: 2}
+  - {fileID: 11400000, guid: 503de8d514bf4001a067b76f07c246c5, type: 2}
+  - {fileID: 11400000, guid: 72cff7c2060cedd5e30681376f48ec9e, type: 2}
+  - {fileID: 11400000, guid: 834a27fa5fc35d7ca56cb7fbb3e3c63a, type: 2}
+  - {fileID: 11400000, guid: 9fb1926fde68fc5515017796b97b0620, type: 2}
+  - {fileID: 11400000, guid: 78ce842bb8554d748af1e96abf430137, type: 2}

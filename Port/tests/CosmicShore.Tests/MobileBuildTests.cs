@@ -128,6 +128,21 @@ public class GlslEsTranslationTests : IDisposable
         }
     }
 
+    /// <summary>
+    /// AMD's GL reports free video memory only; SystemInfo.graphicsMemorySize must be the card's size, as Unity's is,
+    /// or the game's first-run settings score the card a tier lower than Unity does on the same PC.
+    /// </summary>
+    [Theory]
+    [InlineData(7300, 8192)]
+    [InlineData(8192, 8192)]
+    [InlineData(3900, 4096)]
+    [InlineData(5800, 6144)]
+    [InlineData(15600, 16384)]
+    [InlineData(23000, 24576)]
+    [InlineData(60000, 60000)]
+    public void Free_video_memory_rounds_up_to_the_card_size(int freeMb, int cardMb) =>
+        Assert.Equal(cardMb, GlCaps.CardSizeMb(freeMb));
+
     [Fact]
     public void Desktop_sources_pass_through_untouched()
     {

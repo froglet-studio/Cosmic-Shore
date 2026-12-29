@@ -107,6 +107,15 @@ namespace CosmicShore.UI
                 if (options[i].Button) options[i].Button.onClick.RemoveListener(_handlers[i]);
         }
 
+        /// <summary>The button for <paramref name="difficulty"/>, or null. For a scripted press through the same
+        /// onClick a pointer reaches (the arcade fidelity run).</summary>
+        public Button ButtonFor(AIDifficulty difficulty)
+        {
+            for (int i = 0; i < options.Length; i++)
+                if (options[i].Difficulty == difficulty) return options[i].Button;
+            return null;
+        }
+
         /// <summary>Light the button for <paramref name="difficulty"/> (an unknown value lights the
         /// default). Draws only; raises nothing.</summary>
         public void SetSelected(AIDifficulty difficulty)

@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-19-crystalmanager-asks-an-optional-icrystal-36efaf",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-19T20:21:00+00:00",
+  "area": "Ecology: CrystalManager (FlowField)",
+  "summary": "CrystalManager asks an optional ICrystalAnchorPlacement on its own GameObject before the random anchor shell. Only SkimRaceController implements it (rings on the skim line); every other scene places crystals as before.",
+  "branch": "claude/squirrel-games-192f41",
+  "commit": "25a78b6a3"
+}

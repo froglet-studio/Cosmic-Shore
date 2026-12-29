@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said He Was a Cow and Could Somebody Make Him Into Stew Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said He Was a Cow and Could Somebody Make Him Into Stew
+  Description: There was a prince, and he was not well. And he thought that he was a cow. And he went about on his hands and knees, and he mooed. And he said, somebody has got to make me into stew. And he would not eat anything, and he had got very thin. And they had all the doctors, and he mooed at them. And there was one doctor who was the best that there has ever been, and he was busy, he was running the country and he was writing a book as well. And he said, tell him that the butcher is coming. And the prince was very pleased. And the doctor came in, and he had an apron on, and he had a big knife. And he said, where is this cow. And the prince went moo, so that he would know. And he said, lay it down, and tie its feet. And they did. And the prince lay there on the floor and he waited. And the doctor put his hand on his ribs, like you do. And he pressed. And he stood up, and he put the knife away. And he said, oh no. This one is much too thin. I can not do anything with this. You will have to fatten it up. And the prince looked at him. And they untied his feet and they brought him some bread and some soup. And he ate it, so that he would be a better cow. And there was a bit of medicine in it. And he had some more. And after a month he was sitting up. And one morning they came in with a bucket. And he said, whatever is that for.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 889a02cde610022a2d4e5fabf5b4850c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 489aed20ab2fd950c02c07150060b66f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c04d0429993ac08e9d709b85269ada97, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 24500200
+    RestlessExitVolume: 24497000
+    FrenzyEnterVolume: 24546600
+    FrenzyExitVolume: 24537000

@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- The positive control for audit.py --self-test: a page on the Froglet style guide. It must raise nothing. -->
+<html>
+<head>
+<style>
+:root { --fs-ground: #00041F; --fs-surface: #222645; --fs-line: #434C89; --fs-text: #E6E9FF; --fs-cta: #99FF80; }
+body { font-family: 'Aldrich', sans-serif; background: var(--fs-ground); color: var(--fs-text); margin: 0; }
+h1 { font-size: 48px; margin: 0 0 16px; }
+p { font-size: 18px; margin: 0 0 24px; }
+.frame { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; padding: 64px 32px; }
+.panel { background: var(--fs-surface); border: 1px solid var(--fs-line); padding: 24px;
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px); }
+.button { font-family: 'Chakra Petch', sans-serif; font-size: 18px; text-transform: uppercase; background: var(--fs-cta);
+  color: var(--fs-ground); padding: 12px 24px; transition: background-color 120ms; }
+.button:hover { background: var(--fs-text); }
+@media (prefers-reduced-motion: reduce) { .button { transition: none; } }
+</style>
+</head>
+<body>
+<main class="frame">
+  <div>
+    <h1>Cosmic Shore</h1>
+    <p>Fly a vessel through a cell of the HyperSea and leave a trail of prisms behind you. Up to nine pilots, three to a team.</p>
+    <a class="button" href="/play">Play in your browser</a>
+  </div>
+  <div class="panel">
+    <img src="/assets/images/skim-race.jpg" alt="Three vessels skimming a trail in a Jade cell">
+    <p>Skim Race, intensity 2. The Squirrel in front is boosting on the Manta's trail.</p>
+  </div>
+</main>
+</body>
+</html>

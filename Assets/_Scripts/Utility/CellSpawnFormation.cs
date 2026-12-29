@@ -48,17 +48,19 @@ namespace CosmicShore.Utility
 
         /// <summary>
         /// Spawn poses for <paramref name="count"/> players on a sphere of <paramref name="radius"/>
-        /// around <paramref name="center"/>, each rotated to face the centre.
+        /// around <paramref name="center"/>, each rotated to face the centre. <paramref name="turnDegrees"/> turns the
+        /// whole arrangement about the vertical.
         /// </summary>
         public static Pose[] Build(int count, Vector3 center, float radius,
-            Formation formation = Formation.Symmetric)
+            Formation formation = Formation.Symmetric, float turnDegrees = 0f)
         {
             count = Mathf.Max(1, count);
             var poses = new Pose[count];
+            var turn = Quaternion.AngleAxis(turnDegrees, Vector3.up);
 
             for (int i = 0; i < count; i++)
             {
-                Vector3 dir = Direction(i, count, formation);
+                Vector3 dir = turn * Direction(i, count, formation);
                 Vector3 position = center + dir * Mathf.Max(0f, radius);
                 poses[i] = new Pose(position, FacingCenter(dir));
             }

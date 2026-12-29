@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-19-finish-py-now-makes-the-lanczos-resample-8f9df9",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-19T15:11:25+00:00",
+  "area": "the pilot-art kit's finish (Tools/Build/pilot_art/finish.py)",
+  "summary": "finish.py now makes the Lanczos resample's two passes itself, width first then height, on premultiplied colour (_resample). No portrait and no source changed: all 18 re-finish to the shipped PNG value for value on Pillow 11.3, 12.0, 12.3 and 13.0. finish.py --self-test gained check 7 (the bytes of a tall test card), author.py --check a note when most portraits drift at once, LESSONS.md lessons 91 and 92.",
+  "why": "author.py --check called 16 of 18 portraits drift on a clean bleeding-edge wherever Pillow is 13.0.0: that release resamples the height first when it shrinks by more than twice what the width does, each pass rounds to 8 bits, and the kit's one Image.resize call left the order to the library. Neither side was wrong: the PNGs are exactly the finish of their sources under the order every earlier Pillow used, so there was no art decision to bring you.",
+  "branch": "claude/intelligent-gates-9ysn6z",
+  "commit": "541d23d7a",
+  "paths": [
+    ".claude/skills/pilot-art/references/LESSONS.md",
+    "Docs/Pilots/PORTRAITS.md",
+    "Tools/Build/pilot_art/author.py",
+    "Tools/Build/pilot_art/finish.py"
+  ]
+}

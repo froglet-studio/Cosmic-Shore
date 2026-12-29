@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Called Him Three Times and He Was Doing a Hat Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Called Him Three Times and He Was Doing a Hat
+  Description: He had found out how you do far away. And it was all lines, and they all go to a dot. And he could not leave it alone. And he did everything with it. He did a hat, and it was a big round hat like a ring, and everybody had them, and he did it in little flat bits, and there were seventy two, and you could see round the back of it. And he did a cup. And he did a battle, and there were horses, and they were pink ones and blue ones, and there were spears all over the floor, and the spears were all lying down pointing at the dot. And even the man who had fallen off had fallen off pointing at the dot. And it got late. And there was a candle. And his wife said, are you coming to bed. And he did not say anything. And she said it again. And he said, oh, what a lovely thing it is, this perspective. And she did not say anything for a bit. And his friend said that he would be better off if he did it a bit less. And he liked birds as well, and that is what they called him, and he could not afford one, and so he did them on the walls.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: bdd513a98ecc47149cf10e824a301787, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7a073fd30e854a9e61901fc0a87a3f43, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a20c3cc45438476ecbba7229c2e53b5a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3bef6b046bd888e24084f89ade200105, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 42299200
+    RestlessExitVolume: 42296000
+    FrenzyEnterVolume: 42345600
+    FrenzyExitVolume: 42336000

@@ -54,5 +54,5 @@ the engine renamed twice, retired tools brought back. **Every session:**
 Who is who, the measured map and the full rules: [`Docs/TEAM.md`](Docs/TEAM.md) (identities in `Docs/TEAM.json`).
 The per-prompt team hooks (`team_context.py`, `team_activity.py`, `team_tasks_nudge.py`, deleted 2026-10-25) were switched off on
 2026-10-23 (Shombith: too noisy, and they slowed every chat). Ask for what the others pushed when you need it:
-`python3 .claude/hooks/team_activity.py --peek 12`. The Swim Lanes page (https://claude.ai/artifact/PXfvsmRch9BL87oBdBHKcf)
-is the board people read; `/swimlanes` section 6 syncs it.
+`python3 .claude/hooks/team_activity.py --peek 12`. Changes > Swim lanes in the Froglet Hub
+is the board people read; `/swimlanes` section 6 says how it stays current.

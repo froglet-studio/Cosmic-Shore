@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: A Mammoth Breathed That Last Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 4e548d5d6797214dd4870f18ce761090, type: 2}
+  - {fileID: 11400000, guid: 9e1c174bac2bca4d35fbb45e15d43bdf, type: 2}
+  - {fileID: 11400000, guid: 48f286db21242acbe811eab01fb5c9e2, type: 2}
+  - {fileID: 11400000, guid: 6032c2b497cc76df07d37eb2988af3e2, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: d3ba9dc469539df5c6e730a0689c16a3, type: 2}
+  - {fileID: 11400000, guid: a1635c17b61633c25c821ab50d08baa3, type: 2}
+  - {fileID: 11400000, guid: b2264af617258966cb9f8e3fc7bdbce6, type: 2}
+  - {fileID: 11400000, guid: ac5bbd345425e415874bbfd9485c1c70, type: 2}

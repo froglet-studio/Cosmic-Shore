@@ -129,6 +129,38 @@ public class EngineUiEventTests : IDisposable
         Assert.Same(a.gameObject, results[0].gameObject);
     }
 
+    /// <summary>
+    /// Unity compares hit depth across every raycaster under one root canvas (the depth is the graphic's
+    /// place in the ROOT canvas's draw order). A modal in a later nested canvas therefore covers a button
+    /// in an earlier one - the Toy Box's top row of cards sits over the Home screen's fly button.
+    /// </summary>
+    [Fact]
+    public void RaycastAll_LaterNestedCanvasCoversAnEarlierOne()
+    {
+        RectTransform Nested(string name)
+        {
+            var holder = MakeHolder(name);
+            holder.gameObject.AddComponent<Canvas>();
+            holder.gameObject.AddComponent<GraphicRaycaster>();
+            return holder;
+        }
+
+        var screens = Nested("Screens");
+        var homeButton = MakeImage("HomeButton", 100f, 100f, 400f, 300f, screens);
+        var modals = Nested("Modals");
+        var backdrop = MakeImage("Backdrop", 0f, 0f, 1280f, 720f, modals);
+        var card = MakeImage("Card", 150f, 150f, 100f, 100f, modals);
+
+        var results = new List<RaycastResult>();
+        var probe = new PointerEventData(eventSystem) { position = new Vector2(200f, 200f) };
+        eventSystem.RaycastAll(probe, results);
+
+        Assert.Equal(3, results.Count);
+        Assert.Same(card.gameObject, results[0].gameObject);
+        Assert.Same(backdrop.gameObject, results[1].gameObject);
+        Assert.Same(homeButton.gameObject, results[2].gameObject);
+    }
+
     [Fact]
     public void Raycast_RespectsTargetFlag_ActiveState_AndBounds()
     {

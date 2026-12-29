@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-20-new-gate-network-prefab-hashes-self-test-67ad91",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-20T01:38:43+00:00",
+  "area": "the ship gates (ship_gates.py)",
+  "summary": "New gate network_prefab_hashes (+ self-test): runs the existing check_network_prefab_hashes.py, ~0.5 s, so a copied prefab or scene with a stale GlobalObjectIdHash fails the gates instead of breaking an editor host with a built guest (B52).",
+  "why": "B52: 154 of 183 in-scene NetworkObject hashes were stale on 27 Nov; the check ran only inside the generators",
+  "branch": "claude/awesome-edison-92t0hw",
+  "commit": "81810de31",
+  "paths": [
+    "Tools/Build/ship_gates.py"
+  ]
+}

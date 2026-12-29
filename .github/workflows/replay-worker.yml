@@ -1,0 +1,63 @@
+# The replay upload Worker (Tools/ReplayUploads/README.md): tests it, then deploys it to Cloudflare on every push to
+# bleeding-edge that touches it, and by hand (Actions > Replay worker > Run workflow). It sets itself up: it makes the
+# private R2 buckets if they are missing and pushes the REPLAY_KEYS secret. Until the CLOUDFLARE_REPLAYS_TOKEN secret
+# exists in the `replays` environment it tests and skips the deploy (and passes).
+name: Replay worker
+
+on:
+  push:
+    branches: [bleeding-edge]
+    paths:
+      - "Tools/ReplayUploads/worker/**"
+      - ".github/workflows/replay-worker.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: replay-worker
+  cancel-in-progress: false
+
+jobs:
+  worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: replays
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          lfs: false
+      - name: Worker tests (keys, roles, dedupe, multipart, no delete)
+        working-directory: Tools/ReplayUploads/worker
+        run: node --test test/*.test.js
+      - name: Deploy (skipped until the Cloudflare token exists)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_REPLAYS_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          REPLAY_KEYS: ${{ secrets.REPLAY_KEYS }}
+        working-directory: Tools/ReplayUploads/worker
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "No CLOUDFLARE_REPLAYS_TOKEN yet: tested, not deployed."; exit 0; fi
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || { echo "::error::CLOUDFLARE_ACCOUNT_ID is missing from the replays environment"; exit 1; }
+          W="npx --yes wrangler@4"
+          # The private buckets: made on the first run, never touched after (no public access is ever turned on).
+          CF="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID"; AUTH="Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+          for b in cosmic-shore-replays cosmic-shore-replays-dev; do
+            if curl -sf -H "$AUTH" "$CF/r2/buckets/$b" > /dev/null; then echo "bucket $b exists"
+            else curl -sf -X POST -H "$AUTH" -H "Content-Type: application/json" -d "{\"name\":\"$b\"}" "$CF/r2/buckets" > /dev/null \
+              && echo "bucket $b created" || { echo "::error::could not find or create the R2 bucket $b"; exit 1; }; fi
+          done
+          $W deploy | tee deploy.log
+          if [ -n "$REPLAY_KEYS" ]; then
+            echo "$REPLAY_KEYS" | jq -e 'type == "object"' > /dev/null || { echo "::error::REPLAY_KEYS is not a JSON object (README section 5)"; exit 1; }
+            jq -n --arg k "$REPLAY_KEYS" '{REPLAY_KEYS: $k}' > secrets.json
+            $W secret bulk secrets.json
+            rm -f secrets.json
+          else
+            echo "::warning::REPLAY_KEYS is not set: the Worker answers every call with 401 until it is"
+          fi
+          url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -1)
+          { echo "Deployed to $url"; echo; echo "Health: $(curl -s "$url/v1/health")"; } >> "$GITHUB_STEP_SUMMARY"

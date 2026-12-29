@@ -40,6 +40,8 @@ namespace CosmicShore.Tests
         public string BaseUrl { get; }
         public readonly ConcurrentQueue<string> Calls = new();
         public readonly ConcurrentDictionary<string, int> Heartbeats = new();
+        /// <summary>The lobbies heartbeat, in the order the heartbeats came.</summary>
+        public readonly ConcurrentQueue<string> HeartbeatOrder = new();
         public int HeartbeatsRefused;
 
         public UgsLobbyStandIn()
@@ -135,6 +137,7 @@ namespace CosmicShore.Tests
                     case ("POST", "heartbeat"):
                         if (lobby.HostId != who) { Interlocked.Increment(ref HeartbeatsRefused); return Error(403, "Forbidden", "only the host heartbeats"); }
                         Heartbeats.AddOrUpdate(lobby.Id, 1, (_, n) => n + 1);
+                        HeartbeatOrder.Enqueue(lobby.Id);
                         return (204, null);
                     case ("DELETE", null):
                         if (lobby.HostId != who) return Error(403, "Forbidden", "only the host deletes");

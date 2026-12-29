@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Has Liked to Say Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Has Liked to Say
+  Description: The core is the sun. It came out at half past two. It has got right down under the edge, to have a look at them, and they have all seen it. It began to come down at a quarter past, like stair rods, and there was a gentleman with a very large umbrella, and he said, well, come in, come in. So there are eleven of them. They did not know one another. There was a bit of shuffling. And somebody had a flask, and somebody had half a seed cake, and it turned out that two of them had been at the same school, only not at the same time. The lady with the parrot has told them something that she has never told anybody. They have sung a bit. And then it went very quiet, on the top, and nobody was talking, and they all heard it stop. You could see them hear it. And the gentleman looked up, and he put his hand out, to feel. He had it out for quite a long time. It was as dry as a bone, and there was a blackbird going. And he drew it back in, and he turned his collar up, and he gave a sort of a shiver, and he said, it is getting worse, if anything. And they all said, oh, dear. And they moved in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5407cc506c6041474f24716fe98463d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5355217555ec3dbc83af8166e45504ca, type: 3}
+  Sky: {fileID: 2100000, guid: 9e480a544232303944ba6d6f6977a968, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 797b9cef8a94e5267858af91f4ec3320, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b419840ead8dd907123e072e6a496f59, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11500
+    RestlessExit: 11300
+    FrenzyEnter: 24600
+    FrenzyExit: 24000
+    RestlessEnterVolume: 165255200
+    RestlessExitVolume: 165252000
+    FrenzyEnterVolume: 165309600
+    FrenzyExitVolume: 165300000

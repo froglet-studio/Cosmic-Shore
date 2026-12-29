@@ -1,13 +1,10 @@
-"""Glass Starling: a small, nimble murmuration flocker of the HyperSea; one of thousands that turn as one.
+"""The Starling: a small spangled dart: three-cornered wings, a needle of a bill, a stub of a tail, and points of light all over it.
 
-THE REAL ANIMAL (Sturnus vulgaris): 1. a child draws a small dot of a body, two sharp swept-back wings (a crescent)
-and a notched tail. 2. It moves by DARTING: quick flicks of the wings and sudden turns, always with the flock.
-3. No vessel is a starling (the Sparrow hull is a hard delta; this is feathered and open, with gaps).
-4. With no up, the one pair of crescent wings becomes THREE swept feathered crescents round a tiny glass body, a
-pinwheel of blades seen from ahead; the notched tail becomes a three-pronged fork behind. The signature shapes, the
-swept pointed wing and the forked tail, both survive repetition, so from the side it still reads as a darting bird.
-THE HYPERSEA'S: body plan "swept feathered crescents and a fork": each wing is a `rachis` (a feather shaft with barbs),
-no membrane, sharply swept back to a point; three tail prongs splay outward; a short axial sting sits in the fork.
+THE REAL ANIMAL (Sturnus vulgaris): a compact body, wings that make a plain triangle each, a long sharp straight bill, a very short square tail, and pale spangles on dark feathers.
+THE HYPERSEA'S: N = 2, seen from above. Every spangle is a small closed diamond. (Until 2026-12-24 it was three bare feather shafts.)
+
+PRISMS: 1 on the axis, 4 on each side + 1 sting = 10, the count and sizes it always had.
+MOTION: quick flicks and sudden turns, always with the flock.
 """
 import math
 import os
@@ -16,120 +13,70 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _kit as K  # noqa: E402
 
-N = 3
-D = math.radians                                    # K.polar takes radians; the offsets below are in degrees
-# The wing is flung wide and its crescent curls round the axis as it sweeps back, so the three blades read as a
-# pinwheel from ahead (silhouette, 2026-12-06: the short straight-swept blade sat 0.37 from the Hopper).
-TIP_R, TIP_Z, CURL = 44.0, -18.0, 30.0
+N, LONG = 2, 24.0
+BEAT = {"dir": [1, 0, 0], "amp": 5.5, "waves": 0.35, "pow": 1.4}
+
+def loop(r, z, rr, rz, n=10):
+    """A closed ring of (r, z) round a centre, starting at the side nearest the axis."""
+    return [(r - rr * math.cos(2 * math.pi * i / n), z + rz * math.sin(2 * math.pi * i / n)) for i in range(n + 1)]
 
 
-def tip(a, dr=0.0, turn=0.0, z=TIP_Z):
-    """A point at the wingtip (or beyond it, dr out and turn degrees further round the curl)."""
-    return K.polar(TIP_R + dr, a + D(CURL + turn), z)
-
-
-core = K.grown("Core", None, [[0, 0, -1.6], [0, 0, -7.0], [0, 0, -13.0]], girth=(1.0, 0.35), design="core")
-tail = K.grown("Tail", "Core", [[0, 0, -13.0], [0, 0, -19.0], [0, 0, -25.0]], girth=(0.25, 0.08), design="whip",
-               sway={"dir": [0, 1, 0], "amp": 1.5, "waves": 1.0})
-limbs, prisms = [], []
+core = K.grown("Core", None, [[0, 0, -1.6], [0, 0, -8.0], [0, 0, -14.0], [0, 0, -LONG]], girth=(1.5, 0.7), design="core", step=2.2)
+tail = K.grown("Tail", "Core", [[0, 0, -LONG], [0, 0, -LONG - 5.0], [0, 0, -LONG - 9.0]], girth=(0.35, 0.12), design="spar", step=2.2)
+limbs, membranes, prisms = [], [], []
 for k, a in enumerate(K.angles(N)):
     P = lambda r, z, a=a: K.polar(r, a, z)
-    flick = {"dir": [0, 1, 0], "amp": 4.0, "waves": 0.6, "pow": 1.4}
-    wing = K.grown(f"Vane{k}", "Core", [P(1.0, -2.6), K.polar(12.7, a + D(CURL * 0.2), -2.2), K.polar(25.4, a + D(CURL * 0.5), -5.2),
-                                             K.polar(37.2, a + D(CURL * 0.8), -11.0), tip(a)],
-                   girth=(0.6, 0.1), design="rachis", sway=flick,
-                   barbs={"count": 14, "length": [4.5, 1.0], "angle": 62.0, "sides": 2, "dir": [0, 0, -1], "flutter": 0.6})
-    prong = K.grown(f"Prong{k}", "Core", [P(0.6, -11.5), P(2.6, -16.0), P(5.4, -20.5), P(8.6, -24.0)],
-                    girth=(0.4, 0.1), design="vein", sway=dict(flick, amp=1.8, phase=0.8))
-    limbs += [wing, prong]
-    for tag, limb, t in (("a", wing, 0.62), ("b", wing, 0.9), ("c", prong, 0.8)):
-        at, axis = K.along(limb, t)
-        prisms.append({"name": f"Plate{k}{tag}", "spindle": limb["name"], "kind": "health", "at": at,
-                       "size": [0.5, 1.4, 2.6], "axis": axis})
-prisms.append({"name": "Sting", "spindle": "Tail", "kind": "danger", "role": "stinger", "at": [0, 0, -28.0],
-               "size": [0.5, 0.5, 5.0], "axis": [0, 0, 1]})
-
-# ---- THE FOUR ELEMENT FORMS (elements.py, /fauna-maker step 6.5): the Starling's own anatomy for each element ----
-vanes = [(k, a, K.find(limbs, f"Vane{k}"), K.find(limbs, f"Prong{k}")) for k, a in enumerate(K.angles(N))]
-
-
-def flicker():
-    """TIME, the flicker: joy. A long streamer is flung out from every wingtip and snaps behind the turn."""
-    add = []
-    for k, a, vane, _prong in vanes:
-        add.append(K.grown(f"Stream{k}", vane["name"], [tip(a), tip(a, 2.0, 6.0, -23.0), tip(a, 3.0, 12.0, -28.0), tip(a, 3.5, 17.0, -33.0)],
-                           girth=(0.18, 0.03), design="whip", sway={"dir": [0, 1, 0], "amp": 4.5, "waves": 2.2, "pow": 1.3, "phase": 1.2}))
-    return {"feeling": "the flicker: joy. Streamers snap off every wingtip as it turns.", "add": add}
-
-
-def spark():
-    """CHARGE, the spark: beautiful and dangerous. Each wingtip runs on into a long hooked spur curling forward, the
-    spur thorned outward, and the prongs bristle back."""
-    add, change = [], {}
-    for k, a, vane, prong in vanes:
-        out = [round(v, 6) for v in K.polar(1.0, a + D(CURL), 0.0)]
-        add.append(K.grown(f"Spur{k}", vane["name"], [tip(a), tip(a, 1.5, -6.0, -14.5), tip(a, 1.0, -11.0, -10.0), tip(a, -1.0, -14.0, -5.5)],
-                           girth=(0.45, 0.06), design="spar",
-                           barbs={"count": 6, "length": [2.0, 0.6], "angle": 65.0, "sides": 1, "dir": out, "flutter": 0.9}))
-        change[prong["name"]] = {"barbs": {"count": 8, "length": [1.6, 0.5], "angle": 70.0, "sides": 2, "dir": [0, 0, -1], "flutter": 0.9}}
-    return {"feeling": "the spark: lovely and sharp. Every wingtip hooks forward into a thorned spur.",
-            "add": add, "change": change}
-
-
-def keel():
-    """MASS, the keel: calm and old. Each wing is braced to its tail prong by a strut, and a short broad fan spreads
-    between the prongs behind the body."""
-    add, webs = [], []
-    for k, a, vane, prong in vanes:
-        p, q = K.along(vane, 0.72)[0], K.along(prong, 0.95)[0]
-        mid = [(p[c] + q[c]) / 2 for c in range(3)]
-        strut = K.grown(f"Strut{k}", vane["name"], [p, mid, q], girth=(0.4, 0.3), design="rib", step=2.0)
-        strut["to_limb"] = prong["name"]
-        add.append(strut)
-    for k, a in enumerate(K.angles(N, phase=150.0)):
-        P = lambda r, z, a=a: K.polar(r, a, z)
-        for side, d in (("L", -20.0), ("R", 20.0)):
-            add.append(K.grown(f"Fan{k}{side}", "Core", [P(0.8, -9.0), K.polar(5.0, a + D(d * 0.4), -13.5), K.polar(10.0, a + D(d), -18.0)],
-                               girth=(0.5, 0.2), design="spar", step=2.0))
-        webs.append({"name": f"FanWeb{k}", "a": f"Fan{k}L", "b": f"Fan{k}R", "across": 4})
-    return {"feeling": "the keel: calm and old. Braced wings, a broad fan, unhurried.",
-            "add": add, "membranes": webs}
-
-
-def drift():
-    """SPACE, the drift: lonely. Two short thin threads hang from the outer part of each wing and drift behind it,
-    with a gap between them (longer or more threads read as the Clawfish or the Shark)."""
-    add = []
-    for k, a, vane, _prong in vanes:
-        for i, (t, reach) in enumerate(((0.65, 4.0), (1.0, 6.0))):
-            at = K.along(vane, t)[0]
-            r, z = K.rz(at)
-            ang = math.atan2(at[1], at[0])          # the wing curls, so each thread hangs at its own point's angle
-            add.append(K.grown(f"Thread{k}{i}", vane["name"], [at, K.polar(r + reach * 0.35, ang, z - 3.0), K.polar(r + reach * 0.7, ang, z - 6.0), K.polar(r + reach, ang, z - 9.0)],
-                               girth=(0.1, 0.02), design="vein",
-                               sway={"dir": [0, 1, 0], "amp": 3.5, "waves": 1.3, "pow": 1.2, "phase": 0.9 + 0.6 * i}))
-    return {"feeling": "the drift: lonely. Threads hang off its wings and drift apart.", "add": add}
+    U = lambda r, z, h=0.12, a=a: K.lifted(r, a, z, h * r)
+    face = K.grown(f"Face{k}", None, [P(0.3, -1.8), P(0.02, 8.0), P(0.5, 4.8), P(0.9, 3.2), P(2.3, 1.6), P(2.9, -0.8), P(2.6, -3.8)], girth=(0.8, 0.8), design="rib", section=2, step=1.4)
+    lamp = K.grown(f"Lamp{k}", f"Face{k}", [K.along(face, 0.02)[0]] + [P(*q) for q in loop(1.8, 0.2, 0.7, 0.7, 8)], girth=(0.8, 0.8), design="rib", section=2, step=0.7)
+    side = K.grown(f"Side{k}", "Core", [P(0.6, -3.0), P(4.4, -5.0), P(5.8, -10.4), P(4.8, -18.0), P(2.4, -LONG)], girth=(1.0, 0.6), design="rib", section=2, step=2.0)
+    lead = K.grown(f"Pinion{k}", "Core", [P(0.6, -4.6), U(7.0, -2.4), U(12.0, -1.6), U(18.0, -5.2), U(25.0, -11.6), U(33.0, -20.6)], girth=(1.4, 0.3), design="rib", section=2, step=2.2, sway=BEAT)
+    rear = K.grown(f"Strake{k}", "Core", [P(0.6, -17.0), U(8.0, -17.4), U(16.0, -18.0), U(25.0, -19.4), U(33.0, -20.6)], girth=(0.8, 0.3), design="rib", section=2, step=2.4, sway=BEAT)
+    limbs += [face, lamp, side, lead, rear]
+    membranes.append(K.web(lead, rear, 4))
+    threads = [(f"Spangle{k}", "Core", P(0.6, -5.6), P, ((2.4, -7.0), (3.9, -10.4), (2.0, -13.0), (3.6, -16.2), (1.8, -19.4)))]
+    for j, (share, r) in enumerate(((0.26, 9.0), (0.44, 14.6), (0.62, 20.4))):                         # on the wing they run front to back, one row a feather
+        at = K.along(lead, share)[0]
+        z = at[2]
+        threads.append((f"Glint{k}_{j}", f"Pinion{k}", at, U, tuple((r, z - 3.4 - 4.2 * i) for i in range(3 - (j > 0)))))
+    for name, parent, first, X, spots in threads:
+        string = [first]
+        for r, z in spots:                                                                            # one thread through every spangle
+            string += [X(r, z + 1.3), X(r + 0.9, z), X(r, z - 1.3), X(r - 0.9, z), X(r, z + 1.3), X(r, z - 1.3)]
+        limbs.append(K.grown(name, parent, string, girth=(1.1, 1.0), design="rib", section=2, step=1.2, **({"sway": BEAT} if X is U else {})))
+    fan = K.grown(f"Fan{k}", "Core", [P(0.6, -LONG + 1.4), P(2.6, -LONG - 1.0), P(4.0, -LONG - 5.0), P(4.8, -LONG - 9.0), P(0.4, -LONG - 8.2)], girth=(0.8, 0.5), design="rib", section=2, step=2.0)
+    limbs.append(fan)
+    prisms += K.plates(lead, (0.42, 0.68), (0.5, 1.4, 2.6)) + K.plates(rear, (0.30, 0.62), (0.5, 1.4, 2.6))
+membranes += [K.web("Face0", "Face1", 3), K.web("Side0", "Side1", 3), K.web("Fan0", "Fan1", 3)]
+prisms += K.plates(core, (0.55,), (0.5, 1.4, 2.6))
+prisms.append(K.sting(tail, -LONG - 8.6, 5.0))
+SKIN = ["Strake{k}", "Side{k}", "Fan{k}", "Lamp{k}", "Spangle{k}", "Glint{k}_0", "Glint{k}_1", "Glint{k}_2"]
+FORMS = {
+    "Time": K.form(limbs, N, "the flicker: joy.", grow=[("stream", "Pinion{k}", 0.97, (0.4, 0.0, -1.0), 20.0)]),
+    "Charge": K.form(limbs, N, "the spark: lovely and sharp.", grow=[("blade", "Pinion{k}", 0.42, (0.4, 0.0, 1.0), 7.0)], thorns=["Pinion{k}"], bare=SKIN),
+    "Mass": K.form(limbs, N, "the winter coat: every spangle new.", grow=[("prop", "Strake{k}", 0.40, (0.1, 0.0, -1.0), 7.0)]),
+    "Space": K.form(limbs, N, "the drift: lonely, and still turning with the others.", grow=[("thread", "Strake{k}", 0.88, (0.3, 0.0, -1.0), 22.0)]),
+}
 
 
 SPEC = {
     "species": "Starling",
-    "premise": "A Glass Starling: a small feathered dart grown round its Etherion, three swept crescent vanes and a "
-               "forked tail. Alone it is a flicker; in a murmuration it is weather. It is for the joy of the flock.",
+    "premise": "A small spangled dart grown round its Etherion, with three-cornered wings and a needle of a bill. Alone it is a flicker; in a murmuration it is weather. It is for the joy of the flock.",
     "role": "herbivore",
     "symmetry": N,
     "sway_hz": 1.4,
+    "lead": 8.2,
     "steering_up": "carried",
     "mouth": "front",
     "clade": {"real": "Sturnus vulgaris (the common starling) and its murmurations",
-              "kept": ["swept pointed crescent wings", "the forked tail", "quick darting flicks"],
-              "changed": ["three wings round the axis: no up", "feathers are rachis barbs, open and see-through",
-                          "the fork hides a short sting"],
+              "kept": ["plain three-cornered wings", "a long needle bill and a stub of a tail", "pale spangles", "quick darting flicks"],
+              "changed": ["every spangle is a closed diamond of light", "two identical faces, no up"],
               "vessel": "the Sparrow hull is a solid delta; this is open feathered blades with gaps"},
     "spindles": [core] + limbs + [tail],
-    "membranes": [],
+    "membranes": membranes,
     "prisms": prisms,
     "elements": K.elements(prisms),
-    "forms": {"Time": flicker(), "Charge": spark(), "Mass": keel(), "Space": drift()},
+    "forms": FORMS,
     "possession": {"top_speed": 28.0, "mouth_reach": 32.0, "attack": "whip", "turn_rate": 7.5, "speed_ease": 3.5,
                    "feel": "Small and twitchy: it snaps into turns and away again. Fly with the flock, not alone."},
 }

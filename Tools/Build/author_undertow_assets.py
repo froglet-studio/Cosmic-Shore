@@ -186,7 +186,7 @@ g.emit_asset("Assets/_SO_Assets/Games/ArcadeGameUndertow.asset", G_ASSET["Arcade
   IsMultiplayer: 1
   DisplayName: Undertow
   Description: Scarabs only, loose in the wildlife cages, with no guns anywhere. Dash beside
-    a rival and the cavitation plate drags them through the undertow - every element they
+    a rival and the shove plate drags them through the undertow - every element they
     have stripped for four seconds. Drag the wildlife through it too and the creatures die.
     First team to the target wins.
   IconActive: {{fileID: 21300000, guid: {EXISTING['IconActive']}, type: 3}}
@@ -263,6 +263,7 @@ OLD_FIELDS = f"""  rule: {{fileID: 11400000, guid: {EXISTING['BendsScoringRule']
   aiAimBlastReach: 2400
   aiAimBlastDuration: 2.7
   aiAimHumanFocus: 3
+  aiAimSilencedFocus: 2
   aiAimMaxRange: 2400
 """
 NEW_FIELDS = f"""  settings: {{fileID: 11400000, guid: {G_ASSET['UndertowSettings']}, type: 2}}

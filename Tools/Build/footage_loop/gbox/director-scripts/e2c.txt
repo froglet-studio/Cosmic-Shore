@@ -1,0 +1,23 @@
+hud off
+shields off
+gamevol 0.5 1
+colorset photic
+sky _CellOverlayStrength 0
+waitescort attack x 60
+fov 45
+ots arkthreat ark 120 25 40
+record e020-b3-threat-e 480
+estatus
+status
+camhead vel 12
+upright class:Rhino
+fov 48
+chase class:Rhino 45 10 0
+record e020-b4-rhino-b 420
+upright off
+estatus
+fov 50
+tq all 170 30 35
+record e020-b4-all-a 480
+estatus
+status

@@ -42,6 +42,7 @@ namespace CardArt
         public double EdgeGlow = 0.9;   // box-face edge highlight strength (0 = none)
         public double EdgeWidth = 0.09; // fraction of the face's smaller extent
         public double Alpha = 1.0;      // < 1 = screen-door coverage (the game's dither, Docs/LIT.md)
+        public bool Game;               // shaded by GamePrism.Shade
     }
 
     public struct Tri
@@ -149,6 +150,14 @@ namespace CardArt
         /// <summary>A see-through fresnel shell drawn analytically (the cell membrane).</summary>
         public void Shell(V3 c, double r, V3 colour, double strength) => Shells.Add((c, r, colour, strength));
 
+        /// <summary>See-through solids as the cell's own parts draw them (the nucleus's glass, a membrane's pieces, the
+        /// shards): front faces only, painted by how squarely each faces the camera, blended back to front over the
+        /// solid world without hiding each other; alpha 1 is opaque and hides what is behind it. Nine floats a triangle, wound so cross(b - a, c - a) looks out.</summary>
+        public readonly List<(float[] tris, V3 square, V3 edge, V3 dark, double alpha)> Glass = new();
+
+        /// <summary>Prisms drawn as the game draws them (Look.Game): their shape depends on where the eye is.</summary>
+        public readonly List<GamePrism> Prisms = new();
+
         public IReadOnlyList<Tri> Tris => _tris;
     }
 
@@ -193,6 +202,63 @@ namespace CardArt
         public int WallPanes = 220;          // seeds on the sphere: the pane count
         public int Dust = 0;                 // motes in view, inside the cell
         public V3 DustColour = new V3(0.9, 0.92, 0.95);
+        // 1 = as a player sees it (cell_kit/look.py): GamePrism's shader in place of the card's outlined boxes, no fog,
+        // and the game's own bloom with no film curve. The cards keep 0.
+        public int Game = 0;
+        // light in front of which everything stands, W x H x 3 of the OUTPUT picture; null = the painted ground above
+        public float[] Backdrop;
+    }
+
+    /// <summary>A prism as the game's own shader draws it: BlockGraph.shadergraph, through DistanceSpreadAndColors,
+    /// SpreadSubGraph, TangentSlider and FresnelColors. Up close a dark face with a bright rim at grazing angles. With
+    /// distance the rim sinks into the dark, and from about 240 units the six faces slide apart, until at 316 they float
+    /// round the place where the box was. Change this when those graphs change.</summary>
+    public readonly struct GamePrism
+    {
+        public readonly V3 C, X, Y, Z;     // centre and half axes
+        public readonly V3 Spread;         // its material's _Spread
+        public readonly Material M;
+        public GamePrism(V3 c, V3 x, V3 y, V3 z, V3 spread, Material m) { C = c; X = x; Y = y; Z = z; Spread = spread; M = m; }
+
+        const double MaxSqrDistance = 100000, Sink = 0.9;
+
+        public void Draw(V3 eye, List<Tri> into)
+        {
+            double sqr = V3.Dot(eye - C, eye - C), t = sqr / MaxSqrDistance;
+            bool over = t > 1;
+            double Open(double authored, double reach)
+            {
+                double far = authored * reach;
+                return Math.Max(over ? far : -7 + (far + 7) * t, authored);
+            }
+            double ex = Open(Spread.x, 50), ey = Open(Spread.y, 35), ez = Open(Spread.z, 20);
+            V3 ux = X.Norm, uy = Y.Norm, uz = Z.Norm;
+            var m = new Material { Base = M.Base, Rim = V3.Lerp(M.Rim, M.Base, over ? Sink : Sink * t), Game = true };
+            var mid = C;
+            void Face(V3 normal, double push, V3 slide, V3 a, V3 b)
+            {
+                var o = mid + normal * push + slide;
+                var tri = new Tri { n = normal, m = m, faceW = 1, faceH = 1, a = o - a - b, b = o + a - b, c = o + a + b };
+                into.Add(tri);
+                tri.b = o + a + b; tri.c = o - a + b;
+                into.Add(tri);
+            }
+            // the box's tangents run along x, and along z on the two faces that look down x
+            V3 sx = ux * ((ex - Spread.x) * 0.5), sz = uz * ((ez - Spread.z) * 0.5);
+            Face(uz, ez + Z.Len, sx * -1, X, Y); Face(uz * -1, ez + Z.Len, sx, X, Y);
+            Face(uy, ey + Y.Len, sx, X, Z); Face(uy * -1, ey + Y.Len, sx, X, Z);
+            Face(ux, ex + X.Len, sz, Y, Z); Face(ux * -1, ex + X.Len, sz * -1, Y, Z);
+        }
+
+        /// <summary>FresnelPower4 and FresnelColors: a face seen from behind counts as nearly edge-on.</summary>
+        public static V3 Shade(Material m, V3 outward, V3 toEye)
+        {
+            double d = V3.Dot(outward, toEye);
+            double k = 1 - (d > 0 ? d : BACK * (d + BACKADD));
+            k *= k; k *= k;
+            return V3.Lerp(m.Base, m.Rim, k);
+        }
+        const double BACK = 0.2, BACKADD = 1;
     }
 
     public static class Renderer
@@ -224,6 +290,13 @@ namespace CardArt
                 var tint = rng.NextDouble() < 0.25 ? new V3(0.7, 0.8, 1.2) : new V3(1.1, 1.0, 0.9);
                 col[y * W + x] = col[y * W + x] + tint * b;
             }
+            if (look.Backdrop != null)
+                for (int y = 0; y < H; y++)
+                    for (int x = 0; x < W; x++)
+                    {
+                        int o = (y / ss * width + x / ss) * 3;
+                        col[y * W + x] = new V3(look.Backdrop[o], look.Backdrop[o + 1], look.Backdrop[o + 2]);
+                    }
             var backdrop = (V3[])col.Clone();
 
             // ── geometry ───────────────────────────────────────────────────────────
@@ -232,7 +305,9 @@ namespace CardArt
             double near = 0.05;
             double fx = W / (2.0 * cam.TanHalfFov * cam.Aspect), fy = H / (2.0 * cam.TanHalfFov);
 
-            foreach (var tri in scene.Tris)
+            var tris = new List<Tri>(scene.Tris);
+            foreach (var p in scene.Prisms) p.Draw(cam.Pos, tris);
+            foreach (var tri in tris)
             {
                 // camera space
                 var A = ToCam(tri.a, cam); var B = ToCam(tri.b, cam); var C = ToCam(tri.c, cam);
@@ -279,6 +354,11 @@ namespace CardArt
                         if (tri.m.Alpha < 1 && Dither(px, py) >= tri.m.Alpha) continue;
                         depth[idx] = z;
 
+                        if (tri.m.Game)
+                        {
+                            col[idx] = GamePrism.Shade(tri.m, tri.n, cam.Ray(px, py, W, H) * -1);
+                            continue;
+                        }
                         var c = surface;
                         if (tri.m.EdgeGlow > 0)
                         {
@@ -293,6 +373,8 @@ namespace CardArt
                     }
                 }
             }
+
+            if (scene.Glass.Count > 0) DrawGlass(scene, cam, look, col, depth, W, H, fogDist);
 
             if (look.CellRadius > 0 && look.WallStrength > 0) Wall(col, depth, cam, look, W, H, ss);
             if (look.CellRadius > 0 && look.Dust > 0) DustMotes(col, depth, cam, look, W, H, ss, fogDist);
@@ -326,6 +408,8 @@ namespace CardArt
                     }
             }
 
+            if (look.Game == 1) return GameGrade(col, W, H, width, height, ss);
+
             // ── bloom ──────────────────────────────────────────────────────────────
             var bright = new V3[W * H];
             for (int i = 0; i < col.Length; i++)
@@ -356,6 +440,146 @@ namespace CardArt
             return outBytes;
         }
 
+
+        /// <summary>What the game does to the finished picture (GamePlay PostProcessing Profile): URP's bloom at threshold
+        /// 0.2, clamp 0.5, scatter 0.7, four steps, strength 2.5, and no tone mapping.</summary>
+        static byte[] GameGrade(V3[] col, int W, int H, int width, int height, int ss)
+        {
+            double threshold = Math.Pow((0.2 + 0.055) / 1.055, 2.4), knee = threshold * 0.5, scatter = 0.05 + 0.9 * 0.7;
+            var mips = new List<(V3[] px, int w, int h)>();
+            var lit = new V3[W * H];
+            for (int i = 0; i < col.Length; i++)
+            {
+                var c = new V3(Math.Min(col[i].x, 0.5), Math.Min(col[i].y, 0.5), Math.Min(col[i].z, 0.5));
+                double b = Math.Max(c.x, Math.Max(c.y, c.z));
+                double soft = Math.Clamp(b - threshold + knee, 0, 2 * knee);
+                soft = soft * soft / (4 * knee + 1e-4);
+                lit[i] = c * (Math.Max(b - threshold, soft) / Math.Max(b, 1e-4));
+            }
+            (V3[] px, int w, int h) at = Half(lit, W, H);
+            mips.Add(at);
+            for (int k = 1; k < 4 && at.w > 3 && at.h > 3; k++) { at = Half(at.px, at.w, at.h); Soften(at.px, at.w, at.h); mips.Add(at); }
+            for (int k = mips.Count - 2; k >= 0; k--)
+            {
+                var (hi, w, h) = mips[k];
+                var (lo, lw, lh) = mips[k + 1];
+                for (int y = 0; y < h; y++)
+                    for (int x = 0; x < w; x++) hi[y * w + x] = V3.Lerp(hi[y * w + x], Sample(lo, lw, lh, (x + 0.5) * lw / w - 0.5, (y + 0.5) * lh / h - 0.5), scatter);
+            }
+            var bytes = new byte[width * height * 3];
+            var (glow, gw, gh) = mips[0];
+            for (int y = 0; y < height; y++)
+                for (int x = 0; x < width; x++)
+                {
+                    var g = Sample(glow, gw, gh, (x + 0.5) * gw / width - 0.5, (y + 0.5) * gh / height - 0.5) * 2.5;
+                    double r0 = 0, g0 = 0, b0 = 0;
+                    for (int j = 0; j < ss; j++)
+                        for (int i = 0; i < ss; i++)
+                        {
+                            var c = col[(y * ss + j) * W + x * ss + i] + g;
+                            r0 += Srgb(Math.Min(1, c.x)); g0 += Srgb(Math.Min(1, c.y)); b0 += Srgb(Math.Min(1, c.z));
+                        }
+                    int o = (y * width + x) * 3;
+                    double inv = 1.0 / (ss * ss);
+                    bytes[o] = ToByte(r0 * inv); bytes[o + 1] = ToByte(g0 * inv); bytes[o + 2] = ToByte(b0 * inv);
+                }
+            return bytes;
+        }
+
+        static (V3[], int, int) Half(V3[] a, int w, int h)
+        {
+            int hw = Math.Max(1, w / 2), hh = Math.Max(1, h / 2);
+            var o = new V3[hw * hh];
+            for (int y = 0; y < hh; y++)
+                for (int x = 0; x < hw; x++)
+                {
+                    int x1 = Math.Min(w - 1, x * 2 + 1), y1 = Math.Min(h - 1, y * 2 + 1);
+                    o[y * hw + x] = (a[y * 2 * w + x * 2] + a[y * 2 * w + x1] + a[y1 * w + x * 2] + a[y1 * w + x1]) * 0.25;
+                }
+            return (o, hw, hh);
+        }
+
+        static void Soften(V3[] a, int w, int h)
+        {
+            double[] k = { 0.0702702703, 0.3162162162, 0.2270270270, 0.3162162162, 0.0702702703 };   // URP's nine taps in five
+            var t = new V3[a.Length];
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    var s = new V3(0, 0, 0);
+                    for (int i = -2; i <= 2; i++) s = s + a[y * w + Math.Clamp(x + i, 0, w - 1)] * k[i + 2];
+                    t[y * w + x] = s;
+                }
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    var s = new V3(0, 0, 0);
+                    for (int i = -2; i <= 2; i++) s = s + t[Math.Clamp(y + i, 0, h - 1) * w + x] * k[i + 2];
+                    a[y * w + x] = s;
+                }
+        }
+
+        static V3 Sample(V3[] a, int w, int h, double x, double y)
+        {
+            x = Math.Clamp(x, 0, w - 1); y = Math.Clamp(y, 0, h - 1);
+            int x0 = (int)x, y0 = (int)y, x1 = Math.Min(w - 1, x0 + 1), y1 = Math.Min(h - 1, y0 + 1);
+            return V3.Lerp(V3.Lerp(a[y0 * w + x0], a[y0 * w + x1], x - x0), V3.Lerp(a[y1 * w + x0], a[y1 * w + x1], x - x0), y - y0);
+        }
+
+        static void DrawGlass(Scene scene, Camera cam, Look look, V3[] col, double[] depth, int W, int H, double fogDist)
+        {
+            var order = new List<(double far, int g, int i)>();
+            for (int g = 0; g < scene.Glass.Count; g++)
+            {
+                var t = scene.Glass[g].tris;
+                for (int i = 0; i + 8 < t.Length; i += 9)
+                {
+                    var a = new V3(t[i], t[i + 1], t[i + 2]);
+                    var b = new V3(t[i + 3], t[i + 4], t[i + 5]);
+                    var c = new V3(t[i + 6], t[i + 7], t[i + 8]);
+                    if (V3.Dot(V3.Cross(b - a, c - a), cam.Pos - a) <= 0) continue;
+                    double far = V3.Dot((a + b + c) * (1.0 / 3.0) - cam.Pos, cam.Fwd);
+                    if (far > 0) order.Add((far, g, i));
+                }
+            }
+            order.Sort((x, y) => (scene.Glass[x.g].alpha >= 1) != (scene.Glass[y.g].alpha >= 1) ? (scene.Glass[x.g].alpha >= 1 ? -1 : 1) : x.far != y.far ? y.far.CompareTo(x.far) : x.g != y.g ? x.g.CompareTo(y.g) : x.i.CompareTo(y.i));
+            double fx = W / (2.0 * cam.TanHalfFov * cam.Aspect), fy = H / (2.0 * cam.TanHalfFov);
+            foreach (var (_, g, i) in order)
+            {
+                var (t, square, edge, dark, alpha) = scene.Glass[g];
+                var a = new V3(t[i], t[i + 1], t[i + 2]);
+                var b = new V3(t[i + 3], t[i + 4], t[i + 5]);
+                var c = new V3(t[i + 6], t[i + 7], t[i + 8]);
+                var A = ToCam(a, cam); var B = ToCam(b, cam); var C = ToCam(c, cam);
+                if (A.z < 0.05 || B.z < 0.05 || C.z < 0.05) continue;
+                double ax = W * 0.5 + A.x / A.z * fx, ay = H * 0.5 - A.y / A.z * fy;
+                double bx = W * 0.5 + B.x / B.z * fx, by = H * 0.5 - B.y / B.z * fy;
+                double cx = W * 0.5 + C.x / C.z * fx, cy = H * 0.5 - C.y / C.z * fy;
+                double area = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+                if (Math.Abs(area) < 1e-9) continue;
+                int minX = Math.Max(0, (int)Math.Floor(Math.Min(ax, Math.Min(bx, cx))));
+                int maxX = Math.Min(W - 1, (int)Math.Ceiling(Math.Max(ax, Math.Max(bx, cx))));
+                int minY = Math.Max(0, (int)Math.Floor(Math.Min(ay, Math.Min(by, cy))));
+                int maxY = Math.Min(H - 1, (int)Math.Ceiling(Math.Max(ay, Math.Max(by, cy))));
+                double ndv = V3.Dot(V3.Cross(b - a, c - a).Norm, (cam.Pos - (a + b + c) * (1.0 / 3.0)).Norm);
+                var paint = V3.Lerp(V3.Lerp(edge, square, ndv), dark, Math.Pow(1 - ndv, 1.91));
+                for (int py = minY; py <= maxY; py++)
+                    for (int px = minX; px <= maxX; px++)
+                    {
+                        double sx = px + 0.5, sy = py + 0.5;
+                        double w0 = ((bx - sx) * (cy - sy) - (by - sy) * (cx - sx)) / area;
+                        double w1 = ((cx - sx) * (ay - sy) - (cy - sy) * (ax - sx)) / area;
+                        double w2 = 1 - w0 - w1;
+                        if (w0 < 0 || w1 < 0 || w2 < 0) continue;
+                        double z = 1 / (w0 / A.z + w1 / B.z + w2 / C.z);
+                        int idx = py * W + px;
+                        if (z >= depth[idx]) continue;
+                        if (alpha >= 1) depth[idx] = z;
+                        double fade = alpha * (1 - look.FogStrength * (1 - Math.Exp(-z / fogDist)));
+                        col[idx] = V3.Lerp(col[idx], paint, fade);
+                    }
+            }
+        }
 
         // ── the cell wall: a Voronoi net on the membrane sphere ─────────────────────────────────
         // Seeds are a jittered Fibonacci sphere (seeded), each pixel's ray meets the wall where it leaves the

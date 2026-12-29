@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Quicker by River Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Quicker by River
+  Description: It is hot and it is half past five, so half the city has put its clothes and shoes in a waterproof bag shaped like a fish, jumped in and let the river take it home. They go under the bridges holding on to the bags, in hats, and the trams go over the top full of the people who did not think of it. Fly down the river just over their heads, under all the bridges, and get out where the steps are
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c2ec52d87b8cb902e399b7700c557b5d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ac14dee692bca253c08dda96d8e530e5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 641a4190fd6fccebe308e67e885f0f1a, type: 3}
+  Sky: {fileID: 2100000, guid: 7046c01a03eec4843d76af11fe502f12, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b945a22802f18b04fe3c44621c8c567e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9c9774b0d7b420f1e76508f02090685f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 19900
+    FrenzyExit: 19300
+    RestlessEnterVolume: 88907200
+    RestlessExitVolume: 88904000
+    FrenzyEnterVolume: 88953600
+    FrenzyExitVolume: 88944000

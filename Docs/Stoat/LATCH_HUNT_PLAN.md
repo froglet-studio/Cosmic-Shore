@@ -45,6 +45,9 @@ creatures are passed over and the latch bites giants.**
 - **The aim point is the middle of the screen**: a ray from the Stoat's chase camera along its forward. (The camera,
   not the nose: with one-thumb flight the pilot looks where the camera looks, and "nearest the centre of the screen"
   is the spec's own words.) The AI has no screen: its aim ray is its hull's nose (section 8).
+  **Changed 2026-12-19 (Garrett via Yash):** the ray is turned toward the black hole reticle, by the angle the reticle
+  sits off the nose, so one reticle aims the bite and the hole. At rest it is still the middle of the screen.
+  `Docs/Stoat/CONTROLS_PLAN.md` decision 21.
 - **Candidates**, all within `latchRange` of the Stoat and inside `latchConeDegrees` of the aim ray:
   - creatures in the nearest active cell's `LiveFauna` that are alive, not dying, not spawn-immune
     (the Jewel Wasp's pool and filters);

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Came in the Post and There Were Eighty Thousand of Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Came in the Post and There Were Eighty Thousand of Them
+  Description: It is a bank and it is in a lot of parcels, and there is a postman and he is having a sit down. And there was a new town and it was a long way from anywhere, and a man wanted a bank and he wanted it in posh bricks. And it was ever so dear to send bricks on a wagon. And it was cheap to send a parcel. And you could only send fifty pounds in one go. And so he put them in boxes, and he sent forty boxes, every day. And they went on a train and then a different train and then on mules. And it was a ton at a time. And the postmaster sent a telegram and it said stop. And there were heaps of bricks at every station on the way. And they made a new rule, and it said, you may not post a building. And it was too late, it was finished. And it is still there, and there is a post office next to it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99f77f1b25fb7727ec00dea93cebeb48, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 66a340bb0d838f5e7532ebfdc906e2e2, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8891cde028142028adcd982c369bd057, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dd720a781d44c9a74fb546d28b1b2d72, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 54636200
+    RestlessExitVolume: 54633000
+    FrenzyEnterVolume: 54682600
+    FrenzyExitVolume: 54673000

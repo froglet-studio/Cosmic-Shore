@@ -72,6 +72,7 @@ is the kind of thing. Ids are case-sensitive, never reused, and contain no white
 | `persona:` | a player persona (`personas/journeys.yaml` id) | `persona:lena` | players view |
 | `ev:` | an analytics event name | `ev:combo_completed` | instrumentation thread (the loops' `measure.event` too) |
 | `metric:` | a measured KPI or dashboard number | `metric:d1_retention` | instrumentation thread |
+| `web:` | a source of froglet.games visits in its channel (`web:<channel slug>/<source>`, Froglet Analytics `/v1/traffic?game=website`) | `web:organic-social/linkedin` | data view (Website traffic) |
 | `notion:` | a Notion page or database row (`notion:<uuid without dashes>`) | `notion:1f2e…` | Notion thread |
 | `drive:` | a Google Drive shared drive, folder or file (`drive:<Drive id>`; `drive:mydrive` and `drive:shared` for Garrett's My Drive and shared-with-him files) | `drive:0ABGbt4CZxSY3Uk9PVA` | drive view (`views-in/drive/`) |
 | `case:` | a cross-platform case study (`case:<file stem>`) and its events (`case:<study>/<nn>`) | `case:manta-remake` | case studies view |

@@ -11,7 +11,7 @@ Start whenever you are ready. Nothing here is time-boxed.
 
 ## 0. Your whole list, in one command
 
-Everything the owner hands you to test is on the swim lanes board (https://claude.ai/artifact/PXfvsmRch9BL87oBdBHKcf,
+Everything the owner hands you to test is on the swim lanes board (Changes > Swim lanes in the Froglet Hub,
 or `/swimlanes` in a session) as a FOR TEST lane: a session sends it with `/handoff-for-test`, and its brief says the
 steps, the build or branch and what good looks like. The editor hand tests themselves are in
 `Docs/UNITY_VERIFICATION_CHECKLIST.md`. (Until 2026-11-20 this list was Froglet Tasks tickets; that was retired for

@@ -177,8 +177,8 @@ namespace CosmicShore.UI
             _isLocal = isLocal;
             RefreshBorder();
             RefreshGlass();
-            if (isLocal && playerNameText && !playerNameText.text.EndsWith(" (you)"))
-                playerNameText.text += " (you)";
+            if (isLocal && playerNameText && !playerNameText.text.EndsWith(LocalSuffix))
+                playerNameText.text += LocalSuffix;
         }
 
         /// <summary>Whether the pilot's team won: the border runs Time's light for a winner, Space's otherwise.</summary>
@@ -237,6 +237,25 @@ namespace CosmicShore.UI
             glass.a = glassAlpha;
             glassFill.color = glass;
         }
+
+        // What SetLocal adds after the local pilot's name (unchanged wording; named so the read-back can take it off).
+        const string LocalSuffix = " (you)";
+
+        /// <summary>The name the row draws, exactly (read back by the arcade fidelity run).</summary>
+        public string ShownName => playerNameText ? playerNameText.text : string.Empty;
+
+        /// <summary>The pilot the row names: the drawn name without the local pilot's suffix.</summary>
+        public string ShownPilotName
+        {
+            get
+            {
+                string drawn = ShownName;
+                return drawn.EndsWith(LocalSuffix) ? drawn.Substring(0, drawn.Length - LocalSuffix.Length) : drawn;
+            }
+        }
+
+        /// <summary>The team-and-hull line the row draws ("Ruby  ·  Squirrel"), or empty.</summary>
+        public string ShownTeamLine => domainText ? domainText.text : string.Empty;
 
         /// <summary>The domain line under the name ("Jade"), in the domain colour.</summary>
         public void SetDomain(string label, Color color)

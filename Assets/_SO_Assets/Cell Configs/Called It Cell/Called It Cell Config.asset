@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Called It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Called It
+  Description: The corner pocket of a pool table, on the last ball of the last frame. The black is the core, and it is over the hole. It is not in yet. Up on the cloth there is a player with one eye shut, who has not breathed since the cushion, and an opponent who has begun to say bad luck. In the net there are five that went in earlier, and one of them was not meant to.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 346633111830028674, guid: 6e330f85972faf843b8a128e7166f7b5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d2ce40ba0894b510a7d85bda44a663ae, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d3defc86ee292282508bcc743333a692, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 35ff722e25624c73b44bc04850a69845, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 18100
+    FrenzyExit: 17500
+    RestlessEnterVolume: 47206200
+    RestlessExitVolume: 47203000
+    FrenzyEnterVolume: 47271600
+    FrenzyExitVolume: 47262000

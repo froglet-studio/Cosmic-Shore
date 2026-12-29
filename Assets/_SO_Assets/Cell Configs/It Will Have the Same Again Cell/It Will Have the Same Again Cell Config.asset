@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Will Have the Same Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Will Have the Same Again
+  Description: She'd been tied up outside. She'd only got to stand there. And he's in there with his friends, and it's warm, you can hear them. So she's come in. She's pushed the door with her nose. And there's a pint on the bar and there's nobody looking at it. That was the start of it. She has one on a Friday now. She comes in with her head down like anybody else and people shove along, and she's had the top off it before he's got his money out. She gets it on her nose. She'll have a crisp. There was a new carpet and there was a bit of a discussion. So she stands on the lino. There was a man came in who'd never been before, and he had a half, and he looked along the bar, and he put it down. She's got a very good look when it's empty. She doesn't do anything. She just puts her nose in it and breathes out, and it goes hoo. She had to stop, in the end. It was the doctor. She has a tea.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f6d380cbfd92ccab0ee90ab03598bdde, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a8ea8f1f0aaf402c386979cf93752ef2, type: 3}
+  Sky: {fileID: 2100000, guid: 7c2023979195021937a5e11d8d417a38, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 16d4216d5119f32213814dd5f0b5fc17, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c23f38220f5ec7b20490816963acc2a7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7200
+    RestlessExit: 7000
+    FrenzyEnter: 17900
+    FrenzyExit: 17300
+    RestlessEnterVolume: 91612200
+    RestlessExitVolume: 91609000
+    FrenzyEnterVolume: 91659600
+    FrenzyExitVolume: 91650000

@@ -666,6 +666,9 @@ namespace CosmicShore.Gameplay
                         if (stick > config.AiFireStickBand) break;
                         if (Time.time - _aiLastFireTime < config.AiFireIntervalSeconds) break;
                         if (!TryGetAmmo(out float ammo) || ammo + 1e-5f < config.MaxAmmoCost) break;
+                        if (hull && config.AiLaunchMinRange > 0f &&
+                            (_status.AIPilot.ObjectivePosition - hull.position).sqrMagnitude <
+                            config.AiLaunchMinRange * config.AiLaunchMinRange) break;
                         _aiLastFireTime = Time.time;
                         Command(s);
                         handler.PerformShipControllerActionsReplicated(ie);   // arm
@@ -681,13 +684,7 @@ namespace CosmicShore.Gameplay
                         break;
 
                     case BombState.Frozen:
-                        // The launch is AWAY from the bomb, so the bomb must be BEHIND the hull
-                        // when it goes: fly past it, then blow it.
-                        if (ShotIsLive(s) && hull &&
-                            Time.time - s.FrozenSince < AiMaxFrozenSeconds &&
-                            Vector3.Dot(hull.position - s.Shot.transform.position, hull.forward) <
-                            config.AiDetonateBehindDistance)
-                            break;   // not far enough past it yet
+                        if (!AutopilotShouldDetonate(s, hull)) break;
                         Command(s);
                         handler.StopShipControllerActionsReplicated(ie);      // detonate
                         break;
@@ -701,6 +698,27 @@ namespace CosmicShore.Gameplay
                         break;
                 }
             }
+        }
+
+        /// <summary>
+        /// Whether an autopilot blows its frozen bomb now. The old drive (<see cref="GrizzlyTriggerBombConfigSO.AiLaunchAimDegrees"/>
+        /// 180) flies <see cref="GrizzlyTriggerBombConfigSO.AiDetonateBehindDistance"/> past it. An aimed drive waits until the
+        /// launch - straight away from the bomb, and not steerable - points at <see cref="AIPilot.ObjectivePosition"/>, or
+        /// until the hull is about to leave the blast and would get nothing.
+        /// </summary>
+        bool AutopilotShouldDetonate(Slot s, Transform hull)
+        {
+            if (!ShotIsLive(s) || !hull || Time.time - s.FrozenSince >= AiMaxFrozenSeconds) return true;
+            Vector3 away = hull.position - s.Shot.transform.position;
+            if (config.AiLaunchAimDegrees >= 180f)
+                return Vector3.Dot(away, hull.forward) >= config.AiDetonateBehindDistance;
+
+            float separation = away.magnitude;
+            float leaving = config.MaxBlastScale * 0.5f * 0.85f;
+            if (separation >= leaving) return true;
+            if (separation < config.AiLaunchMinSeparation) return false;
+            Vector3 toObjective = _status.AIPilot.ObjectivePosition - hull.position;
+            return toObjective.sqrMagnitude > 1e-4f && Vector3.Angle(away, toObjective) <= config.AiLaunchAimDegrees;
         }
 
         void Command(Slot s)

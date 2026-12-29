@@ -65,11 +65,26 @@ namespace CosmicShore.Gameplay
         /// </summary>
         protected virtual bool UseSceneReloadForReplay => false;
 
+        /// <summary>
+        /// Guest: a new match's scene is here, so what the host sent for the LAST one no longer counts. Only the host runs
+        /// <see cref="GameDataSO.ResetRuntimeData"/> between matches; without this a guest's cell finds the old world, course
+        /// and "synced" flag still set, chooses before the new config lands, and keeps the old arena for the whole match.
+        /// </summary>
+        public static void ForgetHostConfig(GameDataSO gameData)
+        {
+            gameData.GameConfigSynced = false;
+            gameData.CourseVariant = -1;
+            gameData.World = null;
+        }
+
         public override void OnNetworkSpawn()
         {
             base.OnNetworkSpawn();
 
             RearmGameStartStatsReset();   // fresh scene = fresh game
+
+            // Before the host's config for THIS match can arrive: Netcode holds an object's messages until it has spawned.
+            if (!IsServer) ForgetHostConfig(gameData);
 
             // Fair play (Threat Board T4, T9): every peer reports each match to the server.
             if (CosmicShore.Core.MatchReportGate.IsActive) MatchReporter.Attach(gameObject, gameData);
@@ -94,6 +109,9 @@ namespace CosmicShore.Gameplay
                 // may already have drawn it on the way here (Regatta's start line asks for the circuit during
                 // the spawn chain), so an existing draw stands.
                 if (gameData.CourseVariant < 0) gameData.CourseVariant = DrawCourseVariant();
+
+                // The world the host picked for this match, for the same broadcast (Cell.World.cs builds it).
+                gameData.DrawWorld();
 
                 // The server IS the authority, so its config is synced by definition. Set before
                 // the broadcast: Cell.AssignConfig gates its (sticky) IntensityWise choice on this
@@ -121,7 +139,8 @@ namespace CosmicShore.Gameplay
                     gameData.InviteTriggered,
                     gameData.IsArenaMatch,
                     startClasses, startIntensities, startLevels,
-                    gameData.CourseVariant
+                    gameData.CourseVariant,
+                    gameData.DrawWorld()
                 );
             }
 
@@ -1048,6 +1067,7 @@ namespace CosmicShore.Gameplay
                 gameData.IsArenaMatch,
                 startClasses, startIntensities, startLevels,
                 gameData.CourseVariant,
+                gameData.DrawWorld(),
                 target
             );
         }
@@ -1087,6 +1107,7 @@ namespace CosmicShore.Gameplay
             bool isArenaMatch,
             int[] startClasses, int[] startIntensities, float[] startLevels,
             int courseVariant,
+            string world,
             ClientRpcParams rpcParams = default)
         {
             if (IsServer) return;
@@ -1116,6 +1137,9 @@ namespace CosmicShore.Gameplay
             // The course-pool entry the host drew (-1: this mode has no pool). Before GameConfigSynced below,
             // because a CourseVariantWise Cell makes its sticky config choice the moment that flag is true.
             gameData.CourseVariant = courseVariant;
+
+            // The world this match is played in (empty: the mode's own arena), before the flag for the same reason.
+            gameData.World = world ?? string.Empty;
 
             // The card's per-hull starting element levels (SO_ArcadeGame.StartingElements). A
             // client never runs SyncFromArcadeGame, and element levels are simulated on the

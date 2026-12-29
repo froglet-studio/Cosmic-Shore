@@ -28,9 +28,9 @@ namespace CosmicShore.ScriptableObjects
 
         [Header("Auto record")]
         [Tooltip("The master switch: off, no match records itself, whatever the fields below say, so a match pays " +
-                 "nothing for replays. Off for now, for performance (Yash, 2026-12-02); tick it (or make the code " +
-                 "default true) to bring recording back. Replays already saved can still be watched.")]
-        [SerializeField] bool recordMatches = false;
+                 "nothing for replays. On (Yash, 2026-12-12: \"turn replay recording back on\"; it was off from " +
+                 "2026-12-02 for performance). Untick to stop recording; replays already saved can still be watched.")]
+        [SerializeField] bool recordMatches = true;
 
         [Tooltip("Every match of every mode records itself from Go to the end of the turn, on every peer that " +
                  "plays it (Yash, 2026-10-26: \"any game mode I play, it should be automatically recorded\"). " +
@@ -172,13 +172,20 @@ namespace CosmicShore.ScriptableObjects
         public int CloudIndexSize => cloudIndexSize;
 
         /// <summary>
+        /// Set only by the Editor-only Replay Uploader (Tools/ReplayUploads/README.md) while its "record in the editor"
+        /// setting is on, so a developer's editor records matches with Record Matches off. Nothing in the game sets it,
+        /// so a player build always reads false.
+        /// </summary>
+        public static bool ForceRecordForUploader { get; set; }
+
+        /// <summary>
         /// Whether a match of <paramref name="mode"/> in <paramref name="sceneName"/> records itself. Never in
         /// <paramref name="menuSceneName"/>: the menu's freestyle (the lava lamp) is not a match. Never at all
         /// while the master switch (Record Matches) is off.
         /// </summary>
         public bool ShouldAutoRecord(GameModes mode, string sceneName, string menuSceneName)
         {
-            if (!recordMatches) return false;
+            if (!recordMatches && !ForceRecordForUploader) return false;
             if (!string.IsNullOrEmpty(menuSceneName) && sceneName == menuSceneName) return false;
             if (neverRecordModes != null && neverRecordModes.Contains(mode)) return false;
             return recordEveryMode || (autoRecordModes != null && autoRecordModes.Contains(mode));

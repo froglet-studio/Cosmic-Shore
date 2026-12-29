@@ -77,7 +77,8 @@ namespace CosmicShore.Engine.UI
         static readonly Comparison<RaycastResult> s_RaycastComparer = (lhs, rhs) =>
         {
             if (lhs.sortingOrder != rhs.sortingOrder) return rhs.sortingOrder.CompareTo(lhs.sortingOrder);
-            if (lhs.module == rhs.module && lhs.depth != rhs.depth) return rhs.depth.CompareTo(lhs.depth);
+            if (lhs.depth != rhs.depth && lhs.module != null && rhs.module != null
+                && ReferenceEquals(lhs.module.rootRaycaster, rhs.module.rootRaycaster)) return rhs.depth.CompareTo(lhs.depth);
             return lhs.index.CompareTo(rhs.index);
         };
 

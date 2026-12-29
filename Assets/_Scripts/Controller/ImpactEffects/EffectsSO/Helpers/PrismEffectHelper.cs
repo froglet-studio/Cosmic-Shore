@@ -84,10 +84,11 @@ namespace CosmicShore.Gameplay
         /// <c>IsShielded</c>. SUPER-shielded mass is refused either way; breaking that is its own
         /// opt-in mechanic (the Rhino's energised blade, the Serpent's Pierce).</para>
         /// </summary>
-        public static void Steal(PrismImpactor impactee, IVesselStatus status, bool superSteal = false)
-        {
-            impactee.Prism.Steal(status.PlayerName, status.Domain, superSteal);
-        }
+        /// <para>In a Frenzy cell that turns steals into destruction the prism is destroyed instead
+        /// (<see cref="FrenzyVesselRules.StealOrDestroy"/>); returns true then.</para>
+        public static bool Steal(PrismImpactor impactee, IVesselStatus status, bool superSteal = false) =>
+            FrenzyVesselRules.StealOrDestroy(impactee.Prism, status.PlayerName, status.Domain,
+                                             status.Course * status.Speed, superSteal);
 
         /// <summary>
         /// The velocity a skimmer hands a prism it just destroyed: the vessel's own velocity

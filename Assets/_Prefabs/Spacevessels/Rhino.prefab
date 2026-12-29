@@ -450,7 +450,7 @@ GameObject:
   - component: {fileID: 3748225512178651457}
   - component: {fileID: 4245733341990092852}
   m_Layer: 0
-  m_Name: RampBoostActionRegistry
+  m_Name: EnergizeActionRegistry
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -480,11 +480,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 4542496298761173984}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8687dafee5a64e0f9121e36b44fba9a3, type: 3}
+  m_Script: {fileID: 11500000, guid: 5df2940a62304b0f9473da4c1b82feb6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  OnMiniGameTurnEnd: {fileID: 11400000, guid: 498a06d44bde9184f985c938c803b2a1, type: 2}
-  topSpeedAsset: {fileID: 11400000, guid: cb9bc8a3724a4a67a3656d7df507b2cb, type: 2}
+  config: {fileID: 11400000, guid: c41f3e344a894739b2eaa5273274d3aa, type: 2}
 --- !u!1 &5546161687949175897
 GameObject:
   m_ObjectHideFlags: 0
@@ -575,7 +574,7 @@ GameObject:
   - component: {fileID: 5837219046513728402}
   - component: {fileID: 5837219046513728403}
   m_Layer: 0
-  m_Name: PloughSteerActionRegistry
+  m_Name: RushActionRegistry
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -607,7 +606,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 547cbca4134a41b09e690ac9eaaa7eff, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CosmicShore.Gameplay.RhinoPloughSteerExecutor
+  m_EditorClassIdentifier: Assembly-CSharp::CosmicShore.Gameplay.RhinoRushExecutor
 --- !u!1 &6396006928947136031
 GameObject:
   m_ObjectHideFlags: 0
@@ -680,7 +679,6 @@ GameObject:
   - component: {fileID: -5259694637526393785}
   - component: {fileID: -7706008104071495775}
   - component: {fileID: 3901220300004001}
-  - component: {fileID: 7740000000000001602}
   - component: {fileID: 7740000000000001603}
   - component: {fileID: 7740000000000001700}
   m_Layer: 0
@@ -898,7 +896,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 6417075533431866457}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 95baa921cf22958449a3143749d5e0e3, type: 3}
+  m_Script: {fileID: 11500000, guid: baca1445b24e495580d5d982d284e1f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   toggleManualThrottle: 0
@@ -961,6 +959,16 @@ MonoBehaviour:
     Max: 0
     element: 0
   massUpgradeShieldsTrail: 0
+  brakeGrowth:
+    Enabled: 1
+    Value: 1.5
+    Min: 1.5
+    Max: 3
+    element: 2
+    UseFloor: 1
+    Floor: 0.75
+  brakeUpgradeShieldsTrail: 1
+  brakeShieldThreshold: 0.25
   offset: 20
   Gap: 2
   MinimumGap: 1
@@ -1121,24 +1129,18 @@ MonoBehaviour:
     m_InternalValue: 0
   _executors: {fileID: 5397651131628914846}
   _inputEventShipActions:
-  - InputEvent: 0
+  - InputEvent: 6
     ShipActions:
-    - {fileID: 11400000, guid: cb9bc8a3724a4a67a3656d7df507b2cb, type: 2}
+    - {fileID: 11400000, guid: 1f6a9c3e7b2d4f80a5c1e9b3d7f2a648, type: 2}
+  - InputEvent: 1
+    ShipActions:
+    - {fileID: 11400000, guid: 9fa58d827574472fb5fe74cd2570698f, type: 2}
+  - InputEvent: 2
+    ShipActions:
+    - {fileID: 11400000, guid: 9db96710db37435b8931cee177fd5f50, type: 2}
   _resourceEventClassActions: []
-  _touchActionOverrides:
-  - InputEvent: 2
-    ShipActions:
-    - {fileID: 11400000, guid: 8d2b6f0a4c9e4d13b7f5a1c8e3b9d0f2, type: 2}
-  - InputEvent: 1
-    ShipActions:
-    - {fileID: 11400000, guid: 1f6a9c3e7b2d4f80a5c1e9b3d7f2a648, type: 2}
-  _gamepadActionOverrides:
-  - InputEvent: 1
-    ShipActions:
-    - {fileID: 11400000, guid: 1f6a9c3e7b2d4f80a5c1e9b3d7f2a648, type: 2}
-  - InputEvent: 2
-    ShipActions:
-    - {fileID: 11400000, guid: 8d2b6f0a4c9e4d13b7f5a1c8e3b9d0f2, type: 2}
+  _touchActionOverrides: []
+  _gamepadActionOverrides: []
   _onButtonPressed: {fileID: 11400000, guid: e284840cd85013046af88075baea6be9, type: 2}
   _onButtonReleased: {fileID: 11400000, guid: 0323078ac5f77e345a4f10b93669d97e, type: 2}
   onAbilityExecuted: {fileID: 11400000, guid: 008be405ba71e3247b25b8bbc89d90df, type: 2}
@@ -1206,8 +1208,6 @@ MonoBehaviour:
   baseView: {fileID: 7033107979473629901}
   _iconSetSwitcher: {fileID: 0}
   view: {fileID: 7033107979473629901}
-  speedWard: {fileID: 7740000000000001602}
-  goreSpeed: {fileID: 11400000, guid: 747ac55656974b2492cc54ce6218b894, type: 2}
 --- !u!114 &7965853245772039612
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13035,22 +13035,6 @@ Transform:
   m_PrefabInstance: {fileID: 4710562938102847551}
   m_PrefabAsset: {fileID: 0}
 
---- !u!114 &7740000000000001602
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6417075533431866457}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6b25636a8d704de38ec377554f34c538, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  condition: 4
-  upgradeGate: 0
-  wardedSources: 1
-  topSpeedFraction: 0.5
 --- !u!114 &7740000000000001603
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13082,7 +13066,7 @@ GameObject:
   - component: {fileID: 7741000000000002004}
   - component: {fileID: 7741000000000002005}
   m_Layer: 8
-  m_Name: PloughBlade
+  m_Name: PloughCone
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13103,8 +13087,8 @@ Transform:
   m_Children: []
   m_Father: {fileID: 5928382658856804067}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &7741000000000002003
-BoxCollider:
+--- !u!64 &7741000000000002003
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -13121,9 +13105,10 @@ BoxCollider:
   m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 14, y: 10, z: 2}
-  m_Center: {x: 0, y: 0, z: 0}
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 0}
 --- !u!114 &7741000000000002004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13149,14 +13134,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c19390db12de43d6b8b11e81d7e65eb1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  width:
+  baseRadius:
     Enabled: 1
-    Value: 14
-    Min: 14
-    Max: 40
+    Value: 7
+    Min: 7
+    Max: 20
     element: 3
     UseFloor: 1
-    Floor: 7
+    Floor: 3.5
+  length:
+    Enabled: 1
+    Value: 12
+    Min: 12
+    Max: 12
+    element: 3
+    UseFloor: 1
+    Floor: 6
+  tipForward: 6
+  tipRadius: 1.5
+  sides: 8
 --- !u!114 &7740000000000001700
 MonoBehaviour:
   m_ObjectHideFlags: 0

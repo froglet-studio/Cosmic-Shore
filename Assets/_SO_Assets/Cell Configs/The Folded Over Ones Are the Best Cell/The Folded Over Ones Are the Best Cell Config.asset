@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Folded Over Ones Are the Best Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Folded Over Ones Are the Best
+  Description: Everybody knows about the folded over ones. Nobody has ever said it out loud. It is a crisp that got a bend in it when it was hot, and it is twice as thick, and there is one to a packet if you are lucky, and he can see it. The core is the folded one. His hand is in up to the wrist. It is a big hand for a small packet, and it has gone by nine perfectly good ones. She is sitting next to him. They have been married for forty four years, and she can see it as well. She has got her hand in at the other side. Neither of them has said anything. They are both looking out at the sea. There is one green one in here, and that will be nobody's. There is a blue twist of paper with the salt in that he has not opened. A sparrow is standing on the edge of the packet. He has only come about the crumbs, but he can see how this is going to go.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7f243a68a9c6132886245a43c313f7e6, type: 3}
+  Sky: {fileID: 2100000, guid: 55a7d6c75607439a4d7fbae2c78aa13b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4bb2be1ed0f1f8f97ebed85c46f28222, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4922ad5823c16132ed661a5fe1a59474, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 23200
+    FrenzyExit: 22600
+    RestlessEnterVolume: 86532200
+    RestlessExitVolume: 86529000
+    FrenzyEnterVolume: 86581600
+    FrenzyExitVolume: 86572000

@@ -67,7 +67,10 @@ namespace CosmicShore.UI
                 }
 
                 int picked = PickedLineupSeat();
-                var state = new ConfigureSeatCard.State { Teams = teams, Counts = _teamCounts };
+                var state = new ConfigureSeatCard.State
+                {
+                    Teams = teams, Counts = _teamCounts, SetByChallenge = DomainSetByChallenge,
+                };
                 if (picked >= 0)
                 {
                     var seat = _lineupSeats[picked];
@@ -92,7 +95,7 @@ namespace CosmicShore.UI
             if (picked < 0) return;
             var seat = _lineupSeats[picked];
             if (!seat.CanChangeTeam || seat.Domain == domain) return;
-            if (System.Array.IndexOf(TeamOrder, domain) >= TeamsOnCard) return;
+            if (!CardSeatsTeam(domain)) return;
 
             if (seat.Kind == ConfigureSeatLineup.SeatKind.Human) HandleDomainSelected(domain);
             else MoveAiToDomain(seat.AiOrdinal, domain);

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Swallowed One of the Marbles and It Is His Go Next Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Swallowed One of the Marbles and It Is His Go Next
+  Description: There had been fifteen. They had counted them out. And there was a wombat, who was serious about it, and a lizard who was not, and there was him. And it was a hot night. And they had got to a very good bit. And he had been thinking, and when he was thinking he put his head down, and there was one just there. It was red. And it was only a second. And he looked up. And there were fourteen. And the wombat had got her eyes shut, she was working something out. And the lizard was looking at him. The lizard had seen it go down. And you could see it, it was going down the whole of the way, it is a long neck. And he said, whose go is it. And the wombat opened her eyes. And she counted. And she counted again. And she looked under the board. And the lizard did not say a thing. And he said that it was getting late. And she said, nobody is going anywhere. And she looked at his neck. And she got up and she put the kettle on. And she sat down. And she said, we will wait. And they are going to grow, you know, they do, if they have been through one. There is a tree there now. It has got fifteen on it. Fly in over a point of the star, from hole to hole, round the core, and home on the other side.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 28d69c0bb09bf0e238a08bd821ce7e77, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d507c9322da9c9ce0dd62887942e23e2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 11084200
+    RestlessExitVolume: 11081000
+    FrenzyEnterVolume: 11132600
+    FrenzyExitVolume: 11123000

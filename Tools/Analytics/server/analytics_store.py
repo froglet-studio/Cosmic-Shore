@@ -1826,6 +1826,8 @@ class Store:
         _rebuild_sign_ins(reader, out)
         import analytics_pairs as P               # here, not at the top: analytics_pairs imports this module
         P.summarise(reader, out)
+        import analytics_traffic as TR            # the website's visits (game `website`); empty for a game
+        TR.rebuild(reader, out)
         out.execute("INSERT INTO meta VALUES('new_events', ?)", (json.dumps(new_event_health(reader)),))
         out.executemany("INSERT INTO rejects VALUES(?,?,?,?)",
                         reader.execute("SELECT day, reason, event, count FROM rejects").fetchall())

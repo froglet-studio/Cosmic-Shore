@@ -52,6 +52,9 @@ MonoBehaviour:
   aiFreezeDistance: 4.6
   aiDetonateBehindDistance: 14
   aiFireIntervalSeconds: 0.6
+  aiLaunchAimDegrees: 25
+  aiLaunchMinSeparation: 6
+  aiLaunchMinRange: 100
   fireEvent:
     Guid:
       Data1: 1870893843

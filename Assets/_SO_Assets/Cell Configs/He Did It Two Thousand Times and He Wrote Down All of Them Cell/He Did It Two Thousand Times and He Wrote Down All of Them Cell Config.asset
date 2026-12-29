@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did It Two Thousand Times and He Wrote Down All of Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did It Two Thousand Times and He Wrote Down All of Them
+  Description: He and his brother used to watch the storks. And they saw that they always ran into the wind. And they made some wings when they were boys, and they did it at night so that nobody would laugh. And he grew up and he made steam engines. And at the weekend he made wings. And they were willow and they were cotton, and they folded up, and they had ribs like a bat. And there was not a hill. And so he had one built, and it was fifty feet high, and it was round so that he could do it whichever way the wind was. And there was a shed in the top of it for the wings. And he put his arms in, and he ran down. And his feet came off the ground. And he kicked his legs about to steer. And people came on the train from Berlin on Sundays and they had a picnic. And somebody took a photograph, and it went all over the world, and it was a man in the air. And two brothers in America who mended bicycles saw it. And he did it more than two thousand times. And he said, to invent one is nothing, and to build one is something, but to fly is everything.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 699c0a50054e82f58daa16c1dd31419b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2e32176bcb85ebab4c2c866ce40e99a8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0d2634e47f4bf9b7b56757ef01955e5d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 16007200
+    RestlessExitVolume: 16004000
+    FrenzyEnterVolume: 16054600
+    FrenzyExitVolume: 16045000

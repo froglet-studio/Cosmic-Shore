@@ -106,6 +106,12 @@ namespace CosmicShore.Gameplay
         float aiDetonateBehindDistance = 14f;
         [SerializeField, Tooltip("Seconds between autopilot bombs, so the two triggers alternate rather than fire together.")]
         float aiFireIntervalSeconds = 0.6f;
+        [SerializeField, Tooltip("An autopilot AIMS its launch: it detonates a frozen bomb once the line from the bomb through the hull points within this many degrees of what it is after (AIPilot.ObjectivePosition, the next ring in a race) - the launch is a straight throw away from the bomb that the hull cannot steer, so an unaimed one throws it off line. If the hull is about to leave the blast first, it detonates anyway. 180 = the old drive (fly Ai Detonate Behind Distance past the bomb, then blow it).")]
+        [Range(0f, 180f)] float aiLaunchAimDegrees = 180f;
+        [SerializeField, Tooltip("An aimed launch waits until the hull is at least this far from its bomb, world units, so 'away from the bomb' is a real direction.")]
+        float aiLaunchMinSeparation = 6f;
+        [SerializeField, Tooltip("An autopilot fires a bomb only while what it is after (AIPilot.ObjectivePosition) is at least this far away, world units, so a throw that cannot be steered does not carry it far past a near ring. 0 = no limit.")]
+        float aiLaunchMinRange = 0f;
 
         [Header("Audio")]
         [SerializeField, Tooltip("FMOD event played when a bomb is fired. Leave empty for silence.")]
@@ -145,6 +151,9 @@ namespace CosmicShore.Gameplay
         public Color FallbackDangerColor => ColorTrace.Retrace(ColorTrace.World, fallbackDangerColor);
         public float SideHueShift => sideHueShift;
         public float AiFireIntervalSeconds => aiFireIntervalSeconds;
+        public float AiLaunchAimDegrees => aiLaunchAimDegrees;
+        public float AiLaunchMinSeparation => aiLaunchMinSeparation;
+        public float AiLaunchMinRange => aiLaunchMinRange;
         public EventReference FireEvent => fireEvent;
         public EventReference DetonateEvent => detonateEvent;
 

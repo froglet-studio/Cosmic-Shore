@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Dug Straight Through It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Dug Straight Through It
+  Description: There is a poem, and it has got a town in it, with a big wall and a horse. And everybody said, it is only a poem. But there was a man who had read it when he was seven, and he had said, I will go and find it. So he sold a lot of blue paint, and got rich, and he went. And there was a hill. And he dug a great big ditch right through the middle of the hill, as fast as he could, because he wanted to get to the bottom, where the old things would be. And he found a town. And there was a town under it. There were nine, one on top of the other like pancakes, because every time that it burned down they had just made it flat and begun again. And at the bottom he found a pot full of gold, and he sent all the men off for their dinner so that they would not see, and his wife took it away in her shawl. And he said, this is it, I have found it, these are the king's. But he had gone too far. That was a thousand years before the poem. The one in the poem was up there, near the top. He had dug straight through it to get to the other one, and he had thrown most of it over his shoulder.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4efbe70909c008570a4fafb7affcd103, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fc9338c2e5e47e8a0a546271ca59be70, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 07fb15012143c5fd987c032b922aea61, type: 3}
+  Sky: {fileID: 2100000, guid: 12e78b35e47d2436d4e885fedb3f3c14, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6db11779730b6af996fb9ab5b905d9b3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 099822b2783eca3ff9b456d84b4ae5d8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6300
+    RestlessExit: 6100
+    FrenzyEnter: 12300
+    FrenzyExit: 11700
+    RestlessEnterVolume: 183442200
+    RestlessExitVolume: 183439000
+    FrenzyEnterVolume: 183489600
+    FrenzyExitVolume: 183480000

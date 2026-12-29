@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One of Them Is Good at Digging Cell Config
+  m_EditorClassIdentifier:
+  CellName: One of Them Is Good at Digging
+  Description: There's a motorway in California and there's a pipe goes under it, and somebody's put a camera in. It's for counting what goes through. And there's a coyote. And it's stood there at the end and it's bouncing. It's looking back, and it's bouncing, and it's wagging its tail. And you think, what's it waiting for. And there's a badger. It comes round the corner, it's not hurrying, it's built like a footstool. And they've gone off up the pipe together. Because one of them can run, and one of them can dig, and there's something lives down a hole that hasn't thought about that. They're not supposed to get on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c10c73cb8f0648c86f3bd97b9486c93a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 15ab359b04a925462deaf33e51eaf629, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c2656d314f41ccb1dc4b27b8201e4218, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0220ae9458ef7f77ba56cc2734b0fbec, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0d1017f0b3b09a786d325b6108ab1ebb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 21100
+    FrenzyExit: 20500
+    RestlessEnterVolume: 78459200
+    RestlessExitVolume: 78456000
+    FrenzyEnterVolume: 78508600
+    FrenzyExitVolume: 78499000

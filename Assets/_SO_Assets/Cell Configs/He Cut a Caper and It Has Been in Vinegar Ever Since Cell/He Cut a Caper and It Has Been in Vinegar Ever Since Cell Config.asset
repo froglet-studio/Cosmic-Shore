@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Cut a Caper and It Has Been in Vinegar Ever Since Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Cut a Caper and It Has Been in Vinegar Ever Since
+  Description: It says in the old books that a man may cut a caper. It is a thing that you do with your legs. You go up, and you do something quick, and you come down, and people clap. And he was very good at it. He could do four before he landed. And he was doing it in a kitchen garden, because it was the first of the month and he had been paid. And he went up. And he came down in a bush. And there was a lady with a jar, and she was picking them before they opened. And she did not look. And so he was in there. It was dark, and it was sour, and there were two hundred others, and not one of them had ever danced. And he thought, well. And he showed them. You put your heels together. And they got the hang of it by the Thursday. And there was a dinner, and it was very grand, it was fish. And there was a lady with a fork, and she stopped. And the whole of the sauce went up, and did something quick, and came down. And everybody clapped. Fly out along the whiskers, all of them, and click your heels at the end.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 189fda41803a72f42612a829bde04c9f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 45be5742d8ed9f412cb62a5a197fffb1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 15347200
+    RestlessExitVolume: 15344000
+    FrenzyEnterVolume: 15394600
+    FrenzyExitVolume: 15385000

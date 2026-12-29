@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One More and Then I Will Have My Lunch Cell Config
+  m_EditorClassIdentifier:
+  CellName: One More and Then I Will Have My Lunch
+  Description: He was sixteen. There had been a flood, and it left some snakes on the sand, and there was no shade, and in the morning they were all dead. And he sat down and he cried about it, and he went and asked the old men, and they said, well, you had better grow something. So he got a stick. You make a hole with it, and you put in another stick, and you go along a bit. That was all he had. And he did twenty, and then he had his lunch. And he went back the next day. He did that for about forty years. Nobody knew. He did not say. And then one summer a hundred elephants walked into a village, and the men from the forest went to find out where they had come from, and they said, there is no forest here. And there was. It was bigger than the one in New York. And there was a man in it with a stick, and he said, oh, hello. Fly in with the boat, along the new ones, up over the old ones, once round the light, and out behind the elephants. Do not hold him up. He has got to do another twenty.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: aa0ad7a55e8f7eb801d2b215e65a484e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: f21aa3f1deefaa42f8b755908253c3a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f6af806d3440e70f8eee062c7b3a0de9, type: 3}
+  Sky: {fileID: 2100000, guid: 370bf5db2b79a652220e5b33883dc7f2, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0065dd15b1c5864fcce64e030fc8d3c3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6062165617ee3fc6b505c52de815c30e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 10793200
+    RestlessExitVolume: 10790000
+    FrenzyEnterVolume: 10840600
+    FrenzyExitVolume: 10831000

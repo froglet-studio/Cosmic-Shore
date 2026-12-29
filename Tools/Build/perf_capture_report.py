@@ -207,7 +207,7 @@ def print_report(bundles, top):
     keys = [("fps", "fps", "{:.1f}"), ("frameMs", "frame ms", "{:.1f}"), ("cpuBusy", "CPU busy ms", "{:.1f}"), ("cpu", "CPU ms", "{:.1f}"),
             ("gpu", "GPU ms", "{:.1f}"), ("idle", "idle ms", "{:.1f}"), ("p50", "p50 ms", "{:.1f}"), ("p95", "p95 ms", "{:.1f}"),
             ("p99", "p99 ms", "{:.1f}"), ("max", "max ms", "{:.1f}"), ("gcKB", "GC KB/frame", "{:.1f}"), ("draws", "draws", "{:.0f}"),
-            ("setPass", "setPass", "{:.0f}"), ("prismEnts", "prism entities", "{:.0f}"), ("allocMB", "managed MB", "{:.0f}"), ("spikes", "spike frames", "{:.0f}")]
+            ("setPass", "setPass", "{:.0f}"), ("prismEnts", "prism entities", "{:.0f}"), ("allocMB", "Unity alloc MB", "{:.0f}"), ("spikes", "spike frames", "{:.0f}")]
     for k, name, f in keys:
         line = f"   {name:<16} {fmt(fa[k], f):>10}"
         if fb:
@@ -261,6 +261,16 @@ def print_report(bundles, top):
         text = (a.get(key) or "").strip()
         if text:
             print(f"   {key}: " + text.replace("\n", "\n      ")[:1500])
+    mem = a.get("memory") or {}
+    if mem:
+        # MemoryCensus (2026-12-19): allocMB says memory grew; this says what. A leak is the same runtime name,
+        # many copies, growing between captures of one editor session.
+        print(f"\n-- 5. memory (up {mem.get('uptimeMin', 0):.0f} min, {mem.get('playSessionsSinceReload', 0)} Play session(s) since scripts reloaded)")
+        print(f"   managed {mem.get('monoUsedMB', 0):,} of {mem.get('monoHeapMB', 0):,} MB heap · graphics driver {mem.get('gfxDriverMB', 0):,} MB")
+        for t in mem.get("types") or []:
+            print(f"   {t.get('type', '?'):<16} {t.get('count', 0):>8,} = {t.get('mb', 0):>6,} MB   runtime-made {t.get('runtimeCount', 0):>7,} = {t.get('runtimeMB', 0):>6,} MB")
+        for line in mem.get("topRuntime") or []:
+            print(f"     {line[:150]}")
     log = a.get("log") or []
     if log:
         print(f"   console during capture ({len(log)} distinct):")

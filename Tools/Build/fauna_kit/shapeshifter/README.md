@@ -18,6 +18,7 @@ The designed kit bodies are the normal fauna it converts into.
 | `ss_export.py` | everything the page needs, as one JSON |
 | `corpus.py`, `corpus/` | every form's matched genome, kept in the repository; `add` brings a new fit in without moving any other |
 | `unity_export.py` | the GAME's library (`Assets/_SO_Assets/Shapeshifters/ShapeshifterLibrary.bytes`) and the harness's reference |
+| `murmuration/fields.py`, `train.js`, `score.js` | a colony's mimic field (the shape a swarm gathers into): build, check, look at and optionally train one, from the repository alone |
 | `sync.py` | one command from "a fauna was added or reshaped" to "the game's shapeshifter can be it" (`/shapeshifter-sync`) |
 | `page.html`, `page_*.js`, `build.js` | the page (one self-contained file; three.js from cdnjs) |
 | `test/page_test.js` | the page's own bars, headless |

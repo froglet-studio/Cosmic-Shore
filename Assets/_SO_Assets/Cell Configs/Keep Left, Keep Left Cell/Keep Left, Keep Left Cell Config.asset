@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Keep Left, Keep Left Cell Config
+  m_EditorClassIdentifier:
+  CellName: Keep Left, Keep Left
+  Description: It opens its mouth, and they drive in, one behind the other, and a man in a yellow coat waves both his arms. Then it opens the other end, and they all drive out, and it is another country.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5c650e50e6b35d23314d8bebe0da1921, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 47551c9463cf5465018740cb01f08b7c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b30bce7941e338803e82fb979f45ebd0, type: 3}
+  Sky: {fileID: 2100000, guid: 75e4d6dee28b0b1229536b589fc9b515, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 036dbf23c1395b652a90c6c8c896aa23, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 905fb943e39bf89e64a77ec7c5270e85, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 18600
+    FrenzyExit: 18000
+    RestlessEnterVolume: 81246200
+    RestlessExitVolume: 81243000
+    FrenzyEnterVolume: 81292600
+    FrenzyExitVolume: 81283000

@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-17-match-replay-recording-is-on-again-by-de-01596a",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-17T11:42:54+00:00",
+  "area": "Replay uploader and Froglet Compute's trainer recordings",
+  "summary": "Match replay recording is on again by default (ReplayConfigSO Record Matches = true). The uploader's ForceRecordForUploader is now redundant while it stays on (kept, harmless); its README line updated. The trainer's forced-on line is unchanged, comment only.",
+  "branch": "claude/kind-brahmagupta-9hdbtl",
+  "commit": "57872fbc0"
+}

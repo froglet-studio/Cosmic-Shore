@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is a Very Nice One, but It Is Not His Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is a Very Nice One, but It Is Not His
+  Description: The core is the one that came. Count Balthazar has not seen himself for six hundred years. He does his parting by feel. And there was a place that you could write to. You send off a hair, and you say which sort of frame, and it comes in six to eight weeks. And it came on a Wednesday, and he got all of the straw off, and he stood up very straight, and there was a dentist. He has got glasses. He has got a white coat on, and a pen. The Count put his hand up, and the dentist put his hand up. It is a bit late, it is about half a second. And he has tried it in all the others, he has got four hundred, and it is a dentist in every one. He was going to send it back. He had found the string. But it had smiled at him. You do forget. And now they do their teeth together, of an evening, and it does the backs, and so he does the backs. It looks at his two long ones for rather a while. On Sunday it breathed on the glass, and it wrote, backwards, does that one hurt. And it did. He had not thought that anybody would know. And there is a dentist in Droitwich who went to have a shave, and there was a man in a cloak in it, trying ever so hard to keep up. He had a look at the form. It says, are you satisfied with your reflection. And he has thought about it, and he has put, it is an improvement.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0fef3d1e4042ae2424ff958027f08c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7aad5065b6dda4f73ef3816afb5074a5, type: 3}
+  Sky: {fileID: 2100000, guid: cdf1e3f16521e0ae28c3506fcfc51e93, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 700e305d3730eb1e8854efc9b5070f87, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ce0073a4fb1b05ad8c23fdbd1566b2ad, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12900
+    RestlessExit: 12700
+    FrenzyEnter: 24200
+    FrenzyExit: 23600
+    RestlessEnterVolume: 197908200
+    RestlessExitVolume: 197905000
+    FrenzyEnterVolume: 197971600
+    FrenzyExitVolume: 197962000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Says It Is From the Council Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Says It Is From the Council
+  Description: There is one room and one hole, and the hole is the door and the window. It is exactly as wide as your mother. That is the whole idea of it. The person who made the box knew about cats. So there is a cat, and it can get one eye to the hole, or it can get one paw in it, and it cannot do both at the same time, and it has been thinking about that since six o'clock. It has tried being quiet. It has tried saying it was somebody else. Your mother is up in the corner with her wings out and is making herself as big as a goose. Your brother thinks that anything that comes to the door has got food, and has his mouth open. The core is the eye. It is very beautiful, in its way. It has not blinked yet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9bf3c3613298c9b2bf00586c8d1778d6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5f88fbadf79f87505b374b2642930136, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 94810efb477c4eb750d0a068fa5b8226, type: 3}
+  Sky: {fileID: 2100000, guid: ea5809cef41413fa6cf9cf2ef54ab8b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8f526684c23be4219d4deb7c33446dd8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cd1db07bfbb9a5d061cb6cae2d85b19a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 20300
+    FrenzyExit: 19700
+    RestlessEnterVolume: 78678200
+    RestlessExitVolume: 78675000
+    FrenzyEnterVolume: 78734600
+    FrenzyExitVolume: 78725000

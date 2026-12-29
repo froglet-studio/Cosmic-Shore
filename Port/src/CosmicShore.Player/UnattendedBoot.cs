@@ -1,5 +1,4 @@
 using System;
-using System.Reflection;
 using CosmicShore.Engine;
 
 namespace CosmicShore.Player
@@ -16,11 +15,11 @@ namespace CosmicShore.Player
     /// </list>
     /// Without this every unattended run (<c>--train</c>, <c>--race-judge</c>) sat in the Authentication scene
     /// forever: the overlay's wait was added to the boot after the trainer was written (2026-11).
-    /// It is used only by runs that have no person; a windowed or <c>--arcade</c> run still answers the prompts.
+    /// It is used only by runs that have no person: --train, --race-judge, a headless <c>--arcade</c> run and a windowed
+    /// <c>--arcade</c> run with a control port (an agent's). A windowed run a person plays still answers the prompts.
     /// </summary>
     internal static class UnattendedBoot
     {
-        const BindingFlags Any = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
         static bool _skippedName;
 
         /// <summary>Call once per frame while the run has not reached the menu.</summary>
@@ -36,10 +35,10 @@ namespace CosmicShore.Player
             if (_skippedName) return;
             var auth = CosmicShore.Engine.Object.FindAnyObjectByType<CosmicShore.Core.AuthenticationSceneController>();
             if (!auth) return;
-            if (auth.GetType().GetField("_awaitingPlayerInput", Any)?.GetValue(auth) is not true) return;
+            // Parked on the sign-in window it presses Play as guest and answers false; true once the username step is skipped.
+            if (!auth.SkipUsernameStepUnattended()) return;
             _skippedName = true;
             Console.WriteLine("[unattended] skipping the username step (no name claimed)");
-            auth.GetType().GetMethod("NavigateToMainMenu", Any, null, Type.EmptyTypes, null)?.Invoke(auth, null);
         }
     }
 }

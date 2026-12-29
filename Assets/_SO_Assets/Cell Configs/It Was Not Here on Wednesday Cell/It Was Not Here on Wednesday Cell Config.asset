@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Not Here on Wednesday Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Not Here on Wednesday
+  Description: A fishing boat saw smoke, and went to help, and it was not a ship. It was an island. It was as big as a table, and by tea time it was as big as a school. Now it has got a hill, and the hill is throwing hot rocks at everybody. Two countries have sent somebody with a flag, and one of the flags has melted. Nothing has ever lived here. Then a seal came and lay on it. Then one fly, that was blown here by mistake, and is very cross. There is a seed in the mud on that gull's foot. A lady comes once a year with a clean pair of boots and writes everything down. This year she wrote, one tomato. Nobody is saying anything, but it was from somebody's sandwich.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6167454db7016f893acaa7903b198c67, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3c2d7613d950558624153e8a5f186705, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5e36617be49cee208d86efabaff54a10, type: 3}
+  Sky: {fileID: 2100000, guid: 4da1e48da39d417188efcf6190424db1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b8f6a4623975dda7b90fc2ae3c4cbffb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 64e095220da020273cb351fd935ac754, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 18100
+    FrenzyExit: 17500
+    RestlessEnterVolume: 62470200
+    RestlessExitVolume: 62467000
+    FrenzyEnterVolume: 62517600
+    FrenzyExitVolume: 62508000

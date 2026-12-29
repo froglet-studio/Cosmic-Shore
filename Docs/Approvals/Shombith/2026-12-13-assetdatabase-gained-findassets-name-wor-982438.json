@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-13-assetdatabase-gained-findassets-name-wor-982438",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-13T12:18:33+00:00",
+  "area": "the Amoebius EditMode test shim (Tools/Build/prisma_edit_mode_tests/shim/UnityEditorShim.cs)",
+  "summary": "AssetDatabase gained FindAssets (name words + t:Type, by extension or by the asset's m_Script class), AssetPathToGUID and GUIDToAssetPath; SerializedProperty was rewritten around a getter/setter so it has arraySize, GetArrayElementAtIndex, FindPropertyRelative and vector/colour values. prisma_edit_mode_tests/run.sh uses the same shim and is otherwise unchanged",
+  "why": "71-78 of 699 EditMode test files did not compile headless for want of these; ShapeshifterTests and 6 other files now run",
+  "branch": "claude/headless-bug-hunt",
+  "commit": "ba92271bd",
+  "paths": [
+    "Tools/Build/prisma_edit_mode_tests/shim/UnityEditorShim.cs"
+  ]
+}

@@ -38,7 +38,9 @@ namespace CosmicShore.Tests
             Object.DestroyImmediate(fresh);
 
             var config = LoadConfig();
-            Assert.AreEqual(HoleLook.Mobile, config.Look,
+            // 2026-12-13: the shipped look is LensLite (Docs/BLACK_HOLE.md §5.5): horizon holes bend through
+            // BlackHoleLensLite.shader, smooth wells and waves keep this glow; neither is the Studio lens.
+            Assert.AreNotEqual(HoleLook.StudioLens, config.Look,
                 "the shipped BlackHoleConfig is on the Studio lens look: every phone pays the full-screen copy, the depth " +
                 "texture and the prism / hull stretch again (Docs/BLACK_HOLE.md §5.4).");
             Assert.IsFalse(config.SpaceWarp);

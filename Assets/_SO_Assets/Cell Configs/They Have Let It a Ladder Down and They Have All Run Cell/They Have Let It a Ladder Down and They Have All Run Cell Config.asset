@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Let It a Ladder Down and They Have All Run Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Let It a Ladder Down and They Have All Run
+  Description: There's a village in India and there's a well. And there's a noise coming out of it in the morning. So the lady's looked over, and there's a leopard. It's swimming round. It's been after a cat. And it's looked up at her. And there's soon forty people looking down, and it's looking up, and somebody's chucked it a tyre. So it's sat on the tyre. And they've had a talk about it. And they've got the long ladder, and they've tied it on, and they've let it down. And then somebody's thought. And they've all looked at the ladder. And they've all gone. You never heard so many doors. And it's come up very careful, one foot and then another foot. And it's looked over the top. And there's nobody there. And there's the cat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: ec948d1726dae161d97bbaf3eaaefa6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d68c31a9823f984fc90e4f1ec5c7a291, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bdb35d0ffd12f78ce23c3472a33a2513, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 91114200
+    RestlessExitVolume: 91111000
+    FrenzyEnterVolume: 91163600
+    FrenzyExitVolume: 91154000

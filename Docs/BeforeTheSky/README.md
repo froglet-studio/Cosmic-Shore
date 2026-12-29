@@ -27,7 +27,9 @@ Everything here is design (rules and mechanics), not canon; `Docs/Canon/OWNERSHI
   available; abilities are drafted, with basics for everyone, by Windrift's rules, and **characters move between the
   two games**.
 - **Contraptions are the core system**: mechanics like Zelda's, supplemented by etherion physics
-  (provisionally the five etherion laws, refined in use; `finding:etherion-two-models`). Near-zero inventory, no grind, no mining or crafting monotony.
+  (provisionally the five etherion laws, refined in use; `finding:etherion-two-models`), plus Law VI, the Tide
+  (Garrett, 2026-12-19, `Docs/Lore/HyperSea/THE_TIDE.md`): one clock for the whole world, every etherion effect runs
+  forward in it, and on Tumult's ground (stretch 1) physics is exact ordinary relativity. Near-zero inventory, no grind, no mining or crafting monotony.
 - **Terminal gadgets are magic items**: they do not follow the contraption physics and take in etherion crystals;
   vessels are one. Raw etherion works on the contraption physics; a player carrying a crystal can do basic things of
   its element. Gadgets break the contraption rules but always pay in crystals (`finding:gadgets-outside-the-laws`, answered).

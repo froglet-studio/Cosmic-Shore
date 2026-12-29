@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Could Have Just Said Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Could Have Just Said
+  Description: There was a king and he had got his army all the way round the town, and nobody could get out, and there was not a lot left to eat. So a young man swam over the river in the night with a knife under his coat. And he walked into the camp. And it was pay day. And there were two men sitting at a table and they had both got very good clothes on. And everybody was going up to one of them. And he did not like to ask. So he picked. And he picked the one who did the wages. And they all got hold of him, and they took him to the king, who was the other one. And the king said, you are going to tell me everything, or I will put you on that fire. And the young man looked at the fire. And he said, what, this one. And he put his hand in it. And he did not take it out again. And he just went on talking, about how there were three hundred more at home, and they had all put their names down, and he had only got to go first. And there was a smell. And the king had gone a very funny colour. And he said, take it out, please take it out, go home, you can have your knife back. And then he thought about the three hundred. And he packed up all of his tents. And they called the young man Lefty after that. It was a present, he said, and he did not mind it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1baec7624dcfd53e785d6f62f8117f30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81d39003dc676e12ce9b2b46e323b1fc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6d9c1fde336ca6bc608fc0670b77b272, type: 3}
+  Sky: {fileID: 2100000, guid: 4b6aa61999442f0af12d23f6bb1cc700, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 87395019aa44c439a6fef4c1424a5fc5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3e00f6bdcdb52e06f7f950af31f52441, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 63780200
+    RestlessExitVolume: 63777000
+    FrenzyEnterVolume: 63826600
+    FrenzyExitVolume: 63817000

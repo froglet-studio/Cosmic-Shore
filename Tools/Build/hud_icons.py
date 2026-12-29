@@ -36,7 +36,7 @@ def guid_paths(repo: str = str(REPO)) -> dict:
         except OSError:
             continue
         if m:
-            out[m.group(1)] = str(meta.relative_to(repo))[:-5]
+            out[m.group(1)] = meta.relative_to(repo).as_posix()[:-5]
     return out
 
 
@@ -124,7 +124,7 @@ def hud_prefabs() -> dict:
         if "abilityIcons:" not in t:
             continue
         hull = re.sub(r"HUDVariant$", "", p.stem)
-        out.setdefault(hull, str(p.relative_to(REPO)))
+        out.setdefault(hull, p.relative_to(REPO).as_posix())
     return out
 
 

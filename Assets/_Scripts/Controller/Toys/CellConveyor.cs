@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Threading;
+using CosmicShore.Core;
 using CosmicShore.Game;
 using CosmicShore.ScriptableObjects;
 using CosmicShore.Utility;
@@ -79,9 +80,9 @@ namespace CosmicShore.Gameplay
         System.Random _rng;
 
         readonly List<TraversalCell> _cells = new();
-        readonly List<CellConfigDataSO> _bag = new();      // shuffle-bag of traversal configs
+        readonly List<TraversalWorld> _bag = new();        // shuffle-bag of traversal worlds
         readonly List<int> _route = new();                 // a voyage's ordered worlds (indices), or empty
-        readonly List<CellConfigDataSO> _worlds = new();   // the route's index space, unshuffled
+        readonly List<TraversalWorld> _worlds = new();     // the route's index space, unshuffled
         int _routeNext;
         readonly Plane[] _frustumPlanes = new Plane[6];
         Camera _cam;
@@ -149,13 +150,44 @@ namespace CosmicShore.Gameplay
         public static float CellSpacingFor(float radius, float scale, float gap) =>
             2f * Mathf.Max(MembraneRadiusFloor, radius) * Mathf.Max(1f, scale) + Mathf.Max(0f, gap);
 
-        /// <summary>A world's membrane radius as authored: a capsule membrane's radius, any other membrane's scale.
-        /// 0 with no membrane.</summary>
-        public static float AuthoredMembraneRadius(CellConfigDataSO config)
+        /// <inheritdoc cref="Cell.AuthoredMembraneRadius"/>
+        public static float AuthoredMembraneRadius(CellConfigDataSO config) => Cell.AuthoredMembraneRadius(config);
+
+        /// <summary>
+        /// One world a corridor may stand: a config held by reference (an authored list), or a place in a cell's own
+        /// list. What the corridor plans with (the name, the membrane's size) is in the <see cref="Listing"/>, so a
+        /// world in a cell's catalog is loaded only when its turn comes to be stood (<see cref="Config"/>).
+        /// </summary>
+        public readonly struct TraversalWorld
         {
-            var prefab = config ? config.MembranePrefab : null;
-            if (!prefab) return 0f;
-            return prefab.TryGetComponent<CapsuleMembrane>(out var cm) ? cm.Radius : prefab.transform.localScale.x;
+            readonly CellConfigDataSO _config;
+            readonly Cell _cell;
+            readonly int _index;
+
+            public readonly CellListing Listing;
+
+            public TraversalWorld(CellConfigDataSO config)
+            {
+                _config = config;
+                _cell = null;
+                _index = -1;
+                Listing = Cell.ListingOf(config);
+            }
+
+            public TraversalWorld(Cell cell, int index)
+            {
+                _config = null;
+                _cell = cell;
+                _index = index;
+                Listing = cell ? cell.ListingAt(index) : default;
+            }
+
+            /// <summary>The world's config, loaded now if its cell lists it by key.</summary>
+            public CellConfigDataSO Config => _config ? _config : _cell ? _cell.ConfigAt(_index) : null;
+
+            /// <summary>The same world as <paramref name="other"/>: the same config, or the same place in the same list.</summary>
+            public bool Same(in TraversalWorld other) =>
+                _config ? _config == other._config : !other._config && _cell == other._cell && _index == other._index;
         }
 
         // The cell the Ark last left (its core reached, the corridor advanced): the departure anchor of the Ark's
@@ -224,17 +256,40 @@ namespace CosmicShore.Gameplay
         /// shuffle-bag and a route both draw from this; a route's indices count into it.
         /// </summary>
         public static void TraversalWorlds(IReadOnlyList<CellConfigDataSO> authored, Cell template,
-            List<CellConfigDataSO> into)
+            List<TraversalWorld> into)
         {
             into.Clear();
-            IReadOnlyList<CellConfigDataSO> source = authored is { Count: > 0 }
-                ? authored
-                : template ? template.AvailableConfigs : null;
-            if (source == null) return;
-            foreach (var config in source)
-                if (config && config.EnvironmentPrefab && config.EnvironmentPrefab is not SpawnableCrystalWormhole
-                    && !into.Contains(config))
-                    into.Add(config);
+            if (authored is { Count: > 0 })
+            {
+                foreach (var config in authored)
+                    if (config) AddTraversalWorld(new TraversalWorld(config), into);
+                return;
+            }
+
+            // The template's own list, by listing: a cataloged cell's worlds are counted and ordered here without
+            // one of them being loaded (Cell.ConfigList.cs).
+            if (!template) return;
+            bool byKey = template.ListsByCatalog;
+            int count = template.ConfigCount;
+            for (int i = 0; i < count; i++)
+            {
+                // A list of references can name a config twice: take it as the config, so the second is passed over.
+                var held = byKey ? null : template.ConfigAt(i);
+                AddTraversalWorld(held ? new TraversalWorld(held) : new TraversalWorld(template, i), into);
+            }
+        }
+
+        static void AddTraversalWorld(in TraversalWorld world, List<TraversalWorld> into)
+        {
+            if (!world.Listing.HasEnvironment || world.Listing.IsCrystalWormhole) return;
+            for (int i = 0; i < into.Count; i++)
+                if (into[i].Same(world)) return;
+            into.Add(world);
+        }
+
+        static void AddAsAuthored(IReadOnlyList<CellConfigDataSO> cells, List<TraversalWorld> into)
+        {
+            foreach (var config in cells) into.Add(new TraversalWorld(config));
         }
 
         /// <summary>
@@ -284,11 +339,11 @@ namespace CosmicShore.Gameplay
             // corridor back onto itself.
             // The corridor's membranes, for the gap spacing: the largest any of its worlds authors.
             _membraneRadius = MembraneRadiusFloor;
-            var worlds = new List<CellConfigDataSO>();
-            if (cfg is { RouteWorldsAsAuthored: true, Cells: { Count: > 0 } }) worlds.AddRange(cfg.Cells);
+            var worlds = new List<TraversalWorld>();
+            if (cfg is { RouteWorldsAsAuthored: true, Cells: { Count: > 0 } }) AddAsAuthored(cfg.Cells, worlds);
             else TraversalWorlds(cfg.Cells, _template, worlds);
             foreach (var world in worlds)
-                _membraneRadius = Mathf.Max(_membraneRadius, AuthoredMembraneRadius(world));
+                _membraneRadius = Mathf.Max(_membraneRadius, world.Listing.MembraneRadius);
 
             float hostRadius = Mathf.Max(1200f, _template.MembraneRadius);
             Vector3 first = origin + _heading * (hostRadius + Spacing * 0.5f);
@@ -381,8 +436,42 @@ namespace CosmicShore.Gameplay
             if ((arkPosition - record.Centre).sqrMagnitude > clear * clear) record.RetireQueued = true;
         }
 
+        // The world whose sky is showing and how far in the camera is, so the sky is only asked for when that changes.
+        Material _sky;
+        float _skyArrival;
+
+        /// <summary>
+        /// The sky of the world the CAMERA is in (<c>CellConfigDataSO.Sky</c>): the scene's own in the open water between
+        /// worlds and in a world that names none. A traversal cell never sets it itself (<see cref="Cell.IsSatellite"/>),
+        /// because three stand at once and only here is it known which one is being flown.
+        /// </summary>
+        void TickSky()
+        {
+            if (!_cam) _cam = Camera.main;
+            if (!_cam) return;
+
+            Vector3 eye = _cam.transform.position;
+            Material sky = null;
+            float arrival = 0f;
+            for (int i = 0; i < _cells.Count; i++)
+            {
+                var record = _cells[i];
+                if (!record.Cell || !record.Config || !record.Config.Sky) continue;
+                float into = SkyPassage.Arrival(Vector3.Distance(eye, record.Centre), record.Cell.MembraneRadius, Spacing * 0.5f);
+                if (into <= arrival) continue;
+                sky = record.Config.Sky;
+                arrival = into;
+            }
+
+            if (sky == _sky && Mathf.Approximately(arrival, _skyArrival)) return;
+            _sky = sky;
+            _skyArrival = arrival;
+            PlatformRenderApplier.ShowSkyPassage(this, sky, arrival);
+        }
+
         void Update()
         {
+            TickSky();
             if (IsDraining) return;
             for (int i = 0; i < _cells.Count; i++)
             {
@@ -661,12 +750,12 @@ namespace CosmicShore.Gameplay
                 {
                     // An Ark escort names its worlds exactly, environment or not (a bare world's flora and fauna are
                     // the whole of it); every other route keeps the traversal filter.
-                    if (_cfg is { RouteWorldsAsAuthored: true, Cells: { Count: > 0 } }) _worlds.AddRange(_cfg.Cells);
+                    if (_cfg is { RouteWorldsAsAuthored: true, Cells: { Count: > 0 } }) AddAsAuthored(_cfg.Cells, _worlds);
                     else TraversalWorlds(_cfg?.Cells, _template, _worlds);
                 }
                 if (_worlds.Count == 0) return null;
                 int index = _route[_routeNext++] % _worlds.Count;
-                return _worlds[index < 0 ? index + _worlds.Count : index];
+                return _worlds[index < 0 ? index + _worlds.Count : index].Config;
             }
 
             if (_bag.Count == 0)
@@ -693,7 +782,7 @@ namespace CosmicShore.Gameplay
 
             var next = _bag[^1];
             _bag.RemoveAt(_bag.Count - 1);
-            return next;
+            return next.Config;
         }
 
         // ── Retiring a traversal cell ────────────────────────────────────────
@@ -898,6 +987,7 @@ namespace CosmicShore.Gameplay
                 if (record.Runtime) Destroy(record.Runtime);
             }
             _cells.Clear();
+            if (_sky && !sceneClosing) PlatformRenderApplier.ShowSkyPassage(null, null, 0f);
 
             // Anything a cancelled drain orphaned. Not a scene-unload concern (that sweeps
             // everything anyway) - it is the toybox root being torn down while the scene lives.

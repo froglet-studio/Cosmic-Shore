@@ -6,7 +6,7 @@ the loops' own `measure`) and the blind spots; the snapshot adds the numbers.
 
 | File | Holds |
 | --- | --- |
-| `live.json` | Answers of the Froglet Analytics server's read routes for the last N days, release builds: the console pages (overview, retention, FTUE, economy, social, Toybox, data health), the switchable charts split by game mode, vessel and element, and with an admin key each event's weekly rows and the plays per mode, vessel, intensity and week. Aggregates only. |
+| `live.json` | Answers of the Froglet Analytics server's read routes for the last N days, release builds: the console pages (overview, retention, FTUE, economy, social, Toybox, data health), the switchable charts split by game mode, vessel and element, and with an admin key each event's weekly rows and the plays per mode, vessel, intensity and week. Aggregates only. | Also `website.traffic`: the website's visits by channel and source (LinkedIn, TikTok, Google, ...) from `/v1/traffic?game=website`, which the `data` view shows as **Website traffic** (`web:` nodes, lens `data-website-visits`).
 
 **Where the data lives.** The game sends every event to Froglet Analytics (`Tools/Analytics/server/`, on the Oracle
 VM; `serverUrl` in `Assets/Resources/FrogletAnalyticsConfig.asset`) and to UGS Analytics. The schema is

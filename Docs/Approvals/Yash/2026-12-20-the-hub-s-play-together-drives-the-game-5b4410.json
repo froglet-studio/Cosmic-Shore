@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-20-the-hub-s-play-together-drives-the-game-5b4410",
+  "to": "Yash",
+  "by": "Shombith",
+  "date": "2026-12-20T07:27:58+00:00",
+  "area": "Multiplayer (Amoebius party and online play)",
+  "summary": "The Hub's Play together drives the game's own party through new control-port verbs (party invite/accept/leave, join MODE; Port/src/CosmicShore.Player/HubParty.cs), and the warm engine can start online (amoebius://warm ...&online=1). PlayerBoot now sets the game loop's SynchronizationContext before RuntimeInitialize, so MainThreadDispatcher captures it: before, every invite's lobby save threw a NullReferenceException in Amoebius after the request went out.",
+  "branch": "claude/project-thread-ypo8b1",
+  "commit": "81810de31"
+}

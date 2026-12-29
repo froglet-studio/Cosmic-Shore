@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: On the First Warm Day Cell Config
+  m_EditorClassIdentifier:
+  CellName: On the First Warm Day
+  Description: It is forty below up there in the winter. So they go down the hole. It is not a very big hole. There are about nine thousand of them. They get as deep as they can, and they lie on top of one another, and nobody says anything until April. And then one morning a bit of sun comes down and touches the one at the top, and he gives the one under him a nudge. By dinner time it looks as if the ground has started to boil. The people from the village have put a fence round it with some chairs. They do not bite. They would like to get past. The core is the ones in the middle. They have been in the middle since October, and it is lovely and warm in there, and they have not yet been told that they can come out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7bf1e5c8bd868dbbe2cbf9a069357b82, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ec65b06330ff33210ea18df457ec2782, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2f336bc43ec7d61fe326b58eda612493, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2ac0ee1d3a883158f5e6b51db80deba5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 15400
+    RestlessExit: 15200
+    FrenzyEnter: 29700
+    FrenzyExit: 29100
+    RestlessEnterVolume: 204695200
+    RestlessExitVolume: 204692000
+    FrenzyEnterVolume: 204754600
+    FrenzyExitVolume: 204745000

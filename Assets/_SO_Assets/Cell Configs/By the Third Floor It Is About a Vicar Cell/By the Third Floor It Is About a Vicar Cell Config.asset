@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: By the Third Floor It Is About a Vicar Cell Config
+  m_EditorClassIdentifier:
+  CellName: By the Third Floor It Is About a Vicar
+  Description: The core is the tank. Everything that anybody has been told not to tell is in there, and it has got a padlock on. It is a good strong tank. But they only ever tell one person, and that is how it gets out. There is a weep in it, about half way round. It is hardly anything. It goes along the pipe, and up, and there is somebody on every landing with an ear against it, and they tell the next one. At the bottom it is about a lady who has bought a hat. On the first floor it was a very big hat. By the third floor it is about a vicar. At the top they have rung the papers. The plumber has come, and he has put a bucket under it, and he has had a listen. He has gone quite red. He says that he cannot say, but between you and him and the bucket he would not go there on a Tuesday.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 06a3704c41c27f9ca887f555c38757ad, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5a8aeff122ab6849336f66592c71efd8, type: 3}
+  Sky: {fileID: 2100000, guid: 96987931d16658bbe52e21e14a2f35ff, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f2499717e8dd637a10471a2b4a215d61, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a8ef8c22b58c722bf06fbd41232fc172, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11700
+    RestlessExit: 11500
+    FrenzyEnter: 25700
+    FrenzyExit: 25100
+    RestlessEnterVolume: 95779200
+    RestlessExitVolume: 95776000
+    FrenzyEnterVolume: 95835600
+    FrenzyExitVolume: 95826000

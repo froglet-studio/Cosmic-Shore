@@ -5,13 +5,36 @@ description: Work on the FAUNA LADDER - one body for every prism count from 1 to
 
 # The fauna ladder: a body for every prism count, and the sizes above it
 
-**Lab work.** Nothing here is in Unity and nothing has been seen in the editor. Code: `Tools/Build/fauna_kit/ladder/`.
+Code: `Tools/Build/fauna_kit/ladder/`. This is the lab; the game reads what it makes (next paragraph).
 Record: `Docs/Studios/FAUNA_LADDER.md` (the rung table, the bars, what is the owner's to decide).
 
 **The ladder is in the game as the SHAPESHIFTERS** (`/shapeshifter`): every rung body and colony part is a form a
 shapeshifter takes, and the kaiju colonies circle the Shapeshifters cell. After ANY new or reshaped rung body, colony
 or member part, run `/shapeshifter-sync` (`python3 Tools/Build/fauna_kit/shapeshifter/sync.py run`), or the game's
 library is stale and its `--check` fails.
+
+## 0. From an idea to a creature of the shapeshifters' standard
+
+Every creature Garrett called the best went through all of these. Skipping one is how a rushed body happens.
+
+| step | do | done when |
+|---|---|---|
+| 1 pick the size | 1 to 20 prisms: one body (section 3). Over 20: a colony of one-crystal members (section 6). A crowd that moves as one: the murmuration flocks (`Docs/MURMURATION_FAUNA.md`) | |
+| 2 pick the animal | something none of the kit's bodies does: list what it is, how it MOVES, and its one signature. Check the name is free | the signature fits in one sentence |
+| 3 body | `/fauna-maker` steps 1 to 5, or `references/brief_colony.md`. Whole icon in one plane, signature exaggerated, surfaces not sticks | the check passes and you have looked at four or more rounds |
+| 4 does it read | the blind naming test, two fresh judges (section 7) | both name it, or you say plainly that they did not |
+| 5 is it a star | the look pass, `references/brief_look.md`; a redesign must win a blind A/B (`ab.py`) | every judge picks the new one |
+| 6 elements | one body: four forms (`/fauna-maker` 6.5). Colony: `RECIPE` and `EXPRESSES` (`recipes.py check`) | the four differ in outline; the roster stays balanced |
+| 7 motion | `/fauna-motion`: its family, a rendered clip looked at, how it turns | the clip shows the animal's own movement |
+| 8 game | one body: `unity_port.py` (`/fauna-maker`, Into Unity). Every body: `/shapeshifter-sync`, which also gives a colony its mimic field | `sync.py --check` passes |
+| 9 hand back | pictures and a clip, both judges' words, what only Unity can show, and how much better it could get for how much more time | |
+
+**Worked example, made by following only these skills (2026-12-21): `specs/spanish_dancer.py`**, a sea slug that swims
+by a wave down its skirt. Round 1 was a wide skirt with a gap down the middle and read as a butterfly or a ray. It
+became a slug when the skirt was made a long oval joined to the body, the horns thick and ringed, and the gills a flower
+beyond the hem: proportions, not detail. The outline check named a hull it resembled (0.33); exaggerating the
+three signature parts, not tuning numbers, took it to 0.41. Two blind judges both said "sea slug (nudibranch)" first
+and gave the skirt, the horns and the gills as their reasons.
 
 ## 1. The rules (Garrett, 2026-12-11; do not re-derive, do not soften)
 
@@ -68,6 +91,7 @@ sh     Tools/Build/fauna_kit/ladder/test/run.sh               # rebuild the page
 | `ladder/colony.py`, `parts/`, `colonies/` | colonies of one-crystal members: `layout(c)` for EVERY crystal count |
 | `ladder/nca/` | the learned ladder: one goal-conditioned Growing NCA, goal = prism count (section 8) |
 | `ladder/page.html`, `colony_view.js`, `build.js` | the page: rail of 20 rungs, Kill / Feed / Assassin, colonies, cell-ring ruler |
+| `ladder/ab.py` | the blind before-and-after a redesign must win (`references/brief_look.md`) |
 | `ladder/outline.py` | the after-the-batch outline table, with the vessel hulls (section 3, step 4) |
 | `ladder/test/` | the page's headless tests; its README says what they need (three.js r128 at `$THREE_JS`, scratch in `$LADDER_WORK`) |
 
@@ -230,10 +254,11 @@ def motion(c, sts): ... # optional per-station numbers for the one motion formul
   largest count whose recipe is a subset, then the nearest mix) and how members split; `sheet <dir>` renders the roster
   (wire by domain, prisms by element). The game reads the same table (`ShapeshifterRecipes.bytes`, `/shapeshifter`).
   `COLONY["buds"] = True` makes a colony reproduce by budding at its full count (the Volvox).
-- To hand a species to another maker, send `references/brief_colony.md`.
+- To hand a species to another maker, send `references/brief_colony.md`. To make a species that passes its bars look
+  better, `references/brief_look.md`.
 - Bars C0 to C7 are printed by `colony.py check <species>`; all must pass. Then sheets at the top count, the bottom
   count and one above `hurt_to`: a stranger must name the animal at all three.
-- Worked examples: `whale` (Big, one straight chain), `volvox` (Big, cells on a sphere that close up as one leaves),
+- There are 27 species (`ladder/colonies/`), all in the game. Worked examples: `whale` (Big, one straight chain), `volvox` (Big, cells on a sphere that close up as one leaves),
   `siphonophore` (Giant, literal science), `lionsmane` (Giant, a dome with a curtain; joints solved one by one),
   `kraken` (Kaiju, eleven chains off a hub, an explicit wither order), `dragon` (Kaiju, bonkers: each ring's direction
   comes from its PLACE, so survivors do not move), `leviathan` (Kaiju, a wing as a lattice of spar chains).
@@ -250,7 +275,9 @@ def motion(c, sts): ... # optional per-station numbers for the one motion formul
 | does it READ as the animal | `blind.py`, then fresh readers | see below |
 | the kit's own gates | fauna-maker step 7 | as on a clean tree |
 
-**The blind naming test** (the independent check on "a stranger names it"; run it after every batch of bodies):
+**The blind naming test** (the independent check on "a stranger names it"; run it after every batch of bodies).
+For colonies: `blind.py /tmp/ladder/cb --colonies atlas_beetle,whale,nautilus,sailfish,luna_moth --lists 1`, and a second set
+with the new one at `<key>@<hurt_to + 1>`; add its `colony:<key>` row to `blind_meant.py` first. Then:
 1. `blind.py --new --lists 2` draws each body as ONE unlabelled four-view picture under a random id in
    `/tmp/ladder/blind/`, writes shuffled `list_<k>.txt`, and puts the key in the SIBLING folder `/tmp/ladder/blindkey/`
    (`--new`: the ladder's new bodies and rung leaders; no flag: all the lab; `--only a,b`). Every run makes new ids
@@ -345,5 +372,6 @@ The Agent tool blocks the turn until every agent returns, so work goes in WAVES 
   `lab_export.py` (about 40 s; each creature adds roughly 0.7 MB to the 31 MB page), then `verify_lab.cjs`
   (slow: many minutes in a software renderer), then publish to the SAME lab artifact.
 - Unity (only when a person asks): `unity_port.py <name> --dry` exited 0 for all seventeen new `specs/` bodies on
-  2026-12-11. That proves the files generate, nothing about the editor. A larva cannot go until law L4 is decided.
-  A colony has no Unity path yet: the nearest runtime is the worm colony's members (`WormFauna`).
+  2026-12-11. That proves the files generate, nothing about the editor. Larvae go like any species (L4, 2026-12-13).
+  A colony reaches the game through `/shapeshifter-sync` alone: its member parts become forms, a crowd that holds its
+  recipe swarms into its shape (the mimic field) and merges into it. No colony has species configs of its own.

@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: She Has Never Seen One Herself Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 246d9cce34c13b71fed4bc676c4b9121, type: 2}
+  - {fileID: 11400000, guid: a89e9b07c280e3f33619dd23061ab94e, type: 2}
+  - {fileID: 11400000, guid: 73ecfe44eca4010b41d2afc83d6dd459, type: 2}
+  - {fileID: 11400000, guid: f152c2fe2cf93608667a22c88705726e, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 4f38ce67b0eca94f1d0c9ff3cbb670e4, type: 2}
+  - {fileID: 11400000, guid: 9c0ee406b1aa0e7c006e4dfda4271cf8, type: 2}
+  - {fileID: 11400000, guid: 43bed747e71e0b1e41ede5a7eef177f1, type: 2}
+  - {fileID: 11400000, guid: d29620a6e8e057253ba49eefc3d18a48, type: 2}
+  - {fileID: 11400000, guid: 3f42b5c28804c96ec7c6d009e744236e, type: 2}

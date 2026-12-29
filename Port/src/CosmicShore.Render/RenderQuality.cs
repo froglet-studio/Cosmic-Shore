@@ -14,6 +14,12 @@ namespace CosmicShore.Render
         /// <summary>Multisample count for the 3D scene target: 0/1 = off, 2, 4 (Unity's), 8.</summary>
         public static int Msaa = 4;
 
+        /// <summary>
+        /// Vessel hulls drawn opaque. VesselGraph fades a hull out from 8.75 to 6.25 units off the camera so the pilot's own
+        /// vessel never blocks the view; a film camera frames hulls from inside that range and must not lose them.
+        /// </summary>
+        public static bool SolidHulls;
+
         /// <summary>3D resolution multiplier: below 1 renders fewer pixels, above 1 supersamples.</summary>
         public static float RenderScale = 1f;
 

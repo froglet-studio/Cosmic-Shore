@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been Asked if There Is a Man in It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been Asked if There Is a Man in It
+  Description: There's a zoo in China and there's a bear, and it's stood up. And it's got baggy trousers, it's got folds at the back, it looks like it's hired. And it's waving. And somebody's put it on the telephone and they've said, that's a man in a suit. And four million people have looked at it. And they've all said, look at its knees. So the zoo's had to put a notice out. And they wrote it as if it was off the bear. And it said, I'm a sun bear, I'm a small one, this is how I stand. And there was a queue right round to the car park. And they've stood there and they've all said, that's a man. And it's waved. And then it's got a tongue out as long as your arm and it's cleaned its own eyebrows with it. And nobody's said anything.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 459d1edcbea6a97197359e0d9f613d5a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 5a5d2f10a29ac90c19409f52147bb2fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b0a41eb231681317d9b5716555ba5f4f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 49b7fa6be8cf2851947ac0a8dcf75d29, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 55972200
+    RestlessExitVolume: 55969000
+    FrenzyEnterVolume: 56024600
+    FrenzyExitVolume: 56015000

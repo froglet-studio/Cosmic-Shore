@@ -185,7 +185,12 @@ namespace CosmicShore.Gameplay
             if (req.ReturnDelay > 0f)
                 await UniTask.Delay(TimeSpan.FromSeconds(req.ReturnDelay));
 
-            if (proj && proj.FlightGeneration == generation) proj.ReturnToFactory();
+            // The generation moves on only at the NEXT launch, so by itself it cannot tell that this flight
+            // has already gone home: every detonation committed on one flight holds the same number (a round
+            // inside several prisms in one physics step commits one per prism), and only the first may
+            // return it. A pooled round is inactive until the pool hands it out again.
+            if (proj && proj.FlightGeneration == generation && proj.gameObject.activeSelf)
+                proj.ReturnToFactory();
         }
     }
 }

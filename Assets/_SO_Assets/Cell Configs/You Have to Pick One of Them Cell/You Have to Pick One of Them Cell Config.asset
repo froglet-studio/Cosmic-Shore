@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have to Pick One of Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have to Pick One of Them
+  Description: There is a gap and you have got to go through it. And on one side there is a hole in the sea, and it goes round and round, and it swallows it all down three times a day so that you can see the bottom, and then it is sick. And it would have the whole ship. And on the other side there is a cliff, and there is a cave, and there is a lady in it who used to be nice. And she has got six necks. And there is a head on every one and three lots of teeth. And she only ever takes six people. And the witch had told him. She said, go on her side, and row, and do not stop to fight. And she said, it is better to miss six than to miss all of them. And he did not tell them! He knew and he did not say. He put his armour on, and he stood at the front and he looked up, and he could not see her. And everybody was looking at the hole. And that is when she did it. And they were up in the air, and they were shouting his name. He said that it was the worst thing that he ever saw, and he had seen a lot. And my mum is a nurse in the bit where you come in. And I read her it. And she did not say anything, and she washed up a cup, and it was clean. And she said, they always look at the hole.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b937ef554d482dddcc37b01a8ff0dc34, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 86a26791e49d1c937538bd386b5e45c7, type: 3}
+  Sky: {fileID: 2100000, guid: 8fc4e2e6a57730145c5892433573c1f6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c05c8e36ea33cbb2dacdc72ca73a5243, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: af8f89d36abff2c289b4d778a2341996, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 11100
+    FrenzyExit: 10500
+    RestlessEnterVolume: 36996200
+    RestlessExitVolume: 36993000
+    FrenzyEnterVolume: 37042600
+    FrenzyExitVolume: 37033000

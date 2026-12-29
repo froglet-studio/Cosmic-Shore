@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Are About to Be Opened Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Are About to Be Opened
+  Description: The inside of a fortune cookie, on a saucer, with the bill. It is dark, and it is folded over, and it smells of vanilla. The core writes the fortunes. He has done this for thirty years, on a long piece of paper, with a very small pen. You will go on a journey. You will hear from an old friend. He has never met anybody that he has told, so he has no idea how it went. Tonight he cannot think of one. He has put You Have a Kind Face, and crossed it out, and he has done the lucky numbers, which are the easy bit. It has just got lighter in here. There are two thumbs on the roof. He would like it to be a good one. He has written, very quickly, Somebody Was Thinking of You, and it is true.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7bf1e5c8bd868dbbe2cbf9a069357b82, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: e59dbe3739f82ad23ac509da228bf029, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 003a1bb8687bd08e9638e0b64e504160, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: da75b411b45784cda59892dee29d27a8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 22600
+    FrenzyExit: 22000
+    RestlessEnterVolume: 304314200
+    RestlessExitVolume: 304311000
+    FrenzyEnterVolume: 304372600
+    FrenzyExitVolume: 304363000

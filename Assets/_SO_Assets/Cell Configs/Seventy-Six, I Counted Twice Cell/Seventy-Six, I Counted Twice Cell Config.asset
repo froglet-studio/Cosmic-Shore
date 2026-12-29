@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Seventy-Six, I Counted Twice Cell Config
+  m_EditorClassIdentifier:
+  CellName: Seventy-Six, I Counted Twice
+  Description: She had about nine. Then there were some on the other side of the reeds with nobody in front of them, so they got behind hers. Then somebody else's mother had gone off to change her feathers, and hers looked as if they knew where they were going. Then it got to be the thing to do. There was a man in a boat in Minnesota, taking photographs, and he thought it was a wave. She doesn't look round. She's never once looked round. If she stops they all run into each other, from the front to the back, and it takes about a minute, like a goods train. She can't possibly know their names. In the evening she gets out on a rock and they all get out on the rock, and it isn't a big rock.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0842c4fc5e553b7af4140d8f5806e238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9eac3758d671ecaa65d9fa9698d4c602, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8f4fecd3ac4254a07e6b36b5cf2e0b52, type: 3}
+  Sky: {fileID: 2100000, guid: 1caae5a01ceb5e0a3f50c60b503131aa, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f3cdadd22d0b32cdef7031fb83affd2e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 39a176342abf14ebce696ead6c8c31ab, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 13100
+    FrenzyExit: 12500
+    RestlessEnterVolume: 12883200
+    RestlessExitVolume: 12880000
+    FrenzyEnterVolume: 12931600
+    FrenzyExitVolume: 12922000

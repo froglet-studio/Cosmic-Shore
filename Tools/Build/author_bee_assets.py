@@ -28,7 +28,9 @@ What it owns (one owner per file):
   * the Hesperides garden's hive: Cell Configs/Hesperides Cell/Hesperides Bee Hive Flora Config Data.asset (the four
     elements spread from the palette). The garden's spawn profile is Tools/ecosim/gen_hesperides_assets.py's: it lists
     this config by the guid minted here, and --check fails if the shipped profile does not;
-  * the bee prefab's entry in Assets/DefaultNetworkPrefabs.asset (a hatched bee is a networked fauna);
+  * NO entry in Assets/DefaultNetworkPrefabs.asset: since the fauna stream (2026-12-12, Docs/ECOSYSTEM_NETWORK_SYNC.md §3)
+    a creature carries no NetworkObject; a hatched bee rides its cell's FaunaPopulationSync, and its configs opt in
+    (NetworkSynced). This script removes a leftover entry;
   * (retired 2026-11-01: Bee.fbx, the Earth-insect model of round 2, and Tools/Build/bee_model/build_bee.py; the
     celestial body replaced them.)
 
@@ -245,11 +247,13 @@ def bee_prefab():
         if n != 1:
             raise SystemExit(f"TadPoleFauna.prefab: the Boid field {k} has moved")
     t = t.replace(rb, nrb, 1)
-    # a fresh Netcode identity (a copied hash collides with the tadpole)
-    t, n = re.subn(r"(--- !u!114 &%s\n(?:.*\n)*?  GlobalObjectIdHash: )\d+\n" % TADPOLE_NETOBJ,
-                   lambda m: f"{m.group(1)}{netcode_hash(pg, TADPOLE_NETOBJ)}\n", t, count=1)
-    if n != 1:
-        raise SystemExit("TadPoleFauna.prefab: the NetworkObject has moved")
+    # No Netcode identity: since the fauna stream the tadpole carries no NetworkObject, and neither does a bee. If the
+    # tadpole ever regains one, its copied hash would collide with the tadpole's, so give the copy a fresh one.
+    if f"--- !u!114 &{TADPOLE_NETOBJ}\n" in t:
+        t, n = re.subn(r"(--- !u!114 &%s\n(?:.*\n)*?  GlobalObjectIdHash: )\d+\n" % TADPOLE_NETOBJ,
+                       lambda m: f"{m.group(1)}{netcode_hash(pg, TADPOLE_NETOBJ)}\n", t, count=1)
+        if n != 1:
+            raise SystemExit("TadPoleFauna.prefab: the NetworkObject has moved")
     # the loop sound ships empty (wired by the audio owner; never a placeholder)
     em = re.search(r"--- !u!114 &%s\nMonoBehaviour:\n(?:  .*\n|    .*\n|      .*\n)+" % TADPOLE_EMITTER, t).group(0)
     nem = re.sub(r"  EventReference:\n    Guid:\n      Data1: -?\d+\n      Data2: -?\d+\n      Data3: -?\d+\n      Data4: -?\d+\n"
@@ -317,7 +321,7 @@ def bee_config(e, value):
     return SO_HEADER % (FAUNA_CONFIG_SCRIPT, name) + (
         f"  FaunaPrefab: {{fileID: {TADPOLE_ROOT_MB}, guid: {pg}, type: 3}}\n"
         # raised by a hive, never seeded or bred by the fauna spawner: no seed count, no feeds, no cap of its own
-        "  InitialSpawnCount: 0\n  PopulationSize: 1\n  SpawnProbability: 1\n  FeedsPerOffspring: 0\n"
+        "  InitialSpawnCount: 0\n  PopulationSize: 1\n  SpawnProbability: 1\n  NetworkSynced: 1\n  FeedsPerOffspring: 0\n"
         "  OffspringPerBirth: 1\n  ReproductionCooldownSeconds: 10\n  MaxLivePopulation: 0\n"
         f"  Element: {value}\n"
         "  Variant:\n    Enabled: 1\n    HeartWorldScale: 0\n"
@@ -359,16 +363,15 @@ def flora_config(name, value, initial, cap, palette=None):
     return text
 
 
-def network_with_bee(text):
+def network_without_bee(text):
+    """The network prefab list WITHOUT the bee: a creature rides the fauna stream, not a NetworkObject of its own."""
     pg = guid(rel(prefab_path("BeeFauna")))
-    if pg in text:
-        return text
-    entry = (f"  - Override: 0\n    Prefab: {{fileID: {TADPOLE_ROOT_GO}, guid: {pg},\n      type: 3}}\n"
-             "    SourcePrefabToOverride: {fileID: 0}\n    SourceHashToOverride: 0\n    OverridingTargetPrefab: {fileID: 0}\n")
-    m = re.search(r"(?m)^  List:\n", text)
-    if not m:
+    entry = re.compile(r"(?m)^  - Override: 0\n    Prefab: \{fileID: -?\d+, guid: %s,\n      type: 3\}\n"
+                       r"    SourcePrefabToOverride: \{fileID: 0\}\n    SourceHashToOverride: 0\n"
+                       r"    OverridingTargetPrefab: \{fileID: 0\}\n" % pg)
+    if not re.search(r"(?m)^  List:", text):
         raise SystemExit("DefaultNetworkPrefabs.asset: no List")
-    return text[:m.end()] + entry + text[m.end():]
+    return entry.sub("", text)
 
 
 def emit():
@@ -389,7 +392,7 @@ def emit():
     out[hesp_hive_path()] = flora_config(HESP_HIVE, 2, HESPERIDES_HIVES["initial"], HESPERIDES_HIVES["cap"], palette)
     for p in [bee_cfg_path(e) for e, _ in ELEMENTS] + [hive_cfg_path(e) for e, _ in ELEMENTS] + [hesp_hive_path()]:
         out[p + ".meta"] = ASSET_META % guid(rel(p))
-    out[NETWORK] = network_with_bee(read(NETWORK))
+    out[NETWORK] = network_without_bee(read(NETWORK))
     return out
 
 
@@ -455,9 +458,14 @@ def verify(out):
     for gone in ("Bee.fbx", "Bee.fbx.meta"):
         if os.path.exists(A("_Models", "Fauna", gone)):
             problems.append(f"Assets/_Models/Fauna/{gone} still exists (the Earth-insect model is retired)")
-    tad_hash = re.search(r"GlobalObjectIdHash: (\d+)", read(TADPOLE)).group(1)
-    if f"GlobalObjectIdHash: {tad_hash}\n" in bee:
+    tad_hash = re.search(r"GlobalObjectIdHash: (\d+)", read(TADPOLE))
+    if tad_hash and f"GlobalObjectIdHash: {tad_hash.group(1)}\n" in bee:
         problems.append("BeeFauna.prefab copies the tadpole's Netcode hash (they would collide)")
+    if "d5a57f767e5e46a458fc5d3c628d0cbb" in bee:
+        problems.append("BeeFauna.prefab carries a NetworkObject: creatures ride the fauna stream (ECOSYSTEM_NETWORK_SYNC §3)")
+    for e, _ in ELEMENTS:
+        if "  NetworkSynced: 1\n" not in out[bee_cfg_path(e)]:
+            problems.append(f"Bee Fauna {e}: not opted in to the fauna stream (NetworkSynced)")
     hive = out[prefab_path("BeeHive")]
     if BORROMEAN_SCRIPT in hive or "surfaceScale" in hive:
         problems.append("BeeHive.prefab still carries BorromeanFlora")
@@ -500,9 +508,10 @@ def self_test():
         return 1
     caught = 0
     planted = [
-        ("tadpole hash kept", lambda o: o.__setitem__(prefab_path("BeeFauna"), re.sub(
-            r"GlobalObjectIdHash: \d+", "GlobalObjectIdHash: " + re.search(r"GlobalObjectIdHash: (\d+)", read(TADPOLE)).group(1),
-            o[prefab_path("BeeFauna")], count=1))),
+        # (the "tadpole hash kept" plant retired with the tadpole's NetworkObject, 2026-12-12: creatures ride the stream)
+        ("a NetworkObject came back", lambda o: o.__setitem__(prefab_path("BeeFauna"),
+            o[prefab_path("BeeFauna")] + "  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}\n")),
+        ("a bee not opted in", lambda o: o.__setitem__(bee_cfg_path("Mass"), o[bee_cfg_path("Mass")].replace("  NetworkSynced: 1\n", ""))),
         ("a wing reference dangles", lambda o: o.__setitem__(prefab_path("BeeFauna"),
             o[prefab_path("BeeFauna")] + "  stray: {fileID: 123456789}\n")),
         ("forager on", lambda o: o.__setitem__(prefab_path("BeeFauna"), o[prefab_path("BeeFauna")].replace("  forager: 0\n", "  forager: 1\n"))),

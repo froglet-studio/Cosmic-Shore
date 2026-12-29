@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Combwild Cell Config
+  m_EditorClassIdentifier:
+  CellName: Combwild
+  Description: A wild bees' nest with no floor. Fly the lanes between the combs, thread their windows, and skim the dance that tells the bees where the flowers are.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e2aa5cb2f95e0d95bc86ef11999c0c49, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9a00feab7342a3a28be76a4c1636a404, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 317a56022d55492ec6ecbedf90db4f01, type: 3}
+  Sky: {fileID: 2100000, guid: 7989283c7acc96e7d9981d2717a813dc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e568df915507c7200e1fdbfb83d08c52, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0f3a5708e5830f61a35b3112fa96444b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 17000
+    RestlessExit: 16800
+    FrenzyEnter: 30500
+    FrenzyExit: 29900
+    RestlessEnterVolume: 7498200
+    RestlessExitVolume: 7495000
+    FrenzyEnterVolume: 8593600
+    FrenzyExitVolume: 8584000

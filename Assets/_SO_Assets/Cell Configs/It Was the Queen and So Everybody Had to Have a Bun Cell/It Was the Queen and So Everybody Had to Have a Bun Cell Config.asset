@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was the Queen and So Everybody Had to Have a Bun Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was the Queen and So Everybody Had to Have a Bun
+  Description: It is a town hall and it is on legs, and there are some men on the roof in red gowns and pointed hats, and they are throwing buns. And they are currant buns. And it is only when something nice has happened to the king or the queen, like a wedding. And there are four thousand and somebody has to bake them. And everybody stands underneath in the market place and they hold up their hats, and one lady has got an umbrella upside down, that is cheating but she always does it. And one hit a policeman. And you must not eat it, well you can, but you should keep it. And there is a museum in the town hall and it has got all the old buns in, in a glass case, and they have been painted with varnish, and one is from Queen Victoria and it is as small as a walnut now. And nobody knows who thought of it. And the mayor counts to three.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 44a077a1999f4a5f7bdd6623b21d091e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 31dd56bca0a94ced9b27811a5602f687, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6300
+    RestlessExit: 6100
+    FrenzyEnter: 11500
+    FrenzyExit: 10900
+    RestlessEnterVolume: 43998200
+    RestlessExitVolume: 43995000
+    FrenzyEnterVolume: 44045600
+    FrenzyExitVolume: 44036000

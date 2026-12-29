@@ -342,7 +342,8 @@ def fauna_config(sp, name, element_id, count, cap, band=(0, 0)):
     pf = f"{{fileID: {ROOT_MB_FID}, guid: {guid(rel(prefab_path(sp)))}, type: 3}}"
     return SO_HEADER % (FAUNA_CONFIG_SCRIPT, name) + (
         f"  FaunaPrefab: {pf}\n"
-        f"  InitialSpawnCount: {count}\n  PopulationSize: {cap}\n  SpawnProbability: 1\n  NetworkSynced: 0\n"
+        # NetworkSynced: the creature rides the cell's fauna stream (its pose + its wounds, S5: NcaCreatureFauna.Replication.cs).
+        f"  InitialSpawnCount: {count}\n  PopulationSize: {cap}\n  SpawnProbability: 1\n  NetworkSynced: 1\n"
         f"  FeedsPerOffspring: {FEEDS_PER_OFFSPRING}\n  OffspringPerBirth: 1\n"
         f"  ReproductionCooldownSeconds: {REPRODUCTION_COOLDOWN}\n"
         f"  MaxLivePopulation: {cap}\n  ReleaseTier: 0\n"

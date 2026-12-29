@@ -416,6 +416,26 @@ namespace CosmicShore.Launcher.Tests
             Assert.Equal(clone + "-amoebius", ws.Dir);
         }
 
+        /// <summary>A game that is still open holds the audio library: an update uses the one in place, and never stops for it.</summary>
+        [Fact]
+        public void An_audio_library_in_use_does_not_stop_an_update()
+        {
+            var dir = Path.Combine(Setup.Data, "library-in-use");
+            Directory.CreateDirectory(dir);
+            string source = Path.Combine(dir, "new.dll"), dest = Path.Combine(dir, "fmodstudio.dll");
+            var log = new LogBuffer();
+            File.WriteAllText(source, "one");
+            Assert.True(Workspace.PutLibrary(source, dest, log));
+            Assert.Equal("one", File.ReadAllText(dest));
+            File.WriteAllText(source, "two, newer");
+            using (File.Open(dest, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+                Assert.True(Workspace.PutLibrary(source, dest, log)); // held: the old one stays
+            Assert.Equal("one", File.ReadAllText(dest));
+            Assert.True(Workspace.PutLibrary(source, dest, log));
+            Assert.Equal("two, newer", File.ReadAllText(dest));
+            Assert.False(Workspace.PutLibrary(Path.Combine(dir, "missing.dll"), Path.Combine(dir, "never.dll"), log));
+        }
+
         [Fact]
         public void A_settings_file_naming_the_retired_GitHub_iOS_mode_still_loads_with_everything_else_kept()
         {

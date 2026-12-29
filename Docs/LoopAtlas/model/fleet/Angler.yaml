@@ -1,6 +1,15 @@
 # Loop Atlas model: vessel Angler. Docs/LoopAtlas/README.md explains the fields.
 # Edit here; Tools/Build/loop_atlas.py build rebuilds model.json and the page.
 label: Angler
+identity:
+  playerPitch: The fleet's strategist. Hold the lure light out to draw wild fauna, tame the ones you hold, and lead them as a
+    school of two halves. Paint the prisms you want gone with RT, erase mistakes with LT, and let go to throw one half at
+    what you painted; the next paint sends the other half.
+  controls:
+  - one-stick
+  - one-mouse
+  - keyboard
+  - one-thumb
 verbs:
   Time:
     ability: Dash to the School

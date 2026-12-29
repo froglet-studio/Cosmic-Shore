@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-24-shapeshiftercolony-can-now-be-born-as-on-891b00",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-24T01:48:16+00:00",
+  "area": "Shapeshifter colonies on the fauna stream (ECOLOGY_SYNC_PLAN S4)",
+  "summary": "ShapeshifterColony can now be born as one named giant, seated on a circle inside its cell, and wear its seat's team (ShapeshifterColony.Seat.cs). The wire format is unchanged: a guest gets the circle, the angle and the team from the topology as before. All three dials are neutral on the existing Kaiju. Not run with a guest.",
+  "branch": "claude/fallen-fauna-cells",
+  "commit": "fc052c898"
+}

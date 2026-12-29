@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have All Put Their Names on Little Cards Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have All Put Their Names on Little Cards
+  Description: The core is the wand. It goes off if you point. He does not mean it. He only wanted a quiet life, it is why he went in for caves, and somebody came to the door about the bins, and he said, oh, do go and boil your head, and you have to be so careful with that sort of thing. That was the first. And his sister came to find out where he had got to, and there was the postman, and there was a whole choir. There are a hundred and forty of them now. He is ever so sorry. He can turn them back, it is easy, only that you have to say the right name, and you only get the one go, and they all look like frogs. So they have put their names on little cards. Frogs have not got very good hand writing. It is all just wet. He has tried them with one croak for yes. They are all saying yes. They have been saying it since the spring, all night, you can hear it from the road. And a man came round this morning, from the council, his name was Boniface, he had a bowler hat and a form to fill in about the noise. And the wizard was so careful. He put both of his hands in his pockets. He said would you like a cup of tea. And the man said, no, thank you, I have got a frog in my throat. And it only takes the one word.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0842c4fc5e553b7af4140d8f5806e238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3b50c343044742c5b40ce71eb6231857, type: 3}
+  Sky: {fileID: 2100000, guid: 1ac03e7f0a1b4d1939ecde1292af612a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0ce5e09a5c60d77d0e678018a83f5b32, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7910200bcb5c61cd4196abdf8f5d8142, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 179767200
+    RestlessExitVolume: 179764000
+    FrenzyEnterVolume: 179830600
+    FrenzyExitVolume: 179821000

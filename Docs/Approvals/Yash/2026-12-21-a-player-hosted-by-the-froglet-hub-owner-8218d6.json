@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-21-a-player-hosted-by-the-froglet-hub-owner-8218d6",
+  "to": "Yash",
+  "by": "Shombith",
+  "date": "2026-12-21T20:59:25+00:00",
+  "area": "Amoebius player: the hosted warm engine's boot",
+  "summary": "A player hosted by the Froglet Hub (--owner) now boots hidden at below-normal priority, ticking at most 60/s and drawing one frame every 250 ms until the menu (was full speed); it goes back to normal priority while its window is shown. The launcher's warm path runs below normal too. Why: the Hub's Atlas was slow while the engine started (Shombith, 2026-12-21).",
+  "branch": "claude/project-thread-1kasbf",
+  "commit": "ee2071e2e"
+}

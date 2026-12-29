@@ -56,6 +56,33 @@ bleeding-edge, Garland is, but it is still the heaviest cell a player can pick):
 (`Docs/ECOSYSTEM.md:6172`, `:6236`). Reserved memory that climbs and does not
 come back down after the population stabilises is the thing to look for.
 
+### 1.1 The editor climbs per scene visited and never gives it back (2026-12-19)
+
+Read from the automatic captures (`allocMB` = `Profiler.GetTotalAllocatedMemoryLong`, Unity's whole native heap,
+the editor's own included; `perf_capture_report.py` called it "managed MB" until 2026-12-19).
+
+- **One laptop (owner's: RTX 4050 Laptop, Core Ultra 9, 32 GB, Unity 6000.4.11f1), 2026-10-31:** the menu at
+  1,194 MB at 12:05, then each minigame visited added 300-500 MB (BurrowRun, Slingshot, Hijack, ThresherTime,
+  WrasseRun), and the same menu read 5,470 MB at 13:49. 10-20: 1,179 -> 6,021 MB in 113 min. 11-19: up to 10,112 MB.
+  Every capture from 12-02 on reads 6-8.5 GB, with Windows at 83-93 % memory load and Memory Compression busy.
+- **It is not scene objects:** the renderer count goes back to the same value in the menu each time (16.6k at 12:05,
+  15.6k at 13:49). It is memory the scene change does not free.
+- **Other editors on 6000.3.17f1 (the pinned version):** 1.2-3.1 GB (Ashley, Gradi, Shombith, Yash), Caleb 3-6 GB
+  (3,082 -> 5,833 MB in 21 min on 12-08). Owner runs 6000.4.11f1, not the pinned 6000.3.17f1, and has since October,
+  so the version is not proven to be the cause; it is the one difference no other machine shares.
+- **The likely mechanism:** play mode runs without a domain reload (`EditorSettings` `m_EnterPlayModeOptions: 3`), so
+  statics live across Play sessions, and `HideFlags.DontSave` / `HideAndDontSave` include `DontUnloadUnusedAsset`, so
+  a runtime mesh, material or texture made with them is freed by nothing but an explicit `Destroy`. 58 runtime sites
+  make such assets. One confirmed leak of this kind: `CrystalEdgeArcMeshBaker.ResetCache` clears its cache of baked
+  meshes at every Play start without destroying them (a few MB per Play session, not the gigabytes).
+- **What names the rest:** every capture now carries a `memory` object (`MemoryCensus`): managed heap, graphics
+  driver, count and MB per asset type split into loaded-from-file and runtime-made, the 10 largest runtime-made
+  groups by name, editor uptime and Play sessions since scripts reloaded. Two captures of one long editor session
+  show which name multiplies. `perf_capture_report.py` prints it as section 5.
+
+Until then, a long editor session is the cause of a slow, memory-starved laptop editor: restart the editor before a
+capture that is meant to measure the game.
+
 ---
 
 ## 2. Asset / build footprint — measured

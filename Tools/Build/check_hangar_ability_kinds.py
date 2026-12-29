@@ -31,10 +31,10 @@ ELEMENTS = {1: "Charge", 2: "Mass", 3: "Space", 4: "Time"}
 SPOT = {
     ("Sparrow", "Pulsefire Cannons"): "Shot", ("Sparrow", "Afterburner"): "Boost", ("Sparrow", "Turret Stance"): "Stance",
     ("Sparrow", "Skyburst Rockets"): "Shot", ("Serpent", "Scope"): "Sense", ("Serpent", "Seed Wall"): "Build",
-    ("Serpent", "Sniper Shot"): "Shot", ("TigerMoth", "Drop"): "Phase", ("Grizzly", "Dig In"): "Stance",
+    ("Serpent", "Cloak / Sniper Shot"): "Stance", ("TigerMoth", "Drop"): "Phase", ("Grizzly", "Dig In"): "Stance",
     ("Grizzly", "Rush"): "Boost", ("Stoat", "Catch Orbit"): "Pull", ("Stoat", "Timed Slingshot"): "Boost", ("Thresher", "Wrecking Ball"): "Strike",
-    ("Thresher", "Mass Mode"): "Stance", ("Manta", "Kabloom"): "Burst", ("Urchin", "Slip"): "Phase",
-    ("Urchin", "Track Projector"): "Build", ("Dolphin", "Echo Sight"): "Sense", ("Squirrel", "Boost Ring"): "Build",
+    ("Thresher", "Mass Mode"): "Stance", ("Manta", "Sting"): "Shot", ("Manta", "Skim"): "Boost", ("Urchin", "Roll"): "Phase",
+    ("Urchin", "Make Trail"): "Build", ("Dolphin", "Echo Sight"): "Sense", ("Squirrel", "Boost Ring"): "Build",
     ("TigerMoth", "Mass / Dust Mode"): "Stance", ("Stoat", "Heavy Hole"): "Pull",
     ("BrittleStar", "Charge Mode"): "Strike", ("BrittleStar", "Space Mode"): "Shot", ("BrittleStar", "Speed Mode"): "Boost",
 }

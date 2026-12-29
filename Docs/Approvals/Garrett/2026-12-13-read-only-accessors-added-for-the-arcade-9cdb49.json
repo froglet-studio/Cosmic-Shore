@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-13-read-only-accessors-added-for-the-arcade-9cdb49",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-13T11:20:56+00:00",
+  "area": "the scoreboard rows and the cell",
+  "summary": "Read-only accessors added for the arcade fidelity run: Scoreboard.ShownCards / ShownModeLine and its line templates, PlayerScoreCard.ShownName / ShownPilotName / ShownTeamLine (the ' (you)' suffix is now one named constant, same wording), Cell.BuiltIntensity (the place of the cell's config in its intensity list). Nothing they draw or build changes",
+  "why": "The run reads the end screen's text and the intensity the arena was built for, and compares them with what the launch panel showed (Docs/LAUNCH/SMOKE_TEST.md, the fidelity run)",
+  "branch": "claude/arcade-fidelity-s3-realplay",
+  "pr": 2973,
+  "commit": "e37dab50c",
+  "paths": [
+    "Assets/_Scripts/Controller/Environment/Cell.cs",
+    "Assets/_Scripts/UI/PlayerScoreCard.cs",
+    "Assets/_Scripts/UI/Scoreboard.cs"
+  ]
+}

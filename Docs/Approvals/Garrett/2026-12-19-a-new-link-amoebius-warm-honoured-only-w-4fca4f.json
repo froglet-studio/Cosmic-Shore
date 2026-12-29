@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-19-a-new-link-amoebius-warm-honoured-only-w-4fca4f",
+  "to": "Garrett",
+  "by": "Shombith",
+  "date": "2026-12-19T18:56:57+00:00",
+  "area": "Amoebius test-scene links",
+  "summary": "A new link, amoebius://warm, honoured only when the launcher was started with a control key in its environment (a clicked link cannot set one); a scene placed with at= and size= now also passes --windowed so it is never full-screen. play and start links are unchanged.",
+  "why": "The Froglet Hub's warm engine.",
+  "branch": "claude/project-thread-782kei",
+  "commit": "d2762d10c",
+  "paths": [
+    "Port/src/CosmicShore.Launcher/TestSceneLink.cs"
+  ]
+}

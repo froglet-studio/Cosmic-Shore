@@ -246,11 +246,19 @@ namespace CosmicShore.Data
             var named0 = new List<int>(cells);
             for (int i = 0; i < named0.Count && i < named.Count; i++)
             {
-                if (string.IsNullOrEmpty(named[i])) continue;
-                for (int w = 0; w < pool.Count; w++)
-                    if (string.Equals(pool[w], named[i], StringComparison.OrdinalIgnoreCase)) { named0[i] = w; break; }
+                int world = WorldIndex(pool, named[i]);
+                if (world >= 0) named0[i] = world;
             }
             return named0;
+        }
+
+        /// <summary>Where <paramref name="pool"/> holds the world called <paramref name="name"/> (letter case aside), or -1.</summary>
+        public static int WorldIndex(IReadOnlyList<string> pool, string name)
+        {
+            if (pool == null || string.IsNullOrEmpty(name)) return -1;
+            for (int w = 0; w < pool.Count; w++)
+                if (string.Equals(pool[w], name, StringComparison.OrdinalIgnoreCase)) return w;
+            return -1;
         }
 
         /// <summary>Cell <paramref name="index"/>'s entry of a per-cell list (cells past the end take the last entry), or

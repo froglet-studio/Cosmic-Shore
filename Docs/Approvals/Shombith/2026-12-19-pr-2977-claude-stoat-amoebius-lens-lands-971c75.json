@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-19-pr-2977-claude-stoat-amoebius-lens-lands-971c75",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-19T13:49:11+00:00",
+  "area": "Amoebius (Port/): screen passes, the particle system, the player",
+  "summary": "PR 2977 (claude/stoat-amoebius-lens) lands the Stoat's black hole in Amoebius: the lens as a screen pass that bends the scene, the placement reticle, an idle autopilot in the player (the AI flies after 5 s with no input), and the Netcode buffer members the fauna stream uses. It carries the two commits of your open PR 2920 unchanged (e7586e8161 injected URP passes, 4634111d7b particle trails), because the lens needs the injected passes, so merging it lands them.",
+  "branch": "claude/stoat-amoebius-doc",
+  "commit": "7891fff80"
+}

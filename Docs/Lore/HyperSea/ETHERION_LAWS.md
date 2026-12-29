@@ -1,4 +1,4 @@
-<!-- Plain spec of **The Etherion Laws** artifact (https://claude.ai/artifact/GRXLicf4UnhXjQVFqWrEZr, published 2026-11-01), copied 2026-12-11 from the project files (lore/etherion-interactions.md). The page source is pages/etherion-laws.html. A PROPOSAL: Garrett has not ruled on its three calls. Index: README.md. -->
+<!-- Plain spec of **The Etherion Laws** artifact (https://claude.ai/artifact/GRXLicf4UnhXjQVFqWrEZr, published 2026-11-01), copied 2026-12-11 from the project files (lore/etherion-interactions.md). The page source is pages/etherion-laws.html. A PROPOSAL: Garrett has not ruled on its three calls. Law VI, the Tide, was added 2026-12-19 and adopted by Garrett the same day (THE_TIDE.md). Index: README.md. -->
 
 # Etherion interactions: the five laws (proposal, 2026-11-01)
 
@@ -32,9 +32,31 @@ Plain spec for other threads and the shared lore skill. The published page is "T
    infusions loose; cold holds them; across a thermal gradient mutons drift to the cold side.
 - Sound = oscillating strain; light = oscillating field; both derived, not extra laws.
 
+## Law VI: the Tide (adopted by Garrett, 2026-12-19)
+6. **Tide.** The sea keeps one now. Every etherion effect runs forward in sea time. Stretch sets how fast a body's
+   light runs, never which way its time points: a body's light is measured against the sea's still water, the rest
+   frame of the galactic super-organism (GSO), the same for every body at that place. Without etherions, physics is
+   ordinary relativity and no frame is special.
+- **The stretched cone (from Law II, no new law).** Space under tension expands and Time under tension lowers the
+  refractive index (2023 canon), so an infused body's own matter and light live on a stretched metric:
+  ds_e^2 = -(f c)^2 dT^2 + dl^2 / k^2, giving its own light speed c_e = k f c (k = Space stretch, 8.4e7 in open sea;
+  f = Time stretch, 1 in open sea). No vessel ever reaches its own light: the Ark at 20 ly/min is 0.125 c_e and pays
+  about 0.8% of its rest energy. Energy conservation in a still sea keeps v/k fixed, so a ship falling into a well
+  arrives slow, never faster than light (k = f = 1 on dry land: exact relativity).
+- **Why Law VI is needed.** Laws I-V never name a frame. If each body carried its own cone, two expanded bodies
+  drifting apart faster than 2c/k (about 7 m/s) could signal into their own past, and local nows that orbit with the
+  cells fail to knit by 2 pi R v / c^2 (about 120 years around Sol's ring). One global sea time is the only fix: both
+  cones then open toward later sea time and no loop can close.
+- **Consequences.** The GSO's now does not turn with its orbiting cells. Faster than light exists only inside a sea;
+  the void between galaxies is pure relativity, and two seas stay causal while their gap exceeds about (v/c) x half a
+  sea's width (20 to 40 ly for Andromeda), so the seas' nows must merge before they touch. Travellers age against sea
+  time (Manta cruise: 83%). The Manta's boost stretches Space further (Garrett, 2026-12-19), which the speed tunnel
+  already shows. Open: how far expanded sight reaches (decision 3) and three Fact Sheet lines (decision 5).
+
 ## Hard limits (every tier: hedge-witch, kaiju, Terminal)
 No making/destroying mutons; no effect without a field line; no strain without a mirror on the holder; no work
-without energy; time changes rate, never direction (the past can be watched in stored light, never revisited);
+without energy; time changes rate, never direction (the past can be watched in stored light, never revisited; Law VI
+makes this hold for loops too, not only for one clock); no body outruns its own light (c_e);
 every infusion leaks (cold and base only slow it).
 
 ## Tiers

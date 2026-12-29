@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Had All the White Ones and It Is on the Greenery Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Had All the White Ones and It Is on the Greenery
+  Description: There's a wedding and it's at a farm, because it's pretty. And they've come out for the photographs, and he's said, stand by the gate. And there's a goat. It's got its feet up on the gate. And he's said, that's nice, keep that. And she's holding her flowers like that, and she's looking at the camera. And it's had a rose. And it's had another one. And she's smiling. And he's taken forty pictures and there's less in it in every one. And her mother's coughed. And it's had all the white ones, and it's on the greenery, and it's got a bit of ribbon hanging out. So she's still got to throw it. So she's turned round and she's thrown it, it was some sticks. And the goat's caught it. So it's next.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3c713b48eb62c0a0e453b1d90f297fd7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: eb2a891b3027d48a2e4986fb770e3b50, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: a965bd137382d5bd070079d035b6b6c4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bf9515e387a200638f21a31029b25a61, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d8d5834a24ee112e07219eb59b04c07a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 19000
+    FrenzyExit: 18400
+    RestlessEnterVolume: 38530200
+    RestlessExitVolume: 38527000
+    FrenzyEnterVolume: 38580600
+    FrenzyExitVolume: 38571000

@@ -1,0 +1,26 @@
+colorset photic
+eparam escort.pacifyShare 0.2
+eseed 12
+escort 4 Rhino,Sparrow,Manta intro
+hud off
+shields off
+gamevol 0.5 1
+colorset photic
+sky _CellOverlayStrength 0
+fov 55
+arkcam 70,35,-360 0,0,-200
+record e020-b2-launch-b 480
+estatus
+waitescort intro x 60
+escortlocal
+hud off
+shields off
+fov 45
+arkcam 320,70,-150 260,0,500 320,70,250 600
+record e020-b4-flank-a 600
+estatus
+fov 40
+orbit ark 900 160 4
+record e020-b1-orbit-c 480
+estatus
+status

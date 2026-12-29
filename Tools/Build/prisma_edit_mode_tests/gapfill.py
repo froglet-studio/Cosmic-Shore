@@ -19,6 +19,10 @@ last built it; the last three are the request policy's and the party tests' SDK 
   Graphics.CopyTexture(6 args), SystemInfo.copyTextureSupport + Rendering.CopyTextureSupport,
   Rendering.CullMode, Rendering.RenderQueue, SessionError's full code list,
   SessionException(string, SessionError, Exception), ScriptableList<T>.TryAdd.
+
+Gaps found 2026-12-19 (MemoryCensus.cs, the editor memory capture of #2980, reads two members the port lacks; with
+them missing the live build of Assets/_Scripts fails, so no edit-mode test file builds at all):
+  Resources.FindObjectsOfTypeAll(Type), Cubemap.
 """
 import pathlib
 import sys
@@ -106,6 +110,18 @@ edit("Networking/NetworkTime.cs", "TimeAsFloat",
      "        public double Time { get; }\n",
      "        public float TimeAsFloat => (float)Time;\n")
 
+# MemoryCensus (2026-12-19, #2980) lists every loaded object of a type given at run time. Assets only, as the
+# registries hold them: the edit-mode tests never take a census.
+edit("Compat/EngineCompat.cs", "public static Object[] FindObjectsOfTypeAll(Type type)",
+     "        public static void UnloadAsset(Object assetToUnload) { }\n",
+     "\n        public static Object[] FindObjectsOfTypeAll(Type type)\n        {\n"
+     "            var results = new List<Object>();\n"
+     "            foreach (var asset in Registry)\n"
+     "                if (type.IsInstanceOfType(asset)) results.Add(asset);\n"
+     "            foreach (var asset in PathRegistry.Values)\n"
+     "                if (type.IsInstanceOfType(asset) && !results.Contains(asset)) results.Add(asset);\n"
+     "            return results.ToArray();\n        }\n")
+
 extra = ROOT / "GapFillForEditModeTests.cs"
 blocks = []
 if "OverlapBoxNonAlloc" not in "".join(f.read_text(encoding="utf-8-sig") for f in ROOT.rglob("*.cs") if "/obj/" not in str(f) and f != extra):
@@ -161,6 +177,9 @@ if "struct CombineInstance" not in all_src:
         public void CombineMeshes(CombineInstance[] combine, bool mergeSubMeshes = true, bool useMatrices = true, bool hasLightmapData = false) { }
     }
 }""")
+if "class Cubemap" not in all_src:
+    # MemoryCensus (2026-12-19, #2980) names the type in its list of counted assets; nothing constructs one.
+    blocks.append("namespace CosmicShore.Engine\n{\n    public class Cubemap : Texture { }\n}")
 rendering = []
 if "enum CopyTextureSupport" not in all_src:
     rendering.append("    [System.Flags] public enum CopyTextureSupport { None = 0, Basic = 1, Copy3D = 2, DifferentTypes = 4, TextureToRT = 8, RTToTexture = 16 }")
@@ -182,4 +201,4 @@ if blocks:
                      + "\n".join(blocks) + "\n", encoding="utf-8")
     print(f"  filled   GapFillForEditModeTests.cs: {len(blocks)} block(s)")
 else:
-    print("  present  OverlapBoxNonAlloc / copyTextureSupport / Rendering enums / VolumeFrameworkUpdateMode")
+    print("  present  OverlapBoxNonAlloc / copyTextureSupport / Cubemap / Rendering enums / VolumeFrameworkUpdateMode")

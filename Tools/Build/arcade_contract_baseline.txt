@@ -1,0 +1,35 @@
+# The arcade contract's known findings (Tools/Build/check_arcade_contract.py). One line each:
+#
+#   <card asset name>  <rule>  <reason>
+#
+# A reason that starts with OPEN is a KNOWN DEFECT nobody has fixed yet: the checker prints it on every run and
+# does not fail on it. Any other reason is an accepted exception. A finding with no line here fails the gate, and
+# so does a line that no longer matches a finding (delete a spent line; never keep one "in case").
+# Docs/Reports/ARCADE_CONTRACT.md says what each open line needs.
+
+# --- Maelstrom: a tournament HUB, not a game scene ------------------------------------------------------------
+# Its scene seats the party, draws other cards' modes and loads THEIR scenes; each drawn mode is checked on its
+# own card. So the hub has no mode controller, game canvas, turn monitors or arena of its own.
+ArcadeGameMaelstrom  controller  hub scene: MaelstromSceneView runs the tournament; each drawn mode's own scene holds the controller
+ArcadeGameMaelstrom  spawn       hub scene: MaelstromHubVesselInitializer seats the party; AI seats spawn in each drawn mode's scene
+ArcadeGameMaelstrom  canvas      hub scene: its own standings UI (MaelstromSceneView), no in-game canvas; each drawn mode's scene carries the shared GameCanvas
+ArcadeGameMaelstrom  hud         hub scene: no flight HUD between rounds
+ArcadeGameMaelstrom  scoreboard  hub scene: standings are drawn by MaelstromStandingRow from MaelstromDataSO
+ArcadeGameMaelstrom  results     hub scene: the tournament result is the standings table; each round's results screen is the drawn mode's
+ArcadeGameMaelstrom  pause       hub scene: a lobby between rounds, nothing to pause (its SettingsModal is instanced directly)
+ArcadeGameMaelstrom  turns       hub scene: no turns; a round is a whole match in another scene
+ArcadeGameMaelstrom  score       hub scene: the tournament is scored from each round's placement (MaelstromDataSO), not by a ScoringRuleSO
+ArcadeGameMaelstrom  platform    hub scene: no cell, crystals or volume HUD; nothing is flown for score here
+ArcadeGameMaelstrom  intensity   the Maelstrom's intensity picks the TIER of cards it draws (Docs/MaelstromSystem/INTENSITY_TIERS.md), read by the tournament, not by this scene
+ArcadeGameMaelstrom  ai          hub scene: the AI difficulty is carried to each drawn mode, whose own spawner stamps it
+
+# --- Joust -----------------------------------------------------------------------------------------------------
+ArcadeGameJoust      platform    OPEN no CellNetworkSync / FloraNetworkSync / FaunaPopulationSync on the scene's Cell.prefab instances (cell phase and flora are per-peer in a networked match), needs the editor: Docs/Reports/ARCADE_CONTRACT.md "Open"; the missing NetworkCrystalManager is by design (a joust is a collision, the mode has no crystals)
+
+# --- Skim Race, Scurry (Crystal Capture), Astro League: the pre-2026-09 scenes ----------------------------------
+ArcadeGameSkimRace     platform  OPEN no CellNetworkSync / FloraNetworkSync / FaunaPopulationSync on the RacingCellVariant instance, and no NetworkVolumeUIController (the canvas's volume HUD is never driven; a design answer is needed for a race): Docs/Reports/ARCADE_CONTRACT.md "Open"
+ArcadeGameScurry       platform  OPEN no CellNetworkSync / FloraNetworkSync / FaunaPopulationSync on the scene's Cell.prefab instances: Docs/Reports/ARCADE_CONTRACT.md "Open"
+ArcadeGameAstroLeague  platform  OPEN no CellNetworkSync / FloraNetworkSync / FaunaPopulationSync on the scene's cell: Docs/Reports/ARCADE_CONTRACT.md "Open"
+
+# --- Platform-wide ---------------------------------------------------------------------------------------------
+(platform)  score  OPEN UGSStatsManager.LowerIsBetter names 3 modes while 66 cards score lower-is-better (only those 3 scenes report a result today, so no best is kept the wrong way yet; 87 scenes save no per-mode record); the fix its own comment names (publish SO_Game.GolfScoring onto GameDataSO) changes saved per-mode stats, so it goes through the stats owner: Docs/Reports/ARCADE_CONTRACT.md "Open"

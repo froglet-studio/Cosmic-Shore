@@ -50,26 +50,36 @@ def on_sphere(rng):
             return p / np.linalg.norm(p) * rng.random() ** (1 / 3)
 
 
-def grow(s, leaf, seed=7, reach=1.0):
+CONE, FAN, BALL, DOME = 0, 1, 2, 3          # PhyllotacticFlora.ShootLayout
+
+
+SPIRAL, ACROSS, IN_PLANE = 0, 1, 2  # PhyllotacticFlora.LeafArrangement
+
+
+def grow(s, leaf, seed=7, reach=1.0, ups=None, scale=1.0):
+    """The plant's prisms as (centre, long axis, size, role). `ups`, when a list, receives each prism's local y.
+    `scale` is FloraVariantTuning.PlantScale: the plant is grown at that size, because the 1.5 u floor on a claimed site
+    does not scale with it, so a big plant keeps more leaves than a small one enlarged."""
+    ups = [] if ups is None else ups
     rng = random.Random(seed)
     axis = np.array([0.0, 1.0, 0.0])
-    seg = s["segmentLength"] * reach
-    wr = s["whorlRadius"] * reach
+    seg = s["segmentLength"] * reach * scale
+    wr = s["whorlRadius"] * reach * scale
     prisms, claims, tips = [], [], []
 
     def jit():
         return 1 + rng.uniform(-1, 1) * s["prismJitter"] if s["prismJitter"] > 0 else 1.0
 
     def clamp(v):
-        return [min(10.0, max(0.5, c)) for c in v]
+        return [min(10.0 if scale == 1.0 else math.inf, max(0.5, c)) for c in v]
 
     def stem_scale(depth, length):
-        t, j = s["depthTaper"] ** depth, jit()
+        t, j = s["depthTaper"] ** depth * scale, jit()
         return clamp([leaf[0] * s["stemScale"][0] * t * j, leaf[1] * s["stemScale"][1] * t * j,
                       length * s["stemScale"][2] * j])
 
     def leaf_scale(depth, r):
-        t, j = s["depthTaper"] ** depth, jit()
+        t, j = s["depthTaper"] ** depth * scale, jit()
         return clamp([leaf[0] * s["leafScale"][0] * t * j, leaf[1] * s["leafScale"][1] * t * j, r * s["leafScale"][2] * j])
 
     def claim(p, spacing):
@@ -81,14 +91,29 @@ def grow(s, leaf, seed=7, reach=1.0):
         return True
 
     basis = norm(np.cross(axis, np.array([1.0, 0, 0])))
-    for i in range(s["initialTips"]):
+    layout, stand = int(s.get("shootLayout", CONE)), s.get("rootStandoff", 0.0) * reach * scale
+    n = s["initialTips"]
+    for i in range(n):                      # PhyllotacticFlora.SeatShoot
         roll = i * GOLDEN
         tilt = rot(basis, axis, math.degrees(roll))
-        heading = rot(axis, tilt, s["spreadDegrees"])
-        root = axis * 3.0 + (tilt * seg * 0.28 if s["initialTips"] > 1 else 0)
-        prisms.append((root, axis, stem_scale(0, seg * 0.55), "stem"))
-        tips.append(dict(pos=root, heading=norm(heading), depth=0, roll=roll))
+        if layout == CONE:
+            heading, lies = rot(axis, tilt, s["spreadDegrees"]), axis
+            root = axis * 3.0 + (tilt * seg * 0.28 if n > 1 else 0)
+        elif layout == FAN:
+            heading = lies = norm(rot(axis, basis, ((i / (n - 1) * 2 - 1) if n > 1 else 0) * s["spreadDegrees"]))
+            root = heading * max(stand, 3.0)
+        else:
+            rim = math.cos(math.radians(s["spreadDegrees"])) if layout == DOME else -1.0
+            up = 1 - (1 - rim) * (i + 0.5) / n
+            heading = lies = norm(axis * up + tilt * math.sqrt(max(0.0, 1 - up * up)))
+            root = heading * max(stand, 3.0)
+            root = root + axis * np.dot(root, axis) * (s.get("layoutStretch", 1.0) - 1)
+        prisms.append((root, lies, stem_scale(0, seg * 0.55), "stem"))
+        ups.append(basis)
+        face = basis if layout == FAN else tilt if layout == CONE else norm(np.cross(axis, tilt))    # ShootFace
+        tips.append(dict(pos=root, heading=norm(heading), depth=0, roll=roll, face=face))
 
+    curl, belly, pairs = s.get("curlDegrees", 0.0), s.get("whorlBelly", 0.0), int(s.get("leafArrangement", SPIRAL))
     budget = s["maxTotalSpawnedObjects"]
     guard = 0
     while tips and len(prisms) < budget and guard < 20000:
@@ -98,6 +123,8 @@ def grow(s, leaf, seed=7, reach=1.0):
             continue
         length = seg * s["segmentTaper"] ** tip["depth"]
         h = norm(tip["heading"] * (1 - s["tropism"] * 0.3) + axis * s["tropism"] * 0.3)
+        if curl:
+            h = rot(h, tip["face"], curl * ((tip["depth"] + 1) / s["maxDepth"]) ** 2)
         if s["wander"] > 0:
             h = h + on_sphere(rng) * s["wander"]
         if s["gravityDroop"] > 0:
@@ -105,31 +132,46 @@ def grow(s, leaf, seed=7, reach=1.0):
         h = norm(h) if np.dot(h, h) > 1e-4 else axis
         pos = tip["pos"] + h * length
         if not claim(pos, length):
+            if s.get("holdsForm"):              # a figure's shoot waits, and nothing here would free the site
+                continue
             tip["heading"] = norm(h + on_sphere(rng) * 0.6)
-            if len(tips) < s["maxTips"]:
+            tip["refused"] = tip.get("refused", 0) + 1          # PhyllotacticFlora.PreviewRefusals
+            if tip["refused"] < 200 and len(tips) < s["maxTips"]:
                 tips.append(tip)
             continue
         depth = tip["depth"] + 1
         prisms.append((pos, h, stem_scale(depth, length), "stem"))
+        ups.append(axis)
         at_tip = depth >= s["maxDepth"]
         whorl = s["whorlLeaves"] > 0 and depth >= s["whorlStartDepth"] and (depth - s["whorlStartDepth"]) % s["whorlEvery"] == 0
         size = 1.0 if whorl else (s["terminalWhorlScale"] if (s["whorlLeaves"] > 0 and at_tip and s["terminalWhorlScale"] > 0) else 0)
         if size > 0:
             t = min(1.0, depth / s["maxDepth"])
-            radius = wr * (1 + s["whorlFlare"] * t) * size
+            vane = math.sin(math.pi * 0.95 * t ** 0.7)
+            radius = wr * (1 + s["whorlFlare"] * t) * (1 + (vane - 1) * belly) * size
+            stalk = h
+            if not whorl and layout == FAN and s.get("terminalWhorlInPlane"):
+                h = basis                   # PhyllotacticFlora.BloomFacing: the bloom faces the way the fan does
             b = norm(np.cross(h, np.array([1.0, 0, 0]) if abs(np.dot(h, axis)) > 0.95 else axis))
             for i in range(s["whorlLeaves"]):
-                out = rot(b, h, math.degrees(tip["roll"] + i * GOLDEN))
+                if pairs == SPIRAL:
+                    out = rot(b, h, math.degrees(tip["roll"] + i * GOLDEN))
+                else:
+                    out = (tip["face"] if pairs == ACROSS else np.cross(tip["face"], h)) * (1 if i % 2 == 0 else -1)
                 hinge = np.cross(out, h)
                 if np.dot(hinge, hinge) > 1e-4:
                     out = rot(out, hinge, -s["leafPitchDegrees"])
                 out = norm(out)
-                r = radius * (1 if i % 2 == 0 else s["whorlAlternateScale"])
+                alt = s["whorlAlternateScale"]
+                r = radius * ((1 if i % 2 == 0 else alt) if pairs == SPIRAL else alt ** (i // 2))
+                start = 0 if pairs == SPIRAL else sum(radius * alt ** j for j in range(i // 2))
                 sc = leaf_scale(depth, r)
-                lp = pos + out * (r * s["leafScale"][2] * 0.5)      # the order's offset is the UNclamped half-length
+                lp = pos + out * (start + r * s["leafScale"][2] * 0.5)      # the order's offset is the UNclamped half-length
                 if claim(lp, sc[0]):
                     prisms.append((lp, out, sc, "leaf"))
-        nxt = dict(pos=pos, heading=h, depth=depth, roll=tip["roll"] + GOLDEN + math.radians(s["spiralTwist"]))
+                    ups.append(h)
+            h = stalk
+        nxt = dict(pos=pos, heading=h, depth=depth, roll=tip["roll"] + GOLDEN + math.radians(s["spiralTwist"]), face=tip["face"])
         if len(tips) < s["maxTips"]:
             tips.append(nxt)
         if depth >= s["branchStartDepth"] and len(tips) < s["maxTips"] and rng.random() < s["branchChance"]:
@@ -137,7 +179,7 @@ def grow(s, leaf, seed=7, reach=1.0):
             if np.dot(ax, ax) < 1e-4:
                 ax = np.cross(h, np.array([1.0, 0, 0]))
             f = rot(rot(h, h, rng.uniform(0, 360)), ax, s["branchAngle"])
-            tips.append(dict(pos=pos, heading=norm(f), depth=depth, roll=tip["roll"] + GOLDEN * 0.5))
+            tips.append(dict(pos=pos, heading=norm(f), depth=depth, roll=tip["roll"] + GOLDEN * 0.5, face=tip["face"]))
     return prisms[:budget]
 
 

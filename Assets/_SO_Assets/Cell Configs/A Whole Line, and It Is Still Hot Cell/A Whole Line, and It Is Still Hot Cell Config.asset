@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: A Whole Line, and It Is Still Hot Cell Config
+  m_EditorClassIdentifier:
+  CellName: A Whole Line, and It Is Still Hot
+  Description: He is typing, and every time that he presses one, a little brass thing drops down a slide from up there. It has got the letter cut in the side. And they all stand in a row, and he puts the spaces in, and they get pushed out until the line is tight. And then he pulls the handle, and hot metal goes squirt, against all of them, and out it comes, a whole line, in one piece, and it is still hot. That is why it is called that. And then an arm comes down, a very big arm, and it picks up all the brass ones and takes them right to the top, and they go along a rail, and each of them drops off at its own slot. They have all got different teeth. They know where they live. If he makes a mistake he runs his finger down the keys, and it says etaoin shrdlu, and sometimes that got in the paper.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 33e1f0066aa9ed77c8ccc724779eba3a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4466556f46ab1f0a3a0a7d88ddc4b36d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fcaec8110a9b28062e28e0794de7bc22, type: 3}
+  Sky: {fileID: 2100000, guid: 151f31c9e74582ce166dd36f314ec4fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d993e47643eb2bf25bd5a781c1f286c3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 698e4d9dee7724c865bb66aa8b6bde31, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 11200
+    FrenzyExit: 10600
+    RestlessEnterVolume: 19678200
+    RestlessExitVolume: 19675000
+    FrenzyEnterVolume: 19724600
+    FrenzyExitVolume: 19715000

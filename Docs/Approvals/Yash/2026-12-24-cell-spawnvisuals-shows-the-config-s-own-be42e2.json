@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-24-cell-spawnvisuals-shows-the-config-s-own-be42e2",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-24T16:18:47+00:00",
+  "area": "Cell.SpawnVisuals and the cell kit's configs",
+  "summary": "Cell.SpawnVisuals shows the config's own sky for the scene's cell (never a satellite); six more nuclei, walls and motes and nine skies are ready for any kit cell. No lifeform, spawn or phase value changes.",
+  "why": "Garrett asked for assets that let each cell be a different place, merged beside PR 3065 on his say",
+  "branch": "claude/cell-skies",
+  "commit": "c4ee4ecb8",
+  "paths": [
+    "Assets/_Scripts/Controller/Environment/Cell.cs",
+    "Assets/_Scripts/Utility/DataContainers/CellConfigDataSO.cs"
+  ]
+}

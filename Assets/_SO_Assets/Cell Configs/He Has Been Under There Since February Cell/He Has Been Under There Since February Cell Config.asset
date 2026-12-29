@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Been Under There Since February Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Been Under There Since February
+  Description: He was their granddad's. He's in the will. He was somebody else's before that, he's got a hole drilled in the edge of him where there used to be a string. And he had a box with straw in, in the airing cupboard, and they'd write his name on it, and he's come out of that in February and he's not been right, so he's got a lamp. He's got a thing with sand in on top of the freezer. And he's just had a leg out. And then a bit later on you look and there's the other one. He's got his neck out. It goes on for ages. He's got his eyes shut, he's put his chin on a brick. There's a lettuce and he's had one bite out of it, a perfect bite, like a biscuit. He's a hundred and four. He saw two wars from under the same bush. He got out in 1976, they had the police out. He'd got as far as next door. They've done his birthday, they put a candle on a tomato. And she turns it off at night, and she says goodnight, and he goes, click.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 33a5f575f2ff3ff3181085d44b5a40e2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7cdd6c3033ed0751ec6c2bd46d131ec3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: fb2a30edb566fdce9b956f2f567c3720, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 455b2b827f4c91de0b76c3701cf525dd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4cc7a35c4329afad9481dc441ca96ab6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 15300
+    FrenzyExit: 14700
+    RestlessEnterVolume: 50301200
+    RestlessExitVolume: 50298000
+    FrenzyEnterVolume: 50350600
+    FrenzyExitVolume: 50341000

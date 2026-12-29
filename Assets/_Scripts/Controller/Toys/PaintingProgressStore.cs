@@ -120,6 +120,7 @@ namespace CosmicShore.Gameplay
         static void Save()
         {
             DataAccessor.Save(SaveFileName, Data);
+            if (RoamingRule.AwaitsFirstMeeting(RoamingRule.ReadTicks(TicksKey), CloudAnswered)) return;
             PushToCloud(RoamingRule.Stamp(TicksKey));
         }
 
@@ -127,6 +128,9 @@ namespace CosmicShore.Gameplay
 
         const string TicksKey = "CosmicShore.Paintings.ModifiedUtcTicks";
         static PaintingProgressRepository s_repo;
+
+        /// <summary>The cloud has said what the signed-in account holds.</summary>
+        static bool CloudAnswered => s_repo is { CloudAnswerPending: false };
 
         [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics()
@@ -145,6 +149,7 @@ namespace CosmicShore.Gameplay
             s_repo = repo;
             var cloud = repo.Data;
             long localTicks = RoamingRule.ReadTicks(TicksKey);
+            if (RoamingRule.AwaitsFirstMeeting(localTicks, CloudAnswered)) return;
 
             switch (RoamingRule.Decide(cloud.ModifiedUtcTicks, localTicks, Data.paintings.Count > 0))
             {

@@ -177,6 +177,18 @@ namespace CosmicShore.Gameplay
         /// <summary>Where a hole would be placed now, world space (every peer; the reticle draws it for the local pilot).</summary>
         public Vector3 AimPoint => _status != null && _status.Transform
             ? StoatSlingMath.AimWorld(_status.Transform.position, _status.Transform.rotation, _aimLocal) : Vector3.zero;
+        /// <summary>
+        /// Where the reticle is drawn (world space) and how far the right stick has pushed it off the nose line (0 at rest,
+        /// 1 at full tilt), for the person flying this hull here while this mode flies the swing; false for an AI seat, a
+        /// remote peer or a mode without the swing. The neck latch aims along it (Garrett via Yash, 2026-12-19).
+        /// </summary>
+        public bool TryGetPilotAim(out Vector3 reticleWorld, out float tilt01)
+        {
+            reticleWorld = AimPoint;
+            float outward = config != null ? config.AimSideMax * Mathf.Max(0.01f, config.AimReach(_status)) : 0f;
+            tilt01 = outward > 0f ? Mathf.Clamp01(new Vector2(_aimLocal.x, _aimLocal.y).magnitude / outward) : 0f;
+            return config != null && IsLocalHumanPilot && (!_mode || _mode.UsesOrbit);
+        }
         /// <summary>True while the swing turns the hull (the simulating machine). The warp and the HUD's Time card read it.</summary>
         public bool IsOrbiting => _swinging;
         /// <summary>How well a release RIGHT NOW would be timed, 0..1: the swing has no window, so 1 while it swings you.</summary>
@@ -211,9 +223,6 @@ namespace CosmicShore.Gameplay
         /// <summary>How much faster than the swing's warp the hull flies while two holes pull against each other (the
         /// pathfinder adds it to <see cref="StoatSlingConfigSO.OrbitSpeedBonus"/>).</summary>
         public float PairSpeedBonus => config ? config.PairSpeedBonus * PairPush01 : 0f;
-        /// <summary>The straight slingshot's speed-up now, as a share of a laid hole's warp (the pathfinder multiplies it in):
-        /// it grows as the hull closes on a hole that was aimed straight and is still ahead
-        /// (<see cref="StoatSlingMath.StraightPassBonus"/>), the larger of the two holes'. 0 with none, and for an autopilot.</summary>
         /// <summary>The turn the swing plans now, degrees (the chase camera pulls back by it, <see cref="StoatChaseCamera"/>): the
         /// pulling hole's angle for this pass, the left stick's correction included. 0 with no swing, and while two holes pull
         /// against each other (the pair flies straight).</summary>
@@ -228,6 +237,9 @@ namespace CosmicShore.Gameplay
             }
         }
 
+        /// <summary>The straight slingshot's speed-up now, as a share of a laid hole's warp (the pathfinder multiplies it in):
+        /// it grows as the hull closes on a hole that was aimed straight and is still ahead
+        /// (<see cref="StoatSlingMath.StraightPassBonus"/>), the larger of the two holes'. 0 with none, and for an autopilot.</summary>
         public float StraightPassBonus
         {
             get
@@ -785,6 +797,28 @@ namespace CosmicShore.Gameplay
         public float FeedProgress01 => config != null && config.PrismsPerFeedLevel > 0
             ? Mathf.Clamp01(_feedBanked / (float)config.PrismsPerFeedLevel) : 0f;
 
+        /// <summary>How near a placed hole is to leaving its stone, 0..1: what the fullest hole (up, or still fading) has fed
+        /// on against <see cref="StoatSlingConfigSO.StoneMinSwallowed"/>; 0 with no hole or the stone off.</summary>
+        public float StoneProgress01
+        {
+            get
+            {
+                if (config == null || !config.StoneEnabled) return 0f;
+                int most = -1;
+                for (int i = 0; i < 2; i++)
+                    if (_swing[i].Up) most = Mathf.Max(most, _swing[i].Swallowed);
+                for (int k = 0; k < _fading.Count; k++) most = Mathf.Max(most, _fading[k].Swallowed);
+                if (most < 0) return 0f;
+                int needed = config.StoneMinSwallowed;
+                return needed <= 0 ? 1f : Mathf.Clamp01(most / (float)needed);
+            }
+        }
+
+        /// <summary>The HUD's Mass gauge: the feed toward the next petal while the feed is on
+        /// (<see cref="StoatSlingConfigSO.PrismsPerFeedLevel"/> above 0); with the feed off (shipped since 2026-12-19) how
+        /// near a hole is to leaving its stone, so the card never sits on a meter nothing fills (vessel rule 15).</summary>
+        public float MassGauge01 => config != null && config.PrismsPerFeedLevel > 0 ? FeedProgress01 : StoneProgress01;
+
         /// <summary>
         /// The stone (Yash, 2026-12-10, <c>Docs/Stoat/MASS_PLAN.md</c>): a hole that fed on at least
         /// <see cref="StoatSlingConfigSO.StoneMinSwallowed"/> prisms leaves ONE shielded prism of its owner's domain where it
@@ -797,7 +831,7 @@ namespace CosmicShore.Gameplay
             float scale = StoatSlingMath.StoneScale(config.MassPetals(_status), config.StoneScaleAtZero, config.StoneScalePerPetal,
                 config.StoneScaleMin, config.StoneScaleMax);
             if (config.StoneShield(_status) == SeedWallActionSO.ShieldMode.SuperShield) scale *= config.SuperStoneScale;
-            var stone = StoatStone.Lay(_status, fading.Pos, fading.Rot, scale, config.StoneShield(_status));
+            var stone = StoatStone.Lay(_status, fading.Pos, fading.Rot, config.StoneBaseScale, scale, config.StoneShield(_status));
             if (!stone) return;
             if (config.StoneLifetime > 0f) _timedStones.Add(new TimedStone { Prism = stone, DieAt = Time.time + config.StoneLifetime });
             CSDebug.LogVerbose(CSLogChannel.BlackHole, $"[Stoat] stone laid x{scale:F1} after {fading.Swallowed} prisms");
@@ -1078,7 +1112,7 @@ namespace CosmicShore.Gameplay
         {
             if (reference.IsNull) return;
             var audio = AudioSystem.Instance;
-            if (audio) audio.PlaySFXEvent(reference, transform.position);
+            if (audio) audio.PlayVesselSFXEvent(reference, transform.position, _status);
         }
 
         // A vessel swap or despawn drops the squeeze and collapses the hole.

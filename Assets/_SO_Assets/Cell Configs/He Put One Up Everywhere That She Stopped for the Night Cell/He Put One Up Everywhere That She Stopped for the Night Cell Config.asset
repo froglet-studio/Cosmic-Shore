@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Put One Up Everywhere That She Stopped for the Night Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Put One Up Everywhere That She Stopped for the Night
+  Description: It is a stone cross and it is very tall, it has got her on it, she is looking down. And she was the queen, and he took her everywhere, even to the war. And she died a long way from home. And he walked behind her all the way back, and it was twelve nights. And every place that they had stopped, he had them put one of these up. And each of them was different. And there was one that was very plain and there was one with a well under it. And there are only three of them left. And there was one in London, at the end, in a little village called Charing. And they pulled it down. And there is a new one next to the trains. And all the road signs start from there, and they do not know that it is her.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d55a8219d05319a494ecd8bd66f8fbcb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5d709d5e2661585aa042752db9ca4925, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 8400
+    FrenzyExit: 7800
+    RestlessEnterVolume: 104149200
+    RestlessExitVolume: 104146000
+    FrenzyEnterVolume: 104195600
+    FrenzyExitVolume: 104186000

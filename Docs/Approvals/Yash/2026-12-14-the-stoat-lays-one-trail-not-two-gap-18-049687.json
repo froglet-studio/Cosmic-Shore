@@ -1,0 +1,22 @@
+{
+  "id": "2026-12-14-the-stoat-lays-one-trail-not-two-gap-18-049687",
+  "to": "Yash",
+  "by": "Caleb",
+  "date": "2026-12-14T23:56:32+00:00",
+  "area": "the Stoat's trail and stone",
+  "summary": "The Stoat lays one trail, not two (Gap 18.5 -> 0, BaseScale.x 20 -> 1.5 so each prism keeps its 0.75 x 0.75 x 5.5 size) and its prisms are spaced as the Squirrel's (initialWavelength 7 -> 9). Stones keep their size: StoatStone now reads its own stoneBaseScale (20 x 0.75 x 5.5) on StoatSlingConfig instead of TrailBaseScale, so your stone resize starts from the sizes flagged as too big.",
+  "why": "One-thumb flyers lay a single trail (Caleb, 2026-12-14).",
+  "branch": "claude/intelligent-wright-rb0q34",
+  "commit": "f8f79ce5b",
+  "paths": [
+    "Assets/_Prefabs/Spacevessels/Stoat.prefab",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/StoatStone.cs",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/Data Containers/StoatSlingConfigSO.cs",
+    "Assets/_SO_Assets/VesselActions/Stoat/StoatSlingConfig.asset"
+  ],
+  "loop": {
+    "vessels": [
+      "Stoat"
+    ]
+  }
+}

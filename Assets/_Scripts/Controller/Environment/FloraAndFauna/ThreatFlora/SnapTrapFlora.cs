@@ -61,7 +61,11 @@ namespace CosmicShore.Gameplay
                 // a daughter (or a pinned plant) roots at the rim like a seeded one and is planted facing the cell
                 // centre - the heading its heliotropism cone is about; her parent's traffic turns her from there
                 heart = _grove.RootAtRim(pinned);
-                axis = (ToU(_grove.Shape.CellCentre) - heart).normalized;
+                // a replicated copy faces the way its server's trap was planted facing (a seeded trap's site picks
+                // its own axis); otherwise toward the centre
+                axis = TryGetPlantRotationOverride(out var facing)
+                    ? facing * Vector3.forward
+                    : (ToU(_grove.Shape.CellCentre) - heart).normalized;
             }
             else
             {
@@ -127,6 +131,10 @@ namespace CosmicShore.Gameplay
             if (child is not SnapTrapFlora daughter) return;
             daughter._budded = true;
         }
+
+        /// <summary>A replicated daughter was paid from the rhizome on the server, so this peer's copy is paid from
+        /// this peer's rhizome too and brings no body of her own (mass conservation per peer).</summary>
+        protected override void OnReplicatedOffspring() => _budded = true;
 
         public override void RemoveHealthBlock(HealthPrism healthPrism, string killerName = "")
         {

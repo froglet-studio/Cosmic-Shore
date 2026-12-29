@@ -83,7 +83,11 @@ static inline float max(float a, double b){return a>(float)b?a:(float)b;}
 static inline int   min(int a, int b){return a<b?a:b;}
 
 // The object matrix the whole-prism sample point is read from. The harness drives it.
-struct M4 { float _m03=0,_m13=0,_m23=0; };
+struct M4 { float _m00=1,_m01=0,_m02=0,_m03=0,_m10=0,_m11=1,_m12=0,_m13=0,_m20=0,_m21=0,_m22=1,_m23=0; };
+// The path light's face test (abs, sqrt, smoothstep).
+static inline float abs(float v){return std::fabs(v);}
+using std::sqrt;
+static inline float smoothstep(float a,float b,float x){float t=std::min(1.0f,std::max(0.0f,(x-a)/(b-a)));return t*t*(3.0f-2.0f*t);}
 extern M4 g_objectToWorld;
 static inline M4 GetObjectToWorldMatrix(){ return g_objectToWorld; }
 """
@@ -408,7 +412,81 @@ int main()
                visionOk ? "SIGHT KEEPS ONE THING" : "FAIL");
     }
 
-    return (mismatch == 0 && gateOk && blockOk && visionOk) ? 0 : 1;
+    // ---------- 7. PATH LIGHT: the face the path runs over lights, the far side never does,
+    //                 and the chunk culling never changes the answer ----------
+    bool pathOk = true;
+    {
+        // A rail prism at the origin, 3 x 3 x 6 along z (the trail's way), path 1.5 above its +y face.
+        M4 box; box._m00 = 3; box._m11 = 3; box._m22 = 6;
+        g_objectToWorld = box;
+        int n = 9;
+        for (int i = 0; i < n; ++i) _PrismPathPoints[i] = float4(0.0f, 3.0f, -12.0f + 3.0f * i, 1.0f);
+        _PrismPathChunks[0] = float4(0.0f, 3.0f, 0.0f, 12.0f);
+        _PrismPathParams = float4((float)n, 7.0f, 1.5f, 1.0f);
+        float top = PrismPathFaceFill(float3(0.3f, 1.5f, 1.0f));     // on the +y face
+        float bottom = PrismPathFaceFill(float3(0.3f, -1.5f, 1.0f)); // on the -y face
+        float side = PrismPathFaceFill(float3(1.5f, 0.2f, 1.0f));    // on the +x face
+        bool faces = top > 0.99f && bottom == 0.0f && side == 0.0f;
+
+        // Off: a count under 2 lights nothing, and a zero strength leaves the colour untouched.
+        _PrismPathParams = float4(1.0f, 7.0f, 1.5f, 1.0f);
+        bool offCount = PrismPathFaceFill(float3(0.3f, 1.5f, 1.0f)) == 0.0f;
+        _PrismPathParams = float4((float)n, 7.0f, 1.5f, 0.0f);
+        float3 base(0.2f, 0.3f, 0.4f), c;
+        PrismDestructionSight_float(float3(0.3f, 1.5f, 1.0f), float3(0,0,0), float3(0,0,1), float3(1,0,0),
+                                    float3(0,0,0), 0.0f, base, 0.0f, 0.0f, c);
+        bool offStrength = c.x == base.x && c.y == base.y && c.z == base.z;
+
+        // Culling: random paths and random boxes, tight chunk spheres against chunks that cover
+        // everything. Bit-identical, or the culling has dropped a face it should have lit.
+        int cullDiff = 0, cullLit = 0;
+        for (int t = 0; t < 4000; ++t) {
+            int m = 2 + (int)rnd(0, PRISM_PATH_POINTS - 2.01f);
+            float3 q(rnd(-20,20), rnd(-20,20), rnd(-20,20)), dir = rndDir();
+            for (int i = 0; i < m; ++i) {
+                dir = (dir + rndDir() * 0.4f); dir = dir / length(dir);
+                q = q + dir * rnd(0.5f, 4.0f);
+                _PrismPathPoints[i] = float4(q.x, q.y, q.z, rnd(0.2f, 1.0f));
+            }
+            M4 b; float3 X = rndDir(), Y0 = rndDir();
+            float3 Y = Y0 - X * dot(Y0, X); Y = Y / length(Y);
+            float3 Z(X.y*Y.z - X.z*Y.y, X.z*Y.x - X.x*Y.z, X.x*Y.y - X.y*Y.x);
+            float sx = rnd(1,6), sy = rnd(1,6), sz = rnd(1,8);
+            // near the path, so a fair share of the samples are lit (the culling must keep those)
+            float3 o = _PrismPathPoints[(int)rnd(0, m - 0.01f)].v3() + rndDir() * rnd(0, 8);
+            b._m00 = X.x*sx; b._m10 = X.y*sx; b._m20 = X.z*sx;
+            b._m01 = Y.x*sy; b._m11 = Y.y*sy; b._m21 = Y.z*sy;
+            b._m02 = Z.x*sz; b._m12 = Z.y*sz; b._m22 = Z.z*sz;
+            b._m03 = o.x; b._m13 = o.y; b._m23 = o.z;
+            g_objectToWorld = b;
+            // a point on a random face
+            int ax = (int)rnd(0, 2.99f); float sg = rnd(-1,1) >= 0 ? 0.5f : -0.5f;
+            float u = rnd(-0.45f, 0.45f), v = rnd(-0.45f, 0.45f);
+            float3 os = ax == 0 ? float3(sg, u, v) : ax == 1 ? float3(u, sg, v) : float3(u, v, sg);
+            float3 ws = o + X * (os.x * sx) + Y * (os.y * sy) + Z * (os.z * sz);
+            _PrismPathParams = float4((float)m, rnd(1, 8), rnd(0.2f, 2.0f), 1.0f);
+            for (int c2 = 0; c2 < PRISM_PATH_CHUNKS; ++c2) _PrismPathChunks[c2] = float4(0, 0, 0, 1e6f);
+            float wide = PrismPathFaceFill(ws);
+            for (int c2 = 0; c2 * PRISM_PATH_CHUNK < m - 1; ++c2) {
+                int a0 = c2 * PRISM_PATH_CHUNK, a1 = std::min(a0 + PRISM_PATH_CHUNK, m - 1);
+                float3 ctr(0.0f); for (int i = a0; i <= a1; ++i) ctr = ctr + _PrismPathPoints[i].v3();
+                ctr = ctr / (float)(a1 - a0 + 1);
+                float rad = 0; for (int i = a0; i <= a1; ++i) rad = std::max(rad, length(_PrismPathPoints[i].v3() - ctr));
+                _PrismPathChunks[c2] = float4(ctr.x, ctr.y, ctr.z, rad);
+            }
+            float tight = PrismPathFaceFill(ws);
+            if (tight != wide) ++cullDiff;
+            if (wide > 0.0f) ++cullLit;
+        }
+        _PrismPathParams = float4(0, 0, 0, 0);
+        g_objectToWorld = M4();
+        pathOk = faces && offCount && offStrength && cullDiff == 0 && cullLit > 400;
+        printf("7. path light          : top face %.2f, far side %.2f, side %.2f, off %s/%s, culling %d differ in 4000 (%d lit) -> %s\n",
+               top, bottom, side, offCount ? "dark" : "LIT", offStrength ? "untouched" : "CHANGED", cullDiff, cullLit,
+               pathOk ? "LIGHTS THE FACE AHEAD" : "FAIL");
+    }
+
+    return (mismatch == 0 && gateOk && blockOk && visionOk && pathOk) ? 0 : 1;
 }
 """
 

@@ -40,6 +40,7 @@ namespace CosmicShore.Gameplay
         static readonly int CentreId = Shader.PropertyToID("_PrismGravityWarpCentre");
         static readonly int WeightId = Shader.PropertyToID("_PrismGravityWarpWeight");
         static readonly int ParamsId = Shader.PropertyToID("_PrismGravityWarpParams");
+        static readonly int AccretionShapeId = Shader.PropertyToID("_PrismAccretionShape");
         static readonly int WaveCentreId = Shader.PropertyToID("_PrismGravityWaveCentre");
         static readonly int WaveAxisId = Shader.PropertyToID("_PrismGravityWaveAxis");
         static readonly int WaveParamsId = Shader.PropertyToID("_PrismGravityWaveParams");
@@ -99,14 +100,37 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
+        /// THE SOLITON DISK (Docs/BLACK_HOLE.md §5.6): whether a prism consumed into <paramref name="sink"/> is drawn
+        /// as an accretion disk, and that disk. True only for a BLACK hole (a smooth well has no horizon, a white hole
+        /// emits) in the LensLite look with a rim set. Asked once per swallowed prism, never per frame: one component
+        /// lookup, no allocation. The axis is the one the field winds infalling mass about (the frame dragging's).
+        /// </summary>
+        public static bool TryGetDisk(Transform sink, out CosmicShore.Utility.PrismCollisionBurst.AccretionDisk disk)
+        {
+            disk = default;
+            if (sink == null || !sink.TryGetComponent(out BlackHole hole) || hole.IsSmooth || hole.IsSource) return false;
+            var config = BlackHoleRegistry.Config;
+            float rim = config.DiskRimHorizons;
+            if (rim <= 0f || !config.PrismTides || !config.WarpEnabled || !config.IsSane) return false;
+            float rs = hole.HorizonRadius;
+            disk = new CosmicShore.Utility.PrismCollisionBurst.AccretionDisk
+            {
+                Axis = hole.SpinAxis, Rim = rim * rs, Inner = config.DiskInnerHorizons * rs,
+            };
+            return true;
+        }
+
+        /// <summary>
         /// Pack this frame's holes into the bank. <paramref name="holes"/> is every hole with a
         /// non-zero warp weight — live ones and those easing out.
         /// </summary>
         public static void Flush(IReadOnlyList<BlackHole> holes, BlackHoleConfigSO config)
         {
-            // The Mobile look (the default) publishes an empty bank: no prism is stretched, and the prisms' vertex
+            // The Mobile look publishes an empty bank: no prism is stretched, and the prisms' vertex
             // stage takes its first branch (the sentinel is 0) — no per-vertex loop over holes or waves.
-            bool enabled = config.SpaceWarp && config.WarpEnabled && config.IsSane && config.TidalResponseSeconds > 0f;
+            bool enabled = config.PrismTides && config.WarpEnabled && config.IsSane && config.TidalResponseSeconds > 0f;
+            // LensLite: a stretched prism thins away before the shadow (x gone, y whole, in horizons; zero = never).
+            Vector2 thin = config.TidalFadeHorizons;
             float tau2 = config.TidalResponseSeconds * config.TidalResponseSeconds;
             int count = 0;
             if (enabled)
@@ -125,7 +149,9 @@ namespace CosmicShore.Gameplay
                     // relaxes — the capture run backwards (§11). A horizon hole therefore publishes |GM|;
                     // a smooth well keeps charming-cerf's signed tide (a source flattens, §12).
                     float tideGM = h.IsSmooth ? h.GM : Mathf.Abs(h.GM);
-                    _weight[count] = new Vector4(tideGM * tau2 * w, h.WarpReach, h.Softening, 0f);
+                    // w: the radius (u) inside which the prism is drawn gone; 0 = it never thins (a smooth well has no shadow).
+                    float gone = h.IsSmooth ? 0f : thin.x * h.HorizonRadius;
+                    _weight[count] = new Vector4(tideGM * tau2 * w, h.WarpReach, h.Softening, gone);
                     count++;
                 }
             }
@@ -160,10 +186,13 @@ namespace CosmicShore.Gameplay
             Shader.SetGlobalVectorArray(WeightId, _weight);
             Shader.SetGlobalVectorArray(WaveCentreId, _waveCentre);
             Shader.SetGlobalVectorArray(WaveAxisId, _waveAxis);
+            // The soliton disk's shape, read by a swallowed prism's fragments (PrismCollisionBurst.shader, §5.6).
+            Shader.SetGlobalVector(AccretionShapeId, config.DiskShape);
             Shader.SetGlobalVector(WaveParamsId, new Vector4(config.GwSpeed, config.GwPeriod, config.GwRingdown, config.GwPrism));
             // x: the stretch ceiling as a log; y: the holes (the shader's sentinel is y + z: 0 = the map does not run);
-            // z: how many waves the prisms feel.
-            Shader.SetGlobalVector(ParamsId, new Vector4(Mathf.Log(config.MaxTidalStretch), count, waves, 0f));
+            // z: how many waves the prisms feel; w: whole radius / gone radius of the thinning-away (0 = none).
+            Shader.SetGlobalVector(ParamsId, new Vector4(Mathf.Log(config.MaxTidalStretch), count, waves,
+                thin.x > 0f ? thin.y / thin.x : 0f));
             _publishedCount = count;
             _publishedWaves = waves;
         }

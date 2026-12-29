@@ -381,6 +381,23 @@ def check(spec):
     return errs
 
 
+def sliding_limbs(spec):
+    """The webbed limbs (wings, oars, fins) whose sway runs ALONG them, so the game shows them telescoping out of the body
+    instead of beating. A body flat in the y-z plane, as `_kit.angles(2)` makes it, beats with "dir": [1, 0, 0]."""
+    webbed = {m[side] for m in spec.get("membranes", []) for side in ("a", "b")}
+    out = []
+    for s in spec.get("spindles", []):
+        w, path = s.get("sway") or {}, s.get("path")
+        d = w.get("dir")
+        if not path or s["name"] not in webbed or not isinstance(d, (list, tuple)) or w.get("amp", 0) < 2.0 or w.get("waves", 1.0) > 0.7:
+            continue
+        chord = [path[-1][c] - path[0][c] for c in range(3)]
+        size = math.dist(path[-1], path[0]) * math.sqrt(sum(v * v for v in d))
+        if size > 6.0 and abs(sum(a * b for a, b in zip(chord, d))) / size > 0.72:
+            out.append(s["name"])
+    return out
+
+
 def limb_chains(spec):
     """How many limb chains the game's FaunaAttackDriver would find: the most child spindles any one spindle carries
     (build.py gives every spindle a Braid child, so every child spindle is a chain: a child with a child)."""

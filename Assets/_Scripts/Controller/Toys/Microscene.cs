@@ -428,6 +428,8 @@ namespace CosmicShore.Gameplay
                     // PRODUCERS - a producer that skips the cap gives the species two ceilings
                     // (Docs/ECOSYSTEM.md §32). No-op for every species that authors none.
                     if (cell.IsFloraAtCap(cfg)) continue;
+                    // A party guest's belt asks the host for the plant (S5): it arrives as the host's replicated slot.
+                    if (EcologyToyRelay.TryAskHost(cell, cfg, cell.ControllingDomain, null, population: false)) continue;
                     // Canonical cell spawn: random playable domain, Initialize(cell), Register. Flora
                     // re-disperses within the membrane in its own Plant(), so cell-centre spawn is fine.
                     CellLifeSpawnerBase.SpawnFlora(cell, cfg.FloraPrefab, null, cfg);
@@ -456,8 +458,12 @@ namespace CosmicShore.Gameplay
                     // seeded toward the scene's fresh mass, scattered on the buildup, lineage-bound.
                     // Config in - the lineage bind and the replication seam both live in
                     // SpawnFaunaWithDomain (B5), so this site cannot leave a stray behind.
+                    // A party guest's belt asks the host (S5): the creature is born there, at this scene, and reaches
+                    // every peer on the cell's stream - a guest never originates a streamed species.
+                    var at = ScatterAround(rng, 40f);
+                    if (EcologyToyRelay.TryAskHost(cell, cfg, cell.ControllingDomain, at, population: false)) continue;
                     CellLifeSpawnerBase.SpawnFaunaWithDomain(cell, cfg.FaunaPrefab,
-                        transform.position, cell.ControllingDomain, ScatterAround(rng, 40f), cfg);
+                        transform.position, cell.ControllingDomain, at, cfg);
                 }
             }
         }

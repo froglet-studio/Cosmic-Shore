@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-24-a-cell-can-carry-its-own-sky-cellconfigd-6496bb",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-24T16:18:47+00:00",
+  "area": "PlatformRenderApplier (the one writer of the scene's sky)",
+  "summary": "A cell can carry its own sky (CellConfigDataSO.Sky). ShowCellSky draws it, below a tier's or preset's replacement, so web, low phones and the Low preset keep the baked sky.",
+  "why": "Garrett asked for assets that let each cell be a different place; four cells use it",
+  "branch": "claude/cell-skies",
+  "commit": "c4ee4ecb8",
+  "paths": [
+    "Assets/_Scripts/System/Platform/PlatformRenderApplier.cs"
+  ]
+}

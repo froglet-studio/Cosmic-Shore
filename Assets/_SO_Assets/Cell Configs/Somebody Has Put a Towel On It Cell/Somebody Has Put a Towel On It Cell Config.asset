@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Has Put a Towel On It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Has Put a Towel On It
+  Description: The core is the sun. He did get down there at seven, on the first day, and there was a towel on every chair. So on the second day he went at six, and there had been people there since five. So he went at four, with a torch, and he met all of them on the stairs. They have got a bit good at it. There is a towel on the diving board now, and one on the steps, and there is one on the lady with the ices. They do it at midnight, and then they are worn out, and they all go back up to bed and they sleep until three. It is lovely down there at about noon. There is nobody. There is a duck. He only came down today as he had left his glasses, and he had a good look round, and there was not one chair. So he looked up, to see if it was going to stay fine.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5407cc506c6041474f24716fe98463d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: 6b7227e12ae275a4b2d8a079e7d71b04, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8ed24dbdc4ab8c22e787b343650d1f3b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 443605a07b402d43a2efc3e939b06e62, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13800
+    RestlessExit: 13600
+    FrenzyEnter: 25100
+    FrenzyExit: 24500
+    RestlessEnterVolume: 327872200
+    RestlessExitVolume: 327869000
+    FrenzyEnterVolume: 327935600
+    FrenzyExitVolume: 327926000

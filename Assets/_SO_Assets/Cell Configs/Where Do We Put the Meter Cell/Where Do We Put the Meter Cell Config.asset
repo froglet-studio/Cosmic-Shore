@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Where Do We Put the Meter Cell Config
+  m_EditorClassIdentifier:
+  CellName: Where Do We Put the Meter
+  Description: It is a tower, and it has got a great round lid on, and it is out in a potato field. And it goes down under the ground as well, nearly as far as it goes up, so that it could get hold of the world. That is what he said. He was going to get hold of it, and shake it. And then you could have a lamp, anywhere at all, and you would stick it in the ground, and it would come on. There would not be any wires. There would be ships with no coal. He had done it once already, up a mountain, and he had set all the grass on fire with blue, and the horses all ran away because it came up through their shoes. So a very rich man had given him the money. And he had got it nearly done, and he needed some more, and he went and told the rich man all about it. And the rich man said, and if anybody can have it, then where do we put the meter. And he did not send any more money. It stood there for a good many years, and people came to look. And then it was knocked down, to pay his hotel. He was very fond of pigeons.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1b9ac59f561aca0ca6013129f35c286, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cf5ee72445ad4091ffdc02172b7363c7, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c34a6d22aa2a996353ed7fb0cbd294a6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 527bdc36ba4a7476d8d2299b0cdc122f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 11100
+    FrenzyExit: 10500
+    RestlessEnterVolume: 34068200
+    RestlessExitVolume: 34065000
+    FrenzyEnterVolume: 34114600
+    FrenzyExitVolume: 34105000

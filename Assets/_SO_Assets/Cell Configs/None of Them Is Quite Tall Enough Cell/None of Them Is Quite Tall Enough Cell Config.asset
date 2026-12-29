@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: None of Them Is Quite Tall Enough Cell Config
+  m_EditorClassIdentifier:
+  CellName: None of Them Is Quite Tall Enough
+  Description: The core is the sign. You have got to be as tall as the line. It goes all the way down, the little railway, and there is a bit in the dark, and then there is a bit where it drops. They built it themselves. It took them nine years, it was in the evenings, and there are a hundred and sixty of them in the queue and they have all brought a sandwich. And Snaith put the sign up, because he had seen one, and he said that you had got to have one or it was not a proper ride. And nobody has been on it. Durnik had thought that he had done it, and then they took his hat off, and there was another hat. Wimble has got newspaper in his boots. There is one who has been told to come back when he has grown, and he is two hundred and eleven. Somebody has asked if you could count the beard, if you brushed it up. The truck has gone round forty times now with nobody in it. It comes out at the bottom, and it goes ding, and they all have a look at it, and they clap. And the pot of paint is still there, and so is the brush. And nobody has liked to say anything about it to Snaith. He measured that line off himself, he used his own head. He was up on the box at the time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cb42c39c9d0b9bed24a69cd5b1ffa64b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e156e3691224213c729889e78392ce22, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: feef8dee0004056fb916153c1eb8ffb5, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 63364dbd532120ac8cafd0a514fd94d4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fd206d451d033659bfadd9f3100b45f0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 21800
+    FrenzyExit: 21200
+    RestlessEnterVolume: 220374200
+    RestlessExitVolume: 220371000
+    FrenzyEnterVolume: 220429600
+    FrenzyExitVolume: 220420000

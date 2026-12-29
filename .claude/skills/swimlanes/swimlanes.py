@@ -165,12 +165,17 @@ def archived_lanes(catalog):
     return [(s['key'], s['name'], s['archived']) for sec in ('shell', 'systems') for s in catalog.get(sec, []) if s.get('archived')]
 
 
+# The team's own paperwork: an approval or a hand-off is named after the lane it is about (Docs/Approvals/Yash/
+# 2026-12-09-stoat-...json), so answering a queue read as four occupied lanes (2026-12-23). It is never work in one.
+PAPERWORK = ('Docs/Approvals/', 'Docs/Handoffs/')
+
+
 def focus_lanes(files, lanes):
     """The lanes a commit is ABOUT: each lane holding a quarter of its files or three of them (meta files left out). A
     sweep across twenty vessels' docs is about none of them; a fix that brushes one Hangar prefab among ten files is not
     Hangar work. A commit about three or more lanes OF ONE KIND (vessels, games, shell sections, systems) is a sweep and
     occupies none of that kind."""
-    files = [f for f in files if not f.endswith('.meta')]
+    files = [f for f in files if not f.endswith('.meta') and not f.startswith(PAPERWORK)]
     if not files or len(files) > MAX_FILES:
         return set()
     hits = collections.Counter()
@@ -264,6 +269,7 @@ def occupancy(root, lanes, team, cfg, days, base, prs, merged_heads):
             cs.sort(key=lambda c: c['date'], reverse=True)
             occ[k].append({'branch': branch, 'people': people, 'last': cs[0]['date'][:10], 'commits': len(cs),
                            'subjects': [c['subject'] for c in cs[:3]], 'pr': pr.get('number') if pr else None,
+                           'days': dict(sorted(collections.Counter(c['date'][:10] for c in cs).items())),
                            'label': getattr(team, 'branch_label', lambda b: None)(branch)})
     for k in occ:
         occ[k].sort(key=lambda r: r['last'], reverse=True)
@@ -306,11 +312,14 @@ def apply_handoffs(occ, handoffs, holder):
     return out
 
 
+RECENT_LANDINGS = 20    # what the Hub's Swim lanes draws on a lane's two weeks
+
+
 def landed(root, lanes, team, days, base, skip_rx):
     """lane key -> the newest change that landed on bleeding-edge about it: when the lane last opened."""
     out = git('log', base, f'--since={days}.days', '--first-parent', '-m', '--name-only',
               '--format=@@%H\t%an\t%ae\t%cn\t%ce\t%cI\t%s', cwd=root)
-    last = {}
+    last = {}                                             # its 'recent': the same for every landing in the window
     pr_re = re.compile(r'Merge pull request #(\d+) from [^/\s]+/(\S+)')
     for block in out.split('@@')[1:]:
         lines = [l for l in block.splitlines() if l.strip()]
@@ -319,10 +328,12 @@ def landed(root, lanes, team, days, base, skip_rx):
             continue
         m = pr_re.search(subj)
         for k in focus_lanes(lines[1:], lanes):
-            if k not in last:
-                last[k] = {'date': date[:10], 'pr': int(m.group(1)) if m else None,
-                           'branch': m.group(2) if m else '', 'by': team.person(an, ae, cn, ce) or '',
-                           'subject': '' if m else subj}
+            row = {'date': date[:10], 'pr': int(m.group(1)) if m else None,
+                   'branch': m.group(2) if m else '', 'by': team.person(an, ae, cn, ce) or '',
+                   'subject': '' if m else subj}
+            last.setdefault(k, dict(row, recent=[]))
+            if len(last[k]['recent']) < RECENT_LANDINGS:
+                last[k]['recent'].append({x: row[x] for x in ('date', 'pr', 'by')})
     return last
 
 
@@ -553,6 +564,10 @@ def build(root, args):
     # page keeps it under the lane's OWNER, and asks anyone else whether they are still on it (Shombith, 2026-11-13).
     long_days = max(days, catalog.get('quiet_days', 30))
     occ_long = occupancy(root, lanes, team, catalog, long_days, BASE, prs, merged) if long_days > days else {}
+    for k, rows in occ.items():                           # who is in a lane now, with the days of theirs before the window
+        long_rows = {o['branch']: o for o in occ_long.get(k, [])}
+        for o in rows:
+            o['days'] = (long_rows.get(o['branch']) or o).get('days', {})
     cutoff = (datetime.date.today() - datetime.timedelta(days=days)).isoformat()
     quiet = {}
     for k, rows in occ_long.items():
@@ -827,6 +842,8 @@ def self_test():
         bad.append('a sweep across four lanes and six other files was read as about some lane')       # negative control
     if focus_lanes(['Assets/ThresherTime.cs', 'Assets/ThresherTime.cs.meta', 'Docs/x.md'], lanes) != {'t'}:
         bad.append('a commit about the Thresher was not read as about the Thresher')
+    if focus_lanes(['Docs/Approvals/Yash/2026-12-09-thresher-1a2b.reply.json', 'Docs/Handoffs/H-20261209-thresher-1a2b.json'], lanes):
+        bad.append('answering an approval about the Thresher occupied the Thresher')             # negative control
     if focus_lanes(['Docs/LEARNED_Thresher.md', 'Docs/LEARNED_Ratel.md'] + [f'Docs/L{i}.md' for i in range(12)], lanes):
         bad.append('a learner sweep brushing two lanes among fourteen files occupied them')     # negative control
     if focus_lanes([f'Bakes/{v}_{i}.asset' for v in ('Ratel', 'Jacks', 'Thresher') for i in range(3)], lanes):

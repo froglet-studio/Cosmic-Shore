@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-19-the-control-port-now-refuses-any-request-ccc142",
+  "to": "Yash",
+  "by": "Shombith",
+  "date": "2026-12-19T18:56:57+00:00",
+  "area": "Amoebius's player: the control port and --arcade runs",
+  "summary": "The control port now refuses any request that carries an Origin header (a web page's) and, when AMOEBIUS_CONTROL_KEY is set, any request without that key; new commands window, play and menu; ArcadeAutoStart can start a card again in a running player; a player started with --owner (the Froglet Hub's warm engine) idles while hidden and does not answer the first-run prompts. Your --arcade and control-port runs behave as before (no Origin, no key, no --owner).",
+  "why": "The Froglet Hub keeps one engine warm and plays a level inside its Atlas circle; a port that a host app opens for a person must not be drivable by a web page.",
+  "branch": "claude/project-thread-782kei",
+  "commit": "d2762d10c",
+  "paths": [
+    "Port/src/CosmicShore.Player/ArcadeAutoStart.cs",
+    "Port/src/CosmicShore.Player/ControlServer.cs",
+    "Port/src/CosmicShore.Player/PlayerWindow.cs"
+  ]
+}

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was the Champion and He Had Never Won With His Left One Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was the Champion and He Had Never Won With His Left One
+  Description: It is two feet and they are as big as a house, and they have got hold of each other by the big toe. And it was in a pub, and there were four men in it, and they were sad, because there was nothing that England was the best in the world at. And they thought, let us make one up, and then nobody else will know about it. And it was toes. And you take off the other person's shoe and sock, that is manners. And a nurse has a look at your feet. And you sit on the floor and you have a small board in between you, and you lock toes, and you push. And it is right foot and then left foot and then right foot. And you have got to keep your bottom on the ground. And they wanted it to be in the Olympics, and they filled in the form. And they said no. And in the second year a man from Canada won. And so they stopped for a bit. And there was a man and he broke four of his, and he put them back himself, and he won.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99f77f1b25fb7727ec00dea93cebeb48, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c02e6850779867dd3758c2c8fa6de5a6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2b8e43326871536dcaf43772c6b3826b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 44327200
+    RestlessExitVolume: 44324000
+    FrenzyEnterVolume: 44373600
+    FrenzyExitVolume: 44364000

@@ -27,6 +27,9 @@ namespace CosmicShore.Engine.UI
         /// <summary>The camera hits are resolved through (null for screen-space overlay).</summary>
         public virtual Camera eventCamera => null;
 
+        /// <summary>The raycaster hit depths are compared within (Unity's rootRaycaster).</summary>
+        public virtual BaseRaycaster rootRaycaster => this;
+
         protected override void OnEnable()
         {
             if (!s_Raycasters.Contains(this)) s_Raycasters.Add(this);

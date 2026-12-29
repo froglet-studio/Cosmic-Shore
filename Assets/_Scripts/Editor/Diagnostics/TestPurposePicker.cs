@@ -24,7 +24,8 @@ namespace CosmicShore.Editor
     /// <para>Release: ticking it in a Debug editor cancels this Play, switches Code Optimization to Release (the scripts
     /// recompile, never during Play) and enters Play by itself when the recompile ends. The editor stays in Release.</para>
     ///
-    /// <para>Never asked: batch mode, a launcher that marked the Play as an AI test (<c>AiTestSession</c>), an MPPM
+    /// <para>Never asked: batch mode, a launcher that marked the Play as an AI test (<c>AiTestSession</c>), the
+    /// Replay Uploader's own render Play (<c>ReplayVideoRenderer.IsBusy</c>), an MPPM
     /// virtual player (it follows the main editor's last choice), an unfocused editor (a script pressed Play) or with
     /// "Ask every Play" off; those reuse the last choice, or change nothing for an automated run
     /// (<see cref="TestPurposeRules.Decide"/>).</para>
@@ -128,7 +129,10 @@ namespace CosmicShore.Editor
         {
             var decision = TestPurposeRules.Decide(
                 batchMode: Application.isBatchMode,
-                automatedRun: SessionState.GetString(CosmicShore.Core.AiTestSession.EditorRunnerKey, "").Length > 0,
+                // The Replay Uploader's render presses Play by itself: its Play is not a play test, and asking here
+                // left its session busy for good when the question was closed.
+                automatedRun: SessionState.GetString(CosmicShore.Core.AiTestSession.EditorRunnerKey, "").Length > 0
+                              || ReplayVideoRenderer.IsBusy,
                 answeredThisPress: SessionState.GetBool(AnsweredKey, false),
                 virtualPlayer: NetTestLogs.IsClone,
                 editorFocused: InternalEditorUtility.isApplicationActive,

@@ -205,6 +205,23 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void Reactor_RegrowsTheWoundFromItsRim()
+        {
+            // A wound of three holes in a row at x 100-120 (spacing 10) and a lone hole beside the reactor.
+            var positions = new List<Vector3>
+            {
+                new(5, 0, 0),                                   // 0 lone hole by the reactor
+                new(90, 0, 0), new(100, 0, 0), new(110, 0, 0), new(120, 0, 0), new(130, 0, 0),
+            };
+            var empty = new List<bool> { true, false, true, true, true, false };
+            int pick = ArkReactor.WoundEmpty(positions, empty, Vector3.zero, 15f);
+            Assert.AreEqual(2, pick, "the wound's rim nearest the reactor, not the lone hole by it");
+            Assert.AreEqual(0, ArkReactor.WoundEmpty(positions, empty, Vector3.zero, 0f), "radius 0: nearest the reactor");
+            Assert.AreEqual(-1, ArkReactor.WoundEmpty(positions, new List<bool> { false, false, false, false, false, false },
+                Vector3.zero, 15f));
+        }
+
+        [Test]
         public void EveryArkwayVoyage_HasAReactor()
         {
             var reactor = AssetDatabase.LoadAssetAtPath<ArkReactorSO>(ReactorPath);

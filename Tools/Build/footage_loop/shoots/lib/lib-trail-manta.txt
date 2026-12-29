@@ -1,0 +1,12 @@
+menu
+hud off
+colorset photic
+sky _CellOverlayStrength 0.04
+vessel Manta
+spawn vessel all 3
+autopilot on
+sec 8
+chase local 22 7 0
+slowmo 2
+record lib-trail-manta 480
+menu

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Will Not Take a Button Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Will Not Take a Button
+  Description: It is a gate, and it is right across the road, and there is a little house with a window that looks both ways. And nobody can go past until they have paid the man. There is a board, and it says how much you are. A horse is a penny. A cow is less than a horse. Twenty sheep is five pence, and he comes out in his nightshirt and he counts them, and they will not stand still. And if you are the king then you are nothing. You just go through. And if you are going to church then you are nothing, only you have to really be going. So everybody was always going to church. And it was for mending the road, because all of the wheels made holes in it. And one night a lot of men came dressed up as ladies, with their faces black with coal, and they chopped it all up. They never found out who it was. They were all so polite in the morning. There is still the house. It has got eight sides and there is a lady in it who does the lottery.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 054e97cbf5d677d31bd395f93b3ae639, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0a919fd965e7e9e7f85b406e229ec24d, type: 3}
+  Sky: {fileID: 2100000, guid: b77ab5b072e1d3c6d580fca21150807f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d9b91c374361cf16565606cc3cb5325c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 046c1ea32a27bb2401f2b560ee31a637, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 11200
+    FrenzyExit: 10600
+    RestlessEnterVolume: 27025200
+    RestlessExitVolume: 27022000
+    FrenzyEnterVolume: 27072600
+    FrenzyExitVolume: 27063000

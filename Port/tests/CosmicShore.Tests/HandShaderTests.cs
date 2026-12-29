@@ -92,4 +92,65 @@ Shader "Test/State"
         Assert.True(jet.Transparent);
         Assert.Equal("white", jet.TextureDefaults["_MainTex"]);
     }
+
+    [Fact]
+    public void ShaderLab_StateHandedToAProperty_KeepsThePropertyAndItsDefault()
+    {
+        var lab = ShaderLabSource.Parse("""
+Shader "Test/PropertyState"
+{
+    Properties
+    {
+        _SrcBlend ("Src", Float) = 1
+        _ZWrite ("ZWrite", Float) = 1
+        _Name ("Not a number", Color) = (1,1,1,1)
+    }
+    SubShader
+    {
+        Pass
+        {
+            Blend [_SrcBlend] [_Name]
+            ZWrite [_ZWrite]
+            Cull [_Missing]
+            HLSLPROGRAM
+            ENDHLSL
+        }
+    }
+}
+""");
+        Assert.Equal("_SrcBlend", lab.StateProperty(lab.BlendSrc, out int src));
+        Assert.Equal(1, src);
+        Assert.Equal("_ZWrite", lab.StateProperty(lab.ZWrite, out int zwrite));
+        Assert.Equal(1, zwrite);
+        Assert.Null(lab.StateProperty(lab.BlendDst, out _));
+        Assert.Null(lab.StateProperty(lab.Cull, out _));
+        Assert.Null(lab.StateProperty("On", out _));
+        Assert.Null(lab.StateProperty(null, out _));
+    }
+
+    // The omni crystal's body hands Blend and ZWrite to its material. Drawn as a blend without depth, its far plates
+    // painted over the near ones and the whole crystal went neon.
+    [Fact]
+    public void TheOmniCrystalBody_IsOpaqueUnlessItsMaterialSaysOtherwise()
+    {
+        var db = ContentYamlTests.Db;
+        if (db == null) return;
+        var body = new ShaderGraphCatalog(db).For("554d96e9b67505208a3fbf0acb165350");
+        Assert.Equal(("_SrcBlend", "_DstBlend", "_ZWrite"), (body.BlendSrcProperty, body.BlendDstProperty, body.ZWriteProperty));
+        Assert.Equal((1, 0, 1), (body.BlendSrc, body.BlendDst, body.ZWrite));
+        Assert.False(body.Transparent);
+        Assert.Empty(body.Approximations);
+    }
+
+    // The element shades were missing from the translation, so every plate wore the brightest lime.
+    [Fact]
+    public void TheOmniCrystalBody_ReadsEveryColourItsShaderDeclares()
+    {
+        var db = ContentYamlTests.Db;
+        if (db == null) return;
+        var glsl = HandShaders.Glsl("OmniCrystalFresnelShader");
+        var source = File.ReadAllText(db.PathOf("554d96e9b67505208a3fbf0acb165350"));
+        foreach (var p in ShaderLabSource.Parse(source).Properties.Where(p => p.Type == "Color"))
+            Assert.Contains(p.Name, glsl);
+    }
 }

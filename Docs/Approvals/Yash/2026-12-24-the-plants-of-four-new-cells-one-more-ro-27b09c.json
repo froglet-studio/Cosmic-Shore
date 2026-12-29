@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-24-the-plants-of-four-new-cells-one-more-ro-27b09c",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-24T23:59:28+00:00",
+  "area": "Cell kit",
+  "summary": "The plants of four new cells (One More Room, and the anglerfish, lion and stag cells) are added to the end of the species catalog; none of your lines change",
+  "why": "New cells have to be in the catalog for their plants to grow in the game",
+  "branch": "claude/weakest-9",
+  "lane": "ecology",
+  "commit": "d69a3093a",
+  "paths": [
+    "Assets/_SO_Assets/Lifeforms/EcologySpeciesCatalog.asset",
+    "Tools/Build/cell_kit"
+  ]
+}

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Is How She Likes Him Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Is How She Likes Him
+  Description: The core is the lens. Mr. Quince lives in between the two of them. He is there to make people bigger. It is hard work, he has to do it with a handle, he has done a horse. But she has got them the wrong way round. She always has. You look down it, and it goes away and away, and right at the end there is a very small stage with a very small curtain, and there is a man on it. He is about as big as a match. He is singing. You can hear that he is not that size at all. Everybody else in there thinks that he is wonderful. He is her husband. She likes him like that. She comes every Friday, and she eats a chocolate, and she looks at him being very small. And there was a Friday, and he had got his arm up, and he stopped. The band went on, and then they stopped as well. He had been singing it for twenty years, and it had gone. And there were two thousand people. And Mr. Quince felt it all go round. It went right over, he fell on the ceiling, and he got hold of the handle. And there he was, he was enormous, he was as close as that. He was looking straight at her. And she told him what came next. She did not make a sound. She only did it with her mouth.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26b758daf9fdeb37a08af735f9dc91af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2a98054e342541adbabf89c119d8b8af, type: 3}
+  Sky: {fileID: 2100000, guid: 9592d3e28c5bbdb9765ace7b49f2a5c7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 08e27952ba9a226b23d88a98c5be927f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1281bfc42bf82d56702455a4908abc74, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 21900
+    FrenzyExit: 21300
+    RestlessEnterVolume: 111993200
+    RestlessExitVolume: 111990000
+    FrenzyEnterVolume: 112056600
+    FrenzyExitVolume: 112047000

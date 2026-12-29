@@ -18,7 +18,10 @@
 using System;
 using System.IO;
 using System.Collections.Generic;
+using System.Reflection;
+using System.Runtime.Serialization;
 using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
 using System.Threading.Tasks;
 
 namespace CosmicShore.Engine.Services
@@ -27,10 +30,61 @@ namespace CosmicShore.Engine.Services
     /// Shared JSON options for cloud-save payloads. <c>IncludeFields</c> is
     /// load-bearing: the cloud data models are Unity-style [Serializable]
     /// classes with public FIELDS, which System.Text.Json ignores by default.
+    ///
+    /// <para>The real SDK writes with Newtonsoft.Json, so the game says what stays off
+    /// the wire in Newtonsoft's terms, and System.Text.Json honours none of them. The
+    /// options therefore leave out, on save and on load, every member Newtonsoft's
+    /// default contract ignores: <c>[Newtonsoft.Json.JsonIgnore]</c>,
+    /// <c>[NonSerialized]</c> and <c>[IgnoreDataMember]</c>. Without this a model
+    /// that keeps a <c>Vector3</c> off the wire (<c>ReplaySummary.ArenaOrigin</c>:
+    /// its <c>normalized</c> is another Vector3, which no JSON writer can finish)
+    /// failed every save with "A possible object cycle was detected".</para>
+    ///
+    /// <para>Only the ignore rules are matched. Newtonsoft's opt-in contracts
+    /// (<c>[JsonObject(MemberSerialization.OptIn)]</c>, <c>[DataContract]</c>) are not:
+    /// no Cloud Save model in the game uses one (2026-12-19). Neither are its
+    /// <c>[JsonProperty]</c> names, which never show here: a save and its load run
+    /// through the same options.</para>
     /// </summary>
     public static class CloudSaveJson
     {
-        public static readonly JsonSerializerOptions Options = new() { IncludeFields = true };
+        public static readonly JsonSerializerOptions Options = new()
+        {
+            IncludeFields = true,
+            TypeInfoResolver = new DefaultJsonTypeInfoResolver { Modifiers = { LeaveOutWhatNewtonsoftIgnores } },
+        };
+
+        /// <summary>The engine does not reference Newtonsoft.Json, so its attribute is known by name.</summary>
+        const string NewtonsoftJsonIgnore = "Newtonsoft.Json.JsonIgnoreAttribute";
+
+        static void LeaveOutWhatNewtonsoftIgnores(JsonTypeInfo typeInfo)
+        {
+            if (typeInfo.Kind != JsonTypeInfoKind.Object) return;
+            for (int i = typeInfo.Properties.Count - 1; i >= 0; i--)
+                if (IsIgnoredByNewtonsoft(typeInfo.Properties[i].AttributeProvider))
+                    typeInfo.Properties.RemoveAt(i);
+        }
+
+        /// <summary>
+        /// Whether Newtonsoft's default contract ignores the member (a field or a property), which it
+        /// does both ways: never written, never read back.
+        /// </summary>
+        static bool IsIgnoredByNewtonsoft(ICustomAttributeProvider provider)
+        {
+            if (provider == null) return false;
+
+            // As Newtonsoft reads them: inherited, so an override keeps the ignore its base member declared.
+            object[] attributes = provider is MemberInfo member
+                ? Attribute.GetCustomAttributes(member, inherit: true)
+                : provider.GetCustomAttributes(inherit: true);
+
+            foreach (var attribute in attributes)
+            {
+                if (attribute is NonSerializedAttribute or IgnoreDataMemberAttribute) return true;
+                if (attribute.GetType().FullName == NewtonsoftJsonIgnore) return true;
+            }
+            return false;
+        }
     }
 
     /// <summary>A stored value that deserializes on demand (original contract: Unity.Services.CloudSave.Internal.IDeserializable).</summary>

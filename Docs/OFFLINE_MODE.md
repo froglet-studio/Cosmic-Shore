@@ -377,6 +377,26 @@ the boot chain (sign in → wait for the Relay host → load `Menu_Main` through
 network is still down, that same flow falls back to `OfflineModeService` exactly as at cold boot,
 so a failed retry lands the player back in a working offline menu instead of stranding them.
 
+**No session (2026-12-22).** The boot no longer creates a guest on its own
+(`AuthenticationServiceFacade.BootSignsIn`): with no saved session the sign-in window asks. The Authentication scene starts
+offline instead of asking when asking cannot work (`StartsOfflineWithoutSession`): offline chosen, no network, or the
+first time a saved session could not be restored (coming back online and failing again shows the window: UGS drops the
+saved token only when the token itself is invalid, so any other lasting refusal would otherwise never ask). A second failed Play as guest does the same. If a DIFFERENT player signs in to a
+running game, `UGSDataService.SwitchPlayerAsync` drops everything held in memory before it loads, so one player's records are
+never saved into another's account.
+
+**A late sign-in after an offline start (2026-12-22).** `UGSDataService.ReloadFromCloudAfterLateSignInAsync` settles every
+repository against the cloud, the ones with unsaved offline changes included: a record the cloud has replaces the stand-in,
+and with none the save loop uploads it. `HoldsSignedInPlayer` is false until that ends, and the Authentication scene waits
+for it (`PlayerDataService.HoldsSignedInProfile`), so an existing pilot is not asked for a name. If the cloud gives no
+answer, the name step is left for the next launch (`NeedsDisplayName`).
+
+**The device stores at a first sign-in (2026-12-24).** The galaxy, the painting counters and the favourites live on the
+device and roam by "the newer side wins" (`RoamingRule`). A device that has never met an account keeps offline changes
+WITHOUT a stamp (`RoamingRule.AwaitsFirstMeeting`), so at the sign-in they are a first meeting and never look newer than
+the account's: the account's galaxy replaces the offline one, painting counters and favourites are joined, and an account
+with no record takes the device's. A device that has met its account is unchanged: its newer offline voyage is still sent.
+
 `AuthenticationServiceFacade.ResetForReconnect()` is the load-bearing detail: the pre-existing
 `ResetStartupState()` re-arms the startup guard but leaves `_successNotified` latched, so a
 *successful* reconnect would not re-raise `OnSignedIn` — the trunk that starts

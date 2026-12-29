@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Will Not Stand Still for the Tail Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Will Not Stand Still for the Tail
+  Description: The core is the head of it. It only goes out every seventy six years, and the rest of the time it is in here, eating. It has got ice in its tail. It always comes back with ice in its tail, and bits, and once it was somebody's washing. You cannot let it go out again like that, with everybody looking. So there are two girls with rakes, and they start at the end and they work up. Their grandmothers did it. It takes about eleven years. It will let you do the end, and it will let you do the middle, and then you get to the part by the neck, and it goes round and round the stall and there are sparks. It is very fond of them. It has knocked the wall down twice. They have found the washing, and it was a vest.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 538794c67392390926d3ba8dd7f58ad1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a8ea8f1f0aaf402c386979cf93752ef2, type: 3}
+  Sky: {fileID: 2100000, guid: a60dcc524495c8810e2ca5a7b37eae7d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 87e6801be06686ede08e7ac662f4a59d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5fbba6186445c73d7fcaea539ab2f898, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 22700
+    FrenzyExit: 22100
+    RestlessEnterVolume: 114431200
+    RestlessExitVolume: 114428000
+    FrenzyEnterVolume: 114484600
+    FrenzyExitVolume: 114475000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Horse Would Like to Know Why Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Horse Would Like to Know Why
+  Description: There is not any reason. He has got a lot of things to do. He told people that he would be there. And he has pulled up by some trees that are not even his, and they belong to a man in the village, who is indoors. And he is just sat there. It is filling up with snow. You can hear it land. And the horse has never stopped here before, there is no bucket. So the horse gives himself a bit of a shake, so that all the bells go, and that is a question. That is, is it a mistake. And the man does not say anything. It is very nice in there. It is dark, and it goes a long way back, and it would be so easy to get down. And he has a think about that. And then he remembers how far it is. And it is a long way, and there are all those people. Fly in between the trees, slowly, and round the light, and out along the tracks. Up you get then. Come on. It is still miles.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b6fd78a17a2f4707a3ef8b8ccf35a44d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: eca153219fa1f5ca7035a11259ddbd7b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 854a56a4dfbecbc258217f5626a06c8b, type: 3}
+  Sky: {fileID: 2100000, guid: 376374b5422086b2365c0cc9cc754e08, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ffa971a073f990acd5499a70aa929a25, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 00255e76b1ee6e09d49e7865f2019c34, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6400
+    RestlessExit: 6200
+    FrenzyEnter: 12000
+    FrenzyExit: 11400
+    RestlessEnterVolume: 9011200
+    RestlessExitVolume: 9008000
+    FrenzyEnterVolume: 9058600
+    FrenzyExitVolume: 9049000

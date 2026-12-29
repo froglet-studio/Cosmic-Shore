@@ -43,10 +43,11 @@ namespace CosmicShore.Gameplay
             ReportBloom_ServerRpc(position, maxScale, growSeconds);
         }
 
-        [ServerRpc]
+        [ServerRpc(RequireOwnership = false)] // the owner's check is ours, silent (B59): OwnerOnlyRpc
         void ReportBloom_ServerRpc(Vector3 position, float maxScale, float growSeconds,
                                    ServerRpcParams rpcParams = default)
         {
+            if (!OwnerOnlyRpc.Accept(this, rpcParams)) return;
             Bloom_ClientRpc(position, maxScale, growSeconds, rpcParams.Receive.SenderClientId);
         }
 

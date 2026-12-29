@@ -920,7 +920,8 @@ namespace CosmicShore.Gameplay
                 return;
             }
             if (prism.AbsorbSuperShieldHit(_solver.BallSpeed)) return;   // refuses; the jiggle says so
-            prism.Steal(_status.PlayerName, _status.Domain);
+            // In a Frenzy cell the crush destroys instead of stealing, and banks nothing (FrenzyVesselRules).
+            if (FrenzyVesselRules.StealOrDestroy(prism, _status.PlayerName, _status.Domain, _status.Course * _status.Speed)) { PlayAt(crushEvent, at); return; }
             if (prism.Domain == _status.Domain) Bank(config ? config.EnergyPerSteal : 0f);
             PlayAt(crushEvent, at);
         }

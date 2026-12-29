@@ -1,0 +1,18 @@
+{
+  "id": "H-20261219-compute-f9962b",
+  "kind": "open",
+  "lane": "compute",
+  "laneName": "Froglet Compute",
+  "laneKind": "system",
+  "by": "Yash",
+  "on": "2026-12-19T14:15:20+00:00",
+  "branch": "claude/kind-brahmagupta-9hdbtl",
+  "pr": 2951,
+  "note": "Nothing in flight here. The only compute touch was a comment in FrogletComputeTraining.cs, in #2951, which turned match replay recording back on (merged into bleeding-edge as 908b9ebd9). The trainer still forces recording on in its own copy, so training runs are unaffected. Compute itself is still PAUSED (Shombith, 2026-11-06). Start from bleeding-edge.",
+  "signals": {
+    "laneKind": "system",
+    "handTests": false,
+    "merged": true
+  },
+  "source": "cli"
+}

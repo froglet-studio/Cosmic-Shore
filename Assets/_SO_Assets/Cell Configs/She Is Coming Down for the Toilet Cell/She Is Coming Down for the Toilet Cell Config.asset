@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Is Coming Down for the Toilet Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Is Coming Down for the Toilet
+  Description: It is once a week. It is the only time that she comes down. And nobody knows why, because she could do it from up there, everybody else does it from up there. But she comes all the way down, and it takes her most of the morning, and it is the most dangerous thing that she ever does. There are jaguars. And she gets to the bottom, and she does a little dance, and she digs a hole with her tail. And she goes back up. And she feels so much better. And the tree is hollow, it has got floors in it, like flats, and in every flat there are ants. The tree lets them have it. It puts food out for them, on the step, in little white packets. And they come out if there is anybody on the stairs. If you lean on it they are all out, there are thousands of them, they are furious, what do you want. And they look at her. And she goes by the window. She goes by the window for about forty minutes. And they say, it is only her, it is Thursday. Fly up among the big hands, right round the light, past all of the flats, and go slower than that, you have only just missed her.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8bc30b380f3cd63613d76949fc2b9467, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c018972b17ab39f1e2e03e8622ffa618, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 44b9fa81c67a2926e62c9ac0f223e68e, type: 3}
+  Sky: {fileID: 2100000, guid: f2e247601ccc20b00e4bad0c2f0bef46, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1a10de26fe8f15194e53da0d02034194, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 965fae840fe8cc20d34fee2bb8f50e09, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 9465200
+    RestlessExitVolume: 9462000
+    FrenzyEnterVolume: 9512600
+    FrenzyExitVolume: 9503000

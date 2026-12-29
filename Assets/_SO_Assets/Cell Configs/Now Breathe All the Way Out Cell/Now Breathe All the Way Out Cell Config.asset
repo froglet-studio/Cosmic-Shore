@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Now Breathe All the Way Out Cell Config
+  m_EditorClassIdentifier:
+  CellName: Now Breathe All the Way Out
+  Description: There is a big room on the other side. Everybody says so. There is a floor in it like glass, and a pillar, and nobody has been there except for nine people and a dog. But first there is this. You lie down, and you put one arm in front of you and one arm behind. You turn your head to the side, because it does not go through the front way. You push with your toes. You go in as far as your chest, and then you stop, and your chest will not. And somebody behind you says, very calmly, now breathe all the way out. So you do. And you are about an inch thinner than you were, and you go through. The core is the rock that sticks down in the middle. It has been told that it is in the way. It has been breathing in for a million years, trying to help.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 464bd5c33c11cd521801e39baf4bf25c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8d7ec8de7f76f4020577e4f2cb7ecbc5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 17900
+    FrenzyExit: 17300
+    RestlessEnterVolume: 386360200
+    RestlessExitVolume: 386357000
+    FrenzyEnterVolume: 386456600
+    FrenzyExitVolume: 386447000

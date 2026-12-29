@@ -1,0 +1,32 @@
+{
+  "id": "2026-12-20-risky-merge-pr-3019-fix-multiplayer-b52-016a9e",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-20T09:23:03+00:00",
+  "area": "risky merges",
+  "summary": "Risky merge PR #3019 (fix(multiplayer): B52 root-caused; the network id check is a ship gate) went in without waiting for you.",
+  "why": "merged past a review rule (no approving review): no approving review; a swim lane someone else occupies (approvals.py check exit 2): Multiplayer netcode",
+  "branch": "claude/awesome-edison-92t0hw",
+  "pr": 3019,
+  "commit": "43c7735ef",
+  "paths": [
+    "Docs/Approvals/Shombith/2026-12-20-new-gate-network-prefab-hashes-self-test-67ad91.json",
+    "Docs/Multiplayer/BUGS.md",
+    "Docs/PartySystem/BUGS.md",
+    "Docs/Reports/MULTIPLAYER.md",
+    "Docs/UNITY_VERIFICATION_CHECKLIST.md",
+    "Tools/Build/ship_gates.py"
+  ],
+  "risky": [
+    {
+      "key": "ruleset-bypass",
+      "name": "merged past a review rule (no approving review)",
+      "detail": "no approving review"
+    },
+    {
+      "key": "lane",
+      "name": "a swim lane someone else occupies (approvals.py check exit 2)",
+      "detail": "Multiplayer netcode"
+    }
+  ]
+}

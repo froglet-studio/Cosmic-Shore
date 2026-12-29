@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had in Mind to Do Something Big Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had in Mind to Do Something Big
+  Description: He put tiles on for a living. When he came home he had his tea and then he went out in the garden and did this. He did it for thirty-three years. He bent the iron under the tram rails, because it was a good place to bend iron, and he tied it with wire, and put cement on, and then he pushed things into the cement before it dried. He used plates. He used green bottles, and shells, and a teapot, and seventy-five thousand bits of tile, and one boot. He paid the children a penny for a broken cup, and there got to be a great many broken cups. He had no ladder, because he was on it, it was the towers. When he had finished he gave it to the man next door and he went away and he never came back to look. Then the city said that it was not safe. They tied a cable round the tallest and they got a crane and they pulled. The tower did not move. The crane bent. The core is the middle of it. If you ever dropped a cup in Los Angeles then have a look, it might be in there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 56695fc457c3e34d989319282941245f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a17be5b914147a90e73775932eb34408, type: 3}
+  Sky: {fileID: 2100000, guid: 08ab8659a97d61a13666bbc52a776848, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5e4b5e517bbc2655d35cf65e1e8a4ba9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 81ba1aa84e7973949f0e4daf1a99a1c6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11300
+    RestlessExit: 11100
+    FrenzyEnter: 23100
+    FrenzyExit: 22500
+    RestlessEnterVolume: 62633200
+    RestlessExitVolume: 62630000
+    FrenzyEnterVolume: 62699600
+    FrenzyExitVolume: 62690000

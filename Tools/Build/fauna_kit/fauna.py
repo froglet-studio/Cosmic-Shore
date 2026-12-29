@@ -69,6 +69,10 @@ def check(name, silhouette=False):
         print("  FAIL", e)
         print("   FIX", FIX.get(e.split(" ")[0], "see /fauna-creation section 2"))
     print("  celestial" if not errs else f"  {len(errs)} law(s) broken")
+    slides = C.sliding_limbs(spec)
+    if slides:
+        print(f"  LOOK the sway of {', '.join(slides[:6])}{' ...' if len(slides) > 6 else ''} runs along the limb: a wing or fin there slides in and "
+              "out instead of beating. Turn its sway \"dir\" across the body (thin along x: [1, 0, 0])")
     print("== placement (a prism must be 4.33 or more from the crystal, its front behind z -1.78, within 2.5 of its limb)")
     print(f"  {'prism':<14}{'kind':<8}{'limb':<12}{'from crystal':>13}{'front z':>9}{'off limb':>9}")
     for n, kind, limb, heart, front, off, ok in placement(spec):

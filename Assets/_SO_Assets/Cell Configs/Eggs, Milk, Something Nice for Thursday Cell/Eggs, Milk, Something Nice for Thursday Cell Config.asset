@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Eggs, Milk, Something Nice for Thursday Cell Config
+  m_EditorClassIdentifier:
+  CellName: Eggs, Milk, Something Nice for Thursday
+  Description: The core is the list. You write it on a bit of paper, and you put it in his mouth, and that is what he does. He is made of mud. They got him up out of the river to look after the town, and it should have said that. But Dulcie had two bits of paper in her apron. So he went out, and he got the eggs. It did not say how many. They are up on the walls. He got the milk, and he got it from every single cow. And then he went and he stood in the square, because he had come to the next one. He had gone round all of the shops by the Tuesday. He has brought her a hat, and a duck, and the stool from a piano, and each time he has held it out with both hands, and she has said, no, dear. He does not know what nice is. Nobody had put it in. And on the Wednesday night he went back down to the river and he sat with his feet in it. And on Thursday there was a knock on the door, and she had to look up. He had not got anything. He had only got somebody. It was her mother, from over the far side of the hill, who had not been able to do the walk since her knee, and he had carried her, it was eleven miles, and she was fast asleep. And Dulcie did not say anything for a bit. And then she tore off a new piece, and she wrote on it, and she gave it to him. It says, sit down. It says, have a bun.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 70a5b1d66d67d879757c229a9cd528a7, type: 3}
+  Sky: {fileID: 2100000, guid: c407b7c53d5cb977d5a740b2d5e3e33b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ee71cddc62ac25077d885ee81ab65c30, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 25874e6088980451553b861f50e7e6c7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11500
+    RestlessExit: 11300
+    FrenzyEnter: 24900
+    FrenzyExit: 24300
+    RestlessEnterVolume: 208545200
+    RestlessExitVolume: 208542000
+    FrenzyEnterVolume: 208596600
+    FrenzyExitVolume: 208587000

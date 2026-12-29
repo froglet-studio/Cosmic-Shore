@@ -207,6 +207,26 @@ namespace CosmicShore.Tests
         }
 
         [Fact]
+        public async Task AHostOfTwoLobbies_HeartbeatsThemInTurn_OneAHeartbeat()
+        {
+            // UGS allows a player 5 heartbeats per 30 s across all its lobbies. The Hub's online engine hosts its
+            // presence lobby and a match; heartbeating both on every tick drew 429s (Shombith's PC, 2026-12-20).
+            UgsMultiplayerService.HeartbeatEvery = Timeout.InfiniteTimeSpan; // the test sends every tick itself
+            var alice = Player("alice");
+            var bob = Player("bob");
+            var presence = await alice.CreateSessionAsync(Options("presence", max: 100));
+            var match = await alice.CreateSessionAsync(Options("match"));
+            var bobs = await bob.CreateSessionAsync(Options("party"));
+            await alice.JoinSessionByIdAsync(bobs.Id); // alice is only a member there: never hers to heartbeat
+
+            for (int tick = 0; tick < 6; tick++) alice.Heartbeat();
+
+            Assert.Equal(new[] { presence.Id, match.Id, presence.Id, match.Id, presence.Id, match.Id }, _lobby.HeartbeatOrder.ToArray());
+            Assert.Equal(0, _lobby.HeartbeatsRefused);
+            Assert.NotNull(alice.LastHeartbeat);
+        }
+
+        [Fact]
         public async Task ARelaySession_PutsTheJoinCodeInTheLobby_AndCarriesAMatch_OverTheUnityRelayProtocolRelay()
         {
             const byte ConnectRequest = 1, ConnectAccept = 2;

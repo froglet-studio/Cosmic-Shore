@@ -1,6 +1,6 @@
 # Multiplayer — START HERE
 
-**Read this before any multiplayer work on this branch (`Ys-bleeding-edge`), in Unity or in Amoebius.**
+**Read this before any multiplayer work on this branch (`Ys-work`), in Unity or in Amoebius.**
 It holds what the owner wants, the rules that do not change, where everything lives, what is
 done, what the owner still has to test by hand, and what comes next. Each section points to the
 detailed document; this file stays short enough to read first. Keep it current: a session that
@@ -30,7 +30,7 @@ In the owner's words, condensed:
 These are on top of the root `CLAUDE.md`; they are decisions the owner has already made.
 
 - **A party is 4. Never 6, anywhere** (B25: the session's own seat count is the authority).
-- **Push only to `Ys-bleeding-edge`.** No pull request unless the owner asks. Fetch before
+- **Push only to `Ys-work`.** No pull request unless the owner asks. Fetch before
   pushing; merge (never rebase or force-push) someone else's commits.
 - **Do not change Unity versions or packages.** A new dependency in Amoebius (for example
   Steamworks.NET) is flagged to the owner first.
@@ -87,7 +87,7 @@ online), the Bug Hunt's after-Play send (`BugHuntAutoSend`) pushes whatever is n
 
 **The multiplayer sweep** (a scheduled Claude session, once a day; it can also be run by hand from any session):
 
-1. `git fetch origin`, check out `Ys-bleeding-edge` and merge it; `python3 Tools/Build/net_logs.py collect`.
+1. `git fetch origin`, check out `Ys-work` and merge it; `python3 Tools/Build/net_logs.py collect`.
 2. For each test newer than the last sweep (`Docs/PartySystem/SWEEP_LOG.md`, newest first): `net_logs.py show <n>`.
    Read the joins, `stall` and `relayDrop` marks, 429 counts, config-hash mismatches and the loads with RELAY RISK.
    How late a screen was: put one player's `party`, `clientApproved` or `clientLeft` beside the others'
@@ -95,7 +95,7 @@ online), the Bug Hunt's after-Play send (`BugHuntAutoSend`) pushes whatever is n
    `<name> <count>/<max>[ ours][ in match][ no join]`), marked by `RosterMarks` a frame after the screen changed.
    Match each to a bug in `Docs/PartySystem/BUGS.md` (B-number) or open a new one (next free number, checked on
    every branch).
-3. Fix what can be fixed from the code, on `Ys-bleeding-edge` only, with the usual proof (§2: tests in Amoebius,
+3. Fix what can be fixed from the code, on `Ys-work` only, with the usual proof (§2: tests in Amoebius,
    `unity_refcompile`, the gates, the checklist entry). Never push to `bleeding-edge`; never touch the live UGS project.
 4. What needs a person (a hand retest, an editor step, a design call): a hand test in
    `Docs/UNITY_VERIFICATION_CHECKLIST.md`, and, with your person's yes, a swim-lane hand-off (`/handoff-for-test`,
@@ -139,6 +139,17 @@ last result, on 2026-10-14 just before #1089, was 8/14, stopped by the blocker b
 | 4 | Offline mode, seven cases | Landed (L1 tests); needs a player build pass |
 | 5 | **Push instead of poll — a launch blocker** (week one is 10-40 concurrent players) | **All 9 steps landed 2026-10-26** on `Ys-bleeding-edge`, ported from August's `Ys-rescue-2026-08-24`: voided reads are counted (`voided N` in `net_logs.py show`), a voided read no longer skips our publish, a background rejoin keeps a live party roster, the party session's own join/leave/property events drive a roster sync at once (`party pushes N`), and the presence lobby's do too, with no read (`presence pushes N`); a pushed removal or delete rejoins at once, and our party size goes out the frame the party changes; a player missing from one read is no longer removed (two absent server reads, or the service saying they left); and the poll is now one 20 s safety poll under the pushes (about 0.1 lobby reads/s, was 0.83); and quitting leaves both lobbies at once (backgrounding leaves the presence lobby and rejoins on resume), so peers drop the row in about a second instead of ~30 s. Next: the owner's MPPM retest of the nine steps (checklist); order in `Docs/PartySystem/BRANCH_AUDIT_2026-10.md` §2 |
 | 6 | Reconnection grace | Party-level grace not started. **Mid-match rejoin already works:** AI takeover on drop, then seat reclaim by UGS id (`MatchRejoin`, `ServerPlayerVesselInitializer.TryReclaimSeat`). See `Docs/Multiplayer/MULTIPLAYER_ARCHITECTURE.md` §2.11 |
+
+**Every flora and fauna networked, the lava lamp included** (Yash, 2026-12-12): built on
+`claude/gracious-johnson-apjdmy`, on `bleeding-edge` since 2026-12-19 (PR 2964), protocol 56. The lava lamp is a networked cell (a guest's
+Menu_Main is rebuilt from the host's config, flora and fauna), fauna ride one batched stream per cell, all flora and
+336 of 339 fauna configs replicate (the 3 left local are listed with their reasons in `Tools/Build/ecology_opt_in.py`), shapeshifters, colonies, the swarm and toy-released life included. State, slices and what is held:
+`Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md` §0.1. Nothing of it has run in the editor.
+**Rechecked 2026-12-13** on `claude/ecosync-recheck` (not merged into the integration branch yet): two blockers (a
+guest was sent none of the life the host grew before its session started) and thirteen smaller bugs fixed, the
+replication code run headless (`Tools/Build/ecology_sync_harness`, 117 of 117, S5 included). Findings, counts and open decisions:
+`Docs/Multiplayer/ECOLOGY_SYNC_RECHECK.md`. The editor run is ONE entry, the first of
+`Docs/UNITY_VERIFICATION_CHECKLIST.md`.
 
 Open bugs that matter: **B29 Count case** (a party that just shrank reads as full; Block 5 cures
 it). The B29 Session case ("defect 5") is fixed but unverified in Unity.
@@ -193,6 +204,7 @@ Run in this order. The checklist entry named in the last column holds the exact 
 | 6 | Offline: the seven cases | As listed | "Offline mode: the seven cases tested…" |
 | 7 | `net` / `net dump` in the F7 console on host and guest | Each names its role; the host's record holds the lifecycle marks | "Session record…" |
 | 8 | Request discipline: idle 5 min in the menu | No 429s; GETs within the entry's budget | "Party request discipline — review Phases 0–1" |
+| 9 | Ecology sync E8-E10 (2026-12-24): a late joiner and a jousted kaiju member; a guest's swarm kill; a colony grazing in a cell with no flora | As listed; E8 and E9 are open bugs, expected to fail until fixed (`Multiplayer/BUGS.md`) | `Multiplayer/ECOLOGY_SYNC_PLAN.md` §4 |
 
 ### 5.3 The live UGS test (when the owner says go)
 
@@ -256,11 +268,12 @@ Each step has the check that proves it done. Update the state in §4 when a step
 | U4 | **What the first real logs showed** (Caleb ↔ ys1, two machines, 2026-10-16; `Docs/PartySystem/BUGS.md` B31-B33). **Fixed 2026-10-17, awaiting the hand retest:** the party session is read at most every 6 s, and since 2026-10-24 no two lobby reads go out in the same second (`LobbyReadPacer`; the first fix still drew 1,061 429s) (B31); leaving the shared presence lobby no longer deletes it under everyone, and a rejoin leaves `Reconnecting` (B32); a new editor Play no longer inherits the last Play's session (B33) | B31: no `rate-limited` lines in a 10-minute party (`net_logs.py` shows `429s 0`); B32: a guest's mid-match leave keeps the host `InParty`; B33: a second Play's log starts clean |
 | U5 | **Joins refused with `NetworkConfig mismatch`** (Caleb ↔ Gradi, 21-23 Oct; `Docs/PartySystem/BUGS.md` B35). **Fixed 2026-10-24, awaiting the hand retest:** 11 network prefabs carried a stale `GlobalObjectIdHash`; they now carry Unity's value and `check_network_prefab_hashes.py` fails on a stale one. Each test log records `netConfig` | Two machines: a direct join and an invite accept both land in the party; `net_logs.py show` prints no `NetworkConfig differs` |
 | U6 | **Relay drops the host** ("player timed out due to inactivity"; owner, 20 Oct; `Docs/PartySystem/BUGS.md` B36). **Root-caused 2026-10-25, not fixed:** Relay cuts a player silent for ~10 s, and a frozen frame sends nothing; the drops followed Bloomrush teardowns in a mode running at 3-5 fps on that machine. The test log now records each freeze (`stall`) and the freeze each drop followed (`relayDrop`). **Boot drop fixed 2026-11-01:** the boot loads Menu_Main before its Relay host starts, so a 10-62 s menu-load frame (cold or warm boot) no longer drops it (B36) | Play Bloomrush solo to the end and back to the menu; `net_logs.py show` gives the longest freeze. A 10 s one before a drop sends the fix to the freezing frame (profile). Since 2026-10-25 every online load, the return to the menu included, sends its own Load Time Insights report (§3.1) |
+| U7 | **Ecology sync: every flora, fauna and the lava lamp** (`Docs/Multiplayer/ECOLOGY_SYNC_PLAN.md`). Built 2026-12-13 on `claude/gracious-johnson-apjdmy`; S1-S5 merged there | The plan's E1-E7 pass in MPPM (`Docs/UNITY_VERIFICATION_CHECKLIST.md`, its first entry: one ordered run of twenty steps); NetDiag at Wildlife Liberation's cap recorded |
 
 ## 7. How a session starts here
 
 1. Read this file, then the document for your track (§3).
-2. `git fetch origin Ys-bleeding-edge` and merge it before working.
+2. `git fetch origin Ys-work` and merge it before working.
 3. Amoebius work: read `Port/CLAUDE.md` and `Port/docs/MULTIPLAYER.md`; build with
    `dotnet build Port/src/CosmicShore.Player` (the .NET 10 SDK); test with
    `dotnet test Port/tests/CosmicShore.Tests`.

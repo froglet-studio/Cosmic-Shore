@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Asked for Two Thousand and Then for Fifteen Hundred Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Asked for Two Thousand and Then for Fifteen Hundred
+  Description: There were two men and they needed some money. So they pinched a boy, and his dad was rich. And they took him up to a cave, and there were blankets, and there were sausages, and they thought, he will want his mum. And he had the best time of his life. He had got two buzzard feathers in his hair and he said that he was an Indian chief. And he said, you are my prisoner, and I am going to scalp you when it gets light. And he talked all through dinner. He said, have trees moving made the wind. And have oxen got feet. And why are oranges round. And they said, go to sleep. And he did not. And the one called Bill woke up, and he was screaming, because the boy was sitting on his chest, and he had got the bacon knife. And the next day he put a hot potato down Bill's neck. And he got Bill with a stone, just behind the ear, and Bill fell in the washing up. And then Bill had to be the horse, and it was ninety miles to the fort, and he had sand for his oats. And he had to go on his hands and knees. So they wrote to the boy's dad, and they said, we will give him back for fifteen hundred. And he wrote back. And he said, I think that is a bit high. You bring him home, and you give me two hundred and fifty, and I will take him off your hands. And you had better come at night, because of the neighbours. And they had a look at each other. And they paid it. And his dad said, I can hold him for ten minutes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d2cae35551972d3f26bbee42a402f27e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81d39003dc676e12ce9b2b46e323b1fc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 74284de59d1e116f81780d1832be0d47, type: 3}
+  Sky: {fileID: 2100000, guid: 4b6aa61999442f0af12d23f6bb1cc700, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: df1b0274a3416381ce3725530448039e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fb2ae882f4948d0c3dae0ce2fc40f0f7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 66711200
+    RestlessExitVolume: 66708000
+    FrenzyEnterVolume: 66757600
+    FrenzyExitVolume: 66748000

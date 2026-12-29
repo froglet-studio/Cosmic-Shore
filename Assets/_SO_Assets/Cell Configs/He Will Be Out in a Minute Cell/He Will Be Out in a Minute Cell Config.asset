@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Will Be Out in a Minute Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Will Be Out in a Minute
+  Description: The core is the yolk. He has it with a spoon. It was supposed to be Tuesday. All of the others went on the Tuesday, he heard them, there was a lot of knocking and then a lot of running about. And he had got his foot up ready to do it. But he had only just got the chair how he liked it. He has got a lamp. He has got a small picture of a boat. The wall is curved, so that you can not put up a shelf, and he has put up a shelf. There is not a draught in here anywhere, or there was not, and now there is a crack, and he has put a cushion against it. He can hear her out there. She has never said hurry up. She says, take your time. She says that it is raining, anyway, you are not missing much. She says that they are only having their tea, and it is the ferns that you like, and there is plenty. She has sat down with her back against it, and it is ever so warm on that side. He has moved the chair over. He knows that he will have to. He is going to do it when he has finished the yolk. And he has been leaving a bit on the side, every day, since Friday.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5f88fbadf79f87505b374b2642930136, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cd746b5805e3ef982332a0ac748cfa09, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2514243f928272ce0178cbf5990db9e4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2a477709ed1807db61205b0be01f816f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 21400
+    FrenzyExit: 20800
+    RestlessEnterVolume: 145588200
+    RestlessExitVolume: 145585000
+    FrenzyEnterVolume: 145640600
+    FrenzyExitVolume: 145631000

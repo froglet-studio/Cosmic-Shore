@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Made One for the Queen and She Said That It Was Loud Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Made One for the Queen and She Said That It Was Loud
+  Description: He was her godson, and he was cheeky. And she had sent him home for it. So he was at home, and he was bored, and he invented something. And it had got a seat, and it had got a big pan, and it had got a tank up on the wall. And you pulled a handle, and everything went away. And nobody had ever had one of those. Everybody had got a pot, and there was a window. And he did a drawing of it, so that anybody could make one, and he put some fish in the tank, and nobody knows if he meant it. And he wrote a book, and it was mostly jokes. And she sent him home again because of the book. But then she came to stay, and she had a go on it. And she was in there a while. And she liked it, and she said, I will have one of those. And they put it in at the palace, and they hung his book up next to it on a chain. And it went whoosh. And you could hear it in the hall, and you could hear it in the chapel. And everybody knew. And so she did not use it very much, and nobody else had one for two hundred years.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4a17f5c204e17568157b25f3b27f2917, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7dfee6b9b55b2c7f2f2ce8d4a7c88ed1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 0a0fce52f7b3986601356d903acf159e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e442e4438449d066ca48f2d395b54f4a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6c29223adf00e5cf607f09b841fcc7cf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 57687200
+    RestlessExitVolume: 57684000
+    FrenzyEnterVolume: 57733600
+    FrenzyExitVolume: 57724000

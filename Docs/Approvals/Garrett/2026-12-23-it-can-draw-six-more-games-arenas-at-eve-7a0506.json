@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-23-it-can-draw-six-more-games-arenas-at-eve-7a0506",
+  "to": "Garrett",
+  "by": "Shombith",
+  "date": "2026-12-23T22:46:46+00:00",
+  "area": "the card art renderer (render_card_backgrounds.py and its harness)",
+  "summary": "It can draw six more games' arenas at every intensity (Cleave, Landslide, Joust, Scurry, Treeline, Undermine), and --report runs through every card again; no card picture and no manifest entry changed.",
+  "why": "The Froglet Atlas's Games workbench shows a picture of every level, and these six games had none.",
+  "branch": "claude/project-thread-ri7afs",
+  "commit": "fe4c90250",
+  "paths": [
+    "Tools/Build/card_art_harness",
+    "Tools/Build/render_card_backgrounds.py"
+  ]
+}

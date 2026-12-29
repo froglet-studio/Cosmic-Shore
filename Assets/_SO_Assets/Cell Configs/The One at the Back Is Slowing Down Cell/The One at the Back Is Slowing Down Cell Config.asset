@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The One at the Back Is Slowing Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: The One at the Back Is Slowing Down
+  Description: Twenty-two plates are spinning on twenty-two poles, all over the core, and two people are trying to be everywhere. A plate that has just been seen to stands flat on the top of its pole. One that has been left for a while leans, and goes round in a wider and wider wobble. You can see at once which is next. One has already gone, and it is in pieces. Another is on its way down and somebody has both arms out for it. Fly between the poles, under the plates, and count how many you would save.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2464eb95fe7dff93aab64db9335539ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fd7e6a632292ef0bfb3897660a128ae5, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 767b9ef810a80726d6d7ce467dbfd098, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e96aebaffc28f61057e331e12b9b0c1e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 15600
+    FrenzyExit: 15000
+    RestlessEnterVolume: 20645200
+    RestlessExitVolume: 20642000
+    FrenzyEnterVolume: 20692600
+    FrenzyExitVolume: 20683000

@@ -1,0 +1,13 @@
+menu
+hud off
+colorset photic
+sky _CellOverlayStrength 0.04
+spawn vessel all 8
+autopilot on
+sec 6
+muster 0,0,0 0,0,1 12 hero
+squadron ai0 12
+tq ai0 42 30 12
+slowmo 2
+record lib-crowd 480
+menu

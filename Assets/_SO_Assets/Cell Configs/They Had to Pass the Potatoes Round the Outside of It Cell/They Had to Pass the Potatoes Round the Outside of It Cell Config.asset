@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had to Pass the Potatoes Round the Outside of It Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had to Pass the Potatoes Round the Outside of It
+  Description: He was a painter, and he did ladies with very long necks and very big hair. And he had a house by the river, and he had a garden, and he had animals in it. And there were peacocks, and the neighbours wrote a letter. And there was an armadillo and it came up through next door's kitchen floor. And there was a raccoon and it lived in a drawer. And he wanted an elephant, and it was so it could clean the windows, and people would ask who lived there. And he had always wanted a wombat. And he used to go to the zoo and he used to say, meet you at the wombat. And then he got one. And he said that it was a joy and a triumph and a delight and a madness. And when there were people to dinner it came as well, and it got on the table, and it went to sleep in the big dish in the middle, with the flowers round it. And nobody was allowed to move it. And there was one night when they were all talking, and it was about something very clever. And it ate a whole box of cigars. And it was not very well after that. And he did a drawing, and it is him, and he is crying into a hanky, and it is on its back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5bfd184ea9e39b641be154238483e1d9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6da1eaa76d7ee98c2709cf8b6d2185e4, type: 3}
+  Sky: {fileID: 2100000, guid: c723a4910bbf38c01f15a9c44bafbf92, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7e2c01f8958c9f9c17bf9861fbe2adfa, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7508a7e212280f247bb4c7ca30c011d9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 30991200
+    RestlessExitVolume: 30988000
+    FrenzyEnterVolume: 31037600
+    FrenzyExitVolume: 31028000

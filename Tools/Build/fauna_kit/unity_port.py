@@ -253,10 +253,35 @@ def body_mesh(made):
 
 
 STRIDE = 72      # bytes a vertex: position 12, normal 12, tangent 16, uv0 8, uv1 12 (the wave's sine part), uv2 12 (its cosine part)
+FIELD_STRIDE = STRIDE + 32      # and uv3 16 + uv4 16: the learned turn field's eight basis numbers (turn_field/basis.py)
+TURN_FIELDS = "Assets/_SO_Assets/Fauna Turn Fields/FaunaTurnFields.bytes"
+TURN_SMOOTHING = 0.1      # seconds of low-pass on the turn history (the jitter A/B, 2026-12-17: hf jitter 0.66 -> 0.48)
+_FIELDS = {}
+
+
+def turn_field_of(spec, made):
+    """The learned turn field a grown form bakes and drives, or None: {name, index, W, centre, L, wire}. The spec's
+    `unity.turn_field` names it ("balanced" by default, "smooth", or "off"); a jointed form ("sway": "joints") has none."""
+    if sway_mode(spec) != "gpu":
+        return None
+    name = (spec.get("unity") or {}).get("turn_field", "balanced")
+    if name == "off":
+        return None
+    key = id(made)
+    if key not in _FIELDS or _FIELDS[key]["made"] is not made:
+        sys.path.insert(0, os.path.join(HERE, "turn_field"))
+        import basis as TB
+        if name not in TB.FIELDS:
+            raise SystemExit(f"{spec['species']}: no turn field named '{name}' (there are {', '.join(TB.FIELDS)}, or off)")
+        V, _T = body_mesh(made)
+        centre, L = TB.frame(V)
+        _FIELDS[key] = dict(name=name, index=TB.FIELDS.index(name), W=TB.load(name), centre=centre, L=L,
+                            wire=TB.wire_facts(made), made=made, TB=TB)
+    return _FIELDS[key]
 CHANNEL = "    - stream: 0\n      offset: %d\n      format: 0\n      dimension: %d\n"
 
 
-def mesh_asset(name, mesh, turn=None):
+def mesh_asset(name, mesh, turn=None, field=None):
     """A native Unity Mesh, in the format of Assets/_Models/Testing/Prism.asset with two more channels: position,
     normal, tangent, uv0 (where SpindleGraph's lace lands: u along the strand, v round it), and uv1 / uv2, the sine
     and cosine parts of each vertex's WAVE (SpindleGrownSway.hlsl adds SwaySin sin t + SwayCos cos t). 16-bit
@@ -278,10 +303,15 @@ def mesh_asset(name, mesh, turn=None):
         far = max((1.0 + turn["max_stroke"]) * max(abs(c) for c in sw) + 1.5 * turn["max_lag"] * C.norm(v) ** 2 / r
                   + turn["max_twist"] * abs(v[0]) * C.norm(v) / r for v, sw in zip(V, S))
         reach = [max(c, far) for c in reach]
+    if field:     # the learned turn: every vertex's basis, and the bounds grown by the furthest the field bends a body
+        phi = field["TB"].basis(V, field["made"], field["centre"], field["L"], field["W"], field["wire"])
+        reach = [c + field["TB"].REACH_SHARE * field["L"] for c in reach]
     data = bytearray()
-    for v, n, sw, uv in zip(V, normals, S, U):
+    for i, (v, n, sw, uv) in enumerate(zip(V, normals, S, U)):
         n = C.unit(n) if C.norm(n) > 1e-12 else [0.0, 1.0, 0.0]
         data += struct.pack("<3f3f4f2f3f3f", v[0], v[1], v[2], n[0], n[1], n[2], 1.0, 0.0, 0.0, 1.0, uv[0], uv[1], *sw)
+        if field:
+            data += struct.pack("<8f", *(float(x) for x in phi[i]))
     idx = bytearray()
     for a, b, c in T:
         idx += struct.pack("<6H", a, b, c, a, c, b)
@@ -298,6 +328,8 @@ def mesh_asset(name, mesh, turn=None):
     if len(rows) != 14 or rows[4] != CHANNEL % (40, 2) or rows[5] != CHANNEL % (0, 0):
         raise SystemExit(f"{MESH_TEMPLATE}: its channel table is not the one this tool extends (14 rows, uv0 at 40)")
     rows[5], rows[6] = CHANNEL % (48, 3), CHANNEL % (60, 3)
+    if field:
+        rows[7], rows[8] = CHANNEL % (72, 4), CHANNEL % (88, 4)
     t = t[:table.start(1)] + "".join(rows) + t[table.end(1):]
     t = re.sub(r"m_IndexBuffer: [0-9a-f]*", "m_IndexBuffer: " + idx.hex(), t, count=1)
     t = re.sub(r"m_DataSize: \d+", "m_DataSize: %d" % len(data), t, count=1)
@@ -313,7 +345,7 @@ def mesh_counts(text):
     size = int(re.search(r"m_DataSize: (\d+)", text).group(1))
     blob = re.search(r"_typelessdata: ([0-9a-f]*)", text).group(1)
     ni = len(re.search(r"m_IndexBuffer: ([0-9a-f]*)", text).group(1)) // 4
-    if len(blob) != size * 2 or size != nv * STRIDE or ni != int(re.search(r"indexCount: (\d+)", text).group(1)):
+    if len(blob) != size * 2 or size not in (nv * STRIDE, nv * FIELD_STRIDE) or ni != int(re.search(r"indexCount: (\d+)", text).group(1)):
         raise SystemExit("the mesh asset's sizes do not agree with its data")
     return nv, ni // 3, size // max(nv, 1)
 
@@ -322,7 +354,8 @@ def mesh_waves(text):
     """[(position, the wave's six numbers)] read back from a Mesh asset's text."""
     blob = bytes.fromhex(re.search(r"_typelessdata: ([0-9a-f]*)", text).group(1))
     out = []
-    for i in range(0, len(blob), STRIDE):
+    stride = len(blob) // max(1, int(re.search(r"m_VertexCount: (\d+)", text).group(1)))
+    for i in range(0, len(blob), stride):
         f = struct.unpack_from("<3f3f4f2f3f3f", blob, i)
         out.append((f[0:3], f[12:18]))
     return out
@@ -332,14 +365,20 @@ GROWN_MATERIAL = "Assets/_Graphics/Materials/Fauna/{sp}Spindle.mat"
 SUCTION = {"ahead": 0, "ram": 1, "all": 2}      # GrownFauna.SuctionShape
 
 
-def material(spec):
+def material(spec, field=None):
     """The form's own spindle material: SpindleMaterial with the shear sway off and the grown sway on at the form's
     tempo. Its colours are SpindleMaterial's own (a spindle is tinted by its domain at runtime like every other)."""
     t = read("Assets/_Graphics/Materials/SpindleMaterial.mat")
     t, n = re.subn(r"m_Name: SpindleMaterial\n", f"m_Name: {spec['species']}Spindle\n", t, count=1)
     t, m = re.subn(r"(?m)^    - _SwayAmplitude: .*$", "    - _SwayAmplitude: 0", t, count=1)
     t, k = re.subn(r"(?m)^(    - _GlossyReflections: .*\n)",
-                   r"\g<1>" + f"    - _GrownFrequency: {num(2 * math.pi * spec['sway_hz'])}\n    - _GrownSway: 1\n", t, count=1)
+                   r"\g<1>" + f"    - _GrownFrequency: {num(2 * math.pi * spec['sway_hz'])}\n    - _GrownSway: 1\n"
+                   + (f"    - _GrownTurnLength: {num(field['L'])}\n" if field else ""), t, count=1)
+    if field:     # the body's centre, about which the field bends it (a colour row: Unity keeps a Vector4 there)
+        c = field["centre"]
+        t, j = re.subn(r"(?m)^(    m_Colors:\n)", r"\g<1>" + "    - _GrownTurnCentre: {r: %s, g: %s, b: %s, a: 0}\n" % tuple(num(float(x)) for x in c), t, count=1)
+        if j != 1:
+            raise SystemExit("SpindleMaterial.mat moved: its m_Colors row was not found")
     if (n, m, k) != (1, 1, 1):
         raise SystemExit("SpindleMaterial.mat moved: its name, _SwayAmplitude or _GlossyReflections row was not found")
     return t
@@ -495,6 +534,14 @@ def prefab(key, spec, made):
                  + f"  damping: {num(turn['damping'])}\n  strokeSeconds: {num(turn['stroke'])}\n  maxStroke: {num(turn['max_stroke'])}\n"
                  + f"  twistSeconds: {num(turn['twist'])}\n  maxTwist: {num(turn['max_twist'])}\n  bankSeconds: {num(turn['bank'])}\n"
                  + f"  maxBankDegrees: {num(turn['max_bank'])}\n")
+        field = turn_field_of(spec, made)
+        if field:     # the learned turn field: the bank, which field, the body's frame, and each rider's basis
+            phi = field["TB"].basis([at for _tr, _sw, at in riders], made, field["centre"], field["L"], field["W"], field["wire"])
+            bank = re.search(r"guid: (\w+)", read(TURN_FIELDS + ".meta")).group(1)
+            docs += (f"  turnFields: {{fileID: 4900000, guid: {bank}, type: 3}}\n  turnField: {field['index']}\n"
+                     + f"  turnLength: {num(field['L'])}\n  turnCentre: {vec([float(x) for x in field['centre']])}\n"
+                     + f"  turnSmoothing: {num(TURN_SMOOTHING)}\n"
+                     + rows("riderTurnBasis", [num(float(x)) for x in phi.reshape(-1)]))
     # every grown creature is a GrownFauna: the script guid is swapped in place (the component keeps its fileID) and the
     # ridden feel is the spec's possession block, the numbers the lab flies it with (the lab's RIDER_TURN is 10, its ease 2.5)
     light = re.search(r"guid: (\w+)", read(SCRIPTS + "LightFauna.cs.meta")).group(1)
@@ -538,6 +585,11 @@ def data_so(key, spec):
         t, n = re.subn(r"(?m)^(  %s: ).*$" % field, r"\g<1>" + num(value), t, count=1)
         if n != 1:
             raise SystemExit(f"{DONOR_DATA}: no {field}")
+    # a grown body carries the learned turn field: it swims and faces a low-passed copy of its steering, so the field
+    # bends it for real turns instead of shivering with every school nudge (LightFaunaDataSO.steeringSmoothingSeconds)
+    t, n = re.subn(r"(?m)^(  rotationLerpSpeed: .*\n)(?:  steeringSmoothingSeconds: .*\n)?", r"\g<1>  steeringSmoothingSeconds: 0.2\n", t, count=1)
+    if n != 1:
+        raise SystemExit(f"{DONOR_DATA}: no rotationLerpSpeed")
     return t
 
 
@@ -563,9 +615,10 @@ def form_key(key, e):
 
 
 def network(text, key):
-    """The network prefab list WITHOUT this creature. A grown creature carries no network rig: no fauna species is
-    network-synced, and the rig was taken off the donor for that reason (3d802353d3, 2026-11-02: every birth paid to
-    destroy it). The list is also part of the protocol (a prefab joining or leaving it bumps ProtocolVersion), so this
+    """The network prefab list WITHOUT this creature. A grown creature carries no network rig of its own (3d802353d3,
+    2026-11-02: every birth paid to destroy it); since the ecology sync (2026-12-12) a synced species rides its cell's
+    fauna stream instead (FaunaPopulationSync), and its config opts in by the donor's `NetworkSynced: 1`, which config()
+    copies (Tools/Build/ecology_opt_in.py holds every config to it). The list is also part of the protocol (a prefab joining or leaving it bumps ProtocolVersion), so this
     tool keeps a creature OUT of it and removes what an earlier version of itself added."""
     for e in ELEMENTS:
         pg = guid("prefab:" + form_key(key, e))
@@ -592,15 +645,16 @@ def emit(key):
         V, T = body_mesh(made)
         core, joints, _home = joints_of(fk, spec, made)
         turn = dict(spec.get("turn") or EL_turn(spec), reach=BODY.reach(made)) if sway_mode(spec) == "gpu" else None
+        field = turn_field_of(spec, made)
         out = {}
         for j in joints:
             if j["T"]:
-                out[f"Assets/_Models/Fauna/{sp}{j['name']}.asset"] = mesh_asset(sp + j["name"], j, turn)
+                out[f"Assets/_Models/Fauna/{sp}{j['name']}.asset"] = mesh_asset(sp + j["name"], j, turn, field)
                 out[f"Assets/_Models/Fauna/{sp}{j['name']}.asset.meta"] = mesh_meta(guid("mesh:" + fk + ":" + j["name"]))
-        out[f"Assets/_Models/Fauna/{sp}Body.asset"] = mesh_asset(sp + "Body", core, turn)
+        out[f"Assets/_Models/Fauna/{sp}Body.asset"] = mesh_asset(sp + "Body", core, turn, field)
         out[f"Assets/_Models/Fauna/{sp}Body.asset.meta"] = mesh_meta(guid("mesh:" + fk))
         if sway_mode(spec) == "gpu":
-            out[GROWN_MATERIAL.format(sp=sp)] = material(spec)
+            out[GROWN_MATERIAL.format(sp=sp)] = material(spec, field)
             out[GROWN_MATERIAL.format(sp=sp) + ".meta"] = meta_of("Assets/_Graphics/Materials/SpindleMaterial.mat", guid("material:" + fk))
         out[f"Assets/_Prefabs/FloraAndFauna/{sp}.prefab"] = prefab(fk, spec, made)
         out[f"Assets/_Prefabs/FloraAndFauna/{sp}.prefab.meta"] = meta_of(DONOR, guid("prefab:" + fk))
@@ -623,7 +677,7 @@ def verify(key, spec, made, mesh, out):
     V, T = mesh
     counts = [mesh_counts(text) for path, text in out.items() if path.startswith("Assets/_Models/Fauna/") and path.endswith(".asset")]
     nv, nt = sum(c[0] for c in counts), sum(c[1] for c in counts)
-    if nt != len(T) * 2 or nv < len(V) or any(c[2] != STRIDE for c in counts):
+    if nt != len(T) * 2 or nv < len(V) or any(c[2] != (FIELD_STRIDE if turn_field_of(spec, made) else STRIDE) for c in counts):
         problems.append(f"the mesh assets read back {nv} vertices and {nt} triangles; the spec makes {len(V)} (or more, at the cuts) and {len(T) * 2}")
     pf = out[f"Assets/_Prefabs/FloraAndFauna/{sp}.prefab"]
     # every guid the prefab names has exactly one owner: a .meta in the repo, or one this run writes

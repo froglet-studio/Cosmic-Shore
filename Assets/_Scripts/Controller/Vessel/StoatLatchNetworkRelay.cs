@@ -44,14 +44,19 @@ namespace CosmicShore.Gameplay
             BiteRival_ServerRpc(victim);
         }
 
-        [ServerRpc]
-        void BiteFauna_ServerRpc(byte prey, Vector3 point)
+        [ServerRpc(RequireOwnership = false)] // the owner's check is ours, silent (B59): OwnerOnlyRpc
+        void BiteFauna_ServerRpc(byte prey, Vector3 point, ServerRpcParams rpc = default)
         {
+            if (!OwnerOnlyRpc.Accept(this, rpc)) return;
             if (executor) executor.ResolveFaunaBite((StoatLatchMath.Prey)prey, point, checkStoatIsNear: true);
         }
 
-        [ServerRpc]
-        void BiteRival_ServerRpc(NetworkObjectReference victim) => BiteRival_ClientRpc(victim);
+        [ServerRpc(RequireOwnership = false)] // B59: OwnerOnlyRpc
+        void BiteRival_ServerRpc(NetworkObjectReference victim, ServerRpcParams rpc = default)
+        {
+            if (!OwnerOnlyRpc.Accept(this, rpc)) return;
+            BiteRival_ClientRpc(victim);
+        }
 
         [ClientRpc]
         void BiteRival_ClientRpc(NetworkObjectReference victim)

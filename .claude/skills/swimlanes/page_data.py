@@ -2,6 +2,7 @@
 """page_data: the Swim Lanes page's data.json - the board, the hand-offs and every approval queue, read from git.
 
     python3 .claude/skills/swimlanes/page_data.py --out <dir>      # writes <dir>/data.json (plus page assets beside it)
+    python3 .claude/skills/swimlanes/page_data.py --board <file>   # writes only the board, for the Froglet Hub (SKILL.md 6)
     python3 .claude/skills/swimlanes/page_data.py --self-test
 
 The page (https://claude.ai/artifact/... recorded in PAGE.json beside this file; /swimlanes section 6) renders this
@@ -51,7 +52,9 @@ def build(no_github=False):
     cfg = json.load(open(os.path.join(ROOT, 'Docs', 'Handoffs', 'config.json'), encoding='utf-8'))
     people = [p['name'] for p in team['people'] if p.get('confirmed')]
     sha = subprocess.run(['git', 'rev-parse', '--short', 'origin/bleeding-edge'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    return {'generated': datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat(),
+    # every name a person goes by, so the Hub knows whose lanes to show whoever is signed in (never an address)
+    names = {p['name']: sorted({p['name'], *[n for n in p.get('names', []) if '@' not in n]}) for p in team['people'] if p.get('confirmed')}
+    return {'schema': 1, 'names': names, 'generated': datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat(),
             'base': f'bleeding-edge {sha}', 'windowDays': board['windowDays'], 'notes': board['notes'],
             'order': board['order'], 'lanes': lanes, 'people': people, 'core': team.get('core', []),
             'testers': cfg.get('testers', ['Andrew']), 'approvals': queue,
@@ -72,13 +75,20 @@ def self_test():
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--out')
+    ap.add_argument('--board', metavar='FILE')
     ap.add_argument('--no-github', action='store_true')
     ap.add_argument('--self-test', action='store_true')
     a = ap.parse_args()
     if a.self_test:
         return 1 if self_test() else 0
+    if a.board:
+        data = build(a.no_github)
+        with open(a.board, 'w', encoding='utf-8') as fh:
+            json.dump(data, fh, ensure_ascii=False, separators=(',', ':'))
+        print(f'{a.board}: {len(data["lanes"])} lanes, {len(data["approvals"])} open approvals, {len(data["handoffs"])} handoffs')
+        return 0
     if not a.out:
-        ap.error('--out <dir>')
+        ap.error('--out <dir> or --board <file>')
     os.makedirs(a.out, exist_ok=True)
     data = build(a.no_github)
     with open(os.path.join(a.out, 'data.json'), 'w', encoding='utf-8') as fh:

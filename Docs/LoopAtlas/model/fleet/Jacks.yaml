@@ -1,6 +1,15 @@
 # Loop Atlas model: vessel Jacks. Docs/LoopAtlas/README.md explains the fields.
 # Edit here; Tools/Build/loop_atlas.py build rebuilds model.json and the page.
 label: Jacks
+identity:
+  playerPitch: Two jacks herd the cell's wildlife. Herding, run each jack with a thumb, lift it to leave a decoy, pull a trigger
+    to dash both jacks to it, and call the herd. Netting, fly them, one fish under each thumb, with a net between them that
+    opens as the sticks go apart. D-pad left or right switches between herding and netting.
+  controls:
+  - two-stick
+  - two-mice
+  - keyboard
+  - two-thumbs
 verbs:
   Time:
     ability: Decoys

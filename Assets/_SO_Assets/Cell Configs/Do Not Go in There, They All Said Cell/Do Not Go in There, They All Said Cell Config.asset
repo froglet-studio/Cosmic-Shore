@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Go in There, They All Said Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Go in There, They All Said
+  Description: There are twenty six of them and they all say it at once. They say, alas. They are very good at that. And there is a king, and he has got a door, and he is going to open it. And everybody in the whole place knows what is behind the door. The trees know. The man who is selling the olives knows. They have all seen it, it was on last year. And they say, do not go in there. And he says, I think that I shall just pop in here. And they say, alas. And there is a little pine at the end with a smiling one on, he picked up the wrong one in the dark. And it is ever so sad. There is a lot of wool, and it is red. And there they all are, and they are swaying, and they say, that is what happens. And he is stood there in the middle of it, beaming. And nobody has told him. And a very small child in the front laughs. And then everybody does, right up to the back, four thousand people. And that was how they thought of the other kind. Fly along the steps behind the masks, right round the light, out in front of everybody, and do not open the door.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ab8546bf202ed8e07ce5afdd9dca3da5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 8a3495b9165c6e5875b0a7dd950de63d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 78c8f1147fcc378115dbb3a075e82ed3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 824c511915e2b0d78a0f5d8270dd2a84, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6100
+    RestlessExit: 5900
+    FrenzyEnter: 11700
+    FrenzyExit: 11100
+    RestlessEnterVolume: 14190200
+    RestlessExitVolume: 14187000
+    FrenzyEnterVolume: 14237600
+    FrenzyExitVolume: 14228000

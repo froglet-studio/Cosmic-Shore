@@ -1,0 +1,11 @@
+{
+  "id": "2026-12-25-cell-py-check-with-named-cells-only-sear-83f85d",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-25T10:14:18+00:00",
+  "area": "the ecology lane",
+  "summary": "cell.py --check with named cells only searches starts for those cells among the unlisted ones",
+  "why": "A check split into parts repeated the whole search in every part. A check with no names is unchanged",
+  "branch": "claude/cave-cells-44",
+  "commit": "936a0737f"
+}

@@ -583,8 +583,14 @@ namespace CosmicShore.Gameplay
 
             float floor = ResolveSpawnRingRadiusFloor();
             float radius = Mathf.Max(nucleusRadius + spawnDistanceOutsideNucleus, floor);
+            // A picked world stands its own structure where this mode's ring would be, so the library says where there is
+            // room in it (Cell.World.cs). Symmetric rings only: that is the arrangement the room was measured for.
+            float turn = 0f;
+            if (spawnFormation == CellSpawnFormation.Formation.Symmetric
+                && cell.TryGetWorldStart(count, out float worldRadius, out float worldTurn))
+                (radius, turn) = (worldRadius, worldTurn);
             gameData.SetSpawnPoses(
-                CellSpawnFormation.Build(count, cell.transform.position, radius, spawnFormation));
+                CellSpawnFormation.Build(count, cell.transform.position, radius, spawnFormation, turn));
 
             CSDebug.LogVerbose(CSLogChannel.NetworkFlow, $"[ServerPlayerVesselInitializer] Spawn ring: {count} players at " +
                         $"{radius:0.#}u (nucleus {nucleusRadius:0.#} + {spawnDistanceOutsideNucleus:0.#}, " +

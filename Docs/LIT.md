@@ -108,6 +108,36 @@ Composition with the other fundamentals is what earns it the weight: **Domain** 
 **Elementals** (every volume above is elementally scaled already), **Vessels** (who lights),
 **Cells** (lit mass is ordinary mass — lighting it changes nothing about it).
 
+## Path light: its own channel, not a producer (Urchin, 2026-12-14)
+
+The Urchin's **path light** answers the skim field's two questions the other way on purpose, so it
+is **not** a LIT producer and takes **none** of the bank's slots. Garrett, 2026-12-14: "predict a
+path along the faces of the prisms further ahead ... and light up those prisms ... light up to 100
+or until moving off an edge". While the local pilot rides a prismscape, a ghost of the ride runs
+forward with the controls held as they are (`GunVesselTransformer.PathLight.cs`, the same rail,
+half-pipe and guided-flight steps on copies of their state) and the faces it will carry the hull
+over light up: a helix round a rail when the held stick carves, a contour across a half-pipe, the
+struts a volume guides you along.
+
+- **Who is it for:** its own pilot only. Only the local human pilot's transformer publishes; a
+  rival's path is never drawn, and an AI Urchin never touches the globals.
+- **Is it on all the time:** yes, whenever you ride. That is exactly why it cannot share the bank:
+  it would hold a slot for the whole ride and evict every light that carries information.
+- **So it has its own globals** (`PrismPathLight.cs`, `PrismDestructionSight.hlsl`
+  `PrismPathFaceFill`): `_PrismPathPoints` (`float4[128]`, the path, w = brightness),
+  `_PrismPathChunks` (`float4[16]`, one bounding sphere per 8 segments) and `_PrismPathParams`
+  (count, above, margin, strength). Both arrays are written at full length from
+  `ResetOnLoad`, so their pinned length (below) is always the shader's.
+- **Faces, not whole prisms:** unlike every producer, it lights the FACE under the path, found per
+  fragment from the object matrix (the prism mesh is the unit cube). Colour: the own sight's pale
+  cast (`PRISM_SIGHT_COLOR`), at `PRISM_PATH_GAIN`.
+- **Cost:** off, one compare. On, up to 16 sphere rejects a fragment, and segment tests only where
+  the path passes near. CPU: the ghost ride, one spatial query a step on a half-pipe or in a
+  volume (profiler marker `GunVesselTransformer.PathLight`).
+- **Verified** over the shipped HLSL by `Tools/Shaders/verify_prism_sight_composition.py`
+  (property 7: the face under the path lights, the far side never does, off is inert, and the
+  chunk culling never changes the answer), and the CPU half by `PrismPathLightMathTests`.
+
 ## Cost
 
 - **Zero per-prism CPU.** Five plain uniforms (the viewer's own aim) plus five `float4[8]` arrays

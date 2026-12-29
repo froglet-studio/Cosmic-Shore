@@ -193,8 +193,12 @@ namespace CosmicShore.Gameplay
             return true;
         }
 
-        [ServerRpc]
-        void PublishAmmo_ServerRpc(float amount) => SetAmmo_ClientRpc(amount);
+        [ServerRpc(RequireOwnership = false)] // the owner's check is ours, silent (B59): OwnerOnlyRpc
+        void PublishAmmo_ServerRpc(float amount, ServerRpcParams rpc = default)
+        {
+            if (!OwnerOnlyRpc.Accept(this, rpc)) return;
+            SetAmmo_ClientRpc(amount);
+        }
 
         /// <summary>
         /// Idempotent SET of this vessel's tank on every peer that is not its owner. A set rather

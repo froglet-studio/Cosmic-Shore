@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Kept His Coffin in the Front Room With the Drinks In Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Kept His Coffin in the Front Room With the Drinks In
+  Description: It is a man and he is on a bull and he is going hunting, and those are not dogs, they are pigs. And his name was Jemmy, and he made leather and he made a lot of money, and then he did just what he liked. And he had an otter skin coat and a hat as wide as a cartwheel. And he made a carriage with no nails in it, and it had got a bed inside and a barrel of wine. And he went to the races in it and everybody cheered. And the King asked him to come, and he said, I cannot, I am teaching my otter to fish. And he did go, after. And he shook the King's hand and he said that he looked like a nice plain chap. And he had a coffin, he was not in it, it was a cupboard, and it had got windows and a bell, and if you got in it he shut the door and you had to give him a penny. And he wanted to be carried by eight old ladies, and they all said no.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 56ee98b22585a470aa4cdb7c324045cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9a8ba033ec65572ca472ebe7abb7d97b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ebd286d63eaf9233cd1599ca4890d275, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 48119200
+    RestlessExitVolume: 48116000
+    FrenzyEnterVolume: 48165600
+    FrenzyExitVolume: 48156000

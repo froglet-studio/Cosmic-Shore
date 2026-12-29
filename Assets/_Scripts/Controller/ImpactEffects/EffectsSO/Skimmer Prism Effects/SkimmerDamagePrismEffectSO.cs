@@ -63,7 +63,9 @@ namespace CosmicShore.Gameplay
             if (opposingDomainOnly)
             {
                 var prism = prismImpactee != null ? prismImpactee.Prism : null;
-                if (prism == null || status == null || prism.Domain == status.Domain) return;
+                if (prism == null || status == null) return;
+                // A Frenzy cell turns friendly fire back on (FrenzyVesselRules): the blade cuts its own domain too.
+                if (prism.Domain == status.Domain && !FrenzyVesselRules.ForcesFriendlyFire(prism.transform.position)) return;
             }
 
             var velocity = PrismEffectHelper.ContactVelocity(

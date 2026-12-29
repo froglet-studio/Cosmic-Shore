@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Not the Drains Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Not the Drains
+  Description: The core is the horn. They had complaints. It came up through the sinks. It was a sort of a long, low, sad noise, and it was only ever on a Thursday, and the lady at the wool shop said that her plug hole had done the whole of a hymn. So the council sent for Roderick. He is a plumber, he has been one since he was sixteen, and he took up the lid by the bank, and he went down the ladder with his bag, and he walked for a good half hour, and he went round a corner. There are thirty one of them. They are trolls. They are the Lower Valley Silver Band, they have been going since the valley, and they had stopped, because somebody had come in. Nobody said a word. And one of them looked at him, and he looked at what he had got in his bag. He said, is that a trombone. It was a piece of waste pipe. And he said, no. And the troll said, well, have you got a minute, because we have been without one since the war. He went back up on the Friday, and he said that it was the drains. He said that it was a very big job. He has to go down every Thursday. The lady at the wool shop says that it is still there, but it has got ever so much better, and that is the plumber for you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 017837c41e1bab2610ed07ef669a3144, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 279710d070631a9bbf4c1cf255912d00, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: af5503074fbc3669b4ee6e1672219e85, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10400
+    RestlessExit: 10200
+    FrenzyEnter: 23800
+    FrenzyExit: 23200
+    RestlessEnterVolume: 148713200
+    RestlessExitVolume: 148710000
+    FrenzyEnterVolume: 148765600
+    FrenzyExitVolume: 148756000

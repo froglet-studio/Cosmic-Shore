@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Clean Over Cell Config
+  m_EditorClassIdentifier:
+  CellName: Clean Over
+  Description: A dolphin has jumped the core, with her calf beside her and a third one following. Fly the same leap, out of the splash they came from, along her back past the fin, and down with her to the flat water on the other side.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: da782bcfa67417c0fc8417ba1651efd9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4d8bb6e796e176f1fd47c0f41ba6d806, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a92b3ffdd4191830eca9badb2c757364, type: 3}
+  Sky: {fileID: 2100000, guid: 9aa20ef0896140fdb319ed7c8cec5179, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f8ae9307ad60ce5fbe4e199a21223d62, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7ab30a3d203f5ad2647bcdc41adeded2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 15700
+    FrenzyExit: 15100
+    RestlessEnterVolume: 43674200
+    RestlessExitVolume: 43671000
+    FrenzyEnterVolume: 43722600
+    FrenzyExitVolume: 43713000

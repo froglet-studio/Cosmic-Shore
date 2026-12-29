@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Read the Last Page First Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Read the Last Page First
+  Description: The core is the magnifying glass. He is a very good detective, but he can not bear not to know. So he had a look at the last page. It was the nephew. He came straight round and he arrested him in the hall, and the nephew said, but I have not done it yet. It is not until page two hundred. So they are all sitting in the drawing room, they have been there since dinner, waiting for him to do it. The pearls are on the cushion. Everybody has got their back to them. Nobody is breathing. The aunt has said that she might just go and see about the coffee, and she said it twice. He does not even want them now. He has gone very pink. The policeman says to take your time, sir. And the inspector keeps on having a look at his watch, only there is a train. The parrot knows who it is, and all.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 06a3704c41c27f9ca887f555c38757ad, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26b758daf9fdeb37a08af735f9dc91af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 74e25ae882c4f4ff7753180b921c33a8, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5aa629b5a1cd84d96275a227602426c8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ddf4c6a06c16690b3b645e1915d61d9a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 21100
+    FrenzyExit: 20500
+    RestlessEnterVolume: 331051200
+    RestlessExitVolume: 331048000
+    FrenzyEnterVolume: 331114600
+    FrenzyExitVolume: 331105000

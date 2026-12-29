@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Keeps Off Witches and She Would Like to Buy Some of It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Keeps Off Witches and She Would Like to Buy Some of It
+  Description: She had been going in there for years. It was a small shop with a bell. And he had never once looked up. And there was a new boy on. And she put her money down, and she said, a bottle of the vervain. And he read what it said on the label. And he read it again. And he looked at the hat. And there was a cat, and it looked at him. And he said, it is for keeping off witches. And she said, yes. And he said, are you having trouble with witches. And she thought about it. And she thought about her sister, coming on the Friday, with the cases. And her sister had not got a good word for anybody. She had once said a thing about a trifle. And she said, yes, I am. She said, I have got one coming for a week. And he put it in a bag, and he put in a second one, and he would not take anything for it. And she went home. And she stood it on the step. And on the Friday there was a knock. And it was her sister, and she was standing on the step in the rain, and she had got the same bottle, with a bow on. And she said, it is for you. It is for if anybody comes. Fly in at the neck past the cork, down among the stems, round the core, and out before they see you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 618b8830cec9addcb7bd4cc00eb825e1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 476b659915b3fd44a7f2c9d9e7f526b5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8000
+    FrenzyExit: 7400
+    RestlessEnterVolume: 35628200
+    RestlessExitVolume: 35625000
+    FrenzyEnterVolume: 35675600
+    FrenzyExitVolume: 35666000

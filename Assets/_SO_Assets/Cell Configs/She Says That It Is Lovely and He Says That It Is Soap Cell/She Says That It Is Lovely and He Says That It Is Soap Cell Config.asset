@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Says That It Is Lovely and He Says That It Is Soap Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Says That It Is Lovely and He Says That It Is Soap
+  Description: They had been married for thirty one years and it had never come up. And there was a new place, and they went to it. And there was a small green leaf on the top. And she said, oh, that is lovely, what is that. And he had put his fork down. He had got a look on him like a man who has been told something in a corridor. And he said, it is soap. And she said that it was not. And he said that he had been sent to the bathroom enough when he was a boy, and he knew what soap was. And there was a bubble. It came out when he said it. And she looked at that. And they asked the next table, and he was one and she was the other. And they asked the waiter. And it went right down the street. You had to go and stand on one side or the other. And there was a dog who stood in the middle, he would eat it either way. And she thought about it on the bus. It was thirty one years. She said, what else. And he said, well, there is the lampshade. And they have had a lovely week. They did not know a thing about one another. Fly in at the gap, right round the inside of one half, and then the other, and say which.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 97121e98216bd05ba9174f20e087b331, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b6085fb3b459f13b61c961318a3a36c4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a4a1f7df5c385367cc57454b35cdb85d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 7400
+    FrenzyExit: 6800
+    RestlessEnterVolume: 55880200
+    RestlessExitVolume: 55877000
+    FrenzyEnterVolume: 55926600
+    FrenzyExitVolume: 55917000

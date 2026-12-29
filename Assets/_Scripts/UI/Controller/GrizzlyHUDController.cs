@@ -183,12 +183,7 @@ namespace CosmicShore.UI
         {
             if (!view) return;
             view.PlayAbilityFlash(Element.Mass);
-            view.SetWeaponMode(mode switch
-            {
-                GrizzlyWeaponModeExecutor.WeaponMode.Sniper => "SNIPER",
-                GrizzlyWeaponModeExecutor.WeaponMode.Flamethrower => "PLASMA CLAW",
-                _ => "EXPLOSIVES",
-            });
+            view.SetWeaponMode(mode);
         }
     }
 }

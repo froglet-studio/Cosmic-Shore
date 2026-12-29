@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Wasp Got Here First Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Wasp Got Here First
+  Description: They have come two hours for this. They are sitting on it. It is the only thing that is dry. The core is a pork pie. It has got a crimp all round it that took Auntie Joan a quarter of an hour, and a rose on the top with four leaves. You can hear them up there. Uncle Bernard says that it is brightening up over there. He has said that about every direction. Somebody has said that they could always eat it in the car, and nobody has answered them. In here it is very nice. The plates are in their straps. The cups are in their loops. There is a cloth, in a check. The wasp came in through the handle at half past ten. He has had the jam. He has had a walk round the rose. He is thinking of asking a few friends.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2f8a02ca2a42fd8149a9bea802738d30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 092d951af7cbd439a968a92eb269f2a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 365975b65c182a5c9a64bc812fac55d1, type: 3}
+  Sky: {fileID: 2100000, guid: 55a7d6c75607439a4d7fbae2c78aa13b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1d6c5af28d9bf758db34863bea765a64, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 04bdc66d3cef2e6d067916e4666fc37e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 18300
+    FrenzyExit: 17700
+    RestlessEnterVolume: 71782200
+    RestlessExitVolume: 71779000
+    FrenzyEnterVolume: 71853600
+    FrenzyExitVolume: 71844000

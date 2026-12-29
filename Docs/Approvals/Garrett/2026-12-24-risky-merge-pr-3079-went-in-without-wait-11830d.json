@@ -1,0 +1,51 @@
+{
+  "id": "2026-12-24-risky-merge-pr-3079-went-in-without-wait-11830d",
+  "to": "Garrett",
+  "by": "Garrett",
+  "date": "2026-12-24T02:24:59+00:00",
+  "area": "risky merges",
+  "summary": "Risky merge PR #3079 went in without waiting for you.",
+  "why": "multiplayer wire format (NetworkConfig.ProtocolVersion): Assets/_Prefabs/CORE/NetworkManager.prefab",
+  "branch": "claude/worlds-in-every-mode",
+  "pr": 3079,
+  "commit": "b2c95e78c",
+  "paths": [
+    ".claude/skills/cell-maker/SKILL.md",
+    "Assets/Resources/Voyages/VoyageContent.asset",
+    "Assets/Resources/WorldLibrary.asset",
+    "Assets/Resources/WorldLibrary.asset.meta",
+    "Assets/_Prefabs/CORE/NetworkManager.prefab",
+    "Assets/_Scenes/Voyage.unity",
+    "Assets/_Scripts/Controller/Arcade/MultiplayerMiniGameControllerBase.cs",
+    "Assets/_Scripts/Controller/Arcade/Preview/ModePreviewArena.cs",
+    "Assets/_Scripts/Controller/Arcade/Preview/ModePreviewSession.cs",
+    "Assets/_Scripts/Controller/Environment/Cell.World.cs",
+    "Assets/_Scripts/Controller/Environment/Cell.World.cs.meta",
+    "Assets/_Scripts/Controller/Environment/Cell.cs",
+    "Assets/_Scripts/Controller/Environment/Cytoplasm/SnowChanger.cs",
+    "Assets/_Scripts/Controller/Environment/MiniGameObjects/SpawnableAuthoredWorld.cs",
+    "Assets/_Scripts/Controller/Environment/Spawning/CellEnvironmentSpawnableBase.cs",
+    "Assets/_Scripts/Controller/Environment/Spawning/PrismLayDecimation.cs",
+    "Assets/_Scripts/Controller/Multiplayer/ServerPlayerVesselInitializer.cs",
+    "Assets/_Scripts/Controller/Voyages/VoyageRun.cs",
+    "Assets/_Scripts/Data/Voyages/VoyageContent.cs",
+    "Assets/_Scripts/Data/Voyages/VoyageRaid.cs",
+    "Assets/_Scripts/Data/Voyages/VoyageRules.cs",
+    "Assets/_Scripts/ScriptableObjects/ModePreviewDefinitionSO.cs",
+    "Assets/_Scripts/ScriptableObjects/WorldLibrarySO.cs",
+    "Assets/_Scripts/ScriptableObjects/WorldLibrarySO.cs.meta",
+    "Assets/_Scripts/Tests/Editor/VoyageRulesTests.cs",
+    "Assets/_Scripts/Tests/Editor/WorldLibraryTests.cs",
+    "Assets/_Scripts/Tests/Editor/WorldLibraryTests.cs.meta",
+    "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.GameDataSync.cs",
+    "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.WorldPicker.cs",
+    "Assets/_Scripts/UI/Modals/ArcadeGameConfigureModal.WorldPicker.cs.meta"
+  ],
+  "risky": [
+    {
+      "key": "protocol",
+      "name": "multiplayer wire format (NetworkConfig.ProtocolVersion)",
+      "detail": "Assets/_Prefabs/CORE/NetworkManager.prefab"
+    }
+  ]
+}

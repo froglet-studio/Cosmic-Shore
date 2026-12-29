@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-13-ship-gates-py-gains-the-ecology-sync-har-7c9970",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-13T11:18:32+00:00",
+  "area": "Tooling: ship gates",
+  "summary": "ship_gates.py gains the ecology sync harness gate and its self-test (Tools/Build/check_ecology_sync.py, Tools/Build/ecology_sync_harness/): the shipped fauna, flora and cell replication code compiled against stand-ins and run headless, 117 cases. It needs a dotnet 8 SDK and skips (exit 3) without one. Nothing existing in the gates was changed or removed.",
+  "branch": "claude/gracious-johnson-apjdmy",
+  "commit": "6c4ab50b0"
+}

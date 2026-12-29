@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Would You Mind Going Up a Bit Cell Config
+  m_EditorClassIdentifier:
+  CellName: Would You Mind Going Up a Bit
+  Description: He has been sitting there for three thousand years with three others exactly like him, and now they are building a dam, and the river is going to come up over his head. So they have sawn him into blocks, very carefully, and written a number on every one, and they are putting him back together sixty five metres higher up, facing the same way. His face has just gone past on a crane. Go up the cliff beside it, and in through the door between the kings, where the sun still gets to the back wall twice a year.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18aa40ac4e519da89640567428c2b410, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e2ee0dd884506ef0d13d2cb8c0d6cc63, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3cadb3e51bbe3d57c50a162c9184901c, type: 3}
+  Sky: {fileID: 2100000, guid: 19a4784be3da92fa2b5e7c4a34d20536, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4c53fc740bdac8711d8e4aaf41ea69da, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9498931198657552c7a2d3eb1d13d59d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 19300
+    FrenzyExit: 18700
+    RestlessEnterVolume: 84113200
+    RestlessExitVolume: 84110000
+    FrenzyEnterVolume: 84160600
+    FrenzyExitVolume: 84151000

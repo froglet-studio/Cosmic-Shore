@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Did a Sum and It Said a Planet of Spoons Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Did a Sum and It Said a Planet of Spoons
+  Description: It is a tea room and it is at a very clever place, and they are all scientists, and there are not any teaspoons. And they had to stir it with a fork. And one of them said, this is not good enough, we will do an experiment. And so they bought seventy teaspoons, and some of them were posh ones, and they put a tiny number on each one with nail varnish. And they did not tell anybody. And they put them in eight tea rooms. And every week they went round and counted. And after five months there were fourteen. And the posh ones went just as fast. And the ones in the tea room that everybody shares went the fastest. And then they told everybody, and they said, please may we have our spoons back, nobody will be cross. And they looked in the desks. And they got five. And they wrote it down in a proper doctor's magazine. And they did a sum and it said that a building needs two hundred and fifty new spoons every year. And one of them said that there must be a planet, and it is only spoons, and they all go there, and they are happy, and somebody spoons them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7a66941e1c49b2638c5ff714e81c5f3c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a6bd2a86b597b809bd06665fb01ae3eb, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57422aefa0a5359f044ce96b450dd36e, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d947b87d549602495af01833bf86a874, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0442004bc24b017839e9383badbb5dbc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 8400
+    FrenzyExit: 7800
+    RestlessEnterVolume: 46752200
+    RestlessExitVolume: 46749000
+    FrenzyEnterVolume: 46799600
+    FrenzyExitVolume: 46790000

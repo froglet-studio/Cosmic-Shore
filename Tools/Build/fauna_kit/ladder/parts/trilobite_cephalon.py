@@ -45,7 +45,7 @@ for k, a in enumerate(K.angles(N, phase=0.0)):          # k = 0 the +x side, 1 i
     # the crescent lens: three plates along the cheek, a schizochroal eye's big lenses
     for i, t in enumerate((0.62, 0.79, 0.96)):
         at, axis = K.along(lens, t)
-        prisms.append({"name": f"Lens{k}{i}", "spindle": lens["name"], "kind": "health", "at": at, "size": [6.0, 3.0, 9.5], "axis": axis})
+        prisms.append({"name": f"Lens{k}{i}", "spindle": lens["name"], "kind": "health", "at": at, "size": [9.0, 5.0, 13.0], "axis": axis})
     for i, t in enumerate((0.65, 0.9)):
         at, axis = K.along(glab, t)
         prisms.append({"name": f"Node{k}{i}", "spindle": glab["name"], "kind": "health", "at": at, "size": [10.0, 3.0, 9.0], "axis": axis})

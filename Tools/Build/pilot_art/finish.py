@@ -13,8 +13,9 @@ right). The finish puts every new portrait on that same stage, by measurement:
      frame; the whole silhouette is then shifted the least that keeps it inside the frame (a tail may hang to the
      edge, it never leaves it);
   3. the edge colour is extended a few pixels into the transparent area, and the resample is Pillow's Lanczos on
-     RGBA, which premultiplies internally (so the black of the transparent pixels never reaches an edge); the edge
-     colour is extended again after it, so a bilinear sample in the UI never reads a dark pixel;
+     RGBA, premultiplied (so the black of the transparent pixels never reaches an edge), the width first and then
+     the height (_resample: the same bytes on every Pillow); the edge colour is extended again after it, so a
+     bilinear sample in the UI never reads a dark pixel;
   4. a light unsharp mask puts back the crispness a 4-5x downsample takes (the set is crisp at 220 px).
 
 Nothing here changes a colour or a value: a tone decision is the painter's (the brief) and is judged on the sheet.
@@ -22,10 +23,12 @@ Nothing here changes a colour or a value: a tone decision is the painter's (the 
     python3 Tools/Build/pilot_art/finish.py <matted.png> --out <sprite.png>
     python3 Tools/Build/pilot_art/finish.py --self-test
 """
+import hashlib
 import os
 import sys
 
 import numpy as np
+import PIL
 from PIL import Image, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -41,6 +44,7 @@ MAX_WIDTH = 0.96              # the widest a silhouette may be (set max 0.991 ha
 MARGIN_PX = 1                 # the least air at a side when a tail or a wing forces a shift
 EXTEND_PX = 4                 # how far the edge colour is pushed into the transparent area
 UNSHARP = dict(radius=0.8, percent=40, threshold=2)
+RESAMPLE_BYTES = "1eb2aa9816809214"   # sha256[:16] of --self-test's card after _resample: Pillow 11.3, 12.0, 12.3, 13.0
 
 
 def _extend_edges(rgb, alpha, px=EXTEND_PX):
@@ -61,6 +65,23 @@ def _extend_edges(rgb, alpha, px=EXTEND_PX):
         out[fill] = acc[fill] / cnt[fill][:, None]
         have = have | fill
     return out
+
+
+def _resample(src8, size):
+    """PIL RGBA -> PIL RGBA of `size`: Lanczos on premultiplied colour, the width first and then the height.
+
+    This is what Image.resize does to an RGBA image (RGBA -> RGBa, resample, -> RGBA: straight colour goes in and
+    straight colour comes out; premultiplying before it as well weighted every edge by alpha squared, review
+    2026-11-07), with the two passes spelled out because their ORDER decides the bytes: each pass rounds to 8 bits.
+    Pillow never promised an order. Every Pillow up to 12 ran the width first; Pillow 13.0.0 ("Resizing vertically
+    first" in its release notes) runs the height first when the height shrinks by more than twice what the width
+    does, which is 16 of the 18 portraits' crops. author.py --check then called all 16 drift, by up to 255 levels
+    where an edge pixel's alpha rounds to nothing, with no source and no portrait changed (2026-12-19). A resize
+    along one axis has one pass and every Pillow resamples it alike, so two of them, width first, give the bytes
+    the shipped portraits were finished with on any Pillow. --self-test holds the bytes (check 7)."""
+    w, h = size
+    prem = src8.convert("RGBa")
+    return prem.resize((w, prem.height), Image.LANCZOS).resize((w, h), Image.LANCZOS).convert("RGBA")
 
 
 def plan(rgba, size=SIZE):
@@ -99,9 +120,7 @@ def finish(rgba, size=SIZE):
     rgb = _extend_edges(piece[..., :3], piece[..., 3])
     straight8 = np.concatenate([rgb, piece[..., 3:4]], axis=-1)
     src8 = Image.fromarray((np.clip(straight8, 0, 1) * 255 + 0.5).astype(np.uint8), "RGBA")
-    # Pillow resizes RGBA in premultiplied form internally (RGBA -> RGBa -> RGBA), so straight colour goes in and
-    # straight colour comes out; premultiplying here as well weighted every edge by alpha squared (review 2026-11-07).
-    small = np.asarray(src8.resize(p["size"], Image.LANCZOS), dtype=np.float32) / 255.0
+    small = np.asarray(_resample(src8, p["size"]), dtype=np.float32) / 255.0
     straight = _extend_edges(small[..., :3], small[..., 3])
     rgb8 = Image.fromarray((straight * 255 + 0.5).astype(np.uint8), "RGB").filter(ImageFilter.UnsharpMask(**UNSHARP))
     sprite = Image.new("RGBA", size, (0, 0, 0, 0))
@@ -170,9 +189,18 @@ def self_test():
     # 6. Deterministic: the same input twice gives the same bytes.
     if np.asarray(finish(src)).tobytes() != np.asarray(sp).tobytes():
         failures.append("finish is not deterministic")
+    # 7. And the same bytes on every Pillow. A tall card, built from integers, whose height shrinks by more than
+    #    twice what its width does: the case Pillow 13.0.0 resamples height first (_resample).
+    yy, xx = np.mgrid[0:400, 0:100]
+    card = np.stack([(xx * 7 + yy * 3) % 256, (xx * 5 + yy * 11) % 256, (xx * 13 + yy * 2) % 256,
+                     np.clip(255 - np.abs(xx - 50) * 6, 0, 255)], axis=-1).astype(np.uint8)
+    got = hashlib.sha256(_resample(Image.fromarray(card, "RGBA"), (30, 90)).tobytes()).hexdigest()[:16]
+    if got != RESAMPLE_BYTES:
+        failures.append(f"the resample's bytes are {got} on Pillow {PIL.__version__}, not {RESAMPLE_BYTES}: "
+                        "author.py --check will call every portrait drift (see _resample)")
     for f in failures:
         print("SELF-TEST FAIL:", f)
-    print("self-test:", "FAILED" if failures else "OK (6 checks)")
+    print("self-test:", "FAILED" if failures else "OK (7 checks)")
     return 1 if failures else 0
 
 

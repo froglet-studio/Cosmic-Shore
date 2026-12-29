@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Does the Bits He Says When They Have Gone Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Does the Bits He Says When They Have Gone
+  Description: The core is called the Bishop's Pudding. It is a stone. It is two million years old, and you must not touch it. That is what Mr. Tozer says. He has done the tour for twenty two years, four times a day, and he has got a parrot called Duchess who sits on the ticket desk, and she has heard all of it. And on the Wednesday he opened his mouth and there was nothing there. It was only a squeak. And there were forty people waiting, with their coats on. So Duchess got down. She said, this way, please, and mind your heads. She said it just like him. She did the Pudding, and she did the Organ Pipes, and she did the joke. They laughed at the joke. And then she kept on. She did not know that you are meant to stop. She said, two million, I ask you, I do not know, nobody has ever asked. She said, my feet. She said, that lady in the green has got a kind face, I hope that she comes again. Mr. Tozer went as red as a beet root. There was a lady in the green. And Duchess went on past the rope, and round the corner, where they do not go, and she stopped. She said, this is the best bit, and I never show it to them, they would only say is that all. And she said, lights. And he put them out. It was just a small black pool, and it was full of stars. It is a sort of a worm. And nobody said is that all. Nobody said anything. The lady in the green had got hold of his hand.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ebd440dd54f9ccd886668c24cdea91a4, type: 3}
+  Sky: {fileID: 2100000, guid: 9dbd0f9ea45f8da5c13cf52bf2bafcef, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c1a3cdabbe797f53c1a013757e23c0ed, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c5456c15065337b8818218a1c79fca8a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 20500
+    FrenzyExit: 19900
+    RestlessEnterVolume: 166313200
+    RestlessExitVolume: 166310000
+    FrenzyEnterVolume: 166372600
+    FrenzyExitVolume: 166363000

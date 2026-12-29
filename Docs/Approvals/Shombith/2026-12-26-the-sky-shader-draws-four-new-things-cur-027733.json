@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-26-the-sky-shader-draws-four-new-things-cur-027733",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-26T08:55:00+00:00",
+  "area": "Amoebius rendering",
+  "summary": "The sky shader draws four new things (curtains, sister cells, shafts, currents), off in the shared sky; Amoebius's copy (HyperSeaSkyboxGlsl.cs, SkyboxPass.cs) has them too",
+  "why": "Cells needed skies the old numbers could not make",
+  "branch": "claude/cell-parts-11",
+  "commit": "b6f1f1aef",
+  "paths": [
+    "Assets/_Graphics/Materials/Shaders/HyperSeaSkybox.shader",
+    "Port/src/CosmicShore.Render/HyperSeaSkyboxGlsl.cs",
+    "Port/src/CosmicShore.Render/SkyboxPass.cs"
+  ]
+}

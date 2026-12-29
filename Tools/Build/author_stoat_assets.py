@@ -503,10 +503,10 @@ def class_asset() -> str:
         f"  m_Script: {{fileID: 11500000, guid: {SO_VESSEL_SCRIPT}, type: 3}}\n"
         "  m_Name: SO_Class_Stoat\n  m_EditorClassIdentifier: Assembly-CSharp::SO_Vessel\n"
         f"  Class: {STOAT_CLASS_ID}\n  Name: Stoat\n"
-        "  Description: Never flies straight for long. Squeeze one trigger to lay a black hole\n"
-        "    on that side and fly past it to swing round; squeeze both to lay two holes ahead\n"
-        "    and slingshot straight through them, faster. A faint reticle only you see shows\n"
-        "    the path. Every hole that collapses throws a space-time ripple that strips rivals.\n"
+        "  Description: Never flies straight for long. Fly with the left stick, aim a wireframe\n"
+        "    black hole with the right and place it with the right trigger. Fly past the hole\n"
+        "    to swing round it, or straight through it to slingshot forward. The left trigger\n"
+        "    lunges at the prey in your ring and bites it.\n"
         "  PrimaryElement: 3\n  Element: {fileID: 0}\n"
         "  InitialResourceLevels:\n    Mass: 0\n    Charge: 0\n    Space: 0\n    Time: 0\n"
         f"  IconActive: {{fileID: 21300000, guid: {CARD_ICON_ACTIVE}, type: 3}}\n"
@@ -1709,11 +1709,12 @@ def check(files: "dict[str, str]") -> "list[str]":
                 errors.append(f"{rel_map}: the level-5 '{label}' is not declared")
     # Mass: the hole eats, the stone stays, and Mass 5 super-shields it (Docs/Stoat/MASS_PLAN.md, MASS_L5_PLAN.md).
     sling_cfg = files.get(os.path.relpath(os.path.join(ACTIONS, "StoatSlingConfig.asset"), ROOT), "")
-    for row in ("prismsPerFeedLevel: 10", "feedElement: 2", "feedOwnDomain: 0", "stoneEnabled: 1", "stoneMinSwallowed: 3",
-                "stoneScaleAtZero: 1.5", "stoneScalePerPetal: 0.305", "stoneScaleMin: 1", "stoneScaleMax: 5.6", "stoneLifetime: 0",
+    for row in ("prismsPerFeedLevel: 0", "feedElement: 2", "feedOwnDomain: 0", "stoneEnabled: 1", "stoneMinSwallowed: 3",
+                "stoneScaleAtZero: 1", "stoneScalePerPetal: 0.1", "stoneScaleMin: 0.5", "stoneScaleMax: 2.5", "superStoneScale: 0.45",
+                "stoneLifetime: 0",
                 "massUpgradeSuperStone: 1"):
         if sling_cfg and f"  {row}\n" not in sling_cfg:
-            errors.append(f"StoatSlingConfig.asset: the Mass row '{row}' is missing or changed (Yash, 2026-12-10)")
+            errors.append(f"StoatSlingConfig.asset: the Mass row '{row}' is missing or changed (Yash, 2026-12-10; rebalanced 2026-12-19, Docs/Stoat/MASS_PLAN.md)")
     if "massUpgradeShieldsLaunchTrail" in sling_cfg:
         errors.append("StoatSlingConfig.asset: the retired Armoured Wake row (massUpgradeShieldsLaunchTrail) is back")
     seeded = seeded_assets()
@@ -1829,7 +1830,7 @@ def self_test() -> int:
     sling_rel = os.path.relpath(os.path.join(ACTIONS, "StoatSlingConfig.asset"), ROOT)
     fires("Mass 5 super stone switched off", lambda f: f.__setitem__(sling_rel, f[sling_rel].replace(
         "  massUpgradeSuperStone: 1\n", "  massUpgradeSuperStone: 0\n", 1)))
-    fires("the stone's size row lost", lambda f: f.__setitem__(sling_rel, f[sling_rel].replace("  stoneScalePerPetal: 0.305\n", "", 1)))
+    fires("the stone's size row lost", lambda f: f.__setitem__(sling_rel, f[sling_rel].replace("  stoneScalePerPetal: 0.1\n", "", 1)))
     fires("Time 5 Foresight back", lambda f: f.__setitem__(os.path.relpath(MAP, ROOT), f[os.path.relpath(MAP, ROOT)].replace(
         "    UpgradeLabel: Chain\n", "    UpgradeLabel: Foresight\n", 1)))
     fires("latch executor dropped from registry", lambda f: f.__setitem__(rel, f[rel].replace(f"  - {{fileID: {RIPPLE_EXECUTOR_ID}}}\n", "", 1)))

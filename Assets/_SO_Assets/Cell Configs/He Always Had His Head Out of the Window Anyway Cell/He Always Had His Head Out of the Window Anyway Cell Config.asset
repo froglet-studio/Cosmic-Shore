@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Always Had His Head Out of the Window Anyway Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Always Had His Head Out of the Window Anyway
+  Description: There's a man with an aeroplane, it's a little one, and he's got a dog. And he's got in and he's got out again to move the block from in front of the wheel. And the dog's got in the front. And it's put its feet up on the thing. And it's gone. It's gone down the field, and he's run after it, and he's got as far as the hedge. And it's gone over the hedge. And it's gone over the church. And you can see its ears. And it's gone right round and it's come back over, quite low, and it's looked at him. And it's brought it down on the field, bump, bump, bump, and it's stopped by the shed. And it's got out. And it's sat by the back door of the car. Because that's where it sits.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c10c73cb8f0648c86f3bd97b9486c93a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: ed00e47ac7b098047ae8998f18a8862e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b984abcceb9a29ed122ef34006a9a70c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 853ae1d30a4a355830d317a31a86c51a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6100
+    RestlessExit: 5900
+    FrenzyEnter: 16800
+    FrenzyExit: 16200
+    RestlessEnterVolume: 43539200
+    RestlessExitVolume: 43536000
+    FrenzyEnterVolume: 43587600
+    FrenzyExitVolume: 43578000

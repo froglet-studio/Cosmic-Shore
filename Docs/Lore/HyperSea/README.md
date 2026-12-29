@@ -26,7 +26,8 @@ What these sources settle went into the canon itself, not beside it:
 | **HyperSea Voyage Board** | https://claude.ai/artifact/25CvRSxBrjcxEUngEiCzEn | `Docs/Voyages/VoyageBoard/` (page, deep zoom, cells, lanes, goldens); doc `Docs/Voyages/VOYAGE_BOARD.md` | 2026-11-01 to 2026-11-27 | Built and ported to Unity; 11 decisions open in VOYAGE_BOARD.md section 5. The repo page is newer than the artifact (the wet foam, PR #2402) |
 | **HyperSea Fact Sheet** (Claude Doc) | https://claude.ai/artifact/8bvB2BA3AoUWmkt89wwGB2 | `FACT_SHEET.md` | 2026-11-01, black holes and centre rings 2026-11-06 | Scale anchors: sourced [S] and derived [D]; four assumptions [A] still to confirm |
 | **HyperSea Lore Bible** (Claude Doc) | https://claude.ai/artifact/GA2ST3w5QkwWEf4bSqv5Nm | `LORE_BIBLE.md` | 2026-11-07 | The whole setting, 50-question ledger; every [A] waits on its 24 Decisions for Garrett |
-| **The Etherion Laws** | https://claude.ai/artifact/GRXLicf4UnhXjQVFqWrEZr | `ETHERION_LAWS.md` (plain spec), `pages/etherion-laws.html` | 2026-11-01 | Proposal: five laws; three calls open (luck, names, exchange rates) |
+| **The Etherion Laws** | https://claude.ai/artifact/GRXLicf4UnhXjQVFqWrEZr | `ETHERION_LAWS.md` (plain spec), `pages/etherion-laws.html` | 2026-11-01 | Proposal: five laws; three calls open (luck, names, exchange rates). Law VI, the Tide, added and adopted 2026-12-19 |
+| **The Tide** (Claude Doc) | https://claude.ai/artifact/7qTuAkBTFTfkN5Rts8k8jU | `THE_TIDE.md` | 2026-12-19 | Law VI adopted by Garrett 2026-12-19 (one sea time, the GSO's rest frame; boost stretches Space); decisions 3 and 5 open |
 | **Tumult World Model** | https://claude.ai/artifact/HrSTREQuMeRd47r1KaKchS | `TUMULT_WORLD_MODEL.md`, `pages/tumult-world-model.html`, models `tumult/*.py` | 2026-11-01 | Four Notion numbers are canon; the lens and the Keel that follow are proposed (5 decisions) |
 | **HyperSea Charts** (first prototype) | https://claude.ai/artifact/VL56ftu3mu8XUvX6SPPoqT | none | 2026-10-29 | Superseded by the Voyage Board; its 2 minutes a cell was "invented for this page" (canon is 1) |
 | Shared lore skill (draft) | none | `LORE_SKILL_DRAFT.md` | 2026-11-01 | Draft, not installed; its k is stale |
@@ -59,6 +60,11 @@ answers the question it speaks to; Claude's proposals stay proposed.
 - Tumult: ten times Earth's surface, a one-hour day, 10 g at the pole, 0.1 g at the rim; built by the Terminal to bend
   Earth life toward heavier and lighter worlds (Notion Mutaverse Destinations, Outline Document, Proper nouns).
 
+- Law VI, the Tide (Garrett, 2026-12-19, THE_TIDE.md): the sea keeps one now. An infused body's light runs at
+  c_e = k f c (the stretched cone of Law II), measured against the still water, the galactic super-organism's rest
+  frame; without etherions physics is ordinary relativity. Every etherion effect runs forward in sea time, so faster
+  than light never reaches the past. Faster than light exists only inside a sea. The Manta's boost stretches Space.
+
 **Planned** (agreed and partly built, not finished):
 - The sea's thickness: perceived density sets how a region feels, how rich and how rough (spray, froth, water, thick
   water, reef). Drawn on the board and in the Unity Voyage window; "density sets danger" is decision 4.
@@ -73,6 +79,8 @@ answers the question it speaks to; Claude's proposals stay proposed.
 - The Fact Sheet's four assumptions: the game drawn like a chart, the galaxy's size, cells filling the disk like foam,
   time not compressed; and the open law for how k changes with well depth.
 - The Etherion Laws' three calls: luck as "microstate shift", the names muton, etherion and petal, exchange rates.
+- The Tide's decisions 3 (how far expanded sight reaches before news must sail as cargo) and 5 (three Fact Sheet
+  lines the Tide changes): THE_TIDE.md, `finding:tide-signal-reach`, `finding:fact-sheet-before-tide`.
 - The Tumult World Model's five decisions: the lens and the Keel, north seeded with prisms, the Terminal's literal
   directive, Lintukoto as the Brow, the band names.
 - The Lore Bible's 24 decisions (its last section), the biggest first: the lens and Keel, BCC (answered, above), cells
@@ -95,7 +103,7 @@ The board's real sky (`Docs/Voyages/VoyageBoard/voyage-board.html` embeds it; th
 
 ## Keeping this folder current
 
-- The Claude Docs stay the live sources: re-export them (markdown) over `LORE_BIBLE.md` and `FACT_SHEET.md` when they
+- The Claude Docs stay the live sources: re-export them (markdown) over `LORE_BIBLE.md`, `FACT_SHEET.md` and `THE_TIDE.md` when they
   change, keep the header line, and update the lore entries a change touches.
 - When Garrett answers a decision, move what it covers from `layer: proposed` to `canon` in `Docs/Lore/world.yaml`,
   and close or edit the finding that tracked it.

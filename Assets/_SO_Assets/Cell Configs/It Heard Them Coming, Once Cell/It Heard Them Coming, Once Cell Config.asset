@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Heard Them Coming, Once Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Heard Them Coming, Once
+  Description: There are three of them, and each one is as big as a house and points out to sea. You could stand in front of it with a stethoscope and hear an aeroplane fifteen minutes before it got to you, which was long enough to put the lights out and find your other boot. The men who stood there said that you could also hear a boat cough, and somebody frying an egg in France. It worked very well. Then the aeroplanes got faster, so it was ten minutes, and then six, and then it was four, and by that time you could see them. Nobody took the ears down. They are still listening. If you stand in the middle and whisper something, it comes back to you, only better.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df59abaf5c2c934f50ca6f5a9e0680c5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 91444ab409eb296ef611ff033524f0f0, type: 3}
+  Sky: {fileID: 2100000, guid: 0e7b54a7138dfc10f23fa71bb6bbdc68, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 90236e68767854e62e34df4207a9f060, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 283cf0022f4f06cd4e5a2d3e0ceea458, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 65909200
+    RestlessExitVolume: 65906000
+    FrenzyEnterVolume: 65956600
+    FrenzyExitVolume: 65947000

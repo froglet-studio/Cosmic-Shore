@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Whatever It Was, It Had Gone Cell Config
+  m_EditorClassIdentifier:
+  CellName: Whatever It Was, It Had Gone
+  Description: He was having his breakfast on the porch, and the sky came in two. That is what he said. It was forty miles away, and it was so hot that he thought his shirt was on fire, and then it threw him off the chair. All of the trees went over. There were eighty million of them. A long way off the ground shook, and in London you could read your newspaper outdoors at midnight, and nobody knew why. And nobody went to look. It was in a bog, and there were a great many mosquitoes. It was nineteen years. Then a man went, with a horse, and he climbed up a hill, and as far as you could see they were all lying down, and they were all pointing at him. He walked in to where they were pointing from. He was going to find the most enormous hole. And there was not one. There were trees, in the middle, and they were standing up. They had got no branches on, they were like poles, because it had come from right on top of them. It had never landed. It was a lump of something as big as a street, and it had burst, up in the air. He looked for bits of it until he was old.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1977655252302819d2b5992e059bf4a0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7b8b0b8f926c0d8395b48f4f09f6092b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 232b46894cc83ce97f763fed3ed16ba1, type: 3}
+  Sky: {fileID: 2100000, guid: b467aea5448384da622d96ff3f5d5bdc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 89a3fd2c8e5c480b9a0405004cacb154, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e671de9c65e80b5138e4eaff4bd7a7b8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7100
+    RestlessExit: 6900
+    FrenzyEnter: 13000
+    FrenzyExit: 12400
+    RestlessEnterVolume: 27573200
+    RestlessExitVolume: 27570000
+    FrenzyEnterVolume: 27619600
+    FrenzyExitVolume: 27610000

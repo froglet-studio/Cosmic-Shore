@@ -37,7 +37,8 @@ namespace CosmicShore.Gameplay
             // lives strictly in the projectile/explosion layer — never in Prism.Damage and never
             // in danger-prism effects (the locked Prism→Vessel danger law is untouched).
             bool sparedByCharge5 = impactor.Projectile.SpareOwnDomain
-                                   && prismImpactee.Prism.Domain == status.Domain;
+                                   && prismImpactee.Prism.Domain == status.Domain
+                                   && !FrenzyVesselRules.ForcesFriendlyFire(prismImpactee.Prism.transform.position);
             if (!sparedByCharge5)
                 PrismEffectHelper.Damage(status, prismImpactee, inertia, status.Course, status.Speed);
 

@@ -1,0 +1,10 @@
+{
+  "name": "cosmic-shore-replays-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "deploy": "wrangler deploy",
+    "key": "node scripts/make_key.mjs"
+  }
+}

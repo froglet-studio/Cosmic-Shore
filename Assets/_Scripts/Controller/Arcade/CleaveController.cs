@@ -44,7 +44,7 @@ namespace CosmicShore.Gameplay
     /// every trailing team's mass, with the same two rungs opening the pen and adding a predator.
     /// The fauna were removed from the level on request (2026-08), so that machinery is gone from
     /// this controller - but the PLATFORM capabilities it was built on are deliberately kept
-    /// (Cell.SetModeControlOverride / ModePhaseFloor / FaunaReleaseTier / FaunaContainmentRadius,
+    /// (Cell.SetModeControlOverride / FaunaReleaseTier / FaunaContainmentRadius,
     /// SpawnProfileSO.InitialFaunaReleaseTier). They are general, documented, and one data change
     /// away from bringing the ladder back. See CLEAVE.md and Docs/ECOSYSTEM.md §22.
     /// </summary>

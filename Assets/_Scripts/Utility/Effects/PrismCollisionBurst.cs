@@ -142,6 +142,25 @@ namespace CosmicShore.Utility
         }
 
         /// <summary>
+        /// How far, in WORLD units, a disk fragment can be from the live sink — the SAME sum as
+        /// <c>PrismBurstAccretionReach</c> in the HLSL: the farther of the sink's distance and the rim, plus 5.5R.
+        /// </summary>
+        public static float AccretionReach(float radius, float sinkDistance, float rim) =>
+            Mathf.Max(sinkDistance, rim) + 5.5f * radius;
+
+        /// <summary>
+        /// A black hole's accretion disk, for a <see cref="Suction"/> whose sink is that hole (Docs/BLACK_HOLE.md §5.6,
+        /// <c>PrismBurstAccretionPose</c>): the hole's unit spin axis and the disk's outer and inner radii in world
+        /// units. <c>default</c> (a zero rim) is "no disk": the ordinary suction. Filled by <c>BlackHoleWarp.TryGetDisk</c>.
+        /// </summary>
+        public struct AccretionDisk
+        {
+            public Vector3 Axis;
+            public float Rim, Inner;
+            public readonly bool Exists => Rim > 1e-3f && Axis.sqrMagnitude > 1e-6f;
+        }
+
+        /// <summary>
         /// How far, in WORLD units, a <see cref="Suction"/> fragment can be from the live sink, for a sink
         /// <paramref name="sinkDistance"/> from the prism's centre — the SAME sum as <c>PrismBurstSuctionReach</c> in the
         /// HLSL, whose harness proves every pose stays inside it: the distance, plus 3R, plus the lift × (1 + v/2).
@@ -535,7 +554,8 @@ namespace CosmicShore.Utility
         /// budget. Returns false — the caller draws the SuctionGraph's implosion instead — on any refusal.
         /// </summary>
         public static bool TryRequestSuction(Vector3 position, Quaternion rotation, Vector3 scale,
-            Color bright, Color dark, Transform target, float life, Mesh mesh, bool level0 = false)
+            Color bright, Color dark, Transform target, float life, Mesh mesh, bool level0 = false,
+            AccretionDisk disk = default)
         {
             var cfg = PrismInteractionLodConfigSO.Instance;
             if (target == null || mesh == null || life <= 0f) return false;
@@ -552,8 +572,14 @@ namespace CosmicShore.Utility
                 WorldToObject = localToWorld.inverse,
                 AbsScale = Abs(scale),
                 Centre = position,
-                ReachBase = SuctionReach(0.5f * Abs(scale).magnitude, 0f, SuctionShape.Of(cfg)),
+                // A disk's pieces start at its rim, not at the prism: the reach covers the rim too.
+                ReachBase = disk.Exists
+                    ? Mathf.Max(SuctionReach(0.5f * Abs(scale).magnitude, 0f, SuctionShape.Of(cfg)),
+                        AccretionReach(0.5f * Abs(scale).magnitude, 0f, disk.Rim))
+                    : SuctionReach(0.5f * Abs(scale).magnitude, 0f, SuctionShape.Of(cfg)),
             };
+            // The disk's stamp: the hole's spin axis × the rim radius (zero = the ordinary suction), and its inner edge.
+            Vector3 ring = disk.Exists ? disk.Axis.normalized * disk.Rim : Vector3.zero;
             Vector3 at = target.position;
             SinkBounds(in sink, at, out float3 min, out float3 max);
 
@@ -563,10 +589,11 @@ namespace CosmicShore.Utility
                 BrightColor = PrismRenderService.ToFloat4(bright),
                 DarkColor = PrismRenderService.ToFloat4(dark),
                 Timing = new float4(0f, life, SeedOf(position), Suction),
-                Plane = float4.zero,                    // no fade of its own: every fragment is gone as it arrives
+                Plane = new float4(0f, ring.x, ring.y, ring.z),   // x: no fade of its own; yzw: a black hole's disk
                 Centre = new float4(at.x, at.y, at.z, 1f),   // the LIVE sink (refreshed while the eater lives)
                 Pivot = float4.zero,                    // inside: the domain's own bright
-                Axis = new float4(at.x, at.y, at.z, 0f),     // the sink at the stamp: the order and the vortex's axis
+                // the sink at the stamp (the order and the vortex's axis); w: the disk's inner edge
+                Axis = new float4(at.x, at.y, at.z, disk.Exists ? disk.Inner : 0f),
                 Drift = float4.zero,                    // the prism goes nowhere but into the sink
                 Bounds = new AABB { Center = (min + max) * 0.5f, Extents = (max - min) * 0.5f },
             }, level0 ? QueueSuction0 : QueueSuction, mesh, VariantSuction, sink);

@@ -175,7 +175,7 @@ Bootstrap (build index 0)
 Authentication Scene
   │
   ├─ Check cached session → skip if already signed in
-  ├─ Guest login or auto-anonymous sign-in
+  ├─ No saved session: the sign-in window (username, or Play as guest); offline start when there is no network
   ├─ Wait for PlayerDataService initialization
   ├─ Username setup if needed
   ├─ ApplicationStateMachine → MainMenu

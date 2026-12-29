@@ -251,6 +251,12 @@ namespace CosmicShore.Gameplay
             "a wingmate laying mass in a core circles its nucleus at this fraction of the nucleus radius");
         public static readonly EscortGene DutyFillPeriod = Define("ai.duty.fillPeriod", 14f, 4f, 60f,
             "seconds for one lap of the nucleus while laying mass in it");
+        public static readonly EscortGene ClaimWithoutCultivator = Define("ai.claim.on", 1f, 0f, 1f,
+            "1: a squad with no cultivator (no Squirrel) sends one seat to lay mass in a calm hostile world's nucleus until the world turns");
+        public static readonly EscortGene ClaimWhenThreatsBelow = Define("ai.claim.whenThreatsBelow", 2f, 0f, 6f,
+            "the claim seat goes to the nucleus only with fewer threats than this near the Ark");
+        public static readonly EscortGene ClaimWeavePeriod = Define("ai.claim.weavePeriod", 12f, 4f, 60f,
+            "seconds for one lap of the claim seat's weave inside the nucleus");
         public static readonly EscortGene DutyGuardSeat = Define("ai.duty.guardSeat", 1f, 0f, 1f,
             "1: in a Bounty, the first wingmate stays on the Ark while creatures threaten her");
 

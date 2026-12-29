@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-24-the-offline-renderer-gains-a-two-tone-gl-3d65d5",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-24T15:46:26+00:00",
+  "area": "Card art renderer (Tools/Build/card_art_harness)",
+  "summary": "The offline renderer gains a two-tone 'glass' layer kind and an optional camera up; existing pictures are unchanged.",
+  "why": "the cell kit's pictures draw the real nucleus, wall and motes",
+  "branch": "claude/cell-parts",
+  "commit": "ad9a9712f",
+  "paths": [
+    "Tools/Build/card_art_harness/Program.cs",
+    "Tools/Build/card_art_harness/Renderer.cs"
+  ]
+}

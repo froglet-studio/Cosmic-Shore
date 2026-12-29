@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Finds It Quiet Down There Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Finds It Quiet Down There
+  Description: The core is the bottom. It is a big round stone and you cannot go any further. Nobody ever has. There were three of them, and a rope that was a mile long, and it took them nine days, and there was a lake, and there was a bit where you have to breathe out. Mr. Rolfe went first. He had got a stick of chalk to put the number on it. And he came round the last corner, with his lamp on, and he put his foot down where no body had ever put a foot. And somebody said, mind the shirts. It was a lady. She was called Mrs. Haddow, and she had got the board up. She does it on a Monday. She says that there is not a breath of wind and that nobody comes, or they did not. They looked at her. They had got beards. One of them sat down. He said, how did you get down here? And she said, by the steps, dear. It is through the larder. It is about four minutes. Well, nobody said a thing. You could hear it drip. And she looked at Mr. Rolfe, and she looked at the chalk, and she put the iron down. She said, I shall not say if you do not. She gave them all a cup of tea. They did the photograph, and she went and stood behind the wet sheets. And they had got a flag to put up, they had brought it all that way in a tin. It was ever so creased. So she did that as well.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e2de6b479e2e817b244293fd4170bd5b, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 22eeb415ddfd42d47a3ed9d096c57df3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 215d729f7a1db33bcb61f656946a432a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 23000
+    FrenzyExit: 22400
+    RestlessEnterVolume: 125220200
+    RestlessExitVolume: 125217000
+    FrenzyEnterVolume: 125272600
+    FrenzyExitVolume: 125263000

@@ -72,6 +72,34 @@ namespace CosmicShore.Gameplay
             return true;
         }
 
+        /// <summary>
+        /// The aim axis turned toward the black hole reticle (Garrett via Yash, 2026-12-19: the bite aims where the reticle
+        /// aims). <paramref name="viewForward"/> from <paramref name="viewOrigin"/> is the axis with the stick at rest, the
+        /// middle of the screen. <paramref name="reticleWorld"/> is where the reticle is drawn (the hole a press would
+        /// place). The axis turns from the middle of the screen toward the line from the eye through the reticle, by
+        /// <paramref name="tilt01"/> (how far the stick is pushed, 0 at rest to 1 at full tilt) times
+        /// <paramref name="share"/>. At rest (or a zero share) it is <paramref name="viewForward"/> exactly; at full tilt
+        /// and share 1 it passes through the reticle, wherever the camera looks while it trails a swing. All in world
+        /// space, so it holds at any heading or roll.
+        /// </summary>
+        public static Vector3 ReticleAxis(Vector3 viewOrigin, Vector3 viewForward, Vector3 reticleWorld, float tilt01, float share)
+        {
+            float t = Mathf.Clamp01(tilt01) * Mathf.Clamp01(share);
+            Vector3 toReticle = reticleWorld - viewOrigin;
+            float dist = toReticle.magnitude;
+            if (t <= 0f || dist < 1e-4f) return viewForward;
+            Vector3 line = toReticle / dist;
+            // Rodrigues (no engine call, so the tests run anywhere): turn viewForward toward line by t of the angle.
+            Vector3 axis = Vector3.Cross(viewForward, line);
+            float sin = axis.magnitude;
+            if (sin < 1e-6f) return viewForward;
+            axis /= sin;
+            float angle = Mathf.Atan2(sin, Vector3.Dot(viewForward, line)) * t;
+            float c = Mathf.Cos(angle), s = Mathf.Sin(angle);
+            var v = viewForward;
+            return (v * c + Vector3.Cross(axis, v) * s + axis * (Vector3.Dot(axis, v) * (1f - c))).normalized;
+        }
+
         /// <summary>How near the middle of the screen the candidate is, 0 at the cone's edge to 1 dead centre (the ring
         /// tightens with it).</summary>
         public static float Centred01(float cos, float cosCone) =>

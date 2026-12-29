@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do You Want the Receipt Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do You Want the Receipt
+  Description: The core is the roll that it comes off. She said yes without thinking. That was at five to four. It has been three times round the shop and once round the man from the bakery. It thanks her for her visit. It tells her that she was served by Trevor. It has got the price of the gum on it, and it has got the points that she would have had if she had got a card, and it has got nine pence off a boat. There is a bit about how to cook a chicken. Trevor has stopped looking at her, and he is looking at a tin. She is doing it round her elbow, the way that you do with wool. No one in the world has read to the end of one. A boy is trying to. He has got as far as the freezers with it. He is moving his lips, and he has just stopped, and he has gone very red.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 309b428a34f51c34a28ce71786daab3a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 284652f49943df4532c191c968d0f55a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ce07f60671cdef0e15c0b58354579fa8, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6edec20bcda5e3604c06876b006b623c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dee983765d82a87868e52ad92f12f05b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11200
+    RestlessExit: 11000
+    FrenzyEnter: 22300
+    FrenzyExit: 21700
+    RestlessEnterVolume: 157369200
+    RestlessExitVolume: 157366000
+    FrenzyEnterVolume: 157423600
+    FrenzyExitVolume: 157414000

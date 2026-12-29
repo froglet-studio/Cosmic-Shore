@@ -50,7 +50,7 @@ namespace CosmicShore.Gameplay
     /// shader, molts re-form in the shader, a proxy appears and leaves under an unchanged picture, deaths
     /// wither through the platform).
     /// </summary>
-    public class SwarmFauna : Fauna, IVirtualFaunaOwner, IVirtualPrismBudget, ISwarmEntrySink, IMacroPopulation, IGiantBody
+    public partial class SwarmFauna : Fauna, IVirtualFaunaOwner, IVirtualPrismBudget, ISwarmEntrySink, IMacroPopulation, IGiantBody
     {
         [Header("Swarm")]
         [SerializeField] SwarmFaunaConfigSO config;
@@ -517,7 +517,7 @@ namespace CosmicShore.Gameplay
             if (_plans == null) return;
             _seeded = true;
             if (!s_live.Contains(this)) s_live.Add(this);
-            s_directors.TryGetValue(config, out _director);
+            if (IsSimAuthority) s_directors.TryGetValue(config, out _director);   // a puppet follows the host's census instead
 
             _centre = host.transform.position;
             _dt = 1f / config.TickHz;
@@ -541,7 +541,7 @@ namespace CosmicShore.Gameplay
             // spawner's point, as the substrate's grazers do (SubstrateSpeciesSO.SeedAtFlora). A swarm hatches EMPTY, its
             // starvation clock runs from the hatch, and it crosses its shell at ~4 u/s: hatched at a random point of a
             // 3-5 plant shell (plants ~1,600 u apart) the outer swarm starved 207 of 240 on the way to its first plant.
-            if (HasBand)
+            if (HasBand && IsSimAuthority)   // a puppet hatches where the stream put it
             {
                 var plant = FloraHeartRegistry.NearestToPoint(transform.position, NotFoodForMe);
                 if (plant) transform.position = plant.HeartTransform.position;
@@ -568,7 +568,7 @@ namespace CosmicShore.Gameplay
             System.Array.Clear(s_seedStomach, 0, 4);
             bool grafted = scripted && _core is SwarmSortCore && _director is ISwarmSeedGraft grafter
                            && grafter.TryGetSeedGraft(this, s_seedGrafts, s_seedStomach) && s_seedGrafts.Count > 0;
-            _core.Seed(scripted ? seedForm : SwarmFaunaConfigSO.ToIndex(_startElement), grafted ? 0 : config.SeedMembers * Density,
+            _core.Seed(scripted ? seedForm : SwarmFaunaConfigSO.ToIndex(_startElement), grafted ? 0 : PuppetSeedCount(config.SeedMembers * Density),
                        anchor, Sim(tangent.normalized));
             _core.SwimTarget = anchor;
             s_seedSlots.Clear();
@@ -993,6 +993,7 @@ namespace CosmicShore.Gameplay
                 possessedCruise = Mathf.Max(0.1f, rider.CruiseScale(this));
                 possessedTurn = 2f;
             }
+            if (!IsSimAuthority) Goal = transform.position;   // a puppet swims where the host's swarm is (the stream's pose)
             _job.SwimTarget = ToSim(Goal);
             _job.CruiseScale = _cruiseScale * possessedCruise; _job.TurnScale = _turnScale * possessedTurn; _job.HoldLaying = _holdRegrowth;
             if (!_inline)
@@ -1030,10 +1031,10 @@ namespace CosmicShore.Gameplay
             if (_unified) using (s_mEntities.Auto()) SyncEntities();
             using (s_mFeed.Auto()) Feed();
             Starvation();
-            Extinction();
-            transform.position = Uni(_job.Anchor);
+            if (IsSimAuthority) { Extinction(); transform.position = Uni(_job.Anchor); }   // a puppet's pose is the stream's
             ReportCost();
             _director?.OnTickPublished(this);
+            ReplicationTick();   // the host publishes its census; a puppet matches it (SwarmFauna.Replication.cs)
         }
 
         double _tickMsSum; int _tickMsCount; float _nextCostReport;
@@ -1169,8 +1170,10 @@ namespace CosmicShore.Gameplay
             _membersLost++;
             _proxy[i] = null;
             _proxySlots.Remove(i);
+            bool shedForCensus = _starving[i];
             _starving[i] = false;
             Vacate(i);   // the proxy's own death visuals take over this frame
+            if (!shedForCensus) ReportMemberLoss(member);   // a guest's kill reaches the host's swarm (Replication.cs)
         }
 
         /// <summary>Slot <paramref name="i"/>'s member is gone from this swarm as of this frame (died, or moved to another
@@ -1508,8 +1511,9 @@ namespace CosmicShore.Gameplay
             if (_macro is not { Collapsed: true }) return;
             using (s_mMacro.Auto())
             {
+                if (!IsSimAuthority) Goal = transform.position;   // a puppet drifts to where the host's swarm is
                 _macro.MacroTick(dt, Sim(Goal), CurrentSpeed, config.UnitScale);
-                transform.position = Uni(_job.Anchor);
+                if (IsSimAuthority) transform.position = Uni(_job.Anchor);
                 using (s_mUpload.Auto()) _render.Upload(_job);
                 using (s_mIndex.Auto()) SyncIndex();
                 if (_unified)
@@ -1846,7 +1850,9 @@ namespace CosmicShore.Gameplay
                     bool fromGoal = _goalPlant && (prism as HealthPrism).LifeForm == _goalPlant;
                     prism.Consume(MouthFor(i, at), eater, _eaterName, false, true);
                     // round 9: food pays for eggs; it never decides a colour. Collapsed, the macro body banks it (same queue)
-                    if (_macro is { Collapsed: true }) _macro.Bank(e, volume);
+                    // a puppet grazes (its peer's sink) but banks nothing: the host's census funds its eggs
+                    if (!IsSimAuthority) { }
+                    else if (_macro is { Collapsed: true }) _macro.Bank(e, volume);
                     else _job.QueueDeposit(e, volume);
                     _lastFedTime = Time.time;
                     _lastBiteTime = Time.time; _eatenTotal += volume;
@@ -1965,6 +1971,7 @@ namespace CosmicShore.Gameplay
                 if (_proxy[v] || TrySpawnProxy(v, force: true)) { _starving[v] = true; _wantedAt[v] = Time.time; }
             }
 
+            if (!IsSimAuthority) return;   // a puppet sheds by the host's census (Replication.cs), via the victim path above
             float now = Time.time;
             if (!Starving(now)) return;
             if (now - _lastShedTime < config.ShedIntervalSeconds) return;
