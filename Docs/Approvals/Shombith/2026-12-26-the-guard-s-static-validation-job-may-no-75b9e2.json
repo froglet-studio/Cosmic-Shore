@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-26-the-guard-s-static-validation-job-may-no-75b9e2",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-26T23:48:00+00:00",
+  "area": "the Bleeding-edge guard (CI)",
+  "summary": "The guard's Static validation job may now run 20 minutes instead of 10.",
+  "why": "Green trunk runs took 6.3 to 9.7 minutes on 2026-12-26, and PR 3805's was cancelled at the limit with nothing failed. Most of it is the generators step, which grows with every species.",
+  "branch": "claude/guard-static-limit",
+  "commit": "f57170d03",
+  "paths": [
+    ".github/workflows/bleeding-edge-guard.yml"
+  ]
+}
