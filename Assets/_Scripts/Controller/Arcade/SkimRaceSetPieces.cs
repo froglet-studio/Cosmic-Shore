@@ -51,7 +51,7 @@ namespace CosmicShore.Gameplay
     /// it, a grazer may eat it, and nothing grows back.</para>
     ///
     /// <para><b>The ladder</b> (<see cref="ForIntensity"/>): from I1 to I4 the arches and tunnels tighten, the canopy
-    /// comes down, the sculptures move in from 70 u to 13 u, and more of their tips are live (danger prisms, which
+    /// comes down, the sculptures move in from 120 u to 13 u, and more of their tips are live (danger prisms, which
     /// pay a Time 5 skimmer ten times over and slow any hull that touches them).</para>
     ///
     /// <para><b>Rules every prism keeps.</b> No prism within <see cref="RingKeep"/> of the ribbon near a crystal
@@ -154,15 +154,17 @@ namespace CosmicShore.Gameplay
             switch (Mathf.Clamp(intensity, 1, 4))
             {
                 case 1:
+                    // The first race teaches the vessel, not the obstacles (Bidipta, 2026-12-29): half the set pieces,
+                    // nothing over or round the track but a few wide arches, every sculpture well off it.
                     return new Rung
                     {
-                        SlotLength = 200f, OnTrack = 0.75f,
-                        ArchWeight = 5, CanopyWeight = 2, RibWeight = 2,
-                        ArchRadius = 70f, RibHead = 64f, RibTail = 44f, CanopyHeight = 16f, CanopyBlocks = 8,
-                        Sculptures = 1.8f,
+                        SlotLength = 200f, OnTrack = 0.35f,
+                        ArchWeight = 1,
+                        ArchRadius = 90f,
+                        Sculptures = 1f,
                         ClusterWeight = 4, JellyfishWeight = 2, FishWeight = 2, CoralWeight = 2, ShellWeight = 1,
-                        Lane = 60f, NearMin = 70f, NearSpan = 110f, Size = 1.5f,
-                        Landmarks = 6, FarMin = 200f, FarSpan = 220f,
+                        Lane = 110f, NearMin = 120f, NearSpan = 130f, Size = 1.5f,
+                        Landmarks = 3, FarMin = 250f, FarSpan = 220f,
                     };
                 case 2:
                     return new Rung

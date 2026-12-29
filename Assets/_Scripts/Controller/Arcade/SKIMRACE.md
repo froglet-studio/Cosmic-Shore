@@ -340,7 +340,24 @@ Bidipta, 2026-12-26: "Dont change the track for now, keep the old track layouts,
 get inspired from slingshot environment, and general lavalamp cells and floras and faunas. No need of making planets
 and stars as this is our hypersea cell, make sure we dont violate our lexicon rules." On the plan: "Keep the ruins
 too". The tracks, crystal anchors, rings and the I4 garden ruins (§5b) are unchanged. What changed is the cell each
-intensity flies in, the way Thresher Time's four cells were made:
+intensity flies in, the way Thresher Time's four cells were made.
+
+**Intensity 1 is half as crowded (Bidipta, 2026-12-29, not run in Unity):** "make the environmental obstacles and objects
+50percent lesser. It's too hard for beginner, we can keep the track less crowded with flora and fauna at distances so
+players face minimal contact with any obstacles. Intensity 1 in any time game is for introducing the player to the vessel
+rather than facing chalenges to win". I1 only; I2 to I4 lay exactly what they did. The track, its rings and crystals are
+unchanged.
+
+| I1 | Until 2026-12-29 | Now |
+|---|---|---|
+| Plants | 10 | 5 |
+| Grazers at the start (live cap) | 12 tadpoles (40), 4 brittlestars (16) | 6 (20), 2 (8): I1's own copies |
+| Lane no plant is sown in and creatures keep out of | 200 u | 250 u |
+| Set pieces (prisms) a lap, §5d | 48 (1,706) | 23 (756) |
+| Pieces on the track | 5 arches, 3 canopies, 4 rib tunnels | 4 wide arches |
+| Nearest set piece prism to the track's centre line | 14.2 u | 86.7 u |
+
+The four cells:
 
 - **Four cell configs** (`Assets/_SO_Assets/Cell Configs/Skim Race Cell Life/`, written by
   `Tools/Build/author_skimrace_cell_life_assets.py`, `--check` is its drift gate), copied from the Skim Race Cell
@@ -349,23 +366,24 @@ intensity flies in, the way Thresher Time's four cells were made:
   `EnvironmentIntensity`: it sows planting sites (and, since 2026-12-27, lays the set pieces of §5d) (`SkimRaceLifeformSites`, pure) round the ribbon of
   the baked track (`SkimRaceWaypointTrack.prefab`). The cell's ordinary flora spawner plants into them, so every plant
   is an ordinary food-web citizen (Regatta's pattern, `RegattaLifeformSites`). Nothing is placed as scenery.
-- **The ladder.** A clear lane round the whole ribbon that no site is sown in: 200, 90, 55, 35 u (250, 140, 85, 50
-  until 2026-12-27, when Yash asked for things nearer the track; the far beds moved in with it). I1: far beds only.
+- **The ladder.** A clear lane round the whole ribbon that no site is sown in: 250, 90, 55, 35 u (250, 140, 85, 50
+  until 2026-12-27, when Yash asked for things nearer the track; the far beds moved in with it; I1 went to 200 and came
+  back to 250 on 2026-12-29). I1: far beds only.
   I2: a wreath of beds round some crystal markers, in the marker's plane, so the lane through it stays open
   (Slingshot's belts round a corner, grown). I3 and I4: hanging baskets above the lane's edge for the glow threads.
   No site within 330 u of the centre (the nucleus the I4 track threads) or past 2,900 u (the cell's sensing reach).
-  Sites on the shipped tracks, modelled: 14, 22, 39, 48; plants in the spawn profiles: 10, 20, 28, 40.
+  Sites on the shipped tracks, modelled: 8, 22, 39, 48; plants in the spawn profiles: 5, 20, 28, 40.
 - **Plants**: Tendril, Anemone, Radiolarian, Fiddlehead, Clover and Glow Threads, the Time variants of the shared
   species. Since 2026-12-28 (Yash: "the flora shapes and colours look bad, make them bigger and brighter") every plant
   sets `PlantScale` (2.6, 2.2, 2.0, 1.8 at I1-I4: the whole plant, with no more prisms; setting it is also what gives
   the four phyllotactic species their drawn stems and leaves) and the budgets are 120, 320, 400, 300, 247, 330 (were
   120-250; Tendril, Fiddlehead and Clover now grow whole), about 11,400 prisms at I4 when all are grown (was 6,000).
-  Each cell's `PhaseThresholds` rise by scale cubed times the budget ratio (Frenzy 57,073 / 37,128 / 29,398 / 21,852,
-  was 2,000), so the cell turns at the same share of its garden grown. No field brightens a plain plant prism: plants
+  Each cell's `PhaseThresholds` rise by scale cubed times the budget ratio (Frenzy 53,707 / 37,128 / 29,398 / 21,852,
+  was 2,000), so the cell turns at the same share of its garden grown (I1, with half the plants since 2026-12-29, stays calm longer). No field brightens a plain plant prism: plants
   and set pieces of one colour share the colour set's material, so the brighter look comes from size and form. They do not seed
   children here (`GrowthPerOffspring` 0): a child lands near its parent and is pulled into the species' band, which
   can be the lane. The cell's seeder replants grazed plants at the sites.
-- **Creatures**: today's tadpoles and brittlestars on every rung, unchanged; one shark at I3; two sharks and a piranha
+- **Creatures**: today's tadpoles and brittlestars on every rung (half as many at I1); one shark at I3; two sharks and a piranha
   school at I4 (Thresher Time's donors, live caps 25). At I1 and I2 the creatures keep out of a tube the width of the
   lane round the ribbon (`ICellFaunaCorridorSource`: steering and diet, never a wall). At I3 and I4 they may cross.
 - **The cell's look** (`Docs/CELL_PARTS.md`): kelp membrane, minnow motes in streams, the murk sky. No starfield,
@@ -384,7 +402,7 @@ with "more objects made out of prisms, whether it be fauna, flora or random obje
 track or the objects to skim faster". The tracks, crystal anchors, rings, garden ruins and the cell's life (§5c) are
 kept. What is added is laid mass, by `SpawnableSkimRaceLifeformSites` from `SkimRaceSetPieces` (pure, two files):
 
-- **On the track** (one shape per free stretch between two rings, never the same twice running):
+- **On the track** (at I1 only a few wide arches since 2026-12-29; from I2 one shape per free stretch between two rings, never the same twice running):
   an **arch** (a ring of beams the track runs through, with a crown), a **canopy** (slats a skimmer's reach above one
   face of the ribbon, with eaves and a ridge: skim the track and the roof at once), a **rib tunnel** (a skull ring,
   ribs that narrow along the track, a spine and a tail), **vines** (three strands wound round the ribbon, from I2) and
@@ -392,7 +410,7 @@ kept. What is added is laid mass, by `SpawnableSkimRaceLifeformSites` from `Skim
 - **Beside the track**: **crystal clusters**, **jellyfish** (a bell with tentacles trailing toward the track), **fish
   schools**, **coral fans** and **shells**, standing as near as the rung's lane allows. They are prism sculptures of
   creatures, not creatures: nothing here is alive, hunts or feeds.
-- **Landmarks**: 6 to 10 sculptures a lap at two to three times the size, further out, so the open water is not empty.
+- **Landmarks**: 3 to 10 sculptures a lap at two to three times the size, further out, so the open water is not empty.
 - **Colour**: every piece is Jade, Ruby or Gold with a second as its accent, chosen so the three colours hold the same
   volume (33% each on every shipped track). A hull is not slowed by a plain prism of its own colour, so no team has
   the kinder course. The colours come from the domains' prism materials, not from a new colour.
@@ -400,10 +418,10 @@ kept. What is added is laid mass, by `SpawnableSkimRaceLifeformSites` from `Skim
 
   | | I1 | I2 | I3 | I4 |
   |---|---|---|---|---|
-  | Set piece prisms | 1,706 | 2,447 | 3,408 | 2,916 (plus 516 ruin prisms) |
-  | Sculptures stand off the track by at least | 60 u | 26 u | 16 u | 12 u |
-  | Arch radius | 70 u | 46 u | 34 u | 26 u |
-  | Nearest prism | 14.2 u | 12.2 u | 10.8 u | 9.3 u |
+  | Set piece prisms | 756 | 2,447 | 3,408 | 2,916 (plus 516 ruin prisms) |
+  | Sculptures stand off the track by at least | 110 u | 26 u | 16 u | 12 u |
+  | Arch radius | 90 u | 46 u | 34 u | 26 u |
+  | Nearest prism | 86.7 u | 12.2 u | 10.8 u | 9.3 u |
   | Live (danger) prisms | 0 | 23 | 51 | 52 |
 
   The skimmer reaches 7.5 u and a hull rides about 6 u over the plate, so the roof and the spires are skimmed from the
@@ -411,7 +429,7 @@ kept. What is added is laid mass, by `SpawnableSkimRaceLifeformSites` from `Skim
 - **Rules every prism keeps**: its piece's lane off the whole ribbon (the other pass of a dumbbell or knot too);
   nothing within 42 u of the ribbon for four blocks either side of a crystal marker, so every ring's water is open;
   off the planting sites, the garden ruins and (I4) the nucleus; every size inside the shared prism's 0.5..100 window.
-- **The cell's phases**: the set pieces are 300,000 to 620,000 units of volume, against a Frenzy threshold of 32,000.
+- **The cell's phases**: the set pieces are 290,000 to 530,000 units of volume, against a Frenzy threshold of 32,000.
   The environment tells the cell what it laid (`ICellPhaseBaseline`, as Regatta's course genomes do), so the ladder
   is raised by that much and the cell opens as calm as before. Without it the plants would stop growing at the start.
 - **Tests**: `SkimRaceSetPiecesTests` (the shipped ribbons: budget, lane, ring water, sizes, colour share, the ladder,

@@ -25,8 +25,11 @@ flies in, the way Thresher Time's four cells were made (author_thresher_time_ass
     (SkimRaceLifeformSites), so none roots in the clear lane. They do not seed children of their own here
     (GrowthPerOffspring 0, the seed floor is their only source): a child is planted at a random point near its parent
     and pulled into the species' band, which can be the lane. The cell's seeder replants a grazed plant at a site.
-  * Creatures: today's two grazers stay on every rung, unchanged (they clean the race's trail prisms); I3 adds a shark,
-    I4 two sharks and a piranha school (Thresher Time's donors). Live caps on I4 stay at Thresher Time's 25.
+  * Creatures: today's two grazers stay on every rung (they clean the race's trail prisms), unchanged at I2-I4; I3 adds
+    a shark, I4 two sharks and a piranha school (Thresher Time's donors). Live caps on I4 stay at Thresher Time's 25.
+  * I1 is half as crowded (Bidipta, 2026-12-29: "Intensity 1 in any time game is for introducing the player to the vessel
+    rather than facing chalenges to win"): 5 plants, not 10, and its own copies of the two grazers at half the counts and
+    live caps, all kept 250 u off the track (SkimRaceLifeformSites). Its set pieces are halved in SkimRaceSetPieces.
   * The scene's Cell becomes IntensityWise over the four configs. Nothing else in the scene changes.
 
 The ecology law holds by construction: plants roll Jade, Ruby or Gold, creatures take the cell's controlling domain,
@@ -92,6 +95,8 @@ FLORA_SOURCES = {sp: f"Assets/_SO_Assets/Lifeforms/{sp} Flora Time.asset"
 FAUNA_SOURCES = {
     "Shark": "Assets/_SO_Assets/Cell Configs/Garland Cell/Garland Shark Fauna Config Data.asset",
     "Piranha": "Assets/_SO_Assets/Cell Configs/Scarab Scramble Cell/Scarab Scramble Piranha Fauna Config Data.asset",
+    "Tadpole": f"{SKIM_DIR}/Skim Race Tadpole Fauna Config Data.asset",
+    "Brittlestar": f"{SKIM_DIR}/Skim Race Brittlestar Fauna Config Data.asset",
 }
 
 # Where each species roots (FloraSiteKind): beds, except the glow threads, which hang from the baskets.
@@ -105,13 +110,15 @@ FIRST_BUDGET = {"Tendril": 120, "Anemone": 150, "Radiolarian": 250, "Fiddlehead"
 BUDGET = {"Tendril": 120, "Anemone": 320, "Radiolarian": 400, "Fiddlehead": 300, "Clover": 247, "GlowThreads": 330}
 # FloraVariantTuning.PlantScale by intensity: the whole plant (spacing and prism size), with no more prisms. Setting it
 # at all is also what gives the four phyllotactic species their drawn stems and leaves instead of plain chips. Larger
-# where the plants stand far from the lane (I1 keeps 200 u clear), smaller where they stand 35 u from it (I4).
+# where the plants stand far from the lane (I1 keeps 250 u clear), smaller where they stand 35 u from it (I4).
 PLANT_SCALE = {1: 2.6, 2: 2.2, 3: 2.0, 4: 1.8}
 
 # intensity: (place, plants [(species, count)], creatures [(creature, initial, population, live cap)]).
-# Today's grazers (Skim Race Tadpole, Skim Race Brittlestar) are on every rung as they are; these are the additions.
+# The shared grazers (Skim Race Tadpole 12 to 40, Skim Race Brittlestar 4 to 16) are on every rung as they are, beside
+# these, except on a rung whose own list names them (I1: half as many of each).
 PLACES = {
-    1: ("Calm Water", [("Tendril", 3), ("Anemone", 3), ("Radiolarian", 2), ("Clover", 2)], []),
+    1: ("Calm Water", [("Tendril", 2), ("Anemone", 1), ("Radiolarian", 1), ("Clover", 1)],
+        [("Tadpole", 6, 6, 20), ("Brittlestar", 2, 2, 8)]),
     2: ("First Gardens", [("Tendril", 3), ("Anemone", 4), ("Radiolarian", 2), ("Fiddlehead", 5), ("Clover", 6)], []),
     3: ("Overgrown Lane", [("Tendril", 3), ("Anemone", 4), ("Radiolarian", 2), ("Fiddlehead", 7), ("Clover", 7),
                            ("GlowThreads", 5)],
@@ -122,7 +129,7 @@ PLACES = {
 }
 # The plant counts SkimRaceLifeformSitesTests.Plants holds the sites to.
 PLANTS = {i: sum(c for _, c in p[1]) for i, p in PLACES.items()}
-assert [PLANTS[i] for i in (1, 2, 3, 4)] == [10, 20, 28, 40], PLANTS
+assert [PLANTS[i] for i in (1, 2, 3, 4)] == [5, 20, 28, 40], PLANTS
 
 
 def read(rel):
@@ -252,7 +259,8 @@ for intensity, (place, plants, creatures) in PLACES.items():
         flora_guids.append(guid(f"asset/{name}"))
         emit_asset(f"{LIFE_DIR}/{name}.asset", flora_guids[-1], renamed(text, name))
 
-    fauna_guids = [EXISTING["Tadpole"], EXISTING["Brittlestar"]]
+    own_grazers = {creature for creature, *_ in creatures}
+    fauna_guids = [EXISTING[grazer] for grazer in ("Tadpole", "Brittlestar") if grazer not in own_grazers]
     for creature, initial, population, cap in creatures:
         src = FAUNA_SOURCES[creature]
         text = set_fields(read(src), src, (

@@ -27,6 +27,11 @@ namespace CosmicShore.Tests
         /// <summary>The most prisms a rung may lay: the low-end budget the frame-rate report was measured against.</summary>
         const int MostPrisms = 3800;
 
+        /// <summary>I1 introduces the vessel (Bidipta, 2026-12-29): at most half of the 1,706 prisms it laid until
+        /// then, and none within this distance (u) of the ribbon's centre line.</summary>
+        const int MostPrismsAtOne = 853;
+        const float OpenLaneAtOne = 80f;
+
         GameObject _root;
         SpawnableWaypointTrack _track;
 
@@ -65,8 +70,20 @@ namespace CosmicShore.Tests
             for (int intensity = 1; intensity <= 4; intensity++)
             {
                 var parts = Lay(intensity, out _, out _);
-                Assert.Greater(parts.Count, 800, $"I{intensity}: the course is nearly bare");
+                Assert.Greater(parts.Count, intensity == 1 ? 500 : 800, $"I{intensity}: the course is nearly bare");
                 Assert.LessOrEqual(parts.Count, MostPrisms, $"I{intensity}: more prisms than the low-end budget");
+            }
+        }
+
+        [Test]
+        public void IntensityOne_IsHalfAsCrowded_AndItsTrackIsOpen()
+        {
+            var parts = Lay(1, out var ribbon, out _);
+            Assert.LessOrEqual(parts.Count, MostPrismsAtOne, "I1 is crowded again");
+            foreach (var part in parts)
+            {
+                float clear = SkimRaceSetPieces.Clearance(part, ribbon);
+                Assert.GreaterOrEqual(clear, OpenLaneAtOne, $"I1: a prism of shape {part.Shape} stands {clear:F1} u from the ribbon");
             }
         }
 

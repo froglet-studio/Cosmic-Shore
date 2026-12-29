@@ -43,7 +43,7 @@ namespace CosmicShore.Gameplay
         [SerializeField] bool laySetPieces = true;
 
         /// <summary>Bump when the sowing or set piece math changes, so a cached build is not served.</summary>
-        const int LayoutVersion = 2;
+        const int LayoutVersion = 3;
 
         readonly List<Vector3> _ribbon = new();
         readonly List<Vector3> _normals = new();
