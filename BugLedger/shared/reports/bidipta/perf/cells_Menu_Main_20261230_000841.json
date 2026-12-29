@@ -1,0 +1,189 @@
+{
+    "scene": "Menu_Main",
+    "timestamp": "2026-12-30 00:08:40",
+    "label": "",
+    "secondsSinceSceneLoad": 43.44904708862305,
+    "floraObjectsInScene": 79,
+    "faunaObjectsInScene": 30,
+    "cells": [
+        {
+            "id": 0,
+            "gameObject": "Cell",
+            "config": "Weeping Willows Cell Config",
+            "spawnProfile": "Weeping Willows Cell Spawn Profile",
+            "configChoice": "EnvironmentFree",
+            "isSatellite": false,
+            "satelliteEcologyEnabled": false,
+            "postInitialized": true,
+            "postInitDeferred": false,
+            "activeSpawner": "RandomLifeSpawner",
+            "phase": "Calm",
+            "liveVolume": 9870100.0,
+            "liveEnvironmentVolume": 9869211.0,
+            "livePrismCount": 15251,
+            "floraPlantingEnabled": true,
+            "faunaSpawningEnabled": true,
+            "diagnosticHold": false,
+            "restlessEnterVolume": 9921200.0,
+            "frenzyEnterVolume": 10088600.0,
+            "frenzyExitVolume": 8575310.0,
+            "frenzyEnterCount": 1261075,
+            "frenzyExitCount": 1071913,
+            "membraneRadius": 1200.0,
+            "expectedNucleusRadius": 391.9110107421875,
+            "nucleusIsControlZone": true,
+            "faunaReleaseTier": 2147483647,
+            "controllingDomain": "Gold",
+            "floraPopulationScale": 1.0,
+            "floraPrismScale": 1.0,
+            "faunaPopulationScale": 1.0,
+            "floraLiveTotal": 79,
+            "faunaLiveTotal": 28,
+            "flora": [
+                {
+                    "config": "Weeping Willows Lotus Time Flora Config Data",
+                    "prefab": "LotusFlora",
+                    "live": 10,
+                    "initialBatch": 10,
+                    "seedFloor": 5,
+                    "cap": 14,
+                    "atCap": false,
+                    "spawnProbability": 1.0
+                },
+                {
+                    "config": "Weeping Willows Cattail Time Flora Config Data",
+                    "prefab": "CattailFlora",
+                    "live": 18,
+                    "initialBatch": 18,
+                    "seedFloor": 9,
+                    "cap": 26,
+                    "atCap": false,
+                    "spawnProbability": 1.0
+                },
+                {
+                    "config": "Weeping Willows Clover Mass Flora Config Data",
+                    "prefab": "CloverFlora",
+                    "live": 16,
+                    "initialBatch": 16,
+                    "seedFloor": 8,
+                    "cap": 24,
+                    "atCap": false,
+                    "spawnProbability": 1.0
+                },
+                {
+                    "config": "Weeping Willows GhostBells Time Flora Config Data",
+                    "prefab": "GhostBellsFlora",
+                    "live": 10,
+                    "initialBatch": 10,
+                    "seedFloor": 5,
+                    "cap": 14,
+                    "atCap": false,
+                    "spawnProbability": 1.0
+                },
+                {
+                    "config": "Weeping Willows Ivy Time Flora Config Data",
+                    "prefab": "IvyFlora",
+                    "live": 10,
+                    "initialBatch": 10,
+                    "seedFloor": 5,
+                    "cap": 14,
+                    "atCap": false,
+                    "spawnProbability": 1.0
+                },
+                {
+                    "config": "Weeping Willows GlowThreads Space Flora Config Data",
+                    "prefab": "GlowThreadsFlora",
+                    "live": 14,
+                    "initialBatch": 14,
+                    "seedFloor": 7,
+                    "cap": 20,
+                    "atCap": false,
+                    "spawnProbability": 1.0
+                },
+                {
+                    "config": "Bee Hive Flora Time",
+                    "prefab": "BeeHive",
+                    "live": 1,
+                    "initialBatch": 1,
+                    "seedFloor": 1,
+                    "cap": 3,
+                    "atCap": false,
+                    "spawnProbability": 1.0
+                }
+            ],
+            "fauna": [
+                {
+                    "config": "Heron Fauna Time",
+                    "prefab": "Heron",
+                    "live": 4,
+                    "initialBatch": 4,
+                    "cap": 8,
+                    "atCap": false,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                },
+                {
+                    "config": "Heron Fauna Mass",
+                    "prefab": "HeronMass",
+                    "live": 4,
+                    "initialBatch": 4,
+                    "cap": 8,
+                    "atCap": false,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                },
+                {
+                    "config": "Dragonfly Fauna Time",
+                    "prefab": "Dragonfly",
+                    "live": 4,
+                    "initialBatch": 4,
+                    "cap": 8,
+                    "atCap": false,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                },
+                {
+                    "config": "Dragonfly Fauna Space",
+                    "prefab": "DragonflySpace",
+                    "live": 4,
+                    "initialBatch": 4,
+                    "cap": 8,
+                    "atCap": false,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                },
+                {
+                    "config": "TreeFrog Fauna Charge",
+                    "prefab": "TreeFrogCharge",
+                    "live": 4,
+                    "initialBatch": 4,
+                    "cap": 8,
+                    "atCap": false,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                },
+                {
+                    "config": "Tadpole Fauna Time",
+                    "prefab": "TadPoleFauna",
+                    "live": 4,
+                    "initialBatch": 4,
+                    "cap": 6,
+                    "atCap": false,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                },
+                {
+                    "config": "Firefly Fauna Time",
+                    "prefab": "Firefly",
+                    "live": 4,
+                    "initialBatch": 4,
+                    "cap": 8,
+                    "atCap": false,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                }
+            ]
+        }
+    ],
+    "notes": []
+}
