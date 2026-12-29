@@ -66,6 +66,10 @@ STATIC = [
     # (exit 0, and says so) on a machine with no dotnet SDK or no bash.
     ('ecology_sync_harness', 'Tools/Build/check_ecology_sync.py', []),
     ('ecology_sync_harness_self_test', 'Tools/Build/check_ecology_sync.py', ['--self-test']),
+    # Every baked arena layout matches its generator (Docs/ECOSYSTEM.md 62.2b). Its harness had stopped compiling unseen,
+    # which hid 15 stale or missing bakes until 2026-12-29. ~15 s each; skips (exit 0, and says so) with no dotnet SDK or bash.
+    ('prism_layout_bakes', 'Tools/Build/bake_prism_layouts.py', ['--check']),
+    ('prism_layout_bakes_self_test', 'Tools/Build/bake_prism_layouts.py', ['--self-test']),
     ('colour_set_catalog_self_test', 'Tools/Build/author_colour_set_catalog.py', ['--self-test']),
     ('gamelist_scenes', 'Tools/Build/check_gamelist_scenes.py', []),
     # Every card on the Arcade and Arena rosters has the standard arcade architecture (controller, spawner, shared

@@ -566,7 +566,7 @@ python3 Tools/Build/bake_prism_layouts.py           # re-bake (writes the .bytes
 python3 Tools/Build/bake_prism_layouts.py --check   # fails on a drifted, missing or orphan bake
 ```
 
-Skipping it fails `--check`. In Unity, the world is generated live with a `[PrismLayoutBake]`
+Skipping it fails `--check`, which is a ship gate; a comment edit to the generator needs a re-bake too. In Unity, the world is generated live with a `[PrismLayoutBake]`
 warning, which is correct but slow. A generator whose layout reads its intensity, or whose
 `SpawnLeafObjects` needs build state beyond the lays and planting sites, overrides
 `BakesLayout => false`.
