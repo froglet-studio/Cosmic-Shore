@@ -50270,3 +50270,13 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **There Were Two Thousand and He Knew Who Had Had Each**: do the drawers read?
 31. **He Had a Gold Collar and It Said His Name**: does the goose read?
 32. **You Are Allowed Wax but You Must Not Use a Hairpin**: does the moustache read?
+
+## 🔴 Lava lamp: biggest shielded prisms at half size (2026-12-29, `claude/relaxed-shannon-580yl3`, NOT RUN IN EDITOR)
+
+Measured offline, not seen in the game. `Menu_Main`, default cell (Garland), fly the Squirrel. Mass creatures are the shielded ones.
+
+1. Mass shark and Mass QuadFish: are their shields about half as long as before, still sitting on the body, with no odd gaps?
+2. Shark teeth, and the Time, Space and Charge forms: unchanged?
+3. Garland's gold super-shielded cubes (blossom centres, one over each terrace): a sensible size?
+4. Wander belt: do its shielded prisms still read as armour, the longest shell about 33 units?
+5. Is any other shield in the default cell still too big? Say which.

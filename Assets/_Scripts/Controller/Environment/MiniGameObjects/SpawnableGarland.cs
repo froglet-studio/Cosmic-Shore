@@ -143,7 +143,7 @@ namespace CosmicShore.Gameplay
         static readonly float[] BlossomRingRadii = { 30f, 47f, 64f, 81f, 98f };
         static readonly Vector3 BlossomPetal = new(8f, 2.6f, 13f);
         const int BlossomBosses = 9;
-        const float BlossomBossRadius = 16f, BlossomBossSize = 6f;
+        const float BlossomBossRadius = 16f, BlossomBossSize = 5.5f;
         static readonly int[] VineBlossomRings = { 11, 17, 23, 27 };
         static readonly float[] VineBlossomRingRadii = { 18f, 30f, 42f, 54f };
         static readonly Vector3 VinePetal = new(6f, 2.2f, 9f);
@@ -184,7 +184,7 @@ namespace CosmicShore.Gameplay
         static readonly int[] TerraceRings = { 10, 20, 30, 40 };
         static readonly float[] TerraceRingRadii = { 22f, 39f, 56f, 73f };
         static readonly Vector3 TerracePlate = new(9f, 3f, 9f);
-        const float TerraceLift = 20f, TerraceKeyLift = 8f, TerraceKey = 11f;
+        const float TerraceLift = 20f, TerraceKeyLift = 8f, TerraceKey = 5.5f;
         const int TerraceMasts = 3, TerraceMastSegments = 15;
         static readonly Vector2 TerraceMast = new(5.5f, 5.5f);
         const float TerraceMastRadius = 88f, TerraceMastPitch = 8f;
