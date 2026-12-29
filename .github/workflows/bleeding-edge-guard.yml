@@ -101,14 +101,16 @@ jobs:
   validate:
     name: Static validation
     runs-on: ubuntu-latest
-    # 20, not 10 (2026-12-29). The job outgrew 10: of its last 40 runs, 22 were cut off at the
+    # 30, not 10 (2026-12-29). The job outgrew 10: of its last 40 runs, 22 were cut off at the
     # limit with no check red, 12 passed in 8.9 to 10.0 minutes, and 6 were superseded or red. A
     # run cut off this way shows as "cancelled", which blocks a pull request exactly as a red check
     # does and cancels the report, so nobody is told. Where the time goes in a passing run: the
-    # checkout 2.4 to 3.5 minutes (it has taken 8.6), the generator check 5.0 to 6.0, everything
-    # else about one. 20 is twice a passing run. When this job nears 20, make the checkout or the
-    # generator check faster; do not raise this again without measuring.
-    timeout-minutes: 20
+    # checkout 2.4 to 3.5 minutes, the generator check 5.0 to 6.0, everything else about one. A
+    # slow runner stretches all of it: the first run under a longer limit took 14.9 minutes
+    # (checkout 5.7, generators 7.6), and a checkout alone has taken 8.6. 30 is twice that slow
+    # run. When this job nears 30, make the checkout or the generator check faster; do not raise
+    # this again without measuring.
+    timeout-minutes: 30
     outputs:
       # Whether this push touched anything a Unity compile could possibly care
       # about. Read by the unity job to skip the expensive stage on pushes that
