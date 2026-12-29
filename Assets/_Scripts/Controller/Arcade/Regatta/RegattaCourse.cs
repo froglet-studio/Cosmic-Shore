@@ -66,7 +66,7 @@ namespace CosmicShore.Gameplay
     /// every playable hull, from a 35 u/s Sparrow to a 1200 u/s Rhino, so its ladder is stated
     /// against the FLEET: the corner profiles are Redline's (the shared solver's proven reach at
     /// each rung), the safety floors are set where the fastest hull that cannot slow instantly -
-    /// the Scarab at 216 u/s held ~102 u when they were set, ~87 u now - can still make the corner, and the mouths are a step
+    /// the Scarab at 216 u/s holds ~102 u - can still make the corner, and the mouths are a step
     /// wider than Headlong's because a Rhino crosses one at 1200 u/s. What a corner COSTS is then
     /// a property of the hull that arrives at it: a Rhino lifts and pays five seconds of ramp, a
     /// Manta eases a trigger, an Urchin on its rail pays nothing at all. That difference is the
