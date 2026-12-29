@@ -44463,3 +44463,31 @@ compile, no EditMode test and no flight in Unity was run; `unity_refcompile` was
 3. How long does a match last against the AI at each intensity, and is it still fair to a person? AI against AI
    reached 12 points in about 20 s headless (was about 52 s).
 4. Does the AI still take wildlife when no rival is within 120 u?
+
+## 🔴 Corona: the AI stingers have never been armed; a fix exists and is held back (2026-12-28, `claude/ai-train-corona-1228`, NOT RUN IN EDITOR)
+
+**What was found.** `CoronaController.OnCountdownTimerEnded` looks for a `SpawnableCorona` in the scene. The cell lays
+the shells by calling `Spawn` on its config's environment prefab, so there is none: the controller logs
+`no SpawnableCorona in the scene; the AI stingers are not armed` and every AI Manta flies the platform's own
+steering. No `ai*` number of `CoronaSettings.asset` has ever been read.
+
+**What changed.** Nothing in the game at this branch's tip. Commit `cf0fca6901f` arms the stingers (the controller
+takes the cell config's `EnvironmentPrefab` as the geometry and the cell's transform as the frame); the commit after
+the search reverts it, because armed stingers made about 80 times less combat than the platform steering they
+replace. No settings value changed; no vessel file changed.
+
+**What ran outside Unity.** 75 headless matches in Amoebius (2v2 Mantas, every seat an AI, Legendary, I1-I4):
+`CORONA.md`, "AI (step 3), 2026-12-28". `unity_refcompile` passes on both commits; `author_corona_assets.py --check`
+passes. No Unity compile, no EditMode test and no flight in Unity was run.
+
+**In the editor.**
+1. On bleeding-edge: Arcade > Corona with AI seats. Does the Console show
+   `[CoronaController] no SpawnableCorona in the scene; the AI stingers are not armed` as the countdown ends? (Headless
+   it does. If Unity does not show it, the bug is Amoebius-only and the finding needs another look.)
+2. Same match: do the AI Mantas fly at the omni crystals in the heart and bloom each other there? Headless, AI against
+   AI won on the 15-bloom target in about 100 s on every intensity.
+3. With commit `cf0fca6901f` applied: the warning is gone. Do the AI Mantas stay round the shells, or fly out of the
+   cell in pairs? Headless they spent about 80% of a match beyond 600 u from the heart and reached 5,000 u (the cell
+   is 1,200 u), and made about 1 bloom in five minutes.
+4. `StandoffController` finds its arena the same way (`no SpawnableStandoff in the scene; the AI gunners are not
+   armed`): does the Console show that warning in Standoff?

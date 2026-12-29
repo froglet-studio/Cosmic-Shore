@@ -135,8 +135,9 @@ scene; the AI stingers are not armed`. The cell lays the shells by calling `Spaw
 PREFAB (`Cell.SpawnEnvironment`), so no `SpawnableCorona` is ever instantiated and the controller's two scene lookups
 find nothing. This is the game's own code path, not the judge's, so it very likely holds in Unity too (not checked
 there): every AI Manta in Corona has been flying the platform's own steering, and no `ai*` number has ever been read.
-Fixed on this branch: `CoronaController` takes the cell config's `EnvironmentPrefab` as the geometry and the cell's
-transform as the frame (`CoronaStinger.Arm` takes the frame). `StandoffController` looks its arena up the same way
+A fix was written for the search (commit `cf0fca6901f`: `CoronaController` takes the cell config's
+`EnvironmentPrefab` as the geometry and the cell's transform as the frame, `CoronaStinger.Arm` takes the frame) and
+is REVERTED at this branch's tip, for the reason the result below gives. `StandoffController` looks its arena up the same way
 and was not touched.
 
 - **The match:** four Mantas, 2v2 (Jade against Ruby), every seat the mode's own AI at Legendary, 300 s or the game's
@@ -146,21 +147,21 @@ and was not touched.
 - **What it measures:** both teams fly the same numbers, so the score is how much combat the AI produces, not who
   wins and not whether it is a better opponent for a person.
 - **`shipped` below is the shipped numbers WITH the stingers armed** (the fix above). The game as it ships today flies
-  them unarmed.
+  them unarmed: that is the `platform-steering` row, flown from the base commit on the same seeds.
 
 <!-- ai-step3-table:start -->
-Search seeds 1, 2, 3; 69 matches flown so far. I1-I4 are points a seat a minute; petals are taken a seat a minute.
+Search seeds 1, 2, 3; 69 matches flown (12 of them `platform-steering`). I1-I4 are points a seat a minute; petals are taken a seat a minute.
 
 | Candidate | Seeds | Composite | Shipped, same seeds | I1 | I2 | I3 | I4 | Petals I1-I4 | Mean match s | Ended on target | Result |
 |---|---|---:|---:|---:|---:|---:|---:|---|---:|---:|---|
 | `shipped` | 1,2,3 | 0.06 | 0.06 | 0.05 | 0.02 | 0.12 | 0.02 | 0.00 / 0.00 / 0.00 / 0.00 | 300 | 0 of 12 | the bar: single seeds 0.06, 0.04, 0.05, swing 0.02 |
 | `aiHuntRange=425` | 1 | 0.14 | 0.06 | 0.25 | 0.05 | 0.05 | 0.10 | 0.00 / 0.00 / 0.00 / 0.00 | 300 | 0 of 4 | every rung inside shipped's single-match range (0 to 0.25); flown no further |
-| `platform-steering` | 1,2,3 | 5.04 | 0.06 | 3.02 | 3.37 | 3.53 | 4.20 | 0.69 / 0.65 / 0.53 / 0.00 | 99 | 12 of 12 | beats shipped by more than the swing |
-| `aiCashAtBombs=1` | 1 | 0.04 | 0.06 | 0.00 | 0.05 | 0.10 | 0.00 | 0.00 / 0.00 / 0.00 / 0.00 | 300 | 0 of 4 | dropped after its first seed |
-| `aiGateApproach=90` | 1 | 0.15 | 0.06 | 0.15 | 0.30 | 0.15 | 0.00 | 0.00 / 0.00 / 0.00 / 0.00 | 300 | 0 of 4 | in flight |
-| `aiSkimStandoff=3.5` | 1,2,3 | 0.12 | 0.06 | 0.03 | 0.20 | 0.05 | 0.13 | 0.00 / 0.00 / 0.00 / 0.00 | 300 | 0 of 12 | beats shipped by more than the swing; loses I1, I3 |
+| `platform-steering` | 1,2,3 | 5.04 | 0.06 | 3.02 | 3.37 | 3.53 | 4.20 | 0.69 / 0.65 / 0.53 / 0.00 | 99 | 12 of 12 | NOT a candidate: the game as it ships (the stingers unarmed), for scale |
+| `aiCashAtBombs=1` | 1 | 0.04 | 0.06 | 0.00 | 0.05 | 0.10 | 0.00 | 0.00 / 0.00 / 0.00 / 0.00 | 300 | 0 of 4 | below shipped on its first seed; flown no further |
+| `aiGateApproach=90` | 1 | 0.15 | 0.06 | 0.15 | 0.30 | 0.15 | 0.00 | 0.00 / 0.00 / 0.00 / 0.00 | 300 | 0 of 4 | one rung (I2) above shipped's single-match range, I4 at 0; flown no further |
+| `aiSkimStandoff=3.5` | 1,2,3 | 0.12 | 0.06 | 0.03 | 0.20 | 0.05 | 0.13 | 0.00 / 0.00 / 0.00 / 0.00 | 300 | 0 of 12 | above shipped by more than the 0.02 swing, but loses I1 and I3: not a winner |
 
-The one-rung screen (I2, seed 1, 300 s). Shipped's own three I2 matches scored 0.00, 0.00, 0.05; its single matches on any rung, 0 to 0.25:
+The one-rung screen (I2, seed 1, 300 s) of the other 21 candidates. Shipped's own three I2 matches scored 0.00, 0.00, 0.05; its single matches on any rung, 0 to 0.25:
 
 | Candidate | I2 points a seat a minute | Points (four seats) | Petals a seat a minute | Match s | Result |
 |---|---:|---:|---:|---:|---|
@@ -186,6 +187,69 @@ The one-rung screen (I2, seed 1, 300 s). Shipped's own three I2 matches scored 0
 | `aiSilencedPreyFocus=4` | 0.05 | 1 | 0.00 | 300 | inside shipped's single-match range |
 | `aiBreakOffWhenSilencedChance=0.5` | 0.00 | 0 | 0.00 | 300 | inside shipped's single-match range |
 <!-- ai-step3-table:end -->
+
+**Result: no winner, and the settings are not the lever.** Nothing was written to `CoronaSettings.asset`. No
+candidate was flown on fresh seeds, because none came near what the game does today without the stingers.
+
+How to read the tables:
+
+- **`platform-steering` is the game as it ships** (the base commit, where the stingers never arm): composite 5.04,
+  3.0 to 4.2 points a seat a minute on every rung, all 12 matches won on the 15-point target in about 100 s.
+- **`shipped` is the shipped numbers with the stingers armed**: composite 0.06. Twelve points in twelve full 300 s
+  matches, no petals, no match near the target. Arming the stingers cuts the combat the AI makes by about 80 times.
+- **When the points land (armed):** scattered. No point before 35 s in any match, then one at a time up to 275 s.
+  This is not Bullrush's opening-run pattern; the armed AI almost never completes arm, plant, cash.
+- **The bar.** The tool's bar (the composite's seed-to-seed swing, 0.02) is two extra points in 80 seat-minutes, so it
+  cannot rank anything here. This search used the range of shipped's own single matches instead: 0 to 0.25 points a
+  seat a minute. Every match ran the full clock (about 7 minutes of machine time each), so after two candidates on
+  all four rungs the other 23 were screened on I2 and seed 1 only, and one that left that range was flown further.
+  The tables hold 69 matches; six more were started outside them (the first unarmed match, two armed checks, one of
+  which ran out of memory, and three traces).
+- **The sweeps:** each of the 13 numbers at half and double (`aiBreakOffWhenSilencedChance`, already 1, at 0.5 only; `aiCashAtBombs` at 1
+  and 2, since 3 cannot be reached with two rivals). 23 of 25 candidates stayed inside shipped's range. Two left it on
+  I2: `aiGateApproach=90` (0.30) and `aiSkimStandoff=3.5` (0.40). On all four rungs `aiGateApproach=90` scored
+  0.15, 0.30, 0.15, 0.00 on seed 1; `aiSkimStandoff=3.5` over three seeds scored 0.12 against shipped's 0.06, with
+  I1 and I3 below shipped and its I2 at 0.40, 0.15, 0.05 on the three seeds.
+  Neither is within a factor of ten of `platform-steering`.
+- **It is a mirror.** Both teams fly the same numbers, so the score is how much combat the AI makes, not whether it
+  is a better opponent for a person. Nothing is near a ceiling on the armed side; the unarmed matches end on the
+  target in 59 to 145 s, their first point by 15 s and 10 to 65% of their points inside the first 30 s.
+- **Petals** are 0 for every armed candidate (too few blooms to take a whole petal); unarmed takes 0.5 to 0.7 a seat a
+  minute on I1 to I3 and 0 on I4.
+
+**What the lever is, from reading `CoronaStinger` and two traced I2 matches** (150 s each, bomb bay sampled every
+0.25 s; the trace code was a scratch patch to the judge, not committed):
+
+1. **The hunt has no leash and cannot close.** An AI Manta held a bomb of energy 89 to 99% of the time, so energy is
+   not what is missing. With a bomb, `Goal` aims at the chosen rival's led position, wherever that is. Every AI Manta
+   Soars at the same speed (the trace shows identical speeds, 163 to 174 u/s), so a rival flying away is never
+   caught, and the rival is chasing someone too. The seats spent about 80% of the match more than 600 u from the
+   heart (the outer shell is at 310 u at I2, the cell's membrane at 1,200 u) and reached 5,000 u. Plants were rare
+   (11 over four seats in 150 s, 8 of them by one seat) and happened far from any omni crystal.
+2. **A plant made out there cannot be cashed.** The fuse is 20 s; the heart is 12 to 30 s of flight away, through
+   the gates. Sending the AI to cash at once (`aiCashAtBombs=1`, `aiCashAtFuseSeconds=12`) changed nothing. A fuse
+   that runs out blooms small on a rival moving at 170 u/s and catches nobody.
+3. **The skim line cannot be flown from outside a shell.** `SkimPoint` asks for shell radius + standoff + 1.5 u
+   (318.5 u at I2, Legendary). `InBand` then treats any target nearer the inner shell than `aiBandClearance` (25 u)
+   as cutting the shell and bends it to mid-band (367 u, 57 u off the shell; the skimmer reaches 10 u). So an AI
+   with no energy orbits out of reach until a rival's hull pays it. `aiBandClearance` would have to drop below the
+   standoff (8.5 u), and the sweep's half value was 12.5; one traced 150 s match at 8 scored 2 points.
+4. **`aiCashAtBombs` 3 (Hard, Legendary) is never met in a 2v2**: two rivals, one bomb a target. Cashing there is
+   by the fuse number only.
+5. **Close goals against a wide turn.** The skim point is 60 u ahead and a gate is lined up from 45 u; the autopilot
+   spent 15 to 50% of the match in its orbit break-off (flying away from a goal inside its own turning circle).
+
+Why the platform's steering does well: it flies at the omni crystals in the heart, over and over, so all four
+Mantas keep meeting where the cash-out is. The fixes that follow from this are in the stinger's code, not in its
+numbers: keep the hunt inside the arena and wait for rivals at the gates and the heart (the design's own "plant at
+the gates"), go for the crystal the moment a bomb is planted, and let the skim line pass the band test.
+
+**Where the branch stands.** The arming fix is commit `cf0fca6901f`. The commit after the search REVERTS it, so
+this branch's tip flies Corona exactly as bleeding-edge does (platform steering): merging the fix alone would trade
+5.04 for 0.06. Re-apply it (revert the revert) together with a stinger that works. Whether to arm, and who reworks
+the stinger, is Yash's and Shombith's call. Not checked: anything in Unity or against a person
+(`Docs/UNITY_VERIFICATION_CHECKLIST.md` has the editor checks); `StandoffController` finds its arena the same way and
+very likely has the same unarmed AI. No `loop.json` change was made.
 
 ## Known limits, to confirm in the editor
 
