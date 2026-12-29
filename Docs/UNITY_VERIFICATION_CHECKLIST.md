@@ -41988,7 +41988,7 @@ Not run in the Unity editor. Each card's Time kept its speed and gained a tempo 
 Unity reference compile: 0 errors in changed files.
 
 - [ ] Sparrow at Time 0 and 10: the strafing roll is visibly quicker at Time 10 and lands about as far to the side.
-- [ ] Scarab at Time 0 and 10: full throttle from a stop reaches top speed in about 2.4 s at Time 0, about half at Time 10.
+- [ ] Scarab at Time 0 and 10: full throttle from a stop reaches top speed in about 1.8 s at Time 0 (2.4 s before 2026-12-29), about half at Time 10.
 - [ ] Manta at Time 0 and 10: a held Yawstery turns about 1.5x as fast at Time 10; check the Redline and Regatta AI still hold their lines.
 
 ## Dolphin and Squirrel Mass back on the cooldown (2026-11-18, revert of #2227)
@@ -50239,3 +50239,21 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **There Were Two Thousand and He Knew Who Had Had Each**: do the drawers read?
 31. **He Had a Gold Collar and It Said His Name**: does the goose read?
 32. **You Are Allowed Wax but You Must Not Use a Hairpin**: does the moustache read?
+
+## 🔴 Scarab Rally obstacles and a quicker Scarab (2026-12-29, `claude/upbeat-knuth-wyea8b`, NOT RUN IN EDITOR)
+
+beautifulb628 asked for more objects in Scarab Rally, and for the Scarab to respond more like the Squirrel. I1-I3 now carry
+obstacles beside the open line (`ScarabRallyObstacles`, SCARABRALLY.md "The obstacles"). The Scarab turns at 120 deg/s
+(was 100) and accelerates at 120 u/s² (was 90) **in every mode** (SCARAB.md §3.5). The course, obstacle and ruins tests
+pass headless; the Unity compile and the look, feel and frame rate were not checked.
+
+- [ ] Scarab Rally at I1, I2 and I3: obstacles stand beside the way to the next ring, more of them each step up, in green, red and gold.
+- [ ] From every ring you can see the next one; no obstacle stands in the mouth or on the start line.
+- [ ] I2 and I3: a wide corner clips an obstacle, a tight or drifted one passes clean. Is it harder in a good way?
+- [ ] I3: the danger prisms are recognisable before you reach them.
+- [ ] The race does not start in Frenzy at I2 or I3, and the frame rate holds with about 520 extra prisms.
+- [ ] The AI finishes at every rung on I1-I3. Is it slower than in SCARABRALLY.md's table?
+- [ ] I4 is unchanged: the block field and the ruins, no obstacles.
+- [ ] Fly the Scarab, then the Squirrel, in the same mode: does the Scarab still feel slow to turn? Full speed from a stop takes about 1.8 s.
+- [ ] Scarab in Scarab Scramble, Tollway and Regatta: the quicker nose does not make it twitchy or change who wins.
+- [ ] Test Runner, EditMode: `ScarabRallyObstaclesTests`, `ScarabRallyCourseTests`, `ScarabRallyRuinsTests`.
