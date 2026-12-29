@@ -1,0 +1,26 @@
+{
+  "id": "2026-12-29-found-not-changed-corona-s-ai-stingers-h-e08921",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-29T02:12:47+00:00",
+  "area": "Corona, the Manta's Charge game",
+  "summary": "Found, not changed: Corona's AI stingers have never been armed. The controller looks for a SpawnableCorona in the scene, but the cell lays the shells from its config's prefab asset and nothing is instantiated, so every AI Manta flies the platform's own steering. A fix exists (commit cf0fca6901f on claude/ai-train-corona-1228) and is reverted at the branch tip.",
+  "why": "Armed, the stingers made about 80 times less combat than the platform steering (0.06 against 5.04 points a seat a minute over 12 headless matches each) and no ai* setting changes that; CORONA.md, AI (step 3), 2026-12-28 says what in CoronaStinger needs reworking first. StandoffController finds its arena the same way.",
+  "branch": "claude/ai-train-corona-1228",
+  "lane": "corona",
+  "commit": "a7a9929fe",
+  "paths": [
+    "Assets/_Scripts/Controller/Arcade/CORONA.md",
+    "Assets/_Scripts/Controller/Arcade/Corona/CoronaController.cs",
+    "Assets/_Scripts/Controller/Arcade/Corona/CoronaStinger.cs"
+  ],
+  "loop": {
+    "vessels": [
+      "Manta"
+    ],
+    "elements": [
+      "Charge"
+    ],
+    "step": "3"
+  }
+}
