@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Nothing of its own: the Credential Manager libraries bring the entries they need (Tools/UGS/README.md lists
+         them). A "remove" written here does not reach the built app: only the app's own manifest can remove. -->
+</manifest>

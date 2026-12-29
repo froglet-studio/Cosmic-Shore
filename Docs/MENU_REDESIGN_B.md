@@ -2732,8 +2732,14 @@ real sign-in (`GoogleBrowserSignIn`), LINK on the Account row links, and the lin
 signs the device in as the Google account's pilot and closes the game. The conflict cards show names only (this pilot's
 name and `GoogleSignInConfig.otherPilotName`): a pilot the game is not signed in as cannot be read, so
 `PilotSummary.NameOnly` shows no counts. The button stays locked until `Assets/Resources/GoogleSignInConfig.asset` is
-switched on (`Tools/UGS/README.md`, "Switching on Sign in with Google"), and on phones and the browser Toybox, which
+switched on (`Tools/UGS/README.md`, "Switching on Sign in with Google"), and on iOS and the browser Toybox, which
 need Google's own SDK. Steam and Apple are unchanged.
+
+**Android (2026-12-29, never built by Unity or run on a phone; ships OFF behind its own switch, `androidSignIn`).** The
+Google button asks Google's own account sheet (`GoogleAndroidSignIn`, Credential Manager) for a token for the same
+client as the browser, so a pilot is one pilot on a phone and a computer. The window shows the spinner face, not
+"Finish in your browser" (`UsesBrowser` is false there). A phone cannot close the game, so it has no sign-out and no
+conflict window: linking a Google account that already has a pilot shows the row's "link did not work" line.
 
 **Marks are stand-ins.** `chrome_provider_steam / google / apple` (and `chrome_person`) are first-party angular glyphs.
 Google's and Apple's brand rules require their own marks on sign-in buttons: the login branch drops the official

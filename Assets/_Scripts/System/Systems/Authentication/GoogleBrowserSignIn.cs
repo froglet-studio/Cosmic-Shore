@@ -26,17 +26,8 @@ namespace CosmicShore.Core
         }
 
         public bool Succeeded => Status == SignInStatus.Succeeded;
-    }
 
-    /// <summary>
-    /// Gets a Google ID token through the player's own browser (Docs/MENU_REDESIGN_B.md §54, "Finish in your
-    /// browser"): opens Google's page, waits on 127.0.0.1 for the answer (<see cref="GoogleLoopbackListener"/>) and
-    /// checks it is the answer to THIS request. Desktop players and the editor only: a phone and a browser build have
-    /// no port to be handed back to, and Google does not allow this way for phone apps.
-    /// </summary>
-    public static class GoogleBrowserSignIn
-    {
-        /// <summary>The claims read from the token. Google's field names.</summary>
+        /// <summary>The claims read from a token. Google's field names.</summary>
         [Serializable]
         sealed class Claims
         {
@@ -44,6 +35,34 @@ namespace CosmicShore.Core
             public string name;
         }
 
+        /// <summary>
+        /// The result for a token Google handed back: succeeded only when the token carries this request's
+        /// <paramref name="nonce"/>, so a token made for another request (or another app) is never passed on. UGS
+        /// checks the token's signature and who it was made for.
+        /// </summary>
+        public static GoogleTokenResult Checked(string idToken, string nonce)
+        {
+            Claims claims = null;
+            if (GoogleIdToken.TryReadPayloadJson(idToken, out string json))
+            {
+                try { claims = JsonUtility.FromJson<Claims>(json); }
+                catch (ArgumentException) { claims = null; }
+            }
+            if (claims == null || !GoogleIdToken.SameSecret(nonce, claims.nonce))
+                return new GoogleTokenResult(SignInStatus.Failed, null, null, "the token is not the answer to this sign-in");
+            return new GoogleTokenResult(SignInStatus.Succeeded, idToken, claims.name, null);
+        }
+    }
+
+    /// <summary>
+    /// Gets a Google ID token through the player's own browser (Docs/MENU_REDESIGN_B.md §54, "Finish in your
+    /// browser"): opens Google's page, waits on 127.0.0.1 for the answer (<see cref="GoogleLoopbackListener"/>) and
+    /// checks it is the answer to THIS request. Desktop players and the editor only: a phone and a browser build have
+    /// no port to be handed back to, and Google does not allow this way for phone apps (Android has its own:
+    /// <see cref="GoogleAndroidSignIn"/>).
+    /// </summary>
+    public static class GoogleBrowserSignIn
+    {
         public static bool IsSupported =>
             Application.isEditor ||
             Application.platform == RuntimePlatform.WindowsPlayer ||
@@ -92,18 +111,7 @@ namespace CosmicShore.Core
                                              $"Google answered '{callback.Error}'");
             }
 
-            var claims = ReadClaims(callback.IdToken);
-            if (claims == null || !GoogleIdToken.SameSecret(nonce, claims.nonce))
-                return new GoogleTokenResult(SignInStatus.Failed, null, null, "the token is not the answer to this sign-in");
-
-            return new GoogleTokenResult(SignInStatus.Succeeded, callback.IdToken, claims.name, null);
-        }
-
-        static Claims ReadClaims(string idToken)
-        {
-            if (!GoogleIdToken.TryReadPayloadJson(idToken, out string json)) return null;
-            try { return JsonUtility.FromJson<Claims>(json); }
-            catch (ArgumentException) { return null; }
+            return GoogleTokenResult.Checked(callback.IdToken, nonce);
         }
     }
 }

@@ -27,6 +27,7 @@ namespace CosmicShore.Tests
             var config = Resources.Load<GoogleSignInConfigSO>(GoogleSignInConfigSO.ResourcePath);
             Assert.IsNotNull(config, "Resources/GoogleSignInConfig.asset is missing");
             Assert.IsFalse(config.Enabled);
+            Assert.IsFalse(config.OnAndroid, "Android needs its own client at Google first (Tools/UGS/README.md)");
             Assert.Greater(config.LoopbackPorts.Count, 0);
             Assert.AreEqual("openid", config.Scope, "anything more is personal data the privacy policy must name first");
         }
@@ -189,6 +190,44 @@ namespace CosmicShore.Tests
             {
                 taken.Stop();
             }
+        }
+
+        [Test]
+        public void Android_IsNotThisBuild_SoItAnswersUnavailable()
+        {
+            Assert.IsFalse(GoogleAndroidSignIn.IsSupported, "the editor asks through the browser");
+            var result = GoogleAndroidSignIn.RequestIdTokenAsync(ScriptableObject.CreateInstance<GoogleSignInConfigSO>(),
+                                                                CancellationToken.None).GetAwaiter().GetResult();
+            Assert.AreEqual(SignInStatus.Unavailable, result.Status);
+        }
+
+        [Test]
+        public void Android_Answer_PassesOnOnlyThisSignInsToken()
+        {
+            string token = Token("{\"nonce\":\"n1\",\"name\":\"Zoë\"}");
+
+            var ok = GoogleAndroidSignIn.Read(token, "", "n1");
+            Assert.IsTrue(ok.Succeeded);
+            Assert.AreEqual(token, ok.IdToken);
+            Assert.AreEqual("Zoë", ok.AccountName);
+
+            var otherRequest = GoogleAndroidSignIn.Read(token, "", "n2");
+            Assert.AreEqual(SignInStatus.Failed, otherRequest.Status, "a token made for another request is refused");
+            Assert.IsNull(otherRequest.IdToken);
+
+            Assert.AreEqual(SignInStatus.Failed, GoogleAndroidSignIn.Read("not-a-token", "", "n1").Status);
+            Assert.AreEqual(SignInStatus.Failed, GoogleAndroidSignIn.Read("", "", "n1").Status);
+        }
+
+        [Test]
+        public void Android_Answer_ClosingTheSheetIsCancelled_AnythingElseFailed()
+        {
+            Assert.AreEqual(SignInStatus.Cancelled, GoogleAndroidSignIn.Read("", GoogleAndroidSignIn.CancelledReason, "n1").Status);
+            Assert.AreEqual(SignInStatus.Failed, GoogleAndroidSignIn.Read("", "init_failed", "n1").Status);
+            // A reason beside a token is still a refusal: the bridge sends one or the other.
+            var both = GoogleAndroidSignIn.Read(Token("{\"nonce\":\"n1\"}"), "init_failed", "n1");
+            Assert.AreEqual(SignInStatus.Failed, both.Status);
+            Assert.IsNull(both.IdToken);
         }
 
         static string Token(string payloadJson)

@@ -14,21 +14,25 @@ namespace CosmicShore.Core
     /// the Google button of the sign-in window and the Google row of Settings > Account. It wraps the registered
     /// <see cref="IPlatformSignIn"/> and answers only for Google; every other call goes to the inner one.
     /// <list type="bullet">
-    /// <item>Sign in: the player chooses a Google account in their browser (<see cref="GoogleBrowserSignIn"/>) and UGS
-    /// signs in as that account's pilot, making one the first time.</item>
+    /// <item>Sign in: the player chooses a Google account, in their browser on a computer
+    /// (<see cref="GoogleBrowserSignIn"/>) or on Google's own account sheet on Android
+    /// (<see cref="GoogleAndroidSignIn"/>), and UGS signs in as that account's pilot, making one the first time. Both
+    /// ask for the same Google client, so one Google account is one pilot on every device.</item>
     /// <item>Link: adds the Google account to the signed-in pilot, keeping its progress. A Google account that already
     /// has a pilot answers <see cref="SignInStatus.AlreadyHasPilot"/>; pilots never merge.</item>
     /// <item>Switch: after that answer, saves this pilot, signs this device in as the Google account's pilot and
     /// closes the game, so the other pilot starts from a clean launch.</item>
     /// </list>
-    /// Offered on desktop players and in the editor, while <see cref="GoogleSignInConfigSO.Enabled"/> is on. Anywhere
-    /// else, and while it is off, Google stays what the inner provider says it is: not available.
+    /// Offered on desktop players and in the editor while <see cref="GoogleSignInConfigSO.Enabled"/> is on, and on
+    /// Android while <see cref="GoogleSignInConfigSO.OnAndroid"/> is on too. Anywhere else, and while it is off, Google
+    /// stays what the inner provider says it is: not available. A phone cannot close the game, so on Android there is
+    /// no switch to the other pilot and no sign-out (<see cref="UgsPilotSession.CanCloseGame"/>), as with the password.
     /// </summary>
     public sealed class GooglePlatformSignIn : IPlatformSignIn
     {
         const string Tag = "GoogleSignIn";
         /// <summary>A token Google just issued is used again for the switch within this long, sparing the player a
-        /// second trip to the browser. Google's tokens live for an hour.</summary>
+        /// second trip to Google. Google's tokens live for an hour.</summary>
         static readonly TimeSpan RefusedTokenFreshFor = TimeSpan.FromMinutes(4);
 
         readonly IPlatformSignIn _inner;
@@ -58,11 +62,20 @@ namespace CosmicShore.Core
 
         static bool Mine(SignInProvider provider) => provider == SignInProvider.Google;
 
-        bool Offered => _config && _config.Enabled && GoogleBrowserSignIn.IsSupported;
+        /// <summary>This build asks through Google's own account sheet (Android), not through the browser.</summary>
+        static bool OnAndroid => GoogleAndroidSignIn.IsSupported;
+
+        bool Offered => _config && _config.Enabled &&
+                        (OnAndroid ? _config.OnAndroid : GoogleBrowserSignIn.IsSupported && _config.LoopbackPorts.Count > 0);
+
+        UniTask<GoogleTokenResult> RequestIdTokenAsync(CancellationToken ct) => OnAndroid
+            ? GoogleAndroidSignIn.RequestIdTokenAsync(_config, ct)
+            : GoogleBrowserSignIn.RequestIdTokenAsync(_config, ct);
 
         public bool IsAvailable(SignInProvider provider) => Mine(provider) ? Offered : _inner.IsAvailable(provider);
 
-        public bool UsesBrowser(SignInProvider provider) => (Mine(provider) && Offered) || _inner.UsesBrowser(provider);
+        public bool UsesBrowser(SignInProvider provider) =>
+            (Mine(provider) && Offered && !OnAndroid) || _inner.UsesBrowser(provider);
 
         public bool IsLinked(SignInProvider provider) => Mine(provider) ? Offered && Linked() : _inner.IsLinked(provider);
 
@@ -86,7 +99,7 @@ namespace CosmicShore.Core
             if (svc == null) return new SignInOutcome(SignInStatus.Failed, "Unity Services did not start");
             if (svc.IsSignedIn) return new SignInOutcome(SignInStatus.Failed, "a pilot is already signed in");
 
-            var token = await GoogleBrowserSignIn.RequestIdTokenAsync(_config, ct);
+            var token = await RequestIdTokenAsync(ct);
             if (!token.Succeeded) return new SignInOutcome(token.Status, token.Reason);
 
             try
@@ -110,7 +123,7 @@ namespace CosmicShore.Core
             var svc = await ServiceAsync();
             if (svc == null || !svc.IsSignedIn) return new SignInOutcome(SignInStatus.Failed, "no pilot is signed in");
 
-            var token = await GoogleBrowserSignIn.RequestIdTokenAsync(_config, ct);
+            var token = await RequestIdTokenAsync(ct);
             if (!token.Succeeded) return new SignInOutcome(token.Status, token.Reason);
 
             try
@@ -119,6 +132,11 @@ namespace CosmicShore.Core
             }
             catch (AuthenticationException e) when (e.ErrorCode == AuthenticationErrorCodes.AccountAlreadyLinked)
             {
+                // A device that cannot close the game (a phone) cannot change pilot, so it has no choice to offer:
+                // the link is refused and both pilots stay as they are.
+                if (!UgsPilotSession.CanCloseGame)
+                    return new SignInOutcome(SignInStatus.Failed, "this Google account already has a pilot, and this device cannot change pilot");
+
                 // The Google account has a pilot of its own. Neither is touched: the player chooses which to fly.
                 _refusedToken = token.IdToken;
                 _refusedAtUtc = DateTime.UtcNow;
@@ -149,7 +167,7 @@ namespace CosmicShore.Core
             _refusedToken = null;
             if (!fresh)
             {
-                var token = await GoogleBrowserSignIn.RequestIdTokenAsync(_config, ct);
+                var token = await RequestIdTokenAsync(ct);
                 if (!token.Succeeded) return new SignInOutcome(token.Status, token.Reason);
                 idToken = token.IdToken;
             }

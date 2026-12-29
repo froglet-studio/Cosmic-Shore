@@ -65,6 +65,54 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Sign in with Google on Android: Google's own account sheet (`claude/nifty-gates-zimj65`, 2026-12-29) — NEVER BUILT BY UNITY, NEVER RUN ON A DEVICE
+
+**What landed:** `Assets/Plugins/Android/GoogleSignIn.androidlib` (a Java bridge over Credential Manager, its
+`build.gradle` with three dependencies: `androidx.credentials:credentials:1.6.0`,
+`androidx.credentials:credentials-play-services-auth:1.6.0`, `com.google.android.libraries.identity.googleid:googleid:1.2.1`;
+and `consumer-rules.pro`), `GoogleAndroidSignIn.cs`, and the Android switch `androidSignIn` on
+`Assets/Resources/GoogleSignInConfig.asset` (**ships off**). `GooglePlatformSignIn` asks the sheet on Android and the
+browser everywhere else; both ask for the same Web application client. Setup: `Tools/UGS/README.md`, step 5.
+
+**What ran without Unity:** `unity_refcompile` (player and editor; neither defines `UNITY_ANDROID`, so the whole project
+was also compiled once with that symbol, through a temporary config of the checker that was not committed: no error in
+`GoogleAndroidSignIn.cs`, against Unity's own `UnityEngine.AndroidJNIModule`);
+the library and a stand-in app that never names the bridge, built by real Gradle (AGP 8.10.0, compileSdk 36, minSdk 28)
+as a shrunk release: build succeeds, the bridge class, `requestIdToken` and `Callback.onResult` keep their names.
+**Never run:** Unity's own Android build (its Gradle project, its launcher manifest), the sheet on a phone, and any
+call to Google or UGS.
+
+**With `androidSignIn` OFF (today's build):**
+1. An Android build still builds (Gradle resolves the three new dependencies), and installs and starts as before. A
+   release build prints one `e: ... googleid ... incompatible version of Kotlin` line from lint: not an error.
+2. Sign-in window on the phone: the Google button is dimmed with the "not available yet" toast, as before.
+3. Test Runner > EditMode > `GoogleSignInTests`: 15 pass.
+
+**With it ON (after README steps 1 to 3 and 5; a phone with Google Play services):**
+4. Development build, sign-in window: the Google button is at full strength. Press it: the window shows the spinner
+   face (not "Finish in your browser") and Google's account sheet slides up over the game.
+5. Choose an account: the sheet closes, the game goes on to the pilot-name step (a new account) or the menu (a
+   returning one). Swipe the game away and open it again: the same pilot, with no window.
+6. Press Google and close the sheet (back, or tap outside): the window says the sign-in did not finish, with Try
+   again. Logcat shows no `No such proxy method`.
+7. The same Google account on a computer (desktop checks below) and on the phone: the same pilot on both.
+8. As a guest on the phone, Settings > Account > Google > LINK with an account that has no pilot: the row reads
+   linked. With an account that already has a pilot: the row shows the "link did not work" line and no conflict window
+   (a phone cannot change pilot); both pilots are unchanged.
+9. A **release** build (Minify > Release is on), step 5 once: this is the check that R8 kept the bridge. If the button
+   fails with `ClassNotFoundException` in logcat, `consumer-rules.pro` did not reach Unity's build.
+10. If the sheet answers `[28444] Developer console is not set up correctly`: the Android OAuth client for THIS build's
+    signing key is missing (README step 5), not a code fault.
+11. Merged manifest of the build (`launcher/build/intermediates/merged_manifests`): `USE_BIOMETRIC` and
+    `USE_FINGERPRINT` are now listed (unused; see the README). Decide whether to remove them in a main manifest.
+
+**Found on the way, in Play Games sign-in (not changed; Shombith's):** in the same Gradle build,
+`PlayGamesSignIn.androidlib`'s manifest does NOT remove `PlayGamesInitProvider` (the provider is in the merged manifest:
+a remove in a library manifest does not reach the app), and the shrunk release has no `PlayGamesSignInBridge` class at
+all (nothing keeps it, so R8 removes it and the C# call would find no class). Both were seen in the stand-in app, not in
+Unity's build: check a release build's merged manifest and `mapping.txt` before relying on either.
+
+
 ### 🔴 Sign in with Google on desktop: the Google button signs in through the browser (`claude/nifty-gates-zimj65`, 2026-12-28) — NOT EDITOR-VERIFIED
 
 **What landed:** `GooglePlatformSignIn` (the `IPlatformSignIn` behind `SignInProvider.Google`), `GoogleBrowserSignIn`,
@@ -100,7 +148,8 @@ token left after the `#` is relayed, `access_denied` is reported, a port in use 
    "your Google pilot", and no counts on either card. Keep: nothing changes. Fly: this pilot is saved, the game stops,
    and the next Play is the Google pilot.
 10. A Windows IL2CPP player: step 5 once (sockets and `Application.OpenURL` in a built player).
-11. Android, iOS and the browser Toybox: the Google button stays locked (`GoogleBrowserSignIn.IsSupported`).
+11. iOS and the browser Toybox: the Google button stays locked. Android: locked while `androidSignIn` is off (the
+    entry above this one).
 
 
 ### 🔴 Ninety-six more caves, from Somebody Has Put a Towel On It to He Threw It Up and It Has Not Come Down (2026-12-28)

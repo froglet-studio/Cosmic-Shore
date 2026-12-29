@@ -8,8 +8,8 @@ namespace CosmicShore.ScriptableObjects
     /// Sign in with Google (Docs/MENU_REDESIGN_B.md §54; <c>GooglePlatformSignIn</c>): the switch, the Google client
     /// and the words of the page the browser shows when it hands the player back. Loaded from
     /// <c>Resources/GoogleSignInConfig</c>. Off by default: with it off, or with no client ID, the Google button stays
-    /// locked exactly as before. Switching it on is three steps, in Tools/UGS/README.md ("Switching on Sign in with
-    /// Google").
+    /// locked exactly as before. Switching it on is a few steps, in Tools/UGS/README.md ("Switching on Sign in with
+    /// Google"); Android has a switch of its own, because it needs one more thing set up at Google first.
     /// </summary>
     [CreateAssetMenu(fileName = "GoogleSignInConfig", menuName = "ScriptableObjects/Sign-In/Google Sign-In Config")]
     public class GoogleSignInConfigSO : ScriptableObject
@@ -27,6 +27,13 @@ namespace CosmicShore.ScriptableObjects
                  "sign-in only when it was made for that ID. Not a secret.")]
         [SerializeField] string webClientId = "";
 
+        [Header("Phone sign-in (Android)")]
+        [Tooltip("Offer it on Android too, through Google's own account sheet. Needs the switch above. Turn on only " +
+                 "after the SAME Google Cloud project also has an OAuth client of type \"Android\" for the game's package " +
+                 "name and the SHA-1 of EACH key a build is signed with (Play's app signing key, the upload key, a debug " +
+                 "key for local builds); until then Google refuses on the phone. That client's ID goes nowhere in the game.")]
+        [SerializeField] bool androidSignIn;
+
         [Header("Browser sign-in (Windows, macOS, Linux, the editor)")]
         [Tooltip("The ports on this computer Google may hand the player back to, tried in order (a port another program " +
                  "holds is skipped). EACH must be listed under the client's \"Authorized redirect URIs\" as " +
@@ -38,7 +45,8 @@ namespace CosmicShore.ScriptableObjects
                  "data, so the privacy policy and the store labels must say so first (Docs/Legal).")]
         [SerializeField] string scope = "openid";
 
-        [Tooltip("How long to wait for the player to finish in the browser before the sign-in window says it did not finish.")]
+        [Tooltip("How long to wait for the player to finish in the browser, or on Google's sheet on Android, before the " +
+                 "sign-in window says it did not finish.")]
         [SerializeField, Min(30f)] float timeoutSeconds = 300f;
 
         [Header("Words: the browser page (empty shows nothing)")]
@@ -52,7 +60,10 @@ namespace CosmicShore.ScriptableObjects
                  "as, so this stands in for its name.")]
         [SerializeField] string otherPilotName = "your Google pilot";
 
-        public bool Enabled => signInWithGoogle && IsWebClientId(webClientId) && LoopbackPorts.Count > 0;
+        /// <summary>The switch is on and the client ID looks like one. Each platform adds its own need: the browser a
+        /// port (<see cref="LoopbackPorts"/>), Android its switch (<see cref="OnAndroid"/>).</summary>
+        public bool Enabled => signInWithGoogle && IsWebClientId(webClientId);
+        public bool OnAndroid => androidSignIn;
         public string WebClientId => (webClientId ?? string.Empty).Trim();
         public IReadOnlyList<int> LoopbackPorts => loopbackPorts ?? Array.Empty<int>();
         public string Scope => string.IsNullOrWhiteSpace(scope) ? "openid" : scope.Trim();
