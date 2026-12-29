@@ -257,15 +257,14 @@ very likely has the same unarmed AI. No `loop.json` change was made.
 
 Plan step `charge-arcade`. The arming fix is back and the stinger is the one described under "AI: the stinger". Same
 match and score as 2026-12-28 (headless Amoebius, Legendary, 2v2, 300 s or the 15-point target). **Not confirmed yet:**
-seeds 1-3 and the fresh seeds 101-103 against the unarmed game are still to be flown. Do not merge before they are.
+the fresh seeds 101-103 against the unarmed game are still to be flown. Do not merge before they are.
 
-| Seed 1, one match each | Armed, first build | Unarmed (what ships) |
-|---|---|---|
-| I2 | 4.42 points a seat a minute, ended at 75 s | 2.99 and 5.52 (the same seed twice), 116 s and 41 s |
-| I4 | 5.82, ended at 44 s | 4.11, ended at 80 s |
+| Seeds 1, 2, 3 (12 matches each) | Composite | I1 | I2 | I3 | I4 | Petals I1-I4 | Ended on the target |
+|---|---:|---:|---:|---:|---:|---|---|
+| Stinger, armed | 7.47 | 5.18 | 5.10 | 4.89 | 4.92 | 0.66, 0.87, 0.56, 0.00 | 12 of 12, 47 to 88 s |
+| Unarmed (flown 2026-12-28) | 5.04 | 3.02 | 3.37 | 3.53 | 4.20 | 0.69, 0.65, 0.53, 0.00 | 12 of 12, 59 to 145 s |
 
-No petals were taken in the two armed matches. The first build let a silenced pilot run out to 900 u; the committed
-code caps that and has not been scored. These are mirror matches: the score is how much combat the AI makes, not
+Points and petals are per seat per minute. These are mirror matches: the score is how much combat the AI makes, not
 whether it is a better opponent for a person. The Manta is still one of the nine vessels flagged for redesign.
 
 ## Known limits, to confirm in the editor
