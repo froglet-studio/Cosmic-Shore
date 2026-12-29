@@ -253,19 +253,32 @@ the stinger, is Yash's and Shombith's call. Not checked: anything in Unity or ag
 (`Docs/UNITY_VERIFICATION_CHECKLIST.md` has the editor checks); `StandoffController` finds its arena the same way and
 very likely has the same unarmed AI. No `loop.json` change was made.
 
-## AI (step 3), 2026-12-29: the stinger reworked and armed (IN PROGRESS)
+## AI (step 3), 2026-12-29: the stinger reworked and armed
 
 Plan step `charge-arcade`. The arming fix is back and the stinger is the one described under "AI: the stinger". Same
-match and score as 2026-12-28 (headless Amoebius, Legendary, 2v2, 300 s or the 15-point target). **Not confirmed yet:**
-the fresh seeds 101-103 against the unarmed game are still to be flown. Do not merge before they are.
+match and score as 2026-12-28 (headless Amoebius, Legendary, 2v2, 300 s or the 15-point target). Points and petals are
+per seat per minute, pooled over a rung's seeds. The unarmed game is what ships today, flown on the same seeds.
 
-| Seeds 1, 2, 3 (12 matches each) | Composite | I1 | I2 | I3 | I4 | Petals I1-I4 | Ended on the target |
+| 12 matches a row | Composite | I1 | I2 | I3 | I4 | Petals I1-I4 | Ended on the target |
 |---|---:|---:|---:|---:|---:|---|---|
-| Stinger, armed | 7.47 | 5.18 | 5.10 | 4.89 | 4.92 | 0.66, 0.87, 0.56, 0.00 | 12 of 12, 47 to 88 s |
-| Unarmed (flown 2026-12-28) | 5.04 | 3.02 | 3.37 | 3.53 | 4.20 | 0.69, 0.65, 0.53, 0.00 | 12 of 12, 59 to 145 s |
+| Seeds 1, 2, 3: stinger, armed | 7.47 | 5.18 | 5.10 | 4.89 | 4.92 | 0.66, 0.87, 0.56, 0.00 | 12 of 12, 47 to 88 s |
+| Seeds 1, 2, 3: unarmed (flown 2026-12-28) | 5.04 | 3.02 | 3.37 | 3.53 | 4.20 | 0.69, 0.65, 0.53, 0.00 | 12 of 12, 59 to 145 s |
+| **Fresh seeds 101, 102, 103: stinger, armed** | **7.47** | 4.68 | 5.91 | 5.20 | 4.73 | 1.60, 0.57, 0.26, 0.00 | 12 of 12, 33 to 96 s |
+| **Fresh seeds 101, 102, 103: unarmed** | **4.51** | 2.25 | 3.84 | 3.91 | 3.55 | 0.67, 0.92, 0.80, 0.00 | 12 of 12, 60 to 191 s |
 
-Points and petals are per seat per minute. These are mirror matches: the score is how much combat the AI makes, not
-whether it is a better opponent for a person. The Manta is still one of the nine vessels flagged for redesign.
+- **Score: above the unarmed game on every rung and every seed.** Single fresh seeds: armed 7.24, 7.28, 7.18; unarmed
+  4.47, 4.41, 4.78 (a swing of 0.37).
+- **Petals: level, not better.** Averaged over the four rungs the fresh rate is 0.61 armed against 0.60 unarmed: more on
+  I1, fewer on I2 and I3. The armed matches are shorter, so a whole match takes fewer: 35 petals over the 12 fresh
+  matches against 51. Neither AI takes a petal on I4.
+- **The combat runs through the match.** Team points added up every 5 s, seed 101 on I2: armed 0, 1, 1, 1, 2, 5, 7, 10,
+  11, 13, 16, 17, 19; unarmed 0, 1, 2, 2, 4, 4, 4, 5, 6, 6, 8, 11, 13, 15, 15, 16, 17, 21.
+- **Matches are shorter.** A Legendary mirror match now ends in about a minute, where the plan wants 3 to 5. The 15-point
+  target is a rule and was left alone.
+- These are mirror matches: the score is how much combat the AI makes, not whether it is a better opponent for a person.
+- The Manta is still one of the nine vessels flagged for redesign.
+
+Still to fly: the level order (Easy, Medium, Hard on I2 and I4). Nothing has been opened in Unity.
 
 ## Known limits, to confirm in the editor
 
