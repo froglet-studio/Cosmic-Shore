@@ -50239,3 +50239,10 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **There Were Two Thousand and He Knew Who Had Had Each**: do the drawers read?
 31. **He Had a Gold Collar and It Said His Name**: does the goose read?
 32. **You Are Allowed Wax but You Must Not Use a Hairpin**: does the moustache read?
+
+## 🔴 Wander belt: shielded prisms capped at half size (2026-12-29, `claude/relaxed-shannon-580yl3`, NOT RUN IN EDITOR)
+
+Measured by running the belt's own planner outside Unity; not seen in the game. `Menu_Main`, fly the Squirrel into the Wander toy.
+
+1. Do the shielded and supershielded prisms along the belt still read as armour, none of them oversized (longest shell about 33 units)?
+2. Is any other lava-lamp shield still too big? Not touched here: the hand-built rooms (The Secret Dock, Lost Property, The Band Room) and Mass creatures. Note the cell's name.
