@@ -65,6 +65,15 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 The prism layout bakes are current again (`claude/kind-ride-uesyzd`, 2026-12-29) - NOT RUN IN UNITY
+
+**What landed.** `bake_prism_layouts.py` compiles and passes `--check` again. Harvest, Jackstraw and Shatterplane 1-4
+are re-baked (identical layouts; only the generator source hash in the header moved). Salvo's yards 1, 3 and 4 have a
+bake for the first time (yard 2 shares Boneyard 2's); until now the game generated them live. No Unity script changed.
+
+**Verify in editor.** `PrismLayoutBakeTests` passes. Play Salvo at I1, I3 and I4, and Harvest, Jackstraw and
+Shatterplane at any rung: no `[PrismLayoutBake]` warning in the console, and the arenas look as before.
+
 ### 🔴 B45 in Tollway: a filmed match that runs under 20 fps stops its live video (`claude/awesome-edison-92t0hw`, 2026-12-28, Yash) — REF-COMPILED (player and editor, 0 errors in project code), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED, CAUSE NOT PROVEN ON A GPU
 
 **What landed.** `LiveVideoFrameFloor` (new) and `ReplayLiveRecorder.StandDown`: while Unity Recorder films a match in
