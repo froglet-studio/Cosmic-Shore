@@ -65,9 +65,9 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void Full_throttle_circle_is_about_a_hundred_units()
+        public void Full_throttle_circle_is_under_ninety_units()
         {
-            Assert.AreEqual(101.8f, ScarabRallyCourse.FullThrottleRadius, 0.5f);
+            Assert.AreEqual(87.4f, ScarabRallyCourse.FullThrottleRadius, 0.5f);
             Assert.AreEqual(40f, ScarabRallyCourse.JukeOffset, 0.01f);
         }
 
@@ -117,7 +117,7 @@ namespace CosmicShore.Tests
                 }
                 if (intensity == 1) Assert.AreEqual(0, hairpins, "I1 teaches the throttle: no hairpins");
                 else Assert.Greater(hairpins, corners / 5, $"i{intensity}: the drift is not demanded");
-                // A lift can always be wound back up before the next ring: 216^2 / (2 x 90) = 259 u.
+                // A lift can always be wound back up before the next ring: 216^2 / (2 x 120) = 194 u.
                 float windUp = ScarabRallyCourse.TopSpeed * ScarabRallyCourse.TopSpeed / (2f * ScarabRallyCourse.AccelerationPerSecond);
                 Assert.Greater(shortestLeg, windUp, $"i{intensity}: a leg shorter than a wind-up makes a lift cost the next ring");
                 Assert.GreaterOrEqual(s.MinStep, 360f, "the AI needs ~360 u of approach");
@@ -127,9 +127,9 @@ namespace CosmicShore.Tests
         [Test]
         public void Only_intensity_four_lays_Blast_Run()
         {
-            // I1-I3 are the bare ring course: Switchback's Blast Run fields, doors and Dolphin keys ask for a blast the
+            // I1-I3 carry the Scarab's own obstacles: Switchback's Blast Run fields, doors and Dolphin keys ask for a blast the
             // Scarab does not have. I4 keeps the field it had.
-            for (int i = 1; i <= 3; i++) Assert.IsFalse(ScarabRallyCourse.LaysBlastRun(i), $"I{i} is the bare ring course");
+            for (int i = 1; i <= 3; i++) Assert.IsFalse(ScarabRallyCourse.LaysBlastRun(i), $"I{i} lays no Blast Run");
             Assert.IsTrue(ScarabRallyCourse.LaysBlastRun(4), "I4 keeps its field");
         }
 

@@ -18,8 +18,8 @@ first DOMAIN whose lead runner threads the last ring wins (golf: finish time).
 
 | Verb | What it is (`SCARAB.md` §3) | What the course asks of it |
 |---|---|---|
-| **Throttle** (RT) | An integrator: +90 u/s² along the nose up to 216 u/s (x1.5 at Time 10). Released, it sheds 120 u/s every second | Hold it. A lift costs speed, and winding back up takes 2.4 s. Every leg is longer than a wind-up from rest (259 u), so a lift costs time, never the next ring |
-| **Drift** (LT) | Decouples the course from the nose and keeps 100% of the speed | Hairpins (90-150°) are far tighter than the ~102 u full-throttle circle. You either lift or drift |
+| **Throttle** (RT) | An integrator: +120 u/s² along the nose up to 216 u/s (x1.5 at Time 10). Released, it sheds 120 u/s every second | Hold it. A lift costs speed, and winding back up takes 1.8 s. Every leg is longer than a wind-up from rest (194 u), so a lift costs time, never the next ring |
+| **Drift** (LT) | Decouples the course from the nose and keeps 100% of the speed | Hairpins (90-150°) are far tighter than the ~87 u full-throttle circle. You either lift or drift |
 | **Juke** (right stick to the rim) | A ~40 u sideways hop (80 u/s for 0.5 s), uncooled | A mouth twisted off your line is a juke, not a correction. The tightest mouth (22 u) is wider than half a juke, so one juke always puts you in it |
 
 ## The ladder (`ScarabRallyCourse.ForIntensity`, asserted by `ScarabRallyCourseTests`)
@@ -31,6 +31,7 @@ first DOMAIN whose lead runner threads the last ring wins (golf: finish time).
 | Mouth twist (jitter / cap) | 15° / 40° | 25° / 50° | 40° / 60° | 40° / 60° |
 | Legs | 420-620 | 400-620 | 420-620 | 360-520 |
 | Blast Run (fields, doors, keys) | none | none | none | Switchback's pre-gauntlet I4 field (unchanged) |
+| Obstacles | 2 stations a leg, about 135 prisms | 3 a leg, about 290 | 4 a leg, about 520, about 60 of them danger | none (the field) |
 | Garden ruins | none | none | none | up to 7 along the course, 400-560 prisms |
 
 **Blast Run only at I4 (2026-11-13, elemental loop step 1).** Switchback became Blast Run on 2026-10-29, two days
@@ -55,6 +56,36 @@ field still leaves the mouth clear) and each field keeps a sight bore of the big
 
 Measured over 400 seeds per level: the walk never fails. Hairpin share is 0 / 50 / 32 / 50%, and the shortest leg
 is 420 / 400 / 420 / 360 u.
+
+## The obstacles (I1-I3, 2026-12-29, beautifulb628)
+
+Asked for as "add some objects to make the game more challenging". Taking Blast Run off I1-I3 (above) left those rungs with
+rings and nothing else. `ScarabRallyObstacles` puts objects back without bringing the Dolphin's question back: nothing
+stands ACROSS a leg, everything stands BESIDE it.
+
+- **The straight line from ring to ring is always open**, a cylinder of the bigger mouth plus a margin (8 / 6 / 4 u), so the
+  next ring stays in sight (Garrett's rule above) and a clean line touches nothing.
+- **The stones stand on the side a wide corner swings out to.** Fly the leg tight, or drift it, and you pass inside them;
+  carry too much speed through the ring and you meet them. That is the challenge, and it is the Scarab's own.
+- **Three kinds, one a leg in turn:** arches (a broken ring round the line), fans (blades pointing at it) and slalom (posts
+  on alternate sides).
+- **Nothing** within 110 u of a ring, nothing in the first 340 u behind the first ring (the start), nothing in the nucleus.
+- **Plain prisms with the game's own rules:** a hull breaks one and nothing grows back. Hitting one costs a Scarab a random
+  roll; I3's danger prisms put the usual 4 s element debuff on it. Nothing moves, and nothing reads or writes a vessel.
+- **Colours** are the ruins' own (`scarabRuinDomains`: Jade, Ruby, Gold, one a leg). `layObstacles` on the controller turns
+  the lot off.
+
+Measured headless on 100 courses a rung. "Wide line" is the share of legs where the curved, undrifted line from ring to
+ring passes within 13 u of a stone:
+
+| | Prisms a course (min-max) | Danger | Legs a wide line meets a stone on |
+|---|---|---|---|
+| I1 | 135 (127-138) | 0 | 1% |
+| I2 | 286 (234-303) | 0 | 27% |
+| I3 | 519 (479-532) | 59 | 62% |
+
+So I1's obstacles are something to fly past, not a test: that rung teaches the throttle. The challenge starts at I2.
+`ScarabRallyObstaclesTests` holds all of this and runs in `Tools/Build/scarab_rally_ruins_harness/run.sh`.
 
 ## The ruins (I4, 2026-11-24, Yash)
 
@@ -132,12 +163,13 @@ before the ruins; the ruins stand outside the lane the AI flies, but that was no
 ## What is reused, and what is new
 
 - **Reused whole:** `SwitchbackController` (`ScarabRallyController` subclasses it and overrides the name, the course
-  source, Blast Run below I4 and the crystal detour), `SwitchbackCourse.Generate`, Blast Run at I4, the Regatta AI steering
+  source, Blast Run below I4, the crystal detour and what is laid beside the course), `SwitchbackCourse.Generate`, Blast Run at I4, the Regatta AI steering
   (`AICommitFromApproachPoint`), `RaceGateTurnMonitor`, `GateRaceScoringRuleSO`, `RaceGateObjectiveProvider` and the
   race-beat toasts.
 - **New:**
   - `ScarabRallyCourse`: the Scarab's constants and the ladder.
   - `ScarabRallyCourseSource`: the walk, with Switchback's back-off.
+  - `ScarabRallyObstacles`: the I1-I3 obstacles (above).
   - `ScarabRallyRuins`: which of Spearline's I4 ruins this course lays (above); the hook is in `ScarabRallyController`.
   - Their tests, the scene (a clone of `MinigameSwitchback`), the card, the rule, the preview and the toasts.
   - All the assets come from `Tools/Build/author_scarab_rally_assets.py` (on `hull_time_race.py`).
@@ -145,7 +177,7 @@ before the ruins; the ruins stand outside the lane the AI flies, but that was no
 ## AI
 
 - The Scarab's AI holds full throttle (`ScarabVesselTransformer`: under autopilot the trigger reads as held) and
-  can snap-dash. It does not drift, so it races the line at 216 u/s on a ~102 u circle.
+  can snap-dash. It does not drift, so it races the line at 216 u/s on a ~87 u circle.
 - **It jukes (2026-11-07).** Each server frame the race projects every AI hull's line onto its next mouth's plane
   (`ScarabRallyCourse.JukeShove`). If the crossing is 0.6-1.4 s away (`aiJukeMinSeconds` / `aiJukeMaxSeconds`) and outside
   the mouth by no more than one juke (40 u, aiming `aiJukeMargin` 6 u inside the rim), it fires the hull's juke toward the
@@ -174,6 +206,12 @@ Confirmed through the shipped code on fresh course seeds 4-6: Easy 74-85 s at I1
 s at I2 and 162-172 s at I4, every race finished. This changes the mode's AI, never the vessel (the LOCKED mode rule).
 
 ## Known limitations
+
+- **The obstacles and the quicker Scarab (both 2026-12-29) have not been seen or flown in Unity**, and the AI times in the
+  tables above were raced before either. The AI steers round danger prisms and flies through plain ones, so expect it to
+  clip a few at I2 and I3. The hand test is in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+- The obstacles add volume to the shared race cell, which reads volume for its phase. I4's field does the same already and
+  nothing raises the threshold for either; if I2 or I3 starts in Frenzy, that is why.
 
 - Not run in the editor. The scene is a text clone of Switchback's. It needs one open-and-save in Unity (the
   Editor then owns its fileIDs), and then `author_scarab_rally_assets.py --check` adopts it.
