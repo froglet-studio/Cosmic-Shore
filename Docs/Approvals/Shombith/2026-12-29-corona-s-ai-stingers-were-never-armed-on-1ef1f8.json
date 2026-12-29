@@ -5,7 +5,7 @@
   "date": "2026-12-29T09:35:53+00:00",
   "area": "Corona, the Manta's Charge game",
   "summary": "Corona's AI stingers were never armed; on this branch they are, and CoronaStinger is rewritten: it runs the heart's crystals over and over, grazes only rivals it can really meet, and cashes at a count two rivals can reach. Its ladders and shared numbers in CoronaSettings changed with it. No rule, cell or Manta file changed.",
-  "why": "The controller looked for a scene arena that never exists, so every AI Manta flew the platform's steering; armed as it was written the stinger made almost no combat. Work in progress: headless results are in CORONA.md, AI (step 3), 2026-12-29. Replaces the 'found, not changed' entry of the same day.",
+  "why": "The controller looked for a scene arena that never exists, so every AI Manta flew the platform's steering; armed as it was written the stinger made almost no combat. Headless on fresh seeds the armed stinger scores 7.47 against 4.51 for today's unarmed game; petals are level, a Legendary mirror match lasts about a minute, and Hard and Legendary come out level. Not opened in Unity. Results: CORONA.md, AI (step 3), 2026-12-29. Replaces the 'found, not changed' entry of the same day.",
   "branch": "claude/ai-corona-stinger-1229",
   "lane": "corona",
   "commit": "d1c365d1a",

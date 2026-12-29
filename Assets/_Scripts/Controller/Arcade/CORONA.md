@@ -251,7 +251,9 @@ this branch's tip flies Corona exactly as bleeding-edge does (platform steering)
 5.04 for 0.06. Re-apply it (revert the revert) together with a stinger that works. Whether to arm, and who reworks
 the stinger, is Yash's and Shombith's call. Not checked: anything in Unity or against a person
 (`Docs/UNITY_VERIFICATION_CHECKLIST.md` has the editor checks); `StandoffController` finds its arena the same way and
-very likely has the same unarmed AI. No `loop.json` change was made.
+very likely has the same unarmed AI. No `loop.json` change was made. **Checked 2026-12-29: it does.** Grizzly, I2,
+Legendary, seeds 1 and 2, 300 s: unarmed 2.16 and 2.79 points per seat per minute, both on the target; armed as
+written (scratch build, not committed) 0.60 and 0.25, both timed out. Whether to arm it is Yash's decision.
 
 ## AI (step 3), 2026-12-29: the stinger reworked and armed
 
@@ -262,15 +264,17 @@ per seat per minute, pooled over a rung's seeds. The unarmed game is what ships 
 | 12 matches a row | Composite | I1 | I2 | I3 | I4 | Petals I1-I4 | Ended on the target |
 |---|---:|---:|---:|---:|---:|---|---|
 | Seeds 1, 2, 3: stinger, armed | 7.47 | 5.18 | 5.10 | 4.89 | 4.92 | 0.66, 0.87, 0.56, 0.00 | 12 of 12, 47 to 88 s |
+| Seeds 1, 2, 3: unarmed, flown again 2026-12-29 | 4.35 | 2.46 | 3.26 | 3.16 | 3.59 | 0.40, 0.85, 0.28, 0.00 | 12 of 12, 62 to 161 s |
 | Seeds 1, 2, 3: unarmed (flown 2026-12-28) | 5.04 | 3.02 | 3.37 | 3.53 | 4.20 | 0.69, 0.65, 0.53, 0.00 | 12 of 12, 59 to 145 s |
 | **Fresh seeds 101, 102, 103: stinger, armed** | **7.47** | 4.68 | 5.91 | 5.20 | 4.73 | 1.60, 0.57, 0.26, 0.00 | 12 of 12, 33 to 96 s |
 | **Fresh seeds 101, 102, 103: unarmed** | **4.51** | 2.25 | 3.84 | 3.91 | 3.55 | 0.67, 0.92, 0.80, 0.00 | 12 of 12, 60 to 191 s |
 
-- **Score: above the unarmed game on every rung and every seed.** Single fresh seeds: armed 7.24, 7.28, 7.18; unarmed
-  4.47, 4.41, 4.78 (a swing of 0.37).
-- **Petals: level, not better.** Averaged over the four rungs the fresh rate is 0.61 armed against 0.60 unarmed: more on
-  I1, fewer on I2 and I3. The armed matches are shorter, so a whole match takes fewer: 35 petals over the 12 fresh
-  matches against 51. Neither AI takes a petal on I4.
+- **Score: above the unarmed game on every rung, in both seed sets.** Single fresh seeds: armed 7.24, 7.28, 7.18;
+  unarmed 4.47, 4.41, 4.78. Over the six unarmed seeds flown on 2026-12-29 the composite runs 4.25 to 4.78, a swing of
+  about 0.5; the gap is about 3.
+- **Petals: level, not clearly better.** Averaged over the four rungs the fresh rate is 0.61 armed against 0.60 unarmed:
+  more on I1, fewer on I2 and I3. Over all six seeds of 2026-12-29 it is 0.57 against 0.49. The armed matches are
+  shorter, so a whole match takes fewer: 61 petals over 24 matches against 87. Neither AI takes a petal on I4.
 - **The combat runs through the match.** Team points added up every 5 s, seed 101 on I2: armed 0, 1, 1, 1, 2, 5, 7, 10,
   11, 13, 16, 17, 19; unarmed 0, 1, 2, 2, 4, 4, 4, 5, 6, 6, 8, 11, 13, 15, 15, 16, 17, 21.
 - **Matches are shorter.** A Legendary mirror match now ends in about a minute, where the plan wants 3 to 5. The 15-point
@@ -278,7 +282,26 @@ per seat per minute, pooled over a rung's seeds. The unarmed game is what ships 
 - These are mirror matches: the score is how much combat the AI makes, not whether it is a better opponent for a person.
 - The Manta is still one of the nine vessels flagged for redesign.
 
-Still to fly: the level order (Easy, Medium, Hard on I2 and I4). Nothing has been opened in Unity.
+**Level order: it does not fully hold.** Seeds 1 and 2, points per seat per minute:
+
+| Level | I2 | I4 | Mean | Matches ended on the target |
+|---|---:|---:|---:|---|
+| Easy | 2.66 | 1.76 | 2.21 | 4 of 4, 77 to 282 s |
+| Medium | 4.68 | 4.82 | 4.75 | 4 of 4, 41 to 56 s |
+| Hard | 4.54 | 5.85 | 5.19 | 4 of 4, 47 to 71 s |
+| Legendary | 5.25 | 5.07 | 5.16 | 4 of 4, 47 to 63 s |
+| Easy, unarmed (today's game) | 1.38 | 0.80 | 1.09 | 2 of 4, two ran to 300 s |
+
+Hard and Legendary are level, and Medium is close behind; only Easy is clearly apart. Four matches a level cannot
+separate them, and in a mirror match a sharper attacker also meets a sharper rival, so this score may not be able to.
+Matches between two different levels would answer it; none were flown, and no number was tuned to force the order. The
+armed Easy makes more combat than today's Easy. Medium and Hard were not flown unarmed.
+
+**Found, not changed:** this doc, the generator's comment and the cell's description say the arena has no fauna. The
+Charge standard's wildlife (`ChargeWildlife.asset`, which lists this mode) does put creatures in the heart, and the
+Mantas plant bombs on them. The text is out of date.
+
+Nothing has been opened in Unity.
 
 ## Known limits, to confirm in the editor
 
