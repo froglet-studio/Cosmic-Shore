@@ -65,6 +65,21 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Editor waits: the Play snapshot copies only what Unity saves, git is asked once a session, the compile timer measures to usable (2026-12-28)
+
+Never opened in Unity: checked by the reference compile (editor configuration) and the ship gates only. Editor-only code; nothing that ships changes. Files: `Assets/_Scripts/Editor/PlayModeSOProtector.cs`, `Assets/_Scripts/Editor/FrogletTools/FrogletGit.cs`, `Assets/_Scripts/Editor/Diagnostics/BugHuntAutoSend.cs`, `CompileTimingMonitor.cs`, `DiagnosticsWindow.cs`.
+
+**Verify in editor**
+
+1. Test Runner, Edit Mode, `PlayModeSOProtectorTests`: all 8 pass.
+2. Press Play from Menu_Main. `Library/PlayModeSOSnapshot` exists and is empty (before this change it filled with about 52,000 files). Stop: the folder is gone.
+3. In Play, change a value on an asset under `Assets/_SO_Assets` in the Inspector and press Ctrl+S. Stop. The asset is back to its value from before Play, and the console says "Restored 1 _SO_Assets file(s)".
+4. The same as 3, with Play pressed from a scene other than Bootstrap (SceneBootstrapper stops and restarts Play).
+5. In Play, create a new ScriptableObject under `Assets/_SO_Assets`, change a value, press Ctrl+S, stop. The new asset keeps the value (it must not go back to what it was created with).
+6. With GitHub Desktop or Task Manager showing processes: save a script twice within a few minutes. After the second compile no `git.exe` starts (before this change three started after every compile, plus a fetch).
+7. Pull a commit while the editor is open. After the reload one `git fetch` of `bugledger/<user>` runs (the fix sync still follows a pull at once).
+8. FrogletTools, Diagnostics, Compile Timing: press Start, make a one-line edit and save. Without touching the window the new row appears with a seventh value, "Median usable" shows under "Median total", and usable is not smaller than total. An older `compile-timing.csv` is now beside it as `compile-timing.previous-<time>.csv`.
+
 ### 🔴 B45 in Tollway: a filmed match that runs under 20 fps stops its live video (`claude/awesome-edison-92t0hw`, 2026-12-28, Yash) — REF-COMPILED (player and editor, 0 errors in project code), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED, CAUSE NOT PROVEN ON A GPU
 
 **What landed.** `LiveVideoFrameFloor` (new) and `ReplayLiveRecorder.StandDown`: while Unity Recorder films a match in
@@ -50325,3 +50340,17 @@ pass headless; the Unity compile and the look, feel and frame rate were not chec
 - [ ] Fly the Scarab, then the Squirrel, in the same mode: does the Scarab still feel slow to turn? Full speed from a stop takes about 1.8 s.
 - [ ] Scarab in Scarab Scramble, Tollway and Regatta: the quicker nose does not make it twitchy or change who wins.
 - [ ] Test Runner, EditMode: `ScarabRallyObstaclesTests`, `ScarabRallyCourseTests`, `ScarabRallyRuinsTests`.
+
+## 🔴 Pausing is off while a match loads (2026-12-29, `claude/upbeat-knuth-wyea8b`, NOT RUN IN EDITOR)
+
+beautifulb628's Scarab Rally stood at 60% on "Settling the arena" for three minutes (Bug Ledger E-9d9bb848ee): the game
+was paused while it loaded, and a laid prism waits on game time before it appears. The hang came back in Amoebius with one
+press of Escape as the race loaded, and is gone with the fix (14 presses, loaded in 3.7 s). `PauseSystem.BeginMatchLoad`
+now refuses a pause from the launch until the connecting screen is done, in every mode. Not run in Unity.
+
+- [ ] Launch Scarab Rally at I1 and press Escape several times while it loads: it loads past 60% and the race starts.
+- [ ] The same from a menu screen other than Home, and with LT / RT pressed on a pad while the splash is up.
+- [ ] Once the race is running, Escape and the pad's Select still open the pause menu and stop the race; Resume starts it.
+- [ ] Pause, then Main Menu, then launch another mode: it loads and is not frozen. The menu still pauses off Home.
+- [ ] A two-player match loads on both machines, and a guest can open the pause menu once the race runs.
+- [ ] Test Runner, EditMode: `PauseDuringLoadTests`.
