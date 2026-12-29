@@ -168,7 +168,8 @@ three are the whole of its retirement. An unfrozen bomb flies on until one of th
   launches you along the nose (`VesselImpulseByExplosionEffectSO`); only the trigger bombs push
   away from themselves.
 - **Strength:** the blast's own impulse, `blast scale / ExplosionDuration (1.2 s)`, ×
-  `selfLaunchMultiplier` (**4.5** — three times the 1.5 it first shipped at) — **full at the bomb,
+  `selfLaunchMultiplier` (**11.25** since the 20-80 blast of 2026-11-20: a blast 2.5 times smaller, a multiplier
+  2.5 times larger, the same launch; it was 4.5 on the 50-200 blast) — **full at the bomb,
   easing to half at the blast's edge** (`selfLaunchEdgeStrength` 0.5), nothing outside it — over
   `selfLaunchSeconds` (1 s, cosine ease-out).
 - **Its own ceiling.** Every shove a vessel takes shares `VesselTransformer`'s **100 u/s**
@@ -407,12 +408,12 @@ launch only pays in a race if it can be steered, which Garrett declined on 2026-
 | `pressureForMinBomb` / `pressureForMaxBomb` / `pressureExponent` | 0.1 / 0.95 / 1 | Pressure window → size 0..1 |
 | `ammoIndex` / `minAmmoCost` / `maxAmmoCost` | 1 / 0.08 / 0.35 | Ammo per tap / full squeeze |
 | `projectileSpeed` | 180 | Muzzle speed over the hull's; the bomb then cruises at that velocity, unlimited range |
-| `minProjectileScale` / `maxProjectileScale` | 2.5 / 5 | Bomb diameter — small on purpose |
+| `minProjectileScale` / `maxProjectileScale` | 2 / 4 | Bomb diameter — small on purpose |
 | `sideYawDegrees` | 3 | LT left / RT right |
-| `minBlastScale` / `maxBlastScale` | 50 / 200 | Blast diameter → reach (½) and launch strength |
-| `selfLaunchMultiplier` / `selfLaunchCeiling` / `selfLaunchSeconds` / `selfLaunchEdgeStrength` | 4.5 / 300 / 1 / 0.5 | The launch away from the bomb |
+| `minBlastScale` / `maxBlastScale` | 20 / 80 (since 2026-11-20; were 50 / 200) | Blast diameter → reach (½: 10 to 40 u) and launch strength |
+| `selfLaunchMultiplier` / `selfLaunchCeiling` / `selfLaunchSeconds` / `selfLaunchEdgeStrength` | 11.25 / 300 / 1 / 0.5 | The launch away from the bomb |
 | `fallbackDangerColor` / `sideHueShift` | (1, 0.072, 0.105) / 0.045 | Danger shade per trigger |
-| `aiFireStickBand` / `aiFreezeDistance` / `aiDetonateBehindDistance` / `aiFireIntervalSeconds` | 0.35 / 18 / 10 / 0.6 | Autopilot |
+| `aiFireStickBand` / `aiFreezeDistance` / `aiDetonateBehindDistance` / `aiFireIntervalSeconds` | 0.35 / 4.6 / 14 / 0.6 | Autopilot |
 | `aiLaunchAimDegrees` / `aiLaunchMinSeparation` / `aiLaunchMinRange` | 25 / 6 / 100 | Autopilot: aimed launch (180 = unaimed) |
 | `fireEvent` / `detonateEvent` | empty | FMOD — ship silent until audio authors them (LOCKED convention) |
 
