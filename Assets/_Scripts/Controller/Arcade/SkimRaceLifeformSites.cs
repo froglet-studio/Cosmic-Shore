@@ -11,8 +11,9 @@ namespace CosmicShore.Gameplay
     /// profile; every plant grows, is grazed, withers to its heart and is re-seeded by the same law as in any cell.
     ///
     /// <para><b>The ladder</b> (Bidipta, 2026-12-26: keep the tracks, add the cell's own flora and fauna, inspired by
-    /// Slingshot's environment): a clear lane round the ribbon that narrows from 200 u at I1 to 35 u at I4 (Yash,
-    /// 2026-12-27: "in intensity 2, 3, 4 things need to be more closer to the track"; it was 250, 140, 85, 50). I1
+    /// Slingshot's environment): a clear lane round the ribbon that narrows from 250 u at I1 to 35 u at I4 (Yash,
+    /// 2026-12-27: "in intensity 2, 3, 4 things need to be more closer to the track"; it was 250, 140, 85, 50. I1 went
+    /// to 200 that day and back to 250 on 2026-12-29: Bidipta, "less crowded with flora and fauna at distances"). I1
     /// sows only far beds out in the cell. From I2 a WREATH of beds stands round some crystal markers, in the marker's own
     /// plane, so the lane through its middle stays open (Slingshot's belts round a corner, grown instead of laid).
     /// From I3 hanging baskets sit above the lane's edge, so what roots there trails down beside the lane.</para>
@@ -70,7 +71,7 @@ namespace CosmicShore.Gameplay
             public int SiteCount => FarBeds + Wreaths * BedsPerWreath + Baskets;
         }
 
-        /// <summary>The ladder, I1-I4 (clamped). Plants per rung, in the spawn profiles: 10, 20, 28, 40. Some candidates
+        /// <summary>The ladder, I1-I4 (clamped). Plants per rung, in the spawn profiles: 5, 20, 28, 40. Some candidates
         /// are skipped where another pass of the ribbon runs near (the I3 dumbbell's two lanes are 120 u apart) or past
         /// the cell's reach (its west circle), so the counts leave room. Far beds sit nearer the ribbon on each rung
         /// too, so the plants stand round the race and not out in the cell.</summary>
@@ -78,7 +79,7 @@ namespace CosmicShore.Gameplay
         {
             switch (Mathf.Clamp(intensity, 1, 4))
             {
-                case 1: return new Rung { Clear = 200f, FarBeds = 14, FarMin = 200f, FarSpan = 300f, FaunaCorridor = 200f };
+                case 1: return new Rung { Clear = 250f, FarBeds = 8, FarMin = 250f, FarSpan = 300f, FaunaCorridor = 250f };
                 case 2: return new Rung { Clear = 90f, FarBeds = 10, FarMin = 100f, FarSpan = 220f,
                                           Wreaths = 4, BedsPerWreath = 3, FaunaCorridor = 90f };
                 case 3: return new Rung { Clear = 55f, FarBeds = 16, FarMin = 70f, FarSpan = 180f,
