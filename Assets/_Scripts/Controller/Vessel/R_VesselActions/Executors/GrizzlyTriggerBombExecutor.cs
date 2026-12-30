@@ -593,12 +593,17 @@ namespace CosmicShore.Gameplay
         /// forward and the bomb is close behind. Worked on EVERY peer from its own copy of the hull and the bomb,
         /// because each peer keeps its own copy of the pool and sizes the next bomb from it.
         /// </summary>
+        /// <summary>SPACE level 5, Wide Pop: a clean pop counts from further away. Read off the replicated upgrade bits
+        /// at the pop, so every peer pays the same pop the same way.</summary>
+        bool WidePopActive() =>
+            _status?.ElementalAbilityHandler != null && _status.ElementalAbilityHandler.IsUpgradeActive(Element.Space);
+
         void PayCleanPop(Slot s, Vector3 blastPos, float blastScale, float size01, bool rushing)
         {
             if (_status == null || _resources == null) return;
             var hull = _status.Transform;
             if (!hull || !TryGetAmmo(out _)) return;
-            if (!config.IsCleanPop(hull.position - blastPos, hull.forward, rushing, blastScale * 0.5f)) return;
+            if (!config.IsCleanPop(hull.position - blastPos, hull.forward, rushing, blastScale * 0.5f, WidePopActive())) return;
             _resources.ChangeResourceAmount(config.AmmoIndex, config.CleanPopRefundForSize(size01));
             OnCleanPop?.Invoke(s.Side);
         }
