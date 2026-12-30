@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using CosmicShore.Core;
 using CosmicShore.Gameplay;
 using Reflex.Attributes;
@@ -208,51 +207,16 @@ namespace CosmicShore.UI
             SyncWorldCover();
         }
 
-        const float CoverSearchSeconds = 2f;
-        const float CoverSearchInterval = 0.25f;
-
-        static readonly List<Image> s_images = new();
-
-        Image _worldCover;
-        float _coverSearchUntil;
-        float _nextCoverSearch;
+        readonly WindowCoverSearch _worldCover = new();
 
         /// <summary>
-        /// While this window is open and its backing is solid, the world camera draws only what shows past it
-        /// (<see cref="HiddenWorldCrop"/>). The backing is found by what it is - a plain, solid Image across the
-        /// screen - so every window gets it with nothing to wire. It is looked for in the first seconds after the
-        /// window opens, and again when the one found goes away (the configure window swaps its panels).
+        /// While this window is open, the world camera draws only what shows past its backing
+        /// (<see cref="HiddenWorldCrop"/>).
         /// </summary>
         void SyncWorldCover()
         {
-            if (!isOn) { DropWorldCover(); return; }
-
-            float now = Time.unscaledTime;
-            if (_worldCover && !_worldCover.isActiveAndEnabled)
-            {
-                DropWorldCover();
-                _coverSearchUntil = now + CoverSearchSeconds;
-            }
-
-            if (_worldCover || now > _coverSearchUntil || now < _nextCoverSearch) return;
-            _nextCoverSearch = now + CoverSearchInterval;
-
-            GetComponentsInChildren(false, s_images);
-            foreach (var image in s_images)
-            {
-                if (image.sprite || image.material != image.defaultMaterial || !HiddenWorldCrop.Hides(image)) continue;
-                _worldCover = image;
-                HiddenWorldCrop.AddCover(image);
-                break;
-            }
-            s_images.Clear();
-        }
-
-        void DropWorldCover()
-        {
-            if (_worldCover is null) return;
-            HiddenWorldCrop.RemoveCover(_worldCover);
-            _worldCover = null;
+            if (isOn) _worldCover.Tick(this);
+            else _worldCover.Drop();
         }
 
         void SetBackdropActive(bool active)
@@ -275,7 +239,7 @@ namespace CosmicShore.UI
         /// </summary>
         protected virtual void OnDisable()
         {
-            DropWorldCover();
+            _worldCover.Drop();
             if (!isOn) return;
 
             isOn = false;
@@ -395,7 +359,7 @@ namespace CosmicShore.UI
 
                 PlayMenuAudio(MenuAudioCategory.OpenView);
                 isOn = true;
-                _coverSearchUntil = Time.unscaledTime + CoverSearchSeconds;
+                _worldCover.Begin();
                 // The window never deactivates, so its entrances last played behind it at scene load.
                 KitEntrance.ReplayUnder(transform);
                 OnModalOpened?.Invoke();
@@ -423,7 +387,7 @@ namespace CosmicShore.UI
 
             PlayMenuAudio(MenuAudioCategory.CloseView);
             isOn = false;
-            DropWorldCover();
+            _worldCover.Drop();
 
             if (ModalType != ModalWindows.SETTINGS)
             {

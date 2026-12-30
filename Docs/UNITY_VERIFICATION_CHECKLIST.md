@@ -46009,6 +46009,22 @@ run offline: every species grew whole, stayed still when finished and mended aft
    danger, Space is wide and thin. Thumbnails draw.
 8. Two players in one of the cells: each mushroom stands in the same place, at the same height and turn, on both screens.
 
+## 🔴 One picture of the world behind the other menu windows (2026-12-30, `claude/lucid-darwin-g7f77w`, NOT RUN IN UNITY)
+
+`HiddenWorldStill`, `WindowCoverSearch`, `ScreenSwitcher.WorldCover`. Run in Amoebius (Hangar, Port, Codex, Arcade, a game's
+window over it, Toy Box, Home between them): the picture comes and goes with each. Amoebius ignores `Camera.rect`, so the
+strip behind the top bar can only be judged in Unity. About 6 minutes, on a PC with built-in graphics; on a graphics card
+first type `menuworld still` in the Diagnostics overlay (Ctrl+D).
+
+- [ ] Frame rate with the Arcade open: `ab "menuworld live" "menuworld still" 20 4`. Write both in the 12-30 row of
+      `Docs/PERFORMANCE_OPTIMIZATION.md`. Then the Hangar, the Toy Box, the Port.
+- [ ] Open the Arcade, Arena, Toy Box, a toy, Voyage, Hangar, Port, Codex, Profile and the weekly leaderboard. **Pass:** the faint
+      world behind each has the same colours as with `menuworld live`, with no flash or black frame as it opens or closes.
+- [ ] The strip behind the top bar still moves, and is not stretched.
+- [ ] The picture holds the plants, the creatures and the cell's wall, not only the sky and the prisms.
+- [ ] Toy Box, a toy, fly it: the flight is drawn whole from its first frame. Same for a double tap on Home and a match started.
+- [ ] Resize the Game view with the Arcade open. **Pass:** the faint world fits the new shape.
+
 ## 🔴 Built-in GPUs: lighter graphics defaults, no live match video, no hidden Toy Box preview (2026-12-23, `claude/lucid-darwin-g7f77w`, NOT RUN IN EDITOR)
 
 Before (Bidipta's PC, Ryzen 5 7530U with built-in Radeon, 1080p, High, commit d5af87a426, `bugledger/bidipta`): Skim
