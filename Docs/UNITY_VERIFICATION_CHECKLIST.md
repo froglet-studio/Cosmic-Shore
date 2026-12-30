@@ -65,6 +65,29 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Squirrel: the crystal becomes the boost ring for guests too (`claude/fix-squirrel-ring-morph-guest`, 2026-12-30, Bidipta) — REF-COMPILED, NOT COMPILED IN UNITY, NOT PLAYED, CAUSE LIKELY BUT NOT PROVEN
+
+**What landed.** `SquirrelCrystalMorph` takes the ring its own pickup laid (`CrystalPickupDispatch`, `PickupRingMatch`) instead
+of any ring within 60 u of the collect, which a fast guest had already flown past when its pickup came back from the host. The
+"no usable Shielded boost ring" warning now lists each ring it refused, the check that refused it and the distance. Where the ring
+is laid, its boost and its colours are unchanged. Record: `SQUIRREL_CRYSTAL_MORPH.md` §3.
+
+**Verify in editor.**
+1. Test Runner, EditMode: `PickupRingMatchTests` and `CrystalMorphPanelCensusTests` pass.
+2. Two machines, a host and a guest, both on Squirrel in Skim Race. On both, turn on FrogletTools ▸ Toolbox ▸ Logging ▸
+   CrystalMorph before the match.
+3. The guest threads at least ten rings at full boost. Each time the crystal opens and its plates fly to the ring ahead; the
+   crystal does not hang still and fade. The guest's console has no "no usable Shielded boost ring".
+4. To prove the cause: read the guest's "took ring #1 N u from the collect" lines. Distances over 60 are pickups the old
+   check refused. If all are under 60, the cause was something else.
+5. If the warning still appears, copy its "Rings refused" part: it names the check. "0 ring(s) seen" is a second pickup inside
+   0.15 s, which lays no ring by design.
+6. Both on the same team, taking crystals close together: each crystal goes to its own pilot's ring.
+7. By eye, on the guest: the plates can now fly well over 60 u in about 0.4 s. Does it read as the crystal becoming the ring?
+8. The host's own pickups, and solo play, look as before.
+
+---
+
 ### 🔴 B45 in Tollway: a filmed match that runs under 20 fps stops its live video (`claude/awesome-edison-92t0hw`, 2026-12-28, Yash) — REF-COMPILED (player and editor, 0 errors in project code), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED, CAUSE NOT PROVEN ON A GPU
 
 **What landed.** `LiveVideoFrameFloor` (new) and `ReplayLiveRecorder.StandDown`: while Unity Recorder films a match in
