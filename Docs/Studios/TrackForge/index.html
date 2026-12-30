@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track Forge</title>
+<meta name="claude:search" content="Track Forge: a design tool for the race tracks of Cosmic Shore's Time games. Pick one of six vessels (Squirrel, Stoat, Dolphin, Manta, Scarab, Grizzly) and an intensity, describe a track in plain words or roll one, and see a three-dimensional, non-symmetrical circuit drawn from a parametric curve after real racing circuits. Dark space scene with a 3D track view, a lap timeline of turns, climbs and speed, switches for gates, crystals, obstacles and scenery, and an export for the game. A track editor, circuit generator, level design lab.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* One dark world: the HyperSea at night. Stage in the middle, recipe dock on the right, the lap along the bottom. */
+  --bg:#060912; --panel:#0d1322; --panel-2:#131b2e; --line:#23304a; --fg:#e9eefb; --dim:#91a1bf;
+  --accent:#ffa700; --jade:#13fff2; --danger:#ff3b4b; --good:#6dffb0;
+  --font-display:'Chakra Petch', 'Trebuchet MS', sans-serif; --font-body:'Atkinson Hyperlegible', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 14px/1.4 var(--font-body); overflow: hidden; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.app { height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) 380px; grid-template-rows: auto minmax(0, 1fr) auto; }
+
+/* top bar */
+.top { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.brand { font: 700 19px var(--font-display); letter-spacing: .04em; white-space: nowrap; }
+.brand small { font: 400 12px var(--font-body); color: var(--dim); margin-left: 8px; letter-spacing: 0; }
+.chips { display: flex; gap: 4px; flex-wrap: wrap; }
+.chip { background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; cursor: pointer; font: 600 13px var(--font-display); color: var(--dim); position: relative; }
+.chip:hover { color: var(--fg); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #1a1200; }
+.chip .tick { position: absolute; top: -5px; right: -4px; width: 11px; height: 11px; border-radius: 50%; background: var(--good); border: 2px solid var(--panel); }
+.chip .tick.stale { background: var(--dim); }
+.top .game { margin-left: auto; text-align: right; font-size: 12px; color: var(--dim); max-width: 46ch; }
+.top .game b { color: var(--fg); font: 600 14px var(--font-display); }
+
+/* stage */
+.stage { position: relative; min-width: 0; min-height: 0; background: radial-gradient(ellipse at 50% 40%, #0c1428 0%, #060912 70%); }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.stage canvas:active { cursor: grabbing; }
+.hud { position: absolute; pointer-events: none; font-size: 12px; color: var(--dim); text-shadow: 0 1px 3px #000; }
+.hud.tl { left: 12px; top: 10px; max-width: 44ch; }
+.hud.tl b { display: block; font: 600 15px var(--font-display); color: var(--fg); }
+.hud.bl { left: 12px; bottom: 10px; }
+.viewbar { position: absolute; right: 10px; top: 10px; display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.viewbar button, .btn { background: rgba(19, 27, 46, .88); border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; cursor: pointer; font-size: 12.5px; color: var(--fg); }
+.viewbar button[aria-pressed="true"] { border-color: var(--jade); color: var(--jade); }
+.btn:hover, .viewbar button:hover { border-color: var(--dim); }
+.btn.go { background: var(--accent); border-color: var(--accent); color: #1a1200; font-weight: 700; }
+.btn.small { padding: 3px 7px; font-size: 12px; }
+.btn:disabled { opacity: .45; cursor: default; }
+.ramp { display: inline-block; width: 110px; height: 7px; border-radius: 4px; vertical-align: middle; margin: 0 6px; }
+.warn { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); background: rgba(255, 59, 75, .14); border: 1px solid var(--danger); color: #ffd4d8; border-radius: 6px; padding: 5px 10px; font-size: 12.5px; max-width: 80%; }
+
+/* dock */
+.dock { background: var(--panel); border-left: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.tabs { display: flex; border-bottom: 1px solid var(--line); }
+.tabs button { flex: 1; background: none; border: 0; border-bottom: 2px solid transparent; padding: 9px 2px; cursor: pointer; font: 600 13px var(--font-display); color: var(--dim); }
+.tabs button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
+.pane { overflow: auto; padding: 12px; min-height: 0; flex: 1; }
+.pane h3 { font: 600 13px var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--dim); margin: 16px 0 6px; }
+.pane h3:first-child { margin-top: 0; }
+.pane p { margin: 4px 0 8px; color: var(--dim); font-size: 12.5px; }
+.card { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; margin-bottom: 8px; }
+.card .who { font: 600 14px var(--font-display); }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 1px 10px; font-size: 12.5px; margin-top: 5px; }
+.kv span:nth-child(odd) { color: var(--dim); }
+textarea, input[type=text], input[type=number], select { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; width: 100%; }
+textarea { resize: vertical; min-height: 58px; }
+textarea:focus, input:focus, select:focus, button:focus-visible { outline: 2px solid var(--jade); outline-offset: 1px; }
+.row { display: flex; gap: 6px; align-items: center; margin: 6px 0; flex-wrap: wrap; }
+.row > .grow { flex: 1; min-width: 0; }
+.dial { display: grid; grid-template-columns: 92px minmax(0, 1fr) 40px; align-items: center; gap: 8px; margin: 5px 0; }
+.dial label { font-size: 13px; }
+.dial output { text-align: right; font: 600 12.5px var(--font-display); color: var(--jade); }
+.dial .hint { grid-column: 1 / -1; font-size: 11.5px; color: var(--dim); margin-top: -4px; }
+input[type=range] { width: 100%; accent-color: var(--accent); margin: 0; }
+.note { font-size: 12px; color: var(--dim); }
+.heard { font-size: 12.5px; color: var(--good); margin: 4px 0; min-height: 1.2em; }
+.heard.none { color: var(--dim); }
+.eg { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 2px; }
+.eg button { background: none; border: 1px dashed var(--line); border-radius: 12px; padding: 2px 8px; font-size: 11.5px; color: var(--dim); cursor: pointer; }
+.eg button:hover { color: var(--fg); border-color: var(--dim); }
+.item { border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; margin-bottom: 7px; background: var(--panel-2); }
+.item .head { display: flex; align-items: center; gap: 8px; }
+.item .head b { font: 600 13.5px var(--font-display); flex: 1; }
+.tag { font-size: 10.5px; border: 1px solid var(--line); border-radius: 10px; padding: 0 6px; color: var(--dim); white-space: nowrap; }
+.tag.lab { border-color: var(--accent); color: var(--accent); }
+.swatch { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.switch { appearance: none; width: 32px; height: 18px; border-radius: 9px; background: var(--line); position: relative; cursor: pointer; flex: none; border: 0; padding: 0; }
+.switch::after { content: ''; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--dim); transition: left .12s; }
+.switch:checked { background: var(--jade); }
+.switch:checked::after { left: 16px; background: #052a28; }
+.x { background: none; border: 0; color: var(--dim); cursor: pointer; font-size: 16px; line-height: 1; padding: 2px 4px; }
+.x:hover { color: var(--danger); }
+.checks { list-style: none; margin: 0 0 8px; padding: 0; font-size: 13px; }
+.checks li { display: flex; gap: 8px; padding: 3px 0; border-bottom: 1px solid var(--line); }
+.checks li span:first-child { width: 14px; flex: none; font-weight: 700; }
+.ok { color: var(--good); } .bad { color: var(--danger); }
+table { border-collapse: collapse; width: 100%; font-size: 12px; }
+th, td { text-align: right; padding: 2px 5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+th { color: var(--dim); font-weight: 400; }
+td:first-child, th:first-child { text-align: left; }
+.mono { font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace; word-break: break-word; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 7px 8px; color: var(--fg); }
+ul.plain { margin: 4px 0 8px; padding-left: 18px; color: var(--dim); font-size: 12.5px; }
+
+/* bottom: stats, the lap, the ladder */
+.bottom { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) 380px; background: var(--panel); border-top: 1px solid var(--line); min-width: 0; }
+.lapwrap { min-width: 0; padding: 8px 12px 8px; border-right: 1px solid var(--line); }
+.tiles { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin-bottom: 7px; }
+.tile { background: var(--panel-2); border: 1px solid var(--line); border-radius: 7px; padding: 4px 8px 5px; min-width: 0; }
+.tile i { display: block; font-style: normal; font-size: 11px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile b { display: block; font: 600 16px var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile s { display: block; text-decoration: none; font-size: 11px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile.flag { border-color: var(--danger); } .tile.flag b { color: var(--danger); }
+.lap { position: relative; height: 112px; }
+.lap canvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+.ladder { padding: 8px 12px; min-width: 0; }
+.ladder h4 { margin: 0 0 4px; font: 600 12px var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+.ladder tr.rung { cursor: pointer; }
+.ladder tr.rung:hover td { color: var(--jade); }
+.ladder tr.on td { color: var(--accent); font-weight: 700; }
+.ladder .note { margin-top: 5px; }
+
+@media (max-width: 900px) {
+  body { overflow: auto; }
+  .app { height: auto; display: block; }
+  .stage { height: 58vh; min-height: 320px; }
+  .dock { border-left: 0; border-top: 1px solid var(--line); }
+  .pane { max-height: none; }
+  .bottom { display: block; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .top .game { margin-left: 0; text-align: left; }
+  .lapwrap { border-right: 0; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">Track Forge<small>Time-game tracks for Cosmic Shore</small></div>
+    <div class="chips" id="vesselChips" role="group" aria-label="Vessel"></div>
+    <div class="chips" id="rungChips" role="group" aria-label="Intensity"></div>
+    <div class="game" id="gameLine"></div>
+  </header>
+
+  <main class="stage" id="stageWrap">
+    <canvas id="stage" aria-label="3D view of the track"></canvas>
+    <div class="hud tl" id="hudTitle"></div>
+    <div class="viewbar" id="viewbar"></div>
+    <div class="hud bl" id="hudLegend"></div>
+    <div class="warn" id="warn" hidden></div>
+  </main>
+
+  <aside class="dock">
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="pane" id="pane" role="tabpanel"></div>
+  </aside>
+
+  <section class="bottom">
+    <div class="lapwrap">
+      <div class="tiles" id="tiles"></div>
+      <div class="lap"><canvas id="lap" aria-label="One lap: turns, climbs, speed and where things sit"></canvas></div>
+    </div>
+    <div class="ladder" id="ladder"></div>
+  </section>
+</div>
+
+<script src="track.js"></script>
+<script>
+'use strict';
+(function () {
+const TF = window.TrackForge;
+const $ = (s) => document.querySelector(s);
+const VKEYS = Object.keys(TF.VESSELS);
+const STORE = 'trackforge.v1';
+const NUCLEUS = 391.9;   // the cell's nucleus radius (RaceCourseSource.cs); the shell's inner edge is 480 u
+
+// ------------------------------------------------------------------ small helpers
+function el(tag, props) {
+  const e = document.createElement(tag);
+  let value;
+  if (props) for (const k in props) {
+    const v = props[k];
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k === 'value') value = v;
+    else if (k === 'checked') e.checked = !!v;
+    else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
+    else if (v === true) e.setAttribute(k, '');
+    else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  for (let i = 2; i < arguments.length; i++) {
+    const c = arguments[i];
+    if (c == null || c === false) continue;
+    if (Array.isArray(c)) c.forEach((x) => { if (x != null && x !== false) e.append(x.nodeType ? x : document.createTextNode(String(x))); });
+    else e.append(c.nodeType ? c : document.createTextNode(String(c)));
+  }
+  if (value !== undefined) e.value = value;
+  return e;
+}
+const fmt = (x, d) => (isFinite(x) ? Number(x).toLocaleString('en-US', { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0 }) : '-');
+const secs = (s) => (s >= 90 ? Math.floor(s / 60) + ' min ' + String(Math.round(s % 60)).padStart(2, '0') + ' s' : fmt(s, 1) + ' s');
+const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
+const lerp = (a, b, t) => a + (b - a) * t;
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+
+// what each kind of thing looks like on the stage and the lap strip (lab drawing colours, not game colours)
+const KIND = {
+  gate: ['#ffa700', 'ring'], ring: ['#ffa700', 'ring'], hoop: ['#13fff2', 'ring'], tube: ['#c58bff', 'ring'],
+  crystal: ['#7ad7ff', 'diamond'], moon: ['#b9c4dc', 'disc'], belt: ['#7f8db0', 'disc'], mover: ['#ff7ad1', 'tri'], door: ['#ff3b4b', 'square'],
+  blocks: ['#8fa0c4', 'square'], obstacle: ['#c9b18a', 'square'], keg: ['#ff6a2b', 'square'], chalk: ['#e9eefb', 'dot'], ruin: ['#a89a80', 'tri'],
+  flora: ['#6dffb0', 'disc'], fauna: ['#ffd36b', 'disc'], setpiece: ['#5aa0ff', 'tri'], start: ['#ffffff', 'dot'],
+};
+const DIALS = [
+  ['size', 'Size', 'Hugs the nucleus, or fills the cell.'],
+  ['corners', 'Corners', 'How much the line wanders off the base outline.'],
+  ['tight', 'Tightness', 'How far under today\'s widest corner the tightest may go.'],
+  ['height', 'Height', 'How far the track leaves its plane.'],
+  ['twist', 'Twist', 'How much the ribbon banks and rolls.'],
+];
+const EXAMPLES = [
+  'long and fast like Spa with a loop and a dive, very tall',
+  'tight technical streets, two hairpins and a chicane, more walls',
+  'figure of eight with a corkscrew, banked, no ruins',
+];
+
+// ------------------------------------------------------------------ state
+const state = { vessel: 'squirrel', intensity: 2, recipes: {}, tab: 'track', colour: 'speed', mode: 'orbit', playing: true, heard: null, localConfirmed: {} };
+VKEYS.forEach((v) => { state.recipes[v] = TF.defaultRecipe(v); });
+let confirmed = {};         // vessel -> { line, at } as read from the shared store
+let dbState = 'local';      // 'local' | 'loading' | 'shared'
+let db = null, downloads = null;
+
+function applySaved(d) {
+  if (!d || typeof d !== 'object') return;
+  if (TF.VESSELS[d.vessel]) state.vessel = d.vessel;
+  if (d.intensity >= 1 && d.intensity <= 4) state.intensity = Math.round(d.intensity);
+  if (d.recipes) VKEYS.forEach((v) => { if (d.recipes[v]) state.recipes[v] = TF.normalizeRecipe(Object.assign({}, d.recipes[v], { vessel: v })); });
+  if (d.localConfirmed && typeof d.localConfirmed === 'object') state.localConfirmed = d.localConfirmed;
+  if (d.tab) state.tab = d.tab;
+}
+try { applySaved(JSON.parse(localStorage.getItem(STORE) || 'null')); } catch (e) { /* storage may be off: defaults stand */ }
+const hot = window.claude && window.claude.hot;
+if (hot && hot.data) applySaved(hot.data);
+const snapshot = () => ({ vessel: state.vessel, intensity: state.intensity, recipes: state.recipes, localConfirmed: state.localConfirmed, tab: state.tab });
+function save() { try { localStorage.setItem(STORE, JSON.stringify(snapshot())); } catch (e) { /* not kept */ } }
+if (hot && hot.snapshot) hot.snapshot(snapshot);
+
+const cur = () => { const r = state.recipes[state.vessel]; r.intensity = state.intensity; return r; };
+const vesselOf = () => TF.VESSELS[state.vessel];
+const gameOf = () => TF.GAMES[vesselOf().game];
+
+// ------------------------------------------------------------------ the track and what is drawn from it
+let track = null, ladder = [null, null, null, null], ladderTimer = 0, pending = false;
+let geo = null;             // left and right ribbon edges, colour index per point
+let rideF = 0, cursorAt = 0.25, clock = 0, dirty = true;
+
+function regen(keepDock) {
+  const r = cur();
+  track = TF.generate(r);
+  ladder = [null, null, null, null];
+  ladder[state.intensity - 1] = track.stats;
+  clearTimeout(ladderTimer);
+  ladderTimer = setTimeout(fillLadder, 320);
+  prep();
+  save();
+  renderHead(); renderTiles(); renderLadder(); drawLap();
+  if (!keepDock) renderDock(); else liveDock();
+  dirty = true;
+}
+function regenSoon() {   // a dragged slider regenerates at most once a frame
+  if (pending) return;
+  pending = true;
+  requestAnimationFrame(() => { pending = false; regen(true); });
+}
+function fillLadder() {
+  const r = cur();
+  for (let I = 1; I <= 4; I++) if (!ladder[I - 1]) ladder[I - 1] = TF.generate(Object.assign({}, r, { intensity: I })).stats;
+  renderLadder();
+}
+function prep() {
+  const n = track.n, L = new Array(n), R = new Array(n), ci = new Uint8Array(n), up = track.up;
+  let v0 = Infinity, v1 = 0, r0 = Infinity, r1 = 0;
+  const rad = new Float64Array(n), vLo = vesselOf().cruise * 0.5, vHi = vesselOf().top;
+  for (let i = 0; i < n; i++) {
+    const v = track.speed[i]; if (v < v0) v0 = v; if (v > v1) v1 = v;
+    rad[i] = Math.hypot(track.pts[i][0], track.pts[i][1], track.pts[i][2]); if (rad[i] < r0) r0 = rad[i]; if (rad[i] > r1) r1 = rad[i];
+  }
+  for (let i = 0; i < n; i++) {
+    const rt = cross(up[i], track.tan[i]);
+    L[i] = rt; R[i] = rt;
+    const t = state.colour === 'speed' ? (track.speed[i] - vLo) / Math.max(1e-6, vHi - vLo) : (rad[i] - r0) / Math.max(1e-6, r1 - r0);
+    ci[i] = clamp(Math.round(t * 31), 0, 31);
+  }
+  const road = track.objects.find((o) => o.kind === 'ribbon' && o.halfWidth);
+  geo = { road: road ? road.halfWidth : 0, right: L, ci: ci, v0: v0, v1: v1, r0: r0, r1: r1, endI: track.open ? Math.floor(track.endAt * n) : n };
+}
+
+// colour ramps: 32 steps, a lit top and a dark underside, so the eye can read which way the ribbon faces
+function ramp(stops) {
+  const out = [];
+  for (let i = 0; i < 32; i++) {
+    const t = i / 31 * (stops.length - 1), k = Math.min(stops.length - 2, Math.floor(t)), f = t - k;
+    out.push([0, 1, 2].map((c) => Math.round(lerp(stops[k][c], stops[k + 1][c], f))));
+  }
+  return { top: out.map((c) => 'rgb(' + c.join(',') + ')'), under: out.map((c) => 'rgb(' + c.map((x) => Math.round(x * 0.38)).join(',') + ')') };
+}
+const RAMPS = { speed: ramp([[255, 59, 75], [255, 167, 0], [19, 255, 242]]), height: ramp([[84, 104, 255], [130, 210, 255], [233, 238, 251]]) };
+
+// ------------------------------------------------------------------ the stage: a small 3D renderer on a 2D canvas
+const cv = $('#stage'), cx = cv.getContext('2d');
+let W = 300, H = 200, DPR = 1;
+const cam = { yaw: 0.65, pitch: 0.42, zoom: 1, pos: [0, 0, 0], f: [0, 0, 1], r: [1, 0, 0], u: [0, 1, 0], focal: 1 };
+
+const camDist = () => (gameOf().shell[1] * 2.3) / cam.zoom;
+function setCam() {
+  if (state.mode === 'ride') {
+    const a = TF.at(track, rideF);
+    cam.pos = [a.pos[0] - a.fwd[0] * 190 + a.up[0] * 62, a.pos[1] - a.fwd[1] * 190 + a.up[1] * 62, a.pos[2] - a.fwd[2] * 190 + a.up[2] * 62];
+    const tgt = [a.pos[0] + a.fwd[0] * 140, a.pos[1] + a.fwd[1] * 140, a.pos[2] + a.fwd[2] * 140];
+    cam.f = norm([tgt[0] - cam.pos[0], tgt[1] - cam.pos[1], tgt[2] - cam.pos[2]]);
+    cam.r = norm(cross(a.up, cam.f));
+    cam.focal = H * 0.8;
+  } else {
+    const d = camDist(), cp = Math.cos(cam.pitch);
+    cam.pos = [d * cp * Math.sin(cam.yaw), d * Math.sin(cam.pitch), -d * cp * Math.cos(cam.yaw)];
+    cam.f = norm([-cam.pos[0], -cam.pos[1], -cam.pos[2]]);
+    cam.r = norm(cross([0, 1, 0], cam.f));
+    cam.focal = Math.min(W, H) * 1.2;
+  }
+  cam.u = cross(cam.f, cam.r);   // Unity's left-handed axes: x right, y up, z forward
+}
+function proj(p) {
+  const dx = p[0] - cam.pos[0], dy = p[1] - cam.pos[1], dz = p[2] - cam.pos[2];
+  const z = dx * cam.f[0] + dy * cam.f[1] + dz * cam.f[2];
+  if (z < 12) return null;
+  const s = cam.focal / z;
+  return [W / 2 + (dx * cam.r[0] + dy * cam.r[1] + dz * cam.r[2]) * s, H / 2 - (dx * cam.u[0] + dy * cam.u[1] + dz * cam.u[2]) * s, z, s];
+}
+function fog(z) {
+  if (state.mode === 'ride') return clamp(1.15 - z / 2400, 0.12, 1);
+  return clamp(1.02 - (z - camDist()) / 2600, 0.22, 1);
+}
+
+function draw() {
+  setCam();
+  cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  cx.clearRect(0, 0, W, H);
+  const n = track.n, P = track.pts, hw = geo.road || (state.mode === 'ride' ? 7 : 15), rt = geo.right;   // a road is drawn at its real width
+  const pl = new Array(n), pr = new Array(n);
+  for (let i = 0; i < n; i++) {
+    pl[i] = proj([P[i][0] - rt[i][0] * hw, P[i][1] - rt[i][1] * hw, P[i][2] - rt[i][2] * hw]);
+    pr[i] = proj([P[i][0] + rt[i][0] * hw, P[i][1] + rt[i][1] * hw, P[i][2] + rt[i][2] * hw]);
+  }
+  const items = [];
+  for (let i = 0; i < geo.endI; i++) {
+    const j = (i + 1) % n;
+    if (!pl[i] || !pr[i] || !pl[j] || !pr[j]) continue;
+    items.push({ z: (pl[i][2] + pr[j][2]) / 2, k: 0, i: i, j: j });
+  }
+  track.objects.forEach((o) => {
+    if (o.kind === 'ribbon') return;
+    const q = proj(o.pos);
+    if (q) items.push({ z: q[2], k: 1, o: o, q: q });
+  });
+  const o0 = proj([0, 0, 0]);
+  if (o0) items.push({ z: o0[2], k: 2, q: o0 });
+  const ride = TF.at(track, rideF), rq = proj(ride.pos);
+  if (rq && state.mode !== 'ride') items.push({ z: rq[2] - 2, k: 3, q: rq });
+  const cq = proj(TF.at(track, cursorAt).pos);
+  if (cq) items.push({ z: cq[2] - 1, k: 4, q: cq });
+  items.sort((a, b) => b.z - a.z);
+
+  // the shell the track has to stay inside: drawn first, as two faint circles about the cell's centre
+  if (o0 && state.mode !== 'ride') {
+    const g = gameOf();
+    cx.lineWidth = 1; cx.setLineDash([4, 6]);
+    [g.shell[0], g.shell[1]].forEach((rr, k) => {
+      cx.strokeStyle = k ? 'rgba(145,161,191,.28)' : 'rgba(145,161,191,.18)';
+      cx.beginPath(); cx.arc(o0[0], o0[1], rr * o0[3], 0, 7); cx.stroke();
+    });
+    cx.setLineDash([]);
+  }
+
+  const R = RAMPS[state.colour];
+  for (let m = 0; m < items.length; m++) {
+    const it = items[m];
+    if (it.k === 0) {
+      const i = it.i, j = it.j, up = track.up[i];
+      const facing = (cam.pos[0] - P[i][0]) * up[0] + (cam.pos[1] - P[i][1]) * up[1] + (cam.pos[2] - P[i][2]) * up[2] >= 0;
+      cx.globalAlpha = fog(it.z);
+      cx.fillStyle = cx.strokeStyle = (facing ? R.top : R.under)[geo.ci[i]];
+      cx.lineWidth = 0.7;
+      cx.beginPath(); cx.moveTo(pl[i][0], pl[i][1]); cx.lineTo(pr[i][0], pr[i][1]); cx.lineTo(pr[j][0], pr[j][1]); cx.lineTo(pl[j][0], pl[j][1]); cx.closePath();
+      cx.fill(); cx.stroke();
+    } else if (it.k === 1) {
+      drawObject(it.o, it.q);
+    } else if (it.k === 2) {
+      const rr = NUCLEUS * it.q[3];
+      const gr = cx.createRadialGradient(it.q[0] - rr * 0.3, it.q[1] - rr * 0.35, rr * 0.05, it.q[0], it.q[1], rr);
+      gr.addColorStop(0, '#2a3a66'); gr.addColorStop(0.6, '#141d38'); gr.addColorStop(1, '#0a1022');
+      cx.globalAlpha = 1; cx.fillStyle = gr;
+      cx.beginPath(); cx.arc(it.q[0], it.q[1], rr, 0, 7); cx.fill();
+      cx.strokeStyle = 'rgba(145,161,191,.35)'; cx.lineWidth = 1; cx.stroke();
+    } else if (it.k === 3) {
+      cx.globalAlpha = 1; cx.fillStyle = '#fff'; cx.strokeStyle = '#ffa700'; cx.lineWidth = 2;
+      cx.beginPath(); cx.arc(it.q[0], it.q[1], 5, 0, 7); cx.fill(); cx.stroke();
+    } else {
+      cx.globalAlpha = 0.9; cx.strokeStyle = '#fff'; cx.lineWidth = 1.2; cx.setLineDash([3, 3]);
+      cx.beginPath(); cx.arc(it.q[0], it.q[1], Math.max(9, 40 * it.q[3]), 0, 7); cx.stroke(); cx.setLineDash([]);
+    }
+  }
+  cx.globalAlpha = 1;
+}
+
+function drawObject(o, q) {
+  const kd = KIND[o.kind] || ['#e9eefb', 'dot'], s = q[3];
+  cx.globalAlpha = fog(q[2]);
+  cx.strokeStyle = cx.fillStyle = kd[0];
+  if (kd[1] === 'ring') {
+    const rad = typeof o.size === 'number' ? o.size : 20, rt = cross(o.up, o.fwd);
+    cx.lineWidth = o.kind === 'gate' || o.kind === 'ring' ? 2 : 1.3;
+    cx.beginPath();
+    let ok = true;
+    for (let k = 0; k <= 18; k++) {
+      const a = k / 18 * Math.PI * 2, c = Math.cos(a) * rad, sn = Math.sin(a) * rad;
+      const p = proj([o.pos[0] + rt[0] * c + o.up[0] * sn, o.pos[1] + rt[1] * c + o.up[1] * sn, o.pos[2] + rt[2] * c + o.up[2] * sn]);
+      if (!p) { ok = false; break; }
+      if (k) cx.lineTo(p[0], p[1]); else cx.moveTo(p[0], p[1]);
+    }
+    if (ok) cx.stroke();
+    return;
+  }
+  const size = typeof o.size === 'number' ? o.size : 12;
+  const px = clamp(size * s, kd[1] === 'dot' ? 1.6 : 2.6, 26), x = q[0], y = q[1];
+  cx.beginPath();
+  if (kd[1] === 'diamond') { cx.moveTo(x, y - px * 1.3); cx.lineTo(x + px, y); cx.lineTo(x, y + px * 1.3); cx.lineTo(x - px, y); cx.closePath(); }
+  else if (kd[1] === 'square') cx.rect(x - px, y - px, px * 2, px * 2);
+  else if (kd[1] === 'tri') { cx.moveTo(x, y - px * 1.2); cx.lineTo(x + px, y + px * 0.8); cx.lineTo(x - px, y + px * 0.8); cx.closePath(); }
+  else cx.arc(x, y, px, 0, 7);
+  cx.fill();
+  if (o.added !== undefined) { cx.globalAlpha = 1; cx.strokeStyle = '#fff'; cx.lineWidth = 1.5; cx.stroke(); }
+}
+
+function fit() {
+  const r = cv.getBoundingClientRect();
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  W = Math.max(60, r.width); H = Math.max(60, r.height);
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  dirty = true;
+  if (track) drawLap();
+}
+
+// orbit by dragging, zoom with the wheel
+let drag = null;
+cv.addEventListener('pointerdown', (e) => { if (state.mode !== 'orbit') return; drag = { x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  cam.yaw -= (e.clientX - drag.x) * 0.008; cam.pitch = clamp(cam.pitch + (e.clientY - drag.y) * 0.008, -1.5, 1.5);
+  drag = { x: e.clientX, y: e.clientY }; dirty = true;
+});
+['pointerup', 'pointercancel'].forEach((t) => cv.addEventListener(t, () => { drag = null; }));
+cv.addEventListener('wheel', (e) => { e.preventDefault(); cam.zoom = clamp(cam.zoom * Math.exp(-e.deltaY * 0.0012), 0.5, 5); dirty = true; }, { passive: false });
+
+// ------------------------------------------------------------------ the lap strip
+const lc = $('#lap'), lx = lc.getContext('2d');
+function drawLap() {
+  const r = lc.getBoundingClientRect(), w = Math.max(80, r.width), h = Math.max(40, r.height);
+  lc.width = Math.round(w * DPR); lc.height = Math.round(h * DPR);
+  lx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  lx.clearRect(0, 0, w, h);
+  const n = track.n, padL = 46, x0 = padL, x1 = w - 6, X = (f) => x0 + (x1 - x0) * f;
+  const lanes = [['Things', 0, 16], ['Turn', 16, 30], ['Climb', 46, 30], ['Speed', 78, h - 80]];
+  lx.font = '11px ' + getComputedStyle(document.body).fontFamily; lx.textBaseline = 'middle';
+  const kMax = 1.15 / track.stats.floor;
+  // pieces as bands behind everything
+  cur().pieces.forEach((p) => {
+    const half = lerp(0.02, 0.06, p.size);
+    lx.fillStyle = 'rgba(255,167,0,.13)';
+    lx.fillRect(X(Math.max(0, p.at - half)), 16, X(Math.min(1, p.at + half)) - X(Math.max(0, p.at - half)), h - 18);
+    lx.fillStyle = 'rgba(255,167,0,.9)'; lx.textAlign = 'center';
+    lx.fillText(TF.PIECES[p.type].name, clamp(X(p.at), x0 + 30, x1 - 30), h - 8);
+  });
+  lx.textAlign = 'left';
+  if (track.open) { lx.fillStyle = 'rgba(145,161,191,.12)'; lx.fillRect(X(track.endAt), 16, x1 - X(track.endAt), h - 18); }
+  const signed = (arr, top, hh, col, sign) => {
+    const mid = top + hh / 2;
+    lx.strokeStyle = 'rgba(145,161,191,.25)'; lx.lineWidth = 1;
+    lx.beginPath(); lx.moveTo(x0, mid); lx.lineTo(x1, mid); lx.stroke();
+    lx.fillStyle = col; lx.beginPath(); lx.moveTo(x0, mid);
+    for (let i = 0; i <= n; i++) lx.lineTo(X(i / n), mid - clamp(sign * arr[i % n] / kMax, -1, 1) * hh / 2);
+    lx.lineTo(x1, mid); lx.closePath(); lx.fill();
+  };
+  signed(track.turn, lanes[1][1], lanes[1][2], 'rgba(19,255,242,.75)', 1);
+  signed(track.climb, lanes[2][1], lanes[2][2], 'rgba(197,139,255,.8)', 1);
+  // speed: what the vessel can hold through each point, between standing still and its top speed
+  const v = vesselOf(), sTop = lanes[3][1], sH = lanes[3][2], vy = (s) => sTop + sH - clamp(s / v.top, 0, 1) * sH;
+  lx.fillStyle = 'rgba(255,167,0,.3)'; lx.beginPath(); lx.moveTo(x0, sTop + sH);
+  for (let i = 0; i <= n; i++) lx.lineTo(X(i / n), vy(track.speed[i % n]));
+  lx.lineTo(x1, sTop + sH); lx.closePath(); lx.fill();
+  lx.strokeStyle = 'rgba(145,161,191,.5)'; lx.setLineDash([3, 4]); lx.beginPath(); lx.moveTo(x0, vy(v.cruise)); lx.lineTo(x1, vy(v.cruise)); lx.stroke(); lx.setLineDash([]);
+  // things on the lap
+  track.objects.forEach((o) => {
+    if (o.kind === 'ribbon' || o.kind === 'start' || o.kind === 'chalk') return;
+    const kd = KIND[o.kind] || ['#fff'];
+    lx.fillStyle = kd[0];
+    if (o.kind === 'gate' || o.kind === 'ring') lx.fillRect(X(o.at) - 1, 2, 2, 12);
+    else { lx.globalAlpha = o.added !== undefined ? 1 : 0.75; lx.fillRect(X(o.at) - 1.5, o.added !== undefined ? 3 : 6, 3, o.added !== undefined ? 10 : 4); lx.globalAlpha = 1; }
+  });
+  lx.fillStyle = '#91a1bf';
+  lanes.forEach((l) => lx.fillText(l[0], 4, l[1] + Math.min(l[2], 30) / 2));
+  // the two markers: where the vessel is, and where the next thing you add will go
+  lx.strokeStyle = '#fff'; lx.setLineDash([3, 3]); lx.beginPath(); lx.moveTo(X(cursorAt), 0); lx.lineTo(X(cursorAt), h); lx.stroke(); lx.setLineDash([]);
+  lx.strokeStyle = '#ffa700'; lx.lineWidth = 2; lx.beginPath(); lx.moveTo(X(rideF), 16); lx.lineTo(X(rideF), h); lx.stroke();
+  lapGeom = { x0: x0, x1: x1 };
+}
+let lapGeom = { x0: 46, x1: 300 }, lapDrag = false, lastLapDraw = 0;
+function lapPick(e) {
+  const r = lc.getBoundingClientRect();
+  cursorAt = clamp((e.clientX - r.left - lapGeom.x0) / (lapGeom.x1 - lapGeom.x0), 0, 0.999);
+  rideF = cursorAt; drawLap(); dirty = true;
+  const out = $('#cursorOut'); if (out) out.textContent = fmt(cursorAt * 100, 0) + '% of the lap';
+}
+lc.addEventListener('pointerdown', (e) => { lapDrag = true; lc.setPointerCapture(e.pointerId); lapPick(e); });
+lc.addEventListener('pointermove', (e) => { if (lapDrag) lapPick(e); });
+['pointerup', 'pointercancel'].forEach((t) => lc.addEventListener(t, () => { lapDrag = false; }));
+
+// ------------------------------------------------------------------ top bar, tiles, ladder
+function confirmedOf(v) { return confirmed[v] || state.localConfirmed[v] || null; }
+function lineOf(v) { const r = Object.assign({}, state.recipes[v], { intensity: 2 }); return TF.toLine(r); }
+function renderHead() {
+  const vc = $('#vesselChips'); vc.textContent = '';
+  VKEYS.forEach((v) => {
+    const c = confirmedOf(v);
+    vc.append(el('button', { class: 'chip', 'aria-pressed': String(v === state.vessel), title: TF.GAMES[TF.VESSELS[v].game].name, onclick: () => { state.vessel = v; state.heard = null; regen(); } },
+      TF.VESSELS[v].name, c ? el('span', { class: 'tick' + (c.line === lineOf(v) ? '' : ' stale'), title: c.line === lineOf(v) ? 'Confirmed' : 'Changed since it was confirmed' }) : null));
+  });
+  const rc = $('#rungChips'); rc.textContent = '';
+  for (let I = 1; I <= 4; I++) rc.append(el('button', { class: 'chip', 'aria-pressed': String(I === state.intensity), title: TF.LADDER[I - 1].label, onclick: () => { state.intensity = I; regen(); } }, 'I' + I));
+  const g = gameOf();
+  const gl = $('#gameLine'); gl.textContent = '';
+  gl.append(el('b', { text: g.name }), ' · ' + (track.open ? 'one pass' : track.stats.laps + (track.stats.laps === 1 ? ' lap' : ' laps')) + ' · mouth ' + track.settings.mouth + ' u');
+  const ht = $('#hudTitle'); ht.textContent = '';
+  ht.append(el('b', { text: vesselOf().name + ' · ' + g.name + ' · I' + state.intensity + ' ' + TF.LADDER[state.intensity - 1].label }),
+    TF.OUTLINES[cur().base].name + ', after ' + TF.OUTLINES[cur().base].after + (track.open ? '. Open ended.' : '. A closed lap.'));
+  const hl = $('#hudLegend'); hl.textContent = '';
+  const grad = state.colour === 'speed' ? 'linear-gradient(90deg,#ff3b4b,#ffa700,#13fff2)' : 'linear-gradient(90deg,#5468ff,#82d2ff,#e9eefb)';
+  const bar = el('span', { class: 'ramp' }); bar.style.background = grad;
+  hl.append(state.colour === 'speed' ? 'has to slow to ' + fmt(vesselOf().cruise * 0.5) : 'low ' + fmt(geo.r0), bar, state.colour === 'speed' ? 'can hold top speed, ' + fmt(vesselOf().top) + ' u/s' : fmt(geo.r1) + ' u from the centre', ' · dark = the ribbon\'s underside');
+  const w = $('#warn');
+  w.hidden = !track.stats.fellBack;
+  w.textContent = track.stats.fellBack ? 'This recipe folded up on itself. Showing the vessel\'s default shape until a dial changes.' : '';
+  const vb = $('#viewbar'); vb.textContent = '';
+  const vbtn = (label, on, fn, title) => vb.append(el('button', { 'aria-pressed': String(!!on), title: title || '', onclick: fn }, label));
+  vbtn('Orbit', state.mode === 'orbit', () => { state.mode = 'orbit'; renderHead(); dirty = true; }, 'Drag to turn, wheel to zoom');
+  vbtn('Ride', state.mode === 'ride', () => { state.mode = 'ride'; state.playing = true; renderHead(); dirty = true; }, 'Follow the vessel round the lap');
+  vbtn('Top', false, () => { state.mode = 'orbit'; cam.pitch = 1.5; renderHead(); dirty = true; });
+  vbtn('Side', false, () => { state.mode = 'orbit'; cam.pitch = 0.02; renderHead(); dirty = true; });
+  vbtn(state.colour === 'speed' ? 'Colour: speed' : 'Colour: height', false, () => { state.colour = state.colour === 'speed' ? 'height' : 'speed'; prep(); renderHead(); dirty = true; });
+  vbtn(state.playing ? 'Pause' : 'Play', false, () => { state.playing = !state.playing; renderHead(); });
+}
+
+function renderTiles() {
+  const s = track.stats, S = track.settings, v = vesselOf(), g = gameOf(), box = $('#tiles');
+  box.textContent = '';
+  const tile = (label, value, sub, flag, title) => box.append(el('div', { class: 'tile' + (flag ? ' flag' : ''), title: title || '' }, el('i', { text: label }), el('b', { text: value }), el('s', { text: sub })));
+  tile('Lap', fmt(s.lap) + ' u', track.open ? 'one pass of ' + fmt(s.raceLength) + ' u' : s.laps + ' laps = ' + fmt(s.raceLength) + ' u', false, 'Today\'s race is about ' + fmt(s.shippedRace) + ' u. To keep that length this lap would be flown ' + s.lapsForShipped + ' time(s).');
+  tile('Par time', secs(s.parRace), track.open ? 'flat out ' + secs(s.fastLap) : 'a lap in ' + secs(s.parLap), false, 'Lab: the bar is the flat-out time divided by the pace of this intensity.');
+  tile('Speed needed', fmt(s.pace * 100) + '% of flat out', 'average ' + fmt(s.needSpeed) + ' u/s, top ' + fmt(v.top), false, 'How much of the vessel\'s best possible run the par asks for. Rises with intensity.');
+  tile('Tightest corner', fmt(s.minRadius) + ' u', 'floor ' + fmt(s.floor) + ', today ' + fmt(s.shippedFloor) + (g.floorLab ? ' (lab)' : ''), s.minRadius < s.floor * 0.93, v.name + ' turns in ' + fmt(s.cruiseCircle) + ' u at cruise and ' + fmt(s.topCircle) + ' u at top speed.');
+  tile('Corners', String(s.corners), 'longest bend ' + fmt(s.longestBend) + ' deg');
+  tile('Unlike itself', fmt(s.asymmetry * 100) + '%', 'needs ' + fmt(TF.MIN_ASYMMETRY * 100) + '%; 0 = symmetric', s.asymmetry < TF.MIN_ASYMMETRY, 'The track laid over itself turned, flown backward and mirrored. The share of its own radius by which the best fit still misses. Turned: ' + fmt(s.symRotate * 100) + '%, mirrored: ' + fmt(s.symMirror * 100) + '%.');
+  tile('Off its plane', fmt(s.depth * 100) + '%', '0 = flat, 100 = a ball', false, 'The thinnest extent of the track over its longest.');
+  tile('Strands apart', fmt(s.clearance) + ' u', 'needs ' + fmt(S.clear * 0.8), s.clearance < S.clear * 0.8, 'The nearest two different parts of the track come to each other.');
+}
+
+function renderLadder() {
+  const box = $('#ladder'); box.textContent = '';
+  box.append(el('h4', { text: 'One recipe, four intensities' }));
+  const t = el('table', null, el('tr', null, ['', 'Lap u', 'Par', 'Pace', 'Tightest', 'Corners', 'Unlike'].map((x) => el('th', { text: x }))));
+  for (let I = 1; I <= 4; I++) {
+    const s = ladder[I - 1];
+    const row = el('tr', { class: 'rung' + (I === state.intensity ? ' on' : ''), title: 'Show I' + I, onclick: () => { state.intensity = I; regen(); } },
+      el('td', { text: 'I' + I, title: TF.LADDER[I - 1].label }));
+    (s ? [fmt(s.lap), clockOf(s.parRace), fmt(s.pace * 100) + '%', fmt(s.minRadius), String(s.corners), fmt(s.asymmetry * 100) + '%'] : ['…', '', '', '', '', '']).forEach((x) => row.append(el('td', { text: x })));
+    t.append(row);
+  }
+  box.append(t, el('div', { class: 'note', text: 'Lab: a higher intensity lets corners go tighter, adds corners, height and twist, grows the pieces and asks for more of the vessel\'s pace.' }));
+}
+
+// ------------------------------------------------------------------ the dock
+const TABS = [['track', 'Track'], ['pieces', 'Pieces'], ['objects', 'Objects'], ['equation', 'Equation'], ['export', 'Confirm']];
+function renderTabs() {
+  const box = $('#tabs'); box.textContent = '';
+  TABS.forEach((t) => box.append(el('button', { role: 'tab', 'aria-selected': String(state.tab === t[0]), onclick: () => { state.tab = t[0]; save(); renderDock(); } }, t[1])));
+}
+function slider(label, value, min, max, step, show, oninput, hint, quiet) {
+  const out = el('output', { text: show(value) });
+  const input = el('input', { type: 'range', min: min, max: max, step: step, value: value, 'aria-label': label,
+    oninput: () => { const x = parseFloat(input.value); out.textContent = show(x); oninput(x); }, onchange: () => { if (!quiet) regen(); } });
+  return el('div', { class: 'dial' }, el('label', { text: label }), input, out, hint ? el('div', { class: 'hint', text: hint }) : null);
+}
+const pct = (x) => fmt(x * 100) + '%';
+const clockOf = (s) => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
+
+function paneTrack(p) {
+  const r = cur(), v = vesselOf(), s = track.stats;
+  p.append(el('div', { class: 'card' },
+    el('div', { class: 'who', text: v.name + ' flies ' + gameOf().name }),
+    el('div', { class: 'note', text: v.move }),
+    el('div', { class: 'note', text: 'Wants: ' + v.wants }),
+    el('div', { class: 'note', text: 'Today: ' + gameOf().today }),
+    el('div', { class: 'kv' },
+      el('span', { text: 'Speed' }), el('span', { text: fmt(v.cruise) + ' cruise, ' + fmt(v.top) + ' top (u/s)' }),
+      el('span', { text: 'Turn circle' }), el('span', { text: fmt(s.cruiseCircle) + ' u at cruise, ' + fmt(s.topCircle) + ' u at top' }),
+      el('span', { text: 'Reach' }), el('span', { text: fmt(v.reach, 1) + ' u to the side' }))));
+
+  p.append(el('h3', { text: 'Describe the track' }));
+  const ta = el('textarea', { placeholder: 'For example: long and fast like Spa with a loop and a dive, very tall, no ruins', 'aria-label': 'Describe the track in plain words' });
+  const heard = el('div', { class: 'heard' + (state.heard && state.heard.length ? '' : ' none'), text: state.heard ? (state.heard.length ? 'Understood: ' + state.heard.join(', ') + '.' : 'No word recognised. Try: fast, tight, tall, flat, long, banked, a base name, a piece, "more crystals", "no ruins".') : '' });
+  const apply = (text) => {
+    if (!text.trim()) return;
+    const res = TF.fromText(text, cur());
+    state.vessel = res.recipe.vessel; state.intensity = res.recipe.intensity; state.recipes[state.vessel] = res.recipe; state.heard = res.notes;
+    regen();
+  };
+  ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) apply(ta.value); });
+  p.append(ta, el('div', { class: 'eg' }, EXAMPLES.map((x) => el('button', { onclick: () => { ta.value = x; apply(x); } }, x))),
+    el('div', { class: 'row' },
+      el('button', { class: 'btn go', onclick: () => apply(ta.value) }, 'Apply words'),
+      el('button', { class: 'btn', title: 'A seeded roll of everything, kept to what suits this vessel', onclick: () => { const seed = (cur().seed * 7919 + 104729) % 999983; state.recipes[state.vessel] = TF.randomRecipe(state.vessel, seed); state.heard = null; regen(); } }, 'Randomize'),
+      el('button', { class: 'btn', onclick: () => { state.recipes[state.vessel] = TF.defaultRecipe(state.vessel); state.heard = null; regen(); } }, 'Vessel default')),
+    heard);
+
+  p.append(el('h3', { text: 'Shape' }));
+  const baseSel = el('select', { 'aria-label': 'Base outline', onchange: () => { r.base = baseSel.value; regen(); } },
+    TF.BASES.map((b) => el('option', { value: b }, TF.OUTLINES[b].name + ' (after ' + TF.OUTLINES[b].after + ')')));
+  baseSel.value = r.base;
+  p.append(el('div', { class: 'row' }, el('div', { class: 'grow' }, baseSel)), el('p', { text: TF.OUTLINES[r.base].says + ' A starting shape only: it is lifted off its plane, made lopsided and rounded to the vessel.' }));
+  const seedIn = el('input', { type: 'number', min: 0, max: 999999, value: r.seed, 'aria-label': 'Seed', onchange: () => { r.seed = clamp(parseInt(seedIn.value, 10) || 0, 0, 999999); regen(); } });
+  const windSel = el('select', { 'aria-label': 'Windings', onchange: () => { r.windings = parseInt(windSel.value, 10); regen(); } }, [1, 2, 3, 4].map((n) => el('option', { value: n }, n + (n === 1 ? ' winding' : ' windings'))));
+  windSel.value = String(r.windings);
+  const openSel = el('select', { 'aria-label': 'Open or closed', onchange: () => { r.open = openSel.value === 'auto' ? null : openSel.value === 'open'; regen(); } },
+    el('option', { value: 'auto' }, 'As the game (' + (gameOf().open ? 'open' : 'closed') + ')'), el('option', { value: 'closed' }, 'Closed lap'), el('option', { value: 'open' }, 'Open ended'));
+  openSel.value = r.open === null ? 'auto' : r.open ? 'open' : 'closed';
+  p.append(el('div', { class: 'row' },
+    el('div', { class: 'grow' }, seedIn),
+    el('button', { class: 'btn', title: 'Same recipe, another seed', onclick: () => { r.seed = (r.seed * 48271 + 12345) % 999983; regen(); } }, 'New seed'),
+    el('div', { class: 'grow' }, windSel)),
+    el('div', { class: 'row' }, el('div', { class: 'grow' }, openSel)),
+    el('p', { text: 'Windings: how many times the line goes round the cell before it closes. More windings make a longer lap.' }));
+  DIALS.forEach((d) => p.append(slider(d[1], r[d[0]], 0, 1, 0.01, pct, (x) => { r[d[0]] = x; regenSoon(); }, d[2])));
+}
+
+function panePieces(p) {
+  const r = cur();
+  p.append(el('p', { text: 'Signature sections, each at a point of the lap. Click the lap strip to choose where the next one goes.' }));
+  r.pieces.forEach((pc, k) => {
+    const sel = el('select', { 'aria-label': 'Piece', onchange: () => { pc.type = sel.value; regen(); } }, TF.PIECE_KINDS.map((t) => el('option', { value: t }, TF.PIECES[t].name)));
+    sel.value = pc.type;
+    p.append(el('div', { class: 'item' },
+      el('div', { class: 'head' }, el('div', { class: 'grow' }, sel), el('button', { class: 'x', 'aria-label': 'Remove ' + TF.PIECES[pc.type].name, onclick: () => { r.pieces.splice(k, 1); regen(); } }, '×')),
+      el('div', { class: 'note', text: TF.PIECES[pc.type].says }),
+      slider('Where', pc.at, 0, 0.99, 0.01, pct, (x) => { pc.at = x; regenSoon(); }),
+      slider('Size', pc.size, 0.1, 1, 0.01, pct, (x) => { pc.size = x; regenSoon(); })));
+  });
+  if (!r.pieces.length) p.append(el('p', { text: 'No pieces. The track is the base outline, lifted and rounded.' }));
+  p.append(el('h3', { text: 'Add at ' + fmt(cursorAt * 100) + '% of the lap' }),
+    el('div', { class: 'row' }, TF.PIECE_KINDS.map((t) => el('button', { class: 'btn small', title: TF.PIECES[t].says, disabled: r.pieces.length >= 12, onclick: () => { r.pieces.push({ type: t, at: cursorAt, size: 0.5 }); regen(); } }, '+ ' + TF.PIECES[t].name))),
+    el('p', { text: 'Pieces grow with intensity: at I1 they are 60% of the size set here, at I4 115%.' }));
+}
+
+function paneObjects(p) {
+  const r = cur(), defs = TF.LAYERS[vesselOf().game], S = track.settings;
+  p.append(el('p', { text: 'Everything ' + gameOf().name + ' lays on or round its track today, placed by the same rule on the new track. Switch a layer off, or change how much of it there is.' }));
+  defs.forEach((def) => {
+    const st = TF.layerState(S, def), count = track.objects.filter((o) => o.layer === def.id).length;
+    const sw = el('input', { type: 'checkbox', class: 'switch', checked: st.on, 'aria-label': def.label, onchange: () => { r.layers[def.id] = Object.assign({}, r.layers[def.id], { on: sw.checked }); regen(); } });
+    const kd = KIND[def.kind] || ['#e9eefb'];
+    const dot = el('span', { class: 'swatch' }); dot.style.background = def.kind === 'ribbon' ? 'linear-gradient(90deg,#ff3b4b,#13fff2)' : kd[0];
+    const item = el('div', { class: 'item' },
+      el('div', { class: 'head' }, dot, el('b', { text: def.label }), el('span', { class: 'tag' + (def.lab ? ' lab' : ''), text: def.lab ? 'lab' : 'in the game' }),
+        el('span', { class: 'note', text: st.on && def.kind !== 'ribbon' ? String(count) : '' }), sw),
+      el('div', { class: 'note', text: def.note || '' }));
+    if (st.on && def.kind !== 'ribbon') item.append(slider('How much', st.amount, 0.25, 3, 0.05, (x) => '×' + fmt(x, 2), (x) => { r.layers[def.id] = Object.assign({}, r.layers[def.id], { amount: x }); regenSoon(); }));
+    p.append(item);
+  });
+  p.append(el('div', { class: 'row' }, el('button', { class: 'btn small', onclick: () => { r.layers = {}; regen(); } }, 'Back to what the game does at I' + state.intensity)));
+
+  p.append(el('h3', { text: 'Add one by hand' }));
+  const kindSel = el('select', { 'aria-label': 'Kind' }, TF.ADD_KINDS.map((k) => el('option', { value: k }, k)));
+  let side = 0, lift = 0;
+  p.append(el('div', { class: 'row' }, el('div', { class: 'grow' }, kindSel), el('span', { class: 'note', id: 'cursorOut', text: fmt(cursorAt * 100) + '% of the lap' })),
+    slider('To the side', 0, -300, 300, 5, (x) => fmt(x) + ' u', (x) => { side = x; }, 'Right of the line is positive.', true),
+    slider('Above', 0, -300, 300, 5, (x) => fmt(x) + ' u', (x) => { lift = x; }, null, true),
+    el('div', { class: 'row' }, el('button', { class: 'btn go', onclick: () => { r.adds.push({ kind: kindSel.value, at: cursorAt, side: side, lift: lift }); regen(); } }, 'Add at the marker'),
+      el('span', { class: 'note', text: 'Click the lap strip to move the marker.' })));
+  r.adds.forEach((a, k) => p.append(el('div', { class: 'item' }, el('div', { class: 'head' },
+    el('b', { text: a.kind + ' at ' + fmt(a.at * 100) + '%' }), el('span', { class: 'note', text: 'side ' + fmt(a.side) + ', above ' + fmt(a.lift) }),
+    el('button', { class: 'x', 'aria-label': 'Remove', onclick: () => { r.adds.splice(k, 1); regen(); } }, '×')))));
+}
+
+function paneEquation(p) {
+  const r = cur(), S = track.settings, hz = TF.harmonics(track, 12);
+  p.append(el('p', { text: 'The track is one closed curve P(t), with t running from 0 to 1 once round the lap. This is how the recipe makes it.' }),
+    el('div', { class: 'mono' },
+      'P(t) = R · Tilt( Lift( B(w·t) + c(t)·n(t) ) · e(t) )', el('br'),
+      'B = base outline "' + TF.OUTLINES[r.base].name + '", flown w = ' + r.windings + ' time(s)', el('br'),
+      'c(t) = corner sum, 6 sines, strength ' + fmt(r.corners * S.lad.corners * 100) + '%', el('br'),
+      'e(t) = 1 + egg·sin(2πt) + oval·sin(4πt) + three·sin(6πt)', el('br'),
+      'Lift = latitude on the shell, 7 sines, up to ' + fmt(72 * r.height * S.lad.height) + ' deg', el('br'),
+      'R fits the shell ' + fmt(S.lo) + ' to ' + fmt(S.hi) + ' u; seed ' + r.seed),
+    el('p', { text: 'Then every corner tighter than ' + fmt(S.floor) + ' u is rounded off, the pieces are added in the track\'s own frame, and strands closer than ' + fmt(S.clear) + ' u are pushed apart. The seeded phases share no common period, and the egg, oval and three-cornered terms share no symmetry.' }),
+    el('h3', { text: 'The finished curve as one equation' }),
+    el('p', { text: 'P(t) = c + Σ aₖ cos(2πkt) + bₖ sin(2πkt), k = 1 to 12. Worst miss against the real line: ' + fmt(hz.worstMiss) + ' u. The export carries the exact points; this is the readable form.' }));
+  const t = el('table', null, el('tr', null, ['k', 'aₖ (x, y, z)', 'bₖ (x, y, z)'].map((x) => el('th', { text: x }))));
+  t.append(el('tr', null, el('td', { text: 'c' }), el('td', { text: hz.mean.map((x) => fmt(x)).join(', ') }), el('td')));
+  hz.terms.slice(0, 8).forEach((h) => t.append(el('tr', null, el('td', { text: String(h.k) }), el('td', { text: h.a.map((x) => fmt(x)).join(', ') }), el('td', { text: h.b.map((x) => fmt(x)).join(', ') }))));
+  p.append(t);
+
+  p.append(el('h3', { text: 'The recipe as one line' }));
+  const line = TF.toLine(r);
+  const msg = el('span', { class: 'note' });
+  p.append(el('div', { class: 'mono', id: 'recipeLine', text: line }),
+    el('div', { class: 'row' }, el('button', { class: 'btn small', onclick: () => copyText(line, msg) }, 'Copy'), msg));
+  const paste = el('input', { type: 'text', placeholder: 'Paste a recipe line here', 'aria-label': 'Paste a recipe line' });
+  p.append(el('div', { class: 'row' }, el('div', { class: 'grow' }, paste), el('button', { class: 'btn small', onclick: () => {
+    if (!paste.value.trim()) return;
+    const nr = TF.fromLine(paste.value, cur());
+    state.vessel = nr.vessel; state.intensity = nr.intensity; state.recipes[nr.vessel] = nr; state.heard = null; regen();
+  } }, 'Load')));
+}
+
+function checksOf(t) {
+  const s = t.stats, S = t.settings;
+  return [
+    [s.asymmetry >= TF.MIN_ASYMMETRY, 'Unlike itself: no turn, mirror or reverse maps it onto itself (' + fmt(s.asymmetry * 100) + '%, needs ' + fmt(TF.MIN_ASYMMETRY * 100) + '%)'],
+    [s.depth >= 0.12, 'Leaves its plane (' + fmt(s.depth * 100) + '%, needs 12%)'],
+    [s.minRadius >= s.floor * 0.93, 'No corner under the floor (' + fmt(s.minRadius) + ' u against ' + fmt(s.floor) + ' u)'],
+    [s.shellMin >= S.game.shell[0] - 1 && s.shellMax <= S.game.shell[1] + 1, 'Inside the cell\'s shell (' + fmt(s.shellMin) + ' to ' + fmt(s.shellMax) + ' u of ' + S.game.shell[0] + ' to ' + S.game.shell[1] + ')'],
+    [s.clearance >= S.clear * 0.8, 'Strands stay apart (' + fmt(s.clearance) + ' u, needs ' + fmt(S.clear * 0.8) + ')'],
+    [!s.fellBack, 'The recipe built without folding up'],
+  ];
+}
+function allRungs() { const r = cur(); return [1, 2, 3, 4].map((I) => TF.generate(Object.assign({}, r, { intensity: I }))); }
+
+function paneExport(p) {
+  const v = state.vessel, c = confirmedOf(v), line = lineOf(v), same = c && c.line === line;
+  p.append(el('h3', { text: 'Checks at I' + state.intensity }));
+  const checks = checksOf(track);
+  p.append(el('ul', { class: 'checks' }, checks.map((ch) => el('li', null, el('span', { class: ch[0] ? 'ok' : 'bad', text: ch[0] ? '✓' : '✗' }), el('span', { text: ch[1] })))));
+
+  p.append(el('h3', { text: 'Confirm for ' + vesselOf().name }));
+  const msg = el('div', { class: 'heard none', text: c ? (same ? 'This track is the confirmed one.' : 'A different track is confirmed for ' + vesselOf().name + '. Confirming replaces it.') : 'Nothing is confirmed for ' + vesselOf().name + ' yet.' });
+  p.append(el('p', { text: 'Confirming saves this recipe as the track to build in the game for ' + gameOf().name + ', all four intensities. The next session reads it from here.' }),
+    el('div', { class: 'row' },
+      el('button', { class: 'btn go', disabled: !!same, onclick: () => confirmTrack(msg) }, same ? 'Confirmed' : 'Confirm this track'),
+      c && !same ? el('button', { class: 'btn', onclick: () => { state.recipes[v] = TF.fromLine(c.line, TF.defaultRecipe(v)); regen(); } }, 'Load the confirmed one') : null),
+    msg,
+    el('div', { class: 'note', text: dbState === 'shared' ? 'Saved where the team can read it. The time of each save is visible to whoever can open this page.' : dbState === 'loading' ? 'Looking for the shared store…' : 'No shared store here: a confirmation is kept on this device only.' }));
+  const tb = el('table', null, el('tr', null, ['Vessel', 'Game', 'Status'].map((x) => el('th', { text: x }))));
+  VKEYS.forEach((k) => { const cc = confirmedOf(k); tb.append(el('tr', null, el('td', { text: TF.VESSELS[k].name }), el('td', { text: TF.GAMES[TF.VESSELS[k].game].name }), el('td', { text: cc ? (cc.line === lineOf(k) ? 'confirmed' : 'changed since') : 'open' }))); });
+  p.append(tb);
+
+  p.append(el('h3', { text: 'Hand it to the game' }));
+  const emsg = el('span', { class: 'note' });
+  p.append(el('p', { text: 'The export is what a session needs to build the track: the centre line with its up direction, the gate or crystal stations with axis and mouth, every placed object, and the recipe.' }),
+    el('div', { class: 'row' },
+      el('button', { class: 'btn', onclick: () => copyText(JSON.stringify(TF.exportSpec(cur())), emsg) }, 'Copy I' + state.intensity + ' as JSON'),
+      el('button', { class: 'btn', id: 'dlBtn', hidden: !canDownload(), onclick: () => downloadAll(emsg) }, 'Download I1 to I4'), emsg));
+
+  p.append(el('h3', { text: 'What this does not model' }),
+    el('ul', { class: 'plain' },
+      ['It does not fly the vessel. Par times come from the turn rate and a simple speed-up rule, not from the game\'s flight or its AI.',
+        'Abilities are not simulated: no drift, sling, burst, soar, juke or bomb jump. They are why each vessel has its own floors and pieces.',
+        'Scarab Rally\'s road is drawn at its real width. Skim Race\'s ribbon is drawn wider than it is, and the other four games have no ribbon at all: the line is a guide between their gates.',
+        'Objects are marks at the right place and size, not the game\'s prisms, and nothing collides.',
+        'Whether a track is fun is for a person to judge in the game. The checks above only say it is flyable and not symmetric.'].map((x) => el('li', { text: x }))),
+    el('p', { text: 'Numbers marked lab are proposed here. Every other number was read from the game\'s files on 2026-12-30.' }));
+}
+
+function renderDock() {
+  renderTabs();
+  const p = $('#pane'), top = p.scrollTop; p.textContent = '';
+  ({ track: paneTrack, pieces: panePieces, objects: paneObjects, equation: paneEquation, export: paneExport })[state.tab](p);
+  p.scrollTop = top;
+}
+function liveDock() {   // while a slider is held: leave the dock alone, only refresh the read-outs that follow the track
+  const ln = $('#recipeLine'); if (ln) ln.textContent = TF.toLine(cur());
+}
+
+// ------------------------------------------------------------------ copy, download, confirm
+function copyText(text, msg) {
+  const done = (ok) => { msg.textContent = ok ? 'Copied.' : 'Could not copy here.'; setTimeout(() => { msg.textContent = ''; }, 2500); };
+  const viaArea = () => {
+    const ta = el('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;left:-999px;top:0'; document.body.append(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove(); done(ok);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => done(true), viaArea); else viaArea();
+}
+const offline = !(window.claude && window.claude.use);
+function canDownload() { return !!downloads || offline; }
+function downloadAll(msg) {
+  const r = cur(), data = JSON.stringify({ schema: 'trackforge/1 set', vessel: r.vessel, game: gameOf().mode, line: lineOf(r.vessel), rungs: [1, 2, 3, 4].map((I) => TF.exportSpec(Object.assign({}, r, { intensity: I }))) });
+  const filename = 'trackforge_' + r.vessel + '.json';
+  if (downloads) { downloads.save({ filename: filename, data: data }).then(() => { msg.textContent = 'Saved.'; }, () => { msg.textContent = 'Not saved.'; }); return; }
+  const a = el('a', { href: URL.createObjectURL(new Blob([data], { type: 'application/json' })), download: filename }); document.body.append(a); a.click(); a.remove();
+}
+function summaryOf(t) { const s = t.stats; return { lap: Math.round(s.lap), laps: s.laps, parRace: Math.round(s.parRace * 10) / 10, tightest: Math.round(s.minRadius), corners: s.corners, asymmetry: Math.round(s.asymmetry * 1000) / 1000, depth: Math.round(s.depth * 1000) / 1000, checks: checksOf(t).every((c) => c[0]) }; }
+function confirmTrack(msg) {
+  const v = state.vessel, rungs = allRungs(), failing = rungs.map((t, k) => (checksOf(t).every((c) => c[0]) ? null : 'I' + (k + 1))).filter(Boolean);
+  const doc = { schema: 'trackforge/1 confirmed', vessel: v, game: gameOf().mode, line: lineOf(v), recipe: Object.assign({}, state.recipes[v], { intensity: 2 }), rungs: rungs.map(summaryOf), failing: failing, confirmedAt: new Date().toISOString() };
+  const local = () => { state.localConfirmed[v] = { line: doc.line, at: doc.confirmedAt }; save(); renderHead(); renderDock(); };
+  if (!db) { local(); return; }
+  msg.textContent = 'Saving…';
+  db.doc('tracks/' + v).set(doc).then(() => { confirmed[v] = { line: doc.line, at: doc.confirmedAt }; renderHead(); renderDock(); },
+    () => { local(); const m = $('#pane .heard'); if (m) m.textContent = 'The shared store refused the save. Kept on this device only.'; });
+}
+
+// the shared store and downloads light up when the host answers; the page never waits for them
+if (!offline) {
+  dbState = 'loading';
+  const giveUp = setTimeout(() => { if (dbState === 'loading') { dbState = 'local'; if (state.tab === 'export') renderDock(); } }, 10000);
+  window.claude.use('db').then((d) => {
+    if (!d) { clearTimeout(giveUp); dbState = 'local'; if (state.tab === 'export') renderDock(); return; }
+    db = d;
+    d.collection('tracks').onSnapshot((snap) => {
+      clearTimeout(giveUp); dbState = 'shared';
+      const next = {};
+      snap.docs.forEach((doc) => { const x = doc.data(); if (x && TF.VESSELS[x.vessel] && typeof x.line === 'string') next[x.vessel] = { line: x.line.slice(0, 4000), at: String(x.confirmedAt || '') }; });
+      confirmed = next; renderHead(); if (state.tab === 'export') renderDock();
+    }, () => { clearTimeout(giveUp); dbState = 'local'; if (state.tab === 'export') renderDock(); });
+  }, () => { clearTimeout(giveUp); dbState = 'local'; });
+  window.claude.use('downloads').then((d) => { downloads = d; const b = $('#dlBtn'); if (b) b.hidden = !canDownload(); }, () => {});
+}
+
+// ------------------------------------------------------------------ the clock
+function step(dt) {
+  clock += dt;
+  if (state.playing && track) {
+    const i = Math.floor(rideF * track.n) % track.n;
+    rideF += (track.speed[i] * dt) / track.lap;
+    if (rideF >= (track.open ? track.endAt : 1)) rideF = 0;
+    dirty = true;
+  }
+}
+let last = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+  if (!lab.manualClock) step(dt);
+  if (dirty && track) { dirty = false; draw(); if (now - lastLapDraw > 120) { lastLapDraw = now; drawLap(); } }
+}
+
+// ------------------------------------------------------------------ the test surface (labmaker §3.2)
+const SHIPPED = {};
+VKEYS.forEach((v) => { ['cruise', 'top', 'turn', 'turnPerSpeed', 'abilityTurn', 'reach'].forEach((k) => { SHIPPED[v + '.' + k] = TF.VESSELS[v][k]; }); });
+Object.keys(TF.GAMES).forEach((g) => { ['shell', 'laps', 'stations', 'mouth', 'floor', 'race'].forEach((k) => { SHIPPED[g + '.' + k] = TF.GAMES[g][k]; }); });
+const lab = window.__lab = {
+  manualClock: false, SHIPPED: SHIPPED, SPEC: [], PLATFORM: { shell: 'web', device: matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 700 ? 'phone' : 'pc' },
+  get P() { return cur(); },
+  tick: (dt, n) => { for (let i = 0; i < (n || 1); i++) step(dt); if (track) { draw(); drawLap(); } },
+  reset: (seed) => { clock = 0; rideF = 0; if (typeof seed === 'number') lab.seed = seed; dirty = true; },
+  seed: 1,
+  state: () => ({ t: clock, vessel: state.vessel, intensity: state.intensity, at: rideF, tab: state.tab, line: TF.toLine(cur()), checks: checksOf(track).map((c) => c[0]) }),
+  score: () => summaryOf(track),
+  // every vessel's default recipe at every intensity: the numbers a change to the generator must not move by accident
+  runBatch: () => { const rows = []; VKEYS.forEach((v) => { for (let I = 1; I <= 4; I++) { const r = TF.defaultRecipe(v); r.intensity = I; const s = summaryOf(TF.generate(r)); rows.push([v, I, s.lap, s.parRace, s.tightest, s.corners, s.asymmetry, s.depth, s.checks]); } }); return rows; },
+  set: (patch) => { applySaved(patch); regen(); },
+  view: (yaw, pitch, zoom) => { cam.yaw = yaw; cam.pitch = clamp(pitch, -1.5, 1.5); if (zoom) cam.zoom = zoom; dirty = true; },
+  TF: TF,
+};
+
+new ResizeObserver(fit).observe($('#stageWrap'));
+fit();
+regen();
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
