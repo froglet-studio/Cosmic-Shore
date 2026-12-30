@@ -458,7 +458,7 @@ def run(m, check):
     if check:
         bad += [f"{p} is left from an earlier cast (cell.py write {m.KEY})" for p in stale(m, files)]
         bad += [f"{p} differs from what the kit authors" for p, data in files.items() if not same(p, data)]
-        if m.KEY in waiting.folders():
+        if waiting.has(m.KEY):
             print("  waiting to be listed (cell.py list)")
         else:
             bad += [f"{cell_catalog.CATALOGS[s][0]} does not list the cell, and it has no marker in {waiting.FOLDER} (cell.py write {m.KEY})"

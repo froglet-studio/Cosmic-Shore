@@ -18,12 +18,14 @@ as little as it can, until every pilot has CLEAR units of room round them and al
 """
 from __future__ import annotations
 
+import functools
 import math
 import os
 import re
 import sys
 
 import numpy as np
+from scipy.spatial import cKDTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 for p in (HERE, os.path.dirname(HERE)):
@@ -98,11 +100,8 @@ class Room:
         d = np.abs(np.einsum("nji,nj->ni", self.R, p - self.C)) - self.H
         return float(np.linalg.norm(np.maximum(0, d), axis=1).min())
 
-    def grid(self, clear):
-        """True where a point may be within `clear` of a prism."""
-        half = int(1300 // VOXEL)
-        n = 2 * half + 1
-        near = np.zeros((n, n, n), bool)
+    def near(self, voxels, clear):
+        """True for each voxel (whole numbers, VOXEL units a step) whose points may be within `clear` of a prism."""
         pts = []
         counts = np.maximum(1, np.ceil(2 * self.H / VOXEL).astype(int))
         for c in np.unique(counts, axis=0):
@@ -110,14 +109,10 @@ class Room:
             axes = [(np.arange(k) + 0.5) / k * 2 - 1 for k in c]
             local = np.stack(np.meshgrid(*axes, indexing="ij"), -1).reshape(-1, 3)
             pts.append((self.C[mine][:, None] + np.einsum("nij,nkj->nki", self.R[mine], local[None] * self.H[mine][:, None])).reshape(-1, 3))
-        at = np.unique(np.round(np.concatenate(pts) / VOXEL).astype(int) + half, axis=0)
+        at = np.unique(np.round(np.concatenate(pts) / VOXEL).astype(int), axis=0)
         r = int(math.ceil((clear + 1.5 * VOXEL) / VOXEL))
-        ball = np.stack(np.meshgrid(*[np.arange(-r, r + 1)] * 3, indexing="ij"), -1).reshape(-1, 3)
-        for o in ball[(ball ** 2).sum(1) <= r * r]:
-            i = at + o
-            i = i[((i >= 0) & (i < n)).all(1)]
-            near[i[:, 0], i[:, 1], i[:, 2]] = True
-        return near, half
+        away, _which = cKDTree(at).query(voxels, distance_upper_bound=r + 0.5)      # whole steps, so <= r is exact
+        return away <= r
 
 
 def track(directions, radius):
@@ -125,22 +120,31 @@ def track(directions, radius):
     return np.concatenate([directions * (radius - s) for s in np.arange(0, RUN + 1, 12.0)])
 
 
+@functools.lru_cache(1)
+def rings():
+    """For 1..PILOTS pilots, every ring in RADII x TURNS order: (radius, turn, its track's points). The same for every cell."""
+    pairs = [(r, t) for r in RADII for t in TURNS]
+    return [(np.array(pairs), np.array([track(turned(formation(n), t), r) for r, t in pairs])) for n in range(1, PILOTS + 1)]
+
+
+@functools.lru_cache(1)
+def ring_voxels():
+    """(the voxels any ring passes, and for 1..PILOTS pilots each ring's (radius, turn) and voxel numbers, nearest home first)."""
+    order = np.array([i for *_key, i in sorted((abs(r - HOME), min(t, 360 - t), r, t, i) for i, (r, t) in enumerate(rings()[0][0]))])
+    at = [np.round(points[order] / VOXEL).astype(int) for _pairs, points in rings()]
+    voxels, number = np.unique(np.concatenate([a.reshape(-1, 3) for a in at]), axis=0, return_inverse=True)
+    parts = np.split(number.reshape(-1), np.cumsum([a.shape[0] * a.shape[1] for a in at])[:-1])
+    return voxels, [(pairs[order], part.reshape(a.shape[:2])) for (pairs, _points), part, a in zip(rings(), parts, at)]
+
+
 def starts(layout):
     """[(radius, turn)] for 1..PILOTS pilots, or None where no ring has room."""
-    room = Room(layout)
-    near, half = room.grid(CLEAR)
+    voxels, fields = ring_voxels()
+    near = Room(layout).near(voxels, CLEAR)
     out = []
-    order = sorted(((abs(r - HOME), min(t, 360 - t), r, t) for r in RADII for t in TURNS))
-    for n in range(1, PILOTS + 1):
-        d = formation(n)
-        found = None
-        for _off, _t, r, t in order:
-            p = track(turned(d, t), r)
-            i = np.round(p / VOXEL).astype(int) + half
-            if not near[i[:, 0], i[:, 1], i[:, 2]].any():
-                found = (float(r), float(t))
-                break
-        out.append(found)
+    for pairs, passed in fields:
+        free = np.flatnonzero(~near[passed].any(1))
+        out.append((float(pairs[free[0]][0]), float(pairs[free[0]][1])) if len(free) else None)
     return out
 
 
@@ -249,7 +253,7 @@ def check(keys=None):
     rows, later = [], []
     for m, layout in layouts():
         ring = shipped_starts(text, m)
-        if not ring and m.KEY in cell.waiting.folders():
+        if not ring and cell.waiting.has(m.KEY):
             if not keys or m.KEY in keys:
                 later.append((m, layout))
             continue

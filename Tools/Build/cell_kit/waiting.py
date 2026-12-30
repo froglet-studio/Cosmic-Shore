@@ -50,6 +50,11 @@ def folders(root=REPO):
     return out
 
 
+def has(key, root=REPO):
+    """Is this cell waiting? Asks for its one marker: folders() reads all of them, thousands, on every call."""
+    return key != "species" and os.path.isfile(os.path.join(root, FOLDER, key))
+
+
 def add(key, folder):
     os.makedirs(os.path.join(REPO, FOLDER), exist_ok=True)
     with open(os.path.join(REPO, FOLDER, key), "w", encoding="utf-8", newline="\n") as fh:

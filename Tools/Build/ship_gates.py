@@ -34,8 +34,9 @@ import threading
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 GATE_TIMEOUT_S = 600
-# The cell kit re-measures every shipped cell: 390 on 2026-12-25, when a busy four-core machine no longer finished in ten minutes.
-SLOW_GATES_S = {'Tools/Build/cell_kit/cell.py': 1800}
+# The cell kit re-measures every shipped cell: 8,872 on 2026-12-30, when a four-core machine needed over two hours and the
+# 30 minutes allowed here could only end in a timeout. The kit was made faster the same day (room.py, arenas.py).
+SLOW_GATES_S = {'Tools/Build/cell_kit/cell.py': 5400}
 # A slow gate beside the file that names what it reads (its is_input(path)). When the tree differs from the trunk commit the
 # branch grew from in none of those files, the gate would re-measure what the trunk holds already, so it is skipped and
 # says so; --full runs it all the same. The gate keeps its own list honest: cell.py fails on a read the list does not name
