@@ -1942,6 +1942,20 @@ next one can be answered. Also fixed: three AI on one team came back as two on t
 - [ ] Put an AI on your own colour on purpose (its seat card, your team), Start, come back, open Slingshot again: that AI is still beside you.
 - [ ] Rampage: you on Ruby, all three AI moved to Jade. Start, come back, open Rampage again: still three AI on Jade.
 - [ ] If you ever fly a colour you did not pick: send the play records (Send to Claude) and say which race. `domainPicks` in that flight names the cause.
+## 🔴 Why a guest left the party (`claude/fix-guest-drop-before-launch`, 2026-12-30, Bidipta) — BUILDS AND ITS TESTS PASS HEADLESS ON AMOEBIUS; `unity_refcompile` INCOMPLETE (the Sessions SDK could not be downloaded; no error on a changed line); NOT OPENED IN UNITY, NOT PLAYED
+
+`Docs/PartySystem/BUGS.md` B68. Only the test log changed. Run `PartyDropReasonsTests`, `PartyPushAndVoidedReadTests` and
+`AbsenceStrikesTests` first. Then two players on this branch (two PCs, or the editor and one MPPM player with its own tag),
+the guest in the host's party in the menu. After each step the guest joins again. Stop Play on both, then
+`python3 Tools/Build/net_logs.py show 1`:
+- [ ] The host presses ✕ on the guest's party slot. Host: `partyKick <guest>: by OnKickSlotPressed`, then `partyRemove`,
+      then `clientLeft`. Guest: `linkClosed by this machine; ...` and `sessionLost removed from the session ...`. This is
+      the 29 Dec order; if the guest's marks differ, the SDK step in B68 is wrong.
+- [ ] The host presses ✕ on the guest's friends-panel row: the same, `by OnKickMemberClicked`.
+- [ ] The guest presses Leave on the party slots. Guest: `advertiseSolo leave`, `sessionLeft guest`, no `sessionLost`.
+      Host: `partyGone <guest>: the lobby service said they left or were removed`, no `partyKick`.
+- [ ] The host stops Play. Guest: `linkClosed` and a `bounce`.
+- [ ] A party that plays one Skim Race and returns writes none of these marks while nobody leaves.
 
 ## 🔴 Skim Race: scenery paint and the ring-seeing pilot (`claude/skim-race-env-colour-pilot`, 2026-12-29, Yash) — COMPILED OUTSIDE UNITY ONLY (`unity_refcompile` 0 project errors); EDIT-MODE TESTS NOT RUN, NOT PLAYED
 
