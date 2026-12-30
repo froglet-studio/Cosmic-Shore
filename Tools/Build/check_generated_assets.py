@@ -736,12 +736,16 @@ def changed_assets(base):
     Parked/ is not part of the project: Unity imports nothing there. A file that moved from Assets/ into it has left the
     project with its guid (`parked`: the .meta paths as they were on the base, for the reference check), and a file that
     moved out of it into Assets/ is audited as ADDED, because this is the first time the project holds it."""
-    rows = git("diff", "--name-status", "-M", base + "...HEAD", "--", "Assets", PARKED.rstrip("/"), ":!*.cs").splitlines()
+    # -z: without it git quotes a path that holds a non-ASCII letter, a quote or a backslash, and such a row was then
+    # read as a file that does not exist and skipped (a cell called "Café" left the parked-reference check unseen).
+    cols = iter(git("diff", "--name-status", "-M", "-z", base + "...HEAD", "--", "Assets", PARKED.rstrip("/"), ":!*.cs").split("\0"))
     added, modified, deleted, renames, parked = [], [], [], {}, []
-    for r in rows:
-        st, path = r.split("\t", 1)
+    for st in cols:
+        if not st:
+            continue
+        path = next(cols)
         if st.startswith("R"):
-            old, path = path.split("\t", 1)
+            old, path = path, next(cols)
             if path.startswith(PARKED):
                 if old.startswith("Assets/") and old.endswith(".meta"):
                     parked.append(old)
@@ -788,20 +792,21 @@ def base_guids(base, metas):
 
 def parked_references(tree, parked_metas):
     """Findings for every file under Assets/ that still names the guid of a file now kept in Parked/. Unity does not
-    import Parked/, so in the editor and in a build such a reference is Missing. One search for all the guids."""
+    import Parked/, so in the editor and in a build such a reference is Missing.
+
+    One pass reads every guid-sized token the project's text files hold, with the file that holds it (27 s on 130,000
+    files, however many guids moved). Searching for each moved guid, or for all of them as fixed strings in one
+    `git grep`, does not finish: the first move was 67,567 guids, at half a CPU second each."""
     if not parked_metas:
         return []
     owner = {guid: meta[:-5] for meta, guid in parked_metas}
-    with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as fh:
-        fh.write("\n".join(owner) + "\n")
-    try:
-        hits = subprocess.run(["git", "grep", "-l", "-I", "-F", "-f", fh.name, "--", "Assets"], cwd=tree.root,
-                              stdout=subprocess.PIPE, text=True).stdout.splitlines()
-    finally:
-        os.unlink(fh.name)
-    hits = [h.strip('"') for h in hits] + [k for k, v in tree.overlay.items() if k.startswith("Assets/")]
+    # -w: without it the long hex blobs in YAML give 104 million tokens. -z: `path NUL guid` a line, and no quoted path.
+    held = subprocess.run(["git", "grep", "-z", "-o", "-I", "-w", "-E", "[0-9a-f]{32}", "--", "Assets"], cwd=tree.root,
+                          stdout=subprocess.PIPE, text=True, encoding="utf-8", errors="replace").stdout
+    hits = {row.rsplit("\0", 1)[0] for row in held.split("\n") if row[-32:] in owner}
+    hits |= {k for k in tree.overlay if k.startswith("Assets/")}
     findings = []
-    for h in sorted(set(hits)):
+    for h in sorted(hits):
         if not tree.exists(h):
             continue
         for guid in sorted(set(re.findall(r"[0-9a-f]{32}", tree.read(h))) & set(owner)):
@@ -861,8 +866,10 @@ def run_audit(tree, schema, base, added, modified, deleted_metas, base_text, par
         # to it still resolves. Without this the moved file's own .meta was reported as referencing itself.
         if guids.get(guid):
             continue
-        hits = subprocess.run(["git", "grep", "-l", guid, "--", "Assets"], cwd=tree.root, stdout=subprocess.PIPE,
-                              text=True).stdout.split()
+        # -z and a split on NUL: split on spaces, this lost every file with a space in its path, and so both cell
+        # catalogs and every cell's folder (2026-12-30: 1,353 files name one prefab; none of them was ever reported).
+        hits = [h for h in subprocess.run(["git", "grep", "-l", "-z", guid, "--", "Assets"], cwd=tree.root, stdout=subprocess.PIPE,
+                                          text=True, encoding="utf-8", errors="replace").stdout.split("\0") if h]
         hits += [k for k, v in tree.overlay.items() if guid in v]
         for h in sorted(set(hits)):
             if h != meta and tree.exists(h) and guid in tree.read(h):

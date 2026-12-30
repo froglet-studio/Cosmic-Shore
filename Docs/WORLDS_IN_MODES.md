@@ -16,8 +16,8 @@ and `cell.py list <key>` moves it into `Assets/` and offers it in every place be
 
 | Place | Where it is listed | Who chooses it |
 |---|---|---|
-| Toy Box Cell Selector, Arkway | `Menu_Main`'s `Cell.CellConfigs` | the pilot |
-| Voyages, open sea | `Voyage`'s `Cell.CellConfigs`, appended at the end | the day and the lane, by `VoyageRules.Corridor` |
+| Toy Box Cell Selector, Arkway | `Assets/_SO_Assets/Cell Catalogs/Menu Cell Catalog.asset`, which `Menu_Main`'s Cell reads | the pilot |
+| Voyages, open sea | `Assets/_SO_Assets/Cell Catalogs/Voyage Cell Catalog.asset`, appended at the end | the day and the lane, by `VoyageRules.Corridor` |
 | Voyages, a location's own world | `"world": "<CellName>"` on the location in `Docs/Voyages/voyage_slice.json` (optional) | the author |
 | Arena and arcade | `Assets/Resources/WorldLibrary.asset` (`WorldLibrarySO`) | the host, on the launch panel |
 

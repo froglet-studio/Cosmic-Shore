@@ -32,7 +32,8 @@ import threading
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 GATE_TIMEOUT_S = 600
 # The cell kit re-measures every shipped cell: 390 on 2026-12-25, when a busy four-core machine no longer finished in ten minutes.
-SLOW_GATES_S = {'Tools/Build/cell_kit/cell.py': 1800}
+# check_generated_assets.py: 4m41s by itself on a branch that parks cells (2026-12-30), beside eight other gates.
+SLOW_GATES_S = {'Tools/Build/cell_kit/cell.py': 1800, 'Tools/Build/check_generated_assets.py': 1800}
 
 # (label, script, arguments). Run with this interpreter from the repo root.
 STATIC = [

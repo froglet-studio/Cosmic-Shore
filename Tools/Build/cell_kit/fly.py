@@ -68,26 +68,31 @@ def shorten(text):
 def offer(cell, keys):
     """A WAITING cell is in no list, so the Toy Box cannot find it, and its files are in Parked/, where the game does not
     look (parked.py): move them into Assets/ and list the cell in the menu's catalog, with the handle the game loads it
-    through, until the flight is over. Returns what puts the files back as they were."""
+    through, until the flight is over. Returns what puts the files back as they were: called with `lists_only` once the
+    menu has read its catalog (the lists go back early, so a `cell.py list` run meanwhile is not undone), and whole after
+    the last flight. The game loads a cell when it is CHOSEN, through its handle, so the handle and the files stay until
+    then: taken away with the lists, every flight of a waiting cell ended in "The world did not change"."""
     wanted = cell.cells(keys)                                                # stops here on a key that is no cell, before a list is touched
     was = {ROOT / p: (ROOT / p).read_bytes() for p in LISTS}
-    cell.parked.bring([m.NAME for m in wanted], str(ROOT))
+    cell.parked.bring([(m.KEY, m.NAME) for m in wanted], str(ROOT))
     cell.on_demand.forget_index(str(ROOT))
     for p, b in was.items():
         p.write_text(shorten(b.decode()), newline="")
     made = cell.on_demand.ensure([cell.enlist(m, cell.SCENES[:1]) for m in wanted], str(ROOT))
     ours = {p: p.read_bytes() for p in was}
 
-    def put_back():
+    def put_back(lists_only=False):
         for p, b in was.items():
             # only if nobody has written the file since: a `cell.py list` run while the game loads was undone this way once
             if ours[p] != b and p.read_bytes() == ours[p]:
                 p.write_bytes(b)
+        if lists_only:
+            return
         for handle in made:                                                  # a waiting cell's handle goes with its listing
             if os.path.exists(handle):
                 os.remove(handle)
         waits = set(cell.waiting.folders())                                  # back to Parked/, unless a list names it now
-        cell.parked.settle([m.KEY for m in wanted if m.KEY in waits], root=str(ROOT), say=lambda *_a: None)
+        cell.parked.settle([m.KEY for m in wanted if m.KEY in waits], root=str(ROOT), say=lambda *_a: None, staged=False)
     return put_back
 
 
@@ -146,7 +151,7 @@ def main():
         p.wait_scene({"Authentication", "Menu_Main"}, 240)
         game.first_run_prompts(p)
         p.wait_scene({"Menu_Main"}, 240)
-        put_back()
+        put_back(lists_only=True)
         p.wait(60)
         for key in a.keys:
             m = cell.cells([key])[0]

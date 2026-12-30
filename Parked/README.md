@@ -28,9 +28,20 @@ cell catalog, the world library, an on-demand handle), and under `Parked/` while
 | You want to | Run |
 |---|---|
 | Make a cell | `python3 Tools/Build/cell_kit/cell.py write <key>`: it writes here |
-| Have a cell played | `python3 Tools/Build/cell_kit/cell.py list <key> ...`: moves it into `Assets/` and into the lists |
-| Fix a branch whose cells are in the wrong place | `python3 Tools/Build/cell_kit/cell.py park` |
+| Have a cell played | `python3 Tools/Build/cell_kit/cell.py list <key> ...`: moves it into `Assets/` and into the lists, with the waiting species it names |
+| Fix a branch whose cells are in the wrong place | `python3 Tools/Build/cell_kit/cell.py park` (it stages the moves), then commit |
+| Finish a merge that left unmerged paths in here | `python3 Tools/Build/cell_kit/cell.py park --resolve`. **Never `git add -A` them** |
 | Check | `python3 Tools/Build/cell_kit/parked.py --check` (the guard and the ship gates run it) |
+
+**A branch cut before 2026-12-30** has its cells under `Assets/`. Git merges it with the trunk without a conflict and its checks
+were green before the change, so nothing but the guard's check on the merged tree notices: take the trunk in and run `cell.py park`
+before the branch is merged. A branch that added or deleted files inside cells that already waited (a recast) gets thousands of
+"file location" and "rename/delete" conflicts here instead; git leaves the deleted files on disk, and `git add -A` commits them
+back with nothing to notice it but `cell.py --check <key>`. `park --resolve` keeps what the branch added and removes what it deleted.
+
+**A tool that sweeps `Assets/_SO_Assets/Cell Configs` does not see a waiting cell** (the lifeform heart sizer is one). After a
+canonical species changes, `cell.py --check <key>` names the waiting cells that grow it and `cell.py write <key>` rewrites them.
+Kit code never spells a cell's path: it asks `cell.layout_path(m)` or `parked.find(...)`.
 
 Do not move a cell by hand, do not open this folder in Unity, and do not list every waiting cell to "get them in": each listed
 cell is about fifteen files in every editor's import and a world in the build. Which cells are listed is a person's decision.

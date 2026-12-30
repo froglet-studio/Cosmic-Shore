@@ -465,7 +465,12 @@ def run(m, check):
     bad = problems(m, w, flora, fauna, Lad)
     home = parked.home(m.KEY, m.NAME)                    # Assets/ once a list names the cell, Parked/ while it waits
     files = {parked.place(p, home): data for p, data in emit(m, w, Lad).items()}
-    astray = [a for a in parked.items(m.NAME) if os.path.lexists(os.path.join(REPO, parked.other(home), a))]
+    # Only what the kit made for this cell is this cell's (parked.owned): a hand-made cell keeps its files in the same
+    # folder scheme, and a write that took the folder by its name removed one whole, in review.
+    astray, theirs = parked.owned(m.KEY, m.NAME, parked.other(home))
+    theirs = [f"{home}/{i}" for i in parked.owned(m.KEY, m.NAME, home)[1]] + [f"{parked.other(home)}/{i}" for i in theirs]
+    if theirs:
+        bad.append(f"{theirs[0]} is another cell's: the NAME {m.NAME} is taken. Give this cell another")
     if check:
         if astray:
             bad.append(f"{parked.other(home)}/{astray[0]} should be under {home}/: " + (
@@ -496,7 +501,13 @@ def run(m, check):
             fh.write(data)
     for old in stale(m, files):
         os.remove(os.path.join(REPO, old))
-        print(f"  removed {old}: the cell no longer grows it. Rebuild the species catalog")
+        if old.endswith((".bytes", ".bytes.meta")):
+            key = os.path.basename(old).split(".bytes")[0]
+            print(f"  removed {old}: the layout of {key}, a KEY this cell no longer has")
+            if not parked.has_file(key):
+                waiting.remove(key)                      # its marker would count a second cell on this folder
+        else:
+            print(f"  removed {old}: the cell no longer grows it. Rebuild the species catalog")
     for a in astray:                                     # an older branch, or an earlier listing, left the cell in the other root
         full = os.path.join(REPO, parked.other(home), a)
         shutil.rmtree(full) if os.path.isdir(full) else os.remove(full)
@@ -506,10 +517,11 @@ def run(m, check):
 
 
 def stale(m, files):
-    """Plant configs an earlier cast of this cell left in its folder, with their metas."""
-    folders = {os.path.dirname(p) for p in files if p.endswith(" Flora Config Data.asset")}
+    """Plant configs an earlier cast of this cell left in its folder, and a layout an earlier KEY left, with their metas."""
+    folders = {os.path.dirname(p) for p in files if p.endswith((" Flora Config Data.asset", ".bytes"))}
     return sorted(f"{d}/{n}" for d in folders if os.path.isdir(os.path.join(REPO, d)) for n in os.listdir(os.path.join(REPO, d))
-                  if n.startswith(m.NAME + " ") and n.endswith((" Flora Config Data.asset", " Flora Config Data.asset.meta")) and f"{d}/{n}" not in files)
+                  if f"{d}/{n}" not in files and (n.endswith((".bytes", ".bytes.meta")) or (
+                      n.startswith(m.NAME + " ") and n.endswith((" Flora Config Data.asset", " Flora Config Data.asset.meta")))))
 
 
 def enlist(m, scenes=SCENES):
@@ -677,9 +689,9 @@ def names(words=()):
 def list_waiting(argv):
     """Write waiting cells into the shared lists, move their files into Assets/ and take their markers away.
 
-    `list <key> ...` lists those cells; `--species` lists every waiting species (with keys or alone); `list --all` lists
-    every waiting cell and species. A bare `list` is refused: it used to mean --all, and since 2026-12-30 a listed cell's
-    files are imported by every collaborator's Unity."""
+    `list <key> ...` lists those cells and the waiting species they name; `--species` lists every waiting species (with
+    keys or alone); `list --all` lists every waiting cell and species. A bare `list` is refused: it used to mean --all,
+    and since 2026-12-30 a listed cell's files are imported by every collaborator's Unity."""
     import arenas
     everything = "--all" in argv
     keys = [a for a in argv if a not in ("--all", "--species")]
@@ -687,7 +699,7 @@ def list_waiting(argv):
     if any(a.startswith("-") for a in keys) or (everything and keys) or not (everything or keys or "--species" in argv):
         print(f"{len(waits):,} cells wait to be listed. Listing a cell moves its files from {parked.PARKED}/ into Assets/, where "
               "every collaborator's Unity imports them on the next pull (about fifteen files a cell) and the build takes them.\n"
-              "  cell.py list <key> ...   these cells (add --species for every waiting species too)\n"
+              "  cell.py list <key> ...   these cells, and the waiting species they name (add --species for every waiting species)\n"
               "  cell.py list --species   every waiting species, no cell: nothing moves\n"
               "  cell.py list --all       every waiting cell and species: say so in the pull request")
         return 2
@@ -696,12 +708,12 @@ def list_waiting(argv):
         print("  FAIL not waiting: " + ", ".join(unknown) + " (cell.py names; a listed cell has no marker)")
         return 1
     keys = list(waits) if everything else keys
-    species = list(waiting.species()) if everything or "--species" in argv else []
+    made = cells(keys) if keys else []
+    species = list(waiting.species()) if everything or "--species" in argv else waiting_cast(made)
     if not keys and not species:
         print("no cell or species is waiting to be listed")
         return 0
-    made = cells(keys) if keys else []
-    parked.bring([m.NAME for m in made])                 # first: the catalogs read a cell's config under Assets/
+    parked.bring([(m.KEY, m.NAME) for m in made], staged=True)   # first: the catalogs read a cell's config under Assets/
     on_demand.forget_index(REPO)
     for m in made:
         enlist(m)
@@ -713,6 +725,16 @@ def list_waiting(argv):
     for name in species:
         waiting.remove(os.path.join("species", name))
     return subprocess.run([sys.executable, os.path.join(REPO, "Tools/Build/author_ecology_species_catalog.py")]).returncode
+
+
+def waiting_cast(made):
+    """The waiting species these cells name. A listing used to list every waiting species with every waiting cell, so a
+    listed cell never had a waiting creature; a host names a species the catalog lacks as unlisted, and a guest then
+    releases it on its own machine only (waiting.py)."""
+    named = [L.config(f["species"], kingdom, f["element"]) for m in made for kingdom, cast_ in (("Fauna", m.FAUNA), ("Flora", m.FLORA)) for f in cast_]
+    named += [L.config(s, "Flora", e) for m in made for s, e in m.HIVES]
+    named = [os.path.relpath(p, REPO).replace(os.sep, "/") for p in named]
+    return sorted(marker for marker, start in waiting.species().items() if any(p.startswith(start) for p in named))
 
 
 def conflicted():

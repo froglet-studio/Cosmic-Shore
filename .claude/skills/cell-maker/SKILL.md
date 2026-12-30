@@ -314,9 +314,25 @@ refuses a KEY or a NAME that bleeding-edge has for another cell, so `git fetch` 
 **A waiting cell's files are in `Parked/`, not `Assets/`** (`Parked/README.md`, `cell_kit/parked.py`). Unity imports every file
 under `Assets/` on every collaborator's machine, reached or not; on 2026-12-28 waiting cells were half of them and every pull cost
 ten to twenty minutes in the editor. `write` puts a waiting cell under `Parked/_SO_Assets/Cell Configs/<NAME> Cell/` and
-`Parked/_Prefabs/Spawnables/`, with its `.meta` files; commit them there. Never move a cell by hand: a branch cut before 2026-12-30
-still has its cells under `Assets/`, and after it merges the trunk `python3 Tools/Build/cell_kit/cell.py park` moves them (the
-guard's "Check every waiting cell is parked outside Assets" fails until it has).
+`Parked/_Prefabs/Spawnables/`, with its `.meta` files; commit them there. Never move a cell by hand, and never spell a cell's path
+in kit code: ask `cell.layout_path(m)` or `parked.find(...)` (a path spelled with `Assets/` reads nothing for a waiting cell and
+says nothing; `parked.py --check` fails on one).
+
+**A branch cut before 2026-12-30 has its cells under `Assets/`, and a plain `git merge` of the trunk is no longer enough for it.**
+Git merges such a branch without a conflict, and its checks were green before the change, so nothing stops it landing waiting cells
+back under `Assets/`; the guard's "Check every waiting cell is parked outside Assets" then turns the trunk red. Before the branch
+is merged: take the trunk in, then
+
+```bash
+python3 Tools/Build/cell_kit/cell.py park            # moves the cells and stages the moves; then commit
+python3 Tools/Build/cell_kit/cell.py park --resolve  # only if the merge left unmerged paths in the cells' folders
+```
+
+`park --resolve` is for a branch that added or deleted files INSIDE cells that already waited (a recast): git reports each added
+file as a conflict of location and each deleted one as rename/delete, and leaves the deleted files on disk. **Never `git add -A`
+those**: it commits back every file the branch deleted, each with its `.meta`, and no check but `cell.py --check <key>` sees them.
+`--resolve` keeps what the branch added and removes what it deleted; `merge_trunk.py` runs it for you. Then `cell.py --check` a
+cell or two of the branch.
 
 New plants and creatures wait the same way: `python3 Tools/Build/author_ecology_species_catalog.py --wait` drops a marker per species
 in `cell_kit/waiting/species/` and leaves the species catalog as the trunk has it. Only the listing below writes that file.
@@ -331,14 +347,28 @@ python3 Tools/Build/cell_kit/cell.py list <key> ...    # these cells: into Asset
 python3 Tools/Build/cell_kit/cell.py --check <key> ... # each still equals its Python (if not: cell.py write <key>), then /ship
 ```
 
-`cell.py list --species` lists every waiting species and moves nothing. `cell.py list --all` lists every waiting cell: thousands
-of worlds into every editor's import and into the build, so only when a person asked for exactly that, said in the pull request.
-A bare `cell.py list` is refused.
+A keyed listing also lists the waiting species its cells name (a listed cell with a creature the species catalog cannot name
+releases it on a guest's own machine only). `cell.py list --species` lists every waiting species and moves nothing.
+`cell.py list --all` lists every waiting cell: thousands of worlds into every editor's import and into the build, so only when a
+person asked for exactly that, said in the pull request. A bare `cell.py list` is refused.
+
+**What a listing pull request looks like**, per cell: about fifteen renames `Parked/` to `Assets/` with no change of content, one
+marker deleted, one handle added under `Assets/Resources/OnDemand`, one row in `Menu Cell Catalog.asset`, `Voyage Cell Catalog.asset`
+and `WorldLibrary.asset`, and its plants (and any waiting species it names) appended to the species catalog. No scene changes.
+Anything else in the diff is not the listing.
 
 Look for an open listing pull request before you start one. Unity sees a waiting cell for the first time when it is listed:
-`SpawnableAuthoredWorldTests` and the baseline measurer do not cover it before. To fly a waiting cell in Unity, run
-`cell.py list <key>` in your own tree and do not commit it (`cell.py park` puts it back once the lists are restored); `fly.py`
-needs nothing: it moves the cell in for the flight and back.
+`SpawnableAuthoredWorldTests` and the baseline measurer do not cover it before. `fly.py` needs nothing: it moves the cell in,
+flies it and moves it back. To fly a waiting cell in Unity, run `cell.py list <key>` in your own tree and do not commit it. Taking
+that back is four steps, in this order, because `list` also deletes the marker and writes a handle, and either one left behind
+keeps the cell under `Assets/`:
+
+```bash
+git restore --staged --worktree -- Tools/Build/cell_kit/waiting "Assets/_SO_Assets/Cell Catalogs" Assets/Resources/WorldLibrary.asset Assets/_SO_Assets/Lifeforms/EcologySpeciesCatalog.asset
+python3 Tools/Build/on_demand.py              # removes the handle no list names now
+python3 Tools/Build/cell_kit/cell.py park     # the cell goes back to Parked/
+git status                                    # must be clean
+```
 
 **A new species still writes one shared list**, the Spawn Matrix, so two species branches take turns; a cell branch never meets it. For such
 a branch, and for one that listed its cells the old way, never resolve a list by hand:
@@ -356,8 +386,8 @@ watch the frame rate in the densest place.
 
 | Place | How it gets there |
 |---|---|
-| Toy Box, Cell Selector, Arkway | `list <key>` appends it to Menu_Main's `Cell.CellConfigs` |
-| Voyages | `list` appends it to Voyage's `Cell.CellConfigs`, so the open sea can draw it. To make it a location's own world, put `"world": "<NAME>"` on the location in `Docs/Voyages/voyage_slice.json` and run `Tools/Build/author_voyage_assets.py` |
+| Toy Box, Cell Selector, Arkway | `list <key>` appends it to `Menu Cell Catalog.asset`, which Menu_Main's Cell reads (the scene does not change) |
+| Voyages | `list` appends it to `Voyage Cell Catalog.asset`, so the open sea can draw it. To make it a location's own world, put `"world": "<NAME>"` on the location in `Docs/Voyages/voyage_slice.json` and run `Tools/Build/author_voyage_assets.py` |
 | Arena, arcade | `list` adds it to `Assets/Resources/WorldLibrary.asset` with clear starts for 1 to 9 pilots; the launch panel offers it in Broadside, Brood Rush and the duel games |
 
 Nothing in that table needs work for a new cell. Two things to know (`Docs/WORLDS_IN_MODES.md`):
