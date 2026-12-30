@@ -61,6 +61,19 @@ namespace CosmicShore.Gameplay
         /// </summary>
         public Domains Owner { get; private set; } = Domains.Blue;
 
+        /// <summary>Every enabled ring on this machine, for readers that light them (the NEEDLE sight). Read only.</summary>
+        public static readonly List<RaceGateRing> Live = new();
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetLive() => Live.Clear();
+
+        void OnEnable() => Live.Add(this);
+        void OnDisable() => Live.Remove(this);
+
+        /// <summary>True while this gate's own ring is drawn: built, not hidden, not coming down, and not a
+        /// coincident gate that draws through another's ring.</summary>
+        public bool IsDrawn => !_retired && _visualOwner == null && _visual && _visual.gameObject.activeInHierarchy;
+
         Transform _visual;
         GameObject _ring;
         ThemeManagerDataContainerSO _theme;
