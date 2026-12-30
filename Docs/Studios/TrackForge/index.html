@@ -739,6 +739,7 @@ function checksOf(t) {
     [s.asymmetry >= TF.MIN_ASYMMETRY, 'Unlike itself: no turn, mirror or reverse maps it onto itself (' + fmt(s.asymmetry * 100) + '%, needs ' + fmt(TF.MIN_ASYMMETRY * 100) + '%)'],
     [s.depth >= 0.12, 'Leaves its plane (' + fmt(s.depth * 100) + '%, needs 12%)'],
     [s.minRadius >= s.floor * 0.93, 'No corner under the floor (' + fmt(s.minRadius) + ' u against ' + fmt(s.floor) + ' u)'],
+    [s.minRadiusFine >= s.floor * 0.8, 'No ripple under the floor over a 48 u piece (' + fmt(s.minRadiusFine) + ' u against ' + fmt(s.floor) + ' u)'],
     [s.shellMin >= S.game.shell[0] - 1 && s.shellMax <= S.game.shell[1] + 1, 'Inside the cell\'s shell (' + fmt(s.shellMin) + ' to ' + fmt(s.shellMax) + ' u of ' + S.game.shell[0] + ' to ' + S.game.shell[1] + ')'],
     [s.clearance >= S.clear * 0.8, 'Strands stay apart (' + fmt(s.clearance) + ' u, needs ' + fmt(S.clear * 0.8) + ')'],
     [!s.fellBack, 'The recipe built without folding up'],

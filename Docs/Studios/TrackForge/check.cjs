@@ -31,6 +31,7 @@ VESSELS.forEach((v) => {
     check(tag + ': unlike itself', s.asymmetry >= TF.MIN_ASYMMETRY, 'asymmetry ' + s.asymmetry.toFixed(3) + ', needs ' + TF.MIN_ASYMMETRY);
     check(tag + ': leaves its plane', s.depth >= 0.12, 'depth ' + s.depth.toFixed(3));
     check(tag + ': no corner under the floor', s.minRadius >= s.floor * 0.93, s.minRadius.toFixed(0) + ' against ' + s.floor.toFixed(0));
+    check(tag + ': no ripple under the floor over a 48 u piece', s.minRadiusFine >= s.floor * 0.8, s.minRadiusFine.toFixed(0) + ' against ' + s.floor.toFixed(0));
     check(tag + ': inside the shell', s.shellMin >= S.game.shell[0] - 1 && s.shellMax <= S.game.shell[1] + 1, s.shellMin.toFixed(0) + ' to ' + s.shellMax.toFixed(0));
     check(tag + ': strands apart', s.clearance >= S.clear * 0.8, s.clearance.toFixed(0) + ' against ' + (S.clear * 0.8).toFixed(0));
     check(tag + ': built without falling back', !s.fellBack);
