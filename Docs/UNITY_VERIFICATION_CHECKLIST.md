@@ -50529,3 +50529,30 @@ now refuses a pause from the launch until the connecting screen is done, in ever
 - [ ] Pause, then Main Menu, then launch another mode: it loads and is not frozen. The menu still pauses off Home.
 - [ ] A two-player match loads on both machines, and a guest can open the pause menu once the race runs.
 - [ ] Test Runner, EditMode: `PauseDuringLoadTests`.
+
+## 🔴 Grizzly bombs: plant and pop, clean pop, Rush launch, bomb pips (2026-12-30, `claude/ys-grizzly-1230-335a7f`, NOT RUN IN EDITOR)
+
+Yash chose "plant and pop" in the Grizzly Bomb Lab (`Docs/Studios/GRIZZLY_BOMB_LAB.md`). A vessel change, so it applies
+in Grizzly Time, Grizzly Charge, Standoff, Brood Rush, Regatta and freestyle. Doc: `R_VesselActions/GRIZZLY_TRIGGER_BOMBS.md`
+("Plant and pop"). Verified outside Unity only: both assemblies compile with Unity's own compiler and references
+(0 errors), and the five Grizzly edit-mode test files ran on the engine port (83 of 83 passed; 7 are new in
+`GrizzlyTriggerBombTests`). The two HUD pips were written into `Grizzly.prefab` by hand and have never been seen.
+Edit-mode tests to run: `GrizzlyTriggerBombTests`, `GrizzlyTimeKegsTests`, `GrizzlyTimeCourseTests`.
+- [ ] Open `Grizzly.prefab`: no missing-script or missing-reference warnings; `GrizzlyHUD` has two new children,
+      `BombPipLeft` and `BombPipRight`, at the two ends of the powder bar.
+- [ ] Toybox, Grizzly, Explosives, pad. **Tap RT**: a bomb appears just ahead of the nose, already armed, and the powder
+      bar drops by about a third. Fly over it and **tap RT again**: it blows on the pull and you are thrown forward.
+- [ ] **Clean pop**: pop it just after you pass it: the powder bar jumps back up and RT's pip jumps. Pop it late: thrown
+      forward, no powder back. Pop it before you reach it: thrown back.
+- [ ] **Hold RT about half a second, let go**: the bomb is thrown down range as before; pull to freeze, let go to blow.
+- [ ] **Rush launch**: plant a bomb, turn so it sits beside you, Rush (B) and pop it: thrown along the nose, not sideways.
+- [ ] **Pips**: dim with no bomb, half lit while the trigger is held, lit while a bomb flies, lit and beating while one
+      waits. LT's pip is on the left in LT's bomb colour, RT's on the right. Neither covers the powder bar or a card.
+- [ ] **Keyboard**: the two Shift keys plant and pop. Tap one Shift five times fast: say whether Windows Sticky Keys opens.
+- [ ] **Phone layout**: the bomb buttons plant on a tap and throw on a hold.
+- [ ] **Grizzly Time, I1 to I4, with AI Grizzlies**: each AI plants a bomb at its nose, flies over it and pops it behind,
+      leaves none hanging, and finishes. Note the AI's finish times: they were 70 / 72 / 82 / 83 s before this change.
+- [ ] **Regatta with an AI Grizzly**: note where it finishes; its pace was measured before this change.
+- [ ] **Two machines (or MPPM)**: each peer sees the other's bomb planted in the same place and popped at the same
+      moment; both powder bars agree after ten pops. A tap near 0.2 s may plant on one peer and throw on the other: say if seen.
+- [ ] Console clean: no `[GrizzlyTriggerBomb]` errors.

@@ -161,8 +161,8 @@
   },
   "Space": {
    "ability": "Trigger Bombs",
-   "does": "In Explosives, LT and RT each own a bomb. Pull and release to fire it, sized by how hard you squeezed; pull again to freeze it; let go to set it off. Sit in your own blast and it throws you away from the bomb, so leave it behind you and blow it to be thrown forward.",
-   "trigger": "Hold, release to fire",
+   "does": "In Explosives, LT and RT each own a bomb. Tap to plant it at your nose and tap again to pop it, or hold and let go to throw it, sized by how hard you squeezed, then pull to freeze it and let go to set it off. Sit in your own blast and it throws you away from the bomb, so fly over a planted bomb and pop it behind you to be thrown forward. A pop from close behind gives powder back, and a blast taken mid-Rush throws you along your nose.",
+   "trigger": "Tap to plant, hold to throw",
    "scales": "More Space throws your bombs harder, so they get further out before you freeze them, and widens your skimmer.",
    "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/GRIZZLY_TRIGGER_BOMBS.md"
   },
