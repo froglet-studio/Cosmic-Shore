@@ -54,7 +54,7 @@ Statuses: 🔴 open · 🟡 investigating · 🟢 fixed (commit) · ⚪ deferred
 | B42 | Pressing REJOIN right after a bounce does nothing ("Already transitioning - ignoring rejoin"), and a host loss reported during a recovery is dropped, leaving the player in a dead party that reads `InParty` (Garrett's re-host died "server didn't answer any BIND message" inside his bounce) | Fixed 2026-10-31: the Rejoin offer waits for the bounce to end, a join pressed during a transition waits for it (20 s), and a host loss during a transition is acted on when it ends if the link is still down (at most 3 recoveries in 90 s) | 🟡 |
 | B43 | A HOST with others in its party who presses Join or Spectate ends the party for all of them without a word (Caleb's spectate bounced Shombith; his join bounced Yash and Shombith) | Fixed 2026-10-31: refused before teardown with an authored toast (`PartyInviteController.leavePartyFirstToast`); accepting an invite is unchanged | 🟡 |
 | B44 | `NullReferenceException` in `PartyMemberService.SyncFromSession` 0.1 s after a join starts (belac x2, 2026-10-30) | Fixed 2026-10-31: the refresh reads the session after its await and stops when a transition has let it go | 🟡 |
-| B45 | The host's machine freezes long enough for Relay to drop it: one 82.6 s frame in a Maelstrom cell swap to Skein, one 39.6 s freeze on the menu after Regatta and a 14.6 s one during the re-host (all Garrett's machine; the other three did the same swap in 1.2-2.4 s) | Investigated 2026-10-31 (section below): not the prism lay's own work and not its clone watchdog; the frames are spent outside anything the game measures. Each stall now records focus, memory against RAM and async clones in flight (`stallContext`), so the next one names its cause. Open. 2026-12-22: two frames of 82.5 s and 142.2 s in Tollway on Soncub's editor, both in `EarlyUpdate.UpdateAsyncReadbackManager` while the editor filmed the match with Unity Recorder; both dropped Relay. 2026-12-28: a filmed match that runs under 20 fps now stops its film (`LiveVideoFrameFloor`), and each stall says whether a film was running (section below). Not proven on a GPU; the scene-load frames are 3-7 s on current logs. Open | 🔴 |
+| B45 | The host's machine freezes long enough for Relay to drop it: one 82.6 s frame in a Maelstrom cell swap to Skein, one 39.6 s freeze on the menu after Regatta and a 14.6 s one during the re-host (all Garrett's machine; the other three did the same swap in 1.2-2.4 s) | Investigated 2026-10-31 (section below): not the prism lay's own work and not its clone watchdog; the frames are spent outside anything the game measures. Each stall now records focus, memory against RAM and async clones in flight (`stallContext`), so the next one names its cause. Open. 2026-12-22: two frames of 82.5 s and 142.2 s in Tollway on Soncub's editor, both in `EarlyUpdate.UpdateAsyncReadbackManager` while the editor filmed the match with Unity Recorder; both dropped Relay. 2026-12-28: a filmed match that runs under 20 fps now stops its film (`LiveVideoFrameFloor`), and each stall says whether a film was running (section below). Not proven on a GPU; the scene-load frames are 3-7 s on current logs. 2026-12-28: an 11.8 s script LateUpdate on Garrett's Skim Race return, just after the exit drain; the script markers of 2 Dec had never matched Unity's names, fixed 2026-12-30 (section below). Cause unknown. Open | 🔴 |
 | B46 | `ArgumentNullException` (Dictionary key) every time a match HUD rebuilds its domain panels while a seat has no name yet: 1,636 times on Garrett's client after Yash rejoined a Serpent match (2026-10-31, `gradi+shombith+yskha-20261031_173835`; Bug Ledger `E-376e5a6f8d`) | Fixed 2026-11-01: `MiniGameHUD.ResolveAIAvatarSprite` answers null for an empty name. Why the reclaimed seat had no name on another client is open (B47) | 🟡 |
 | B47 | A rejoin reclaims the seat (`clientApproved 4 rejoin`, `seatReclaimed ys1`) but the rejoining client logs `Double initialization not allowed!` from `VesselController.Initialize`, and another client sees that seat with no name (B46); the rejoiner left again 35 s later (same test) | Double init root-caused and fixed 2026-11-01 (`claude/mp-rejoin-b47`, section below): the seat claim re-ran `Initialize` on a vessel the roster had already initialised, so the rejoiner got no input, camera or HUD; the claim now hands the live hull over with `ChangePlayer`, as the pilot swap does. Not editor-verified. The missing name is NOT explained: it is `Player.Name` null on Garrett's machine, which pilot is unknown; a one-line warning now names it next time | 🟡 |
 | B48 | After the party lobby drops a host (`Party session gone server-side ... auto-recovering to solo session`), the menu's spawner logs `FindUnprocessedPlayerByOwnerClientId(0) returned NULL` and the pilot is never paired again; the next match seated a pilot who picked Jade on Gold, with no Jade column on the scoreboard (Yash, Thresher Time, 2026-11-07) | Fixed 2026-11-07 (section below): the session-gone recovery restarted the host IN PLACE on the live menu; it now takes the same teardown + Menu_Main reload + solo session as every other route back to a solo menu. Not editor-verified | 🟡 |
@@ -3155,6 +3155,44 @@ films at all, which removes this for most testers. A set-up editor with its own 
 says "live video stopped", no part is left in `Recordings/Videos`, and the replay is rendered after Play. A match
 above the floor keeps its film. To prove the cause: the same slow match with the floor at 0; a freeze in
 `UpdateAsyncReadbackManager` whose `stallContext` says `match video filming yes` settles it.
+
+### B45 on the return from Skim Race (2026-12-28): 11.8 s in one script LateUpdate, and why the record could not name it
+
+**What happened.** Garrett's editor host (`7ebae61754b`, net record `net_20261228_203052_main`) froze **11.8 s** on the
+return to the menu and both guests left. The mark: `PlayerLoop 11836 ms; PreLateUpdate.ScriptRunBehaviourLateUpdate
+11761 ms`. The same shape twice more, so it is not one machine:
+
+| Return | Exit drain | Then | LateUpdate frame |
+|---|---|---|---|
+| Garrett, 28 Dec, 1st | 2211 destroyed, 1548 parked | +0.3 s | 5.0 s |
+| Garrett, 28 Dec, 2nd | 319 destroyed, 2822 parked | - | none of 3 s |
+| Garrett, 28 Dec, last | 370 destroyed, 2822 parked | +0.5 s | **11.8 s** |
+| Bidipta, 29 Dec (`net_20261229_172122_main`) | 2265 destroyed, 1548 parked | about 0 s | 3.0 s |
+
+The length does not follow the prisms destroyed or parked: the same 2822 parked gave no freeze and the longest one.
+
+**Why no script was named.** Garrett's build had the 2 Dec change. Its test asked for a marker name ending in
+`.LateUpdate()`; Unity's names end in ` [Invoke]` (`Assembly-CSharp.dll!CosmicShore.Gameplay::CrystalRaceRing.LateUpdate()
+[Invoke]`: all 31 distinct Update-family names in one shared Skim Race capture, none without it). It never matched.
+
+**A lead, not a finding.** `SceneLoader` starts the menu's asynchronous load as soon as the drain and the trail release
+finish, which is where all three freezes begin. A script that then loads an asset synchronously, or completes a job
+while the workers are busy loading, would stand still for a time that depends on the load and not on the prisms.
+Nothing recorded shows either; no such call was found in the LateUpdates that captures show running in Skim Race.
+
+**What the next freeze says** (`StallFrameMarkers`, 2026-12-30):
+- Unity's callback markers, matched by their real names and printed as `CrystalRaceRing.LateUpdate()`. Whether Unity
+  offers these to recorders at all is undocumented and unchecked.
+- So also every `ProfilerMarker` of our own, by its category. These do record on Garrett's editor (935 of 935 frames in
+  his diag of 28 Dec). Fifteen shared scripts without one got one: the camera, flora pump, race ring, fauna sync, limb
+  driver, vessel animation, scene cover, settings, third eye, pilot, occlusion and vision shading `LateUpdate`s, and the
+  theme, voyage board and input `Update`s.
+- What the main thread waited in: `JobHandle.Complete`, `Loading.ReadObject`, `Mono.JIT` and the like.
+- `no script marker named most of it (recording ...)` when the recorders missed it.
+- A `stallMarkers` mark after a scene opens counts what is being recorded, so a gap shows without a freeze.
+
+**Still unnamed:** a script outside those groups if Unity does not list its callbacks, and a class that first runs in
+the frozen frame itself. **The freeze is not fixed.**
 
 ## B51 - three simultaneous joins hang in `JoiningParty` for good (2026-12-01)
 

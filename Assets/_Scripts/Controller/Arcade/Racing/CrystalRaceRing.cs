@@ -193,8 +193,11 @@ namespace CosmicShore.Gameplay
 
         void OnDestroy() => RetireRing();
 
+        static readonly Unity.Profiling.ProfilerMarker s_lateUpdateMarker = new("CrystalRaceRing.LateUpdate");
+
         void LateUpdate()
         {
+            using var stallScope = s_lateUpdateMarker.Auto();
             // A crystal not raised by a manager (a prefab preview, a test fixture) is never in a
             // race and has nowhere to report a pickup.
             var manager = crystal ? crystal.CrystalManager : null;

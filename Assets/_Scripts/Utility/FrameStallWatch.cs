@@ -267,28 +267,47 @@ namespace CosmicShore.Utility
             s_pendingOfflineLogSeconds = 0;
             LogEveryStall = false;
             s_rescanScene = 0;
-            s_rescanAt = double.NaN;
+            s_sceneOpenedAt = double.NaN;
+            s_rescansDone = 0;
+            s_lastCensus = null;
             StallFrameMarkers.Stop();
         }
 
         static int s_generation;
 
-        /// <summary>Seconds after a scene opens before the marker set is topped up: long enough for its scripts to
-        /// have run once, so a marker they register late is there to record (StallFrameMarkers.Rescan).</summary>
-        const double RESCAN_DELAY_SECONDS = 3.0;
+        /// <summary>Seconds after a scene opens at which the marker set is topped up: once its scripts have run, then
+        /// again for what arrives later (vessels spawn when every guest has loaded; pooled effects at the first hit).
+        /// A marker exists only once its class has run (StallFrameMarkers.Rescan).</summary>
+        static readonly double[] RescanDelaysSeconds = { 3.0, 20.0, 60.0 };
         static int s_rescanScene;
-        static double s_rescanAt = double.NaN;
+        static double s_sceneOpenedAt = double.NaN;
+        static int s_rescansDone;
+        static string s_lastCensus;
 
         static void RescanAfterSceneOpens(int sceneHandle)
         {
             if (sceneHandle != s_rescanScene)
             {
                 s_rescanScene = sceneHandle;
-                s_rescanAt = Now() + RESCAN_DELAY_SECONDS;
+                s_sceneOpenedAt = Now();
+                s_rescansDone = 0;
             }
-            if (double.IsNaN(s_rescanAt) || Now() < s_rescanAt) return;
-            s_rescanAt = double.NaN;
+            if (s_rescansDone >= RescanDelaysSeconds.Length ||
+                Now() - s_sceneOpenedAt < RescanDelaysSeconds[s_rescansDone]) return;
+            s_rescansDone++;
             StallFrameMarkers.Rescan();
+            MarkCensus();
+        }
+
+        /// <summary>How many markers of each kind are recording, in the record and the log, when that changed: the
+        /// check that the next freeze can be named, without waiting for one.</summary>
+        static void MarkCensus()
+        {
+            string census = StallFrameMarkers.Census();
+            if (census == s_lastCensus) return;
+            s_lastCensus = census;
+            NetSessionRecorder.Mark("stallMarkers", census);
+            CSDebug.LogVerbose(CSLogChannel.NetworkFlow, $"[Net] Freeze markers recording: {census}");
         }
 
         /// <summary>One frame boundary per frame, for the whole Play, whatever scene is loaded.</summary>
