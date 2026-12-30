@@ -65,6 +65,29 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 The turn timer no longer sends an RPC after the network stops (`claude/fix-turn-timer-rpc-after-stop`, 2026-12-30, Bidipta) — NOT COMPILED IN UNITY, NOT PLAYED
+
+**What landed.** Bug Ledger E-b616bf230d (Zac, 2026-12-29): "Rpc methods can only be invoked after starting the
+NetworkManager!" from `NetworkTimeBasedTurnMonitor`. A network shutdown despawns a scene object and leaves it alive, and
+`TurnMonitorController.OnNetworkDespawn` dropped its turn-end subscription without stopping the monitors, so their loops
+ticked on. It now stops them. A timer that is not on the network shows its own time and sends nothing; the Joust and
+Astro League monitors had the same fault and got the same fix.
+
+**Proven without the editor.** The 3 tests pass headless on Amoebius; the controller one fails with the fix taken out. The two
+"sends no RPC" tests pass there either way (Amoebius does not refuse the RPC as Netcode does), so only Unity proves them.
+
+**Verify in editor.**
+- [ ] Test Runner, Edit Mode: `TurnMonitorNetworkStopTests` passes (3 tests).
+- [ ] Bloomrush, solo: once the timer is counting, stop Play. Repeat five times (it is a race with the one-second tick).
+      Expect: no "Rpc methods can only be invoked after starting the NetworkManager!" in the Console. Once more, leaving
+      through the pause menu to the main menu instead: same.
+- [ ] Bloomrush, two players (MPPM or two machines): both timers count down together, one second a tick, and the turn
+      ends at 0 on both, as before. Then the host stops Play mid-turn: no RPC error on either.
+- [ ] Joust and Astro League, two players: the joust count and the match clock (kickoff, a goal's pause, overtime) read the
+      same on both, as before; stopping the host mid-match logs no RPC error.
+
+---
+
 ### 🔴 B45 in Tollway: a filmed match that runs under 20 fps stops its live video (`claude/awesome-edison-92t0hw`, 2026-12-28, Yash) — REF-COMPILED (player and editor, 0 errors in project code), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED, CAUSE NOT PROVEN ON A GPU
 
 **What landed.** `LiveVideoFrameFloor` (new) and `ReplayLiveRecorder.StandDown`: while Unity Recorder films a match in
