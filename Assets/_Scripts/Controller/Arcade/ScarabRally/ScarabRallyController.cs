@@ -30,7 +30,17 @@ namespace CosmicShore.Gameplay
         /// I4 as it was before it (SWITCHBACK.md "The I4 gauntlet").</summary>
         protected override bool BlastRunGauntlet => false;
 
-        protected override RaceCourseSource CreateCourseSource() => new ScarabRallyCourseSource();
+        [Header("Track Forge laps")]
+        [Tooltip("On: the race is flown on the laps authored in Track Forge (Docs/Studios/TRACK_FORGE.md): three-dimensional, " +
+                 "never symmetric, one recipe for I1 to I4, written into ScarabRallyTrackForgeData by " +
+                 "Tools/Build/author_scarab_rally_track_forge_assets.py. Off: the four circuits of 2026-12-29 " +
+                 "(ScarabRallyCircuit). Rings a lap, laps, mouths and the road's width are the same either way. A lap whose " +
+                 "road does not fit this cell's shell falls back to its circuit, with a warning. The default is whether the " +
+                 "recipe was confirmed in the tool; the arcade card's preview follows that default, not this scene's value.")]
+        [SerializeField] bool raceTrackForgeLaps = ScarabRallyCourseSource.DefaultTrackForgeLaps;
+
+        protected override RaceCourseSource CreateCourseSource() =>
+            new ScarabRallyCourseSource { TrackForgeLaps = raceTrackForgeLaps };
 
         /// <summary>Switchback became Blast Run two days after this race was cut (2026-10-29), and this class inherited it:
         /// block fields across every blocked leg, doors of danger rakes and Dolphin key crystals (which a Scarab's skimmer
@@ -140,7 +150,8 @@ namespace CosmicShore.Gameplay
         Transform _scarabRuinRoot;
 
         /// <summary>Every peer, after the rings stand: the road, the I4 ruins and the scenery, from the rung and the
-        /// shell. The circuit has no seed, so each peer builds the same lap the server's rings came from.</summary>
+        /// shell. Neither the circuit nor the Track Forge lap has a seed, so each peer builds the same lap the server's
+        /// rings came from.</summary>
         protected override void OnCourseRaised()
         {
             base.OnCourseRaised();
@@ -158,12 +169,15 @@ namespace CosmicShore.Gameplay
         {
             centre = ResolveCellCentre();
             ResolveShell(out float inner, out float outer);
-            var lap = ScarabRallyCircuit.Build(Intensity, inner, outer);
+            var lap = ScarabRallyTrackForge.LapFor(Intensity, inner, outer, raceTrackForgeLaps);
+            if (raceTrackForgeLaps && !lap.TrackForge)
+                CSDebug.LogWarning($"[Scarab Rally] the Track Forge lap of intensity {Intensity} does not fit this cell's " +
+                                   $"shell ({inner:F0}-{outer:F0} u) or is not authored - the circuit is raced instead.");
             bool matches = lap.RingSamples.Length == _course.Count;
             for (int r = 0; matches && r < _course.Count; r++)
                 matches = (lap.Points[lap.RingSamples[r]] + centre - _course[r].Position).sqrMagnitude < 4f;
             if (matches) return lap;
-            CSDebug.LogError($"[Scarab Rally] the rings raised are not the intensity {Intensity} circuit's on this peer " +
+            CSDebug.LogError($"[Scarab Rally] the rings raised are not the intensity {Intensity} lap's on this peer " +
                              "(a different shell?) - the road and the scenery are not laid.");
             return null;
         }
@@ -210,7 +224,7 @@ namespace CosmicShore.Gameplay
                                                part.Kind, trail, ScarabRoadOwnerId));
             CSDebug.LogVerbose(CSLogChannel.ArcadeMatch,
                 $"[Scarab Rally] road at intensity {Intensity}: {_roadPrisms.Count} prisms, {_roadWalls.Count} juke walls, " +
-                $"lap {lap.Length:F0} u.");
+                $"lap {lap.Length:F0} u ({(lap.TrackForge ? "Track Forge" : "circuit")}).");
         }
 
         void LayScarabScenery(ScarabRallyLap lap, Vector3 centre)
