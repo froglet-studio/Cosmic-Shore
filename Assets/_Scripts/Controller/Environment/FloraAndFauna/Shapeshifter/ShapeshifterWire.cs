@@ -113,6 +113,19 @@ namespace CosmicShore.Gameplay
         Worm = 2,
     }
 
+    /// <summary>What a kaiju topology says of one member (<see cref="KaijuTopologyState.FateOf"/>).</summary>
+    public enum ColonyMemberFate : byte
+    {
+        /// <summary>It holds a station.</summary>
+        Lives = 0,
+        /// <summary>Its crystal was jousted out; the colony carries its prisms at its station.</summary>
+        Carried = 1,
+        /// <summary>It left the body alive.</summary>
+        Left = 2,
+        /// <summary>It died, and nothing of it is part of the body.</summary>
+        Died = 3,
+    }
+
     /// <summary>
     /// A shapeshifter colony's TOPOLOGY (<see cref="FaunaExtraChannel.ColonyTopology"/>, channel 17; plan §1 decision 6):
     /// which colony of the library it is now, which members live and the station each holds (the layout for the
@@ -127,6 +140,10 @@ namespace CosmicShore.Gameplay
     /// the puppet's copy goes without a death and without a crystal. A member id the puppet does not hold yet is one
     /// the host took in (a colony grows by taking in free shapeshifters): the puppet bears it at its station.</para>
     ///
+    /// <para>A station whose member's crystal was JOUSTED out names it too, with <see cref="CarriedBit"/> set (protocol
+    /// 61): it is dead, and the colony carries its prisms there until it lays them down. A guest that was here saw it
+    /// jousted; one that joined later has only this to tell it that the body has prisms there.</para>
+    ///
     /// <para>Header <see cref="HeaderSize"/> bytes, so up to <see cref="MostMembers"/> member bytes (stations and
     /// leavers together) fit one channel; the largest colony the library holds is 100 (the kaiju bracket). No colony
     /// needs a second channel, so none is claimed.</para>
@@ -140,6 +157,10 @@ namespace CosmicShore.Gameplay
         public const int MostMembers = MaxPayload - HeaderSize;
         /// <summary>A station no member holds (a member died during the colony's birth, before it closed ranks).</summary>
         public const byte NoMember = 255;
+        /// <summary>The highest member id. 127 is left out: carried, it would read as <see cref="NoMember"/>.</summary>
+        public const byte MostMemberId = 126;
+        /// <summary>On a station's byte: its member was jousted, and the colony still carries its prisms.</summary>
+        public const byte CarriedBit = 128;
 
         /// <summary><see cref="Flags"/>: it lives INSIDE its cell (a Big or Giant colony a swarm merged into), so its
         /// circle is not held outside the membrane.</summary>
@@ -188,6 +209,38 @@ namespace CosmicShore.Gameplay
         public bool Inside => (Flags & FlagInside) != 0;
         public bool Departing => (Flags & FlagDeparting) != 0;
         public bool SwimsPath => (Flags & FlagPath) != 0;
+
+        /// <summary>The byte of a station that carries jousted member <paramref name="id"/>.</summary>
+        public static byte Carried(byte id) => id <= MostMemberId ? (byte)(id | CarriedBit) : NoMember;
+
+        /// <summary>What station byte <paramref name="station"/> says: false when nobody holds it, else the member's id
+        /// and whether it is only carried.</summary>
+        public static bool TryStation(byte station, out byte id, out bool carried)
+        {
+            carried = station != NoMember && (station & CarriedBit) != 0;
+            id = (byte)(carried ? station & ~CarriedBit : station);
+            return station != NoMember;
+        }
+
+        /// <summary>What the host's body makes of the member <paramref name="id"/> a puppet holds.</summary>
+        public ColonyMemberFate FateOf(byte id)
+        {
+            for (int k = 0; k < (Members?.Length ?? 0); k++)
+                if (TryStation(Members[k], out byte at, out bool carried) && at == id)
+                    return carried ? ColonyMemberFate.Carried : ColonyMemberFate.Lives;
+            return Left != null && Array.IndexOf(Left, id) >= 0 ? ColonyMemberFate.Left : ColonyMemberFate.Died;
+        }
+
+        /// <summary>True while a station names a living member (a body of carried dead alone is about to be laid down).</summary>
+        public bool AnyoneLives
+        {
+            get
+            {
+                for (int k = 0; k < (Members?.Length ?? 0); k++)
+                    if (TryStation(Members[k], out _, out bool carried) && !carried) return true;
+                return false;
+            }
+        }
 
         public int SizeOf => HeaderSize + (Members?.Length ?? 0) + (Left?.Length ?? 0);
 
