@@ -79,6 +79,23 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void ARingFarFromTheCrystalIsMappedAndStaysInsideTheMeshBounds()
+        {
+            // A guest's ring is laid a round trip after the collect, so it can stand hundreds of units
+            // away. Every panel must still cover its face, and the bounds must reach the ring or the
+            // morph is culled while the plates are in flight.
+            var cage = Track(BuildCage(prisms: 4, boxes: 2));
+            var centre = new Vector3(0f, 0f, 250f);
+            var targets = new List<CrystalMorphMeshBuilder.OctahedronTarget> { Octahedron(centre) };
+            var built = Build(cage, targets);
+
+            var (panels, _) = Split(cage, built, targets);
+            Assert.AreEqual(Faces, panels.Count, "one panel per octahedron face, at any distance");
+            Assert.GreaterOrEqual(built.bounds.max.z, centre.z, "the bounds must reach the ring");
+            Assert.LessOrEqual(built.bounds.min.z, 0f, "the bounds must still hold the crystal");
+        }
+
+        [Test]
         public void FrameZeroIsTheSourceMeshVertexForVertex()
         {
             var cage = Track(BuildCage(prisms: 4, boxes: 2));
