@@ -11,10 +11,15 @@ using UnityEngine;
 namespace CosmicShore.Gameplay
 {
     /// <summary>
-    /// The Grizzly's TRIGGER BOMBS - LT and RT each own one bomb, with the charged cannon's
-    /// lifecycle (GRIZZLY_CHARGED_CANNON.md) and PRESSURE where the cannon has hold time:
+    /// The Grizzly's TRIGGER BOMBS - LT and RT each own one bomb. A TAP plants it; a HOLD throws it
+    /// (plant and pop, Yash, 2026-12-30; Docs/Studios/GRIZZLY_BOMB_LAB.md):
     ///
-    ///   Idle -pull-> Arming -release-> InFlight -pull-> Frozen -release-> (detonate) -> Idle
+    ///   Idle -pull-> Arming -let go inside the tap time-> Planted -pull-> (detonate) -> Idle
+    ///   Idle -pull-> Arming -let go later-> InFlight -pull-> Frozen -release-> (detonate) -> Idle
+    ///
+    /// A PLANTED bomb appears already frozen just ahead of the muzzle: fly over it and pull again to pop it
+    /// behind you. The second line is the gesture before 2026-12-30, the charged cannon's lifecycle
+    /// (GRIZZLY_CHARGED_CANNON.md) with PRESSURE where the cannon has hold time.
     ///
     /// <b>Only the trigger detonates a bomb</b> (design ask, 2026-10-08). There is no fuse and no
     /// contact detonation. The bomb CRUISES (<see cref="Projectile.Cruises"/>): constant velocity,
@@ -32,7 +37,11 @@ namespace CosmicShore.Gameplay
     /// BOMB itself (<see cref="LaunchSelf"/>), strongest at the bomb and easing toward the edge.
     /// (The charged cannon's self-launch, through <see cref="VesselImpulseByExplosionEffectSO"/>,
     /// steers by the nose instead; the bombs were asked to push you away from them, 2026-10-08,
-    /// and a forward launch was tried and declined, 2026-11-25.)
+    /// and an always-forward launch was tried and declined, 2026-11-25.) The one exception is a RUSH
+    /// (B, <see cref="GrizzlyRushActionExecutor"/>): a blast that catches a Grizzly mid-burst throws it along
+    /// its nose, whatever side the bomb is on (the design owner's ask of 2026-11-25, first built on the
+    /// branch grizzly-v4). A pop that throws the pilot forward with the bomb close behind is a CLEAN POP and
+    /// gives powder back (<see cref="GrizzlyTriggerBombConfigSO.IsCleanPop"/>).
     /// The bombs own the triggers only in EXPLOSIVES mode: in the claw or sniper modes the triggers
     /// drive those weapons (<see cref="GrizzlyBombActionSO"/>), presses here are ignored, and
     /// leaving Explosives retires every live bomb without a blast.
@@ -51,6 +60,12 @@ namespace CosmicShore.Gameplay
     /// A device with no analog reading (mouse buttons, shift keys, touch, an autopilot) is a full
     /// press.</para>
     ///
+    /// <para><b>Tap or hold is timed on each peer</b>, from its own receipt of the press to its own receipt of
+    /// the release, as the charged cannon timed its hold. Peers can disagree only for a pull let go within the
+    /// network's jitter of the tap time; an autopilot sends both in one frame, a tap everywhere. The clean pop's
+    /// powder is likewise worked on every peer from its own copy of the hull and the bomb, because each peer
+    /// keeps its own copy of the pool.</para>
+    ///
     /// <para><b>A bomb never leaks.</b> A live bomb is silently returned (no blast) on turn end,
     /// disable and re-<see cref="Initialize"/>; stale-shell races are guarded with
     /// <see cref="Projectile.FlightGeneration"/> snapshots, the cannon's pattern. A bomb that
@@ -60,7 +75,7 @@ namespace CosmicShore.Gameplay
     /// </summary>
     public sealed class GrizzlyTriggerBombExecutor : ShipActionExecutorBase
     {
-        public enum BombState { Idle = 0, Arming = 1, InFlight = 2, Frozen = 3 }
+        public enum BombState { Idle = 0, Arming = 1, InFlight = 2, Frozen = 3, Planted = 4 }
 
         /// <summary>HUD hook: a trigger's bomb changed state.</summary>
         public event Action<GrizzlyBombActionSO.TriggerSide, BombState> OnBombStateChanged;
@@ -70,6 +85,9 @@ namespace CosmicShore.Gameplay
 
         /// <summary>HUD hook: a bomb went off. Params = side, size 0..1.</summary>
         public event Action<GrizzlyBombActionSO.TriggerSide, float> OnBombDetonated;
+
+        /// <summary>HUD hook: a pop was clean and gave powder back. Param = side.</summary>
+        public event Action<GrizzlyBombActionSO.TriggerSide> OnCleanPop;
 
         [SerializeField, Tooltip("All trigger-bomb tuning. A missing wire means the triggers do nothing - the executor logs it.")]
         GrizzlyTriggerBombConfigSO config;
@@ -108,6 +126,7 @@ namespace CosmicShore.Gameplay
             public bool InGesture;
             public float GesturePeak;
             public float CompletedPeak;
+            public float PressedAt;      // when this peer heard the pull that armed the trigger (tap or hold)
 
             public Projectile Shot;
             public int ShotGeneration;
@@ -288,7 +307,7 @@ namespace CosmicShore.Gameplay
             switch (s.State)
             {
                 case BombState.Idle:
-                    SetState(s, BombState.Arming);
+                    Arm(s);
                     break;
 
                 case BombState.InFlight:
@@ -298,7 +317,18 @@ namespace CosmicShore.Gameplay
                     {
                         // The bomb died between frames - this pull arms a new one.
                         Forget(s);
-                        SetState(s, BombState.Arming);
+                        Arm(s);
+                    }
+                    break;
+
+                case BombState.Planted:
+                    // The pop: a planted bomb goes off on the PULL, so plant and pop are two taps.
+                    if (ShotIsLive(s))
+                        DetonateFrozen(s);
+                    else
+                    {
+                        Forget(s);
+                        Arm(s);
                     }
                     break;
 
@@ -308,13 +338,20 @@ namespace CosmicShore.Gameplay
             }
         }
 
+        void Arm(Slot s)
+        {
+            s.PressedAt = Time.time;
+            SetState(s, BombState.Arming);
+        }
+
         public void OnRelease(GrizzlyBombActionSO.TriggerSide side)
         {
             var s = _slots[(int)side];
             switch (s.State)
             {
                 case BombState.Arming:
-                    Fire(s);
+                    // A tap plants the bomb at the nose; a longer pull throws it down range.
+                    Fire(s, config && config.IsPlantTap(Time.time - s.PressedAt));
                     break;
 
                 case BombState.Frozen:
@@ -323,6 +360,7 @@ namespace CosmicShore.Gameplay
 
                 case BombState.Idle:
                 case BombState.InFlight:
+                case BombState.Planted:   // the let-go of the tap that planted it, or of the pull that popped it
                     break;
             }
         }
@@ -339,7 +377,12 @@ namespace CosmicShore.Gameplay
 
         // ── Fire ──────────────────────────────────────────────────────────────
 
-        void Fire(Slot s)
+        /// <summary>
+        /// The release of an armed trigger. <paramref name="plant"/> (a tap) sets the bomb down already frozen,
+        /// <see cref="GrizzlyTriggerBombConfigSO.PlantAheadDistance"/> ahead of the muzzle, at no less than
+        /// <see cref="GrizzlyTriggerBombConfigSO.PlantSizeFloor"/>; otherwise the bomb is thrown and cruises.
+        /// </summary>
+        void Fire(Slot s, bool plant)
         {
             float pressure = ConsumePressure(s);
             if (!config || !gun || _status == null || !TryGetAmmo(out float ammo))
@@ -348,7 +391,8 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
-            float size = config.AffordableSize(config.SizeForPressure(pressure), ammo);
+            float asked = config.SizeForPressure(pressure);
+            float size = config.AffordableSize(plant ? config.PlantedSize(asked) : asked, ammo);
             if (size < 0f)
             {
                 SetState(s, BombState.Idle);   // the pool cannot buy even a minimum bomb
@@ -366,8 +410,8 @@ namespace CosmicShore.Gameplay
 
             gun.FireGun(
                 gunTf,
-                config.ProjectileSpeedFor(_status),    // Space: the throw's reach
-                inherited,
+                plant ? 0f : config.ProjectileSpeedFor(_status),    // Space: the throw's reach
+                plant ? Vector3.zero : inherited,                   // a planted bomb stays where it is set down
                 config.ProjectileScaleForSize(size),
                 true,                                  // ignoreCooldown - each trigger owns its rhythm
                 NominalFlightSeconds,
@@ -396,7 +440,18 @@ namespace CosmicShore.Gameplay
             bool left = s.Side == GrizzlyBombActionSO.TriggerSide.Left;
             s.Shot.FlightEnded += left ? HandleLeftFlightEnded : HandleRightFlightEnded;
             s.Shot.VesselStruck += left ? HandleLeftVesselStruck : HandleRightVesselStruck;
-            SetState(s, BombState.InFlight);
+            if (plant)
+            {
+                // Set down just ahead of the muzzle and frozen at once: the hull flies over it, and the
+                // trigger's next pull pops it behind.
+                s.Shot.transform.position = gunTf.position + aim * config.PlantAheadDistance;
+                s.Shot.Freeze();
+                if (visual) visual.Freeze();
+                s.FrozenSince = Time.time;
+                SetState(s, BombState.Planted);
+            }
+            else
+                SetState(s, BombState.InFlight);
 
             PlayAt(config.FireEvent, gunTf.position);
             OnBombFired?.Invoke(s.Side, size);
@@ -515,16 +570,49 @@ namespace CosmicShore.Gameplay
                 if (blastSeconds <= 0f) blastSeconds = spawned.Duration;
             }
 
-            LaunchSelf(pos, scale, blastSeconds);
+            bool rushing = IsRushing();
+            LaunchSelf(pos, scale, blastSeconds, rushing);
 
             PlayAt(config.DetonateEvent, pos);
             OnBombDetonated?.Invoke(s.Side, size01);
+            PayCleanPop(s, pos, scale, size01, rushing);
+        }
+
+        /// <summary>True while this hull's Rush burst is live, or ended inside the config's grace, and the
+        /// Rush launch is on. Rush runs on every peer, so every peer answers alike.</summary>
+        bool IsRushing()
+        {
+            if (!config || !config.RushLaunchesForward) return false;
+            if (!TryGetComponent<ActionExecutorRegistry>(out var registry)) return false;
+            var rush = registry.Get<GrizzlyRushActionExecutor>();
+            return rush && rush.IsRushing(config.RushLaunchGraceSeconds);
+        }
+
+        /// <summary>
+        /// A CLEAN POP gives powder back (<see cref="GrizzlyTriggerBombConfigSO.IsCleanPop"/>): the throw points
+        /// forward and the bomb is close behind. Worked on EVERY peer from its own copy of the hull and the bomb,
+        /// because each peer keeps its own copy of the pool and sizes the next bomb from it.
+        /// </summary>
+        /// <summary>SPACE level 5, Wide Pop: a clean pop counts from further away. Read off the replicated upgrade bits
+        /// at the pop, so every peer pays the same pop the same way.</summary>
+        bool WidePopActive() =>
+            _status?.ElementalAbilityHandler != null && _status.ElementalAbilityHandler.IsUpgradeActive(Element.Space);
+
+        void PayCleanPop(Slot s, Vector3 blastPos, float blastScale, float size01, bool rushing)
+        {
+            if (_status == null || _resources == null) return;
+            var hull = _status.Transform;
+            if (!hull || !TryGetAmmo(out _)) return;
+            if (!config.IsCleanPop(hull.position - blastPos, hull.forward, rushing, blastScale * 0.5f, WidePopActive())) return;
+            _resources.ChangeResourceAmount(config.AmmoIndex, config.CleanPopRefundForSize(size01));
+            OnCleanPop?.Invoke(s.Side);
         }
 
         /// <summary>
         /// Throws the pilot AWAY from their own bomb when the blast catches them: direction is
         /// bomb -> hull, so a bomb left behind you throws you forward, one beside you throws you
-        /// sideways, and one ahead of you stops you dead. Strength is the blast's own impulse
+        /// sideways, and one ahead of you stops you dead. MID-RUSH (B) the throw is along the nose instead,
+        /// whatever side the bomb is on (<see cref="GrizzlyTriggerBombConfigSO.LaunchDirection"/>). Strength is the blast's own impulse
         /// (<c>scale / ExplosionDuration</c>, the AOE's <c>Impulse</c>) times
         /// <c>selfLaunchMultiplier</c>, full at the bomb and eased to <c>selfLaunchEdgeStrength</c>
         /// at the blast's edge (radius = half its scale - the AOE sphere's collider radius is 0.5),
@@ -537,7 +625,7 @@ namespace CosmicShore.Gameplay
         /// hull's transform is what replicates, and a peer pushing its copy of someone else's
         /// vessel would only fight that replication.</para>
         /// </summary>
-        void LaunchSelf(Vector3 blastPos, float blastScale, float blastSeconds)
+        void LaunchSelf(Vector3 blastPos, float blastScale, float blastSeconds, bool rushing)
         {
             if (_status == null || !IsSimAuthority(_status)) return;
             var hull = _status.Transform;
@@ -559,9 +647,8 @@ namespace CosmicShore.Gameplay
             if (distance > radius) return;
 
             // Away from the bomb as the hull is NOW, so one that flew past it is thrown on. Sitting on the bomb has
-            // no "away"; the one direction the pilot controls stands in.
-            float awayDistance = away.magnitude;
-            Vector3 direction = awayDistance > 0.01f ? away / awayDistance : hull.forward;
+            // no "away"; the one direction the pilot controls stands in. Mid-Rush the nose wins outright.
+            Vector3 direction = config.LaunchDirection(away, hull.forward, rushing);
             float falloff = Mathf.Lerp(1f, config.SelfLaunchEdgeStrength, radius > 0f ? distance / radius : 0f);
             float speed = blastScale / blastSeconds * config.SelfLaunchMultiplier * falloff;
 
@@ -581,8 +668,9 @@ namespace CosmicShore.Gameplay
         /// (<c>GetDangerSignalColor</c>), turned a little one way for LT and the other for RT
         /// (<see cref="GrizzlyTriggerBombConfigSO.BombColor"/>). Read live; the config's fallback
         /// danger red stands in when no theme is resolvable yet.</summary>
-        Color BombColor(GrizzlyBombActionSO.TriggerSide side)
+        public Color BombColor(GrizzlyBombActionSO.TriggerSide side)
         {
+            if (!config) return default;
             var theme = gameData ? gameData.ThemeManagerData : null;
             var colors = theme ? theme.ColorSet : null;
             var danger = colors ? colors.GetDangerSignalColor() : default;
@@ -635,11 +723,13 @@ namespace CosmicShore.Gameplay
 
         /// <summary>
         /// The bomb-jump an autopilot cannot press. Each trigger in turn, on the simulating
-        /// machine: fire a full bomb while the stick is straight (inside
-        /// <see cref="GrizzlyTriggerBombConfigSO.AiFireStickBand"/>) and the pool can pay for one,
-        /// freeze it <see cref="GrizzlyTriggerBombConfigSO.AiFreezeDistance"/> ahead, fly past it,
-        /// and detonate it once it is <see cref="GrizzlyTriggerBombConfigSO.AiDetonateBehindDistance"/>
-        /// behind - inside its blast, so the hull is thrown forward, away from it. Every step
+        /// machine: TAP while the stick is straight (inside
+        /// <see cref="GrizzlyTriggerBombConfigSO.AiFireStickBand"/>) and the pool can pay for a full bomb,
+        /// which PLANTS it at the nose; fly over it; and pop it once it is behind
+        /// (<see cref="AutopilotShouldDetonate"/>) - inside its blast, so the hull is thrown forward, away
+        /// from it. With planting off (<see cref="GrizzlyTriggerBombConfigSO.PlantTapSeconds"/> 0) the same
+        /// tap throws the bomb, and the drive freezes it
+        /// <see cref="GrizzlyTriggerBombConfigSO.AiFreezeDistance"/> ahead and blows it behind. Every step
         /// goes through the REPLICATED press/release, so every peer runs the same bomb a human's
         /// pull would have produced (an autopilot writes no analog, so every peer reads a full
         /// press).
@@ -672,7 +762,14 @@ namespace CosmicShore.Gameplay
                         _aiLastFireTime = Time.time;
                         Command(s);
                         handler.PerformShipControllerActionsReplicated(ie);   // arm
-                        handler.StopShipControllerActionsReplicated(ie);      // fire
+                        handler.StopShipControllerActionsReplicated(ie);      // a tap: plant (or fire, with planting off)
+                        break;
+
+                    case BombState.Planted:
+                        if (!AutopilotShouldDetonate(s, hull)) break;
+                        Command(s);
+                        handler.PerformShipControllerActionsReplicated(ie);   // pop
+                        handler.StopShipControllerActionsReplicated(ie);      // an autopilot never holds a trigger
                         break;
 
                     case BombState.InFlight:
@@ -701,7 +798,7 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
-        /// Whether an autopilot blows its frozen bomb now. The old drive (<see cref="GrizzlyTriggerBombConfigSO.AiLaunchAimDegrees"/>
+        /// Whether an autopilot blows its frozen or planted bomb now. The old drive (<see cref="GrizzlyTriggerBombConfigSO.AiLaunchAimDegrees"/>
         /// 180) flies <see cref="GrizzlyTriggerBombConfigSO.AiDetonateBehindDistance"/> past it. An aimed drive waits until the
         /// launch - straight away from the bomb, and not steerable - points at <see cref="AIPilot.ObjectivePosition"/>, or
         /// until the hull is about to leave the blast and would get nothing.
