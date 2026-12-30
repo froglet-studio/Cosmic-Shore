@@ -98,5 +98,5 @@ mutate "I1 is as dense as I4" ScarabRallyScenery.cs 's/{ 0.2f, 0.8f, 1f, 1f }/{ 
 mutate "the Track Forge switch is ignored" ScarabRallyTrackForge.cs 's/if (trackForgeLaps)$/if (true)/' 'if (true)'
 mutate "a Track Forge lap that does not fit the shell is raced anyway" ScarabRallyTrackForge.cs 's/if (Fits(lap, inner, outer)) return lap;/if (lap != null) return lap;/' 'if (lap != null) return lap;'
 mutate "the authored up is not squared to the road" ScarabRallyTrackForge.cs 's/up = (up - t \* Vector3.Dot(up, t)).normalized;/up = up.normalized;/' 'up = up.normalized;'
-mutate "a Track Forge lap loses a ring" ScarabRallyTrackForgeData.cs 's/new\[\] { 0, 47, /new[] { 0, /' 'new\[\] { 0, 94,'
+mutate "a Track Forge lap loses a ring" ScarabRallyTrackForgeData.cs '0,/new\[\] { 0, [0-9]*, /s/new\[\] { 0, [0-9]*, /new[] { 0, \/\*ring dropped\*\/ /' 'ring dropped'
 echo "self-test OK"

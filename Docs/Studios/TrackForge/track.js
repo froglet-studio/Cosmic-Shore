@@ -295,7 +295,7 @@
   const DEFAULTS = {
     squirrel: { base: 'suzuka', seed: 4127, windings: 1, size: 0.75, corners: 0.45, tight: 0.5, height: 0.75, twist: 0.75,
       pieces: [{ type: 'roll', at: 0.18, size: 0.5 }, { type: 'corkscrew', at: 0.62, size: 0.5 }] },
-    stoat: { base: 'monza', seed: 2204, windings: 1, size: 0.85, corners: 0.3, tight: 0.6, height: 0.8, twist: 0.2,
+    stoat: { base: 'monza', seed: 2204, windings: 1, size: 0.85, corners: 0.3, tight: 0.6, height: 0.9, twist: 0.2,
       pieces: [{ type: 'hairpin', at: 0.3, size: 0.6 }, { type: 'hairpin', at: 0.74, size: 0.45 }] },
     dolphin: { base: 'laguna', seed: 8851, windings: 2, size: 0.6, corners: 0.4, tight: 0.5, height: 0.7, twist: 0.3,
       pieces: [{ type: 'switchback', at: 0.22, size: 0.6 }, { type: 'dive', at: 0.47, size: 0.6 }, { type: 'hairpin', at: 0.78, size: 0.55 }] },
@@ -480,15 +480,19 @@
     return K;
   }
 
+  const FINE_SPAN = 24;   // lab: half of the 48 u a Scarab Rally road piece spans (ScarabRallyRoad), the shortest thing laid on a line
+
   // round off only the corners tighter than `floor`, leaving the rest alone
-  function relaxToFloor(P, floor, maxIter) {
+  // `span` (optional) is the half chord the bend is measured over; left out, it is 0.3 of the floor. The short span
+  // (FINE_SPAN) is the second pass that takes out ripples the long one cannot see: a road is laid in 48 u pieces
+  function relaxToFloor(P, floor, maxIter, span) {
     const n = P.length;
     const kMax = 1 / floor;
     let Q = P;
     for (let it = 0; it < maxIter; it++) {
       const ds = lengthClosed(Q) / n;
       if (!(ds > 0.5)) break;                                   // a loop that has folded up cannot be rounded off
-      const m = clamp(Math.round((floor * 0.3) / ds), 1, Math.floor(n / 8));
+      const m = clamp(Math.round((span || floor * 0.3) / ds), 1, Math.floor(n / 8));
       const K = curvatures(Q, m);
       let worst = 0;
       const w = new Float64Array(n);
@@ -735,6 +739,7 @@
       P = clampToShell(P, S.lo, S.hi);
       P = weave(resampleClosed(P, N), S.clear, false);
       P = relaxToFloor(P, S.floor, round === 2 ? 160 : 60);
+      if (S.floor * 0.3 > FINE_SPAN * 1.5) P = relaxToFloor(P, S.floor, round === 2 ? 120 : 40, FINE_SPAN);
     }
     // the pieces moved arc length about, so bring index 0 back to where the start was
     P = resampleClosed(P, N);
@@ -828,6 +833,10 @@
     corners.sort((a, b) => a.i - b.i);
 
     let minR = Infinity, rMin = Infinity, rMax = 0;
+    // the short scale too: a ripple is a bend. At 2 to 3 samples this measure carries about a tenth of noise from resampling
+    const Kf = curvatures(P, Math.max(1, Math.round(FINE_SPAN / ds)));
+    let minRFine = Infinity;
+    for (let i = 0; i < N; i++) if (Kf[i] > 1e-9) minRFine = Math.min(minRFine, 1 / Kf[i]);
     for (let i = 0; i < N; i++) { if (K[i] > 1e-9) minR = Math.min(minR, 1 / K[i]); const rr = len(P[i]); rMin = Math.min(rMin, rr); rMax = Math.max(rMax, rr); }
 
     const openGap = S.open ? 0.06 : 0;
@@ -840,7 +849,7 @@
       stats: {
         lap: lap, laps: laps, lapsForShipped: lapsForShipped,
         raceLength: lap * (1 - openGap) * laps, shippedRace: S.game.race[S.I],
-        floor: S.floor, shippedFloor: S.shippedFloor, minRadius: minR,
+        floor: S.floor, shippedFloor: S.shippedFloor, minRadius: minR, minRadiusFine: minRFine,
         corners: corners.length,
         longestBend: corners.reduce((a, c) => Math.max(a, c.turn), 0),
         parLap: parLap, parRace: parLap * (1 - openGap) * laps,

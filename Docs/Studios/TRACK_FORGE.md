@@ -52,6 +52,9 @@ A track is one closed curve `P(t)`, `t` from 0 to 1 once round the lap:
 **One recipe makes all four intensities.** The ladder (lab) scales the recipe: I1 60% of the corners, 75% of the
 height, 45% of the twist, 60% of the piece size and a par at 60% of the vessel's flat-out pace; I4 120%, 112%, 125%,
 115% and 94%. The corner floor comes from the game per intensity and never widens as intensity rises.
+The floor is held at two scales: over 0.3 of the floor (a corner) and over a 48 u piece (a ripple; lab, the span of
+a Scarab Rally road piece). The short measure carries about a tenth of noise, so its check asks for 0.8 of the floor.
+Before 2026-12-30 only the long scale was held and a default line rippled down to 40% of its floor over 48 u.
 
 **Not symmetric, and measured.** The track is laid over itself turned, flown backward and mirrored, each time at the
 best fit; the miss, as a share of the track's own radius, has to be 15% or more. A circle, an ellipse, a trefoil, a
@@ -81,7 +84,7 @@ Scarab's cruise speed, the plant and creature layers outside Skim Race, the par-
 
 ## Checks run
 
-- `node Docs/Studios/TrackForge/check.cjs`: 337 checks pass. Same recipe gives the same track; all 24 default tracks
+- `node Docs/Studios/TrackForge/check.cjs`: 361 checks pass. Same recipe gives the same track; all 24 default tracks
   (6 vessels x 4 intensities) are unlike themselves, leave their plane, hold the corner floor, stay inside the shell
   and keep strands apart; floors never widen and pace rises with intensity; symmetric control shapes score 0; the
   recipe line round-trips; the word parser; 120 dialled recipes do not crash; the export's shape.
