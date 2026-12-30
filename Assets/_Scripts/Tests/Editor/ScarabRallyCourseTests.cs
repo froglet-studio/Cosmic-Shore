@@ -140,7 +140,7 @@ namespace CosmicShore.Tests
             for (int i = 1; i <= 4; i++)
             {
                 Assert.AreEqual(race[i - 1], source.AuthoredGateTarget(i), $"I{i}'s race length");
-                var rings = source.Build(new RaceCourseRequest(1, i, source.AuthoredGateTarget(i), Inner, Outer), out string failure);
+                var rings = source.Build(new RaceCourseRequest(1, i, source.AuthoredGateTarget(i), Inner, Outer, null), out string failure);
                 Assert.IsNull(failure);
                 Assert.AreEqual(race[i - 1], rings.Count * source.LapsPerRace(i), $"I{i}: laps x the rings laid");
             }
