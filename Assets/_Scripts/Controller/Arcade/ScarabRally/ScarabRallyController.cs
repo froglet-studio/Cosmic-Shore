@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using CosmicShore.Data;
+using CosmicShore.ScriptableObjects;
 using CosmicShore.Utility;
 using UnityEngine;
 
@@ -118,6 +119,10 @@ namespace CosmicShore.Gameplay
         [Header("Garden ruins (I4)")]
         [Tooltip("The prism the road, the scenery and the I4 ruins are laid in (SpawnablePrism). Empty = none of them.")]
         [SerializeField] Prism scarabRuinPrismPrefab;
+        [Tooltip("The paint the scenery and the ruins wear (SceneryLookSO, the Skim Race scenery paint: Blue with a slight " +
+                 "tint of each prism's own colour, Yash 2026-12-29). The road, the walls and the rings keep their domain " +
+                 "colours. Empty = the scenery is recoloured by domain instead (main colour Blue, accent kept).")]
+        [SerializeField] SceneryLookSO scarabSceneryLook;
         [Tooltip("The domain colours the ruins are laid in, one ruin after another along the course. Scenery is Blue with " +
                  "a tint (Yash, 2026-12-29), so most ruins are Blue and every third takes Jade, Ruby or Gold. Empty = Blue.")]
         [SerializeField] Domains[] scarabRuinDomains =
@@ -163,8 +168,18 @@ namespace CosmicShore.Gameplay
             return null;
         }
 
+        /// <summary>The paint for scenery: the authored look, worn by the theme, or the domains' own when none is set
+        /// (what <c>Cell.ResolveSceneryLook</c> does for a cell config; this scene's cell config is shared with other races).</summary>
+        PrismLook ResolveSceneryLook()
+        {
+            if (!scarabSceneryLook) return PrismLook.Domain;
+            var theme = ThemeManager.Data;
+            if (theme) theme.WearSceneryLook(scarabSceneryLook);
+            return PrismLook.Scenery;
+        }
+
         Prism LayScarabPrism(Vector3 position, Vector3 forward, Vector3 up, Vector3 scale, Domains domain, PrismKind kind,
-                             Trail trail, string owner)
+                             Trail trail, string owner, PrismLook look = PrismLook.Domain)
         {
             if (!_scarabRoadRoot)
             {
@@ -172,7 +187,7 @@ namespace CosmicShore.Gameplay
                 UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(_scarabRoadRoot.gameObject, gameObject.scene);
             }
             return PrismTrailBuilder.LayOne(scarabRuinPrismPrefab,
-                new PrismLay(new SpawnPoint(position, Quaternion.LookRotation(forward, up), scale), domain, kind),
+                new PrismLay(new SpawnPoint(position, Quaternion.LookRotation(forward, up), scale), domain, kind, look),
                 _scarabRoadRoot, trail, owner, admitAuthoredScale: true);
         }
 
@@ -205,11 +220,13 @@ namespace CosmicShore.Gameplay
             var ruins = new List<SpearlineRuinPart>(_scarabRuinParts.Count);
             foreach (var r in _scarabRuinParts)
                 ruins.Add(new SpearlineRuinPart(r.Position - centre, r.Forward, r.Up, r.Scale, r.Leg));
-            int pieces = ScarabRallyScenery.Lay(lap, ruins, _scarabRuinLaid, _sceneryParts);
+            // With the look, the pieces keep Skim Race's colours and the paint tints them; without, they are recoloured.
+            var look = ResolveSceneryLook();
+            int pieces = ScarabRallyScenery.Lay(lap, ruins, _scarabRuinLaid, _sceneryParts, recolour: look == PrismLook.Domain);
             var trail = new Trail();
             foreach (var part in _sceneryParts)
                 _sceneryPrisms.Add(LayScarabPrism(part.Position + centre, part.Forward, part.Up, part.Scale, part.Domain,
-                                                  part.Kind, trail, ScarabSceneryOwnerId));
+                                                  part.Kind, trail, ScarabSceneryOwnerId, look));
             CSDebug.LogVerbose(CSLogChannel.ArcadeMatch,
                 $"[Scarab Rally] scenery at intensity {Intensity}: {_sceneryPrisms.Count} prisms in {pieces} pieces.");
         }
@@ -315,6 +332,7 @@ namespace CosmicShore.Gameplay
 
             // The ordinal of each ruin along the chain picks its colour, so neighbours differ whichever legs stand.
             var trail = new Trail();
+            var ruinLook = ResolveSceneryLook();
             int ruin = -1, lastLeg = -1;
             for (int i = 0; i < _scarabRuinParts.Count; i++)
             {
@@ -322,7 +340,7 @@ namespace CosmicShore.Gameplay
                 var part = _scarabRuinParts[i];
                 if (part.Leg != lastLeg) { lastLeg = part.Leg; ruin++; }
                 LayPrism(new PrismLay(new SpawnPoint(part.Position, Quaternion.LookRotation(part.Forward, part.Up), part.Scale),
-                                      ScarabRuinDomain(ruin), PrismKind.Plain),
+                                      ScarabRuinDomain(ruin), PrismKind.Plain, ruinLook),
                          ScarabRuinOwnerId, trail, _scarabRuinPrisms, ref _scarabRuinRoot);
             }
             CSDebug.LogVerbose(CSLogChannel.ArcadeMatch,

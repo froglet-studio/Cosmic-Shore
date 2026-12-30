@@ -214,6 +214,8 @@ What changed: `Assets/_Scripts/Controller/Arcade/SCARABRALLY.md`, "The 2026-12-2
    half too narrow.
 6. Every rung: no prism stands in a ring's mouth; the road reads from a ring to the next; the real rings and the
    team crystals stand out from the Blue scenery. Judge the tint (how much Jade, Ruby and Gold the scenery shows).
+   The scenery and the I4 ruins wear the Skim Race scenery paint (`scarabSceneryLook` on the controller, Blue with a
+   slight tint); the kerbs, berms, walls and chevrons do not. Judge whether the walls still read as obstacles beside it.
 7. The AI (all four difficulties, I1-I4): finishes every race, jukes round the walls instead of ploughing through
    them, and does not get stuck on a berm or a kerb. Its times on the circuits are not measured.
 8. The pilot: the HUD shows NEEDLE in a Scarab Rally match whatever pilot the Hangar has seated for the Scarab. Hold
