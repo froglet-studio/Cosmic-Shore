@@ -59,6 +59,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 for p in (HERE, os.path.dirname(HERE)):
     if p not in sys.path:
         sys.path.insert(0, p)
+import inputs  # noqa: E402
+inputs.watch()   # before the kit is imported: a read outside inputs.py's list fails the check (see inputs.py)
 import author_arboretum_cell as arboretum  # noqa: E402
 import author_cell_catalog as cell_catalog  # noqa: E402
 import author_shapeshifter_cell as SS  # noqa: E402
@@ -509,6 +511,9 @@ def alone(job):
     try:
         with contextlib.redirect_stdout(words):
             ok = run(cells([key])[0], check)
+            if check and (astray := inputs.strays()):
+                ok = False
+                print("".join(f"  FAIL {a}\n" for a in astray), end="")
     except (Exception, SystemExit) as e:             # one broken cell is reported by name; the others still finish
         ok = False
         words.write(f"\n{key}\n  FAIL {type(e).__name__}: {e}\n{'' if isinstance(e, SystemExit) else traceback.format_exc()}")
@@ -746,7 +751,7 @@ def main(argv):
     if all(ok):
         import arenas   # last, and once: it reads every layout just written
         print("\nWorld library")
-        bad = arenas.check(keys) if check else [] if arenas.write(keys or None) else ["the world library was not written"]
+        bad = arenas.check(keys) + inputs.strays() if check else [] if arenas.write(keys or None) else ["the world library was not written"]
         print("\n".join("  FAIL " + b for b in bad) or "  OK")
         if bad:
             return 1

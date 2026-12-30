@@ -169,6 +169,13 @@ bash .claude/skills/ship/gates.sh     # run it in the background and review mean
 ```
 The gate LIST is `Tools/Build/ship_gates.py` (since 2026-11-06; `gates.sh` only calls it, and the Unity Source Control
 window runs the same file on Windows, `Docs/SOURCE_CONTROL.md`): add a gate there, never to `gates.sh`.
+
+**The cell check is skipped on a branch that changes nothing it reads** (2026-12-30). `cell_kit/cell.py --check`
+re-measures every shipped cell, half an hour. When the tree differs from its merge-base with `origin/bleeding-edge` in
+none of the files `Tools/Build/cell_kit/inputs.py` names (the generators, every asset, a few named scripts), the gate
+prints `SKIP  cell.py --check: ...` with the trunk commit and is not a failure: its result is the trunk's. `--full` runs
+it all the same. The check fails on any repository file it reads that the list does not name, so the list cannot go
+stale quietly: widen it then, never narrow it.
 It runs the static checks `bleeding-edge-guard.yml` runs, every `author_*` generator's `--check` (in parallel since
 2026-11-13; `--jobs 1` for one at a time), and the headless reference compile on its own thread only when a .NET SDK is already present (it prints SKIP otherwise - §0.05 stands:
 never stand a compiler up for a ship, and a SKIP is not a failure). Player config must report `RESULT: OK`;
