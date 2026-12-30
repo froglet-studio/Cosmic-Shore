@@ -76,7 +76,7 @@ in one frame: the 16.5 s freeze of `gradi-20261228_215328` (Docs/PartySystem/BUG
 
 | You did | Run |
 |---|---|
-| Made a cell with the cell kit | nothing new: `cell.py list` appends it to both catalogs and writes its handle |
+| Made a cell with the cell kit | nothing new: it waits in `Parked/`, outside the project; `cell.py list <key>` moves it into `Assets/`, appends it to both catalogs and writes its handle |
 | Changed a listed cell's `CellName`, `BootDefault`, `EnvironmentPrefab`, `MembranePrefab` or spawn profile | `python3 Tools/Build/author_cell_catalog.py` |
 | Added or deleted a creature config | `python3 Tools/Build/author_ecology_species_catalog.py` (deleting one now needs this run: its slot loses its name) |
 | Changed the Spawn Matrix roster | `python3 Tools/Build/author_spawn_matrix_roster.py` |

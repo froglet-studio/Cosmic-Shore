@@ -14,7 +14,8 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.a
 
 # Everything the generators live in, and every asset. C# is left out, but for the few scripts the kit reads (their metas'
 # guids, the shapeshifters' sources, the world library's type).
-INPUTS = ("Tools/Build/", "Assets/")
+# Parked/ holds the files of the cells that wait to be listed (parked.py): the check reads a waiting cell from there.
+INPUTS = ("Tools/Build/", "Assets/", "Parked/")
 NOT_INPUTS = ("Assets/_Scripts/",)
 INPUTS_ALL_THE_SAME = (
     "Assets/_Scripts/Controller/Environment/",

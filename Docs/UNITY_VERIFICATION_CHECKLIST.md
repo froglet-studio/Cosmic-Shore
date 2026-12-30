@@ -259,6 +259,20 @@ to match the host as kills (`Docs/Multiplayer/BUGS.md`; hand test E9). No protoc
 4. The guest shoots five or more quickly. Expect: both logs settle on the same count, lower by the number killed.
 5. Nobody shoots for two minutes. Expect: the two counts stay together and the swarm does not dwindle by one every second
    or so (before the fix, any drop on the host could start that).
+### 🔴 The import after a pull: 8,319 waiting cells moved out of `Assets/` into `Parked/` (`claude/intelligent-dijkstra-97cixu`, 2026-12-30, Yash) — NOT OPENED IN UNITY, IMPORT TIME NOT MEASURED
+
+Never opened in Unity: no editor is attached to a cloud session. What was run instead: every moved file is an exact rename (126,815 of them); no file left under `Assets/`, `Packages/` or `ProjectSettings/` contains the guid of a moved file (67,567 guids searched, text and binary); the handles, cell catalog, species catalog, meta and project checks pass; fourteen cells (six parked, the three half-listed, five listed) still equal their Python. `Assets/` went from 257,014 tracked files to 130,199. Files: `Tools/Build/cell_kit/parked.py`, `cell.py`, `Parked/README.md`.
+
+Take the pull that brings this **with Unity closed**, then open it.
+
+1. **The first open.** Note how long the editor takes from launch to usable. It drops about 127,000 assets from its database once; that one open is not the number to judge by. Send `%LOCALAPPDATA%\Unity\Editor\Editor.log` from it if it takes more than a few minutes.
+2. **Nothing was written back.** After that open, `git status` shows no new or changed `.meta` under `Assets/_SO_Assets/Cell Configs` or `Assets/_Prefabs/Spawnables`, and no empty `... Cell` folders reappeared there. (A folder `.meta` left behind makes Unity create the folder again.)
+3. **The console.** No "Missing" or "could not be loaded" errors naming a cell, a `SpawnableAuthored...` prefab or `Resources/OnDemand` on open.
+4. **Every listed cell still plays.** Menu_Main > Toy Box > Cell Selector: the list is as long as before (573 entries on 2026-12-30); pick five, among them the three cells with a marker that stayed in `Assets/`: `It Was Not Here on Wednesday`, `You Can Only See It From Up There` and `The Daisies Are a Bit Slow`. Each builds and flies.
+5. **Voyage and arena.** One voyage starts and lays its sea; the launch panel's world choice in Broadside still offers its worlds and one loads.
+6. **The next pull is the real measurement.** Pull again after someone else's work lands, open Unity, and read the import time. Before this change a pull that brought cell work cost ten to twenty minutes; `FrogletTools > Diagnostics > Compile Timing` and the Editor.log line `Asset Pipeline Refresh ... Total:` give the figure.
+7. **Listing one cell.** On a scratch branch: `python3 Tools/Build/cell_kit/cell.py list afterhours` (it stages the moves; commit them), open Unity (it imports about seventeen files), Cell Selector > `After Hours` builds and flies with its plants and creatures, no Missing reference on its config, spawn profile or prefab. Then discard the branch.
+8. **Edit-mode tests.** Test Runner > EditMode: `SpawnableAuthoredWorldTests` now makes about 555 cases, not 8,874, and passes; `CellCatalogTests` passes; `EcologySpeciesCatalogTests` is no worse than before the pull (it already named waiting species as missing).
 
 ### 🔴 Editor waits: the Play snapshot copies only what Unity saves, git is asked once a session, the compile timer measures to usable (2026-12-28)
 
@@ -15657,7 +15671,8 @@ Never opened in Unity. Menu_Main, Toy Box, Cell Selector, once it has been liste
 ## 🔴 Cell kit: Glasswing and Metamorphosis (Garrett, 2026-12-24)
 
 Photographed in the running game on our own engine (Amoebius), never opened in Unity. Menu_Main, Toy Box, Cell Selector; if they are not
-in the list yet, run `python3 Tools/Build/cell_kit/cell.py list` in your own tree.
+in the list yet, run `python3 Tools/Build/cell_kit/cell.py list glasswing metamorphosis` in your own tree (since 2026-12-30 a waiting
+cell's files are in `Parked/` and a bare `list` is refused; the cell-maker skill, section 6, has the four steps that take a local listing back).
 
 1. **Glasswing**: fly along a dragonfly's back, then out through the open panes of a wing. Can you see which panes are open before you reach them?
 2. **Metamorphosis**: skim the paved court, climb the wall as the slabs turn into birds, and leave with the flock. Then dive down inside the spout.

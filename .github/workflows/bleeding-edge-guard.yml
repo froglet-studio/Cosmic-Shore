@@ -289,6 +289,23 @@ jobs:
         id: generators
         run: bash Tools/CI/check_generators.sh
 
+      # A cell that waits to be listed (Tools/Build/cell_kit/waiting.py) is kept in Parked/, at the root of
+      # the repository, where Unity imports nothing; a listed cell is under Assets/. This fails when a cell
+      # is in the wrong place. Why it matters: Unity imports every file under Assets/ one at a time on
+      # every collaborator's machine, and on 2026-12-28 the waiting cells were 126,860 of the 257,000
+      # files there: ten to twenty minutes in the editor after every pull, for worlds nothing could load.
+      # A branch cut before 2026-12-30 still adds its cells under Assets/ and merges cleanly, so only this
+      # step notices, and only on a branch that has taken the trunk in: a check that was green before
+      # 2026-12-30 says nothing. The fix is one command, `python3 Tools/Build/cell_kit/cell.py park`
+      # (it stages what it moves), then commit. Where the merge left unmerged paths in the cells'
+      # folders, `cell.py park --resolve`, never `git add -A` (Parked/README.md).
+      # It reads file names, two .meta files a cell and three lists: about five seconds, no packages.
+      - name: Check every waiting cell is parked outside Assets
+        if: ${{ !cancelled() }}
+        run: |
+          python3 Tools/Build/cell_kit/parked.py --self-test
+          python3 Tools/Build/cell_kit/parked.py --check
+
       # The call-to-action badge surface is retired (F7). This fails if any of it comes
       # back - the components, the indicator objects, or the two prefabs.
       - name: Check the call-to-action surface stays retired
@@ -892,6 +909,8 @@ jobs:
               python3 Tools/Build/check_ai_no_state_writes.py --self-test
               python3 Tools/Build/check_ai_no_state_writes.py --check
               bash Tools/CI/check_generators.sh
+              python3 Tools/Build/cell_kit/parked.py --self-test
+              python3 Tools/Build/cell_kit/parked.py --check
               python3 Tools/Build/retire_call_to_action.py --check
               python3 Tools/Build/check_junie_skills.py
               python3 Tools/Shaders/wire_prism_backface_fade.py --check
@@ -909,6 +928,10 @@ jobs:
             assets, so drift means a hand edit or a schema change the generator
             has not taken yet, and re-running the generator would erase the
             first. Name the generator or the failing control and stop.
+            A red `parked.py --check` is the one exception: a merged branch left
+            a waiting cell under Assets/ (or a listed one under Parked/). Fix it
+            with `python3 Tools/Build/cell_kit/cell.py park`, which moves the
+            files and stages the moves, and change nothing else.
             If those pass, the failure came from the Unity compile stage instead.
             Read the "Unity compile" job's log in this workflow run; its
             "Classify the result" step prints the first 40 `error CS...` lines
