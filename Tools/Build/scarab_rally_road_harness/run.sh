@@ -81,7 +81,7 @@ mutate() {   # $1 = label, $2 = file name, $3 = sed expression, $4 = probe the m
   echo "negative control fired: $1 ($(grep -c '^FAIL' "$OUT/neg.txt") failing test(s))"
 }
 mutate "a rung has the wrong ring count" ScarabRallyCircuit.cs 's/{ 8, 10, 14, 13 }/{ 8, 10, 14, 14 }/' '{ 8, 10, 14, 14 }'
-mutate "I4 has I2's corners" ScarabRallyCircuit.cs 's/{ 0f, 170f, 95f, 70f }/{ 0f, 170f, 95f, 170f }/' '95f, 170f }'
+mutate "I4 has I2's corners" ScarabRallyCircuit.cs 's/{ 0f, 170f, 95f, 64f }/{ 0f, 170f, 95f, 170f }/' '95f, 170f }'
 mutate "the slabs stop at the centre line" ScarabRallyRoad.cs 's/{ 0f, 0f, 6f, 8f }/{ 0f, 0f, 0f, 0f }/' '{ 0f, 0f, 0f, 0f }'
 mutate "the walls stand at the rings" ScarabRallyRoad.cs 's/if (lap.Ahead(i - ringKeep, ring) <= gap + 2 \* ringKeep) ok = false;/if (lap.Ahead(i - ringKeep, ring) <= gap + 2 * ringKeep) near = true;/; s/free\[i\] = ok;/free[i] = ok \&\& near;/; s/bool ok = true;/bool ok = true, near = false;/' 'free\[i\] = ok && near;'
 mutate "a chevron may stand in a mouth" ScarabRallyRoad.cs 's/MouthKeep = 30f/MouthKeep = 0f/' 'MouthKeep = 0f'
@@ -89,5 +89,6 @@ mutate "both slabs of a pair on one side" ScarabRallyRoad.cs 's/((c + slab) % 2 
 mutate "the AI is shoved into the slab" ScarabRallyRoad.cs 's/shove = -wall.Side;/shove = wall.Side;/' 'shove = wall.Side;'
 mutate "the scenery may stand on the road" ScarabRallyScenery.cs 's/Mathf.Max(0f, push)/0f/; s/ - size < keep) return false;/ < 0f) return false;/' ' < 0f) return false;'
 mutate "the scenery keeps Skim Race's colours" ScarabRallyScenery.cs 's/if (p.Domain != main) continue;/if (true) continue;/' 'if (true) continue;'
+mutate "Skim Race's track pieces count as scenery" ScarabRallyScenery.cs 's/ and <= SkimRaceSetPieces.Shell;/;/' '>= SkimRaceSetPieces.Cluster;'
 mutate "I1 is as dense as I4" ScarabRallyScenery.cs 's/{ 0.2f, 0.8f, 1f, 1f }/{ 1f, 1f, 1f, 1f }/' '{ 1f, 1f, 1f, 1f }'
 echo "self-test OK"

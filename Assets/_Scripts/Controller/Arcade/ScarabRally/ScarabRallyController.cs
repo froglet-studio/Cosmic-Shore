@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using CosmicShore.Data;
-using CosmicShore.ScriptableObjects;
 using CosmicShore.Utility;
 using UnityEngine;
 
@@ -100,15 +99,25 @@ namespace CosmicShore.Gameplay
         readonly List<Prism> _sceneryPrisms = new();
         Transform _scarabRoadRoot;
 
+        // ── The obstacles (SCARABRALLY.md "The obstacles") ─────────────────────
+
+        [Header("Open-course obstacles (I1-I3)")]
+        [Tooltip("Lay the open course's obstacles (ScarabRallyObstacles): arches, fans and posts beside the line from ring " +
+                 "to ring. Off since 2026-12-30: they were made for the open walk, and on the circuits they would stand on " +
+                 "the road, whose berms and juke walls are the obstacles now.")]
+        [SerializeField] bool layObstacles;
+
+        const string ObstacleOwnerId = "ScarabRallyObstacles";
+
+        readonly List<ScarabRallyObstacle> _obstacles = new();
+        readonly List<Prism> _obstaclePrisms = new();
+        Transform _obstacleRoot;
+
         // ── The garden ruins (SCARABRALLY.md "The ruins") ──────────────────────
 
         [Header("Garden ruins (I4)")]
         [Tooltip("The prism the road, the scenery and the I4 ruins are laid in (SpawnablePrism). Empty = none of them.")]
         [SerializeField] Prism scarabRuinPrismPrefab;
-        [Tooltip("The paint the scenery and the ruins wear (SceneryLookSO: Blue with a slight tint of each prism's own " +
-                 "colour, Yash 2026-12-29). The road, the walls and the rings keep their domain colours. Empty = the " +
-                 "scenery is recoloured by domain instead (each piece's main colour Blue, its accent kept).")]
-        [SerializeField] SceneryLookSO scarabSceneryLook;
         [Tooltip("The domain colours the ruins are laid in, one ruin after another along the course. Scenery is Blue with " +
                  "a tint (Yash, 2026-12-29), so most ruins are Blue and every third takes Jade, Ruby or Gold. Empty = Blue.")]
         [SerializeField] Domains[] scarabRuinDomains =
@@ -133,6 +142,7 @@ namespace CosmicShore.Gameplay
             ClearScarabRoad();
             var lap = ResolveLap(out Vector3 centre);
             if (lap != null && laysRoad) LayScarabRoad(lap, centre);
+            LayObstacles();
             LayScarabRuins(lap, centre);
             if (lap != null && laysScenery) LayScarabScenery(lap, centre);
         }
@@ -153,17 +163,8 @@ namespace CosmicShore.Gameplay
             return null;
         }
 
-        /// <summary>The paint for scenery: the authored look, worn by the theme, or the domains' own when none is set.</summary>
-        PrismLook ResolveSceneryLook()
-        {
-            if (!scarabSceneryLook) return PrismLook.Domain;
-            var theme = ThemeManager.Data;
-            if (theme) theme.WearSceneryLook(scarabSceneryLook);
-            return PrismLook.Scenery;
-        }
-
         Prism LayScarabPrism(Vector3 position, Vector3 forward, Vector3 up, Vector3 scale, Domains domain, PrismKind kind,
-                             Trail trail, string owner, PrismLook look = PrismLook.Domain)
+                             Trail trail, string owner)
         {
             if (!_scarabRoadRoot)
             {
@@ -171,7 +172,7 @@ namespace CosmicShore.Gameplay
                 UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(_scarabRoadRoot.gameObject, gameObject.scene);
             }
             return PrismTrailBuilder.LayOne(scarabRuinPrismPrefab,
-                new PrismLay(new SpawnPoint(position, Quaternion.LookRotation(forward, up), scale), domain, kind, look),
+                new PrismLay(new SpawnPoint(position, Quaternion.LookRotation(forward, up), scale), domain, kind),
                 _scarabRoadRoot, trail, owner, admitAuthoredScale: true);
         }
 
@@ -204,13 +205,11 @@ namespace CosmicShore.Gameplay
             var ruins = new List<SpearlineRuinPart>(_scarabRuinParts.Count);
             foreach (var r in _scarabRuinParts)
                 ruins.Add(new SpearlineRuinPart(r.Position - centre, r.Forward, r.Up, r.Scale, r.Leg));
-            // With the look, the pieces keep Skim Race's colours and the paint tints them; without, they are recoloured.
-            var look = ResolveSceneryLook();
-            int pieces = ScarabRallyScenery.Lay(lap, ruins, _scarabRuinLaid, _sceneryParts, recolour: look == PrismLook.Domain);
+            int pieces = ScarabRallyScenery.Lay(lap, ruins, _scarabRuinLaid, _sceneryParts);
             var trail = new Trail();
             foreach (var part in _sceneryParts)
                 _sceneryPrisms.Add(LayScarabPrism(part.Position + centre, part.Forward, part.Up, part.Scale, part.Domain,
-                                                  part.Kind, trail, ScarabSceneryOwnerId, look));
+                                                  part.Kind, trail, ScarabSceneryOwnerId));
             CSDebug.LogVerbose(CSLogChannel.ArcadeMatch,
                 $"[Scarab Rally] scenery at intensity {Intensity}: {_sceneryPrisms.Count} prisms in {pieces} pieces.");
         }
@@ -237,6 +236,63 @@ namespace CosmicShore.Gameplay
             prisms.Clear();
         }
 
+        /// <summary>The nucleus ball the course's furniture stays out of, as Switchback clears it for its own field.</summary>
+        float NucleusClearRadius()
+        {
+            ResolveShell(out float inner, out _);
+            return inner / innerRadiusNucleusFactor + ScarabRallyRuins.FieldNucleusMargin;
+        }
+
+        /// <summary>I1-I3's obstacles, with the game's own prism rules: a hull breaks one and nothing grows back. Nothing
+        /// here reads or writes a vessel, and nothing moves.</summary>
+        void LayObstacles()
+        {
+            ClearLaid(_obstaclePrisms, ObstacleOwnerId, ref _obstacleRoot);
+            _obstacles.Clear();
+            if (!layObstacles) return;
+            int intensity = Intensity;
+            ScarabRallyObstacles.Lay(_course, intensity, ResolveCellCentre(), NucleusClearRadius(), _obstacles);
+            if (_obstacles.Count == 0) return;
+            if (!scarabRuinPrismPrefab)
+            {
+                CSDebug.LogWarning("[Scarab Rally] no prism prefab on the controller - the I1-I3 obstacles are not laid.");
+                return;
+            }
+            var trail = new Trail();
+            for (int i = 0; i < _obstacles.Count; i++)
+            {
+                var prism = _obstacles[i].Prism;
+                LayPrism(new PrismLay(new SpawnPoint(prism.Position, prism.Rotation, prism.Scale),
+                                      ScarabRuinDomain(_obstacles[i].Leg), prism.Kind),
+                         ObstacleOwnerId, trail, _obstaclePrisms, ref _obstacleRoot);
+            }
+            CSDebug.LogVerbose(CSLogChannel.ArcadeMatch,
+                $"[Scarab Rally] obstacles at intensity {intensity}: {_obstaclePrisms.Count} prisms.");
+        }
+
+        /// <summary>One prism of the ruins or the obstacles, under that set's own root in this scene.</summary>
+        void LayPrism(in PrismLay lay, string ownerId, Trail trail, List<Prism> laid, ref Transform root)
+        {
+            if (!root)
+            {
+                root = new GameObject(ownerId).transform;
+                UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(root.gameObject, gameObject.scene);
+            }
+            laid.Add(PrismTrailBuilder.LayOne(scarabRuinPrismPrefab, lay, root, trail, ownerId, admitAuthoredScale: true));
+        }
+
+        static void ClearLaid(List<Prism> laid, string ownerId, ref Transform root)
+        {
+            for (int i = 0; i < laid.Count; i++)
+            {
+                var prism = laid[i];
+                if (prism && prism.ownerID == ownerId && !EnvironmentPrismPool.TryRelease(prism)) Destroy(prism.gameObject);
+            }
+            laid.Clear();
+            if (root) Destroy(root.gameObject);
+            root = null;
+        }
+
         /// <summary>Scenery with the game's own prism rules: a hull breaks a ruin prism and nothing grows back. Nothing
         /// here reads or writes a vessel, and nothing turns (ScarabRallyRuins lays no wheel), so there is no tick.</summary>
         void LayScarabRuins(ScarabRallyLap lap, Vector3 centre)
@@ -250,17 +306,14 @@ namespace CosmicShore.Gameplay
                 return;
             }
             // The field Switchback just laid, computed again from the same inputs (its layout is private to it).
-            ResolveShell(out float inner, out _);
             var field = LaysBlastRun(intensity)
-                ? SwitchbackBlastRun.Layout(_course, intensity, ResolveCellCentre(),
-                                            inner / innerRadiusNucleusFactor + ScarabRallyRuins.FieldNucleusMargin, BlastRunGauntlet).Prisms
+                ? SwitchbackBlastRun.Layout(_course, intensity, ResolveCellCentre(), NucleusClearRadius(), BlastRunGauntlet).Prisms
                 : null;
             ScarabRallyRuins.Lay(_course, intensity, field, _scarabRuinParts, _scarabRuinWheels, _scarabRuinLaid);
             // Spearline keeps its own guess of the flown line clear; the road is where this race is flown.
             if (lap != null) ScarabRallyScenery.KeepRuinsOffTheRoad(lap, centre, _scarabRuinParts, _scarabRuinLaid);
 
             // The ordinal of each ruin along the chain picks its colour, so neighbours differ whichever legs stand.
-            var ruinLook = ResolveSceneryLook();
             var trail = new Trail();
             int ruin = -1, lastLeg = -1;
             for (int i = 0; i < _scarabRuinParts.Count; i++)
@@ -268,15 +321,9 @@ namespace CosmicShore.Gameplay
                 if (!_scarabRuinLaid[i]) continue;
                 var part = _scarabRuinParts[i];
                 if (part.Leg != lastLeg) { lastLeg = part.Leg; ruin++; }
-                if (!_scarabRuinRoot)
-                {
-                    _scarabRuinRoot = new GameObject(ScarabRuinOwnerId).transform;
-                    UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(_scarabRuinRoot.gameObject, gameObject.scene);
-                }
-                _scarabRuinPrisms.Add(PrismTrailBuilder.LayOne(scarabRuinPrismPrefab,
-                    new PrismLay(new SpawnPoint(part.Position, Quaternion.LookRotation(part.Forward, part.Up), part.Scale),
-                                 ScarabRuinDomain(ruin), PrismKind.Plain, ruinLook),
-                    _scarabRuinRoot, trail, ScarabRuinOwnerId, admitAuthoredScale: true));
+                LayPrism(new PrismLay(new SpawnPoint(part.Position, Quaternion.LookRotation(part.Forward, part.Up), part.Scale),
+                                      ScarabRuinDomain(ruin), PrismKind.Plain),
+                         ScarabRuinOwnerId, trail, _scarabRuinPrisms, ref _scarabRuinRoot);
             }
             CSDebug.LogVerbose(CSLogChannel.ArcadeMatch,
                 $"[Scarab Rally] ruins at intensity {intensity}: {_scarabRuinPrisms.Count} prisms in {ruin + 1} ruins.");
@@ -287,21 +334,15 @@ namespace CosmicShore.Gameplay
 
         void ClearScarabRuins()
         {
-            for (int i = 0; i < _scarabRuinPrisms.Count; i++)
-            {
-                var prism = _scarabRuinPrisms[i];
-                if (prism && prism.ownerID == ScarabRuinOwnerId && !EnvironmentPrismPool.TryRelease(prism)) Destroy(prism.gameObject);
-            }
-            _scarabRuinPrisms.Clear();
+            ClearLaid(_scarabRuinPrisms, ScarabRuinOwnerId, ref _scarabRuinRoot);
             _scarabRuinParts.Clear();
             _scarabRuinWheels.Clear();
             _scarabRuinLaid.Clear();
-            if (_scarabRuinRoot) Destroy(_scarabRuinRoot.gameObject);
-            _scarabRuinRoot = null;
         }
 
         public override void OnNetworkDespawn()
         {
+            ClearLaid(_obstaclePrisms, ObstacleOwnerId, ref _obstacleRoot);
             ClearScarabRoad();
             ClearScarabRuins();
             base.OnNetworkDespawn();

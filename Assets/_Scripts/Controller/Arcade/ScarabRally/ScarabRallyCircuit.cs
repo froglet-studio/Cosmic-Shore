@@ -34,7 +34,7 @@ namespace CosmicShore.Gameplay
     /// like Skim Race's ladder (a simple circle, an undulating tilted loop, a three-lobed circuit, a five-lobed knot of
     /// hairpins) and raced the same number of rings (24 / 30 / 28 / 26: rings a lap x laps), but cut for the Scarab:
     /// every corner is an arc whose radius is stated against the hull's full-throttle circle
-    /// (<see cref="ScarabRallyCourse.FullThrottleRadius"/>, ~87 u since the 2026-12-29 tune; the radii were drawn against 102), so a corner is a lift, a drift or a perfect line.
+    /// (<see cref="ScarabRallyCourse.FullThrottleRadius"/>, ~87 u), so a corner is a lift, a drift or a perfect line.
     ///
     /// <para>The lap is a polygon with filleted corners, lifted and tilted out of its plane, then sampled evenly. It
     /// reads nothing but the intensity and the shell, so every peer, the card's preview and the tests build the same
@@ -64,9 +64,9 @@ namespace CosmicShore.Gameplay
         /// (<see cref="ScarabRallyCourse.JukeOffset"/>), so the two halves of the road are one juke apart.</summary>
         public static float HalfWidth(int intensity) => new[] { 84f, 64f, 50f, 40f }[Rung(intensity)];
 
-        /// <summary>The radius of the tight corners: none (I1 is a circle), 170, 95, 70 u. I2's is wider than the
+        /// <summary>The radius of the tight corners: none (I1 is a circle), 170, 95, 64 u. I2's is wider than the
         /// full-throttle circle (hold the throttle and steer); I3's is at it; I4's is inside it.</summary>
-        public static float CornerRadius(int intensity) => new[] { 0f, 170f, 95f, 70f }[Rung(intensity)];
+        public static float CornerRadius(int intensity) => new[] { 0f, 170f, 95f, 64f }[Rung(intensity)];
 
         /// <summary>The lap at <paramref name="intensity"/> inside the shell <paramref name="inner"/>..<paramref name="outer"/>
         /// (cell-local radii, <see cref="RaceCourseSource.ResolveShell"/>).</summary>

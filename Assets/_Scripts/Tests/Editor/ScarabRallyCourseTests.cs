@@ -123,13 +123,27 @@ namespace CosmicShore.Tests
                 Assert.GreaterOrEqual(s.MinStep, 360f, "the AI needs ~360 u of approach");
             }
         }
-
+    
         [Test]
         public void No_intensity_lays_Blast_Run()
         {
             // Switchback's Blast Run fields, doors and Dolphin keys ask for a blast the Scarab does not have. Since
             // 2026-12-29 the race has a road and juke walls of its own (ScarabRallyRoad), I4 included.
             for (int i = 1; i <= 4; i++) Assert.IsFalse(ScarabRallyCourse.LaysBlastRun(i), $"I{i} lays Blast Run");
+        }
+
+        [Test]
+        public void The_race_is_the_circuits_laps_at_every_intensity()
+        {
+            var source = new ScarabRallyCourseSource();
+            int[] race = { 24, 30, 28, 26 };   // Skim Race's four targets
+            for (int i = 1; i <= 4; i++)
+            {
+                Assert.AreEqual(race[i - 1], source.AuthoredGateTarget(i), $"I{i}'s race length");
+                var rings = source.Build(new RaceCourseRequest(1, i, source.AuthoredGateTarget(i), Inner, Outer, null), out string failure);
+                Assert.IsNull(failure);
+                Assert.AreEqual(race[i - 1], rings.Count * source.LapsPerRace(i), $"I{i}: laps x the rings laid");
+            }
         }
 
         // ── The AI's juke (ScarabRallyCourse.JukeShove) ──

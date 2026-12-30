@@ -12,7 +12,7 @@ namespace CosmicShore.Gameplay
     ///
     /// <list type="bullet">
     /// <item><b>Sculptures and landmarks only.</b> Skim Race's pieces ON the track (arch, canopy, rib tunnel, vine,
-    /// slalom) are things to skim, the Squirrel's verb; this race has a road of its own (<see cref="ScarabRallyRoad"/>).</item>
+    /// slalom, fence, jaws, cutoff) are things to skim, the Squirrel's verb; this race has a road of its own (<see cref="ScarabRallyRoad"/>).</item>
     /// <item><b>Moved out to the road's edge.</b> Skim Race stands a sculpture as near as its lane off a 10 u plate;
     /// this road is 80 to 168 u wide. Each piece is moved straight out from the centre line until the same lane is
     /// measured from the kerb (<see cref="RoadGap"/>), and is left out if it then reaches the road, another piece or
@@ -44,14 +44,12 @@ namespace CosmicShore.Gameplay
         public const float PieceGap = 4f;
 
         /// <summary>
-        /// <paramref name="recolour"/> false keeps Skim Race's own colours, for a caller that paints the scenery with
-        /// a <c>SceneryLookSO</c> instead.
         /// This lap's scenery into <paramref name="into"/> (appended), cell-local. <paramref name="ruins"/> and
         /// <paramref name="ruinLaid"/> are the garden ruins and which of them stand (null: none). Returns the number
         /// of pieces laid.
         /// </summary>
         public static int Lay(ScarabRallyLap lap, IReadOnlyList<SpearlineRuinPart> ruins, IReadOnlyList<bool> ruinLaid,
-                              List<SkimRaceSetPiecePart> into, bool recolour = true)
+                              List<SkimRaceSetPiecePart> into)
         {
             if (lap == null || into == null || lap.Count < 24) return 0;
             int n = lap.Count;
@@ -71,10 +69,10 @@ namespace CosmicShore.Gameplay
             {
                 int end = first;
                 while (end < raw.Count && raw[end].Piece == raw[first].Piece) end++;
-                bool sculpture = raw[first].Shape >= SkimRaceSetPieces.Cluster;
+                bool sculpture = raw[first].Shape is >= SkimRaceSetPieces.Cluster and <= SkimRaceSetPieces.Shell;
                 if (sculpture && Place(lap, raw, first, end, push, keep, balls, ruins, ruinLaid, piece))
                 {
-                    if (recolour) Recolour(piece);
+                    Recolour(piece);
                     into.AddRange(piece);
                     pieces++;
                 }
