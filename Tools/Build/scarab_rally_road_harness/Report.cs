@@ -15,9 +15,13 @@ public static class ScarabRallyRoadReport
     {
         CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
         string dump = args.Length == 2 && args[0] == "--dump" ? args[1] : null;
+        for (int pass = 0; pass < 2; pass++)
         for (int intensity = 1; intensity <= 4; intensity++)
         {
-            var lap = ScarabRallyCircuit.Build(intensity, Inner, Outer);
+            bool forge = pass == 1;
+            if (forge && intensity == 1)
+                Console.WriteLine($"Track Forge laps ({(ScarabRallyTrackForgeData.Confirmed ? "confirmed" : "NOT confirmed")}): {ScarabRallyTrackForgeData.RecipeLine}");
+            var lap = ScarabRallyTrackForge.LapFor(intensity, Inner, Outer, forge);
             var parts = new List<ScarabRallyRoadPart>();
             var walls = new List<ScarabRallyWall>();
             ScarabRallyRoad.Lay(lap, parts, walls);
@@ -45,14 +49,21 @@ public static class ScarabRallyRoadReport
             foreach (var p in parts) { roles.TryGetValue(p.Role, out int n); roles[p.Role] = n + 1; }
             int blue = 0, danger = 0;
             foreach (var s in scenery) { if (s.Domain == Domains.Blue) blue++; if (s.Kind == PrismKind.Danger) danger++; }
-            Console.WriteLine($"I{intensity}: lap {lap.Length:F0} u, {lap.RingSamples.Length} rings every {lap.Spacing:F0} u x " +
+            int straight = 0, berm = 0;
+            for (int i = 0; i < lap.Count; i++)
+            {
+                if (lap.TurnSign[i] == 0) straight++;
+                else if (lap.Radius[i] <= ScarabRallyRoad.BermBelow) berm++;
+            }
+            Console.WriteLine($"{(forge ? "TF" : "I")}{intensity}: lap {lap.Length:F0} u, {lap.RingSamples.Length} rings every {lap.Spacing:F0} u x " +
                 $"{ScarabRallyCircuit.Laps(intensity)} laps = {ScarabRallyCircuit.RingsPerLap(intensity) * ScarabRallyCircuit.Laps(intensity)} rings, " +
-                $"half width {lap.HalfWidth:F0}, shell {minR:F0}-{maxR:F0}, tightest bend {tight:F0} u");
+                $"half width {lap.HalfWidth:F0}, shell {minR:F0}-{maxR:F0}, tightest bend {tight:F0} u, " +
+                $"{100 * straight / lap.Count}% straight, {100 * berm / lap.Count}% in a bend under {ScarabRallyRoad.BermBelow:F0} u");
             Console.WriteLine($"    road {parts.Count} prisms (kerb {Get(roles, ScarabRallyRoad.Kerb)}, chevron {Get(roles, ScarabRallyRoad.Chevron)}, " +
                 $"berm {Get(roles, ScarabRallyRoad.Berm)}, wall {Get(roles, ScarabRallyRoad.Wall)}), {walls.Count} juke walls; " +
                 $"scenery {scenery.Count} prisms in {pieces} pieces, {(scenery.Count == 0 ? 0 : 100 * blue / scenery.Count)}% Blue, {danger} danger");
             if (dump == null) continue;
-            using var w = new StreamWriter(Path.Combine(dump, $"I{intensity}.csv"));
+            using var w = new StreamWriter(Path.Combine(dump, $"{(forge ? "TF" : "I")}{intensity}.csv"));
             w.WriteLine("what,x,y,z,fx,fy,fz,sx,sy,sz,domain,kind,role");
             for (int i = 0; i < lap.Count; i++) Row(w, "line", lap.Points[i], lap.Tangents[i], Vector3.zero, 0, 0, 0);
             foreach (int s in lap.RingSamples)

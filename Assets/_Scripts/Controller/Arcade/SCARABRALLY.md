@@ -6,6 +6,11 @@
 > and ten negative controls), and the whole project passes the reference compile. **Nothing here has been run in the
 > Unity editor**, and nobody has flown it: `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "Scarab Rally circuits".
 
+> **Track Forge laps, 2026-12-30 (Yash, `claude/scarab-track-forge-laps`).** The mode can race a second set of laps,
+> authored in Track Forge: three-dimensional, never symmetric, one recipe for I1 to I4. They are built and tested but
+> **the mode still races the circuits below**: no track was confirmed in the tool, so the laps come from the tool's
+> default Scarab recipe and the switch is off. See "The Track Forge laps". Not run in the Unity editor.
+
 ## Overview
 
 `GameModes.ScarabRally = 72` is the **Scarab's Time card**: a ring race with no ball. Garrett, 2026-10-27:
@@ -68,6 +73,71 @@ laps come from `RaceCourseSource.LapsPerRace`, the platform's own lap count (Thr
 **Blast Run is gone from every rung** (`ScarabRallyCourse.LaysBlastRun` is false). I4 had kept Switchback's block
 field; the juke walls are the Scarab's own obstacle and replace it. `ScarabRallyCourse.ForIntensity` (the open walk)
 is still compiled, for the ruins tests, `SwitchbackBlastRunTests`, the sight-line audit and the card-art recipe.
+
+## The Track Forge laps (`ScarabRallyTrackForge`, asserted by `ScarabRallyTrackForgeTests`)
+
+Garrett and Yash, 2026-12-30: the Time-game tracks become three-dimensional, never planar and never symmetric, after
+real circuits, one parametric curve that gets harder and faster with intensity (`Docs/Studios/TRACK_FORGE.md`). Each
+circuit above maps onto itself (a circle, a five-fold loop, a three-fold and a five-fold star), which is what that
+goal removes. The circuits are kept in the code and are what the mode races until the switch is on.
+
+**How a lap gets into the game.**
+
+1. A track is confirmed in the tool as ONE line of text (the recipe). The line lives in
+   `Tools/Build/track_forge/scarab_rally_recipe.json`, with whether a person confirmed it.
+2. `python3 Tools/Build/author_scarab_rally_track_forge_assets.py` runs the tool's own generator
+   (`Docs/Studios/TrackForge/track.js`, in Node) on that line at I1 to I4, cuts each centre line every 12 u
+   (`ScarabRallyCircuit.Step`) and writes the points, the road's up and the ring samples into
+   `ScarabRallyTrackForgeData.cs`. `--check` fails when that file is stale or was edited by hand, and is one of the
+   ship gates. A new line is one command: `... --line "<the line>" --confirmed`.
+3. `ScarabRallyTrackForge.Build` turns the numbers into a `ScarabRallyLap`: tangents, the authored up squared to the
+   road, sides (`Cross(Up, Tangent)`), and the bend radius and turn sign from the same function the circuits use
+   (`ScarabRallyCircuit.MeasureBends`). The rings stand where the tool put its stations (corners first, then the
+   long gaps), ring 0 on sample 0. The road, the walls, the berms, the scenery and the ruins read that lap unchanged.
+
+**Why numbers in C#.** Every peer, the card's preview (no scene) and the tests must build the same lap with no seed.
+Numbers compiled into the build are the same everywhere, need no asset to load and no reference a scene can null, and
+do not need a second copy of the tool's maths in C# that would have to match it bit for bit.
+
+**The switch.** `ScarabRallyController`, header "Track Forge laps", field **Race Track Forge Laps**
+(`raceTrackForgeLaps`), on the `ScarabRallyController` object in `MinigameScarabRally.unity`. Its default is
+`ScarabRallyTrackForgeData.Confirmed`, which the generator writes: false today. The card preview's course source
+(`ScarabRallyCourseSource.DefaultTrackForgeLaps`) reads the same constant, so authoring a confirmed line turns both
+on together. Flipping the field in the inspector changes the match in that scene only. `ScarabRallyTrackForge.LapFor`
+is the one place the choice is made, for the rings and for the road under them. An authored lap is a fixed size: when
+its kerbs do not fit the cell's shell, that intensity races its circuit and the console says so.
+
+**Kept from the circuits:** rings a lap (8, 10, 14, 13), laps (3, 3, 2, 2), mouths (64, 46, 32, 22), road half
+widths (84, 64, 50, 40) and the corner floors (170, 95, 64 u; I1's 260 u is the tool's own, the circle had no corner).
+
+Measured on the default recipe (`bash Tools/Build/scarab_rally_road_harness/run.sh --report`, the scene's shell):
+
+| | I1 | I2 | I3 | I4 |
+|---|---|---|---|---|
+| Lap length (circuit) | 4,943 u (5,147) | 5,944 u (5,346) | 8,770 u (5,047) | 9,356 u (6,191) |
+| Tightest bend, the tool's measure / its floor | 255 / 260 u | 168 / 170 u | 93 / 95 u | 66 / 64 u |
+| Unlike itself (the tool asks 0.15; the circuits score under it) | 0.165 | 0.176 | 0.462 | 0.464 |
+| Depth (0 flat, 1 as deep as wide) | 0.21 | 0.28 | 0.38 | 0.42 |
+| Samples the road calls straight (wider than 1,500 u) (circuit) | 0% (0%) | 2% (76%) | 1% (76%) | 1% (74%) |
+| Juke-wall pairs (circuit) | 0 (0) | 0 (2) | 0 (4) | 0 (6) |
+| Road prisms (circuit) | 464 (478) | 1,602 (826) | 2,654 (818) | 2,794 (1,234) |
+| of which berm prisms (circuit) | 0 (0) | 1,048 (360) | 1,840 (360) | 1,914 (660) |
+| Scenery prisms, pieces (circuit) | 102, 5 (198, 7) | 813, 26 (624, 20) | 1,685, 49 (1,155, 32) | 1,490, 43 (803, 22) |
+
+**Open, for Yash (nothing below was decided or tuned):**
+
+- **Race length.** With the same laps the I3 and I4 races are 17,540 and 18,712 u against 10,094 and 12,382 u today.
+- **No juke walls.** A pair needs the road wider than 1,500 u for 190 to 340 u in a row. These laps are never that
+  straight, so `ScarabRallyRoad` lays none at any intensity. The juke is then asked for by the mouths only.
+- **Berms.** A berm stands outside every bend under 320 u, which is half of each lap: two to five times the berm
+  prisms. A third to two thirds of the bent samples bend more up-and-down than across (a crest or a dip); the berm
+  still stands on the side the small sideways part points away from.
+- **The start.** The circuits put ring 0 after 280 u of straight road. The tool puts it on the straightest stretch,
+  where the bend is 490 to 960 u, so a point 220 u straight behind it is 30 to 41 u off the centre line (the road is
+  40 to 84 u to each side). Where the seats stand has to be looked at in the editor.
+- **I1 at close range.** The tool measures bends over 78 u each side at I1. Over the road's own 48 u the I1 line reads
+  as tight as 154 u in places: small ripples in the tool's line. I1 lays no berm and no wall, so only chevrons follow it.
+- **The AI** has never flown these laps. Its rings now stand at the corners.
 
 ## The road (`ScarabRallyRoad`)
 
