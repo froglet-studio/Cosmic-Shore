@@ -63,6 +63,12 @@ namespace CosmicShore.Gameplay
                 { Domains.Blue,  BlueTeamMaterialSet },
             };
 
+            // The scenery paint of the same four domains (PrismLook.Scenery): the block tiers only.
+            _dataContainer.SceneryMaterialSets = new();
+            foreach (var pair in _dataContainer.TeamMaterialSets)
+                _dataContainer.SceneryMaterialSets[pair.Key] = GenerateSceneryMaterialSet(pair.Value, pair.Key);
+            _dataContainer.SceneryLookChanged += RepaintScenery;
+
             HandOffColorSet();
 
             // Last, so Data is never observable before the material sets above are in it.
@@ -77,6 +83,11 @@ namespace CosmicShore.Gameplay
         void OnDestroy()
         {
             if (_dataContainer && _authoredColorSet) _dataContainer.ColorSet = _authoredColorSet;
+            if (_dataContainer)
+            {
+                _dataContainer.SceneryLookChanged -= RepaintScenery;
+                _dataContainer.ForgetSceneryLook();
+            }
             if (Instance == this)
             {
                 Instance = null;
@@ -155,6 +166,7 @@ namespace CosmicShore.Gameplay
                     PaintDomainMaterialSet(pair.Value, domainColors, pair.Key);
                     CollectMaterials(pair.Value, repainted);
                 }
+            PaintScenery(repainted);
             repainted.AddRange(WorldColorTrace.LastPainted);
             HandOffColorSet();
             // What copied its colours out of a material when it spawned does not see a repaint in place: the prism
@@ -192,6 +204,82 @@ namespace CosmicShore.Gameplay
         }
 
         static Material CloneOrNull(Material material) => material ? new Material(material) : null;
+
+        /// <summary>
+        /// One domain's block tiers again, for scenery (<see cref="PrismLook.Scenery"/>): clones of the domain's own
+        /// eight prism materials, so everything but the two colours (the shader, the Lit domain stamp, the tier's
+        /// spread) is the domain's. Only the block slots are filled; nothing else has a scenery paint.
+        /// </summary>
+        SO_MaterialSet GenerateSceneryMaterialSet(SO_MaterialSet domainSet, Domains domain)
+        {
+            var scenery = ScriptableObject.CreateInstance<SO_MaterialSet>();
+            scenery.name = $"{domain}SceneryMaterialSet";
+            scenery.BlockMaterial = new Material(domainSet.BlockMaterial);
+            scenery.TransparentBlockMaterial = new Material(domainSet.TransparentBlockMaterial);
+            scenery.ShieldedBlockMaterial = new Material(domainSet.ShieldedBlockMaterial);
+            scenery.TransparentShieldedBlockMaterial = new Material(domainSet.TransparentShieldedBlockMaterial);
+            scenery.SuperShieldedBlockMaterial = new Material(domainSet.SuperShieldedBlockMaterial);
+            scenery.TransparentSuperShieldedBlockMaterial = new Material(domainSet.TransparentSuperShieldedBlockMaterial);
+            scenery.DangerousBlockMaterial = new Material(domainSet.DangerousBlockMaterial);
+            scenery.TransparentDangerousBlockMaterial = new Material(domainSet.TransparentDangerousBlockMaterial);
+            PaintSceneryMaterialSet(scenery, domain);
+            return scenery;
+        }
+
+        /// <summary>
+        /// Paints one domain's scenery tiers: each colour is the worn <see cref="SceneryLookSO"/>'s blend of the Blue
+        /// domain's colour and the owner's for the same tier, both read from the worn colour set, so no colour comes
+        /// from anywhere else. With no look worn the blend is the owner's own colour. A danger prism keeps the
+        /// set's danger rim whole: a hazard has to read as one whatever it is part of.
+        /// </summary>
+        void PaintSceneryMaterialSet(SO_MaterialSet scenery, Domains domain)
+        {
+            var set = _dataContainer.ColorSet;
+            if (!set.TryGetColorSetByDomain(domain, out var owner)) return;
+            if (!set.TryGetColorSetByDomain(Domains.Blue, out var blue)) blue = owner;
+            var look = _dataContainer.SceneryLook;
+            PaintSceneryTier(scenery.BlockMaterial, scenery.TransparentBlockMaterial, blue, owner, look, PrismKind.Plain);
+            PaintSceneryTier(scenery.DangerousBlockMaterial, scenery.TransparentDangerousBlockMaterial, blue, owner, look, PrismKind.Danger);
+            PaintSceneryTier(scenery.ShieldedBlockMaterial, scenery.TransparentShieldedBlockMaterial, blue, owner, look, PrismKind.Shielded);
+            PaintSceneryTier(scenery.SuperShieldedBlockMaterial, scenery.TransparentSuperShieldedBlockMaterial, blue, owner, look, PrismKind.SuperShielded);
+        }
+
+        void PaintSceneryTier(Material opaque, Material transparent, DomainColorSet blue, DomainColorSet owner,
+                              SceneryLookSO look, PrismKind kind)
+        {
+            var set = _dataContainer.ColorSet;
+            set.GetPrismKindColors(owner, kind, out var bright, out var dark);
+            if (look)
+            {
+                set.GetPrismKindColors(blue, kind, out var blueBright, out var blueDark);
+                if (kind != PrismKind.Danger) bright = look.Paint(blueBright, bright);
+                dark = look.Paint(blueDark, dark);
+            }
+            SetDomainColor(opaque, "_BrightColor", bright);
+            SetDomainColor(opaque, "_DarkColor", dark);
+            SetDomainColor(transparent, "_BrightColor", bright);
+            SetDomainColor(transparent, "_DarkColor", dark);
+        }
+
+        /// <summary>Repaints every scenery material in place and appends them to <paramref name="repainted"/>.</summary>
+        void PaintScenery(List<Material> repainted)
+        {
+            if (_dataContainer.SceneryMaterialSets == null) return;
+            foreach (var pair in _dataContainer.SceneryMaterialSets)
+            {
+                if (!pair.Value) continue;
+                PaintSceneryMaterialSet(pair.Value, pair.Key);
+                CollectMaterials(pair.Value, repainted);
+            }
+        }
+
+        // A cell wore a scenery look: repaint in place and re-stamp the prism entities already drawn with them.
+        void RepaintScenery()
+        {
+            var repainted = new List<Material>(32);
+            PaintScenery(repainted);
+            PrismRenderService.RestampColors(repainted);
+        }
 
         SO_MaterialSet GenerateDomainMaterialSet(DomainColorSet colorSet, Domains domain, string domainName)
         {

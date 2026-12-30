@@ -2324,6 +2324,21 @@ namespace CosmicShore.Gameplay
             LatchConfig(chosen);
         }
 
+        /// <summary>
+        /// The paint this cell's scenery wears: <see cref="PrismLook.Scenery"/> when its config names a
+        /// <see cref="CellConfigDataSO.SceneryLook"/> (and the theme is told to wear it; asking again costs one
+        /// compare), else the domains' own. Asked by everything that lays scenery here: the environment build, the
+        /// lifeforms' prisms (<c>HealthBlockTracker</c>) and a mode laying its own (Skim Race's ruins).
+        /// </summary>
+        public PrismLook ResolveSceneryLook()
+        {
+            var look = cellConfigData ? cellConfigData.SceneryLook : null;
+            if (!look) return PrismLook.Domain;
+            var theme = ThemeManager.Data;
+            if (theme) theme.WearSceneryLook(look);
+            return PrismLook.Scenery;
+        }
+
         void LatchConfig(CellConfigDataSO assigned)
         {
             runtime.Config = assigned;
@@ -2612,6 +2627,7 @@ namespace CosmicShore.Gameplay
                 // A satellite may build THINNED (same shape, every Nth prism) - see
                 // SatellitePrismStride. A scene cell's stride is pinned to 1 by the guard.
                 using (PrismLayDecimation.At(IsSatellite ? SatellitePrismStride : 1))
+                using (PrismLayLook.At(ResolveSceneryLook()))
                     environment = cellConfigData.EnvironmentPrefab.Spawn(Mathf.Max(1, cellConfigData.EnvironmentIntensity));
                 if (environment == null) return;
                 environment.transform.SetParent(transform, false);

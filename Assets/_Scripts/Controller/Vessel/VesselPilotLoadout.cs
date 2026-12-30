@@ -43,6 +43,7 @@ namespace CosmicShore.Gameplay
         ushort _localPilotCode;
         ulong _localArtifactCode;
         int _deploymentVersion = -1;
+        GameModes _mode;
         ushort _pilotCode;
         ulong _artifactCode;
         PilotSO _pilot;
@@ -87,6 +88,7 @@ namespace CosmicShore.Gameplay
         {
             _class = _status.VesselType;
             _deploymentVersion = SquadDeployment.Version;
+            _mode = CurrentMode;
             _localPilotCode = 0;
             _localArtifactCode = 0;
             _person = null;
@@ -115,6 +117,15 @@ namespace CosmicShore.Gameplay
                 pilot = _catalog.FirstPilotFor(_class, null);
                 seat = pilot ? pilot.Id : null;   // the crew's person on that callsign, if any
             }
+            // A mode may seat the sight that shows its objective (CallsignSetSO.ObjectiveSightFor; Yash, 2026-12-29:
+            // each vessel's Time game seats the pilot whose LB lights its rings). The Hangar seat is not written: it
+            // is the player's again in every other mode. Photons only, as every pilot is.
+            var objective = PilotSight.Set.ObjectiveSightFor(_mode);
+            if (_catalog.FirstPilotWithSight(objective, _class, null) is { } forMode && forMode != pilot)
+            {
+                pilot = forMode;
+                seat = pilot.Id;   // the crew's person on that callsign, if any
+            }
             if (pilot) _localPilotCode = (ushort)(IndexOf(_catalog.Pilots, pilot) + 1);
             PilotLoadoutStore.TryGetPilot(seat, out _person);
 
@@ -132,6 +143,10 @@ namespace CosmicShore.Gameplay
             return ArtifactWire.Pack(IndexOf(_catalog.Artifacts, kind), held);
         }
 
+        /// <summary>The mode being played on this machine (a guest learns it from the host's config sync, which can
+        /// land after the vessel is initialised, so <see cref="LateUpdate"/> watches it).</summary>
+        static GameModes CurrentMode => CrewStations.GameData != null ? CrewStations.GameData.GameMode : default;
+
         /// <summary>False in an arena match (the card's <c>ArenaRules</c>): no artifact loads a payload there.</summary>
         static bool ArtifactsAllowedHere => CrewStations.GameData == null || !CrewStations.GameData.IsArenaMatch;
 
@@ -147,8 +162,8 @@ namespace CosmicShore.Gameplay
         void LateUpdate()
         {
             if (!_initialized || _status == null) return;
-            if (_status.VesselType != _class || _deploymentVersion != SquadDeployment.Version)
-                ResolveLocalChoice();   // the Vessel Changer swapped the hull, or a squad was deployed or recalled
+            if (_status.VesselType != _class || _deploymentVersion != SquadDeployment.Version || _mode != CurrentMode)
+                ResolveLocalChoice();   // the Vessel Changer swapped the hull, a squad was deployed or recalled, or the mode arrived
             if (_net && _net.IsSpawned && _net.IsOwner)
             {
                 if (_net.NetPilot.Value != _localPilotCode) _net.NetPilot.Value = _localPilotCode;

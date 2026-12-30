@@ -177,6 +177,34 @@ for key, rel in SCRIPTS.items():
         errors.append(f"{rel} is missing")
     emit(rel + ".meta", lib.script_meta_text(G_SCRIPT[key]))
 
+# ── The scenery look: Blue with a tint of the owner's colour (Yash, 2026-12-29) ──
+# One asset for every vessel Time game (Scarab Rally's cells name the same one): it holds two weights and no colour,
+# because ThemeManager blends the worn colour set's own Blue and owner colours with them. Each cell config below names
+# it in SceneryLook; a cell that names none keeps plain domain colours.
+SCENERY_LOOK = "Assets/_SO_Assets/Cell Configs/Time Game Scenery Look.asset"
+SCENERY_LOOK_SCRIPT = "Assets/_Scripts/ScriptableObjects/SceneryLookSO.cs"
+G_SCENERY_LOOK = guid("asset/Time Game Scenery Look")
+SCENERY_TINT, SCENERY_BRIGHTNESS = 0.22, 0.8
+if not (0 < SCENERY_TINT <= 0.35):
+    errors.append("the scenery tint must stay slight (0..0.35): past that a Jade or Ruby piece reads as its domain again")
+emit_asset(SCENERY_LOOK, G_SCENERY_LOOK, f"""%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {{fileID: 0}}
+  m_PrefabInstance: {{fileID: 0}}
+  m_PrefabAsset: {{fileID: 0}}
+  m_GameObject: {{fileID: 0}}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {{fileID: 11500000, guid: {lib.existing_guid(SCENERY_LOOK_SCRIPT)}, type: 3}}
+  m_Name: Time Game Scenery Look
+  m_EditorClassIdentifier: 
+  domainTint: {SCENERY_TINT}
+  brightness: {SCENERY_BRIGHTNESS}
+""")
+
 # ── The prepared ground: one prefab, its intensity set by each cell config ───
 go, tr, mb = SITES_IDS
 
@@ -328,6 +356,11 @@ for intensity, (place, plants, creatures) in PLACES.items():
     cell = cell.replace(old_cytoplasm,
                         f"  CytoplasmPrefab: {{fileID: {PART_COMPONENT}, guid: {EXISTING['CytoplasmMinnowStreams']}, type: 3}}\n"
                         f"  Sky: {{fileID: 2100000, guid: {EXISTING['SkyMurk']}, type: 2}}\n")
+    # The scenery look (above): the set pieces, ruins, plants and creatures of this cell are painted with it.
+    look_anchor = "  CellModifiers:"
+    if cell.count(look_anchor) != 1 or "SceneryLook:" in cell:
+        errors.append(f"{SKIM_CELL}: CellModifiers not found once, or the donor already names a scenery look")
+    cell = cell.replace(look_anchor, f"  SceneryLook: {{fileID: 11400000, guid: {G_SCENERY_LOOK}, type: 2}}\n" + look_anchor, 1)
     # The prepared ground at this cell's intensity.
     anchor = "  SenseRadiusOverride:"
     if cell.count(anchor) != 1 or "EnvironmentPrefab:" in cell:
@@ -369,7 +402,7 @@ if NEW_BLOCK not in scene:
 emit(SCENE, scene)
 
 # ── Validate, then --check or write ──────────────────────────────────────────
-minted = [*G_SCRIPT.values(), G_SITES_PREFAB, *cells]
+minted = [*G_SCRIPT.values(), G_SITES_PREFAB, G_SCENERY_LOOK, *cells]
 if len(set(minted)) != len(minted):
     errors.append("a minted guid collides with another")
 if errors:

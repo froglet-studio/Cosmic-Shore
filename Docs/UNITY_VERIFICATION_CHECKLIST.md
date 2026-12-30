@@ -1885,6 +1885,36 @@ Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (aft
 72. **He Only Knows Three of Them**: is the boy's face clear between the strings?
 73. **It Has Been Following Us Since Crewe**: does the moon read as out of breath?
 
+## 🔴 Skim Race: scenery paint and the ring-seeing pilot (`claude/skim-race-env-colour-pilot`, 2026-12-29, Yash) — COMPILED OUTSIDE UNITY ONLY (`unity_refcompile` 0 project errors); EDIT-MODE TESTS NOT RUN, NOT PLAYED
+
+`SKIMRACE.md` §5f. Run `SceneryLookTests` and `PilotSightTests` first.
+
+**Scenery paint** (Skim Race, each of I1 to I4, in Nocturne and in Photic at least):
+- [ ] Set pieces, garden ruins (I4), plants and the tadpoles, brittlestars, sharks and piranhas' prisms are shades of
+      blue with a slight Jade, Ruby or Gold tint. The rings are the only fully domain-coloured things in the water.
+- [ ] The Blue track is as bright as before and stands out from the scenery beside it. If the scenery is too close
+      to the track, lower `brightness` on `Time Game Scenery Look`; if the three tints cannot be told apart, raise
+      `domainTint` (generator: `SCENERY_TINT`, `SCENERY_BRIGHTNESS` in `author_skimrace_cell_life_assets.py`).
+- [ ] Live (danger) prisms in the slalom still show the danger rim.
+- [ ] A Jade hull is still not slowed by a jade-tinted plain prism and is slowed by a ruby- or gold-tinted one
+      (ownership is unchanged; only the paint).
+- [ ] A scenery prism a pilot steals turns that pilot's full domain colour.
+- [ ] A shielded plant (Mass) and a super-shielded prism in the cell wear the blue paint too, not the domain's.
+- [ ] Change the colour set in the Profile mid-session: the scenery repaints with the new set's Blue.
+- [ ] Another mode's cell (any with no `SceneryLook`, e.g. Rampage) looks exactly as before, also when played right
+      after Skim Race in one session (pooled prisms come back in their domain's paint).
+- [ ] Frame rate at I3 and I4 is not lower than before (the scenery adds up to 24 materials to the prism batches).
+
+**The pilot** (Skim Race; pad LB or keyboard V):
+- [ ] With any pilot in the Squirrel's Hangar seat, holding LB in Skim Race dims the world and puts a halo on every
+      ring: yours bright in your domain colour, the other teams' dimmer in theirs.
+- [ ] A ring just taken loses its halo; the ring raised at the next anchor gains one.
+- [ ] Back in the Hangar the Squirrel's seat still shows the pilot you chose, and in another mode LB shows that
+      pilot's own sight.
+- [ ] As a guest in a hosted Skim Race the same holds (the mode reaches a guest by the config sync, after the
+      vessel is up).
+- [ ] Scarab Rally: LB lights its course rings the same way (its row is in the same list).
+
 ## 🔴 Skim Race at 60 fps on built-in graphics (`Ys-work`, 2026-12-27, Yash) — COMPILED OUTSIDE UNITY ONLY; EDIT-MODE TESTS NOT RUN, NOT PLAYED, GAIN NOT MEASURED
 
 Why and what changed: `Docs/Reports/SKIM_RACE_LOW_END_2026-12-27.md`. Compiled with `unity_refcompile`, whose Unity
