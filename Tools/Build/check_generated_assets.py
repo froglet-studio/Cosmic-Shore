@@ -724,19 +724,35 @@ def check_swarm(audit, changed):
 # --------------------------------------------------------------------------------------------
 # driver
 # --------------------------------------------------------------------------------------------
+PARKED = "Parked/"      # where a WAITING cell's files are kept, outside what Unity imports (Tools/Build/cell_kit/parked.py)
+
+
 def changed_assets(base):
-    """(added, modified, deleted, renames). A RENAME (git's -M) is a modification of the file at its old path, judged
-    against that base copy: `git mv` keeps the guid, so a renamed scene is not a new asset, and auditing it as added
+    """(added, modified, deleted, renames, parked). A RENAME (git's -M) is a modification of the file at its old path,
+    judged against that base copy: `git mv` keeps the guid, so a renamed scene is not a new asset, and auditing it as added
     reported every reference it already had (the Input System's UI actions on every arena scene) as new (2026-11-09,
-    Serpent Gulag renamed to Hood). `renames` maps each new path to its old one, for the base read."""
-    rows = git("diff", "--name-status", "-M", base + "...HEAD", "--", "Assets", ":!*.cs").splitlines()
-    added, modified, deleted, renames = [], [], [], {}
+    Serpent Gulag renamed to Hood). `renames` maps each new path to its old one, for the base read.
+
+    Parked/ is not part of the project: Unity imports nothing there. A file that moved from Assets/ into it has left the
+    project with its guid (`parked`: the .meta paths as they were on the base, for the reference check), and a file that
+    moved out of it into Assets/ is audited as ADDED, because this is the first time the project holds it."""
+    rows = git("diff", "--name-status", "-M", base + "...HEAD", "--", "Assets", PARKED.rstrip("/"), ":!*.cs").splitlines()
+    added, modified, deleted, renames, parked = [], [], [], {}, []
     for r in rows:
         st, path = r.split("\t", 1)
         if st.startswith("R"):
             old, path = path.split("\t", 1)
-            renames[path] = old
-            st = "M"
+            if path.startswith(PARKED):
+                if old.startswith("Assets/") and old.endswith(".meta"):
+                    parked.append(old)
+                continue
+            if old.startswith(PARKED):
+                st = "A"
+            else:
+                renames[path] = old
+                st = "M"
+        if path.startswith(PARKED):
+            continue
         # Unity never imports a folder/file whose name ends in "~" or starts with "." (no .meta needed)
         if any(seg.endswith("~") or seg.startswith(".") for seg in path.split("/")):
             continue
@@ -745,7 +761,53 @@ def changed_assets(base):
                 deleted.append(path)
             continue
         (added if st == "A" else modified if st == "M" else deleted if st == "D" else added).append(path)
-    return added, modified, deleted, renames
+    return added, modified, deleted, renames, parked
+
+
+def base_guids(base, metas):
+    """[(meta, guid)] of .meta files as the base holds them, read in one git process: a move of a hundred thousand
+    files is a hundred thousand of these."""
+    if not metas:
+        return []
+    out = subprocess.run(["git", "cat-file", "--batch"], cwd=ROOT, input="".join("%s:%s\n" % (base, m) for m in metas).encode(),
+                         stdout=subprocess.PIPE, stderr=subprocess.DEVNULL).stdout
+    found, at = [], 0
+    for m in metas:
+        end = out.index(b"\n", at)
+        head = out[at:end].split()
+        at = end + 1
+        if head[-1:] == [b"missing"] or len(head) != 3:
+            continue
+        size = int(head[2])
+        g = META_GUID.search(out[at:at + size].decode("utf-8", "replace"))
+        at += size + 1
+        if g:
+            found.append((m, g.group(1)))
+    return found
+
+
+def parked_references(tree, parked_metas):
+    """Findings for every file under Assets/ that still names the guid of a file now kept in Parked/. Unity does not
+    import Parked/, so in the editor and in a build such a reference is Missing. One search for all the guids."""
+    if not parked_metas:
+        return []
+    owner = {guid: meta[:-5] for meta, guid in parked_metas}
+    with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as fh:
+        fh.write("\n".join(owner) + "\n")
+    try:
+        hits = subprocess.run(["git", "grep", "-l", "-I", "-F", "-f", fh.name, "--", "Assets"], cwd=tree.root,
+                              stdout=subprocess.PIPE, text=True).stdout.splitlines()
+    finally:
+        os.unlink(fh.name)
+    hits = [h.strip('"') for h in hits] + [k for k, v in tree.overlay.items() if k.startswith("Assets/")]
+    findings = []
+    for h in sorted(set(hits)):
+        if not tree.exists(h):
+            continue
+        for guid in sorted(set(re.findall(r"[0-9a-f]{32}", tree.read(h))) & set(owner)):
+            findings.append(("parked", h, "references %s (guid %s), which is kept in %s where Unity imports nothing: "
+                             "list the cell (cell.py list <key>) or drop the reference" % (owner[guid], guid, PARKED)))
+    return findings
 
 
 def external_script_guids(base, guids):
@@ -765,7 +827,7 @@ def external_script_guids(base, guids):
     return frozenset(referenced - in_base_assets - set(guids))
 
 
-def run_audit(tree, schema, base, added, modified, deleted_metas, base_text):
+def run_audit(tree, schema, base, added, modified, deleted_metas, base_text, parked_metas=()):
     guids, dups = build_guid_index(tree)
     external = external_script_guids(base, guids)
     audit = Audit(tree, schema, guids, external)
@@ -805,6 +867,7 @@ def run_audit(tree, schema, base, added, modified, deleted_metas, base_text):
         for h in sorted(set(hits)):
             if h != meta and tree.exists(h) and guid in tree.read(h):
                 findings.append(("deleted", h, "references %s (guid %s), deleted since the base" % (meta[:-5], guid)))
+    findings += parked_references(tree, parked_metas)
     findings += check_swarm(audit, added + modified)
     return findings, audit
 
@@ -852,13 +915,9 @@ def main():
     schema = setup(args)
     if args.self_test:
         return self_test(schema, args.base)
-    added, modified, deleted, renames = changed_assets(args.base)
-    deleted_metas = []
-    for m in deleted:
-        if m.endswith(".meta"):
-            g = META_GUID.search(git("show", "%s:%s" % (args.base, m)))
-            if g:
-                deleted_metas.append((m, g.group(1)))
+    added, modified, deleted, renames, parked = changed_assets(args.base)
+    deleted_metas = base_guids(args.base, [m for m in deleted if m.endswith(".meta")])
+    parked_metas = base_guids(args.base, parked)
 
     def base_text(rel):
         r = subprocess.run(["git", "show", "%s:%s" % (args.base, renames.get(rel, rel))], cwd=ROOT, stdout=subprocess.PIPE,
@@ -866,9 +925,9 @@ def main():
         return r.stdout.decode("utf-8-sig", "replace") if r.returncode == 0 else None
 
     tree = Tree(ROOT)
-    findings, audit = run_audit(tree, schema, args.base, added, modified, deleted_metas, base_text)
-    print("audited %d added + %d modified assets, %d deleted file(s), since %s"
-          % (len(added), len(modified), len(deleted_metas), args.base))
+    findings, audit = run_audit(tree, schema, args.base, added, modified, deleted_metas, base_text, parked_metas)
+    print("audited %d added + %d modified assets, %d deleted file(s), %d file(s) moved to %s, since %s"
+          % (len(added), len(modified), len(deleted_metas), len(parked_metas), PARKED, args.base))
     report(findings, audit, "generated-asset audit")
     return 1 if findings else 0
 
@@ -1074,6 +1133,15 @@ def self_test(schema, base):
     hit = [f for f in found if f[0] == "deleted"]
     print("  [%s] %-60s %s" % ("ok" if hit else "MISSED", "reference to a deleted asset", hit[0][2][:110] if hit else ""))
     ok &= bool(hit)
+    # a file moved to Parked/ that the project still names: Unity would show it Missing
+    found, _ = run_audit(Tree(ROOT), schema, base, [], [], [], lambda r: None, [(cfg + ".meta", meta_guid(tree0, cfg))])
+    hit = [f for f in found if f[0] == "parked"]
+    print("  [%s] %-60s %s" % ("ok" if hit else "MISSED", "reference to a file kept in Parked/", hit[0][2][:110] if hit else ""))
+    ok &= bool(hit)
+    found, _ = run_audit(Tree(ROOT), schema, base, [], [], [], lambda r: None, [("Assets/Nowhere.asset.meta", "0f" * 16)])
+    hit = [f for f in found if f[0] == "parked"]
+    print("  [%s] %-60s %s" % ("FALSE HIT" if hit else "ok", "a parked file nothing names", hit[0][2][:110] if hit else ""))
+    ok &= not hit
     # an object a variant inherits without writing it out: its derived id must resolve, and a
     # neighbouring id must not (BigCrystalVariant -> Crystal.prefab; root Transform 5535990081244205889)
     audit = Audit(Tree(ROOT), schema, build_guid_index(Tree(ROOT))[0])

@@ -41,10 +41,11 @@ LIST_LINE = re.compile(r"\s*(value: ?\d*|objectReference: \{fileID: (11400000|0)
                        r"propertyPath: cellCatalog|- \{fileID: 11400000, guid: \w{32}, type: 2\})\s*$")
 # The handles (Assets/Resources/OnDemand) are written by whichever step changes a list, and swept by the last.
 STEPS = ("author_cell_catalog.py", "author_figure_flora_assets.py", "author_drawn_flora_assets.py", "cell_kit/cell.py write",
-         "author_flora_sync_assets.py", "author_ecology_species_catalog.py", "author_spawn_matrix_roster.py", "on_demand.py")
+         "author_flora_sync_assets.py", "author_ecology_species_catalog.py", "author_spawn_matrix_roster.py", "on_demand.py",
+         "cell_kit/parked.py")       # last: a cell lives where the lists, as just written, say (Parked/ while it waits)
 CHECKS = ("author_cell_catalog.py --check", "author_figure_flora_assets.py --check", "cell_kit/cell.py --check",
           "author_flora_sync_assets.py --check", "author_ecology_species_catalog.py --check",
-          "author_spawn_matrix_roster.py --check", "on_demand.py --check")
+          "author_spawn_matrix_roster.py --check", "on_demand.py --check", "cell_kit/parked.py --check")
 
 
 def git(*args, check=True):

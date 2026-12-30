@@ -66,10 +66,13 @@ def shorten(text):
 
 
 def offer(cell, keys):
-    """A WAITING cell is in no list, so the Toy Box cannot find it: list it in the menu's catalog, with the handle the
-    game loads it through, until the flight is over. Returns what puts the files back as they were."""
+    """A WAITING cell is in no list, so the Toy Box cannot find it, and its files are in Parked/, where the game does not
+    look (parked.py): move them into Assets/ and list the cell in the menu's catalog, with the handle the game loads it
+    through, until the flight is over. Returns what puts the files back as they were."""
     wanted = cell.cells(keys)                                                # stops here on a key that is no cell, before a list is touched
     was = {ROOT / p: (ROOT / p).read_bytes() for p in LISTS}
+    cell.parked.bring([m.NAME for m in wanted], str(ROOT))
+    cell.on_demand.forget_index(str(ROOT))
     for p, b in was.items():
         p.write_text(shorten(b.decode()), newline="")
     made = cell.on_demand.ensure([cell.enlist(m, cell.SCENES[:1]) for m in wanted], str(ROOT))
@@ -83,6 +86,8 @@ def offer(cell, keys):
         for handle in made:                                                  # a waiting cell's handle goes with its listing
             if os.path.exists(handle):
                 os.remove(handle)
+        waits = set(cell.waiting.folders())                                  # back to Parked/, unless a list names it now
+        cell.parked.settle([m.KEY for m in wanted if m.KEY in waits], root=str(ROOT), say=lambda *_a: None)
     return put_back
 
 

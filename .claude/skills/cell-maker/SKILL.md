@@ -295,7 +295,7 @@ A new lesson goes in its page under `lessons/`, never here. First look whether t
 ## 6. Write it into the game
 
 ```bash
-python3 Tools/Build/cell_kit/cell.py write <key>            # assets, prefab, layout, a waiting marker; prints the budget
+python3 Tools/Build/cell_kit/cell.py write <key>            # assets, prefab, layout (in Parked/), a waiting marker; prints the budget
 python3 Tools/Build/cell_kit/cell.py --check                # the ship gate: every cell equals its Python and is flush
 ```
 
@@ -311,19 +311,34 @@ voyage lists in two scenes, the world library, the species catalog) and drops a 
 branches then share no file: neither has to rebuild when the other lands, and `git merge` is enough to take the trunk in. `write`
 refuses a KEY or a NAME that bleeding-edge has for another cell, so `git fetch` first.
 
+**A waiting cell's files are in `Parked/`, not `Assets/`** (`Parked/README.md`, `cell_kit/parked.py`). Unity imports every file
+under `Assets/` on every collaborator's machine, reached or not; on 2026-12-28 waiting cells were half of them and every pull cost
+ten to twenty minutes in the editor. `write` puts a waiting cell under `Parked/_SO_Assets/Cell Configs/<NAME> Cell/` and
+`Parked/_Prefabs/Spawnables/`, with its `.meta` files; commit them there. Never move a cell by hand: a branch cut before 2026-12-30
+still has its cells under `Assets/`, and after it merges the trunk `python3 Tools/Build/cell_kit/cell.py park` moves them (the
+guard's "Check every waiting cell is parked outside Assets" fails until it has).
+
 New plants and creatures wait the same way: `python3 Tools/Build/author_ecology_species_catalog.py --wait` drops a marker per species
 in `cell_kit/waiting/species/` and leaves the species catalog as the trunk has it. Only the listing below writes that file.
 
-A waiting cell is in the project and in no menu. Once cells have landed, ONE small pull request lists them all:
+A waiting cell is in the repository, outside the Unity project, and in no menu. Listing a cell moves its files into `Assets/`, so
+from then on every collaborator's Unity imports them and the build takes them: **list the cells a person wants played, by key.**
+Which cells, and how many, is a person's decision, never a session's.
 
 ```bash
 git fetch origin && git checkout -b claude/list-cells-<date> origin/bleeding-edge
-python3 Tools/Build/cell_kit/cell.py list              # every waiting cell into the four lists; removes the markers
-python3 Tools/Build/cell_kit/cell.py --check           # all of it, then /ship
+python3 Tools/Build/cell_kit/cell.py list <key> ...    # these cells: into Assets/ and the four lists; removes their markers
+python3 Tools/Build/cell_kit/cell.py --check <key> ... # each still equals its Python (if not: cell.py write <key>), then /ship
 ```
 
-Look for an open listing pull request before you start one. Until it lands, `EcologySpeciesCatalogTests` in Unity names the waiting
-plants as missing, which is true. To fly a waiting cell in Unity, run `cell.py list` in your own tree; `fly.py` needs nothing.
+`cell.py list --species` lists every waiting species and moves nothing. `cell.py list --all` lists every waiting cell: thousands
+of worlds into every editor's import and into the build, so only when a person asked for exactly that, said in the pull request.
+A bare `cell.py list` is refused.
+
+Look for an open listing pull request before you start one. Unity sees a waiting cell for the first time when it is listed:
+`SpawnableAuthoredWorldTests` and the baseline measurer do not cover it before. To fly a waiting cell in Unity, run
+`cell.py list <key>` in your own tree and do not commit it (`cell.py park` puts it back once the lists are restored); `fly.py`
+needs nothing: it moves the cell in for the flight and back.
 
 **A new species still writes one shared list**, the Spawn Matrix, so two species branches take turns; a cell branch never meets it. For such
 a branch, and for one that listed its cells the old way, never resolve a list by hand:
@@ -341,7 +356,7 @@ watch the frame rate in the densest place.
 
 | Place | How it gets there |
 |---|---|
-| Toy Box, Cell Selector, Arkway | `list` appends it to Menu_Main's `Cell.CellConfigs` |
+| Toy Box, Cell Selector, Arkway | `list <key>` appends it to Menu_Main's `Cell.CellConfigs` |
 | Voyages | `list` appends it to Voyage's `Cell.CellConfigs`, so the open sea can draw it. To make it a location's own world, put `"world": "<NAME>"` on the location in `Docs/Voyages/voyage_slice.json` and run `Tools/Build/author_voyage_assets.py` |
 | Arena, arcade | `list` adds it to `Assets/Resources/WorldLibrary.asset` with clear starts for 1 to 9 pilots; the launch panel offers it in Broadside, Brood Rush and the duel games |
 

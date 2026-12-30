@@ -289,6 +289,20 @@ jobs:
         id: generators
         run: bash Tools/CI/check_generators.sh
 
+      # A cell that waits to be listed (Tools/Build/cell_kit/waiting.py) is kept in Parked/, at the root of
+      # the repository, where Unity imports nothing; a listed cell is under Assets/. This fails when a cell
+      # is in the wrong place. Why it matters: Unity imports every file under Assets/ one at a time on
+      # every collaborator's machine, and on 2026-12-28 the waiting cells were 126,860 of the 257,000
+      # files there: ten to twenty minutes in the editor after every pull, for worlds nothing could load.
+      # A branch cut before 2026-12-30 still adds its cells under Assets/ and merges cleanly, so only this
+      # step notices. The fix is one command, `python3 Tools/Build/cell_kit/cell.py park`, then commit.
+      # It reads file names and three lists: under two seconds, no packages.
+      - name: Check every waiting cell is parked outside Assets
+        if: ${{ !cancelled() }}
+        run: |
+          python3 Tools/Build/cell_kit/parked.py --self-test
+          python3 Tools/Build/cell_kit/parked.py --check
+
       # The call-to-action badge surface is retired (F7). This fails if any of it comes
       # back - the components, the indicator objects, or the two prefabs.
       - name: Check the call-to-action surface stays retired

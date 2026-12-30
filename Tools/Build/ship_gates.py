@@ -58,6 +58,10 @@ STATIC = [
     ('sky_shader', 'Tools/Build/check_sky_shader.py', []),
     ('sky_shader_self_test', 'Tools/Build/check_sky_shader.py', ['--self-test']),
     ('cell_catalog', 'Tools/Build/author_cell_catalog.py', ['--check']),
+    # A cell that waits to be listed is kept in Parked/, outside what Unity imports; a listed one is under Assets/.
+    # Fails when a cell is in the wrong place: a waiting cell under Assets/ is fifteen files every editor imports.
+    ('parked_cells', 'Tools/Build/cell_kit/parked.py', ['--check']),
+    ('parked_cells_self_test', 'Tools/Build/cell_kit/parked.py', ['--self-test']),
     ('cell_catalog_self_test', 'Tools/Build/author_cell_catalog.py', ['--self-test']),
     ('on_demand_handles', 'Tools/Build/on_demand.py', ['--check']),
     ('on_demand_handles_self_test', 'Tools/Build/on_demand.py', ['--self-test']),
@@ -228,7 +232,7 @@ def gate_touched(script, changed):
     Tools/Build/ at all (most gates read those trees). A branch that only changed .claude/ or Port/ runs the self-tests."""
     if script in changed:
         return True
-    return any(p.startswith(('Assets/', 'Docs/', 'Tools/Build/', 'Tools/CI/', 'ProjectSettings/', 'Packages/')) for p in changed)
+    return any(p.startswith(('Assets/', 'Parked/', 'Docs/', 'Tools/Build/', 'Tools/CI/', 'ProjectSettings/', 'Packages/')) for p in changed)
 
 
 def run_all(with_refcompile=True, jobs=None, only_changed=False):

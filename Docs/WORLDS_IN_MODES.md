@@ -11,8 +11,8 @@ scenery, old worlds included. That gap is the engine's (`EngineCompat.CloneHiera
 
 ## What a new cell has to do
 
-Nothing. `python3 Tools/Build/cell_kit/cell.py write <key>` makes the cell and `cell.py list` offers it in every place below, and `cell.py --check`
-fails if one of them lost it.
+Nothing. `python3 Tools/Build/cell_kit/cell.py write <key>` makes the cell, which then waits in `Parked/` (outside what Unity imports),
+and `cell.py list <key>` moves it into `Assets/` and offers it in every place below; `cell.py --check` fails if one of them lost it.
 
 | Place | Where it is listed | Who chooses it |
 |---|---|---|
