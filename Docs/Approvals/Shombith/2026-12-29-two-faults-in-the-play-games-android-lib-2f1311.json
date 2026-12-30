@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-29-two-faults-in-the-play-games-android-lib-2f1311",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-29T23:54:27+00:00",
+  "area": "Play Games sign-in (the Android library PlayGamesSignIn.androidlib)",
+  "summary": "Two faults in the Play Games Android library are fixed in its build.gradle: Gradle never read the library's AndroidManifest.xml (it sits at the folder root, Gradle looks in src/main), so the removal of PlayGamesInitProvider did nothing and Play Games started at every launch; and a shrunk release build removed PlayGamesSignInBridge, because only C# names it. build.gradle now points at the root manifest and at a new consumer-rules.pro that keeps the bridge. The bridge also answers its callback with empty strings in place of null. No C# changed. This replaces what the entry of the same day said about the cause (it is not that a library manifest cannot remove).",
+  "why": "Yash asked for both to be fixed after a Gradle build of the library showed them. Seen and fixed in real Gradle with a project shaped like Unity's, never in Unity's own build or on a phone. With the provider really gone, the switched-on path depends for the first time on the bridge's own PlayGamesSdk.initialize: Docs/UNITY_VERIFICATION_CHECKLIST.md has the checks.",
+  "branch": "claude/nifty-gates-zimj65",
+  "commit": "513d0362f",
+  "paths": [
+    "Assets/Plugins/Android/GoogleSignIn.androidlib/build.gradle",
+    "Assets/Plugins/Android/PlayGamesSignIn.androidlib",
+    "Tools/UGS/README.md"
+  ]
+}
