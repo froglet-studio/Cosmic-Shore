@@ -64,8 +64,10 @@ namespace CosmicShore.UI
         /// <summary>
         /// Re-derive every DEFAULT AI seat (one not placed by hand) from the humans' domains, in seat order: each takes
         /// the balanced domain (<see cref="ServerPlayerVesselInitializerWithAI.GetBalancedDomain"/>) against the humans
-        /// on the match's active domains and the default seats before it. Seats placed by hand are never moved and are
-        /// not counted, so building a roster by hand never makes a default seat jump. Returns whether any seat moved.
+        /// on the match's active domains and the default seats before it. Seats placed by hand are never moved, and only
+        /// settle a TIE between domains the balance finds equal: building a roster by hand never makes a default seat
+        /// jump (<paramref name="keep"/>: a seat whose domain is still as good as any stays), and when a human moves, a
+        /// default seat takes the tied domain with the fewest AI placed by hand. Returns whether any seat moved.
         ///
         /// <para>Why (Yash, 2026-12-12, Slingshot): the default seats used to be placed ONCE, against wherever the
         /// humans stood at that moment, and then kept - also across launches, through the remembered roster. A pilot
@@ -73,13 +75,21 @@ namespace CosmicShore.UI
         /// with a bot nobody had chosen: "me and an AI on Gold, one on Jade". A default seat now always answers the
         /// humans as they stand, so what the card opens with is the default for THIS party, and what the host or a pilot
         /// sets by hand is what plays.</para>
+        ///
+        /// <para>Why the tie (Bidipta, 2026-12-30, Slingshot): "I chose 3 domains for 3 players, it chose 2 players in
+        /// Jade and 1 in Gold". A default AI on Ruby, one put on Jade by hand, then the pilot took Gold: Jade and Ruby
+        /// held no human and tied, the hand-placed AI was not looked at, and the default AI left Ruby for Jade.</para>
         /// </summary>
         /// <param name="aiDomains">The AI seats, entry i is bot i; default seats are rewritten in place.</param>
         /// <param name="placedByHand">Parallel to <paramref name="aiDomains"/>; a missing entry is a default seat.</param>
         /// <param name="humanDomains">Every human's domain (any order). Domains outside the active set are not counted.</param>
         /// <param name="domainCount">The match's domain count: the active set is its prefix of the playable domains.</param>
+        /// <param name="keep">Parallel to <paramref name="aiDomains"/>: the domain each default seat stays on while no
+        /// other is better. The seats themselves when no human moved, the remembered ones when a card re-opens, null when
+        /// a human moved.</param>
         public static bool ResolveDefaultSeats(IList<Domains> aiDomains, IReadOnlyList<bool> placedByHand,
-                                               IEnumerable<Domains> humanDomains, int domainCount)
+                                               IEnumerable<Domains> humanDomains, int domainCount,
+                                               IReadOnlyList<Domains> keep = null)
         {
             if (aiDomains == null || aiDomains.Count == 0) return false;
 
@@ -93,19 +103,49 @@ namespace CosmicShore.UI
                     if (humanCounts.ContainsKey(d)) humanCounts[d]++;
             var totalCounts = new Dictionary<Domains, int>(humanCounts);
 
+            var handCounts = new Dictionary<Domains, int>();
+            for (int i = 0; i < aiDomains.Count; i++)
+                if (IsByHand(placedByHand, i))
+                    handCounts[aiDomains[i]] = handCounts.TryGetValue(aiDomains[i], out var n) ? n + 1 : 1;
+
             bool changed = false;
             for (int i = 0; i < aiDomains.Count; i++)
             {
-                bool byHand = placedByHand != null && i < placedByHand.Count && placedByHand[i];
-                if (byHand) continue;
+                if (IsByHand(placedByHand, i)) continue;
 
                 var domain = ServerPlayerVesselInitializerWithAI.GetBalancedDomain(totalCounts, humanCounts);
+                domain = SettleTie(domain, active, totalCounts, humanCounts, handCounts,
+                                   keep != null && i < keep.Count ? keep[i] : Domains.Blue);
                 totalCounts[domain] = totalCounts.TryGetValue(domain, out var t) ? t + 1 : 1;
                 if (aiDomains[i] == domain) continue;
                 aiDomains[i] = domain;
                 changed = true;
             }
             return changed;
+        }
+
+        static bool IsByHand(IReadOnlyList<bool> placedByHand, int ordinal) =>
+            placedByHand != null && ordinal < placedByHand.Count && placedByHand[ordinal];
+
+        /// <summary>
+        /// Among the domains the balance finds equal to <paramref name="balanced"/>: <paramref name="keep"/> when it is
+        /// one of them (Blue keeps nothing), else the one with the fewest AI placed by hand, else the first.
+        /// </summary>
+        static Domains SettleTie(Domains balanced, List<Domains> active, Dictionary<Domains, int> totalCounts,
+                                 Dictionary<Domains, int> humanCounts, Dictionary<Domains, int> handCounts, Domains keep)
+        {
+            var best = balanced;
+            int fewest = handCounts.TryGetValue(best, out var h) ? h : 0;
+            foreach (var d in active)
+            {
+                if (totalCounts[d] != totalCounts[balanced] || humanCounts[d] != humanCounts[balanced]) continue;
+                if (d == keep) return d;
+                int hand = handCounts.TryGetValue(d, out var n) ? n : 0;
+                if (hand >= fewest) continue;
+                best = d;
+                fewest = hand;
+            }
+            return best;
         }
 
         /// <summary>

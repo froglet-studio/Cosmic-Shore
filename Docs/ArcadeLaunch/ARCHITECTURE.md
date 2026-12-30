@@ -589,8 +589,11 @@ above, which since 2026-12-03 is itself a placement with a ✕). Every AI seat i
 `MoveAiToDomain`) plays where it was put. Every other seat is a **default seat**, the card's minimum or a stepper seat
 filling itself. `ReconcileAiPlacements` re-derives default seats on every roster redraw, which includes every human
 domain change (`HandlePlayerDomainChanged`), using `ArcadeSeatTerms.ResolveDefaultSeats`: the spawner's balanced pick,
-against the humans on the active domains and the default seats before them. Hand seats are not counted, so building a
-roster by hand never makes a default seat jump. Why: Slingshot launched the pilot and a default bot on Gold. The default
+against the humans on the active domains and the default seats before them. Hand seats only settle a tie (since
+2026-12-30): when a human moves, a default seat takes the tied domain with the fewest AI placed by hand; when no human
+moved (an AI added, moved or kicked), a default seat whose domain still ties stays, so building a roster by hand never
+makes it jump; and a re-opened card keeps a default seat where it launched while that team still ties. Why the tie: a default AI on Ruby, one put on Jade by hand, then the pilot took Gold, and the default AI
+hopped onto Jade (Bidipta, Slingshot). Why default seats follow the humans at all: Slingshot launched the pilot and a default bot on Gold. The default
 seats had been placed once (and replayed from the remembered roster) against where the pilot stood before their own
 remembered or squad domain landed. Tests: `DefaultSeatsFollowHumansTests`, including a guard that every
 `Minigame*.unity` seats pilots through `ServerPlayerVesselInitializerWithAI`, so no mode needs its own fix.

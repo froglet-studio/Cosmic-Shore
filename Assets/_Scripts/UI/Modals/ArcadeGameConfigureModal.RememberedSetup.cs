@@ -64,6 +64,8 @@ namespace CosmicShore.UI
             config.AIPlacedByHand.Clear();
             for (int i = 0; i < placements.Count; i++)
                 config.AddAISeat(placements[i], placedByHand[i]);
+            // Unless another team is better now, a default seat comes back where it launched.
+            _reopenedSeats = new List<Domains>(placements);
 
             // Seat count first (it bounds the domain count), then the domain count against the
             // new bound - the same order a live placement takes through AddAiToDomain.
