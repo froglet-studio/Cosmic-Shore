@@ -600,6 +600,7 @@ def config(key, spec, e):
     if n != 1:
         raise SystemExit(f"{DONOR_CFG.format(e=e)}: no FaunaPrefab")
     scale = num(spec["elements"][e]["body_scale"])
+    t = re.sub(r"(?m)^    MaxShieldedPrismSize: .*\n", "", t)   # the donor's own shield limit, not this creature's
     if re.search(r"(?m)^    BaseBodyScale: ", t):
         t = re.sub(r"(?m)^(    BaseBodyScale: ).*$", r"\g<1>" + scale, t, count=1)
     else:

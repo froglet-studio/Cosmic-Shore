@@ -42,9 +42,9 @@ namespace CosmicShore.Gameplay
                  "the NOSE. The trigger's analog depth scales this linearly — half pull " +
                  "accelerates at half rate, so depth controls how HARD you push, and the ceiling " +
                  "controls where you end up. Independent of coastDragPerSecond: the two never " +
-                 "apply on the same frame (drag is release-only), so the brake being stronger " +
-                 "than the engine is a feel choice, not a tug of war.")]
-        [SerializeField, Min(0f)] float accelerationPerSecond = 90f;
+                 "apply on the same frame (drag is release-only), so how the two compare is a " +
+                 "feel choice, not a tug of war. 90 until 2026-12-29.")]
+        [SerializeField, Min(0f)] float accelerationPerSecond = 120f;
 
         [Tooltip("TIME: multiplier on accelerationPerSecond, x1 at rest -> x2 at Time 10 (floor x0.5). A Time-heavy " +
                  "Scarab punches up to its ceiling in half the time - the throttle's tempo, beside the ceiling Time " +
@@ -66,7 +66,7 @@ namespace CosmicShore.Gameplay
                  "shipped band is 205 → 216. NOTE this initializer IS the authored value: the " +
                  "Scarab prefab's transformer block was last written by Unity before these " +
                  "fields existed, so it carries no override for any of them (SCARAB.md §13). " +
-                 "At accelerationPerSecond 90 the ramp to 216 is 2.4s, and coastDragPerSecond " +
+                 "At accelerationPerSecond 120 the ramp to 216 is 1.8s, and coastDragPerSecond " +
                  "120 brings it back down in 1.8s.")]
         [SerializeField, Min(0f)] float baseTopSpeed = 216f;
 
@@ -283,9 +283,9 @@ namespace CosmicShore.Gameplay
         /// have would be meaningless.
         ///
         /// COAST IS RELEASE-ONLY. Holding the throttle must never be fought by the brake: the drag
-        /// is deliberately STRONGER than the engine (it has to be, to stop you faster than it
-        /// starts you), so applying it unconditionally made net acceleration NEGATIVE at full
-        /// throttle and the vessel decelerated to a standstill while the trigger was buried —
+        /// is as strong as the engine at Time 0 (and was stronger until 2026-12-29), so applying it
+        /// unconditionally made net acceleration NEGATIVE at full throttle and the vessel
+        /// decelerated to a standstill while the trigger was buried —
         /// movement was only possible by tapping. Gating on the same deadzone the input strategy
         /// uses makes that whole class of bug impossible by construction rather than a balance to
         /// maintain between two numbers.

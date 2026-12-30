@@ -77,10 +77,19 @@ MARKS = {
                   "<ControllerType>: <name> pressed Ready | <ControllerType>: client <id> disconnected"),
     "leaverToAI": ("Controller/Multiplayer/ServerPlayerVesselInitializer.cs ConvertPlayerToAI (host only)", "<display name>"),
     "seatReclaimed": ("Controller/Multiplayer/ServerPlayerVesselInitializer.cs TryReclaimSeat (host only)", "<display name>"),
-    "refused": ("Controller/Party/PartyInviteController.cs PreflightOrToast and PartyLayerBusyToast (nothing torn down); "
+    "refused": ("Controller/Party/PartyInviteController.cs PreflightOrToast and PartyLayerBusyToast (nothing torn down), "
+                "RunClientJoinAsync when its wait behind another transition gives up (B67); "
                 "Controller/Party/StateMachine/PartyJoinTurns.cs BeginJoinOrThrow (B55)",
                 "the JoinTargetValidator message: <name>'s party is no longer available. | <name>'s party is full. | hosting a party with others | "
-                "<flow>: party layer <State>[, own session still being created | , another join in flight] (B55)"),
+                "<flow>: party layer <State>[, own session still being created | , another join in flight] (B55) | "
+                "<flow>: another transition still running (B67)"),
+    "joinPress": ("UI/Elements/FriendsListPanel.cs OnJoinClicked and OnSpectateClicked (every way out), UI/Elements/OnlineInfoEntry.cs "
+                  "(a press the row drops), UI/Elements/Party/FriendProfilePopup.cs PressJoin (its row is gone) (B67)",
+                  "<name>: sent to the party layer | spectate sent to the party layer | accepts their invite | "
+                  "asked to confirm leaving the party | no joinable party on the row | no match to watch on the row | no party controller | "
+                  "dropped, inside the row's press cooldown | dropped, the row offers no join (<JoinMode>); profile card: dropped, its row is gone"),
+    "menuGroupHealed": ("Controller/Multiplayer/MenuCrystalClickHandler.cs HealSettledMenuGroups (B67): a menu canvas group found drawn "
+                        "but taking no input with the menu settled, restored", "<how many groups>"),
     "createStoodDown": ("Controller/Party/StateMachine/PartyJoinTurns.cs, asked by EnsurePartySessionAsync (B55)",
                         "at entry | while session creation waited for its turn | after create, <State>: a join owned the party layer"),
     "joinNotLanded": ("Controller/Party/PartyInviteController.cs LandedAsClientOf (B55), followed by a bounce",

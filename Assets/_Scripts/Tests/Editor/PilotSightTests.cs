@@ -123,6 +123,39 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void NeedleLightsRingsAndSwitches()
+        {
+            Assert.IsInstanceOf<NeedleSight>(PilotSightProviders.For(PilotVision.Needle), "NEEDLE lights rings and switches");
+            if (RaceGateRing.Live.Count > 0 || ScarabSwitch.Live.Count > 0) Assert.Ignore("a ring is live in this editor session");
+            var marks = new PilotSightMarks();
+            var state = new PilotSightPrismState();
+            PilotSightProviders.For(PilotVision.Needle).Gather(default, ref state, marks);
+            Assert.AreEqual(0, marks.Count);
+            Assert.AreEqual(0f, state.Sight, "NEEDLE writes no prism state");
+        }
+
+        [Test]
+        public void ATimeGameSeatsThePilotWhoseSightShowsItsRings()
+        {
+            // Yash, 2026-12-29: each vessel's Time game seats the pilot whose LB lights its objective. The rows are
+            // config (CallsignSet.objectiveSights, written by author_callsign_assets.py); Skim Race and Scarab Rally first.
+            var set = LoadSet();
+            Assert.AreEqual(PilotVision.Needle, set.ObjectiveSightFor(GameModes.SkimRace));
+            Assert.AreEqual(PilotVision.Needle, set.ObjectiveSightFor(GameModes.ScarabRally));
+            Assert.AreEqual(PilotVision.None, set.ObjectiveSightFor(GameModes.Rampage), "a mode with no row keeps the player's pilot");
+
+            var catalog = PilotArtifactCatalogSO.Load();
+            Assert.IsNotNull(catalog);
+            foreach (var hull in new[] { VesselClassType.Squirrel, VesselClassType.Scarab })
+            {
+                var pilot = catalog.FirstPilotWithSight(PilotVision.Needle, hull, null);
+                Assert.IsNotNull(pilot, $"a NEEDLE pilot can fly the {hull}");
+                Assert.AreEqual(PilotVision.Needle, pilot.Vision);
+            }
+            Assert.IsNull(catalog.FirstPilotWithSight(PilotVision.None, VesselClassType.Squirrel, null), "None seats no one");
+        }
+
+        [Test]
         public void TheMarkMaterialAndGeneratorExist()
         {
             Assert.IsNotNull(Resources.Load<Material>("Pilots/PilotSightMark"));

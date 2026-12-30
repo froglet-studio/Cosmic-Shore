@@ -30,7 +30,7 @@ in, and `kegsAtGates` turns them off).
 - **Placement** is closed form, zero random draws, the same on every peer: 140 u from the ring centre, in the ring's
   plane, toward the corner's inside (the legs' bisector); a corner under 10° picks its side by a hash of the ring. A
   keg is 3 core cubes and a 12-slab hoop at 16 u (15 prisms) - its nearest prism sits 124 u from the ring centre, past
-  a full blast (100 u) fired in the mouth. **Mouths 96 / 84 / 74 / 66 u** (were 96 / 72 / 58 / 46): the mouth is the
+  a full blast (40 u since 2026-11-20; 100 u when this was laid) fired in the mouth. **Mouths 96 / 84 / 74 / 66 u** (were 96 / 72 / 58 / 46): the mouth is the
   safe line, no step over 15%.
 - **Chalk** (I2 up): 6 plain dots on the corner's inside of the exit lane, 70 u off it, 120-260 u down it - beyond a
   full blast at the keg, and at least 43 u from every ring-to-ring line over 400 seeds (the first cut's outside rail
@@ -170,7 +170,7 @@ The Grizzly is the fleet's slowest, tightest hull: it cruises at **50 u/s** and 
 blasts** (`R_VesselActions/GRIZZLY_TRIGGER_BOMBS.md`): LT and RT each fire a bomb, a second pull
 freezes it, the release detonates it, and a Grizzly inside its own blast is **thrown away from
 the bomb** — so the race is fire, freeze, fly past, blow it behind you. A full squeeze's blast
-(scale 200) hands over `200 / 1.2 s × 4.5` = 750 u/s at the bomb, eased 1.5 → 0.5 over a second
+(scale 80) hands over `80 / 1.2 s × 11.25` = 750 u/s at the bomb, eased 1.5 → 0.5 over a second
 and clamped by the launch's own **300 u/s** ceiling (`selfLaunchCeiling` — three times the 100 u/s
 every other shove shares; the launch was tripled on 2026-10-08) — so a full launch ridden close
 sits on that ceiling for its whole second and carries the hull **~300 u**. Launching flat out:
@@ -291,8 +291,8 @@ AI approach numbers are Redline's ratios on the Grizzly's 211 u circle: commit *
 | corner profile, spread, floor, mouth, presentation | `GrizzlyTimeCourse.ForIntensity` | §1, §3 |
 | AI commit / lead / through | scene → `GateRaceController` | 380 / 420 / 285 |
 | detection clamp | scene → `maxPlausibleSpeed` | **1400** (4× the 350 top speed) |
-| autopilot bomb-jump | `GrizzlyTriggerBombConfig.asset` → `aiFireStickBand` / `aiFreezeDistance` | 0.35 / 18 |
-| launch strength / ceiling | `GrizzlyTriggerBombConfig.asset` → `selfLaunchMultiplier` / `selfLaunchCeiling`; `maxBlastScale` | 4.5 / 300; 200 |
+| autopilot bomb-jump | `GrizzlyTriggerBombConfig.asset` → `aiFireStickBand` / `aiFreezeDistance` | 0.35 / 4.6 |
+| launch strength / ceiling | `GrizzlyTriggerBombConfig.asset` → `selfLaunchMultiplier` / `selfLaunchCeiling`; `maxBlastScale` | 11.25 / 300; 80 |
 | ammo (the sustained pace) | `Grizzly.prefab` Ammo `resourceGainRate`; `maxAmmoCost` | 0.15/s; 0.35 |
 | comeback rate | `ArcadeGameGrizzlyTime.asset` | **0.45** (4 gates behind buys 1.8 levels) |
 | course shell | scene → `courseOuterRadius` / `courseInnerRadiusFallback` | 1080 / 480 |

@@ -75,6 +75,7 @@ Statuses: 🔴 open · 🟡 investigating · 🟢 fixed (commit) · ⚪ deferred
 | B64 | A crystal hit in the menu while the host restarted its NetworkManager after its party session ended: `Rpc methods can only be invoked after starting the NetworkManager!` from `NetworkCrystalManager.RespawnCrystal` (E-b616bf230d; Caleb, 3 Dec, 0.4 s after `InParty->HostingParty`) | Fixed 2026-12-08 (`claude/angry-lehmann-80850d`): `RespawnCrystal` and `RelocateCrystal` do nothing with no session, the split `ExplodeCrystal` already made. Nothing on the wire changed. Not compiled in Unity, not played | 🟡 |
 | B65 | The host is removed from its own party (and the presence lobby) mid-match, 120 s after its lobby websocket died, while the game link on Relay was fine: both players are sent to the menu (`gradi-20261207_225232`, twice in five minutes, in Undertow) | Fixed 2026-12-08 (`claude/lobby-socket-reconnect-1208`): `LobbySocketRecovery` reads the websocket's failure line and sends the lobby service's Reconnect for the party and the presence lobby at 5, 40 and 80 s. That Reconnect stops the removal is NOT proven (it needs a live drop); a socket the server closes cleanly logs nothing and is not covered. Compiled with Unity's Roslyn, not compiled in Unity, not played. Played 11 Dec (`gradi+belac+will-20261211_231425`): Kyoki's websocket failed twice; each time the three Reconnects answered ok and nobody was removed (the first time Kyoki was a guest and stayed in the party 590 s more). Not yet seen on a host mid-match | 🟢 |
 | B66 | One-way invite after a long freeze: the pilot who froze still lists the other pilot with Invite, every Invite press fails (`[INVITE-SEND] ERROR: Object reference not set`), and the other pilot does not list them at all (`bidipta-20261227_223018`, `Ys-work` `027b047861`: beautiful B frozen 1110 s unfocused, then 5 failed invites and 24 `PublishPartyState error` in 270 s) | Fixed 2026-12-28, not compiled in Unity, not played: the service had removed the frozen pilot from the presence lobby and the websocket that carries that news was dead, but the lobby is public so the 10 s read kept succeeding as a non-member. The presence read now checks that it still lists us and, if not, reports `NotInLobby`, which the refresh already answers by rejoining at once (`PresenceLobbyService.LocalPlayerMissing`) | 🟡 |
+| B67 | Back in the menu after a flight (the lava lamp), a JOIN press on a listed pilot does nothing: no cover, no toast, no join (`bidipta+gradi+eaashita-20261228_203022`, `bleeding-edge` `7ebae61754b`: Kyoki listed `1/4` and joinable from 3222 s; from 1944 s to the end, 2,600 s, no `refused`, no `party ...->JoiningParty`, no warning on either instance) | Mitigated 2026-12-28, not compiled in Unity, not played. The record proves the press never reached the party layer; it cannot say where in the menu it stopped. Closed: a menu group left drawn but dead by a flight blend that was cut short (the friends drawer sits under one) now ends on its end state and is restored within a second (`menuGroupHealed`); party refusals went to a toast channel nothing in the menu listens to and now show; a refused press left the row's button greyed; every way out of a press now writes `joinPress` | 🟠 |
 
 *(The table used to list only seven of these. B8 and B11–B16 had entries below
 but no index row, so the index read as "seven bugs, two of them red" while the
@@ -3900,3 +3901,56 @@ held it only in a party with others; that rule and its test are gone.
 **Hand test.** Two instances on one PC, both in the menu and listing each other. Leave one unfocused until it has frozen for
 over two minutes, then click back into it. Expect: within about 15 s each lists the other again with Invite, and the Invite
 arrives. Before the fix: Invite on the frozen side fails silently and the other side has no row.
+
+## B67 - back from a menu flight, a JOIN press does nothing and leaves nothing in the log (2026-12-28, mitigated, cause not proven, not compiled in Unity, not played)
+
+**Seen in:** `bidipta+gradi+eaashita-20261228_203022` (three players, all on `bleeding-edge` `7ebae61754b`: Yash's laptop
+editor as beautiful B, its second instance as Zendria_Guest1, Garrett as Kyoki). Yash's report: flew the Stoat in the lava
+lamp, came back to the menu, saw Garrett in the online list, pressed JOIN, nothing happened.
+
+**Symptom.** A listed, joinable pilot; a JOIN press; no connecting cover, no toast, no join.
+
+**What the record proves.** The laptop joined Kyoki's party twice earlier in the same Play (150.7 s, 1491.1 s), left at
+1929 s and was alone in its own party (`InParty`) from 1944.0 s. Kyoki's row read `Kyoki 1/4`, joinable, from 3222 s to
+4129 s and from 4228.8 s to the end (4587 s). From 1944 s to the end the laptop's record holds no `refused`, no
+`party InParty->JoiningParty`, no warning and no error from the party layer; the console dropped 0 lines. Every refusal in
+`PartyInviteController` writes a `refused` mark and every join that starts writes the state change, so the press never
+reached `PartyInviteController.JoinPartyAsync`. It stopped in the menu, where nothing was recorded.
+
+**What the record cannot say.** Which menu exit took the press. The candidates that write nothing, all read from the code:
+1. The friends drawer was drawn but took no input. Its host (`UI_Refactored/Safe Area/FriendsDrawerHost`) is the one live
+   entry of `MenuCrystalClickHandler.menuCanvasGroups`, the groups faded out for a flight. The exit blend lerped alpha only
+   and gave input back on its last line; a blend cancelled part-way (`_cts`, cancelled in `OnDisable`; the cancel is silent
+   in an `async UniTaskVoid`) left the group visible with `interactable` and `blocksRaycasts` false, and nothing re-applied
+   them. Nothing else in `Menu_Main.unity` writes that group.
+2. The row dropped the press: inside its 0.4 s action cooldown, or its join mode no longer live.
+3. The profile card's row had been rebuilt under it.
+4. A refusal that was told to nobody: `PartyInviteController.bounceToastChannel` was unassigned on `PartyServices.prefab`,
+   and its only listener (`ToastHolder`) is on five vessel prefabs, never in `Menu_Main`. Ruled OUT for this press (a
+   refusal writes `refused`, and there is none), but it made every refusal and every bounce notice silent.
+
+**Fix (each closes one of the above; none is proven to be the one).**
+- `MenuCrystalClickHandler`: both blends apply their end state in a `finally`, so a blend that is cut short still lands.
+  Once a second, with the menu settled (no flight, no blend), a menu group that is drawn but takes no input is given it
+  back, with one warning and a `menuGroupHealed <n>` mark (`DrawnButUnusable`, `HealUnusableGroups`).
+- `PartyInviteController`: the dead `bounceToastChannel` is gone; refusals and bounce notices go through
+  `ToastNotificationAPI` (what the friends panel already uses). The wait behind another transition, when it gives up after
+  20 s, now writes `refused` and shows the join-failed line instead of only a warning.
+- `FriendsListPanel.OnJoinClicked` / `OnSpectateClicked`: a press that comes back without joining (refused, or asked to
+  confirm leaving a party) gives the row's button back; it stayed greyed until the next list rebuild, so the confirming
+  second press had nothing to land on.
+- The record: `joinPress <name>: <outcome>` from every way out of a press (`sent to the party layer`, `accepts their
+  invite`, `asked to confirm leaving the party`, `no joinable party on the row`, `no party controller`, `dropped, inside
+  the row's press cooldown`, `dropped, the row offers no join (<mode>)`, `profile card: dropped, its row is gone`).
+
+**Held by:** `MenuGroupRestoreTests` (the planted defect: a group at alpha 0.6 with input off is named, healed, and a hidden
+panel is left alone; the end of a blend leaves nothing to heal; `PartyInviteController` holds no `ToastChannel`).
+
+**Reading the next one.** A press with `joinPress ...: sent to the party layer` and no `party InParty->JoiningParty` or
+`refused` after it is the party layer. A press with no `joinPress` at all never reached the row: the pointer did not land
+on the button (look for `menuGroupHealed` near it; if there is none, another surface was over the drawer).
+
+**Hand test.** In the menu with another pilot listed and joinable: fly (double tap), come back, hover their avatar, press
+JOIN on the card. Expect the connecting cover and a join; in the log `joinPress <name>: sent to the party layer`, then
+`party InParty->JoiningParty`. `menuGroupHealed` should not appear; if it does, the heal caught the defect and the press
+after it works.

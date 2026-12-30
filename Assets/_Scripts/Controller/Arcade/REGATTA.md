@@ -93,7 +93,7 @@ C# so a course edit cannot ship on stale numbers.
 
 The circuit is `HeadlongCircuit`, shared, cut for **nobody in particular** (`RegattaCourse`):
 Redline's corner profiles (the solver's proven reach at each rung), absolute corner floors set
-where the fastest hull that cannot slow instantly — the Scarab at 216 u/s, ~102 u — still makes
+where the fastest hull that cannot slow instantly — the Scarab at 216 u/s, ~102 u then and ~87 u since 2026-12-29 — still makes
 the corner, and mouths a step wider than Headlong's because a Rhino crosses one at 1200 u/s (sized before the
 2026-09-25 retune; the Rhino now tops out at 840, so the mouths are generous for it, not tight).
 

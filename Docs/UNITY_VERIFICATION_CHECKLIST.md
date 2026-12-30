@@ -65,6 +65,21 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Editor waits: the Play snapshot copies only what Unity saves, git is asked once a session, the compile timer measures to usable (2026-12-28)
+
+Never opened in Unity: checked by the reference compile (editor configuration) and the ship gates only. Editor-only code; nothing that ships changes. Files: `Assets/_Scripts/Editor/PlayModeSOProtector.cs`, `Assets/_Scripts/Editor/FrogletTools/FrogletGit.cs`, `Assets/_Scripts/Editor/Diagnostics/BugHuntAutoSend.cs`, `CompileTimingMonitor.cs`, `DiagnosticsWindow.cs`.
+
+**Verify in editor**
+
+1. Test Runner, Edit Mode, `PlayModeSOProtectorTests`: all 8 pass.
+2. Press Play from Menu_Main. `Library/PlayModeSOSnapshot` exists and is empty (before this change it filled with about 52,000 files). Stop: the folder is gone.
+3. In Play, change a value on an asset under `Assets/_SO_Assets` in the Inspector and press Ctrl+S. Stop. The asset is back to its value from before Play, and the console says "Restored 1 _SO_Assets file(s)".
+4. The same as 3, with Play pressed from a scene other than Bootstrap (SceneBootstrapper stops and restarts Play).
+5. In Play, create a new ScriptableObject under `Assets/_SO_Assets`, change a value, press Ctrl+S, stop. The new asset keeps the value (it must not go back to what it was created with).
+6. With GitHub Desktop or Task Manager showing processes: save a script twice within a few minutes. After the second compile no `git.exe` starts (before this change three started after every compile, plus a fetch).
+7. Pull a commit while the editor is open. After the reload one `git fetch` of `bugledger/<user>` runs (the fix sync still follows a pull at once).
+8. FrogletTools, Diagnostics, Compile Timing: press Start, make a one-line edit and save. Without touching the window the new row appears with a seventh value, "Median usable" shows under "Median total", and usable is not smaller than total. An older `compile-timing.csv` is now beside it as `compile-timing.previous-<time>.csv`.
+
 ### 🔴 B45 in Tollway: a filmed match that runs under 20 fps stops its live video (`claude/awesome-edison-92t0hw`, 2026-12-28, Yash) — REF-COMPILED (player and editor, 0 errors in project code), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED, CAUSE NOT PROVEN ON A GPU
 
 **What landed.** `LiveVideoFrameFloor` (new) and `ReplayLiveRecorder.StandDown`: while Unity Recorder films a match in
@@ -101,6 +116,37 @@ new code on a CPU and compared pixel by pixel (`Docs/CELL_PARTS.md`). `check_sky
 - [ ] Bidipta's laptop, Skim Race I2, preset High: console `sky once`, then `sky live`, a minute each. Note both frame rates.
 - [ ] A PC with a graphics card, same race: frame rate no lower than before the merge.
 - [ ] A Windows or Android build: the skies have their scenery in the build too (their variants were not stripped).
+
+### 🔴 B67: a JOIN press that does nothing after a menu flight (`claude/busy-wozniak-51m7td`, 2026-12-28, Yash) — NOT COMPILED IN UNITY, NOT PLAYED
+
+**What landed.** `MenuCrystalClickHandler`: a flight blend that is cut short still applies its end state, and a settled
+menu restores any menu group that is drawn but takes no input (the friends drawer sits under one). `PartyInviteController`:
+refusals and bounce notices show through `ToastNotificationAPI` (the old channel had no listener in the menu).
+`FriendsListPanel` / `OnlineInfoEntry` / `FriendProfilePopup`: every way out of a JOIN or SPECTATE press writes a
+`joinPress` mark, and a press that did not join gives the row's button back. Cause and log: `Docs/PartySystem/BUGS.md` B67
+(`bidipta+gradi+eaashita-20261228_203022`).
+
+**Proven without the editor.** From the record: the press never reached the party layer (no `refused`, no `JoiningParty`,
+no warning in 2,600 s). `unity_refcompile` player and editor configs: no error in project code. From the YAML:
+`bounceToastChannel` unassigned on `PartyServices.prefab`; `FriendsDrawerHost` is the one live `menuCanvasGroups` entry.
+
+**Not run.** A Unity compile, `MenuGroupRestoreTests` (written, never run), any play run. Which menu exit took Yash's press
+is NOT proven: these changes close the silent exits found by reading, and the marks name the exit next time.
+
+- [ ] The project compiles, and `MenuGroupRestoreTests` passes (run that class by name).
+- [ ] Two players in the menu, each listing the other. On one: double tap to fly, fly a few seconds, come back. Hover the
+      other pilot's avatar, press JOIN on the card. Expect: the connecting cover, then the join. In the log:
+      `joinPress <name>: sent to the party layer`, then `party InParty->JoiningParty`.
+- [ ] Repeat the flight and the return five times, pressing JOIN (or INVITE) straight after each return. Expect: no
+      `menuGroupHealed` mark and no `menu group(s) were drawn but took no input` warning. If one appears, the heal caught
+      the defect: note what was happening on screen at that second.
+- [ ] A refusal is told: with a third pilot filling the other party to 4/4 between the list read and the press (or with the
+      other pilot closing the game just before it), press JOIN. Expect a toast (the validator's line) and `refused` in the
+      log; the row's JOIN is pressable again at once.
+- [ ] In a party of two, press JOIN on a third pilot's row. Expect the "leaves your party" toast and
+      `joinPress <name>: asked to confirm leaving the party`; press again within 4 s and the join goes ahead.
+- [ ] A dropped host still shows its notice in the menu after the bounce ("Host disconnected"): it now comes from
+      `ToastNotificationAPI`, so check it appears once and reads right.
 
 ### 🔴 B66: a one-way invite after a long freeze (`Ys-work`, 2026-12-28, Yash) — NOT COMPILED IN UNITY, NOT PLAYED
 
@@ -1721,6 +1767,36 @@ Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (aft
 71. **He Only Wants to Know If Anybody Is In**: does the small dog read as jumping at the slot?
 72. **He Only Knows Three of Them**: is the boy's face clear between the strings?
 73. **It Has Been Following Us Since Crewe**: does the moon read as out of breath?
+
+## 🔴 Skim Race: scenery paint and the ring-seeing pilot (`claude/skim-race-env-colour-pilot`, 2026-12-29, Yash) — COMPILED OUTSIDE UNITY ONLY (`unity_refcompile` 0 project errors); EDIT-MODE TESTS NOT RUN, NOT PLAYED
+
+`SKIMRACE.md` §5f. Run `SceneryLookTests` and `PilotSightTests` first.
+
+**Scenery paint** (Skim Race, each of I1 to I4, in Nocturne and in Photic at least):
+- [ ] Set pieces, garden ruins (I4), plants and the tadpoles, brittlestars, sharks and piranhas' prisms are shades of
+      blue with a slight Jade, Ruby or Gold tint. The rings are the only fully domain-coloured things in the water.
+- [ ] The Blue track is as bright as before and stands out from the scenery beside it. If the scenery is too close
+      to the track, lower `brightness` on `Time Game Scenery Look`; if the three tints cannot be told apart, raise
+      `domainTint` (generator: `SCENERY_TINT`, `SCENERY_BRIGHTNESS` in `author_skimrace_cell_life_assets.py`).
+- [ ] Live (danger) prisms in the slalom still show the danger rim.
+- [ ] A Jade hull is still not slowed by a jade-tinted plain prism and is slowed by a ruby- or gold-tinted one
+      (ownership is unchanged; only the paint).
+- [ ] A scenery prism a pilot steals turns that pilot's full domain colour.
+- [ ] A shielded plant (Mass) and a super-shielded prism in the cell wear the blue paint too, not the domain's.
+- [ ] Change the colour set in the Profile mid-session: the scenery repaints with the new set's Blue.
+- [ ] Another mode's cell (any with no `SceneryLook`, e.g. Rampage) looks exactly as before, also when played right
+      after Skim Race in one session (pooled prisms come back in their domain's paint).
+- [ ] Frame rate at I3 and I4 is not lower than before (the scenery adds up to 24 materials to the prism batches).
+
+**The pilot** (Skim Race; pad LB or keyboard V):
+- [ ] With any pilot in the Squirrel's Hangar seat, holding LB in Skim Race dims the world and puts a halo on every
+      ring: yours bright in your domain colour, the other teams' dimmer in theirs.
+- [ ] A ring just taken loses its halo; the ring raised at the next anchor gains one.
+- [ ] Back in the Hangar the Squirrel's seat still shows the pilot you chose, and in another mode LB shows that
+      pilot's own sight.
+- [ ] As a guest in a hosted Skim Race the same holds (the mode reaches a guest by the config sync, after the
+      vessel is up).
+- [ ] Scarab Rally: LB lights its course rings the same way (its row is in the same list).
 
 ## 🔴 Skim Race at 60 fps on built-in graphics (`Ys-work`, 2026-12-27, Yash) — COMPILED OUTSIDE UNITY ONLY; EDIT-MODE TESTS NOT RUN, NOT PLAYED, GAIN NOT MEASURED
 
@@ -41988,7 +42064,7 @@ Not run in the Unity editor. Each card's Time kept its speed and gained a tempo 
 Unity reference compile: 0 errors in changed files.
 
 - [ ] Sparrow at Time 0 and 10: the strafing roll is visibly quicker at Time 10 and lands about as far to the side.
-- [ ] Scarab at Time 0 and 10: full throttle from a stop reaches top speed in about 2.4 s at Time 0, about half at Time 10.
+- [ ] Scarab at Time 0 and 10: full throttle from a stop reaches top speed in about 1.8 s at Time 0 (2.4 s before 2026-12-29), about half at Time 10.
 - [ ] Manta at Time 0 and 10: a held Yawstery turns about 1.5x as fast at Time 10; check the Redline and Regatta AI still hold their lines.
 
 ## Dolphin and Squirrel Mass back on the cooldown (2026-11-18, revert of #2227)
@@ -49313,6 +49389,33 @@ output on a second run. The asset generator matches disk. No Unity compile, no E
 7. With AI opponents: do they finish a lap, and how much slower than before?
 8. Host plus one client: do both see the same shapes in the same places and colours?
 
+### Skim Race I2 to I4: the set pieces ask a question (2026-12-29, Bidipta, NOT RUN IN EDITOR)
+
+Live prisms now mark the line that pays (`SKIMRACE.md` §5e). The set piece tests pass outside Unity against stand-ins for
+the engine; nothing has been compiled or flown in Unity.
+
+1. Test Runner > EditMode > `SkimRaceSetPiecesTests` (16, seven new).
+2. I2, Squirrel, a whole race: can you tell from a distance which face the next roof hangs over, and does skimming its
+   live slats pay? Ignore every roof, fence and stone: is that race calm, and slower?
+3. I2, a bend with stepping stones: arrive at 4x boost or more and take the live stones, then do it again from 1.5x. The
+   first should feel like a gain, the second a mistake.
+4. I3: under a roof on the wrong face, is there time to change face before the ring? Does the fence that changes edge read?
+5. I4: is the last quarter of the lap exciting or only punishing? Where do you die, and could you have seen it coming?
+6. I4 with the garden ruins: does anything overlap? Frame rate at I3 and I4 on a low-end machine.
+7. With AI opponents on each rung: do they finish, and how often do live prisms stop them?
+8. Host plus one client: the same pieces in the same places.
+
+### Skim Race I1: half as crowded, everything further off (2026-12-29, Bidipta, NOT RUN IN EDITOR)
+
+Intensity 1 only: 23 set pieces a lap (was 48), none nearer than 86 u (was 14 u); 5 plants (was 10) and half the grazers,
+all kept 250 u off the track (`SKIMRACE.md` §5c). Counts are from a headless run of the shipped code on the shipped track.
+
+1. Test Runner > EditMode > `SkimRaceSetPiecesTests` and `SkimRaceLifeformSitesTests`.
+2. Skim Race I1, Squirrel, a whole race: does anything but the track, the rings and trails ever get in the way? Is the
+   water still pretty, or is it now too empty?
+3. A new player on I1: do they finish? (`Tools/Build/rung_bars.py` had I1 failing its finish-rate bar.)
+4. Skim Race I2, one lap: the same as before.
+
 ### Skim Race: plants bigger and in their drawn form (2026-12-28, NOT RUN IN EDITOR)
 
 Data only (`author_skimrace_cell_life_assets.py`: `PlantScale`, budgets, phase thresholds); its `--check` passes. No
@@ -50239,3 +50342,45 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 30. **There Were Two Thousand and He Knew Who Had Had Each**: do the drawers read?
 31. **He Had a Gold Collar and It Said His Name**: does the goose read?
 32. **You Are Allowed Wax but You Must Not Use a Hairpin**: does the moustache read?
+
+## 🔴 Lava lamp: biggest shielded prisms at half size (2026-12-29, `claude/relaxed-shannon-580yl3`, NOT RUN IN EDITOR)
+
+Measured offline, not seen in the game. `Menu_Main`, default cell (Garland), fly the Squirrel. Mass creatures are the shielded ones.
+
+1. Mass shark and Mass QuadFish: are their shields about half as long as before, still sitting on the body, with no odd gaps?
+2. Shark teeth, and the Time, Space and Charge forms: unchanged?
+3. Garland's gold super-shielded cubes (blossom centres, one over each terrace): a sensible size?
+4. Wander belt: do its shielded prisms still read as armour, the longest shell about 33 units?
+5. Is any other shield in the default cell still too big? Say which.
+
+## 🔴 Scarab Rally obstacles and a quicker Scarab (2026-12-29, `claude/upbeat-knuth-wyea8b`, NOT RUN IN EDITOR)
+
+beautifulb628 asked for more objects in Scarab Rally, and for the Scarab to respond more like the Squirrel. I1-I3 now carry
+obstacles beside the open line (`ScarabRallyObstacles`, SCARABRALLY.md "The obstacles"). The Scarab turns at 120 deg/s
+(was 100) and accelerates at 120 u/s² (was 90) **in every mode** (SCARAB.md §3.5). The course, obstacle and ruins tests
+pass headless; the Unity compile and the look, feel and frame rate were not checked.
+
+- [ ] Scarab Rally at I1, I2 and I3: obstacles stand beside the way to the next ring, more of them each step up, in green, red and gold.
+- [ ] From every ring you can see the next one; no obstacle stands in the mouth or on the start line.
+- [ ] I2 and I3: a wide corner clips an obstacle, a tight or drifted one passes clean. Is it harder in a good way?
+- [ ] I3: the danger prisms are recognisable before you reach them.
+- [ ] The race does not start in Frenzy at I2 or I3, and the frame rate holds with about 520 extra prisms.
+- [ ] The AI finishes at every rung on I1-I3. Is it slower than in SCARABRALLY.md's table?
+- [ ] I4 is unchanged: the block field and the ruins, no obstacles.
+- [ ] Fly the Scarab, then the Squirrel, in the same mode: does the Scarab still feel slow to turn? Full speed from a stop takes about 1.8 s.
+- [ ] Scarab in Scarab Scramble, Tollway and Regatta: the quicker nose does not make it twitchy or change who wins.
+- [ ] Test Runner, EditMode: `ScarabRallyObstaclesTests`, `ScarabRallyCourseTests`, `ScarabRallyRuinsTests`.
+
+## 🔴 Pausing is off while a match loads (2026-12-29, `claude/upbeat-knuth-wyea8b`, NOT RUN IN EDITOR)
+
+beautifulb628's Scarab Rally stood at 60% on "Settling the arena" for three minutes (Bug Ledger E-9d9bb848ee): the game
+was paused while it loaded, and a laid prism waits on game time before it appears. The hang came back in Amoebius with one
+press of Escape as the race loaded, and is gone with the fix (14 presses, loaded in 3.7 s). `PauseSystem.BeginMatchLoad`
+now refuses a pause from the launch until the connecting screen is done, in every mode. Not run in Unity.
+
+- [ ] Launch Scarab Rally at I1 and press Escape several times while it loads: it loads past 60% and the race starts.
+- [ ] The same from a menu screen other than Home, and with LT / RT pressed on a pad while the splash is up.
+- [ ] Once the race is running, Escape and the pad's Select still open the pause menu and stop the race; Resume starts it.
+- [ ] Pause, then Main Menu, then launch another mode: it loads and is not frozen. The menu still pauses off Home.
+- [ ] A two-player match loads on both machines, and a guest can open the pause menu once the race runs.
+- [ ] Test Runner, EditMode: `PauseDuringLoadTests`.

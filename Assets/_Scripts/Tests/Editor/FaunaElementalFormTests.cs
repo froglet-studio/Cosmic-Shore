@@ -84,6 +84,15 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void AShieldedPrism_IsShrunkToItsLimit_OnItsLongestSide_AndOnlyWhenOverIt()
+        {
+            var dorsal = new Vector3(6.3f, 28.7f, 6.1f); // the Mass shark's, its shield 86 u long
+            Assert.That(dorsal.y * FaunaElementalForm.ShieldedShrink(dorsal, 14.3f), Is.EqualTo(14.3f).Within(1e-3f));
+            Assert.That(FaunaElementalForm.ShieldedShrink(new Vector3(7.6f, 13.6f, 3f), 14.3f), Is.EqualTo(1f));
+            Assert.That(FaunaElementalForm.ShieldedShrink(dorsal, 0f), Is.EqualTo(1f), "0 is no limit");
+        }
+
+        [Test]
         public void ADirectionAlongTheSpine_KeepsItsLength_AcrossItIsScaledByTheGirth()
         {
             var erosion = SpindleErosion.Measure(Body(), Vector3.zero);

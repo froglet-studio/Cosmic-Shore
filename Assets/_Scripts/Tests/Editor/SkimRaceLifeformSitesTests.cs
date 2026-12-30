@@ -21,7 +21,7 @@ namespace CosmicShore.Tests
         const int Seed = 1226;
 
         /// <summary>Plants in each rung's spawn profile (author_skimrace_cell_life_assets.py), I1-I4.</summary>
-        static readonly int[] Plants = { 10, 20, 28, 40 };
+        static readonly int[] Plants = { 5, 20, 28, 40 };
 
         GameObject _root;
         SpawnableWaypointTrack _track;
@@ -105,7 +105,7 @@ namespace CosmicShore.Tests
             foreach (var site in one)
             {
                 Assert.AreEqual(FloraSiteKind.Bed, site.Kind, "I1 sows beds only");
-                Assert.GreaterOrEqual(SkimRaceLifeformSites.DistanceToRibbon(site.Position, ribbon1), 200f,
+                Assert.GreaterOrEqual(SkimRaceLifeformSites.DistanceToRibbon(site.Position, ribbon1), 250f,
                     "I1's plants keep well away from the track");
             }
             Assert.IsFalse(Sow(2, out _).Exists(s => s.Kind == FloraSiteKind.Basket), "I2 hangs no basket");

@@ -562,7 +562,7 @@ def free_config(e, name, population, synced=True):
     t = sub1(t, r"^  Element: .*$", f"  Element: {ELEMENT_ID[e]}", name)
     # No body scale here: a shapeshifter's size is its FORM's, in its element (the library's element scales, applied
     # by ShapeshifterFauna every frame), so the donor's own is taken out and the prefab's 1 stands under it.
-    t = re.sub(r"(?m)^    (BaseBodyScale|HeartWorldScale): .*\n", "", t)
+    t = re.sub(r"(?m)^    (BaseBodyScale|MaxShieldedPrismSize|HeartWorldScale): .*\n", "", t)
     if not re.search(r"(?m)^  Variant:\n    \w", t):
         t = sub1(t, r"^  Variant:\n", "  Variant:\n    Enabled: 0\n", name)
     return network_synced(t, name, synced)
