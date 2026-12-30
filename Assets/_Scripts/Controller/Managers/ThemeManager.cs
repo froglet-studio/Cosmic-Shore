@@ -71,8 +71,14 @@ namespace CosmicShore.Gameplay
             WearUITheme();
         }
 
+        static readonly Unity.Profiling.ProfilerMarker s_updateMarker = new("ThemeManager.Update");
+
         // The worn set's UI sweeps: windows and rows instantiated after a repaint, before they draw (UIThemeLive.Tick).
-        void Update() => UIThemeLive.Tick(Time.unscaledTime);
+        void Update()
+        {
+            using var stallScope = s_updateMarker.Auto();
+            UIThemeLive.Tick(Time.unscaledTime);
+        }
 
         void OnDestroy()
         {

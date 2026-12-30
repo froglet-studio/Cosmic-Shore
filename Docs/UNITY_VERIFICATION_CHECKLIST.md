@@ -44060,6 +44060,19 @@ Compiled outside the editor with Roslyn and Unity's own response files (0 errors
 - [ ] Run `RequireInterfaceAttributeTests` (EditMode): all pass (it now expects five consumers).
 - [ ] `git status` after the import shows no new `TesterWhatsNewPanel.cs.meta` or `Ark.meta` change.
 
+## 🔴 A freeze names its script, second try (2026-12-30, B45 on the Skim Race return, Bidipta)
+
+The 2 Dec version below never matched Unity's marker names (`Docs/PartySystem/BUGS.md`, "B45 on the return from Skim
+Race"). NOT OPENED IN UNITY: no editor was available, the edit-mode tests did not run. This only names the freeze; it
+does not fix it.
+
+- [ ] The project compiles; run `FrameStallWatchTests` (EditMode). `OurOwnMarkers_AreFoundByTheRecorders` is the one that needs the real engine.
+- [ ] **Quick check, one minute, one player:** turn the `NetworkFlow` log channel on, press Play, wait on the menu for 5 s after it opens. The Console says `[Net] Freeze markers recording: engine N, waits N, script callbacks N, our own markers N`. `our own markers` must be over 50.
+- [ ] Write down `script callbacks`. Over 100: every script is covered. 0: Unity does not offer them to recorders, only scripts with a `ProfilerMarker` can be named, and the next step is markers on the remaining ones.
+- [ ] The line does not end in "stopped at the ceiling of 2000".
+- [ ] Skim Race flies at the same frame rate as before; no hitch over about 50 ms at 3, 20 and 60 s after the scene opens (the top-ups).
+- [ ] Host a Skim Race with two guests and return to the menu, several times. After a freeze of 3 s or more, `net_logs.py show` prints `stallFrame` with a script or marker name after `ScriptRunBehaviourLateUpdate`.
+
 ## A freeze in an online editor session names its script (2026-12-02, B45 in Cleave)
 
 `StallFrameMarkers` now records each script's Update, FixedUpdate, LateUpdate, Start and trigger-callback markers in
