@@ -50606,3 +50606,55 @@ initializer in `JackstrawSettingsSO.cs`). Scored headless only (Amoebius race ju
       a Legendary seat is hard but fair for a person (it lands about five times the strikes it did).
 - [ ] Jackstraw at Easy, Medium and Hard is unchanged.
 
+## 🔴 Bullrush: the AI judge and the shipped baseline (2026-12-28, `claude/ai-train-bullrush-1227`, NOT RUN IN EDITOR)
+
+No game value changed: this branch adds `Tools/Compute/evaluators/bullrush_judge.py`, `bullrush_search.py` and
+`bullrush_campaign.py` and a measured baseline and search in `Assets/_Scripts/Controller/Arcade/BULLRUSH.md`
+("AI (step 3)"). Measured in Amoebius headless only (four Rhino AIs 2v2, Legendary, 300 s, 236 matches): 204 of 214
+gores landed in the first 30 s; after the opening about one gore a match between four hulls; a petal in 9 matches of 236.
+
+
+**In the editor.**
+1. Arcade > Bullrush, Rhino, intensity 2, three Legendary AIs (2v2), watch three minutes. Do the AIs gore each other
+   in the opening and then almost never again, as the headless judge measured? What are they doing instead (circling,
+   never reaching gore speed, missing)?
+2. Same match: does any gore take a petal? The judge counted one in 9 matches of 236.
+3. Intensity 1 (Charge starts at 0): does a gore score there? The judge counted one in 45 of 59 matches, and BULLRUSH.md
+   says a gore at Charge 0 should not score.
+
+## 🔴 Bullrush: why the AI stops goring (2026-12-28, `claude/ai-bullrush-hunter-1228`, NOT RUN IN EDITOR)
+
+No game value changed. Measured in Amoebius headless only (three traced 300 s matches, Legendary, four Rhinos 2v2):
+after the opening every AI Rhino flies at 1400 u/s all match, 91% of the time outside the heap, and no rival pair
+comes within 30 u. The vessel pins an AI at full throttle (`RhinoVesselTransformer.cs` lines 146-150). Write-up:
+`Assets/_Scripts/Controller/Arcade/BULLRUSH.md`, "Why the AI stops goring".
+
+**In the editor.**
+1. Arcade > Bullrush, Rhino, intensity 2, three Legendary AIs (2v2). Open the AI Diagnose panel (F2), Free fly, labels
+   on. Do the AI Rhinos read 1400 u/s for the whole match and loop thousands of units outside the heap, as measured?
+2. Same match: after the first 30 s, does any AI gore land? The judge counted none in three matches.
+3. Fly a Rhino yourself at full throttle against one AI Rhino at full throttle: can either gore the other at equal top
+   speed? (The gore asks the striker to be strictly faster, `VesselCombatHitByGore.asset` `requireFasterThanVictim`.)
+4. Intensity 1 (Charge 0): a gore scores there. That is the rule as built since the rework (no speed floor); confirm
+   it is what the game's owner wants, then the old text in BULLRUSH.md "The loop" can be rewritten.
+
+## 🔴 Rhino: an AI can set the throttle; Bullrush's hunters do (2026-12-28, `claude/ai-bullrush-hunter-1228`, NOT RUN IN EDITOR)
+
+`RhinoVesselTransformer.UpdateThrottle`: an AI seat that writes a throttle above 0 on `InputStatus.Throttle` flies it;
+one that writes none, and a person's hull on autopilot, fly full throttle as before. `JackstrawHunter` writes it only
+when `JackstrawSettingsSO.aiGovernsThrottle` is on (`BullrushSettings.asset` only). Checked headless only: the reference
+compile, and the Amoebius judge (Headlong I2 seed 1 the same before and after; Jackstraw Legendary I2 and I4, seeds
+1-3, inside the unchanged build's own repeat spread). Numbers: `BULLRUSH.md`.
+
+**In the editor.**
+1. The project compiles; `RhinoThrottleTests` and `JackstrawTests` pass (two new tests in each).
+2. Fly a Rhino yourself (pad, mouse wheel, phone bar): the throttle, top speed, climb and bleed feel as before.
+3. Hand your Rhino to the autopilot in a mode other than Bullrush: it still goes to full throttle.
+4. Headlong, Windrow, Landslide with AI Rhinos: they still fly flat out (nothing sets their throttle).
+5. Arcade > Bullrush, Rhino, intensity 2, against three Legendary AIs: the AIs slow to turn (about 280 u/s), open up
+   on a charge, stay near the heap, and gores land all match. Is the match a fair length, or over too soon? The
+   headless matches ended in 88 and 108 s in the prototype; a person has to judge that.
+6. Bullrush as a client in a party (host plus one): an AI Rhino's speed and trail look the same on both machines.
+7. AI Diagnose panel (F2) in Bullrush: take over an AI Rhino (You) and hand it back (AI); it flies on, and your own
+   hull's throttle is yours again.
+8. Jackstraw (Thresher) and Riposte (Swordfish) against AIs: unchanged.

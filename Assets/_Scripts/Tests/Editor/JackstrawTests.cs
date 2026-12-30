@@ -25,6 +25,25 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void TheHunterLeavesTheThrottleAlone_UnlessItsSettingsSaySo()
+        {
+            var settings = Track(ScriptableObject.CreateInstance<JackstrawSettingsSO>());
+            Assert.IsFalse(settings.aiGovernsThrottle, "Jackstraw and Riposte only steer; Bullrush's asset switches it on");
+        }
+
+        [Test]
+        public void AGoverningHunterOpensTheThrottleOnlyOnALinedUpCharge()
+        {
+            var settings = Track(ScriptableObject.CreateInstance<JackstrawSettingsSO>());
+            settings.aiTurnThrottle = 0.2f;
+            settings.aiChargeThrottle = 1f;
+            settings.aiChargeAlignDegrees = 15f;
+            Assert.AreEqual(1f, settings.ThrottleFor(true, 5f), "charging, nose on the run point");
+            Assert.AreEqual(0.2f, settings.ThrottleFor(true, 40f), "charging but still turning in");
+            Assert.AreEqual(0.2f, settings.ThrottleFor(false, 0f), "running out, refuelling or no rival: slow");
+        }
+
+        [Test]
         public void StrikeTarget_IsReadPerIntensity_AndNeverFallsUpTheLadder()
         {
             var eco = Track(ScriptableObject.CreateInstance<EndConditionOverridesSO>());
