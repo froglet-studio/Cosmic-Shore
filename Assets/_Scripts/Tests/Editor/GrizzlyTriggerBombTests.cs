@@ -175,6 +175,25 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void WidePopReachesFurtherAndChangesNothingElse()
+        {
+            // Space level 5 (Yash, 2026-12-30): the same clean pop, from further away.
+            var nose = Vector3.forward;
+            float blast = _cfg.MaxBlastScale * 0.5f;
+            Assert.AreEqual(_cfg.CleanPopRadius, _cfg.CleanPopRadiusFor(false), 1e-5f);
+            Assert.Greater(_cfg.CleanPopRadiusFor(true), _cfg.CleanPopRadius, "the upgrade must reach further, or level 5 gives nothing");
+            Assert.Less(_cfg.CleanPopRadiusFor(true), blast, "a clean pop is still a pop from inside the blast");
+
+            float between = (_cfg.CleanPopRadius + _cfg.WidePopRadius) * 0.5f;
+            Assert.IsFalse(_cfg.IsCleanPop(nose * between, nose, false, blast), "past the plain radius: not clean without the upgrade");
+            Assert.IsTrue(_cfg.IsCleanPop(nose * between, nose, false, blast, widePop: true), "the same pop is clean with it");
+            Assert.IsFalse(_cfg.IsCleanPop(nose * (_cfg.WidePopRadius + 2f), nose, false, blast, widePop: true), "past the wide radius: not clean");
+            Assert.IsFalse(_cfg.IsCleanPop(-nose * 6f, nose, false, blast, widePop: true), "a bomb still ahead throws you back: never clean");
+            Assert.IsFalse(_cfg.IsCleanPop(Vector3.right * between, nose, false, blast, widePop: true), "beside you: still not clean");
+            Assert.IsFalse(_cfg.IsCleanPop(nose * between, nose, false, 10f, widePop: true), "outside a small bomb's blast: still nothing to reward");
+        }
+
+        [Test]
         public void TheFieldInitializersAreTheShippedAssetsValues()
         {
             // These tests read a fresh instance, so its field initializers must be the shipped asset's numbers

@@ -316,6 +316,20 @@ lists this player; if not it throws `NotInLobby` and the refresh rejoins at once
       included, `powercfg /requests` in an admin terminal lists Unity (or the game exe) under SYSTEM and DISPLAY. After Play
       stops, it lists neither.
 
+### 🔴 Orca refuel ladder and Pod Hunt AI search (`claude/ai-train-podhunt-1227`, 2026-12-28, Yash) — NOT OPENED IN UNITY
+
+`OrcaArcadeSettingsSO.aiRefuelBelowMissiles` changed from one number to a per-level ladder (Easy, Medium, Hard,
+Legendary), read by `OrcaArcadeHelm` like the other ladders. Pod Hunt is 1, 1, 1, 2; Depth Charge and Ice Shelf are
+1, 1, 1, 1 (their behaviour is unchanged, and neither was flown). Ran offline: the reference compile (no errors in
+project code), the three generators' `--check`, the headless search (PODHUNT.md, "AI (step 3)").
+- [ ] Unity compiles with no error in `OrcaArcadeSettingsSO` or `OrcaArcadeHelm`.
+- [ ] `PodHuntSettings`, `DepthChargeSettings` and `IceShelfSettings` open with a four-entry `Ai Refuel Below Missiles`
+      list (1, 1, 1, 2 for Pod Hunt; 1, 1, 1, 1 for the other two), not an empty list.
+- [ ] Pod Hunt, Orcas 2v2, AI seats at Easy, I2: the AI helms hunt and score about as before (headless about half a
+      blast a seat a minute).
+- [ ] Pod Hunt, Orcas 2v2, AI seats at Legendary, I2: the hulls go to an omni crystal sooner, score clearly more and
+      the match reaches the target of 15.
+
 ### 🔴 Five vessels on PC: the hand flight the per-vessel sections leave out (`Ys-work`, 2026-12-27, Yash) — NOT FLOWN
 
 These checks sit beside the Squirrel, Dolphin, Manta, Stoat and Scarab sections of the same day. Fly them on a controller first (Yash,
@@ -50558,6 +50572,174 @@ Edit-mode tests to run: `GrizzlyTriggerBombTests`, `GrizzlyTimeKegsTests`, `Griz
 - [ ] **Two machines (or MPPM)**: each peer sees the other's bomb planted in the same place and popped at the same
       moment; both powder bars agree after ten pops. A tap near 0.2 s may plant on one peer and throw on the other: say if seen.
 - [ ] Console clean: no `[GrizzlyTriggerBomb]` errors.
+- [ ] **Wide Pop (Space level 5, added the same day):** the Trigger Bombs card reads "Wide Pop" as its upgrade. At
+      Space 5, pop a planted bomb about 20 u behind you: powder comes back. Below Space 4 the same late pop gives none.
+      The card's upgraded icon still shows the old shield-in-a-blast art.
+
+## 🔴 Scarab: Mass-Space AI search in Tollway and Wrecking Ball flew nothing (2026-12-27, `claude/ai-train-scarab-massspace-1227`, NOT RUN IN EDITOR)
+
+No game file changed: the headless player ran out of memory on the session machine and no match was flown
+(`TOLLWAY.md` and `WRECKING_BALL.md`, "AI (step 3)"). The Scarab's AI flies as shipped.
+
+**In the editor.**
+1. Arcade > Tollway and Wrecking Ball, Scarab against an AI Scarab, intensity 2: does the AI plant toll rings in
+   Tollway, and does it bowl the ball and dash in Wrecking Ball? This is the shipped behaviour the search would be
+   measured against.
+
+
+## 🔴 Jackstraw: the AI judge and search scripts, no training result (2026-12-27, `claude/ai-train-jackstraw-1227`, Yash) — NOTHING CHANGED IN THE GAME, NOT RUN IN EDITOR
+
+Elemental loop step 3 for the Thresher's Charge (`Assets/_Scripts/Controller/Arcade/JACKSTRAW.md` "AI (step 3)"). Adds
+`Tools/Compute/evaluators/jackstraw_judge.py` and `jackstraw_search.py` only: no C#, no asset. The real-game judge
+(Amoebius headless) scored only the shipped Legendary baseline (I1-I4, one seed: 0.37 / 0.50 / 0.37 / 0.75 strikes a
+seat a minute); no candidate was flown, so the hunter's ladder in `JackstrawSettings.asset` is unchanged and untrained.
+
+- [ ] Jackstraw I2, four Legendary AI seats 2v2 (ModeSmokeLauncher): every seat hunts, strikes land, the match ends at the target.
+
+## 🔴 Jackstraw: Legendary hunter lead time 0.45 -> 2 s (2026-12-28, `claude/ai-train-jackstraw-1227`, Yash) — NOT RUN IN EDITOR
+
+Elemental loop step 3 for the Thresher's Charge (`Assets/_Scripts/Controller/Arcade/JACKSTRAW.md` "AI (step 3)").
+`JackstrawSettings.asset` `aiLeadSeconds` Legendary 0.45 -> 2 (generator `author_jackstraw_assets.py`, and the
+initializer in `JackstrawSettingsSO.cs`). Scored headless only (Amoebius race judge, 300 s, I1-I4, fresh seeds
+101-103): composite 4.220 against shipped 0.709. Ran: `unity_refcompile/run.sh` (OK), `author_jackstraw_assets.py
+--check` (OK). `gates.sh` reports FAILED on three gates that fail the same without this change
+(`arcade_contract_self_test`, `colour_grade` stale, `cell.py --check` needs scipy). No Unity compile, no play test.
+
+- [ ] Jackstraw I1-I4 against Legendary AI seats: the hunters' runs look like led passes, not a wild overshoot, and
+      a Legendary seat is hard but fair for a person (it lands about five times the strikes it did).
+- [ ] Jackstraw at Easy, Medium and Hard is unchanged.
+
+## 🔴 Bullrush: the AI judge and the shipped baseline (2026-12-28, `claude/ai-train-bullrush-1227`, NOT RUN IN EDITOR)
+
+No game value changed: this branch adds `Tools/Compute/evaluators/bullrush_judge.py`, `bullrush_search.py` and
+`bullrush_campaign.py` and a measured baseline and search in `Assets/_Scripts/Controller/Arcade/BULLRUSH.md`
+("AI (step 3)"). Measured in Amoebius headless only (four Rhino AIs 2v2, Legendary, 300 s, 236 matches): 204 of 214
+gores landed in the first 30 s; after the opening about one gore a match between four hulls; a petal in 9 matches of 236.
+
+
+**In the editor.**
+1. Arcade > Bullrush, Rhino, intensity 2, three Legendary AIs (2v2), watch three minutes. Do the AIs gore each other
+   in the opening and then almost never again, as the headless judge measured? What are they doing instead (circling,
+   never reaching gore speed, missing)?
+2. Same match: does any gore take a petal? The judge counted one in 9 matches of 236.
+3. Intensity 1 (Charge starts at 0): does a gore score there? The judge counted one in 45 of 59 matches, and BULLRUSH.md
+   says a gore at Charge 0 should not score.
+
+## 🔴 Bullrush: why the AI stops goring (2026-12-28, `claude/ai-bullrush-hunter-1228`, NOT RUN IN EDITOR)
+
+No game value changed. Measured in Amoebius headless only (three traced 300 s matches, Legendary, four Rhinos 2v2):
+after the opening every AI Rhino flies at 1400 u/s all match, 91% of the time outside the heap, and no rival pair
+comes within 30 u. The vessel pins an AI at full throttle (`RhinoVesselTransformer.cs` lines 146-150). Write-up:
+`Assets/_Scripts/Controller/Arcade/BULLRUSH.md`, "Why the AI stops goring".
+
+**In the editor.**
+1. Arcade > Bullrush, Rhino, intensity 2, three Legendary AIs (2v2). Open the AI Diagnose panel (F2), Free fly, labels
+   on. Do the AI Rhinos read 1400 u/s for the whole match and loop thousands of units outside the heap, as measured?
+2. Same match: after the first 30 s, does any AI gore land? The judge counted none in three matches.
+3. Fly a Rhino yourself at full throttle against one AI Rhino at full throttle: can either gore the other at equal top
+   speed? (The gore asks the striker to be strictly faster, `VesselCombatHitByGore.asset` `requireFasterThanVictim`.)
+4. Intensity 1 (Charge 0): a gore scores there. That is the rule as built since the rework (no speed floor); confirm
+   it is what the game's owner wants, then the old text in BULLRUSH.md "The loop" can be rewritten.
+
+## 🔴 Rhino: an AI can set the throttle; Bullrush's hunters do (2026-12-28, `claude/ai-bullrush-hunter-1228`, NOT RUN IN EDITOR)
+
+`RhinoVesselTransformer.UpdateThrottle`: an AI seat that writes a throttle above 0 on `InputStatus.Throttle` flies it;
+one that writes none, and a person's hull on autopilot, fly full throttle as before. `JackstrawHunter` writes it only
+when `JackstrawSettingsSO.aiGovernsThrottle` is on (`BullrushSettings.asset` only). Checked headless only: the reference
+compile, and the Amoebius judge (Headlong I2 seed 1 the same before and after; Jackstraw Legendary I2 and I4, seeds
+1-3, inside the unchanged build's own repeat spread). Numbers: `BULLRUSH.md`.
+
+**In the editor.**
+1. The project compiles; `RhinoThrottleTests` and `JackstrawTests` pass (two new tests in each).
+2. Fly a Rhino yourself (pad, mouse wheel, phone bar): the throttle, top speed, climb and bleed feel as before.
+3. Hand your Rhino to the autopilot in a mode other than Bullrush: it still goes to full throttle.
+4. Headlong, Windrow, Landslide with AI Rhinos: they still fly flat out (nothing sets their throttle).
+5. Arcade > Bullrush, Rhino, intensity 2, against three Legendary AIs: the AIs slow to turn (about 280 u/s), open up
+   on a charge, stay near the heap, and gores land all match. Is the match a fair length, or over too soon? The
+   headless matches ended in 88 and 108 s in the prototype; a person has to judge that.
+6. Bullrush as a client in a party (host plus one): an AI Rhino's speed and trail look the same on both machines.
+7. AI Diagnose panel (F2) in Bullrush: take over an AI Rhino (You) and hand it back (AI); it flies on, and your own
+   hull's throttle is yours again.
+8. Jackstraw (Thresher) and Riposte (Swordfish) against AIs: unchanged.
+
+## 🔴 Undertow: the Scarab AI's dash range and intercept lead retuned by a headless search (2026-12-27, `claude/ai-train-undertow-1227`, NOT RUN IN EDITOR)
+
+**What changed.** `UndertowSettings.asset` (through `Tools/Build/author_undertow_assets.py`): `aiDashRange` 60 -> 120
+and `aiInterceptLeadSeconds` 0.6 -> 1.8. Mode settings only; no vessel file, no C# in the game.
+`Tools/Compute/evaluators/charge_ai_search.py` gained the search commands that found it.
+
+**What ran outside Unity.** 168 headless matches in Amoebius (2v2 Scarabs, every seat the mode's AI, Legendary, I1-I4):
+144 on search seeds 1-3, then 24 on fresh seeds 101-103 where the new numbers scored 17.20 points a seat a minute
+(composite) against shipped's 6.77, with no rung lost (`UNDERTOW.md`, "AI (step 3)"). The generator's `--check`
+passes. It is a mirror match: it measures how much combat the AI makes, not whether it is a better opponent. No Unity
+compile, no EditMode test and no flight in Unity was run; `unity_refcompile` was not run (no C# changed).
+
+**In the editor.**
+1. Arcade > Undertow, Scarab, intensity 1, 2, 3 and 4 with AI seats. Do the AI Scarabs still chase and dash at you
+   and at each other, with no circling or dashing at empty water?
+2. Does the AI aim too far ahead of you when you turn hard (the lead is now 1.8 s)? Does it miss more than before?
+3. How long does a match last against the AI at each intensity, and is it still fair to a person? AI against AI
+   reached 12 points in about 20 s headless (was about 52 s).
+4. Does the AI still take wildlife when no rival is within 120 u?
+
+## 🔴 Shockfront: the Stoat AI's two mode numbers searched headless, none changed; what the search saw (2026-12-28, `claude/ai-train-shockfront-1228`, NOT RUN IN EDITOR)
+
+**What changed.** No game file. `Tools/Compute/evaluators/charge_ai_search.py` now keeps when each match's points
+landed (`points_every_5s`), and `SHOCKFRONT.md` has the search ("AI (step 3), 2026-12-28").
+
+**What ran outside Unity.** 69 headless matches in Amoebius (2v2 Stoats, every seat the mode's AI, Legendary, I1-I4):
+56 search matches on seeds 1-3 and 13 traced ones. No candidate beat the shipped numbers by more than the seed swing.
+No Unity compile, no EditMode test and no flight in Unity was run; `unity_refcompile` was not run (no C# changed).
+
+**In the editor.**
+1. Arcade > Shockfront, Stoat, intensity 1 to 4 with three AI seats. Once an AI Stoat is behind another, does the one
+   in front fly straight and slowly while it is bitten again and again, never turning? (Headless: every traced match.)
+2. Get behind an AI Stoat yourself. Does it try to shake you, or can you bite it to the target without effort?
+3. Watch AI against AI for a few matches at I1 and I3. Does a match ever stop scoring after the first two bites and
+   stay dry for minutes? If so, what are the four Stoats doing? (Headless: 3 of 56 matches.)
+4. After a bite, does the biter's "petals taken" on the scoreboard rise? (Headless: it does not; only hull strikes
+   are counted.)
+
+## 🔴 Corona: the AI stingers are armed and rewritten (2026-12-29, `claude/ai-corona-stinger-1229`, NOT RUN IN EDITOR)
+
+Supersedes the entry below on this branch. `CoronaStinger`, `CoronaStingerPlan`, `CoronaSettings.asset`.
+Nothing was compiled, tested or flown in Unity; `CORONA.md`, "AI (step 3), 2026-12-29" has the headless results.
+
+1. The project compiles; EditMode `CoronaStingerPlanTests` passes (its 9 tests pass outside Unity, against
+   Amoebius's engine; not run in Unity).
+2. Arcade > Corona with AI seats: the Console no longer warns that the AI stingers are not armed.
+3. One match against Legendary: the AI Mantas come through the heart again and again, graze a bomb onto a rival they
+   meet, and touch a crystal to set it off. They do not leave the cell or circle a crystal.
+4. The same match against Easy: it is clearly easier than Legendary, and still plants and cashes now and then.
+5. How long does a match last? AI against AI at Legendary it is about a minute headless, where the plan wants 3 to 5.
+
+## 🔴 Corona: the AI stingers have never been armed; a fix exists and is held back (2026-12-28, `claude/ai-train-corona-1228`, NOT RUN IN EDITOR)
+
+**What was found.** `CoronaController.OnCountdownTimerEnded` looks for a `SpawnableCorona` in the scene. The cell lays
+the shells by calling `Spawn` on its config's environment prefab, so there is none: the controller logs
+`no SpawnableCorona in the scene; the AI stingers are not armed` and every AI Manta flies the platform's own
+steering. No `ai*` number of `CoronaSettings.asset` has ever been read.
+
+**What changed.** Nothing in the game at this branch's tip. Commit `cf0fca6901f` arms the stingers (the controller
+takes the cell config's `EnvironmentPrefab` as the geometry and the cell's transform as the frame); the commit after
+the search reverts it, because armed stingers made about 80 times less combat than the platform steering they
+replace. No settings value changed; no vessel file changed.
+
+**What ran outside Unity.** 75 headless matches in Amoebius (2v2 Mantas, every seat an AI, Legendary, I1-I4):
+`CORONA.md`, "AI (step 3), 2026-12-28". `unity_refcompile` passes on both commits; `author_corona_assets.py --check`
+passes. No Unity compile, no EditMode test and no flight in Unity was run.
+
+**In the editor.**
+1. On bleeding-edge: Arcade > Corona with AI seats. Does the Console show
+   `[CoronaController] no SpawnableCorona in the scene; the AI stingers are not armed` as the countdown ends? (Headless
+   it does. If Unity does not show it, the bug is Amoebius-only and the finding needs another look.)
+2. Same match: do the AI Mantas fly at the omni crystals in the heart and bloom each other there? Headless, AI against
+   AI won on the 15-bloom target in about 100 s on every intensity.
+3. With commit `cf0fca6901f` applied: the warning is gone. Do the AI Mantas stay round the shells, or fly out of the
+   cell in pairs? Headless they spent about 80% of a match beyond 600 u from the heart and reached 5,000 u (the cell
+   is 1,200 u), and made about 1 bloom in five minutes.
+4. `StandoffController` finds its arena the same way (`no SpawnableStandoff in the scene; the AI gunners are not
+   armed`): does the Console show that warning in Standoff?
 
 ## 🔴 Scarab Rally: Track Forge laps behind a switch (2026-12-30, `claude/scarab-track-forge-laps`, NOT RUN IN EDITOR)
 

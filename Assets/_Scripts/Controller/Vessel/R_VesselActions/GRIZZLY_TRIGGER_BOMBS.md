@@ -185,6 +185,7 @@ three are the whole of its retirement. An unfrozen bomb flies on until one of th
 | **Size** | A planted bomb is at least this size whatever the tap's pressure, because a quick tap rarely reads a full squeeze. It costs what a bomb of that size costs. | `plantSizeFloor` 1 (every plant is a full bomb, 0.35 powder) |
 | **Pop** | A planted bomb goes off on the trigger's next **pull** (a thrown, frozen bomb still goes off on the release). | — |
 | **Clean pop** | Your own blast throws you forward (within 60 degrees of the nose) with the bomb inside the clean radius: powder back. A smaller bomb gives back the same share of its cost, so a pop always costs something. | `cleanPopRadius` 15; `cleanPopRefund` 0.2; `cleanPopMinForward` 0.5 |
+| **Wide Pop (Space level 5)** | While the pilot's Space upgrade is live, a clean pop counts from further away. Nothing else changes: still inside the blast, still thrown forward, the same powder back. Yash's choice, 2026-12-30; it replaces "Safe Detonation", which only ever gated the retired cannon. | `widePopRadius` 25 (against `cleanPopRadius` 15); gate `IsUpgradeActive(Element.Space)` in `GrizzlyTriggerBombExecutor.WidePopActive` |
 | **Rush launch** | A blast that catches the hull during a Rush burst, or just after it, throws it along the nose whatever side the bomb is on. | `rushLaunchesForward` on; `rushLaunchGraceSeconds` 0.15 |
 
 What it changes for the pilot: a forward throw is tap, fly over, tap. A full bomb costs 0.35 and a clean pop gives
@@ -463,6 +464,7 @@ launch only pays in a race if it can be steered, which Garrett declined on 2026-
 | `sideYawDegrees` | 3 | LT left / RT right |
 | `plantTapSeconds` / `plantAheadDistance` / `plantSizeFloor` | 0.2 / 6 / 1 | A tap plants: how short a tap, how far ahead, the least size (2026-12-30) |
 | `cleanPopRadius` / `cleanPopRefund` / `cleanPopMinForward` | 15 / 0.2 / 0.5 | The clean pop: how close, the powder back for a full bomb, how squarely forward |
+| `widePopRadius` | 25 | Space level 5, Wide Pop: the clean pop's radius while the upgrade is live |
 | `rushLaunchesForward` / `rushLaunchGraceSeconds` | on / 0.15 | A blast taken mid-Rush throws along the nose |
 | `minBlastScale` / `maxBlastScale` | 20 / 80 (since 2026-11-20; were 50 / 200) | Blast diameter → reach (½: 10 to 40 u) and launch strength |
 | `selfLaunchMultiplier` / `selfLaunchCeiling` / `selfLaunchSeconds` / `selfLaunchEdgeStrength` | 11.25 / 300 / 1 / 0.5 | The launch away from the bomb |
@@ -520,6 +522,9 @@ Not run in the editor — no Unity in the authoring sessions. Steps:
    you are thrown forward. Tap twice at once, before you reach it: you are thrown back.
 9b. **Clean pop.** Pop the bomb just after you pass it: the powder bar jumps back up (about 0.2) and RT's pip
    jumps. Pop it late (well behind you): thrown forward, no powder back.
+9b2. **Wide Pop (Space level 5).** Raise Space to 5 (the Trigger Bombs card shows its upgraded icon). Pop a planted
+   bomb when it is about 20 u behind you: powder comes back and the pip jumps. Drop Space below 4: the same late pop
+   gives nothing back.
 9c. **Rush launch.** Plant a bomb, turn so it sits beside you, press Rush (B / T) and pop it: you are thrown
    along your nose, not sideways. Without Rush: sideways.
 9d. **The pips.** Two small dots sit at the ends of the powder bar, LT left and RT right, in each bomb's own
@@ -559,10 +564,13 @@ Not run in the editor — no Unity in the authoring sessions. Steps:
   card) is the bombardment: `dugInBlast` widens the blast of a bomb fired while dug in, x1 to x1.5.
   Both read the owner's level (`EvaluateAsOwner`) so every peer flies and sizes the same bomb. Blast
   width stays Charge's (the fleet's reading, `Docs/Canon/grammar.yaml`), not Space's.
-- **Space 5 (Safe Detonation) is still gated on the retired cannon** (`GrizzlyChargedShotActionExecutor`).
-  It was not moved: the bombs already spare the pilot's own domain at every level
-  (`AffectSelfOverride = false`), so on the bombs the upgrade would grant nothing. A new Space 5 for
-  the bombs is a design call (an open slot), not made here.
+- **Space 5 is Wide Pop since 2026-12-30** (Yash's choice; queued for Garrett): a clean pop counts from 25 u instead
+  of 15 u. Until then the map said "Safe Detonation" (friendly fire off), which was gated only on the retired cannon
+  (`GrizzlyChargedShotActionExecutor.SpaceUpgradeActive`) and granted nothing on the bombs, because they spare the
+  pilot's own domain at every level (`AffectSelfOverride = false`). The cannon's old gate is still in its code and
+  cannot be reached by a player (nothing fires the cannon). The card's upgraded icon
+  (`Grizzly_SafeDetonation`, a shield inside a blast) still shows the old idea and wants a redraw (`/ability-icon`).
+  An older idea for this slot, Cluster Bomb, is still listed as proposed in `Docs/LoopAtlas/model/fleet/Grizzly.yaml`.
 - **Per-trigger HUD pips (2026-12-30).** `GrizzlyHUDController` binds `OnBombStateChanged`,
   `OnBombDetonated` and `OnCleanPop` to two pips on `Grizzly.prefab` (`BombPipLeft`, `BombPipRight`, at the ends of
   the powder bar), tinted with each bomb's own colour. Written into the prefab by hand; not seen in the editor.
