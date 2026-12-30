@@ -21,11 +21,12 @@ namespace CosmicShore.Gameplay
         [Tooltip("Seconds between re-choosing which rival to graze (and re-rolling the pass and gate offsets).")]
         public float[] aiRetargetSeconds = { 1.2f, 0.9f, 0.6f, 0.4f };
 
-        [Tooltip("The farthest rival (u) the AI goes after. Past it, it keeps skimming.")]
-        public float[] aiHuntRange = { 350f, 500f, 650f, 850f };
+        [Tooltip("The farthest rival (u) the AI notices. Past it, it keeps running the heart.")]
+        public float[] aiHuntRange = { 150f, 220f, 300f, 380f };
 
-        [Tooltip("Seconds of the rival's own velocity the AI leads its pass by.")]
-        public float[] aiLeadSeconds = { 0f, 0.15f, 0.3f, 0.45f };
+        [Tooltip("How much of the true lead the AI gives a rival it means to meet: 1 aims where the two really meet, 0 " +
+                 "where the rival is now.")]
+        public float[] aiLeadFraction = { 0.4f, 0.6f, 0.8f, 1f };
 
         [Tooltip("How far (u) to one side of the rival's hull the AI aims its pass. The skimmer reaches 10 u at Space " +
                  "0, so a wide pass misses the graze.")]
@@ -39,15 +40,20 @@ namespace CosmicShore.Gameplay
                  "the rim tiles.")]
         public float[] aiGateError = { 0.5f, 0.35f, 0.2f, 0.1f };
 
-        [Tooltip("The AI heads for the heart to cash out once this many bombs are planted (more bombs, bigger blooms).")]
-        public float[] aiCashAtBombs = { 1f, 2f, 3f, 3f };
+        [Tooltip("How far (u) from the omni crystal the AI believes it is, in a direction re-rolled for every crystal. A " +
+                 "hull touches a crystal from about 18 u, so a rung above that misses most passes.")]
+        public float[] aiCrystalError = { 24f, 14f, 6f, 0f };
+
+        [Tooltip("The AI stops looking for passes and only cashes once this many bombs are planted (more bombs, bigger blooms). Never " +
+                 "more than there are rivals to carry them.")]
+        public float[] aiCashAtBombs = { 1f, 1f, 2f, 2f };
 
         [Tooltip("...or once the shared fuse has this few seconds left, whatever the count (a fuse that runs out " +
                  "blooms small).")]
         public float[] aiCashAtFuseSeconds = { 11f, 9f, 7f, 6f };
 
-        [Tooltip("Chance the AI breaks off to the heart when it is SILENCED (it cannot plant or score until the " +
-                 "silence ends) instead of chasing on.")]
+        [Tooltip("Chance the AI breaks off when it is SILENCED (its blooms score nothing until the silence ends): it " +
+                 "takes no passes and times its next touch for when the silence is over.")]
         public float[] aiBreakOffWhenSilencedChance = { 0f, 0.5f, 1f, 1f };
 
         [Tooltip("How much a SILENCED rival is preferred (it cannot score back): its cost is divided by this. 1 = no " +
@@ -59,15 +65,35 @@ namespace CosmicShore.Gameplay
                  "pass. 1 = no preference.")]
         [Min(1f)] public float aiHumanFocus = 2f;
 
-        [Tooltip("How far (u) before a gate the AI lines up on its axis, and how far past it it aims once inside.")]
-        [Min(10f)] public float aiGateApproach = 45f;
+        [Tooltip("The autopilot's nose lead (AIPilot.NoseLeadGain): how hard the pilot corrects for the hull's nose " +
+                 "lagging its stick. The same at every level: skill is what the AI believes, not how it flies.")]
+        [Min(0f)] public float aiNoseLeadGain = 2.5f;
+
+        [Tooltip("How far (in turning radii) the AI runs out past a crystal before it turns back in. Two is the least " +
+                 "that reaches a point from any heading.")]
+        [Min(1f)] public float aiRunwayTurns = 1.9f;
+
+        [Tooltip("The furthest (in turning radii) a silenced AI runs out while it waits for the silence to end.")]
+        [Min(1f)] public float aiFurthestTurns = 2.8f;
+
+        [Tooltip("How near (u) the hull must pass a crystal to touch it, when judging whether it can still be reached.")]
+        [Min(1f)] public float aiTouchRadius = 18f;
+
+        [Tooltip("The longest pass (s to the meeting point) the AI leaves the crystal for.")]
+        [Min(0.1f)] public float aiPassSeconds = 1.5f;
+
+        [Tooltip("How far (degrees) off its course a meeting point may lie for the AI to take the pass.")]
+        [Range(1f, 90f)] public float aiPassConeDegrees = 30f;
+
+        [Tooltip("The leash: how far (u) from the centre of the heart a pass may be.")]
+        [Min(50f)] public float aiLeashRadius = 260f;
+
+        [Tooltip("Coming in, how far (degrees of the shell) from its straight line a gate may lie for the AI to go " +
+                 "through it.")]
+        [Range(0f, 90f)] public float aiGateDetourDegrees = 12f;
 
         [Tooltip("How far (u) ahead along its heading the AI looks for the next stretch of shell to skim.")]
         [Min(10f)] public float aiSkimLookahead = 60f;
-
-        [Tooltip("Clearance (u) the AI keeps from the shell inside its band when a straight line to its goal would cut " +
-                 "through it: it bends round instead.")]
-        [Min(5f)] public float aiBandClearance = 25f;
 
         /// <summary>The rung for AI level <paramref name="level"/> (1 Easy - 4 Legendary, clamped) of a ladder.</summary>
         public static float Rung(float[] ladder, int level)
