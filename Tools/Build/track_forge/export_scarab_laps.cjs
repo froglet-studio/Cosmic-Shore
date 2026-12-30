@@ -87,6 +87,24 @@ function lapOf(line, intensity) {
     if (len(bend) > 1 / 1500) break;
     behind += spacing;
   }
+  // The juke-wall pairs the game will find room for: ScarabRallyRoad.LayWalls, on these numbers.
+  const isStraight = P.map((_, i) => len(mul(sub(T[(i + 2) % n], T[(i + n - 2) % n]), 1 / (4 * spacing))) < 1 / 1500);
+  const wantPairs = [0, 2, 4, 6][I], gap = Math.max(2, Math.round([0, 264, 144, 120][I] / spacing));
+  const up = (u) => Math.ceil(u / spacing), wrap = (i) => ((i % n) + n) % n, ahead = (a, b) => wrap(b - a);
+  const free = P.map((_, i) => {
+    for (let k = -up(36); k <= gap + up(36); k++) if (!isStraight[wrap(i + k)]) return false;
+    return rings.every((ring, r) => ahead(i - up(90), ring) > gap + 2 * up(90) && (r || ahead(i - up(150), ring) > gap + up(150) + up(440)));
+  });
+  const chosen = [];
+  for (let k = 0; k < wantPairs; k++) {
+    const place = Math.round((k + 0.5) * n / wantPairs);
+    let pick = -1;
+    for (let step = 0; step < n / 2 && pick < 0; step++) for (const sign of [-1, 1]) {
+      const at = wrap(place + sign * step);
+      if (pick < 0 && free[at] && chosen.every((o) => Math.min(ahead(o, at), ahead(at, o)) >= gap + up(240))) pick = at;
+    }
+    if (pick >= 0) chosen.push(pick);
+  }
   const st = spec.stats;
   return {
     intensity: intensity, line: spec.line, length: round(length, 1), spacing: spacing, count: n, halfWidth: HALF[I], floor: FLOOR[I],
@@ -96,7 +114,7 @@ function lapOf(line, intensity) {
       clearance: st.clearance, corners: st.corners, parLap: st.parLap,
       tightest: round(tight, 1), radiusMin: round(rMin, 1), radiusMax: round(rMax, 1),
       roadInside: round(rMin - HALF[I] - INNER, 1), roadOutside: round(OUTER - rMax - HALF[I], 1),
-      straightShare: round(straight / n, 3), verticalBendShare: round(vertical / Math.max(1, bent), 3), straightBehindStart: round(behind, 0),
+      straightShare: round(straight / n, 3), verticalBendShare: round(vertical / Math.max(1, bent), 3), straightBehindStart: round(behind, 0), wallPairs: chosen.length, wallPairsWanted: wantPairs,
       worstUpLean: round(Math.acos(Math.min(1, lean)) * 180 / Math.PI, 1),
     },
   };
