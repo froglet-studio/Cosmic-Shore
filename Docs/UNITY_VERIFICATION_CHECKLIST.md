@@ -50558,3 +50558,14 @@ Edit-mode tests to run: `GrizzlyTriggerBombTests`, `GrizzlyTimeKegsTests`, `Griz
 - [ ] **Two machines (or MPPM)**: each peer sees the other's bomb planted in the same place and popped at the same
       moment; both powder bars agree after ten pops. A tap near 0.2 s may plant on one peer and throw on the other: say if seen.
 - [ ] Console clean: no `[GrizzlyTriggerBomb]` errors.
+
+## 🔴 Scarab: Mass-Space AI search in Tollway and Wrecking Ball flew nothing (2026-12-27, `claude/ai-train-scarab-massspace-1227`, NOT RUN IN EDITOR)
+
+No game file changed: the headless player ran out of memory on the session machine and no match was flown
+(`TOLLWAY.md` and `WRECKING_BALL.md`, "AI (step 3)"). The Scarab's AI flies as shipped.
+
+**In the editor.**
+1. Arcade > Tollway and Wrecking Ball, Scarab against an AI Scarab, intensity 2: does the AI plant toll rings in
+   Tollway, and does it bowl the ball and dash in Wrecking Ball? This is the shipped behaviour the search would be
+   measured against.
+
