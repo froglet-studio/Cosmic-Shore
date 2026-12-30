@@ -568,8 +568,9 @@ Not run in the editor — no Unity in the authoring sessions. Steps:
   of 15 u. Until then the map said "Safe Detonation" (friendly fire off), which was gated only on the retired cannon
   (`GrizzlyChargedShotActionExecutor.SpaceUpgradeActive`) and granted nothing on the bombs, because they spare the
   pilot's own domain at every level (`AffectSelfOverride = false`). The cannon's old gate is still in its code and
-  cannot be reached by a player (nothing fires the cannon). The card's upgraded icon
-  (`Grizzly_SafeDetonation`, a shield inside a blast) still shows the old idea and wants a redraw (`/ability-icon`).
+  cannot be reached by a player (nothing fires the cannon). The card's upgraded icon was
+  redrawn on 2026-12-31 (`Grizzly_WidePop.png`, the old file renamed with its guid kept; `icon_kit/specs/grizzly.py`):
+  the bomb's blast low and behind, two fronts widening out of it, the hull beyond them. Not yet seen in Unity.
   An older idea for this slot, Cluster Bomb, is still listed as proposed in `Docs/LoopAtlas/model/fleet/Grizzly.yaml`.
 - **Per-trigger HUD pips (2026-12-30).** `GrizzlyHUDController` binds `OnBombStateChanged`,
   `OnBombDetonated` and `OnCleanPop` to two pips on `Grizzly.prefab` (`BombPipLeft`, `BombPipRight`, at the ends of

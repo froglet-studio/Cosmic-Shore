@@ -40818,7 +40818,7 @@ clean; `element_ability_table.py Grizzly` shows 4/4 scaling and 4/4 L5 gates. No
    visible through mass. Un-plant (or drop below Charge 4): the marks fade out within a quarter second, none stick.
    Allies and your own hull are never marked; an AI Grizzly marks nothing on anyone's screen.
 3. At level 5 of each element the card swaps to its upgraded picture: Battle Sight (Charge), Claimed Fire (Mass),
-   Safe Detonation (Space), Vector Control (Time); below level 4 it swaps back.
+   Wide Pop (Space; Safe Detonation until 2026-12-30), Vector Control (Time); below level 4 it swaps back.
 ## 🔴 Swordfish: the Rhino-named sword classes and assets renamed (2026-11-13, Garrett's project thread, NOT RUN IN EDITOR)
 
 Branch `claude/swordfish-rename`. Every class, script and asset only the Swordfish uses lost its Rhino name
@@ -50574,7 +50574,9 @@ Edit-mode tests to run: `GrizzlyTriggerBombTests`, `GrizzlyTimeKegsTests`, `Griz
 - [ ] Console clean: no `[GrizzlyTriggerBomb]` errors.
 - [ ] **Wide Pop (Space level 5, added the same day):** the Trigger Bombs card reads "Wide Pop" as its upgrade. At
       Space 5, pop a planted bomb about 20 u behind you: powder comes back. Below Space 4 the same late pop gives none.
-      The card's upgraded icon still shows the old shield-in-a-blast art.
+      At Space 5 the card's picture swaps to the Wide Pop icon (redrawn 2026-12-31: a blast low left, two arcs
+      widening out of it, the Grizzly beyond them, all white); it reads at the card's size and swaps back below
+      Space 4.
 
 ## 🔴 Scarab: Mass-Space AI search in Tollway and Wrecking Ball flew nothing (2026-12-27, `claude/ai-train-scarab-massspace-1227`, NOT RUN IN EDITOR)
 
