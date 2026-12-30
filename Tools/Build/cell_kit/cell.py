@@ -470,7 +470,7 @@ def run(m, check):
     astray, theirs = parked.owned(m.KEY, m.NAME, parked.other(home))
     theirs = [f"{home}/{i}" for i in parked.owned(m.KEY, m.NAME, home)[1]] + [f"{parked.other(home)}/{i}" for i in theirs]
     if theirs:
-        bad.append(f"{theirs[0]} is another cell's: the NAME {m.NAME} is taken. Give this cell another")
+        bad.append(f"{theirs[0]} {parked.NOT_OURS}: if another cell is called {m.NAME}, give this one another NAME")
     if check:
         if astray:
             bad.append(f"{parked.other(home)}/{astray[0]} should be under {home}/: " + (

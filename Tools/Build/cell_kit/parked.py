@@ -63,6 +63,8 @@ HANDLES = "Assets/Resources/OnDemand"                                     # on_d
 CELLS = "Tools/Build/cell_kit/cells"                                      # one <key>.py per kit cell
 KIT = "Tools/Build/cell_kit"
 ROOTS = (PARKED, f"{ASSETS}/{CONFIGS}", f"{ASSETS}/{PREFABS}")            # everywhere a cell's files can be
+NOT_OURS = ("is another cell's, or its .meta cannot be read (a merge conflict in it: take either side, then cell.py write "
+            "the cell), so nothing is moved. Two cells cannot share a NAME")
 
 
 def kit_guid(key, what):
@@ -183,8 +185,15 @@ def owned(key, name, at, root=REPO):
     def foreign(meta, what):
         return os.path.lexists(meta) and _meta_guid(meta) not in guids[what]
 
+    def only_plants(d):
+        """A folder that holds nothing but this NAME's plant configs: what a merge leaves under Assets/ when a branch
+        added plants to a cell that is parked. Unity then writes the folder a .meta of its own; it is still the cell's."""
+        inside = os.listdir(d) if os.path.isdir(d) else []
+        return bool(inside) and all(n.startswith(name + " ") and n.endswith((" Flora Config Data.asset", " Flora Config Data.asset.meta"))
+                                    for n in inside)
+
     not_ours = set()
-    if foreign(full(folder_meta), "folder"):
+    if foreign(full(folder_meta), "folder") and not only_plants(full(folder)):
         not_ours.add(folder_meta)
     if os.path.lexists(full(folder)) and (folder_meta in not_ours or set(_layouts(full(folder))) - mine
                                          or foreign(os.path.join(full(folder), f"{name} Cell Config.asset.meta"), f"{name} Cell Config")):
@@ -257,36 +266,48 @@ def move(name, to, root=REPO, only=None):
 def stage(names, root=REPO):
     """Tell git about these cells' moves. A move is a deletion git knows of and a new file it does not: `git commit -a`
     after `cell.py park` recorded 612 deletions and nothing else, in review, while the check here still passed (it reads
-    the disk). Returns what could not be staged, or ''. Nothing happens outside a repository."""
+    the disk). Returns what git said if it could not, or ''. Nothing happens outside a repository.
+
+    Every file is named to `git update-index`, under both roots: one that is there is added, one that is gone is
+    removed. Pathspecs (`git add -A -- <eight a cell>`) are matched against every entry of the index each, and took
+    67 s for 4,000 cells in a small repository."""
     if not names or not os.path.exists(os.path.join(root, ".git")):
         return ""
-    paths = [f"{at}/{i}" for n in names for at in (ASSETS, PARKED) for i in items(n)]
-    there = [p for p in paths if os.path.lexists(os.path.join(root, p))]
-    gone = [p for p in paths if p not in set(there)]
-    env = dict(os.environ, GIT_LITERAL_PATHSPECS="1")
-    for args, group in ((("rm", "-r", "--cached", "-q", "--ignore-unmatch"), gone), (("add", "-A"), there)):
-        if group:
-            r = subprocess.run(["git", "-C", root, *args, "--pathspec-from-file=-", "--pathspec-file-nul"],
-                               input="\0".join(group).encode(), capture_output=True, env=env)
-            if r.returncode:
-                return r.stderr.decode("utf-8", "replace").strip().split("\n")[-1]
-    return ""
+    files = set()
+    for name in names:
+        folder, folder_meta, prefab, prefab_meta = items(name)
+        files |= {folder_meta, prefab, prefab_meta}
+        for at in (ASSETS, PARKED):
+            for d, _dirs, inside in os.walk(os.path.join(root, at, folder)):
+                rel = os.path.relpath(d, os.path.join(root, at)).replace(os.sep, "/")
+                files |= {f"{rel}/{n}" for n in inside}
+    paths = sorted(f"{at}/{f}" for f in files for at in (ASSETS, PARKED))
+    r = subprocess.run(["git", "-C", root, "update-index", "--add", "--remove", "-z", "--stdin"],
+                       input="\0".join(paths).encode(), capture_output=True)
+    return r.stderr.decode("utf-8", "replace").strip() or "git update-index failed" if r.returncode else ""
 
 
 def bring(cells, root=REPO, staged=False):
     """Move these cells, [(key, NAME)], into Assets/ whatever names them: for a tool about to list them (cell.py list,
     fly.py). `staged` tells git too: for a listing that will be committed, not for a flight that is put back."""
-    for key, name in cells:
-        mine, theirs = owned(key, name, PARKED, root)
+    ours = {}
+    for key, name in cells:                              # every cell first: a refusal moves none of them
+        ours[key], theirs = owned(key, name, PARKED, root)
         theirs = [f"{PARKED}/{i}" for i in theirs] + [f"{ASSETS}/{i}" for i in owned(key, name, ASSETS, root)[1]]
         if theirs:
-            raise SystemExit(f"{name}: {theirs[0]} is another cell's: two cells cannot share a NAME (give {key} another)")
-        _moved, differ = move(name, ASSETS, root, mine)
-        if differ:
-            raise SystemExit(f"{name}: {differ[0]} is under both {ASSETS}/ and {PARKED}/ and the two differ. "
-                             "Run cell.py write for the cell, then again")
-    if staged:
-        stage([name for _key, name in cells], root)
+            raise SystemExit(f"{name}: {theirs[0]} {NOT_OURS} (give {key} another)")
+    moved = []
+    try:
+        for key, name in cells:
+            moved.append(name)
+            _n, differ = move(name, ASSETS, root, ours[key])
+            if differ:
+                raise SystemExit(f"{name}: {differ[0]} is under both {ASSETS}/ and {PARKED}/ and the two differ. "
+                                 "Run cell.py write for the cell, then again")
+    finally:
+        failed = stage(moved, root) if staged else ""
+        if failed:
+            print(f"  NOTE git could not stage the moves: {failed}\n  Run `git add -A {ASSETS} {PARKED}` before you commit")
 
 
 def unmerged(root=REPO):
@@ -304,32 +325,45 @@ def unmerged(root=REPO):
 
 
 def resolve(root=REPO, say=print):
-    """RESOLVE. Settle what a merge left unmerged in the cells' folders; returns the paths left for a person.
+    """RESOLVE. Settle what a merge with the move left unmerged under Parked/; returns the paths left for a person.
 
     A branch from before 2026-12-30 changed a waiting cell's files under Assets/, and the trunk has since renamed them
-    into Parked/. Git cannot tell what was meant, and leaves both kinds on disk under Parked/:
+    into Parked/. Git cannot tell what was meant, and leaves each kind on disk under Parked/:
       a file the branch ADDED    "CONFLICT (file location)": it is put beside its cell. It is kept (`git add`).
       a file the branch DELETED  "CONFLICT (rename/delete)": it is still on disk, and `git add` would bring it back,
                                  with its .meta, where no check but `cell.py --check <key>` sees it. The deletion
                                  stands (`git rm`). One merge of a recast of 1,442 cells left 8,608 of these.
-    A path both sides wrote is a real conflict and is left. These files are generated: `cell.py --check <key>` for a
-    cell or two of the branch says whether the result is what the kit authors."""
+      a file the branch RENAMED  "CONFLICT (rename/rename)". A recast that drops one plant and grows another reads as
+                                 a rename: every .asset.meta is the same 210 bytes but for its guid. The old name is
+                                 left under Assets/ with the common ancestor alone, and the move's copy of it under
+                                 Parked/: both go, the new name is kept.
+    Only these. A path both sides wrote is a real conflict, and so is ANY unmerged path under Assets/ that is not such
+    an old name: the two folders also hold hand-made cells and 92 hand-made prefabs, and a modify/delete conflict there
+    is a person's to settle (the first cut of this removed a tuned Regatta course that way, in review).
+    These files are generated: `cell.py --check <key>` for a cell or two of the branch says whether the result is what
+    the kit authors."""
     sides = unmerged(root)
-    keep = sorted(p for p, s in sides.items() if s in ({2}, {3}))
-    drop = sorted(p for p, s in sides.items() if 1 in s and len(s) == 2)
-    left = sorted(set(sides) - set(keep) - set(drop))
+    one = ({2}, {3})
+    old_names = sorted(p for p, s in sides.items() if s == {1} and p.startswith(ASSETS + "/") and sides.get(place(p, PARKED)) in one)
+    copies = {place(p, PARKED) for p in old_names}
+    here = {p for p in sides if p.startswith(PARKED + "/")}
+    keep = sorted(p for p in here - copies if sides[p] in one)
+    drop = sorted(copies | {p for p in here if 1 in sides[p] and len(sides[p]) == 2})
+    left = sorted(set(sides) - set(keep) - set(drop) - set(old_names))
     env = dict(os.environ, GIT_LITERAL_PATHSPECS="1")
-    for args, group in ((("add",), keep), (("rm", "-q", "-f"), drop)):
-        if group:
+    for args, group in ((("add",), keep), (("rm", "-q", "-f"), drop), (("rm", "-q", "--cached"), old_names)):
+        for at in range(0, len(group), 2000):            # pathspecs are matched against every index entry each
             r = subprocess.run(["git", "-C", root, *args, "--pathspec-from-file=-", "--pathspec-file-nul"],
-                               input="\0".join(group).encode(), capture_output=True, env=env)
+                               input="\0".join(group[at:at + 2000]).encode(), capture_output=True, env=env)
             if r.returncode:
-                raise SystemExit(f"git {args[0]}: {r.stderr.decode('utf-8', 'replace').strip()}")
+                raise SystemExit(f"git {' '.join(args)}: {r.stderr.decode('utf-8', 'replace').strip()}")
     if sides:
-        say(f"resolved {len(keep) + len(drop)} unmerged paths in the cells' folders: kept {len(keep)} the branch added, "
-            f"removed {len(drop)} that one side deleted; {len(left)} are yours (both sides wrote them)")
+        say(f"resolved {len(keep) + len(drop) + len(old_names)} unmerged paths under {PARKED}/: kept {len(keep)} the branch added, "
+            f"removed {len(drop)} it deleted or renamed away; {len(left)} are yours")
     for p in left[:20]:
         say("  yours: " + p)
+    if len(left) > 20:
+        say(f"  ... and {len(left) - 20} more")
     return left
 
 
@@ -349,7 +383,7 @@ def _loose(root, markers):
             if has_file(key, root) and key not in markers and not named(config_guid(key, name_of(entry)), root):
                 bad.append(f"{name_of(entry)}: under {ASSETS}/, but no list names it and it has no marker in {waiting.FOLDER}. "
                            f"A listing taken back half way leaves this: restore the marker (git checkout -- {waiting.FOLDER}/{key}), "
-                           f"then cell.py park {key}; or list it (cell.py list {key})")
+                           f"then cell.py park {key}. A cell that was never committed has no marker to restore: cell.py write {key}")
     kit = os.path.join(root, KIT)
     for name in sorted(os.listdir(kit)) if os.path.isdir(kit) else ():
         if name.endswith(".py") and name not in ("parked.py", "cell.py"):
@@ -403,7 +437,7 @@ def settle(keys=None, check=False, root=REPO, say=print, listed_only=False, stag
         away, clash_away = owned(key, name, other(to), root)
         clash = [f"{to}/{i}" for i in clash] + [f"{other(to)}/{i}" for i in clash_away]
         if clash:
-            bad.append(f"{name}: {clash[0]} is another cell's, so nothing of {key} is moved: two cells cannot share a NAME (give {key} another)")
+            bad.append(f"{name}: {clash[0]} {NOT_OURS} (give {key} another)")
             continue
         why = "a list names it" if listed else "it waits to be listed"
         if check:
@@ -446,7 +480,7 @@ def settle(keys=None, check=False, root=REPO, say=print, listed_only=False, stag
         say(f"parked {out} cells out of {ASSETS}/, brought {back} into it: {files} files moved"
             + (" and staged in git" if staged and touched and not failed else "") + f", {len(bad)} cells could not be placed")
         if failed:
-            say(f"  NOTE git could not stage the moves ({failed}): run `git add -A {ASSETS} {PARKED}` before you commit")
+            say(f"  NOTE git could not stage the moves: {failed}\n  Run `git add -A {ASSETS} {PARKED}` before you commit")
     return len(bad)
 
 
@@ -466,22 +500,35 @@ def _git_self_test(put, cell, mark):
         cell(tmp, ASSETS, "waits", "It Waits")
         mark(tmp, "waits", "It Waits")
         folder = f"{CONFIGS}/It Waits Cell"
+        # Plant configs as the kit writes them: alike but for a line or two, and every .meta the same but for its guid.
+        # So git reads "dropped one plant, grew another" as a RENAME, and a plain drop as a deletion: both are here.
+        def plant(n, at=ASSETS):
+            put(tmp, f"{at}/{folder}/It Waits {n} Flora Config Data.asset", "".join(f"  field{i}: {i}\n" for i in range(40)) + f"  species: {n}\n")
+            put(tmp, f"{at}/{folder}/It Waits {n} Flora Config Data.asset.meta",
+                f"fileFormatVersion: 2\nguid: {kit_guid('waits', n)}\nNativeFormatImporter:\n  externalObjects: {{}}\n  mainObjectFileID: 11400000\n")
+
+        def gone(n, at):
+            return not any(os.path.exists(os.path.join(tmp, at, folder, f"It Waits {n} Flora Config Data.asset{e}")) for e in ("", ".meta"))
+
         for n in range(12):                                                  # enough files for git to see the folder as renamed
-            put(tmp, f"{ASSETS}/{folder}/It Waits Plant {n} Flora Config Data.asset", f"plant {n}\n" * 4)
-            put(tmp, f"{ASSETS}/{folder}/It Waits Plant {n} Flora Config Data.asset.meta", f"guid: {n:032x}\n")
+            plant(f"Plant{n}")
+        hand = f"{ASSETS}/{PREFABS}/Regatta/Rails.prefab"                    # hand-made, in the same folder as the cells' prefabs
+        put(tmp, hand, "a course\n" * 8)
         git("add", "-A"), git("commit", "-qm", "base")
         git("checkout", "-qb", "recast")
-        os.remove(os.path.join(tmp, ASSETS, folder, "It Waits Plant 0 Flora Config Data.asset"))
-        os.remove(os.path.join(tmp, ASSETS, folder, "It Waits Plant 0 Flora Config Data.asset.meta"))
-        put(tmp, f"{ASSETS}/{folder}/It Waits Fern Flora Config Data.asset", "a new plant\n")
-        put(tmp, f"{ASSETS}/{folder}/It Waits Fern Flora Config Data.asset.meta", "guid: " + "f" * 32 + "\n")
+        for n in ("Plant0", "Plant1", "Plant2"):                             # three dropped, one grown: one pairs as a rename
+            os.remove(os.path.join(tmp, ASSETS, folder, f"It Waits {n} Flora Config Data.asset"))
+            os.remove(os.path.join(tmp, ASSETS, folder, f"It Waits {n} Flora Config Data.asset.meta"))
+        plant("Fern")
+        put(tmp, hand, "a course\n" * 8 + "tuned by hand\n")
         git("add", "-A"), git("commit", "-qm", "recast")
         git("checkout", "-q", "trunk")
+        os.remove(os.path.join(tmp, hand))                                   # the trunk retired the course: a conflict that is not the move's
         settle(root=tmp, say=lambda *_a: None)
-        status = git("status", "--porcelain").stdout
+        status = "\n".join(row for row in git("status", "--porcelain").stdout.splitlines() if "Rails.prefab" not in row)
         if not status or any(not row.startswith("R  ") for row in status.splitlines()):
             fails.append("a park is not staged as renames: " + status[:200])
-        git("commit", "-qm", "park")
+        git("add", "-A"), git("commit", "-qm", "park")
         git("checkout", "-q", "recast")
         git("merge", "--no-edit", "trunk")
         if not unmerged(tmp):
@@ -494,13 +541,16 @@ def _git_self_test(put, cell, mark):
             pass
         if settle(check=True, root=tmp, say=lambda *_a: None) == 0:
             fails.append("the check passes over unmerged paths")
+        kinds = sorted(set(map(tuple, map(sorted, unmerged(tmp).values()))))
         left = resolve(tmp, say=lambda *_a: None)
-        kept = os.path.exists(os.path.join(tmp, PARKED, folder, "It Waits Fern Flora Config Data.asset"))
-        back = os.path.exists(os.path.join(tmp, PARKED, folder, "It Waits Plant 0 Flora Config Data.asset"))
-        stray = os.path.exists(os.path.join(tmp, ASSETS, folder))
-        if left or unmerged(tmp) or not kept or back:
-            fails.append(f"resolve: left {left}, the added plant kept {kept}, the deleted plant back {back}")
-        if stray:
+        back = [n for n in ("Plant0", "Plant1", "Plant2") if not (gone(n, PARKED) and gone(n, ASSETS))]
+        if left != [hand] or not os.path.exists(os.path.join(tmp, hand)):
+            fails.append(f"resolve must leave a hand-made file's conflict to a person, and the file on disk: left {left}")
+        if gone("Fern", PARKED) or back or sorted(unmerged(tmp)) != [hand]:
+            fails.append(f"resolve (git left {kinds}): the grown plant kept {not gone('Fern', PARKED)}, dropped plants back {back}, "
+                         f"still unmerged {sorted(unmerged(tmp))[:3]}")
+        git("rm", "-q", "-f", "--", hand)
+        if os.path.exists(os.path.join(tmp, ASSETS, folder)):
             settle(root=tmp, say=lambda *_a: None)                           # a git that left the new file under Assets/: park merges it in
         if settle(check=True, root=tmp, say=lambda *_a: None):
             fails.append("the check fails after resolve")
@@ -571,7 +621,13 @@ def self_test():
         # a branch from before the change added a file to the cell's old folder: the folders are merged
         put(tmp, f"{ASSETS}/{CONFIGS}/It Waits Cell/It Waits Moss Flora Config Data.asset")
         put(tmp, f"{ASSETS}/{CONFIGS}/It Waits Cell/It Waits Moss Flora Config Data.asset.meta")
+        expect("added plants alone are the cell's", owned("waits", "It Waits", ASSETS, tmp) == ([items("It Waits")[0]], []))
+        put(tmp, f"{ASSETS}/{CONFIGS}/It Waits Cell.meta", "fileFormatVersion: 2\r\nguid: " + "9" * 32 + "\r\n")
+        expect("and stay the cell's when Unity writes the folder a .meta", owned("waits", "It Waits", ASSETS, tmp)[1] == [])
+        os.remove(os.path.join(tmp, ASSETS, CONFIGS, "It Waits Cell.meta"))
         put(tmp, f"{ASSETS}/{CONFIGS}/It Waits Cell/waits.bytes")           # the same bytes as the parked one
+        expect("a stray folder of added plants is the cell's, even with a .meta Unity wrote for it",
+               owned("waits", "It Waits", ASSETS, tmp)[1] == [])
         expect("a folder in both roots is merged", settle(root=tmp, say=quiet) == 0
                and os.path.exists(os.path.join(tmp, PARKED, CONFIGS, "It Waits Cell/It Waits Moss Flora Config Data.asset"))
                and not os.path.exists(os.path.join(tmp, ASSETS, CONFIGS, "It Waits Cell")))

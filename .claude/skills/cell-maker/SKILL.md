@@ -354,8 +354,9 @@ person asked for exactly that, said in the pull request. A bare `cell.py list` i
 
 **What a listing pull request looks like**, per cell: about fifteen renames `Parked/` to `Assets/` with no change of content, one
 marker deleted, one handle added under `Assets/Resources/OnDemand`, one row in `Menu Cell Catalog.asset`, `Voyage Cell Catalog.asset`
-and `WorldLibrary.asset`, and its plants (and any waiting species it names) appended to the species catalog. No scene changes.
-Anything else in the diff is not the listing.
+and `WorldLibrary.asset`, and its plants (and any waiting species it names) appended to the species catalog. For each waiting
+species the cell names, also one marker deleted under `cell_kit/waiting/species/`, and for a creature its handle added under
+`Assets/Resources/OnDemand`. No scene changes. Anything else in the diff is not the listing.
 
 Look for an open listing pull request before you start one. Unity sees a waiting cell for the first time when it is listed:
 `SpawnableAuthoredWorldTests` and the baseline measurer do not cover it before. `fly.py` needs nothing: it moves the cell in,
@@ -369,6 +370,11 @@ python3 Tools/Build/on_demand.py              # removes the handle no list names
 python3 Tools/Build/cell_kit/cell.py park     # the cell goes back to Parked/
 git status                                    # must be clean
 ```
+
+That is for a cell that is committed. One you wrote in this session and have not committed has no marker in git to restore:
+after the first two steps run `cell.py write <key>` in place of `park` (it puts the cell back in `Parked/` and writes its marker).
+`park --resolve` settles only the move's own conflicts, under `Parked/`; a conflict on a hand-made cell or prefab under `Assets/`
+is left for you, and `park` waits until it is settled.
 
 **A new species still writes one shared list**, the Spawn Matrix, so two species branches take turns; a cell branch never meets it. For such
 a branch, and for one that listed its cells the old way, never resolve a list by hand:

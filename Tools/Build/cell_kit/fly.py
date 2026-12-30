@@ -88,11 +88,15 @@ def offer(cell, keys):
                 p.write_bytes(b)
         if lists_only:
             return
+        # Only a cell that still waits: one a `cell.py list` listed during the flight keeps its handle and its files.
+        still = [m for m in wanted if m.KEY in cell.waiting.folders()]
+        guids = {cell.parked.config_guid(m.KEY, m.NAME) for m in still}
         for handle in made:                                                  # a waiting cell's handle goes with its listing
-            if os.path.exists(handle):
+            if os.path.basename(handle).split(".")[0] in guids and os.path.exists(handle):
                 os.remove(handle)
-        waits = set(cell.waiting.folders())                                  # back to Parked/, unless a list names it now
-        cell.parked.settle([m.KEY for m in wanted if m.KEY in waits], root=str(ROOT), say=lambda *_a: None, staged=False)
+        said = []                                                            # back to Parked/, unless a list names it now
+        if cell.parked.settle([m.KEY for m in still], root=str(ROOT), say=said.append, staged=False):
+            print("\n".join(said), flush=True)
     return put_back
 
 
@@ -143,10 +147,14 @@ def main():
     PREFS.parent.mkdir(parents=True, exist_ok=True)
     PREFS.write_text(json.dumps({**(json.loads(PREFS.read_text()) if PREFS.exists() else {}), **HIGH}))
     put_back = offer(cell, a.keys)
-    log = open(out / "game.log", "w")
-    proc = subprocess.Popen(["xvfb-run", "-a", "-s", "-screen 0 1280x720x24", str(exe), "--frames", "2000000", "--render-from",
-                             "2000000000", "--size", "1280x720", "--control-port", str(a.port)], env=env, stdout=log, stderr=subprocess.STDOUT)
-    p, failed, stopped = game.Player(a.port), [], 0
+    try:                                                                     # a launch that fails must not leave the cell listed
+        log = open(out / "game.log", "w")
+        proc = subprocess.Popen(["xvfb-run", "-a", "-s", "-screen 0 1280x720x24", str(exe), "--frames", "2000000", "--render-from",
+                                 "2000000000", "--size", "1280x720", "--control-port", str(a.port)], env=env, stdout=log, stderr=subprocess.STDOUT)
+        p, failed, stopped = game.Player(a.port), [], 0
+    except BaseException:
+        put_back()
+        raise
     try:
         p.wait_scene({"Authentication", "Menu_Main"}, 240)
         game.first_run_prompts(p)

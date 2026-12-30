@@ -37,7 +37,8 @@ cell catalog, the world library, an on-demand handle), and under `Parked/` while
 were green before the change, so nothing but the guard's check on the merged tree notices: take the trunk in and run `cell.py park`
 before the branch is merged. A branch that added or deleted files inside cells that already waited (a recast) gets thousands of
 "file location" and "rename/delete" conflicts here instead; git leaves the deleted files on disk, and `git add -A` commits them
-back with nothing to notice it but `cell.py --check <key>`. `park --resolve` keeps what the branch added and removes what it deleted.
+back with nothing to notice it but `cell.py --check <key>`. `park --resolve` keeps what the branch added and removes what it deleted
+or renamed away. It touches only paths under `Parked/`: a conflict on a hand-made cell or prefab under `Assets/` stays yours.
 
 **A tool that sweeps `Assets/_SO_Assets/Cell Configs` does not see a waiting cell** (the lifeform heart sizer is one). After a
 canonical species changes, `cell.py --check <key>` names the waiting cells that grow it and `cell.py write <key>` rewrites them.

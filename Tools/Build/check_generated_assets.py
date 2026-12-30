@@ -128,8 +128,9 @@ class Tree:
 
 
 def git(*args):
+    # utf-8, said: with -z git sends a path's raw bytes, and Windows would read them in its own code page
     return subprocess.run(["git"] + list(args), cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-                          text=True).stdout
+                          text=True, encoding="utf-8", errors="replace").stdout
 
 
 # --------------------------------------------------------------------------------------------
