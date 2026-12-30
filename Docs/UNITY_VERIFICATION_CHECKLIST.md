@@ -65,6 +65,27 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 B45: launch after a long time in the menu (`claude/fix-menu-trail-launch-freeze`, 2026-12-30, Bidipta) — NOT OPENED IN UNITY, NOT PLAYED, NO GAIN MEASURED
+
+**What landed.** The vessels' trail is cleared behind the launch splash in slices sized to frames of about 250 ms
+(`SceneExitReleasePacer`, `GenericPoolManager.ReleaseAllActivePacedAsync`), the host holds the load for it up to 25 s
+(was 4 s), and a guest clears its own trail in the same seconds. No trail is capped. Full entry: `Docs/PartySystem/BUGS.md`,
+"B45 on a launch after a long menu".
+
+**Verify in editor.**
+1. Test Runner, EditMode: `SceneExitReleasePacerTests` and `PrismPoolReuseTests` pass.
+2. Two players in one party, two machines if possible. Both fly in freestyle for 30 to 40 minutes (the diag overlay's
+   Trail row, "Cell prisms", should pass 100,000), then launch Skim Race. Expect: the splash stays up for up to about 25 s
+   longer than a fresh launch, both players arrive, nobody gets "Host disconnected".
+3. `python3 Tools/Build/net_logs.py show 1` afterwards. Expect on the host a `trailRelease` mark with "back in Ns" and a worst
+   frame under 1 s; no `stall` near 9 s on either player; no `relayDrop` or `clientLeft`. If it says "cut short", note how many
+   were left: the hold is too short or the destroy is dearer than 0.15 ms a prism.
+4. Launch within a minute of reaching the menu. Expect no longer a wait than before and no `trailRelease` mark.
+5. Fly any match, return to the menu, launch again, with one Squirrel and one Dolphin. Expect no old trail drawn in the next
+   scene, new trail at its right size, colour and shield state, and no red error.
+
+---
+
 ### 🔴 B45 in Tollway: a filmed match that runs under 20 fps stops its live video (`claude/awesome-edison-92t0hw`, 2026-12-28, Yash) — REF-COMPILED (player and editor, 0 errors in project code), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED, CAUSE NOT PROVEN ON A GPU
 
 **What landed.** `LiveVideoFrameFloor` (new) and `ReplayLiveRecorder.StandDown`: while Unity Recorder films a match in

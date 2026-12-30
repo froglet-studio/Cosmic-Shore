@@ -45,11 +45,12 @@ namespace CosmicShore.Core
                  "(Docs/PartySystem/BUGS.md B45). 0 turns the drain off.")]
         [SerializeField, Min(0f)] float sceneExitDrainMaxSeconds = 8f;
 
-        [Tooltip("Longest the host holds a scene load for the vessels' trail to go back to its pools, which started " +
-                 "when the exit began (12 ms a frame per pool). A short trail is back before the splash cover ends " +
-                 "and holds nothing. A menu vessel left flying for 20 minutes has laid about 50,000 prisms, and the " +
-                 "load's frame carried all of them (Docs/PartySystem/BUGS.md B45). 0 = do not wait.")]
-        [SerializeField, Min(0f)] float trailReleaseMaxSeconds = 4f;
+        [Tooltip("Longest the host holds a scene load for the vessels' trail to be cleared, which started when the " +
+                 "exit began (slices sized to frames of about 0.25 s, SceneExitReleasePacer). It is a ceiling, not a " +
+                 "delay: a short trail is gone before the splash cover ends and holds nothing. 40 minutes in the menu " +
+                 "left 171,973 prisms, and at the old 4 s 161,322 of them were still alive in the load's frame " +
+                 "(Docs/PartySystem/BUGS.md B45). Guests wait behind their own splash. 0 = do not wait.")]
+        [SerializeField, Min(0f)] float trailReleaseMaxSeconds = 25f;
 
         [Tooltip("The most prisms' worth of plants and creatures the drain destroys in one frame, a whole plant at " +
                  "a time. With a frame budget below, the slice starts at 1,000 and grows or shrinks to that budget, " +
@@ -311,6 +312,10 @@ namespace CosmicShore.Core
                           $"IsListening={nm.IsListening}, IsServer={nm.IsServer}, IsClient={nm.IsClient}. " +
                           $"Server will replicate scene via Netcode.");
                 LoadInsights.Mark("SceneLoader deferred scene load to server (client waits for Netcode scene pull)");
+
+                // The splash is up and the host is clearing its own trail before it loads: clear this one in the
+                // same seconds, or it is all still here when the load arrives (B45).
+                InteractivePrismPoolManager.BeginReleaseAllForSceneExit();
                 ArmClientSceneFollowWatchdog(gameData.SceneName, "Game launch");
                 return;
             }
@@ -655,12 +660,14 @@ namespace CosmicShore.Core
             {
                 await sceneExitDrain;
             }
+            KeepMenuReturnInFlight();
 
             using (LoadInsights.Measure(LoadInsightCategory.ScriptedDelay,
                        "Trail release behind the splash", isWait: true))
             {
                 await WaitForTrailReleaseAsync();
             }
+            KeepMenuReturnInFlight();
 
             using (LoadInsights.Measure(LoadInsightCategory.ScriptedDelay,
                        "Guest vessels' last writes landing before their despawn", isWait: true))
@@ -716,9 +723,19 @@ namespace CosmicShore.Core
         }
 
         /// <summary>
-        /// Hold the load until the trail pools have handed their prisms back (they began at
+        /// Restarts the clock of <see cref="menuReturnInFlightSeconds"/> after a hold: it guards against a load that
+        /// never arrives, and the holds before the load can together last longer than it.
+        /// </summary>
+        void KeepMenuReturnInFlight()
+        {
+            if (_menuReturnStartedAt >= 0f) _menuReturnStartedAt = Time.unscaledTime;
+        }
+
+        /// <summary>
+        /// Hold the load until the trail pools have cleared their prisms (they began at
         /// <c>InvokeSceneTransition(false)</c>), or <see cref="trailReleaseMaxSeconds"/>. What is left then goes on
-        /// being released a slice a frame after the load, as it always did.
+        /// being released a small slice a frame after the load. The mark says how long the hold's worst frame was:
+        /// the frames of this hold are the ones the network lives on.
         /// </summary>
         async UniTask WaitForTrailReleaseAsync()
         {
@@ -727,13 +744,18 @@ namespace CosmicShore.Core
 
             float startedAt = Time.unscaledTime;
             float deadline = startedAt + trailReleaseMaxSeconds;
+            float worstFrame = 0f;
             while (InteractivePrismPoolManager.TotalPendingRelease > 0 && Time.unscaledTime < deadline)
+            {
                 await UniTask.Yield(PlayerLoopTiming.Update);
+                worstFrame = Mathf.Max(worstFrame, Time.unscaledDeltaTime);
+            }
 
             int left = InteractivePrismPoolManager.TotalPendingRelease;
             NetSessionRecorder.Mark("trailRelease",
-                left > 0 ? $"cut short at {trailReleaseMaxSeconds:0.0}s with {left} of {pendingAtStart} left"
-                         : $"{pendingAtStart} still out when the cover ended, back in {Time.unscaledTime - startedAt:0.0}s");
+                (left > 0 ? $"cut short at {trailReleaseMaxSeconds:0.0}s with {left} of {pendingAtStart} left"
+                          : $"{pendingAtStart} still out when the cover ended, back in {Time.unscaledTime - startedAt:0.0}s")
+                + $", worst frame {worstFrame:0.00}s");
         }
 
         /// <summary>
