@@ -46,6 +46,10 @@ FIELDS = """  rule: {{fileID: 11400000, guid: {rule}, type: 2}}
 # Spearline's seals and ruins use. scarabRuinDomains is left to the controller's initializer (Blue with a tint).
 SPAWNABLE_PRISM = lib.existing_guid("Assets/_Prefabs/Trails/SpawnablePrism.prefab")
 RUIN_FIELDS = f"  scarabRuinPrismPrefab: {{fileID: 4563009547826722997, guid: {SPAWNABLE_PRISM}, type: 3}}\n"
+# The paint the scenery and the ruins wear (Yash, 2026-12-29: Blue with a slight tint): Skim Race's scenery look.
+# On the controller, not the cell config, because the scene's cell config is shared with other races.
+SCENERY_LOOK = lib.existing_guid("Assets/_SO_Assets/Cell Configs/Time Game Scenery Look.asset")
+RUIN_FIELDS += f"  scarabSceneryLook: {{fileID: 11400000, guid: {SCENERY_LOOK}, type: 2}}\n"
 
 htr.author(dict(
     member="ScarabRally", display="Scarab Rally", hull="Scarab", class_id=lib.VESSEL_CLASS_ID["Scarab"],

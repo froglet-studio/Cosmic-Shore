@@ -27,10 +27,12 @@ and the first DOMAIN whose lead runner threads the last ring wins (golf: finish 
 | Environmental objects in shades of Blue with a slight tint of Jade, Gold and Ruby, so the real rings and switches stand out | Road, walls and berms are Blue. Scenery is Skim Race's sculptures with each piece's main colour turned Blue and its accent kept (62-73% Blue by prism count). The chevrons alone are Jade, Ruby and Gold, one colour a ring leg. The I4 ruins are two Blue to one tinted | `ScarabRallyScenery.Recolour`, `scarabRuinDomains` |
 | A pilot auto-selected for this Time game, so the sight on LB makes the rings more visible | NEEDLE is seated for the local pilot, and NEEDLE's sight (not built before) now marks every gate ring through mass, the next one brightest | `CallsignSet.objectiveSights`, `NeedleSight` |
 
-**Interpretations to confirm.** (1) "4 occurrences" as four race lengths. (2) "Slight tint": a prism's colour is its
-domain and kind and nothing else, so there is no per-prism tint to set; the tint is the accent share of each piece. If
-the Skim Race session (`claude/skim-race-env-colour-pilot`, not pushed when this was written) adds a real tint, the
-scenery adopts it in `Recolour`. (3) Skim Race's cell life per intensity (flora and fauna configs tied to its ribbon)
+**Interpretations to confirm.** (1) "4 occurrences" as four race lengths. (2) "Slight tint": the scenery and the I4 ruins wear Skim Race's scenery paint
+(`Time Game Scenery Look`, a `SceneryLookSO`: Blue with a 0.22 tint of each prism's own colour), set on the controller
+as `scarabSceneryLook` because this scene's cell config is shared with other races. With the paint the pieces keep
+Skim Race's colours under it; with the field empty they fall back to a recolour by domain (`Recolour`: main colour
+Blue, accent kept). The road, walls, berms and chevrons are plain domain prisms, so an obstacle reads as one. The
+cell's own flora and fauna are not painted here. (3) Skim Race's cell life per intensity (flora and fauna configs tied to its ribbon)
 is NOT brought over: the scenery here is the laid sculptures and the I4 ruins.
 
 ## The loop, in the Scarab's own terms

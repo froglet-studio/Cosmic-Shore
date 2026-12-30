@@ -46,10 +46,11 @@ namespace CosmicShore.Gameplay
         /// <summary>
         /// This lap's scenery into <paramref name="into"/> (appended), cell-local. <paramref name="ruins"/> and
         /// <paramref name="ruinLaid"/> are the garden ruins and which of them stand (null: none). Returns the number
-        /// of pieces laid.
+        /// of pieces laid. <paramref name="recolour"/> false keeps Skim Race's own colours, for a caller that paints the
+        /// scenery with a <c>SceneryLookSO</c> instead.
         /// </summary>
         public static int Lay(ScarabRallyLap lap, IReadOnlyList<SpearlineRuinPart> ruins, IReadOnlyList<bool> ruinLaid,
-                              List<SkimRaceSetPiecePart> into)
+                              List<SkimRaceSetPiecePart> into, bool recolour = true)
         {
             if (lap == null || into == null || lap.Count < 24) return 0;
             int n = lap.Count;
@@ -72,7 +73,7 @@ namespace CosmicShore.Gameplay
                 bool sculpture = raw[first].Shape is >= SkimRaceSetPieces.Cluster and <= SkimRaceSetPieces.Shell;
                 if (sculpture && Place(lap, raw, first, end, push, keep, balls, ruins, ruinLaid, piece))
                 {
-                    Recolour(piece);
+                    if (recolour) Recolour(piece);
                     into.AddRange(piece);
                     pieces++;
                 }
