@@ -13,7 +13,8 @@ Spec, research and judge panel: `Docs/GrizzlyTime/POWDER_KEGS_SPEC.md`. Code: `G
 `GrizzlyTimeController.Kegs.cs` (the partial that lays, breaks, regrows and credits them, the feedback),
 `GrizzlyTimeController.AI.cs` (the AI's aim and its Rush).
 
-**The loop.** Freeze a bomb in the keg, get round to the keg's EXIT side (you between the keg and the next ring), blow
+**The loop.** Put a bomb in the keg (since 2026-12-30 a TAP plants one 6 u ahead of the nose; a held pull still throws
+one to be frozen), get round to the keg's EXIT side (you between the keg and the next ring), blow
 it. One detonation opens the keg, clears the gate (a pilot within the credit radius of an OPEN keg clears its ring,
 `ThreadsGate`) and throws the hull down the next leg, because the launch pushes AWAY from the bomb. Where you stand when
 you blow it is your steering; the keg gives it a target. **The ring mouth still clears the gate**, so the old line is never closed
@@ -30,7 +31,7 @@ in, and `kegsAtGates` turns them off).
 - **Placement** is closed form, zero random draws, the same on every peer: 140 u from the ring centre, in the ring's
   plane, toward the corner's inside (the legs' bisector); a corner under 10° picks its side by a hash of the ring. A
   keg is 3 core cubes and a 12-slab hoop at 16 u (15 prisms) - its nearest prism sits 124 u from the ring centre, past
-  a full blast (100 u) fired in the mouth. **Mouths 96 / 84 / 74 / 66 u** (were 96 / 72 / 58 / 46): the mouth is the
+  a full blast (40 u since 2026-11-20; 100 u when this was laid) fired in the mouth. **Mouths 96 / 84 / 74 / 66 u** (were 96 / 72 / 58 / 46): the mouth is the
   safe line, no step over 15%.
 - **Chalk** (I2 up): 6 plain dots on the corner's inside of the exit lane, 70 u off it, 120-260 u down it - beyond a
   full blast at the keg, and at least 43 u from every ring-to-ring line over 400 seeds (the first cut's outside rail
@@ -111,7 +112,8 @@ runtime and tests, and `GrizzlyTimeKegsTests` (19) and `GrizzlyTimeCourseTests` 
   order counts as one; a Rush's own push (at most 120 u/s) never does (`BankShotMinPush` 150).
 - **Feedback.** Toast 302 "Rammed open ({0})" to the pilot whose ram it was (first and every 4th), the
   `kegRammedEvent` slot at the keg on every peer that opens it, and the hint (300) and card now say "bomb it, or Rush
-  through it", then "freeze a bomb in the keg, fly just past it toward the next ring and let go".
+  through it", then "plant a bomb in the keg, fly just past it toward the next ring and pop it" (reworded 2026-12-30
+  for plant and pop; it was "freeze a bomb in the keg ... and let go").
 - **The AI Rushes for pace, never to break** (Yash, 2026-11-17: an AI breaks only what it cannot pass, and the mouth
   is always open). One pure rule for every difficulty, `GrizzlyTimeKegs.AIShouldRush`: nose within 8° of the point it
   is STEERING at, 150 u of straight left, no launch pushing it, the Energy there with one gain tick to spare (so a peer
@@ -167,10 +169,10 @@ The environment update Spearline got (`SPEARLINE.md` §2a), on this circuit. **N
 
 The Grizzly is the fleet's slowest, tightest hull: it cruises at **50 u/s** and turns at
 `50 × 0.1 + 90` = **95 °/s** — a **30 u** circle. Everything past cruise is **riding its own
-blasts** (`R_VesselActions/GRIZZLY_TRIGGER_BOMBS.md`): LT and RT each fire a bomb, a second pull
-freezes it, the release detonates it, and a Grizzly inside its own blast is **thrown away from
-the bomb** — so the race is fire, freeze, fly past, blow it behind you. A full squeeze's blast
-(scale 200) hands over `200 / 1.2 s × 4.5` = 750 u/s at the bomb, eased 1.5 → 0.5 over a second
+blasts** (`R_VesselActions/GRIZZLY_TRIGGER_BOMBS.md`): a tap of LT or RT plants a bomb at the nose and the next pull
+pops it (a held pull throws one, a second pull freezes it, the release detonates it), and a Grizzly inside its own
+blast is **thrown away from the bomb** — so the race is plant, fly over, pop it behind you. A full squeeze's blast
+(scale 80) hands over `80 / 1.2 s × 11.25` = 750 u/s at the bomb, eased 1.5 → 0.5 over a second
 and clamped by the launch's own **300 u/s** ceiling (`selfLaunchCeiling` — three times the 100 u/s
 every other shove shares; the launch was tripled on 2026-10-08) — so a full launch ridden close
 sits on that ceiling for its whole second and carries the hull **~300 u**. Launching flat out:
@@ -189,7 +191,10 @@ question:
 | none | 50 | **30 u** | coasting — a pivot, once the last launch has carried its ~300 u |
 
 A launch taken into a corner throws you wide of it; a launch saved for after the corner costs the
-time it takes to fire, freeze and ride the next bomb. **Ammo, not the ceiling, sets the sustained
+time it takes to plant and ride the next bomb. **Plant and pop (2026-12-30) changed the powder sums below:** a pop
+from close behind gives 0.2 of the 0.35 back, so a pilot who pops cleanly spends 0.15 a launch and the pool no longer
+limits them; the numbers in this paragraph are the thrown bomb's and the pace of a clean-popping pilot or AI has not
+been measured. **Ammo, not the ceiling, sets the sustained
 pace:** a full launch costs 0.35 of a pool that refills at 0.15/s, so a pilot who launches as
 often as the pool allows averages ~180 u/s (cruise plus ~130 u/s of launch carry) and bursts to 350
 — the opening full pool is worth three launches. That is the Manta's Soar trade in Redline, with
@@ -261,8 +266,10 @@ until the kegs; they are 96 / 84 / 74 / 66 since 2026-11-11 (§0).
 trigger. In a race cut around the full-launch circle that would make every bot a 50 u/s obstacle —
 and an all-AI domain that cannot play is a defect. `GrizzlyTriggerBombExecutor` carries an
 **autopilot drive** (Redline's autopilot Soar, REDLINE.md §5, on the Grizzly's kit): while
-`AIPilot.AutoPilotEnabled` it fires a full bomb (about every 2.3 s), freezes it 18 u ahead, flies past it and detonates it 10 u behind — thrown forward, away
-from it — through the REPLICATED press/release, so every peer runs the same bomb. Gated on the pilot being an autopilot,
+`AIPilot.AutoPilotEnabled` it plants a full bomb 6 u ahead of its nose (a tap, since 2026-12-30; before that it fired
+one and froze it 4.6 u ahead), flies over it and pops it behind once the throw is aimed at the next ring — thrown forward, away
+from it. Its pops are mostly clean ones, so it gets powder back and can bomb more often than the old one every 2.3 s;
+its lap times (§0) were measured before that and are not measured again — through the REPLICATED press/release, so every peer runs the same bomb. Gated on the pilot being an autopilot,
 so the menu's lava-lamp Grizzly and a released companion bomb-jump too. `0` disables the drive.
 
 Two prefab defects had to go for any of that to matter (both on `Grizzly.prefab`, both from the
@@ -291,8 +298,8 @@ AI approach numbers are Redline's ratios on the Grizzly's 211 u circle: commit *
 | corner profile, spread, floor, mouth, presentation | `GrizzlyTimeCourse.ForIntensity` | §1, §3 |
 | AI commit / lead / through | scene → `GateRaceController` | 380 / 420 / 285 |
 | detection clamp | scene → `maxPlausibleSpeed` | **1400** (4× the 350 top speed) |
-| autopilot bomb-jump | `GrizzlyTriggerBombConfig.asset` → `aiFireStickBand` / `aiFreezeDistance` | 0.35 / 18 |
-| launch strength / ceiling | `GrizzlyTriggerBombConfig.asset` → `selfLaunchMultiplier` / `selfLaunchCeiling`; `maxBlastScale` | 4.5 / 300; 200 |
+| autopilot bomb-jump | `GrizzlyTriggerBombConfig.asset` → `aiFireStickBand` / `aiFreezeDistance` | 0.35 / 4.6 |
+| launch strength / ceiling | `GrizzlyTriggerBombConfig.asset` → `selfLaunchMultiplier` / `selfLaunchCeiling`; `maxBlastScale` | 11.25 / 300; 80 |
 | ammo (the sustained pace) | `Grizzly.prefab` Ammo `resourceGainRate`; `maxAmmoCost` | 0.15/s; 0.35 |
 | comeback rate | `ArcadeGameGrizzlyTime.asset` | **0.45** (4 gates behind buys 1.8 levels) |
 | course shell | scene → `courseOuterRadius` / `courseInnerRadiusFallback` | 1080 / 480 |
@@ -321,13 +328,14 @@ autopilot bomb-jump (on, and freezing inside its own blast) and the toybox roste
    clickable on a fresh account; Grizzly Time's launch panel pins the vessel to **Grizzly**.
 2. **Launch at intensity 1, 2 players.** Eight rings bloom in a closed loop; your next gate is
    lit and the objective arrow points at it.
-3. **Bomb-jump a lap.** Fire, freeze just ahead, ride the blast; alternate LT/RT. Each launch
+3. **Bomb-jump a lap.** Tap to plant, fly over it, tap again to pop it behind you; alternate LT/RT. A pop from close
+   behind gives powder back (the bar jumps up). The old way still works: hold and let go to throw, pull to freeze, let go. Each launch
    should throw you to ~350 for about a second and carry you ~300 u. At intensity 1 every corner
    can be taken with a launch running.
 4. **Lap wrap.** After gate 8 the lit ring returns to gate 1 and the goal row reads 8/16.
 5. **Intensity 4.** A median lap is a triangle: two near-hairpins that punish launching into
    them (you swing wide of the next mouth) and a third you can hold with most of a launch.
-6. **AI.** Add AI Grizzlies: they must **steer** (the `AIPilot` enable), **fire, freeze and ride
+6. **AI.** Add AI Grizzlies: they must **steer** (the `AIPilot` enable), **plant, fly over and pop
    bombs on the straights** (the autopilot bomb-jump), and complete more than one lap.
 7. **MPPM two clients.** Both see the same circuit; a client's gate reports are credited once;
    each peer sees the other's bombs at matching sizes.

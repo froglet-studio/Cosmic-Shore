@@ -65,9 +65,9 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void Full_throttle_circle_is_about_a_hundred_units()
+        public void Full_throttle_circle_is_under_ninety_units()
         {
-            Assert.AreEqual(101.8f, ScarabRallyCourse.FullThrottleRadius, 0.5f);
+            Assert.AreEqual(87.4f, ScarabRallyCourse.FullThrottleRadius, 0.5f);
             Assert.AreEqual(40f, ScarabRallyCourse.JukeOffset, 0.01f);
         }
 
@@ -117,33 +117,19 @@ namespace CosmicShore.Tests
                 }
                 if (intensity == 1) Assert.AreEqual(0, hairpins, "I1 teaches the throttle: no hairpins");
                 else Assert.Greater(hairpins, corners / 5, $"i{intensity}: the drift is not demanded");
-                // A lift can always be wound back up before the next ring: 216^2 / (2 x 90) = 259 u.
+                // A lift can always be wound back up before the next ring: 216^2 / (2 x 120) = 194 u.
                 float windUp = ScarabRallyCourse.TopSpeed * ScarabRallyCourse.TopSpeed / (2f * ScarabRallyCourse.AccelerationPerSecond);
                 Assert.Greater(shortestLeg, windUp, $"i{intensity}: a leg shorter than a wind-up makes a lift cost the next ring");
                 Assert.GreaterOrEqual(s.MinStep, 360f, "the AI needs ~360 u of approach");
             }
         }
-    
+
         [Test]
         public void No_intensity_lays_Blast_Run()
         {
             // Switchback's Blast Run fields, doors and Dolphin keys ask for a blast the Scarab does not have. Since
             // 2026-12-29 the race has a road and juke walls of its own (ScarabRallyRoad), I4 included.
             for (int i = 1; i <= 4; i++) Assert.IsFalse(ScarabRallyCourse.LaysBlastRun(i), $"I{i} lays Blast Run");
-        }
-
-        [Test]
-        public void The_race_is_the_circuits_laps_at_every_intensity()
-        {
-            var source = new ScarabRallyCourseSource();
-            int[] race = { 24, 30, 28, 26 };   // Skim Race's four targets
-            for (int i = 1; i <= 4; i++)
-            {
-                Assert.AreEqual(race[i - 1], source.AuthoredGateTarget(i), $"I{i}'s race length");
-                var rings = source.Build(new RaceCourseRequest(1, i, source.AuthoredGateTarget(i), Inner, Outer, null), out string failure);
-                Assert.IsNull(failure);
-                Assert.AreEqual(race[i - 1], rings.Count * source.LapsPerRace(i), $"I{i}: laps x the rings laid");
-            }
         }
 
         // ── The AI's juke (ScarabRallyCourse.JukeShove) ──

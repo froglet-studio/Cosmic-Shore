@@ -34,8 +34,8 @@ namespace CosmicShore.Gameplay
 
         static int Rung(int intensity) => Mathf.Clamp(intensity, 1, 4) - 1;
 
-        /// <summary>How many of Skim Race's pieces are asked for: 0.3, 0.8, 1, 1.</summary>
-        public static float Density(int intensity) => new[] { 0.3f, 0.8f, 1f, 1f }[Rung(intensity)];
+        /// <summary>How many of Skim Race's pieces are asked for: 0.2, 0.8, 1, 1.</summary>
+        public static float Density(int intensity) => new[] { 0.2f, 0.8f, 1f, 1f }[Rung(intensity)];
 
         /// <summary>The clear water between the kerb and the nearest scenery prism (u): 40, 22, 14, 10.</summary>
         public static float RoadGap(int intensity) => new[] { 40f, 22f, 14f, 10f }[Rung(intensity)];

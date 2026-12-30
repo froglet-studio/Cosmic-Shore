@@ -24,6 +24,7 @@ or write to the backend goes through Shombith first.
 | `Commerce/entitlements.js` | Paid content, kept apart from fair play (R14): episode tokens and owned episodes in the protected key `PLAYER_ENTITLEMENTS`. A token is created only from an order its storefront confirmed, counted from the script's own `STORE` table, once per order | T3 |
 | `Commerce/entitlements.test.cjs` | `node Tools/UGS/Commerce/entitlements.test.cjs` | T3 |
 | (no file) | Game Center sign-in on iOS is a dashboard identity provider plus `Assets/Resources/MobileSignInConfig.asset`, below | T1 |
+| (no file) | Sign in with Google (desktop and Android) is a dashboard identity provider plus `Assets/Resources/GoogleSignInConfig.asset`, below | sign-in |
 | `CloudCode/launch-flags.js` | The live flags every build reads once after sign-in: the remote kill switches for the five gates, the minimum and recommended versions with their update links, disabled modes and an optional message. The flags are set only here (`Docs/LAUNCH/LIVE_FLAGS.md`) | launch |
 | `CloudCode/launch-flags.test.cjs` | `node Tools/UGS/CloudCode/launch-flags.test.cjs`: refuses an invalid flags document (semver, kill-switch names, GameModes names) | launch |
 | `CloudCode/tumult-pilots.js` | The player's own Tumult pilots for their crew (at most five, one per callsign), read from Tumult's Worker with the UGS secret `TUMULT_SYNC_SECRET`; answers `linked: false` when no Tumult account signs in with this Cosmic Shore account (`Docs/Pilots/TUMULT_PILOTS.md`) | pilots |
@@ -291,6 +292,13 @@ Off in the game: `MobileSignInConfig` ships `signInWithPlayGames: 0` with both i
 `Assets/Plugins/Android/PlayGamesSignIn.androidlib` (a Java bridge plus one dependency, Google's
 `play-services-games-v2` 22.1.0). The library's own start-up provider is removed from the manifest, so Play Games
 starts only when the switch is on. It uses Play Games' automatic sign-in only and never shows a sign-in screen.
+(Until 2026-12-29 that removal did nothing, because Gradle never read the library's manifest, and a release build's
+shrinker dropped the bridge; both are fixed in the library's `build.gradle` and `consumer-rules.pro`, and neither fix has
+been through Unity's own build yet: `Docs/UNITY_VERIFICATION_CHECKLIST.md`.)
+
+An `.androidlib` with its own `build.gradle` needs two things Unity does not add: `sourceSets.main.manifest.srcFile
+'AndroidManifest.xml'` (or Gradle builds it with an empty manifest), and a `consumerProguardFiles` keep rule for every
+class C# calls by name (or a release build removes it).
 
 1. **Google Play Console:** the app > Grow users > Play Games Services > Setup and management > Configuration. Create
    the Play Games Services project. Add credentials:
@@ -305,6 +313,68 @@ starts only when the switch is on. It uses Play Games' automatic sign-in only an
 4. Build to an Android phone signed in to Play Games (a tester account on the Play Games Services testers list while
    the project is unpublished) and run the "Play Games sign-in" checks in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
 5. **Production:** publish the Play Games Services project, add the provider to production, ship with the config on.
+
+## Switching on Sign in with Google (the Google button; Windows, macOS, Linux, the editor, Android)
+
+Off in the game: `GoogleSignInConfig` ships `signInWithGoogle: 0` with no client ID, so the Google button of the sign-in
+window and the Google row of Settings > Account stay locked. Code: `Assets/_Scripts/System/Systems/Authentication/Google*.cs`
+(`GooglePlatformSignIn` is the provider; no Unity package). On a computer the player chooses a Google account in their
+own browser ("Finish in your browser"), Google posts an ID token back to `127.0.0.1` on the player's computer, and UGS
+signs in with it (`SignInWithGoogleAsync`). The game asks Google for the account's ID only (`scope: openid`): no email,
+no name.
+
+On Android the player chooses the account on Google's own sheet over the game (Credential Manager's "Sign in with
+Google"; `GoogleAndroidSignIn.cs` and the Java bridge in `Assets/Plugins/Android/GoogleSignIn.androidlib`). It asks for a
+token for the SAME Web application client, so one Google account is one pilot on a phone and on a computer. It has a
+switch of its own (`androidSignIn`), because Google refuses on the phone until step 5 is done. A phone cannot close the
+game, so on Android there is no "fly the other pilot" and no sign-out: a Google account that already has a pilot cannot
+be linked to a second one there, and the row says the link did not work.
+
+This is NOT Google Play Games (above): that one is silent, Android only and a different UGS provider, so the same person
+is a different pilot there until one is linked to the other. iOS and the browser Toybox keep the Google button locked:
+Google does not allow the `127.0.0.1` hand-back for phone apps, and iOS needs Google's own SDK (a CocoaPods dependency,
+not added).
+
+1. **Google Cloud console** (any project the studio owns; the Play Games one will do): APIs & Services > OAuth consent
+   screen, set up as External with the game's name. Then Credentials > Create credentials > OAuth client ID, type **Web
+   application**. Under **Authorized redirect URIs** add exactly these three, with no slash and no path after the port:
+   `http://127.0.0.1:51731`, `http://127.0.0.1:51732`, `http://127.0.0.1:51733` (the `loopbackPorts` of the config; the
+   game uses the first that is free). Copy the **client ID** (`…apps.googleusercontent.com`). The client secret is never
+   used and must not be put in the repo.
+2. **UGS dashboard**, development environment (through Shombith, who owns the backend): Player Authentication > Identity
+   providers > Add > **Google**, with that client ID. UGS takes a Google sign-in only when it was made for this ID.
+3. **The game:** in `Assets/Resources/GoogleSignInConfig.asset`, paste the ID into `webClientId` and tick
+   `signInWithGoogle`. Run the "Sign in with Google" checks in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
+4. **Production:** publish the consent screen (while it is in Testing only the listed test accounts can sign in), add
+   the provider to production, ship with the config on.
+5. **Android** (after steps 1 to 3): in the SAME Google Cloud project, Credentials > Create credentials > OAuth client
+   ID, type **Android**, package name `com.FrogletGames.CosmicShore`, and the **SHA-1** of the key the build is signed
+   with. One Android client per key: Play's app signing key (Play Console > App integrity > App signing) for anything
+   installed from Play, the upload key for a release build installed by hand, and the debug keystore for a development
+   build (`keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android`). Nothing
+   from these clients goes in the game: Google only checks that the app asking is one it knows. Then tick
+   `androidSignIn` and run the Android checks in `Docs/UNITY_VERIFICATION_CHECKLIST.md`. The phone needs Google Play
+   services; with no Google account on it, Google's sheet offers to add one.
+
+What the Android library adds to the build (measured in a Gradle build of the library and a stand-in app, AGP 8.10):
+three Gradle dependencies, `androidx.credentials:credentials:1.6.0`, `androidx.credentials:credentials-play-services-auth:1.6.0`
+(Apache-2.0) and `com.google.android.libraries.identity.googleid:googleid:1.2.1` (Android SDK licence), which bring
+Google Play services Auth and AndroidX with them; about 1.5 MB after shrinking; two permissions the game never uses
+and Android never asks the player for, `USE_BIOMETRIC` and `USE_FINGERPRINT` (AndroidX Biometric comes with Credential
+Manager; a `<uses-permission ... tools:node="remove" />` line for each in `GoogleSignIn.androidlib/AndroidManifest.xml`
+takes them out, tried in Gradle; not done, because sign-in has never run on a phone without them); Google's hidden
+sign-in activities; and
+`androidx.startup`'s provider, which runs AndroidX's profile installer at launch. The bridge's names are kept from the
+release shrinker by the library's `consumer-rules.pro`.
+
+Why a Web application client and not a Desktop one: UGS's Google provider holds ONE client ID and takes only tokens made
+for it, and the phone SDKs can only ask for a token made for a Web application client. A Desktop client's tokens carry
+its own ID, so desktop and phone could never be the same pilot. A Web application client's code exchange needs its
+secret, which a game cannot keep, so the game asks for the ID token itself (`response_type=id_token`, `form_post`),
+bound to the request by `state` and `nonce`.
+
+Adding `profile` to `scope` shows the Google account's name on the Account row (for that launch only, never saved). It
+is personal data: `Docs/Legal` and the store labels must name it before it is switched on.
 
 ## Switching on server-owned episode tokens (T3)
 

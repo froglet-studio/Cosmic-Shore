@@ -41,24 +41,26 @@ namespace CosmicShore.Gameplay
     /// track so we can use either the track or the objects to skim faster", "in intensity 2, 3, 4 things need to be
     /// more closer to the track", "beautiful colors using our jade, gold and ruby").
     ///
-    /// <para><b>Two families.</b> Pieces ON the track stand round a stretch of the ribbon between two crystal markers:
-    /// an <b>arch</b> (a ring to fly through), a <b>canopy</b> (a roof of slats over one face, low enough that a hull
-    /// between plate and roof skims both), a <b>rib tunnel</b> (the ribs and spine of a great creature, narrowing to
-    /// its tail), a <b>vine</b> (strands wound round the ribbon) and a <b>slalom</b> (spires through the ribbon's
-    /// plane, close beside the plate). SCULPTURES stand beside it: a <b>crystal cluster</b>, a <b>jellyfish</b>
-    /// whose tentacles trail to the lane, a <b>fish school</b> swimming along the track, a <b>coral fan</b> and a
-    /// <b>shell</b>. Every one is ordinary prism mass with the game's own rules: a skimmer reads it, a hull breaks
-    /// it, a grazer may eat it, and nothing grows back.</para>
+    /// <para><b>Three families.</b> Pieces ON the track stand round a stretch of the ribbon between two crystal
+    /// markers: an <b>arch</b> (a ring to fly through), a <b>canopy</b> (a roof of slats over one face, low enough that
+    /// a hull between plate and roof skims both), a <b>rib tunnel</b> (the ribs and spine of a great creature,
+    /// narrowing to its tail), a <b>vine</b> (strands wound round the ribbon), a <b>slalom</b> (spires through the
+    /// ribbon's plane, close beside the plate), a <b>fence</b> (posts along one edge) and <b>jaws</b> (a tunnel with
+    /// live teeth). A CUTOFF is a row of stepping stones straight across a bend. Those three, and which face a canopy
+    /// hangs over, are the race's choices (<c>SkimRaceSetPieceChoices.cs</c>, SKIMRACE.md §5e). SCULPTURES stand beside
+    /// it: a <b>crystal cluster</b>, a <b>jellyfish</b> whose tentacles trail to the lane, a <b>fish school</b>
+    /// swimming along the track, a <b>coral fan</b> and a <b>shell</b>. Every one is ordinary prism mass with the
+    /// game's own rules: a skimmer reads it, a hull breaks it, a grazer may eat it, and nothing grows back.</para>
     ///
     /// <para><b>The ladder</b> (<see cref="ForIntensity"/>): from I1 to I4 the arches and tunnels tighten, the canopy
-    /// comes down, the sculptures move in from 70 u to 13 u, and more of their tips are live (danger prisms, which
-    /// pay a Time 5 skimmer ten times over and slow any hull that touches them).</para>
+    /// comes down, the sculptures move in from 120 u to 13 u, and more is live (danger prisms, which pay a Time 5
+    /// skimmer ten times over and stop any hull that touches them). I1 introduces the vessel, I2 and I3 ask the pilot to
+    /// think, I4 is the boss (Bidipta, 2026-12-29).</para>
     ///
-    /// <para><b>Rules every prism keeps.</b> No prism within <see cref="RingKeep"/> of the ribbon near a crystal
-    /// marker (<see cref="ZoneBlocks"/> blocks each way), so every ring is taken in open water. No prism nearer the
-    /// ribbon's centre line than its own lane, on ANY pass of the ribbon. Sculptures also keep outside whatever
-    /// stands on the track beside them, off each other, off the planting sites, off the garden ruins and (at I4) out
-    /// of the nucleus.</para>
+    /// <para><b>Rules every prism keeps.</b> No prism within <see cref="RingKeep"/> of the ribbon near a ring (<see
+    /// cref="ZoneBlocks"/> blocks each way), so every ring is taken in open water. No prism nearer the ribbon's centre
+    /// line than its own lane, on ANY pass of the ribbon. Sculptures also keep outside whatever stands on the track
+    /// beside them, off each other, off the planting sites, off the garden ruins and (at I4) out of the nucleus.</para>
     ///
     /// <para><b>Colour.</b> Each piece is one of Jade, Ruby and Gold with a second as its accent: the colour with the
     /// least volume laid so far, so the three teams meet the same share of each colour round a lap. A hull is not
@@ -74,9 +76,9 @@ namespace CosmicShore.Gameplay
     public static partial class SkimRaceSetPieces
     {
         public const int Arch = 0, Canopy = 1, RibTunnel = 2, Vine = 3, Slalom = 4,
-                         Cluster = 5, Jellyfish = 6, FishSchool = 7, CoralFan = 8, Shell = 9;
-        public const int ShapeCount = 10;
-        const int FirstSculpture = Cluster;
+                         Cluster = 5, Jellyfish = 6, FishSchool = 7, CoralFan = 8, Shell = 9,
+                         Fence = 10, Jaws = 11, Cutoff = 12;
+        public const int ShapeCount = 13;
 
         /// <summary>Ribbon blocks each way of a crystal marker that count as its ring's water: a ring is placed up
         /// to 30 u along the track from its anchor (<c>SkimRaceHoops</c>), and its mouth is up to 24 u across. Four
@@ -95,6 +97,9 @@ namespace CosmicShore.Gameplay
         /// <summary>A sculpture keeps this far (u) outside whatever stands on the track beside it.</summary>
         public const float BesideGap = 4f;
 
+        /// <summary>A sculpture's whole reach keeps this far (u) off a stepping stone, so the cut is flown in the open.</summary>
+        public const float StoneClear = 16f;
+
         /// <summary>A sculpture's prisms keep this far (u) off a garden ruin's prisms, and its whole reach this far
         /// off a planting site.</summary>
         public const float RuinGap = 3f, SiteGap = 20f;
@@ -111,8 +116,23 @@ namespace CosmicShore.Gameplay
             public float SlotLength;
             /// <summary>Share of slots that carry a piece on the track (0..1).</summary>
             public float OnTrack;
-            /// <summary>How often each track shape is drawn, in the order arch, canopy, rib tunnel, vine, slalom.</summary>
-            public int ArchWeight, CanopyWeight, RibWeight, VineWeight, SlalomWeight;
+            /// <summary>The rung (1-4): the rings' faces are read from it (<see cref="SkimRaceHoops.FaceAt"/>).</summary>
+            public int Intensity;
+            /// <summary>How often each track shape is drawn, in the order arch, canopy, rib tunnel, vine, slalom, fence, jaws.</summary>
+            public int ArchWeight, CanopyWeight, RibWeight, VineWeight, SlalomWeight, FenceWeight, JawsWeight;
+            /// <summary>Which face a canopy hangs over, and every which slat of it is live; 0 = none.</summary>
+            public RoofFace Roof;
+            public int LiveSlatEvery;
+            /// <summary>The fence changes to the other edge halfway along.</summary>
+            public bool FenceSwaps;
+            /// <summary>How near the ribbon's centre line the tips of the jaws' teeth come (u).</summary>
+            public float ToothReach;
+            /// <summary>A leg between two rings that the straight line shortens by at least this share carries stepping
+            /// stones along it; 0 = no stones. With the stones' spacing (u) and every which one is live.</summary>
+            public float CutoffSaving, StoneSpacing;
+            public int LiveStoneEvery;
+            /// <summary>Share of the lap, at its end, that carries only slaloms and jaws, on every slot.</summary>
+            public float Finale;
             /// <summary>The arch's radius (u).</summary>
             public float ArchRadius;
             /// <summary>The rib tunnel's radius at its head and at its tail (u).</summary>
@@ -142,7 +162,7 @@ namespace CosmicShore.Gameplay
             public float FarMin, FarSpan;
             /// <summary>Share of sculpture tips that are live (danger prisms), 0..1.</summary>
             public float LiveTips;
-            /// <summary>Every this-many-th slalom spire is live; 0 = none.</summary>
+            /// <summary>Every this-many-th slalom spire or fence post is live; 0 = none.</summary>
             public int LiveSpireEvery;
             /// <summary>No prism within this distance (u) of the cell's centre; 0 = no such rule on this rung.</summary>
             public float CoreRadius;
@@ -154,50 +174,66 @@ namespace CosmicShore.Gameplay
             switch (Mathf.Clamp(intensity, 1, 4))
             {
                 case 1:
+                    // The first race teaches the vessel, not the obstacles (Bidipta, 2026-12-29): half the set pieces,
+                    // nothing over or round the track but a few wide arches, every sculpture well off it.
                     return new Rung
                     {
-                        SlotLength = 200f, OnTrack = 0.75f,
-                        ArchWeight = 5, CanopyWeight = 2, RibWeight = 2,
-                        ArchRadius = 70f, RibHead = 64f, RibTail = 44f, CanopyHeight = 16f, CanopyBlocks = 8,
-                        Sculptures = 1.8f,
+                        Intensity = 1,
+                        SlotLength = 200f, OnTrack = 0.35f,
+                        ArchWeight = 1,
+                        ArchRadius = 90f,
+                        Sculptures = 1f,
                         ClusterWeight = 4, JellyfishWeight = 2, FishWeight = 2, CoralWeight = 2, ShellWeight = 1,
-                        Lane = 60f, NearMin = 70f, NearSpan = 110f, Size = 1.5f,
-                        Landmarks = 6, FarMin = 200f, FarSpan = 220f,
+                        Lane = 110f, NearMin = 120f, NearSpan = 130f, Size = 1.5f,
+                        Landmarks = 3, FarMin = 250f, FarSpan = 220f,
                     };
                 case 2:
+                    // Read the track: the pay is on the side the next ring wants, and the other line is always open.
                     return new Rung
                     {
-                        SlotLength = 170f, OnTrack = 0.9f,
-                        ArchWeight = 3, CanopyWeight = 3, RibWeight = 2, VineWeight = 2,
-                        ArchRadius = 46f, RibHead = 46f, RibTail = 30f, CanopyHeight = 14f, CanopyBlocks = 10,
-                        VineRadius = 30f,
-                        Sculptures = 1.9f,
+                        Intensity = 2,
+                        SlotLength = 170f, OnTrack = 0.8f,
+                        ArchWeight = 1, CanopyWeight = 3, FenceWeight = 3,
+                        ArchRadius = 60f,
+                        CanopyHeight = 12.5f, CanopyBlocks = 9, Roof = RoofFace.NextRing, LiveSlatEvery = 4,
+                        SlalomSide = 12.5f, LiveSpireEvery = 3,
+                        CutoffSaving = 0.045f, StoneSpacing = 24f, LiveStoneEvery = 4,
+                        Sculptures = 1.2f,
                         ClusterWeight = 4, JellyfishWeight = 2, FishWeight = 2, CoralWeight = 3, ShellWeight = 1,
-                        Lane = 26f, NearMin = 30f, NearSpan = 50f, Size = 1.15f, LiveTips = 0.2f,
-                        Landmarks = 6, FarMin = 150f, FarSpan = 170f,
+                        Lane = 50f, NearMin = 56f, NearSpan = 70f, Size = 1.15f,
+                        Landmarks = 6, FarMin = 160f, FarSpan = 170f,
                     };
                 case 3:
+                    // Think two moves ahead: the pay is on the wrong side for the next ring.
                     return new Rung
                     {
-                        SlotLength = 150f, OnTrack = 0.95f,
-                        ArchWeight = 2, CanopyWeight = 3, RibWeight = 2, VineWeight = 2, SlalomWeight = 2,
-                        ArchRadius = 34f, RibHead = 36f, RibTail = 24f, CanopyHeight = 13f, CanopyBlocks = 12,
-                        VineRadius = 22f, SlalomSide = 12f,
-                        Sculptures = 1.6f,
+                        Intensity = 3,
+                        SlotLength = 150f, OnTrack = 0.9f,
+                        ArchWeight = 1, CanopyWeight = 4, RibWeight = 1, FenceWeight = 4,
+                        ArchRadius = 44f, RibHead = 42f, RibTail = 30f,
+                        CanopyHeight = 12f, CanopyBlocks = 12, Roof = RoofFace.AwayFromNextRing, LiveSlatEvery = 3,
+                        SlalomSide = 11.5f, LiveSpireEvery = 2, FenceSwaps = true,
+                        CutoffSaving = 0.06f, StoneSpacing = 27f, LiveStoneEvery = 3,
+                        Sculptures = 0.9f,
                         ClusterWeight = 5, JellyfishWeight = 2, FishWeight = 2, CoralWeight = 3, ShellWeight = 1,
-                        Lane = 16f, NearMin = 18f, NearSpan = 36f, Size = 1f, LiveTips = 0.33f,
-                        Landmarks = 10, FarMin = 120f, FarSpan = 140f,
+                        Lane = 34f, NearMin = 38f, NearSpan = 50f, Size = 1f,
+                        Landmarks = 10, FarMin = 130f, FarSpan = 140f,
                     };
                 default:
+                    // The boss: no face is free, everything near is live, and the end of the lap never lets go.
                     return new Rung
                     {
-                        SlotLength = 150f, OnTrack = 0.9f,
-                        ArchWeight = 2, CanopyWeight = 3, RibWeight = 2, VineWeight = 2, SlalomWeight = 3,
-                        ArchRadius = 26f, RibHead = 30f, RibTail = 20f, CanopyHeight = 12f, CanopyBlocks = 14,
-                        VineRadius = 17f, SlalomSide = 10.5f,
-                        Sculptures = 1.2f,
+                        Intensity = 4,
+                        SlotLength = 150f, OnTrack = 1f,
+                        CanopyWeight = 3, VineWeight = 1, SlalomWeight = 3, JawsWeight = 4,
+                        RibHead = 30f, RibTail = 20f, ArchRadius = 26f, ToothReach = 9.5f,
+                        CanopyHeight = 10f, CanopyBlocks = 14, Roof = RoofFace.Both, LiveSlatEvery = 4,
+                        VineRadius = 17f, SlalomSide = 10f, LiveSpireEvery = 1,
+                        CutoffSaving = 0.06f, StoneSpacing = 30f, LiveStoneEvery = 2,
+                        Finale = 0.25f,
+                        Sculptures = 0.9f,
                         ClusterWeight = 5, JellyfishWeight = 2, FishWeight = 1, CoralWeight = 3, ShellWeight = 1,
-                        Lane = 12f, NearMin = 13f, NearSpan = 30f, Size = 0.9f, LiveTips = 0.45f, LiveSpireEvery = 3,
+                        Lane = 12f, NearMin = 13f, NearSpan = 30f, Size = 0.9f, LiveTips = 0.45f,
                         Landmarks = 8, FarMin = 110f, FarSpan = 130f,
                         CoreRadius = SkimRaceRuins.CoreRadius,
                     };
@@ -207,8 +243,9 @@ namespace CosmicShore.Gameplay
         /// <summary>
         /// Lay one lap's set pieces, in the ribbon's space, into <paramref name="into"/> (appended). Returns how many
         /// prisms were laid. <paramref name="ribbon"/> is the ribbon's blocks in lay order (closed),
-        /// <paramref name="normals"/> each block's face normal and <paramref name="markers"/> which blocks mark a
-        /// crystal; <paramref name="core"/> is the cell's centre. <paramref name="sites"/> (planting sites) and
+        /// <paramref name="normals"/> each block's face normal and <paramref name="markers"/> which blocks the
+        /// rings stand at (<see cref="RingBlocks"/>; at I1 the crystal markers); <paramref name="core"/> is the cell's
+        /// centre. <paramref name="sites"/> (planting sites) and
         /// <paramref name="ruins"/> (the garden ruins' standing prisms) are kept clear of and may be null.
         /// <paramref name="density"/> scales how many pieces are laid, never where a laid one stands.
         /// </summary>
@@ -225,13 +262,16 @@ namespace CosmicShore.Gameplay
             var course = new Course(ribbon, normals, markers, core, rung, sites, ruins);
             var slots = Slots(course, rung);
 
+            var cutoffs = Cutoffs(course, rung);
+
             // On the track first: what stands there decides how near a sculpture may come.
             var build = new Builder();
             int lastShape = -1, pieces = 0;
             for (int k = 0; k < slots.Count; k++)
             {
-                if (H(seed, 10, k, 0) >= rung.OnTrack * density) continue;
-                int shape = PickTrackShape(rung, seed, k, lastShape);
+                bool finale = course.LapShare(slots[k].First) >= 1f - rung.Finale;
+                if (H(seed, 10, k, 0) >= (finale ? 1f : rung.OnTrack) * density) continue;
+                int shape = PickTrackShape(finale ? Finale(rung) : course.InLeg(slots[k], cutoffs) ? Low(rung) : rung, seed, k, lastShape);
                 if (shape < 0) continue;
                 build.Begin(pieces, shape);
                 float reach = LayTrackShape(course, rung, slots[k], shape, seed, k, build);
@@ -242,8 +282,21 @@ namespace CosmicShore.Gameplay
                 pieces++;
             }
 
+            var placed = new List<Ball>();   // the reach of every sculpture and stepping stone laid so far
+
+            // Stepping stones across the bends worth cutting, clear of what stands on the track.
+            for (int c = 0; c < cutoffs.Count; c++)
+            {
+                if (H(seed, 12, c, 0) >= density) continue;
+                build.Begin(pieces, Cutoff);
+                LayCutoff(course, rung, cutoffs[c], build);
+                if (!course.Keep(build, 0.3f, true)) continue;
+                for (int s = 0; s < build.Parts.Count; s++) placed.Add(new Ball(build.Parts[s].Position, StoneClear));
+                build.Flush(into);
+                pieces++;
+            }
+
             // Landmarks out in the open water, spread evenly round the lap.
-            var placed = new List<Ball>();   // the reach of every sculpture laid so far
             int landmarks = Mathf.RoundToInt(rung.Landmarks * density);
             for (int m = 0; m < landmarks; m++)
             {
@@ -370,7 +423,8 @@ namespace CosmicShore.Gameplay
 
         static int PickTrackShape(in Rung rung, int seed, int slot, int last)
         {
-            int total = rung.ArchWeight + rung.CanopyWeight + rung.RibWeight + rung.VineWeight + rung.SlalomWeight;
+            int total = rung.ArchWeight + rung.CanopyWeight + rung.RibWeight + rung.VineWeight + rung.SlalomWeight
+                        + rung.FenceWeight + rung.JawsWeight;
             if (total <= 0) return -1;
             int shape = -1;
             for (int roll = 0; roll < 4; roll++)
@@ -380,10 +434,49 @@ namespace CosmicShore.Gameplay
                 else if ((pick -= rung.ArchWeight) < rung.CanopyWeight) shape = Canopy;
                 else if ((pick -= rung.CanopyWeight) < rung.RibWeight) shape = RibTunnel;
                 else if ((pick -= rung.RibWeight) < rung.VineWeight) shape = Vine;
-                else shape = Slalom;
+                else if ((pick -= rung.VineWeight) < rung.SlalomWeight) shape = Slalom;
+                else if ((pick -= rung.SlalomWeight) < rung.FenceWeight) shape = Fence;
+                else shape = Jaws;
                 if (shape != last) break;
             }
             return shape;
+        }
+
+        /// <summary>The rung with only the shapes that hug the track: what may stand on a leg that is also cut, so the
+        /// stones beside it have their water.</summary>
+        static Rung Low(Rung rung)
+        {
+            rung.ArchWeight = rung.RibWeight = rung.VineWeight = rung.JawsWeight = 0;
+            return rung;
+        }
+
+        /// <summary>The rung at the end of its lap: slaloms and jaws, nothing else.</summary>
+        static Rung Finale(Rung rung)
+        {
+            rung.ArchWeight = rung.CanopyWeight = rung.RibWeight = rung.VineWeight = rung.FenceWeight = 0;
+            return rung;
+        }
+
+        /// <summary>Mark in <paramref name="into"/> (cleared first) the ribbon block nearest each ring anchor: where a
+        /// ring really stands. The crystal markers do not say: I3 marks 28 waypoints and rings 14 of them, and I2's
+        /// rings stand five to nine blocks past their markers.</summary>
+        public static void RingBlocks(IReadOnlyList<Vector3> ribbon, IReadOnlyList<Vector3> anchors, List<bool> into)
+        {
+            into.Clear();
+            for (int i = 0; i < ribbon.Count; i++) into.Add(false);
+            for (int a = 0; a < anchors.Count; a++)
+            {
+                int best = -1;
+                float nearest = float.MaxValue;
+                for (int i = 0; i < ribbon.Count; i++)
+                {
+                    float sqr = (ribbon[i] - anchors[a]).sqrMagnitude;
+                    if (sqr >= nearest) continue;
+                    nearest = sqr;
+                    best = i;
+                }
+                if (best >= 0) into[best] = true;
+            }
         }
 
         static int PickSculpture(in Rung rung, int seed, int key)
@@ -407,6 +500,10 @@ namespace CosmicShore.Gameplay
             public readonly Vector3[] T, Up, Side;
             public readonly bool[] Zone;
             public readonly float Spacing;
+            /// <summary>The blocks the rings stand at, in lap order.</summary>
+            public readonly List<int> Rings = new();
+            readonly float[] _arc;       // the distance (u) along the ribbon to each block
+            readonly float _lap;
             readonly float[] _claimed;   // how far (u) a piece on the track reaches from the centre line at each block
             readonly Vector3 _core;
             readonly Rung _rung;
@@ -425,6 +522,7 @@ namespace CosmicShore.Gameplay
                 Side = new Vector3[N];
                 Zone = new bool[N];
                 _claimed = new float[N];
+                _arc = new float[N];
                 _core = core;
                 _rung = rung;
                 _sites = sites;
@@ -441,14 +539,57 @@ namespace CosmicShore.Gameplay
                     T[i] = t;
                     Up[i] = up;
                     Side[i] = Vector3.Cross(t, up).normalized;
+                    _arc[i] = lap;
                     lap += (ribbon[(i + 1) % N] - ribbon[i]).magnitude;
                     if (!markers[i]) continue;
+                    Rings.Add(i);
                     for (int z = -ZoneBlocks; z <= ZoneBlocks; z++) Zone[((i + z) % N + N) % N] = true;
                 }
                 Spacing = lap / N;
+                _lap = lap;
             }
 
             public int Wrap(int i) => ((i % N) + N) % N;
+
+            /// <summary>How far round the lap block <paramref name="i"/> is, 0..1.</summary>
+            public float LapShare(int i) => _arc[Wrap(i)] / _lap;
+
+            /// <summary>The face (+1 or -1) of the first ring at or after block <paramref name="i"/>.</summary>
+            public float NextRingFace(int i, int intensity)
+            {
+                if (Rings.Count == 0) return 1f;
+                i = Wrap(i);
+                int ring = Rings[0];
+                for (int r = 0; r < Rings.Count; r++)
+                    if (Rings[r] >= i) { ring = Rings[r]; break; }
+                return SkimRaceHoops.FaceAt(_arc[ring], _lap, intensity);
+            }
+
+            /// <summary>Which edge of the plate (+1 or -1 along <see cref="Side"/>) is on the inside of the bend at
+            /// block <paramref name="i"/>; 0 where the track runs straight.</summary>
+            public float InsideOfBend(int i)
+            {
+                float turn = Vector3.Dot(T[Wrap(i + 4)] - T[Wrap(i - 4)], Side[Wrap(i)]);
+                return Mathf.Abs(turn) < 0.02f ? 0f : Mathf.Sign(turn);
+            }
+
+            /// <summary>The leg from the <paramref name="r"/>-th ring to the next.</summary>
+            public Leg LegFrom(int r)
+            {
+                int from = Rings[r], to = Rings[(r + 1) % Rings.Count];
+                float along = _arc[to] - _arc[from];
+                if (along <= 0f) along += _lap;
+                return new Leg(from, to, 1f - (P[to] - P[from]).magnitude / along);
+            }
+
+            /// <summary>Is <paramref name="slot"/> on one of these legs?</summary>
+            public bool InLeg(in Slot slot, List<Leg> legs)
+            {
+                int middle = Wrap(slot.First + slot.Count / 2);
+                for (int l = 0; l < legs.Count; l++)
+                    if (Wrap(middle - legs[l].From) < Wrap(legs[l].To - legs[l].From)) return true;
+                return false;
+            }
 
             /// <summary>A piece on the track now reaches <paramref name="reach"/> u from the centre line over this slot.</summary>
             public void Claim(in Slot slot, float reach)
@@ -479,12 +620,16 @@ namespace CosmicShore.Gameplay
                     float gap = ball.Radius + placed[s].Radius;
                     if ((ball.Centre - placed[s].Centre).sqrMagnitude < gap * gap) return false;
                 }
-                if (_sites != null)
-                {
-                    float gap = ball.Radius + SiteGap;
-                    for (int s = 0; s < _sites.Count; s++)
-                        if ((ball.Centre - _sites[s].Position).sqrMagnitude < gap * gap) return false;
-                }
+                return OffGardens(ball.Centre, ball.Radius);
+            }
+
+            /// <summary>Is a ball of this radius clear of every planting site?</summary>
+            public bool OffGardens(Vector3 centre, float radius)
+            {
+                if (_sites == null) return true;
+                float gap = radius + SiteGap;
+                for (int s = 0; s < _sites.Count; s++)
+                    if ((centre - _sites[s].Position).sqrMagnitude < gap * gap) return false;
                 return true;
             }
 

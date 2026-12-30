@@ -34,7 +34,7 @@ namespace CosmicShore.Gameplay
     /// like Skim Race's ladder (a simple circle, an undulating tilted loop, a three-lobed circuit, a five-lobed knot of
     /// hairpins) and raced the same number of rings (24 / 30 / 28 / 26: rings a lap x laps), but cut for the Scarab:
     /// every corner is an arc whose radius is stated against the hull's full-throttle circle
-    /// (<see cref="ScarabRallyCourse.FullThrottleRadius"/>, ~102 u), so a corner is a lift, a drift or a perfect line.
+    /// (<see cref="ScarabRallyCourse.FullThrottleRadius"/>, ~87 u since the 2026-12-29 tune; the radii were drawn against 102), so a corner is a lift, a drift or a perfect line.
     ///
     /// <para>The lap is a polygon with filleted corners, lifted and tilted out of its plane, then sampled evenly. It
     /// reads nothing but the intensity and the shell, so every peer, the card's preview and the tests build the same

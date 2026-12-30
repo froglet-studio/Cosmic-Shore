@@ -775,8 +775,25 @@ says otherwise; grep for who READS a networked input before assuming an `Update`
 
 ### 3.5 Pitch/yaw on the left stick
 
-Free with `SingleStickVesselTransformer`. First-pass scalers *(proposal)*: Pitch/Yaw/Roll
-`100/100/30`, `RotationThrottleScaler 0.1`.
+Free with `SingleStickVesselTransformer`. Pitch/Yaw/Roll `120/120/30`, `RotationThrottleScaler 0.1`.
+
+**Quicker nose, quicker engine (2026-12-29, beautifulb628: "less responsive, unlike the squirrel").** Pitch/Yaw 100 → **120**,
+the Squirrel's own base rate, and `accelerationPerSecond` 90 → **120**. What was compared first:
+
+| | Scarab before | Scarab now | Squirrel |
+|---|---|---|---|
+| Base pitch/yaw, deg/s | 100 | 120 | 120 |
+| Turn rate at full speed (216 u/s), deg/s | 121.6 | 141.6 | - |
+| Circle at full speed | 102 u | 87 u | 29-57 u at its 60-108 u/s |
+| Standstill to full speed | 2.4 s | 1.8 s | - |
+
+The Scarab still draws a wider circle than the Squirrel because it flies at two to three times its speed; the drift is
+its answer to that and is unchanged. The camera is not the cause (both are hard-attached), and the nose lag on a gamepad
+is the same on both hulls (Garrett's fleet rule), so neither was touched. Priced in `scarab_drive_sim` on the Regatta
+I1-I4 courses, the change moves the Scarab's lap by less than 0.6%: a model with an AI pilot, not the game. The three
+line sims (`scarab_drive_sim.py`, `scarab_nose_lead_sim.py`, `regatta_line_sim.py`) still carry 100 / 90 in their pinned
+self-tests. Not flown in Unity yet; if it still feels slow, 140 is the next step (77 u circle; under 1% on I1-I4 in the same
+model).
 
 ### 3.6 Time 5 — the double-tap dash
 
@@ -2630,10 +2647,10 @@ the prefab becomes authoritative for them; until then, edit the C#.
 
 | Knob | Where | Value |
 |---|---|---|
-| `accelerationPerSecond` / `coastDragPerSecond` | transformer (C# initializer — see above) | 90 / 120 |
+| `accelerationPerSecond` / `coastDragPerSecond` | transformer (C# initializer — see above) | 120 / 120 (was 90 / 120 until 2026-12-29) |
 | `baseTopSpeed` × `ThrottleScalerMultiplier` (Time-scaled ×0.95 → ×1 on the prefab since 2026-11-18; was ×1 → ×1.5) | transformer (C# initializer — see above) × prefab | **205 → 216** (was 216 → 324) |
 | `DefaultMinimumSpeed` | prefab | 0 (throttle-off is a real stop) |
-| Pitch/Yaw/Roll · `RotationThrottleScaler` | prefab | 100/100/30 · 0.1 |
+| Pitch/Yaw/Roll · `RotationThrottleScaler` | prefab | 120/120/30 · 0.1 (was 100/100/30 until 2026-12-29) |
 | Drift single / sharp (`Mult`, damping) | drift SOs | 1.4, 0.5 / 1.8, 0.25 |
 | `jukeSpeed` / `jukeDurationSeconds` / `jukeCooldownSeconds` | juke controller | 80 / 0.5 / 1.2 |
 | `engageThreshold` / `perimeterThreshold` / `partialLeanDegrees` (§3.7) | juke controller | 0.35 / 1 / 60 |

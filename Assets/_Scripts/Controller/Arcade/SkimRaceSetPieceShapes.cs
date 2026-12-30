@@ -39,6 +39,8 @@ namespace CosmicShore.Gameplay
                 case Canopy: return LayCanopy(course, rung, slot, seed, k, build);
                 case RibTunnel: return LayRibTunnel(course, rung, slot, seed, k, build);
                 case Vine: return LayVine(course, rung, slot, seed, k, build);
+                case Fence: return LayFence(course, rung, slot, seed, k, build);
+                case Jaws: return LayJaws(course, rung, slot, seed, k, build);
                 default: return LaySlalom(course, rung, slot, seed, k, build);
             }
         }
@@ -74,21 +76,35 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>A roof of slats over one face of the ribbon, with eaves down each side and a ridge along the
-        /// top: a second surface to skim, close enough on the upper rungs to skim with the plate.</summary>
+        /// top: a second surface to skim, close enough to skim with the plate. Which face it hangs over is the rung's
+        /// question (<see cref="RoofFace"/>), and its live slats are the pay.</summary>
         static float LayCanopy(Course course, in Rung rung, in Slot slot, int seed, int k, Builder build)
         {
-            float face = H(seed, 31, k, 0) < 0.5f ? 1f : -1f;
             float height = rung.CanopyHeight;
             build.Lane = height - 3.5f;
-            int blocks = Mathf.Min(rung.CanopyBlocks, slot.Count - 2);
-            int first = slot.First + (slot.Count - blocks) / 2;
+            float ring = course.NextRingFace(slot.First + slot.Count, rung.Intensity);
+            bool away = rung.Roof == RoofFace.AwayFromNextRing;
+            float face = rung.Roof == RoofFace.Drawn ? (H(seed, 31, k, 0) < 0.5f ? 1f : -1f) : away ? -ring : ring;
+            int blocks = Mathf.Min(rung.CanopyBlocks, slot.Count - (away ? CrossBlocks : 2));
+            // Away from the ring's face the roof stands early in its slot: what is left is the room to change face.
+            int first = away ? slot.First : slot.First + (slot.Count - blocks) / 2;
+            LayRoof(course, rung, first, blocks, face, 0, build);
+            if (rung.Roof == RoofFace.Both) LayRoof(course, rung, first, blocks, -face, 2, build);
+            return Mathf.Sqrt(12.5f * 12.5f + height * height) + 3f;
+        }
+
+        /// <summary>One roof over one face; <paramref name="shift"/> moves its live slats along, so two roofs take turns.</summary>
+        static void LayRoof(Course course, in Rung rung, int first, int blocks, float face, int shift, Builder build)
+        {
+            float height = rung.CanopyHeight;
             Vector3 roofBefore = Vector3.zero;
             for (int j = 0; j < blocks; j++)
             {
                 int i = course.Wrap(first + j);
                 Vector3 up = course.Up[i] * face, side = course.Side[i], along = course.T[i];
                 Vector3 roof = course.P[i] + up * height;
-                build.Add(roof, along, up, new Vector3(12f, 1.2f, 3.6f), accent: j % 4 == 3);
+                build.Add(roof, along, up, new Vector3(12f, 1.2f, 3.6f), accent: j % 4 == 3,
+                          kind: Live(j + shift, rung.LiveSlatEvery));
                 if (j % 2 == 0)
                     for (int s = -1; s <= 1; s += 2)
                     {
@@ -103,7 +119,6 @@ namespace CosmicShore.Gameplay
                 }
                 roofBefore = roof;
             }
-            return Mathf.Sqrt(12.5f * 12.5f + height * height) + 3f;
         }
 
         /// <summary>The ribs, spine and skull of a great creature the ribbon runs through, narrowing to its tail.
@@ -235,8 +250,7 @@ namespace CosmicShore.Gameplay
                 int i = course.Wrap(first + j);
                 Vector3 up = course.Up[i], along = course.T[i];
                 Vector3 foot = course.P[i] + course.Side[i] * (rung.SlalomSide * ((spire & 1) == 0 ? lead : -lead));
-                bool live = rung.LiveSpireEvery > 0 && spire % rung.LiveSpireEvery == rung.LiveSpireEvery - 1;
-                build.Add(foot, up, along, new Vector3(3f, 3f, Height), kind: live ? PrismKind.Danger : PrismKind.Plain);
+                build.Add(foot, up, along, new Vector3(3f, 3f, Height), kind: Live(spire, rung.LiveSpireEvery));
                 for (int s = -1; s <= 1; s += 2)
                     build.Add(foot + up * (s * (0.5f * Height + 0.5f * Gem + 0.9f)), along, up, new Vector3(Gem, Gem, Gem), accent: true);
             }

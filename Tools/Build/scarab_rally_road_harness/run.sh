@@ -41,7 +41,7 @@ build() {   # $1 = output name, $2 = main type, $3.. = replacements "Name.cs=pat
     "$A/Switchback/SwitchbackCourse.cs" "$A/Switchback/SwitchbackBlastRun.cs" "$A/Switchback/SwitchbackFeatures.cs" \
     "$A/Breakwater/BreakwaterStationBuilder.cs" "$A/Breakwater/BreakwaterCourse.cs" \
     "$A/Spearline/SpearlineSeals.cs" "$A/Spearline/SpearlineRuins.cs" \
-    "$A/SkimRaceRuins.cs" "$A/SkimRaceLifeformSites.cs" "$A/SkimRaceSetPieces.cs" "$A/SkimRaceSetPieceShapes.cs" \
+    "$A/SkimRaceRuins.cs" "$A/SkimRaceLifeformSites.cs" "$A/SkimRaceSetPieces.cs" "$A/SkimRaceSetPieceShapes.cs" "$A/SkimRaceSetPieceChoices.cs" "$A/SkimRaceHoops.cs" \
     "$ROOT/Assets/_Scripts/Controller/Environment/Spawning/FloraPlantingSite.cs" \
     "$A/ScarabRally/ScarabRallyCourse.cs" "$A/ScarabRally/ScarabRallyRuins.cs" "$A/ScarabRally/ScarabRallyCircuit.cs" \
     "$A/ScarabRally/ScarabRallyRoad.cs" "$A/ScarabRally/ScarabRallyScenery.cs" \
@@ -89,5 +89,5 @@ mutate "both slabs of a pair on one side" ScarabRallyRoad.cs 's/((c + slab) % 2 
 mutate "the AI is shoved into the slab" ScarabRallyRoad.cs 's/shove = -wall.Side;/shove = wall.Side;/' 'shove = wall.Side;'
 mutate "the scenery may stand on the road" ScarabRallyScenery.cs 's/Mathf.Max(0f, push)/0f/; s/ - size < keep) return false;/ < 0f) return false;/' ' < 0f) return false;'
 mutate "the scenery keeps Skim Race's colours" ScarabRallyScenery.cs 's/if (p.Domain != main) continue;/if (true) continue;/' 'if (true) continue;'
-mutate "I1 is as dense as I4" ScarabRallyScenery.cs 's/{ 0.3f, 0.8f, 1f, 1f }/{ 1f, 1f, 1f, 1f }/' '{ 1f, 1f, 1f, 1f }'
+mutate "I1 is as dense as I4" ScarabRallyScenery.cs 's/{ 0.2f, 0.8f, 1f, 1f }/{ 1f, 1f, 1f, 1f }/' '{ 1f, 1f, 1f, 1f }'
 echo "self-test OK"

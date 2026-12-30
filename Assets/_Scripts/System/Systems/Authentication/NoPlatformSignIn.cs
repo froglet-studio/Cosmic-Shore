@@ -5,8 +5,9 @@ using Cysharp.Threading.Tasks;
 namespace CosmicShore.Core
 {
     /// <summary>
-    /// The <see cref="IPlatformSignIn"/> registered until the login branch lands: no provider is available, nothing is
-    /// linked, and every call answers <see cref="SignInStatus.Unavailable"/> (Docs/MENU_REDESIGN_B.md §54). Deleting the
+    /// The innermost <see cref="IPlatformSignIn"/>, under the providers that wrap it (<see cref="GooglePlatformSignIn"/>,
+    /// <see cref="PasswordPlatformSignIn"/>): no provider is available, nothing is linked, and every call answers
+    /// <see cref="SignInStatus.Unavailable"/> (Docs/MENU_REDESIGN_B.md §54). Deleting the
     /// account is the exception: it does not need a provider, so it works for a guest through
     /// <see cref="AccountDeletionService"/>.
     /// </summary>

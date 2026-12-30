@@ -92,6 +92,112 @@ namespace CosmicShore.Tests
             Assert.GreaterOrEqual(1f / _cfg.MaxAmmoCost, 2f);
         }
 
+        // ── Plant and pop (Yash, 2026-12-30; Docs/Studios/GRIZZLY_BOMB_LAB.md) ──
+
+        [Test]
+        public void ATapPlantsAndAHoldThrows()
+        {
+            Assert.Greater(_cfg.PlantTapSeconds, 0f, "planting ships on");
+            Assert.IsTrue(_cfg.IsPlantTap(0f), "an autopilot presses and lets go in one frame: that must be a tap");
+            Assert.IsTrue(_cfg.IsPlantTap(_cfg.PlantTapSeconds * 0.5f));
+            Assert.IsFalse(_cfg.IsPlantTap(_cfg.PlantTapSeconds + 0.01f), "a pull held past the tap time throws the bomb");
+            Assert.LessOrEqual(_cfg.PlantTapSeconds, 0.3f, "a throw must not ask for a long hold: it is the old quick gesture's cost");
+        }
+
+        [Test]
+        public void APlantedBombSitsWhereTheHullCanRideItsBlast()
+        {
+            Assert.Greater(_cfg.PlantAheadDistance, 0f, "planted on the muzzle there is no flying over it");
+            Assert.Less(_cfg.PlantAheadDistance, _cfg.CleanPopRadius,
+                "a bomb planted outside the clean radius could never be popped clean from where it was set");
+            Assert.Less(_cfg.CleanPopRadius, _cfg.MaxBlastScale * 0.5f,
+                "a clean pop is a pop from well inside the blast, or it rewards nothing");
+        }
+
+        [Test]
+        public void APlantedBombIsNeverSmallerThanItsFloor()
+        {
+            Assert.AreEqual(1f, _cfg.PlantSizeFloor, 1e-5f, "every planted bomb ships as a full bomb: a quick tap rarely reads a full squeeze");
+            Assert.AreEqual(_cfg.PlantSizeFloor, _cfg.PlantedSize(0f), 1e-5f);
+            Assert.AreEqual(1f, _cfg.PlantedSize(1f), 1e-5f);
+            for (float p = 0f; p <= 1.0001f; p += 0.1f)
+                Assert.GreaterOrEqual(_cfg.PlantedSize(p), p - 1e-5f, "the floor never shrinks a harder tap");
+        }
+
+        [Test]
+        public void ABlastThrowsYouAwayFromTheBombUnlessYouAreRushing()
+        {
+            var nose = Vector3.forward;
+            var bombToHull = new Vector3(3f, -2f, 9f);
+            Assert.AreEqual(0f, Vector3.Distance(bombToHull.normalized, _cfg.LaunchDirection(bombToHull, nose, false)), 1e-5f,
+                "not rushing: away from the bomb (Garrett, 2026-11-25)");
+            Assert.AreEqual(0f, Vector3.Distance(nose, _cfg.LaunchDirection(Vector3.zero, nose, false)), 1e-5f,
+                "sitting on the bomb there is no away: the nose stands in");
+
+            // Rushing: along the nose whatever side the bomb is on - ahead, behind, beside, on it.
+            foreach (var side in new[] { Vector3.forward, Vector3.back, Vector3.left, Vector3.up, new Vector3(0.3f, -0.8f, 0.5f), Vector3.zero })
+                Assert.AreEqual(0f, Vector3.Distance(nose, _cfg.LaunchDirection(side * 12f, nose, true)), 1e-5f,
+                    $"rushing, a bomb at {side} must still throw you along the nose");
+
+            var slanted = new Vector3(0f, 3f, 4f);
+            Assert.AreEqual(1f, _cfg.LaunchDirection(Vector3.back, slanted, true).magnitude, 1e-5f);
+            Assert.IsTrue(_cfg.RushLaunchesForward, "the Rush launch ships on");
+            Assert.Greater(_cfg.RushLaunchGraceSeconds, 0f);
+        }
+
+        [Test]
+        public void ACleanPopNeedsTheBombCloseBehindYou()
+        {
+            var nose = Vector3.forward;
+            float blast = _cfg.MaxBlastScale * 0.5f;
+            // bombToHull = hull - bomb: a bomb BEHIND the hull gives a vector along the nose.
+            Assert.IsTrue(_cfg.IsCleanPop(nose * 8f, nose, false, blast), "8 u behind: clean");
+            Assert.IsTrue(_cfg.IsCleanPop(Vector3.zero, nose, false, blast), "sitting on it: the nose stands in, clean");
+            Assert.IsFalse(_cfg.IsCleanPop(-nose * _cfg.PlantAheadDistance, nose, false, blast),
+                "still ahead of the nose: it throws you back, never clean");
+            Assert.IsFalse(_cfg.IsCleanPop(nose * (_cfg.CleanPopRadius + 5f), nose, false, blast), "too far behind");
+            Assert.IsFalse(_cfg.IsCleanPop(Vector3.right * 8f, nose, false, blast), "beside you: thrown sideways, not clean");
+            Assert.IsFalse(_cfg.IsCleanPop(nose * 12f, nose, false, 10f), "outside a small bomb's blast there is no throw to reward");
+            Assert.IsTrue(_cfg.IsCleanPop(-nose * 6f, nose, true, blast),
+                "rushing, the throw is along the nose whatever side the bomb is on, so a close pop is clean");
+        }
+
+        [Test]
+        public void ACleanPopGivesPowderBackButNeverPaysForTheBomb()
+        {
+            Assert.AreEqual(_cfg.CleanPopRefund, _cfg.CleanPopRefundForSize(1f), 1e-5f);
+            for (float size = 0f; size <= 1.0001f; size += 0.1f)
+            {
+                Assert.Greater(_cfg.CleanPopRefundForSize(size), 0f, $"size {size:F1}: a clean pop must give something back");
+                Assert.Less(_cfg.CleanPopRefundForSize(size), _cfg.AmmoCostForSize(size),
+                    $"size {size:F1}: a pop that paid for itself would be powder for nothing");
+            }
+        }
+
+        [Test]
+        public void TheFieldInitializersAreTheShippedAssetsValues()
+        {
+            // These tests read a fresh instance, so its field initializers must be the shipped asset's numbers
+            // (two autopilot values had drifted: the class said 180 and 0 where the asset says 25 and 100).
+            const string asset = "Assets/_SO_Assets/VesselActions/Grizzly/GrizzlyTriggerBombConfig.asset";
+            const System.Reflection.BindingFlags Private = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            int compared = 0;
+            foreach (var line in System.IO.File.ReadAllLines(asset))
+            {
+                var m = System.Text.RegularExpressions.Regex.Match(line, @"^  ([a-z][A-Za-z0-9]*): (-?[0-9.]+)\s*$");
+                if (!m.Success) continue;
+                var field = typeof(GrizzlyTriggerBombConfigSO).GetField(m.Groups[1].Value, Private);
+                if (field == null) continue;
+                float shipped = float.Parse(m.Groups[2].Value, System.Globalization.CultureInfo.InvariantCulture);
+                object value = field.GetValue(_cfg);
+                float fresh = value switch { float f => f, int i => i, bool b => b ? 1f : 0f, _ => float.NaN };
+                if (float.IsNaN(fresh)) continue;
+                Assert.AreEqual(shipped, fresh, 1e-4f, $"{field.Name}: the class says {fresh}, the shipped asset says {shipped}");
+                compared++;
+            }
+            Assert.GreaterOrEqual(compared, 30, "the asset's plain numbers were not found: the file moved or its layout changed");
+        }
+
         // ── Autopilot (an AI Grizzly that cannot bomb never launches) ──
 
         [Test]
@@ -105,6 +211,11 @@ namespace CosmicShore.Tests
                 "the launch is AWAY from the bomb, so the autopilot must blow it once it is BEHIND the hull");
             Assert.Less(_cfg.AiDetonateBehindDistance, _cfg.MaxBlastScale * 0.5f,
                 "an autopilot that waits until its bomb is outside the blast is never launched by it");
+            // The autopilot plants (a tap) and pops once the bomb is behind: its pop must be able to be a clean one.
+            Assert.Less(_cfg.AiLaunchMinSeparation, _cfg.CleanPopRadius,
+                "an aimed autopilot that may not pop before the clean radius is gone never pops clean");
+            Assert.Less(_cfg.AiDetonateBehindDistance, _cfg.CleanPopRadius,
+                "the unaimed autopilot pops this far past its bomb: it must still be a clean pop");
         }
 
         [Test]

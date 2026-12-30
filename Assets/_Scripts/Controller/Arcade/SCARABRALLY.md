@@ -38,8 +38,8 @@ intensity (flora and fauna configs tied to its ribbon) is NOT brought over.
 
 | Verb | What it is (`SCARAB.md` §3) | What the course asks of it |
 |---|---|---|
-| **Throttle** (RT) | An integrator: +90 u/s² along the nose up to 216 u/s (x1.5 at Time 10). Released, it sheds 120 u/s every second | Hold it. A lift costs speed, and winding back up takes 2.4 s. Every leg is longer than a wind-up from rest (259 u), so a lift costs time, never the next ring |
-| **Drift** (LT) | Decouples the course from the nose and keeps 100% of the speed | Hairpins (90-150°) are far tighter than the ~102 u full-throttle circle. You either lift or drift |
+| **Throttle** (RT) | An integrator: +120 u/s² along the nose up to 216 u/s (x1.5 at Time 10). Released, it sheds 120 u/s every second | Hold it. A lift costs speed, and winding back up takes 1.8 s. Every leg is longer than a wind-up from rest (194 u), so a lift costs time, never the next ring |
+| **Drift** (LT) | Decouples the course from the nose and keeps 100% of the speed | Hairpins (90-150°) are far tighter than the ~87 u full-throttle circle. You either lift or drift |
 | **Juke** (right stick to the rim) | A ~40 u sideways hop (80 u/s for 0.5 s), uncooled | A mouth twisted off your line is a juke, not a correction. The tightest mouth (22 u) is wider than half a juke, so one juke always puts you in it |
 
 ## The circuits (`ScarabRallyCircuit`, asserted by `ScarabRallyRoadTests`)
@@ -56,10 +56,10 @@ same race each time, which is what a time to beat needs. Measured in the scene's
 | Lap length | 5,147 u | 5,346 u | 5,047 u | 6,154 u |
 | Mouth radius | 64 | 46 | 32 | 22 |
 | Road half width | 84 | 64 | 50 | 40 (one juke) |
-| Tightest corner | 816 u (the circle) | 171 u: hold the throttle and steer | 96 u: the full-throttle circle (102 u) | 71 u: inside it, lift or drift |
+| Tightest corner | 816 u (the circle) | 171 u: hold the throttle and steer | 96 u: just outside the full-throttle circle (87 u since the 2026-12-29 tune; drawn against 102) | 71 u: inside it, lift or drift |
 | Juke-wall pairs a lap | 0 | 2, 264 u apart, plain | 4, 144 u apart, every third bar live | 6, 120 u apart, all live |
 | Road prisms | 478 | 826 | 818 | 1,258 |
-| Scenery prisms (pieces) | 437 (12) | 1,103 (31) | 1,902 (51) | 1,223 (31) + 654 of ruins |
+| Scenery prisms (pieces), after merging Ys-work | 198 (7) | 624 (20) | 1,155 (32) | 808 (22) + 654 of ruins |
 
 Ring 0 stands where the road has run straight for 280 u, so the start grid (220 u behind it) is on the road. The
 laps come from `RaceCourseSource.LapsPerRace`, the platform's own lap count (Thresher Time's pattern).
@@ -93,7 +93,37 @@ Yash is happy with Skim Race's layouts per intensity, so the scenery is Skim Rac
 jellyfish, fish schools, coral fans, shells): the arches, canopies, tunnels, vines and slaloms are made to straddle
 a ribbon, and here the road and its walls do that job. Each piece is moved out past the kerb (40 / 22 / 14 / 10 u
 beyond it) and dropped if it still reaches the road, another piece or a standing ruin. Each piece's main colour
-becomes Blue and its accent stays. Density is 0.3 / 0.8 / 1 / 1 of Skim Race's.
+becomes Blue and its accent stays. Density is 0.2 / 0.8 / 1 / 1 of Skim Race's.
+
+## The obstacles (I1-I3, 2026-12-29, beautifulb628)
+
+Asked for as "add some objects to make the game more challenging". Taking Blast Run off I1-I3 (above) left those rungs with
+rings and nothing else. `ScarabRallyObstacles` puts objects back without bringing the Dolphin's question back: nothing
+stands ACROSS a leg, everything stands BESIDE it.
+
+- **The straight line from ring to ring is always open**, a cylinder of the bigger mouth plus a margin (8 / 6 / 4 u), so the
+  next ring stays in sight (Garrett's rule above) and a clean line touches nothing.
+- **The stones stand on the side a wide corner swings out to.** Fly the leg tight, or drift it, and you pass inside them;
+  carry too much speed through the ring and you meet them. That is the challenge, and it is the Scarab's own.
+- **Three kinds, one a leg in turn:** arches (a broken ring round the line), fans (blades pointing at it) and slalom (posts
+  on alternate sides).
+- **Nothing** within 110 u of a ring, nothing in the first 340 u behind the first ring (the start), nothing in the nucleus.
+- **Plain prisms with the game's own rules:** a hull breaks one and nothing grows back. Hitting one costs a Scarab a random
+  roll; I3's danger prisms put the usual 4 s element debuff on it. Nothing moves, and nothing reads or writes a vessel.
+- **Colours** are the ruins' own (`scarabRuinDomains`: Jade, Ruby, Gold, one a leg). `layObstacles` on the controller turns
+  the lot off.
+
+Measured headless on 100 courses a rung. "Wide line" is the share of legs where the curved, undrifted line from ring to
+ring passes within 13 u of a stone:
+
+| | Prisms a course (min-max) | Danger | Legs a wide line meets a stone on |
+|---|---|---|---|
+| I1 | 135 (127-138) | 0 | 1% |
+| I2 | 286 (234-303) | 0 | 27% |
+| I3 | 519 (479-532) | 59 | 62% |
+
+So I1's obstacles are something to fly past, not a test: that rung teaches the throttle. The challenge starts at I2.
+`ScarabRallyObstaclesTests` holds all of this and runs in `Tools/Build/scarab_rally_ruins_harness/run.sh`.
 
 ## The ruins (I4, 2026-11-24, Yash)
 
@@ -198,7 +228,7 @@ before the ruins; the ruins stand outside the lane the AI flies, but that was no
 ## AI
 
 - The Scarab's AI holds full throttle (`ScarabVesselTransformer`: under autopilot the trigger reads as held) and
-  can snap-dash. It does not drift, so it races the line at 216 u/s on a ~102 u circle.
+  can snap-dash. It does not drift, so it races the line at 216 u/s on a ~87 u circle.
 - **It jukes (2026-11-07).** Each server frame the race projects every AI hull's line onto its next mouth's plane
   (`ScarabRallyCourse.JukeShove`). If the crossing is 0.6-1.4 s away (`aiJukeMinSeconds` / `aiJukeMaxSeconds`) and outside
   the mouth by no more than one juke (40 u, aiming `aiJukeMargin` 6 u inside the rim), it fires the hull's juke toward the
@@ -233,8 +263,25 @@ Legendary's time (I3 199-254 s against 57) and never finished I4 in 420 s, and E
 Confirmed through the shipped code on fresh course seeds 4-6: Easy 74-85 s at I1 and 178-213 s at I4, Medium 69-75
 s at I2 and 162-172 s at I4, every race finished. This changes the mode's AI, never the vessel (the LOCKED mode rule).
 
+## What the circuits replaced on Ys-work (2026-12-30)
+
+Two changes reached `Ys-work` the same day, from another session, and this branch merges them:
+
+- **The quicker Scarab** (pitch and yaw 120 deg/s, acceleration 120 u/s2): the vessel's own, kept as it is. Its
+  full-throttle circle is now about 87 u, not 102. The circuits were drawn against 102, so I3's tightest corner (96 u)
+  can now be held at full throttle and only I4's (71 u) asks for a lift or a drift. The corner radii were NOT re-cut
+  for it: that is a tuning decision to take after a flight.
+- **Obstacles beside the line at I1-I3** (`ScarabRallyObstacles`: arches, fans and slalom posts on the open walk): NOT
+  laid any more. They are placed against the open course's ring-to-ring line; on a circuit the road, the juke walls and
+  the scenery stand where they would. The class and its tests are kept, unused, until its author and Yash decide
+  whether to delete it or re-seat its shapes on the circuits (their login is not in `Docs/TEAM.json`, so no approvals entry
+  could be queued: the merge commit names it).
+
 ## Known limitations
 
+- The road, walls and scenery add volume to the shared race cell, which reads volume for its phase, and nothing raises
+  the threshold; if a rung starts in Frenzy, that is why. They must also appear before the race can start (a laid
+  prism waits on game time; `PauseSystem.BeginMatchLoad` refuses pauses during the load since 2026-12-29).
 - Not run in the editor, and not flown. The stills made for the rework are wireframes of the laid prisms from the
   harness's dump, not the game's renderer.
 - **The AI is steered ring to ring**, in straight lines. On a circuit that line cuts the inside of a corner, across
@@ -247,5 +294,5 @@ s at I2 and 162-172 s at I4, every race finished. This changes the mode's AI, ne
 - **Card art and the sight-line audit still draw the open walk** (`card_art_harness`, `sight_line_audit` call
   `ScarabRallyCourse.ForIntensity`). `/cardart` needs a recipe on `ScarabRallyCircuit` to show the circuit.
 - The juke is not measured against an actual wall or ring entry. The 40 u figure is `jukeSpeed x jukeDurationSeconds`.
-- Prism counts are not profiled: I4 lays about 3,100 prisms (road 1,258, scenery 1,223, ruins 654), under the
+- Prism counts are not profiled: I4 lays about 2,700 prisms (road 1,258, scenery 808, ruins 654), under the
   Blast Run field it replaces (2,600-3,400 plus ruins).
