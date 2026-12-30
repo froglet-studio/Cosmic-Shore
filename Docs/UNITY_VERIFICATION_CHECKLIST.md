@@ -50392,6 +50392,10 @@ development builds (never a release build: it compiles out with `PilotControl`, 
 now count as input. On by default; off with FrogletTools > Multiplayer > Idle Pilot Flies On AI, or in a build the
 Third Eye (F2) > Settings > "Idle pilot flies on AI".
 
+Ship gates (`.claude/skills/ship/gates.sh`), 2026-12-30 in the cloud container: 193 gates passed, 0 failed; the run was
+stopped at its 30 minute limit during the slow cell checks, so the gates after `author_shapeshifter_cell.py --check`
+did not run. The change touches no cell.
+
 - [ ] Solo, any arcade game: leave every control alone for 4 s once the turn runs. The AI flies your hull. Touch a
       key, the mouse, a pad or the screen: you fly again at once, with no stuck boost or held ability.
 - [ ] Repeat in one game per input family (keyboard and mouse, pad, phone touch in a development build), and with a
