@@ -50583,3 +50583,26 @@ No game file changed: the headless player ran out of memory on the session machi
    Tollway, and does it bowl the ball and dash in Wrecking Ball? This is the shipped behaviour the search would be
    measured against.
 
+
+## 🔴 Jackstraw: the AI judge and search scripts, no training result (2026-12-27, `claude/ai-train-jackstraw-1227`, Yash) — NOTHING CHANGED IN THE GAME, NOT RUN IN EDITOR
+
+Elemental loop step 3 for the Thresher's Charge (`Assets/_Scripts/Controller/Arcade/JACKSTRAW.md` "AI (step 3)"). Adds
+`Tools/Compute/evaluators/jackstraw_judge.py` and `jackstraw_search.py` only: no C#, no asset. The real-game judge
+(Amoebius headless) scored only the shipped Legendary baseline (I1-I4, one seed: 0.37 / 0.50 / 0.37 / 0.75 strikes a
+seat a minute); no candidate was flown, so the hunter's ladder in `JackstrawSettings.asset` is unchanged and untrained.
+
+- [ ] Jackstraw I2, four Legendary AI seats 2v2 (ModeSmokeLauncher): every seat hunts, strikes land, the match ends at the target.
+
+## 🔴 Jackstraw: Legendary hunter lead time 0.45 -> 2 s (2026-12-28, `claude/ai-train-jackstraw-1227`, Yash) — NOT RUN IN EDITOR
+
+Elemental loop step 3 for the Thresher's Charge (`Assets/_Scripts/Controller/Arcade/JACKSTRAW.md` "AI (step 3)").
+`JackstrawSettings.asset` `aiLeadSeconds` Legendary 0.45 -> 2 (generator `author_jackstraw_assets.py`, and the
+initializer in `JackstrawSettingsSO.cs`). Scored headless only (Amoebius race judge, 300 s, I1-I4, fresh seeds
+101-103): composite 4.220 against shipped 0.709. Ran: `unity_refcompile/run.sh` (OK), `author_jackstraw_assets.py
+--check` (OK). `gates.sh` reports FAILED on three gates that fail the same without this change
+(`arcade_contract_self_test`, `colour_grade` stale, `cell.py --check` needs scipy). No Unity compile, no play test.
+
+- [ ] Jackstraw I1-I4 against Legendary AI seats: the hunters' runs look like led passes, not a wild overshoot, and
+      a Legendary seat is hard but fair for a person (it lands about five times the strikes it did).
+- [ ] Jackstraw at Easy, Medium and Hard is unchanged.
+

@@ -44,7 +44,7 @@ namespace CosmicShore.Gameplay
         public float[] aiHuntRange = { 600f, 800f, 1000f, 1400f };
 
         [Tooltip("Seconds of the rival's own velocity the AI leads its run by.")]
-        public float[] aiLeadSeconds = { 0f, 0.15f, 0.3f, 0.45f };
+        public float[] aiLeadSeconds = { 0f, 0.15f, 0.3f, 2f };
 
         [Tooltip("How far (u) off the rival the AI's run is aimed, in a direction re-rolled each retarget. The ball " +
                  "trails up to a chain behind the ship, so a near miss by the hull can still be a strike; a wide one " +
