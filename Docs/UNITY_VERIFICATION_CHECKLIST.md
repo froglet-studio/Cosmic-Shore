@@ -50384,3 +50384,22 @@ now refuses a pause from the launch until the connecting screen is done, in ever
 - [ ] Pause, then Main Menu, then launch another mode: it loads and is not frozen. The menu still pauses off Home.
 - [ ] A two-player match loads on both machines, and a guest can open the pause menu once the race runs.
 - [ ] Test Runner, EditMode: `PauseDuringLoadTests`.
+
+## 🔴 Idle pilot flies on AI, your own hull too (2026-12-30, `claude/wizardly-euler-344m88`, Yash) — COMPILED OUTSIDE UNITY ONLY (`unity_refcompile` 0 project errors), NOT PLAYED
+
+`IdleGuestAutopilot` (editor only, guests only) became `IdlePilotAutopilot`: host, solo and guest, the editor AND
+development builds (never a release build: it compiles out with `PilotControl`, Threat Board T6). Touch and the mouse
+now count as input. On by default; off with FrogletTools > Multiplayer > Idle Pilot Flies On AI, or in a build the
+Third Eye (F2) > Settings > "Idle pilot flies on AI".
+
+- [ ] Solo, any arcade game: leave every control alone for 4 s once the turn runs. The AI flies your hull. Touch a
+      key, the mouse, a pad or the screen: you fly again at once, with no stuck boost or held ability.
+- [ ] Repeat in one game per input family (keyboard and mouse, pad, phone touch in a development build), and with a
+      vessel whose mode arms its own AI steering (a gate race) and one that does not.
+- [ ] Open the pause menu while the AI holds the hull and click in it: the AI keeps the hull; after resuming, the
+      first input gives it back.
+- [ ] Let the turn END while the AI holds the hull: the end screen, a replay and the return to the menu all take
+      input normally (the aid only gives the hull back during a running turn).
+- [ ] Hand the hull to the AI with the Third Eye's AI toggle, then press a key: it STAYS with the AI (the aid only
+      takes back a hull it handed over).
+- [ ] Two editors, host and guest both idle: both hulls fly on the AI; each comes back on its own machine's input.
