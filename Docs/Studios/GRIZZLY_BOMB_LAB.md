@@ -2,7 +2,9 @@
 
 A playable design lab for the Grizzly's trigger bombs and the Time game built on them (Grizzly Time, the powder kegs).
 It exists to answer one question before anything changes in the game: **which way of throwing yourself with your own
-bomb is the most fun to fly?** Round 1, 2026-12-30. Nothing in it is in the game. No option is chosen yet.
+bomb is the most fun to fly?** Round 1, 2026-12-30. **Yash chose C, plant and pop, the same day, and it is built in the game**
+(`Assets/_Scripts/Controller/Vessel/R_VesselActions/GRIZZLY_TRIGGER_BOMBS.md`, "Plant and pop"). The keg proposal
+below got no answer and is not built. Nobody has flown C in the game yet.
 
 - **Live page (private artifact):** https://claude.ai/artifact/SwcmyS41Wj2r1kBKSPNJUz
 - **Source:** `Docs/Studios/GrizzlyBombLab/index.html` (the page) and `sim.js` (the simulation: no drawing, no random
@@ -52,7 +54,10 @@ of energy.** It is a Grizzly Time change only and needs a yes against the rule t
 - **B and C are vessel changes.** They apply wherever the Grizzly flies: Grizzly Time, Grizzly Charge, Standoff,
   Brood Rush and Regatta. C also changes the powder economy, so the Grizzly's pace in Regatta must be measured again,
   and the autopilot's presses, the AI and the HUD follow.
-- Both wait on Yash's choice, and go to Garrett's approval queue when built.
+- Both waited on Yash's choice. C is built (2026-12-30) with the lab's numbers: tap 0.2 s, planted 6 u ahead, clean
+  inside 15 u and within 60 degrees of the nose, 0.2 powder back, Rush grace 0.15 s. It is in Garrett's approval queue.
+  One difference from the lab: in the game the old gesture is kept beside the new one (a held pull still throws the
+  bomb), and a planted bomb is always a full bomb.
 
 ## The lab pilot's lap (a rough guide, not a result)
 
