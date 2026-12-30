@@ -76,6 +76,7 @@ Statuses: 🔴 open · 🟡 investigating · 🟢 fixed (commit) · ⚪ deferred
 | B65 | The host is removed from its own party (and the presence lobby) mid-match, 120 s after its lobby websocket died, while the game link on Relay was fine: both players are sent to the menu (`gradi-20261207_225232`, twice in five minutes, in Undertow) | Fixed 2026-12-08 (`claude/lobby-socket-reconnect-1208`): `LobbySocketRecovery` reads the websocket's failure line and sends the lobby service's Reconnect for the party and the presence lobby at 5, 40 and 80 s. That Reconnect stops the removal is NOT proven (it needs a live drop); a socket the server closes cleanly logs nothing and is not covered. Compiled with Unity's Roslyn, not compiled in Unity, not played. Played 11 Dec (`gradi+belac+will-20261211_231425`): Kyoki's websocket failed twice; each time the three Reconnects answered ok and nobody was removed (the first time Kyoki was a guest and stayed in the party 590 s more). Not yet seen on a host mid-match | 🟢 |
 | B66 | One-way invite after a long freeze: the pilot who froze still lists the other pilot with Invite, every Invite press fails (`[INVITE-SEND] ERROR: Object reference not set`), and the other pilot does not list them at all (`bidipta-20261227_223018`, `Ys-work` `027b047861`: beautiful B frozen 1110 s unfocused, then 5 failed invites and 24 `PublishPartyState error` in 270 s) | Fixed 2026-12-28, not compiled in Unity, not played: the service had removed the frozen pilot from the presence lobby and the websocket that carries that news was dead, but the lobby is public so the 10 s read kept succeeding as a non-member. The presence read now checks that it still lists us and, if not, reports `NotInLobby`, which the refresh already answers by rejoining at once (`PresenceLobbyService.LocalPlayerMissing`) | 🟡 |
 | B67 | Back in the menu after a flight (the lava lamp), a JOIN press on a listed pilot does nothing: no cover, no toast, no join (`bidipta+gradi+eaashita-20261228_203022`, `bleeding-edge` `7ebae61754b`: Kyoki listed `1/4` and joinable from 3222 s; from 1944 s to the end, 2,600 s, no `refused`, no `party ...->JoiningParty`, no warning on either instance) | Mitigated 2026-12-28, not compiled in Unity, not played. The record proves the press never reached the party layer; it cannot say where in the menu it stopped. Closed: a menu group left drawn but dead by a flight blend that was cut short (the friends drawer sits under one) now ends on its end state and is restored within a second (`menuGroupHealed`); party refusals went to a toast channel nothing in the menu listens to and now show; a refused press left the row's button greyed; every way out of a press now writes `joinPress` | 🟠 |
+| B68 | A guest is dropped from the party 16 s before the host launches, told "Host disconnected", and neither log says why (`belac` hosting, `bidipta` a guest, 2026-12-29: host `partyRemove beautiful B`, then `clientLeft 1` 1.8 s later) | Cause LIKELY, not proven: the guest was taken out of the party session, most likely by the host's ✕ (a kick, which has no confirmation and left no mark). Proven: the guest's own machine closed the link after that, so it was no freeze, timeout or Relay drop. No behaviour changed; every way out of a party now writes who and why (`partyKick`, `partyGone`, `sessionLost`, `sessionLeft`, `linkClosed`). Not compiled in Unity, not played | 🟠 |
 
 *(The table used to list only seven of these. B8 and B11–B16 had entries below
 but no index row, so the index read as "seven bugs, two of them red" while the
@@ -3954,3 +3955,59 @@ on the button (look for `menuGroupHealed` near it; if there is none, another sur
 JOIN on the card. Expect the connecting cover and a join; in the log `joinPress <name>: sent to the party layer`, then
 `party InParty->JoiningParty`. `menuGroupHealed` should not appear; if it does, the heal caught the defect and the press
 after it works.
+
+## B68 - a guest dropped just before the launch, with no reason in either log (2026-12-30, cause likely, reasons now recorded, not played)
+
+**Seen in:** `bugledger/belac` `net_20261229_172836_main` (host, `bleeding-edge` `8c817a6c976`) and `bugledger/bidipta`
+`net_20261229_172122_main` (guest, `Ys-work` `37d8de1ea23`). Same `netConfig` hash on both.
+
+**Timeline** (seconds after the guest's Play start, from the UTC stamps; the two PC clocks disagree by about 1-3 s, so the
+order ACROSS machines inside those seconds is not evidence, the order within one machine is):
+
+| t | Machine | What |
+|---|---|---|
+| 2933.4 | guest | the launch lobby closes (`open=False`), 22.9 s before the host launches |
+| 2940.1 | host | `partyRemove beautiful B` |
+| 2941.9 | host | `clientLeft 1` |
+| 2943.2 | guest | both vessels despawn |
+| 2943.7 | guest | the disconnect callback ("Host left/disconnected"), `bounce Host disconnected` |
+| 2943.8 | guest | `Clearing session reference`; the SDK warns `Failed to stop session: session was never started` |
+| 2956.3 | host | the Skim Race launch |
+
+**Proven.** The guest's own NetworkManager was shut down on the guest's machine. In Netcode 2.13.3 a client whose link is
+closed by the other end gets its disconnect callback first and despawns after (`DisconnectEventHandler`: callback, then
+`Shutdown(true)`); one that shuts itself down despawns first (`ShutdownInternal`: despawn, then the connection). Here the
+despawn came 0.5 s before the callback. The same log holds the opposite order at 3168 s, a drop from the other end. None
+of our code did it: the guest's Party channel was on and no shutdown, leave or transition line precedes it, and
+`ActiveSession` was still set. That leaves the Sessions SDK, which closes the link when it learns this player is no
+longer in the session (the SDK's source could not be read here, so that step is by elimination).
+
+**Every path that can remove a player, against this record:**
+
+| Path | Verdict |
+|---|---|
+| Host ✕ (party slot, friends row), `party kick`: `KickPartyMemberAsync` | **Fits.** It takes the row off first and calls the service second, so `partyRemove` precedes `clientLeft` by a round trip. It logged only on the Party channel, which was off on the host |
+| The lobby service removes the guest (dead websocket, 120 s, B65) | Unlikely. It removes the player from every lobby, and the host kept the guest's Online row (no `onlineRemove`) and the guest kept its presence lobby |
+| Fair-play check (`CheckJoinedMemberPoolAsync`) | Out: it runs when a member joins; the guest had been in for 32 minutes |
+| Two short party reads (`AbsenceStrikes`) | Out as the cause: it only takes the row off, nothing in the game disconnects a client for it |
+| Guest's Leave, quit, a new join, offline, region change | Out: each writes a mark or clears the session before the link closes; none did |
+| Relay drop, transport failure, freeze (B36, B45, B60) | Out: no `relayDrop`, no `stall`, and the guest closed the link itself |
+| Session deleted (the host left) | Out: the guest joined the same session id again at 3168 s |
+| Arcade lobby close and launch | Out: the lobby sync carries no removal, and the launch came 16 s later |
+
+So: a kick is the likely cause, not a proven one. Only the host's player can say whether the ✕ was pressed.
+
+**Changed (the record, not the behaviour).** Marks, one per event: on the host `partyKick <name>: by <method>`
+and `partyGone <name>: <why>`; on the guest `sessionLost <why>` and `linkClosed by this machine | by the
+host, or timed out; <Netcode's reason>`; on either `sessionLeft host|guest`
+(`PartyDropReasons.cs`; the words are in `net_scenarios.py` MARKS). Nothing on the wire changed.
+
+**Reading the next one.** `partyKick` on the host: a kick, and which button. `partyGone ... said they left` with
+`sessionLeft guest` on the guest and no `sessionLost` or `linkClosed` before it: the guest left. The same with `sessionLost` and no `partyKick`: the lobby service did it.
+`linkClosed by the host, or timed out` with no `sessionLost`: the link, not the party.
+
+**Open, for a decision:** neither ✕ asks for confirmation, and a removed guest is told "Host disconnected", which is wrong.
+
+**Held by:** `PartyDropReasonsTests` (7), run headless on Amoebius, not in Unity.
+
+**Hand test:** `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "Why a guest left the party".
