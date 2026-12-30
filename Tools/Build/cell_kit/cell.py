@@ -12,14 +12,16 @@ The CELL MAKER: one Python world (cells/<key>.py) to one playable cell in Unity,
     python3 Tools/Build/cell_kit/cell.py muddle [key ...]         # how mixed the colours are inside each part, worst first
     python3 Tools/Build/cell_kit/cell.py lost [key ...]           # parts that lost a quarter of their prisms to overlaps, worst first
     python3 Tools/Build/cell_kit/cell.py write [key ...]          # author the game's files, print the budget table
-    python3 Tools/Build/cell_kit/cell.py list                     # write every WAITING cell into the lists all cells share
+    python3 Tools/Build/cell_kit/cell.py list <key> ...           # list these WAITING cells: move their files into Assets/, write them into the lists all cells share
+    python3 Tools/Build/cell_kit/cell.py park [key ...] [--check] # move every cell to where it lives: Parked/ while it waits, Assets/ once listed (parked.py)
     python3 Tools/Build/cell_kit/cell.py casts [key ...]          # who lives where: how common each plant and creature is, and cells with the same cast
     python3 Tools/Build/cell_kit/cell.py --check [key ...]        # hold every shipped file to its Python (ship gate)
     python3 Tools/Build/cell_kit/cell.py origins                  # what made each cell, and what the game still lacks for it
 
 A cell file states KEY, NAME, DESCRIPTION, ORIGIN, SEED, build(w), SHOTS, FLORA, FAUNA and HIVES,
 and may name its own nucleus, membrane and cytoplasm in PARTS (cell_parts.py); the guide is the
-/cell-maker skill. For each cell this writes, under Assets/_SO_Assets/Cell Configs/<NAME> Cell/ and Assets/_Prefabs/Spawnables/:
+/cell-maker skill. For each cell this writes, under _SO_Assets/Cell Configs/<NAME> Cell/ and _Prefabs/Spawnables/ of the root
+the cell lives in (parked.py: Parked/ while it waits, where Unity imports nothing; Assets/ once a list names it):
 
     <key>.bytes                     the layout: prisms and planting sites (SpawnableAuthoredWorld reads it)
     SpawnableAuthored<NAME>.prefab  the environment, which names the layout
@@ -29,7 +31,9 @@ and may name its own nucleus, membrane and cytoplasm in PARTS (cell_parts.py); t
     <NAME> Cell Config              the cell, its phase ladder worked out from the measured world and its grown cast
 
 A new cell is then WAITING (waiting.py): its marker is committed instead of a change to the lists all cells share, so two cell
-branches never conflict. `list` offers every waiting cell everywhere a cell can be played:
+branches never conflict, and its files are in Parked/, so nobody's Unity imports a world that nothing can load. `list <key> ...`
+moves a waiting cell's files into Assets/ and offers it everywhere a cell can be played (`list --all`: every waiting cell, which
+is every collaborator's import of all of them):
 
     Menu Cell Catalog.asset         Menu_Main's Cell: the Toy Box's Cell Selector and the Arkway
     Voyage Cell Catalog.asset       Voyage's Cell: the voyages' sea; a location may name the cell as its own world (voyage_slice.json)
@@ -49,6 +53,7 @@ import io
 import multiprocessing
 import os
 import re
+import shutil
 import subprocess
 import sys
 import traceback
@@ -66,6 +71,7 @@ import author_cell_catalog as cell_catalog  # noqa: E402
 import author_shapeshifter_cell as SS  # noqa: E402
 import on_demand  # noqa: E402
 import cell_parts  # noqa: E402
+import parked  # noqa: E402
 import everywhere  # noqa: E402
 import subjects  # noqa: E402
 import waiting  # noqa: E402
@@ -379,8 +385,13 @@ def cell_config(m, Lad):
             "RestlessEnterVolume", "RestlessExitVolume", "FrenzyEnterVolume", "FrenzyExitVolume")))
 
 
+def layout_path(m):
+    """The cell's layout where it is now: under Assets/ for a listed cell, under Parked/ for one that waits (parked.py)."""
+    return parked.find(f"Assets/_SO_Assets/Cell Configs/{m.NAME} Cell/{m.KEY}.bytes", m.KEY, m.NAME)
+
+
 def emit(m, w, Lad):
-    """{path: bytes} of everything this cell ships, Menu_Main aside."""
+    """{path: bytes} of everything this cell ships, Menu_Main aside. The paths are under Assets/: run() places them."""
     d = f"Assets/_SO_Assets/Cell Configs/{m.NAME} Cell"
     out = {d + ".meta": arboretum.FOLDER_META % guid(m.KEY, "folder"),
            f"{d}/{m.KEY}.bytes": W.encode(w, m.KEY), f"{d}/{m.KEY}.bytes.meta": BYTES_META % guid(m.KEY, "layout")}
@@ -454,12 +465,23 @@ def run(m, check):
     Lad = ladder(w, flora, fauna)
     report(m, w, fit, flora, fauna, Lad)
     bad = problems(m, w, flora, fauna, Lad)
-    files = emit(m, w, Lad)
+    home = parked.home(m.KEY, m.NAME)                    # Assets/ once a list names the cell, Parked/ while it waits
+    files = {parked.place(p, home): data for p, data in emit(m, w, Lad).items()}
+    # Only what the kit made for this cell is this cell's (parked.owned): a hand-made cell keeps its files in the same
+    # folder scheme, and a write that took the folder by its name removed one whole, in review.
+    astray, theirs = parked.owned(m.KEY, m.NAME, parked.other(home))
+    theirs = [f"{home}/{i}" for i in parked.owned(m.KEY, m.NAME, home)[1]] + [f"{parked.other(home)}/{i}" for i in theirs]
+    if theirs:
+        bad.append(f"{theirs[0]} {parked.NOT_OURS}: if another cell is called {m.NAME}, give this one another NAME")
     if check:
+        if astray:
+            bad.append(f"{parked.other(home)}/{astray[0]} should be under {home}/: " + (
+                "a list names the cell" if home == parked.ASSETS else "the cell waits, and Unity imports everything under Assets/")
+                + f" (cell.py park {m.KEY})")
         bad += [f"{p} is left from an earlier cast (cell.py write {m.KEY})" for p in stale(m, files)]
         bad += [f"{p} differs from what the kit authors" for p, data in files.items() if not same(p, data)]
         if waiting.has(m.KEY):
-            print("  waiting to be listed (cell.py list)")
+            print(f"  waiting to be listed, in {home}/ (cell.py list {m.KEY})")
         else:
             bad += [f"{cell_catalog.CATALOGS[s][0]} does not list the cell, and it has no marker in {waiting.FOLDER} (cell.py write {m.KEY})"
                     for s in unlisted(m)]
@@ -481,16 +503,27 @@ def run(m, check):
             fh.write(data)
     for old in stale(m, files):
         os.remove(os.path.join(REPO, old))
-        print(f"  removed {old}: the cell no longer grows it. Rebuild the species catalog")
-    print(f"  wrote {len(files)} files")
+        if old.endswith((".bytes", ".bytes.meta")):
+            key = os.path.basename(old).split(".bytes")[0]
+            print(f"  removed {old}: the layout of {key}, a KEY this cell no longer has")
+            if not parked.has_file(key):
+                waiting.remove(key)                      # its marker would count a second cell on this folder
+        else:
+            print(f"  removed {old}: the cell no longer grows it. Rebuild the species catalog")
+    for a in astray:                                     # an older branch, or an earlier listing, left the cell in the other root
+        full = os.path.join(REPO, parked.other(home), a)
+        shutil.rmtree(full) if os.path.isdir(full) else os.remove(full)
+        print(f"  removed {parked.other(home)}/{a}: the cell lives under {home}/ (parked.py)")
+    print(f"  wrote {len(files)} files under {home}/")
     return True
 
 
 def stale(m, files):
-    """Plant configs an earlier cast of this cell left in its folder, with their metas."""
-    folders = {os.path.dirname(p) for p in files if p.endswith(" Flora Config Data.asset")}
-    return sorted(f"{d}/{n}" for d in folders for n in os.listdir(os.path.join(REPO, d))
-                  if n.startswith(m.NAME + " ") and n.endswith((" Flora Config Data.asset", " Flora Config Data.asset.meta")) and f"{d}/{n}" not in files)
+    """Plant configs an earlier cast of this cell left in its folder, and a layout an earlier KEY left, with their metas."""
+    folders = {os.path.dirname(p) for p in files if p.endswith((" Flora Config Data.asset", ".bytes"))}
+    return sorted(f"{d}/{n}" for d in folders if os.path.isdir(os.path.join(REPO, d)) for n in os.listdir(os.path.join(REPO, d))
+                  if f"{d}/{n}" not in files and (n.endswith((".bytes", ".bytes.meta")) or (
+                      n.startswith(m.NAME + " ") and n.endswith((" Flora Config Data.asset", " Flora Config Data.asset.meta")))))
 
 
 def enlist(m, scenes=SCENES):
@@ -542,7 +575,7 @@ def run_all(made, check):
         for m, passed in zip(made, ok):
             if passed and unlisted(m):
                 waiting.add(m.KEY, f"Assets/_SO_Assets/Cell Configs/{m.NAME} Cell")
-                print(f"  {m.NAME}: waiting to be listed. Commit its marker; the shared lists stay as they are")
+                print(f"  {m.NAME}: waiting to be listed, in {parked.PARKED}/. Commit its marker and its files; the shared lists stay as they are")
     return ok
 
 
@@ -658,14 +691,36 @@ def names(words=()):
     return 0
 
 
-def list_waiting():
-    """Write every waiting cell and species into the shared lists, and take its marker away."""
+def list_waiting(argv):
+    """Write waiting cells into the shared lists, move their files into Assets/ and take their markers away.
+
+    `list <key> ...` lists those cells and the waiting species they name; `--species` lists every waiting species (with
+    keys or alone); `list --all` lists every waiting cell and species. A bare `list` is refused: it used to mean --all,
+    and since 2026-12-30 a listed cell's files are imported by every collaborator's Unity."""
     import arenas
-    keys, species = list(waiting.folders()), list(waiting.species())
+    everything = "--all" in argv
+    keys = [a for a in argv if a not in ("--all", "--species")]
+    waits = waiting.folders()
+    if any(a.startswith("-") for a in keys) or (everything and keys) or not (everything or keys or "--species" in argv):
+        print(f"{len(waits):,} cells wait to be listed. Listing a cell moves its files from {parked.PARKED}/ into Assets/, where "
+              "every collaborator's Unity imports them on the next pull (about fifteen files a cell) and the build takes them.\n"
+              "  cell.py list <key> ...   these cells, and the waiting species they name (add --species for every waiting species)\n"
+              "  cell.py list --species   every waiting species, no cell: nothing moves\n"
+              "  cell.py list --all       every waiting cell and species: say so in the pull request")
+        return 2
+    unknown = sorted(set(keys) - set(waits))
+    if unknown:
+        print("  FAIL not waiting: " + ", ".join(unknown) + " (cell.py names; a listed cell has no marker)")
+        return 1
+    keys = list(waits) if everything else keys
+    made = cells(keys) if keys else []
+    species = list(waiting.species()) if everything or "--species" in argv else waiting_cast(made)
     if not keys and not species:
         print("no cell or species is waiting to be listed")
         return 0
-    for m in cells(keys) if keys else ():
+    parked.bring([(m.KEY, m.NAME) for m in made], staged=True)   # first: the catalogs read a cell's config under Assets/
+    on_demand.forget_index(REPO)
+    for m in made:
         enlist(m)
         waiting.remove(m.KEY)
     if keys:
@@ -677,9 +732,19 @@ def list_waiting():
     return subprocess.run([sys.executable, os.path.join(REPO, "Tools/Build/author_ecology_species_catalog.py")]).returncode
 
 
+def waiting_cast(made):
+    """The waiting species these cells name. A listing used to list every waiting species with every waiting cell, so a
+    listed cell never had a waiting creature; a host names a species the catalog lacks as unlisted, and a guest then
+    releases it on its own machine only (waiting.py)."""
+    named = [L.config(f["species"], kingdom, f["element"]) for m in made for kingdom, cast_ in (("Fauna", m.FAUNA), ("Flora", m.FLORA)) for f in cast_]
+    named += [L.config(s, "Flora", e) for m in made for s, e in m.HIVES]
+    named = [os.path.relpath(p, REPO).replace(os.sep, "/") for p in named]
+    return sorted(marker for marker, start in waiting.species().items() if any(p.startswith(start) for p in named))
+
+
 def conflicted():
     """The asset and kit files that still hold a merge conflict. Unity and the authoring scripts both read past the markers."""
-    found = subprocess.run(["git", "grep", "--untracked", "-lE", "^(<{7}|>{7}) ", "--", "Assets/_SO_Assets", "Assets/_Prefabs/Spawnables", "Assets/_Scenes",
+    found = subprocess.run(["git", "grep", "--untracked", "-lE", "^(<{7}|>{7}) ", "--", "Assets/_SO_Assets", "Assets/_Prefabs/Spawnables", "Assets/_Scenes", parked.PARKED,
                             "Assets/Resources/*.asset", "Tools/Build/cell_kit"], cwd=REPO, capture_output=True, text=True)
     if found.returncode not in (0, 1):
         return [f"could not look for merge conflicts: {found.stderr.strip()}"]
@@ -687,13 +752,15 @@ def conflicted():
 
 
 def main(argv):
-    if argv and (argv[0] in ("list", "write") or "--check" in argv):
+    if argv and (argv[0] in ("list", "write", "park") or "--check" in argv):
         bad = conflicted()
         if bad:
             print("\n".join("  FAIL " + x for x in bad))
             return 1
-    if argv == ["list"]:
-        return list_waiting()
+    if argv[:1] == ["park"]:
+        return parked.main(argv[1:])
+    if argv[:1] == ["list"]:
+        return list_waiting(argv[1:])
     if argv[:1] == ["names"]:
         return names(argv[1:])
     if argv[:1] == ["near"] and len(argv) > 1:

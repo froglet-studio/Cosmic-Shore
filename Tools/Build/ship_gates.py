@@ -36,7 +36,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 GATE_TIMEOUT_S = 600
 # The cell kit re-measures every shipped cell: 8,872 on 2026-12-30, when a four-core machine needed over two hours and the
 # 30 minutes allowed here could only end in a timeout. The kit was made faster the same day (room.py, arenas.py).
-SLOW_GATES_S = {'Tools/Build/cell_kit/cell.py': 5400}
+# check_generated_assets.py: 4m41s by itself on a branch that parks cells (2026-12-30), beside eight other gates.
+SLOW_GATES_S = {'Tools/Build/cell_kit/cell.py': 5400, 'Tools/Build/check_generated_assets.py': 1800}
 # A slow gate beside the file that names what it reads (its is_input(path)). When the tree differs from the trunk commit the
 # branch grew from in none of those files, the gate would re-measure what the trunk holds already, so it is skipped and
 # says so; --full runs it all the same. The gate keeps its own list honest: cell.py fails on a read the list does not name
@@ -68,6 +69,10 @@ STATIC = [
     ('sky_shader', 'Tools/Build/check_sky_shader.py', []),
     ('sky_shader_self_test', 'Tools/Build/check_sky_shader.py', ['--self-test']),
     ('cell_catalog', 'Tools/Build/author_cell_catalog.py', ['--check']),
+    # A cell that waits to be listed is kept in Parked/, outside what Unity imports; a listed one is under Assets/.
+    # Fails when a cell is in the wrong place: a waiting cell under Assets/ is fifteen files every editor imports.
+    ('parked_cells', 'Tools/Build/cell_kit/parked.py', ['--check']),
+    ('parked_cells_self_test', 'Tools/Build/cell_kit/parked.py', ['--self-test']),
     ('cell_catalog_self_test', 'Tools/Build/author_cell_catalog.py', ['--self-test']),
     ('on_demand_handles', 'Tools/Build/on_demand.py', ['--check']),
     ('on_demand_handles_self_test', 'Tools/Build/on_demand.py', ['--self-test']),
@@ -240,7 +245,7 @@ def gate_touched(script, changed):
     Tools/Build/ at all (most gates read those trees). A branch that only changed .claude/ or Port/ runs the self-tests."""
     if script in changed:
         return True
-    return any(p.startswith(('Assets/', 'Docs/', 'Tools/Build/', 'Tools/CI/', 'ProjectSettings/', 'Packages/')) for p in changed)
+    return any(p.startswith(('Assets/', 'Parked/', 'Docs/', 'Tools/Build/', 'Tools/CI/', 'ProjectSettings/', 'Packages/')) for p in changed)
 
 
 def tree_changes(root=ROOT):
