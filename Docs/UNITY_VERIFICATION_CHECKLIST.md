@@ -50658,3 +50658,42 @@ compile, and the Amoebius judge (Headlong I2 seed 1 the same before and after; J
 7. AI Diagnose panel (F2) in Bullrush: take over an AI Rhino (You) and hand it back (AI); it flies on, and your own
    hull's throttle is yours again.
 8. Jackstraw (Thresher) and Riposte (Swordfish) against AIs: unchanged.
+
+## 🔴 Undertow: the Scarab AI's dash range and intercept lead retuned by a headless search (2026-12-27, `claude/ai-train-undertow-1227`, NOT RUN IN EDITOR)
+
+**What changed.** `UndertowSettings.asset` (through `Tools/Build/author_undertow_assets.py`): `aiDashRange` 60 -> 120
+and `aiInterceptLeadSeconds` 0.6 -> 1.8. Mode settings only; no vessel file, no C# in the game.
+`Tools/Compute/evaluators/charge_ai_search.py` gained the search commands that found it.
+
+**What ran outside Unity.** 168 headless matches in Amoebius (2v2 Scarabs, every seat the mode's AI, Legendary, I1-I4):
+144 on search seeds 1-3, then 24 on fresh seeds 101-103 where the new numbers scored 17.20 points a seat a minute
+(composite) against shipped's 6.77, with no rung lost (`UNDERTOW.md`, "AI (step 3)"). The generator's `--check`
+passes. It is a mirror match: it measures how much combat the AI makes, not whether it is a better opponent. No Unity
+compile, no EditMode test and no flight in Unity was run; `unity_refcompile` was not run (no C# changed).
+
+**In the editor.**
+1. Arcade > Undertow, Scarab, intensity 1, 2, 3 and 4 with AI seats. Do the AI Scarabs still chase and dash at you
+   and at each other, with no circling or dashing at empty water?
+2. Does the AI aim too far ahead of you when you turn hard (the lead is now 1.8 s)? Does it miss more than before?
+3. How long does a match last against the AI at each intensity, and is it still fair to a person? AI against AI
+   reached 12 points in about 20 s headless (was about 52 s).
+4. Does the AI still take wildlife when no rival is within 120 u?
+
+## 🔴 Shockfront: the Stoat AI's two mode numbers searched headless, none changed; what the search saw (2026-12-28, `claude/ai-train-shockfront-1228`, NOT RUN IN EDITOR)
+
+**What changed.** No game file. `Tools/Compute/evaluators/charge_ai_search.py` now keeps when each match's points
+landed (`points_every_5s`), and `SHOCKFRONT.md` has the search ("AI (step 3), 2026-12-28").
+
+**What ran outside Unity.** 69 headless matches in Amoebius (2v2 Stoats, every seat the mode's AI, Legendary, I1-I4):
+56 search matches on seeds 1-3 and 13 traced ones. No candidate beat the shipped numbers by more than the seed swing.
+No Unity compile, no EditMode test and no flight in Unity was run; `unity_refcompile` was not run (no C# changed).
+
+**In the editor.**
+1. Arcade > Shockfront, Stoat, intensity 1 to 4 with three AI seats. Once an AI Stoat is behind another, does the one
+   in front fly straight and slowly while it is bitten again and again, never turning? (Headless: every traced match.)
+2. Get behind an AI Stoat yourself. Does it try to shake you, or can you bite it to the target without effort?
+3. Watch AI against AI for a few matches at I1 and I3. Does a match ever stop scoring after the first two bites and
+   stay dry for minutes? If so, what are the four Stoats doing? (Headless: 3 of 56 matches.)
+4. After a bite, does the biter's "petals taken" on the scoreboard rise? (Headless: it does not; only hull strikes
+   are counted.)
+

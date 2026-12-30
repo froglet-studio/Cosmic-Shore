@@ -24,6 +24,7 @@ import random
 import re
 import statistics
 import sys
+import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import charge_judge as cj  # noqa: E402
@@ -203,9 +204,220 @@ def cmd_write(a):
     print(f"{cj.GAMES[a.game][1]}: " + ("; ".join(changed) or "nothing differed"))
 
 
+# ---- The seeded search (2026-12-27): one match a process, cached a match, a candidate scored on several seeds --------
+# A single seed cannot rank candidates (a Jackstraw candidate at twice the shipped score fell below shipped on a fresh
+# seed), so `sweep`, `eval` and `confirm3` fly every candidate on several seeds and compare it with the shipped numbers
+# ON THE SAME SEEDS. Each match (label, seed, rung) is one row of DIR/matches.jsonl, so a lost machine loses one match.
+# A rung's score is POOLED over its seeds: points summed over the matches, over minutes summed. A match that ends early
+# on the game's own point target then counts for the minutes it lasted, and a short lucky match cannot outweigh a long
+# one, as a mean of per-match rates would let it.
+
+def match_log(out):
+    return os.path.join(out, "matches.jsonl")
+
+
+def fly(a, label, genes, seed, rung, ladders, ints):
+    """One match (cached). Flown again once when the player returns no result."""
+    rows = read_log(match_log(a.out))
+    for r in rows:
+        if (r["label"], r["seed"], r["rung"]) == (label, seed, rung):
+            return r
+    row = None
+    for attempt in range(2):
+        res = cj.judge(a.game, [a.level], [rung], [seed], a.limit, to_settings(genes, ladders, ints) if genes else None)
+        race = res["races"][0] if res["races"] else {}
+        m = cj.match_stats(race)
+        row = {"game": a.game, "label": label, "genes": genes, "seed": seed, "rung": rung, "level": a.level,
+               "limit_s": a.limit, "outcome": race.get("outcome"), "target": race.get("points_total"),
+               "secs": m["secs"] if m else None, "ppm": round(m["ppm"], 4) if m else None,
+               "petals": round(m["petals"], 4) if m else None, "hits": m["hits"] if m else None,
+               "points": [s.get("points", 0) for s in race.get("seats", [])],
+               # When the points land (the match's points summed over the seats, every 5 s): a rate means nothing if
+               # they all land in the opening run from the spawn, as Bullrush's did.
+               "points_every_5s": [sum(v) for v in zip(*[s.get("points_every_5s", []) for s in race.get("seats", [])])],
+               "wall_s": res["wall_s"],
+               "engine_commit": res["engine_commit"], "notes": res["notes"][:4], "attempt": attempt + 1}
+        if m:
+            break
+    with open(match_log(a.out), "a") as f:
+        f.write(json.dumps(row) + "\n")
+    print(f"{label:<28} seed {seed:<4} I{rung}  {row['outcome']}  {row['secs']} s  ppm {row['ppm']}  petals {row['petals']}"
+          f"  ({row['wall_s']} s wall)", flush=True)
+    return row
+
+
+def summary(rows, label, seeds, rungs=(1, 2, 3, 4)):
+    """A candidate over `seeds`: per rung the pooled points and petals a seat a minute, the composite (mean of the
+    rungs + half the worst), the composite of each seed alone, and the mean match length. None while a match is missing
+    or has no result."""
+    mine = {(r["seed"], r["rung"]): r for r in rows if r["label"] == label and r["seed"] in seeds}
+    if any((s, g) not in mine or mine[(s, g)]["ppm"] is None for s in seeds for g in rungs):
+        return None
+
+    def pooled(cells, key):
+        secs = sum(c["secs"] for c in cells)
+        return sum(c[key] * c["secs"] for c in cells) / secs if secs > 0 else 0.0
+
+    def comp(per):
+        return statistics.mean(per.values()) + 0.5 * min(per.values())
+
+    per = {g: pooled([mine[(s, g)] for s in seeds], "ppm") for g in rungs}
+    pet = {g: pooled([mine[(s, g)] for s in seeds], "petals") for g in rungs}
+    each = {s: comp({g: mine[(s, g)]["ppm"] for g in rungs}) for s in seeds}
+    cells = [mine[(s, g)] for s in seeds for g in rungs]
+    return {"label": label, "genes": cells[0]["genes"], "seeds": list(seeds), "per": per, "petals": pet,
+            "composite": comp(per), "petal_composite": comp(pet), "each_seed": each,
+            "mean_secs": statistics.mean(c["secs"] for c in cells),
+            "ended": sum(1 for c in cells if c["outcome"] == "ended"), "matches": len(cells)}
+
+
+def swing_of(s):
+    """The bar a candidate must clear: how far the same numbers move between single seeds (largest minus smallest)."""
+    v = list(s["each_seed"].values())
+    return max(v) - min(v) if len(v) > 1 else 0.0
+
+
+def fly_candidate(a, label, genes, seeds, ladders, ints, deadline, shipped_label="shipped"):
+    """Seed by seed. With --drop, a candidate below the shipped numbers on its first seed is flown no further.
+    Returns "done", "dropped" or "out-of-time"."""
+    rungs = [int(x) for x in a.intensities.split(",")]
+    for n, seed in enumerate(seeds):
+        for rung in rungs:
+            if deadline and time.time() > deadline:
+                return "out-of-time"
+            fly(a, label, genes, seed, rung, ladders, ints)
+        if n == 0 and a.drop and label != shipped_label:
+            rows = read_log(match_log(a.out))
+            mine, base = summary(rows, label, [seed], rungs), summary(rows, shipped_label, [seed], rungs)
+            if mine and base and mine["composite"] < base["composite"]:
+                print(f"{label}: {mine['composite']:.3f} on seed {seed}, below shipped {base['composite']:.3f}: dropped", flush=True)
+                return "dropped"
+    return "done"
+
+
+def sweep_candidates(shipped, ints, factors):
+    out = []
+    for k in sorted(shipped):
+        lo, hi, _ = box(k, shipped[k])
+        for f in factors:
+            v = min(hi, max(lo, shipped[k] * f)) if shipped[k] > 0 else min(hi, f / 4.0)
+            v = float(round(v)) if k in ints else round(v, 4)
+            if v != shipped[k]:
+                out.append((f"{k}={fmt(v)}", dict(shipped, **{k: v})))
+    return out
+
+
+def cmd_sweep(a):
+    """The shipped numbers on every seed first, then each gene alone at each --factors multiple of its shipped value."""
+    shipped, ladders = shipped_genes(a.game)
+    ints = int_genes(sorted(shipped))
+    os.makedirs(a.out, exist_ok=True)
+    seeds = [int(x) for x in a.seeds.split(",")]
+    deadline = time.time() + a.budget_min * 60 if a.budget_min else None
+    todo = [("shipped", None)] + sweep_candidates(shipped, ints, [float(x) for x in a.factors.split(",")])
+    if a.only:
+        todo = [t for t in todo if t[0] in a.only.split(",") or t[0] == "shipped"]
+    for label, genes in todo:
+        state = fly_candidate(a, label, genes, seeds, ladders, ints, deadline)
+        if a.after:
+            os.system(a.after)
+        if state == "out-of-time":
+            print("out of time: run the same command again to carry on")
+            sys.exit(3)
+    cmd_table(a)
+
+
+def cmd_eval(a):
+    """One named candidate (--label, --genes '{"aiDashRange": 90}' over the shipped numbers) on --seeds."""
+    shipped, ladders = shipped_genes(a.game)
+    ints = int_genes(sorted(shipped))
+    os.makedirs(a.out, exist_ok=True)
+    genes = dict(shipped, **json.loads(a.genes)) if a.genes else None
+    deadline = time.time() + a.budget_min * 60 if a.budget_min else None
+    state = fly_candidate(a, a.label, genes, [int(x) for x in a.seeds.split(",")], ladders, ints, deadline)
+    if a.after:
+        os.system(a.after)
+    if state == "out-of-time":
+        sys.exit(3)
+
+
+def labels_in(rows):
+    seen = []
+    for r in rows:
+        if r["label"] not in seen:
+            seen.append(r["label"])
+    return seen
+
+
+def cmd_table(a):
+    """A markdown table of every candidate against the shipped numbers on the seeds each was flown on."""
+    rows = read_log(match_log(a.out))
+    rungs = [int(x) for x in a.intensities.split(",")]
+    all_seeds = [int(x) for x in a.seeds.split(",")]
+    base = summary(rows, "shipped", all_seeds, rungs)
+    print("| Candidate | Seeds | Composite | Shipped, same seeds | I1 | I2 | I3 | I4 | Petals I1-I4 | Mean match s | Ended on target | Result |")
+    print("|---|---|---:|---:|---:|---:|---:|---:|---|---:|---:|---|")
+    for label in labels_in(rows):
+        flown = [s for s in all_seeds if summary(rows, label, [s], rungs)]
+        if not flown:
+            continue
+        s, b = summary(rows, label, flown, rungs), summary(rows, "shipped", flown, rungs)
+        if label == "shipped":
+            verdict = f"the bar: single seeds {', '.join(f'{v:.2f}' for v in s['each_seed'].values())}, swing {swing_of(s):.2f}"
+        elif not b:
+            verdict = "shipped not flown on these seeds yet"
+        elif len(flown) < len(all_seeds):
+            verdict = "dropped after its first seed" if s["composite"] < b["composite"] else "in flight"
+        else:
+            bar = swing_of(base) if base else 0.0
+            lost = [f"I{g}" for g in rungs if s["per"][g] < b["per"][g]]
+            verdict = ("beats shipped by more than the swing" if s["composite"] - b["composite"] > bar else
+                       "inside the swing" if s["composite"] >= b["composite"] else "below shipped") + \
+                      (f"; loses {', '.join(lost)}" if lost else "")
+        print(f"| `{label}` | {','.join(map(str, flown))} | {s['composite']:.2f} | {b['composite']:.2f} | " if b else
+              f"| `{label}` | {','.join(map(str, flown))} | {s['composite']:.2f} | - | ", end="")
+        print(" | ".join(f"{s['per'][g]:.2f}" for g in rungs) + " | " + " / ".join(f"{s['petals'][g]:.2f}" for g in rungs)
+              + f" | {s['mean_secs']:.0f} | {s['ended']} of {s['matches']} | {verdict} |")
+
+
+def cmd_confirm3(a):
+    """--label (flown in the search) against the untouched asset on FRESH --seeds, the same seeds for both. A winner
+    beats shipped on the composite by more than the larger of the two swings (the search's and this control's) and
+    loses no rung."""
+    shipped, ladders = shipped_genes(a.game)
+    ints = int_genes(sorted(shipped))
+    rows = read_log(match_log(a.out))
+    genes = next((r["genes"] for r in rows if r["label"] == a.label), None)
+    if not genes:
+        sys.exit(f"no candidate {a.label!r} in {match_log(a.out)}")
+    seeds = [int(x) for x in a.seeds.split(",")]
+    rungs = [int(x) for x in a.intensities.split(",")]
+    deadline = time.time() + a.budget_min * 60 if a.budget_min else None
+    a.drop = False
+    for label, g in (("shipped", None), (a.label, genes)):
+        if fly_candidate(a, label, g, seeds, ladders, ints, deadline) == "out-of-time":
+            sys.exit(3)
+        if a.after:
+            os.system(a.after)
+    rows = read_log(match_log(a.out))
+    c, w = summary(rows, "shipped", seeds, rungs), summary(rows, a.label, seeds, rungs)
+    search_seeds = sorted({r["seed"] for r in rows if r["label"] == "shipped"} - set(seeds))
+    prior = summary(rows, "shipped", search_seeds, rungs) if search_seeds else None
+    bar = max(swing_of(c), swing_of(prior) if prior else 0.0)
+    lost = [f"I{g}" for g in rungs if w["per"][g] < c["per"][g]]
+    won = w["composite"] - c["composite"] > bar and not lost
+    print(f"control {c['composite']:.3f} (single seeds {[round(v, 2) for v in c['each_seed'].values()]})")
+    print(f"winner  {w['composite']:.3f} (single seeds {[round(v, 2) for v in w['each_seed'].values()]})")
+    print(f"bar (seed swing) {bar:.3f}; rungs lost: {', '.join(lost) or 'none'}")
+    print("CONFIRMED" if won else "NOT CONFIRMED")
+    json.dump({"label": a.label, "genes": genes, "confirmed": won, "seeds": seeds, "bar": bar, "control": c, "winner": w,
+               "lost": lost}, open(os.path.join(a.out, "confirm.json"), "w"), indent=1)
+    sys.exit(0 if won else 4)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["run", "confirm", "report", "write"])
+    ap.add_argument("cmd", choices=["run", "confirm", "report", "write", "sweep", "eval", "table", "confirm3"])
     ap.add_argument("--game", choices=sorted(cj.GAMES))
     ap.add_argument("--out", required=True)
     ap.add_argument("--walk", type=int, default=8)
@@ -215,10 +427,18 @@ def main():
     ap.add_argument("--seeds", default="1")
     ap.add_argument("--intensities", default="1,2,3,4")
     ap.add_argument("--limit", type=float, default=150)
+    ap.add_argument("--factors", default="0.5,2", help="sweep: each gene at these multiples of its shipped value")
+    ap.add_argument("--only", help="sweep: only these candidate labels (comma-separated)")
+    ap.add_argument("--drop", action="store_true", help="fly a candidate no further when it is below shipped on its first seed")
+    ap.add_argument("--label", help="eval, confirm3: the candidate's name")
+    ap.add_argument("--genes", help="eval: JSON of the genes that differ from shipped")
+    ap.add_argument("--budget-min", type=float, default=0, help="start no new match after this many minutes (exit 3)")
+    ap.add_argument("--after", help="a shell command run after every candidate (a results table, a push)")
     a = ap.parse_args()
-    if a.cmd != "report" and not a.game:
+    if a.cmd not in ("report", "table") and not a.game:
         ap.error("--game is required")
-    {"run": cmd_run, "confirm": cmd_confirm, "report": cmd_report, "write": cmd_write}[a.cmd](a)
+    {"run": cmd_run, "confirm": cmd_confirm, "report": cmd_report, "write": cmd_write, "sweep": cmd_sweep,
+     "eval": cmd_eval, "table": cmd_table, "confirm3": cmd_confirm3}[a.cmd](a)
 
 
 if __name__ == "__main__":
