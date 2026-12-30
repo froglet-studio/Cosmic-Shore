@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Start from the Outside Cell Config
+  m_EditorClassIdentifier:
+  CellName: Start from the Outside
+  Description: The core is the plate. There is nothing on it yet. On the left hand side there are eleven forks. On the other side there are nine knives, and a spoon with a hole in it, and a small thing with a hook. Nobody told him about the thing with the hook. He looks at the lady over the way, to see what she will do. She is looking at him. They are all doing it, it goes right round the table, and it goes round as far as the duke, and the duke is looking at the butler. The soup has come. It was hot. Start from the outside, his mother said, and she said it so many times, and now he can not think which outside. A very old lady at the end has picked up her bowl in both hands and she has drunk it. There is a silence. There is a sort of sigh. Sixty people put down eleven forks each and they pick up the bowl. The butler is keeping the hook. He has never known either.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8c72b6f488ccbd3b4da3559a9493195f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f05188e25c1879c0e23ac0ef2df1e4d0, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5cd9903543887980abf2248bfda213ab, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5ea271aebb7bcd2a5a92a0a3fcb14207, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 19500
+    FrenzyExit: 18900
+    RestlessEnterVolume: 81909200
+    RestlessExitVolume: 81906000
+    FrenzyEnterVolume: 81970600
+    FrenzyExitVolume: 81961000

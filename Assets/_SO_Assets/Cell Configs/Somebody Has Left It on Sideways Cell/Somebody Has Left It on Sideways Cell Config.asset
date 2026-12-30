@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Has Left It on Sideways Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Has Left It on Sideways
+  Description: The core is the weight. Everything else that is heavy gets it from this one. It is wound up on Mondays, with the big handle, and as a rule it needs no looking after. But there is a lever for which way, and last night the new boy gave the room a clean, and he leant on it. So the typing pool is on the left hand wall. They have been very good about it. They came in, and they sat down, and they carried on. Accounts is on the ceiling, and Accounts says that it has always been on the ceiling. There is a man on the right with a cup of tea who would like it put on record that he has not spilt any. Nobody wants to be the one to put it back. It will all come down at once, and there are eleven filing cabinets.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c79fc0b328a4f9f3b93f2b6a2f980612, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3c1d62647309a68f5a3c352db4a68a12, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cc02564f62d6b5f9f4dc0b89a4308973, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8e6763df8e96e9ca19c4f5fc7bc744f8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8700
+    RestlessExit: 8500
+    FrenzyEnter: 18200
+    FrenzyExit: 17600
+    RestlessEnterVolume: 184285200
+    RestlessExitVolume: 184282000
+    FrenzyEnterVolume: 184348600
+    FrenzyExitVolume: 184339000

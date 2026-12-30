@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Would He Mind Going Round Just the Once Cell Config
+  m_EditorClassIdentifier:
+  CellName: Would He Mind Going Round Just the Once
+  Description: The core is the marble. He was put in to keep it clean. He is glass, he has got a twist in him, and nobody in there will talk to him. It is all lime. It grows on the walls, it is very old and it is very quiet, and it had taken forty years to get to where it was. There are towers. There is a Mrs. Crust, she can remember when it was only tin. And five times a day it gets hot, and then it starts, and he goes round, and he cannot stop, he goes bang into everybody. He says sorry. He says it every time that he comes past. He has had the top off the church. And at night he sits in the middle by himself, and they all get in behind the spout. And then there was a new kettle. It was white, it had a lid that came up by itself. And somebody took the old one out to the step and put some earth in the lid and a geranium, and there was a bit of rain in the bottom. And it did not get hot. It did not get hot on the next day. He did not move. It was very nice, and they could hear the birds. They all looked at him. And it was about a week. And Mrs. Crust coughed. She said that they had been talking. She said, would he mind going round, just the once?
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 90dfc51f7ba34b3a55db6b130cd74d9b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ff3c93b689969cfb53eeb2d56ea668ac, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: 195b42d1112ecd37cf22d56a221f0299, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3f1da6f52e43679fa208d2b64e8dc3de, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6424b2ec33508ec079cb5c791747ad3e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 20900
+    FrenzyExit: 20300
+    RestlessEnterVolume: 147899200
+    RestlessExitVolume: 147896000
+    FrenzyEnterVolume: 147953600
+    FrenzyExitVolume: 147944000

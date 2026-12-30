@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only Little When He Threw It Down There Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only Little When He Threw It Down There
+  Description: He was meant to be in church and he went fishing. And he did not catch a fish. He caught a thing. And it was only as long as your finger and it had got holes down the side of its face, nine of them. And he did not want it so he threw it down the well. And then he went to a war and he forgot. And it did not forget, it just got big. And then it came out. And it went round the hill, and it could go round the hill three times, and you can still see the marks. And it drank all the milk from nine cows every day, out of a big stone trough, and if there was not enough it pulled up the trees. And when he came home he said, oh. And a lady told him to put spikes on his armour, and to stand in the river. And it squeezed him, and the harder that it squeezed the more it got cut, and the bits got washed away so they could not join up. So never throw it down the well. You should put it back where you got it from.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a03e98aae6cb2232ff5abdf8fe2ac88a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 8a769cd3050a797192b6f1d1154d38d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1e6e7fdc0b62fa77f2e2d9891ae151ba, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a1096eea6223cf416ea66aa91e9b9a4c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 11200
+    FrenzyExit: 10600
+    RestlessEnterVolume: 40198200
+    RestlessExitVolume: 40195000
+    FrenzyEnterVolume: 40244600
+    FrenzyExitVolume: 40235000

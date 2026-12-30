@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was the Chair Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was the Chair
+  Description: The core is the seat. It has been a good chair for thirty one years, and it has only ever done that the once. It did it as he sat down, in front of the people from Copenhagen. It was quite long. It went up at the end. There are eleven people in here, and they are all reading a fire notice. It was the chair, he said, and nobody asked him. He has got to make it do it again now, or he can never come back. He has leaned to the left. He has leaned to the right, and he has got up a bit and come down with some force, and it will not make a sound. It is as quiet as a church. It is enjoying this. The man from Copenhagen has started to talk about a warehouse. He gives it one more, a very small one, from the hip, when nobody is looking. It was not the chair that time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 66a340bb0d838f5e7532ebfdc906e2e2, type: 3}
+  Sky: {fileID: 2100000, guid: 5c638d6de3be226e6a64153f372a5ddd, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c51aea208a5b1bcc146efba77e7ab920, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bdc742773458877b75214247cff40762, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 23100
+    FrenzyExit: 22500
+    RestlessEnterVolume: 121545200
+    RestlessExitVolume: 121542000
+    FrenzyEnterVolume: 121598600
+    FrenzyExitVolume: 121589000

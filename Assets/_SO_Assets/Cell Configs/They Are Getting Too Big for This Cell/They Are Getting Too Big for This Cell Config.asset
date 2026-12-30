@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Getting Too Big for This Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Getting Too Big for This
+  Description: They were as big as a grain of rice, and there were eighteen of them and six places, and that was that. Then they were in the pocket, and then they weren't all in the pocket, and now they've come out and they hold on to her back. She goes hunting like that. It's like going to work with a sack of cats. They're nearly half as big as she is, and they've got her by the ears, and one's upside down underneath and has been since the creek. They have got spots on already. She jumps, and they all go up, and come down again a bit further along. She's stopped on a log to count. In about a week she'll go out one evening and lie down flat, and they won't fit, and she'll look so relieved.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e8bbc00f97df9f0ad8daf3a128747da, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 49f162a0a2a32beefc189ac10a904ce6, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 75ec46a994225463eff6ea9aecd15d2d, type: 3}
+  Sky: {fileID: 2100000, guid: be93bf65fef1b76eac767be9d314eb24, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 94387482d9011e24dbeec5a8e17d8f22, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3f95492aeaf241b7f1f3722721a65812, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 19401200
+    RestlessExitVolume: 19398000
+    FrenzyEnterVolume: 19449600
+    FrenzyExitVolume: 19440000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Man Shook Him to Show Everybody Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Man Shook Him to Show Everybody
+  Description: There was a fair and it was snowing. And there was a little theatre with a blue curtain, and the man played a flute and the three of them started to dance, and they were not on any strings. There was one who was a dancer and one with a big sword and one who was sad. And the sad one had a room and it was all black and it had got a picture of the man on the wall, looking at him. And he banged on the wall until there was a hole. And he liked the dancer, and she was scared of him. And then he ran out into the fair, in front of everybody, and the one with the sword ran after him, and he fell down in the snow. And everybody said, call the police. And the man came and he picked him up and he shook him, and it was all just sawdust. So they went home. And then there was a noise, and he was on the roof of the theatre and he was shouting at the man. And I do not know which one was the real one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 010289aec11144930fc78931a39a0fca, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3684e0baa0bd4c58187ddfa52b004547, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: bea500c35026375648e14ff0b6adc3d8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8b01d21380b9497b6ad834355bd0d696, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0013f0a92c8c4481f683198ee5bccf48, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 71202200
+    RestlessExitVolume: 71199000
+    FrenzyEnterVolume: 71248600
+    FrenzyExitVolume: 71239000

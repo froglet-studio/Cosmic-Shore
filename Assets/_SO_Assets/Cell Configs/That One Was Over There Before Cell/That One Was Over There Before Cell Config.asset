@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That One Was Over There Before Cell Config
+  m_EditorClassIdentifier:
+  CellName: That One Was Over There Before
+  Description: There is nothing here. It is a wood, look at it, it is just some bushes. And he has been told that there are thirty men in it. He has been round it twice. He leaned on one. He had his sandwich, and he said a few things to a bush that he has never said to anybody, about his brother, and it was a good listener. And he turns round. And there is nothing there. And there is that one, by the path, and he could have sworn. And he counts them. And he looks at his boots, and he looks at another boot. And nobody breathes. They are not allowed to scratch. They have been in there since four in the morning, with a twig in their ear, and a robin has started building in the corporal. And he counts them again, and now there is one more. That one is actually a bush. It has been here for years, it has been stood next to all night by somebody who kept whispering to it, and it did not like to say. Fly slowly round, in between them, and round the back of the light, and if one of them says what is the password then you say, I am a bird.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2a6664ecacc491d6505298142bfc6219, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: f5c2e032c47a2f00f52dd074fef446a9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 66b9393168d1f4b4f4f712d64fc27025, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 25fed70ce7f3aee0f1dc1f78ad29e050, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9c95999d9d22bf6188bf14b446b9b2c3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 13712200
+    RestlessExitVolume: 13709000
+    FrenzyEnterVolume: 13759600
+    FrenzyExitVolume: 13750000

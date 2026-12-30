@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: From the Top, and Watch Me Cell Config
+  m_EditorClassIdentifier:
+  CellName: From the Top, and Watch Me
+  Description: They only know the one note each, and it is a sad one. He has got nine of them, in a half circle, on their rocks, and he stands up in the boat, which he should not do. The big one is the bass. The little red one comes in early. They all breathe in together, and you can see the sea go down, and then every ship for forty miles goes the wrong way. They are doing it for Christmas. Fly round in front of them all, along the light, while they hold the last one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0193108bb03eb5159039a63b4b45198a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6312d3dd7e27d1b4a5762b48fcb7c2a5, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2e7404b9becf831ed852ba902099d964, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4d3610606e8daa21818b6a56a8ce080a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11700
+    RestlessExit: 11500
+    FrenzyEnter: 21200
+    FrenzyExit: 20600
+    RestlessEnterVolume: 62909200
+    RestlessExitVolume: 62906000
+    FrenzyEnterVolume: 62955600
+    FrenzyExitVolume: 62946000

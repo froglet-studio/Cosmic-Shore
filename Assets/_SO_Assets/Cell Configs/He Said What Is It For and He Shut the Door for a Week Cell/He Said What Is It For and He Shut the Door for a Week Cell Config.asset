@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said What Is It For and He Shut the Door for a Week Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said What Is It For and He Shut the Door for a Week
+  Description: All they grew was cotton, and it was cotton every year, and the ground was so tired. And there was a beetle and it ate all of it. And he had a class, and he had not got any things, and so they went to the rubbish heap and they got some bottles and some string and a lamp. And he said, grow some peanuts, it is good for the ground. And they did. And then there were peanuts everywhere, and they were up to the windows, and nobody wanted them. And that was his fault. And he got up at four and he went for a walk in the wood, and he always had a flower in his coat. And he took a big armful of peanuts into his room, and he shut the door. And he said, now what are you for. And he came out. And it was milk, and it was soap, and it was ink. And there was one for your face, and one for the wood, and one that was nearly coffee. And there were three hundred of them. And he had a waggon with a mule, and he took it round to all the farms, and he showed them. And he went to talk to some very important men, and they gave him ten minutes, and he got things out of his bag. And they said, have as long as you want. And he did not do peanut butter. Everybody thinks he did.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5911a1deaf80f2a46b8ddc658a925ea5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e5c9db924690895c33cae863fa02a29a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 246189b5dc19eaaf27c2c61166e097b5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 60334e77702f31fa4a317704b15e6778, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a9e25d39976396e718c455c52d2074c2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 28997200
+    RestlessExitVolume: 28994000
+    FrenzyEnterVolume: 29043600
+    FrenzyExitVolume: 29034000

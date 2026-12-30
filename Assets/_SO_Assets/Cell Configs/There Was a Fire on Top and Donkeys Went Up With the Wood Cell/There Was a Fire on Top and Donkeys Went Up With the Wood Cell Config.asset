@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was a Fire on Top and Donkeys Went Up With the Wood Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was a Fire on Top and Donkeys Went Up With the Wood
+  Description: It is a lighthouse and it was the first one there was. And it was in Egypt, on an island, and it was as high as forty houses. And there was a square bit, and then there was a bit with eight sides, and then there was a round bit, and then there was a fire. And there was a mirror behind it, and some people said that you could see the other side of the sea in it, and some people said that you could set ships on fire, and you could not. And there was not a stair, it was a slope that went round and round inside, and it was so wide that two horses could go past each other. And donkeys brought the wood up all day. And it was there for one and a half thousand years and then there was an earthquake. And there are bits of it at the bottom of the sea, there is a big stone lady.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81d39003dc676e12ce9b2b46e323b1fc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e351a4912c0824de4539b890e57aee98, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cb25f78ccaeaff3842326664cdf63d41, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 26973200
+    RestlessExitVolume: 26970000
+    FrenzyEnterVolume: 27020600
+    FrenzyExitVolume: 27011000

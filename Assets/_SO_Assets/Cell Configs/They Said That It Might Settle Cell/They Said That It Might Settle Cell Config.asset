@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Said That It Might Settle Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Said That It Might Settle
+  Description: She dropped a thing down the well and she had to go in after it. And there was a field at the bottom, with a sky. And there was an oven, and the bread shouted, get us out, we are done. So she got it out. And there was a tree, and it said, shake me. And there was an old lady with very big teeth, and she was nice. And she said, you can stop here, and there is only one thing that you have to do right, and it is my bed. You have got to give it a good shake, until the feathers fly about. Because then it snows. And she did, every morning, she really went for it, and on top of the world they were all building snowmen. And she got homesick. And the old lady said, off you go then, and she held the gate for her, and it rained, and it was gold, and it all stuck. And her sister said, I am having some of that. And she jumped down. And the bread shouted, and she said, I am not getting mucky. And she did the bed for one day. And the next day she did half of it, and then she did not get up. And it did not snow at all, and a man on the telly was sorry. And she said, can I go home now. And she stood in the gate and she held her apron out. And it was not gold. It was tar. And it has never come off.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e9e2499d7e6a82e0dcfa2e3bf7542902, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f22b92299de0a6039543563ff2ca7080, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f48d80fbaa8a36c9e3e9439303df83d0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 86b76691765eb5acec9f335f43773388, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 27342200
+    RestlessExitVolume: 27339000
+    FrenzyEnterVolume: 27388600
+    FrenzyExitVolume: 27379000

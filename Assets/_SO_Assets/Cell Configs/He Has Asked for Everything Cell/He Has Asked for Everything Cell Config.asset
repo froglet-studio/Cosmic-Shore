@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Asked for Everything Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Asked for Everything
+  Description: They asked him what he would like in it. He said what have you got. She told him, and it took a while, and he said yes. So there is ham, and there is cheese, the kind with holes. There is lettuce, and there is a tomato, and onion, and an egg, and a gherkin that somebody else sent back. It is eleven inches high. It does not stay up by itself. The core is the olive, and it has got a stick through it, and the stick goes all the way down, and it is holding the whole thing together. Everybody in here is depending on that olive. A pea has got in and nobody ordered it. It has gone dark at the far end, and there are teeth. He has never looked so happy. He has got both hands on it. She has asked him if he would like it cut in half, and he has said no.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: deeb31c205de14f443b39515387ede69, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 092d951af7cbd439a968a92eb269f2a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9ca607c34ab69abe2f50f86c18468205, type: 3}
+  Sky: {fileID: 2100000, guid: 9204108c40e3a980520418066601df7a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e6db7ce22404306c704fd5135385ebb1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d797a3a5557fd1ba17d51094825e630d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 19200
+    FrenzyExit: 18600
+    RestlessEnterVolume: 107529200
+    RestlessExitVolume: 107526000
+    FrenzyEnterVolume: 107581600
+    FrenzyExitVolume: 107572000

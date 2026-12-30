@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Wind Did the Hedge and She Is Not Going to Pay for It Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Wind Did the Hedge and She Is Not Going to Pay for It
+  Description: She put it in to stop the wind. It was up to her knee. And the wind came round to have a look at it. And in the morning it had been done, all to the one side. And she put it back with her hand, and it went. And there was a gentleman staying, and he said that it looked very modern. And it has been every night, it does not send anybody, it comes itself. And it has never once asked what she wants. She wanted a peacock. And now it is up to the bedroom windows at one end, and people come and take a photograph. And they lean over in the photograph. And she has got a sign up, no sand in the bath, and one for the towels, and one that says breakfast is until nine and there is a line under it. And there was a night in March when it did not come at all. And she lay there. And it was so quiet that you could hear the biscuits. And at ten past four there was one small gust at the window, and it was out of breath. And she said, and what time do you call this. Fly up the hedge from the low end to the high end, with the wind behind you, and wipe the sand off.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7eadc23ecc2638bb116a4334dbd0b09d, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5deb2bb3b51e75d28d9f92e360272615, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0f553d8ea0be82aaadee353998c815a5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 17913200
+    RestlessExitVolume: 17910000
+    FrenzyEnterVolume: 17960600
+    FrenzyExitVolume: 17951000

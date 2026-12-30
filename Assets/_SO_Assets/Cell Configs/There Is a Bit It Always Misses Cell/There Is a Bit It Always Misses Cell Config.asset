@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is a Bit It Always Misses Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is a Bit It Always Misses
+  Description: The core is a rain drop. He is up in the corner. There are two wipers and they go right over and they come right back, and they get everybody, and there is a bit that they have always missed. He has been there since the drive. Everybody else has been on this window for about a second. There is a girl in the back called Nell and she can see him between the seats. They have got the kettle in there, and the lamp, and a pot with some earth in it on her knee. They have moved. It was all right for everybody else. She had not said a word since the end of the road. And she had seen the drop. She thought, you are off our house. He had come down off the gutter by her window. And she kept an eye on him, all the way. She said, hold on, at the bends. There was a lorry, and he went all the way along to the edge, and she had her hand over her mouth. And it was dark, and they had stopped, and it was a street with a lot of other people's doors in it. Her dad went to do the window, he had got a cloth. She said, no. It was the first thing that she had said. She got up on the front, in her slippers, and she held up the pot. And he had a look down, and he let go. It is a sun flower. It is up past the gutter.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 31e64ef62f035f46cf84104a51594e47, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fc141930e0c754b79f0789f017d8de5c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 797b8a89c836d3af5efdbd6d12ec5270, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 22800
+    FrenzyExit: 22200
+    RestlessEnterVolume: 134134200
+    RestlessExitVolume: 134131000
+    FrenzyEnterVolume: 134188600
+    FrenzyExitVolume: 134179000

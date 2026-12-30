@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Went Out to Take a Bit off the Side of It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Went Out to Take a Bit off the Side of It
+  Description: It was a ball. It was a perfectly good ball. And there was one leaf sticking out on the left. And he said, I will not be a minute. And she put the potatoes on. And he took the leaf off. And then it was a bit flat. And so he did the other side to match. And you know how it is with a fringe. And he stood back, and he shut one eye, and there was a sort of a groove. And he thought, well, if I just take that round. And it went round. And it came back in further up than it had set off. And he had to get the ladder. And the potatoes were done, and she ate them. And there was a man walking a dog, and he took his cap off. And a coach stopped. And there was a lady got out of it with a notebook, and she asked him what it was saying. And he thought about it, and he said that it was saying that he should have left it. And she wrote that down. It is in a book now. It has got a page to itself. And it was dark when he came in. And she said, is it even. And he said, nearly. Fly up the ramp, round and round, and do not touch anything.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e1b9ac59f561aca0ca6013129f35c286, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 30a31bad27aa058126099ed399aabf0e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 976ecee6385ee0f591420ad7a7812c8a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 65b187462eed1d4a42b5bc8a47b4d44d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 15644200
+    RestlessExitVolume: 15641000
+    FrenzyEnterVolume: 15691600
+    FrenzyExitVolume: 15682000

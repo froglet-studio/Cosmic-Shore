@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You May Look but There Is Nothing to Smell Cell Config
+  m_EditorClassIdentifier:
+  CellName: You May Look but There Is Nothing to Smell
+  Description: A professor in America wanted to teach people about flowers, but in winter there were not any, and if you pressed them they were brown and flat, and if you made them out of wax they fell over in the summer. He saw some jellyfish made of glass, on a shelf, in a shop for museums. So he went all the way to Dresden and rang the bell. It was a father and a son. They said no. They did very well out of jellyfish. He sat there, and he talked, and in the end they made him four, and the post dropped them, and they were still so good that he cried. After that they did not do anything else. They did it for fifty years. They made four thousand, with every hair, and the dust on the dust, and the bit that has gone brown because a beetle has been at it, and a bee, to show where it stands. There are only the two of them. People wrote to ask for the secret, and the son said that there was not one, and that all you needed was a father who did it, whose father did it. Then the son got old, and he did not have any children. They are all still there, in the museum. A bee goes for one sometimes, if a window is open. The core has not got a smell. It is the best one they ever did, and you can not tell.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 42bbd212958efb65347413dc921aa089, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d78b68567262c4a611ad650dffd74770, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12a3dd47e5cf4dda97625a2bc088687f, type: 3}
+  Sky: {fileID: 2100000, guid: c723a4910bbf38c01f15a9c44bafbf92, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e3c8097dc9100fd281263bda301f5875, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cf91820c665086c5619d89729961a89c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14600
+    RestlessExit: 14400
+    FrenzyEnter: 24100
+    FrenzyExit: 23500
+    RestlessEnterVolume: 148164200
+    RestlessExitVolume: 148161000
+    FrenzyEnterVolume: 148243600
+    FrenzyExitVolume: 148234000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Fishmongers Have Got the Whale Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Fishmongers Have Got the Whale
+  Description: Once a year every trade in the town does one piece of the same very long story, and each of them has built a stage on wheels to do it on. The shipbuilders have got the flood, and the fishmongers have got the whale. The carts go from square to square and you stand still and wait for the next bit. The last cart is a great big mouth with teeth and smoke coming out of it, and it opens and shuts. A man at the back is pulling on a rope. Everybody's favourite is the devil, who has fireworks in his hat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: abf437049bf75bfc5e8998b3886b98ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 4ed0d817154735f05d62d11268b33ce3, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a45a7d43fda9a4f9aef70338603b974b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 595928b26655b641d5a17ed5181836cf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11500
+    RestlessExit: 11300
+    FrenzyEnter: 21000
+    FrenzyExit: 20400
+    RestlessEnterVolume: 103293200
+    RestlessExitVolume: 103290000
+    FrenzyEnterVolume: 103340600
+    FrenzyExitVolume: 103331000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Put a Stick In and He Said How Much It Was Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Put a Stick In and He Said How Much It Was
+  Description: He had been married before, and she had died, and he wanted to do it properly. So he had made a list, and there were eleven ladies on it, and he gave them all marks. And number four was tall. And he picked number five. And it was the wedding. And everybody was dancing, and they had got some wine in, because it had been a good year and it was cheap, all the way down the Danube, and there were barrels all along the bank. And the wine man came to see how much there was. And he had got a stick. And he put it in at the hole, slantwise, until it touched the corner, and he pulled it out, and he looked where it was wet. And he said, that will be so much. And he did it to a fat one, and he did it to a long thin one, and it was the same stick. And the man who was getting married said, wait. That cannot be right. And he got down on his knees in his good stockings. And he thought, if I cut it in slices, very thin, thinner than ham. And then I add up all the slices. And somebody put a hat on him. And his new wife was standing there, and she had flowers on her head, and they were waiting to do the cake. And he had already done where the planets go. That was before. And he said, it is a very good shape, a barrel, they have got it nearly exactly right and they do not know. And she said, who do not? And she sat down on one. And she was the right one. She waited until he had got to the end.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f0e46e0eaa73bbfe00c47b24a75246, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4c153d2465bb270c9458cdab23884146, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2bb18a65c7f6b203a72e5d6cbd7a1e76, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 35618200
+    RestlessExitVolume: 35615000
+    FrenzyEnterVolume: 35664600
+    FrenzyExitVolume: 35655000

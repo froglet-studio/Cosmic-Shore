@@ -16,7 +16,7 @@ KEY = "blanketoctopus"
 SEED = 1065
 NAME = "Do Not Step on the Train"
 DESCRIPTION = "She has eight arms and four of them have been let into a cloak. When she is frightened she opens it, and all at once she is ten times the size, and it is all spots. Then if that is not enough she tears off the end and leaves it for you. Go down the length of the cloak between the folds and round the core, and come up to look her in the eye."
-PARTS = {"nucleus": "Meander", "membrane": "Foam", "cytoplasm": ("Drop", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Mindthestep", "membrane": "Seabed", "cytoplasm": ("Inkcloud", "streams"), "sky": "Tentacles"}
 ORIGIN = {
     "maker": "a living blanket octopus and the stinging threads that she carries for later",
     "today": "a creature is the size that it is",
@@ -158,7 +158,7 @@ SHOTS = {
 }
 FLORA = [
     {"species": "SeaFan", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
-    {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "GiantKelp", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 1.0},
     {"species": "BubbleCoral", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "Anemone", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
 ]

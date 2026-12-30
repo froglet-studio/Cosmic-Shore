@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Can't Be Bothered with the Red Ones Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Can't Be Bothered with the Red Ones
+  Description: There used to be only red ones. Then somebody let some grey ones out in a park, because they were smart, and in a hundred years there were hardly any of the other sort left. Nobody could do anything about it. They tried traps. They tried asking people to eat them. And then the martens came back, on their own, by night, over the hills. The grey ones had never met one. They're fat, and they spend all day on the ground, and they don't look up. The red ones have known about martens for ten thousand years, and they weigh nothing, and they go out along the thin bits where he can't. So now there are red ones again. She's sitting at the very end of it having a nut. She has seen all this before.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: dceb8abd2eff99c2243b4fa7dea8efdc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6d40de9454d17724b78abc85f6bf5ba0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3aa7f87d53be4b17f80795cd3f4bea5a, type: 3}
+  Sky: {fileID: 2100000, guid: ab783668058048440c79d9c6b78d68a0, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f3a483c642247f6307d62d3d628fee2a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 648c37ecfad863b8e923cc934df0df4d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 16400
+    FrenzyExit: 15800
+    RestlessEnterVolume: 19427200
+    RestlessExitVolume: 19424000
+    FrenzyEnterVolume: 19476600
+    FrenzyExitVolume: 19467000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: So That Is Where They Go Cell Config
+  m_EditorClassIdentifier:
+  CellName: So That Is Where They Go
+  Description: Every autumn the storks went, and nobody knew where. Some said to the bottom of the pond. Somebody had written a book which said the moon. Then in the spring of 1822 one came home to its chimney with a spear through its neck, as long as it was, and it did not seem to mind. It was not a spear from round here. They had to ask all over before they found somebody who knew the wood, and it was from the middle of Africa. So that is where they go.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4e74425bc87d302d91fb6841feecac2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b57a34b544ea142214d5158a40856877, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 068197258c79e1d395578f92e2bc730d, type: 3}
+  Sky: {fileID: 2100000, guid: 205d4b86e992e1eb5c76b611ebadfde7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 99b7b1d203d08eacdb495d3321e80849, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ce11000cc8dc65be3121caba3efd63f8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 18400
+    FrenzyExit: 17800
+    RestlessEnterVolume: 36422200
+    RestlessExitVolume: 36419000
+    FrenzyEnterVolume: 36471600
+    FrenzyExitVolume: 36462000

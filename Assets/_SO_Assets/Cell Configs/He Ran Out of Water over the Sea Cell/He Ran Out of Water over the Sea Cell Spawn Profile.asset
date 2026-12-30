@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: He Ran Out of Water over the Sea Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: bf8079c3cfad6e9652f44c01ee1af324, type: 2}
+  - {fileID: 11400000, guid: 071da7340844f34b02bfb14be45ebeb4, type: 2}
+  - {fileID: 11400000, guid: 8fbf994f6972170dce89c9c7970c8524, type: 2}
+  - {fileID: 11400000, guid: b64e5018eda2bf7705e0317fea66c595, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 58a2126ba0ca1d14ef49bd07240a0121, type: 2}
+  - {fileID: 11400000, guid: a4e8bf9c266d54707201f2ab8e5469fb, type: 2}
+  - {fileID: 11400000, guid: 228a0275c05ac9ade4d48c613facd0d4, type: 2}
+  - {fileID: 11400000, guid: f53f57e8ce938e6abe9bb99f011a3b10, type: 2}

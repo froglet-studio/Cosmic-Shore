@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Must Have Got In Somehow Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Must Have Got In Somehow
+  Description: The core is the corner. It would go round if you tipped it. That is what Uncle Len said. So they have tipped it. It is a very long sofa, and there are forty men on it, and the one at the front says, to me, and the one at the back says, to you, but they are so far apart that nobody knows who is me. That was nine days ago. Some of the people have sat down on it. There is a lamp, and a cat has had kittens in the one by the arm. The front end has gone right the way round and has met the back end coming in. They shook hands. It must have got in somehow. The door is just there, and it is that big, and nobody wants to be the one to look at it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 711e9d08b667aa1df5f794804e882145, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c02ca24b48bd9056b3d14ff4d13ea1f0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95fcabf10e52c69b416ffcfabae683cf, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1ce4d2a7a58f56f2434adc1d935d84ce, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 860133e91686845763038970eb40832f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9800
+    RestlessExit: 9600
+    FrenzyEnter: 20700
+    FrenzyExit: 20100
+    RestlessEnterVolume: 364295200
+    RestlessExitVolume: 364292000
+    FrenzyEnterVolume: 364355600
+    FrenzyExitVolume: 364346000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: An Elephant Went Across to See If It Would Hold Cell Config
+  m_EditorClassIdentifier:
+  CellName: An Elephant Went Across to See If It Would Hold
+  Description: It was so cold that the river stopped. It does not do that. So everybody got down off the bridge and stood on it, and then somebody lit a fire on it, and then there was a street on it with a name, and tents made out of sails, and you could buy gingerbread, and roast mutton, and it was a shilling to look at the mutton. The boatmen had nothing to row on so they charged you to get on to the ice, and they charged you to get off. There were ten printing presses, and what they printed was a card that said that it had been printed on the ice. Somebody said that it was not safe. So they fetched an elephant. They walked it across next to the bridge, and everybody watched it, and it got to the other side, and they all said well there you are then, and went and stood on it even closer together. It lasted four days. On the Saturday it rained, and there was a noise. The core is the elephant. It is putting its feet down very slowly. It is listening to something.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8217b68baaa323948808cc8ed58b665e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ba8c56e9c92742fc210f9f8fa30c0bb4, type: 3}
+  Sky: {fileID: 2100000, guid: 96ef486acbba90c16eed9a869463208a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2c71178690537c2cea2c04a0d72c3589, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 38ab9524a3495b254b1c5843aa7cee5c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9100
+    RestlessExit: 8900
+    FrenzyEnter: 20700
+    FrenzyExit: 20100
+    RestlessEnterVolume: 97945200
+    RestlessExitVolume: 97942000
+    FrenzyEnterVolume: 98010600
+    FrenzyExitVolume: 98001000

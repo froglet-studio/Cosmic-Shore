@@ -266,12 +266,12 @@ SHOTS = {
     "roofs": shot(2, 1.0, 200, 420, 0.4, 60, 84),
     "square": shot(0, 0.5, 330, 330, 0.5, 100, 80),
 }
-PARTS = {"nucleus": "Meander", "membrane": "CityLights", "cytoplasm": ("Puddle", "layers"), "sky": "Currents"}
+PARTS = {"nucleus": "Meander", "membrane": "Rooftops", "cytoplasm": ("Puddle", "layers"), "sky": "Undercroft"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.8},
     {"species": "Marram", "element": "Time", "count": 4, "cap": 6, "sites": W.WATER, "scale": 0.5},
     {"species": "RockJasmine", "element": "Time", "count": 5, "cap": 8, "sites": W.LEDGE, "scale": 1.2},
-    {"species": "Fiddlehead", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
     ("Swallow", "Time", 6), ("Gull", "Space", 4), ("Firefly", "Charge", 5), ("Beetle", "Mass", 4))]

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Very Small and It Has Never Once Been Rained On Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Very Small and It Has Never Once Been Rained On
+  Description: It had heard about it. The rest of them were in a box, there were a hundred and forty four, and they had lain there in the dark with their arms down and they had talked about rain. They said that you would hear it first. They said that you must keep your ribs out. And then there was a hand, and there was a light, and it was open. It was up. It was pink with flowers on. And it stood there and it waited. And it was in a pineapple. And there was a sea, but it was a long way off, and there was nothing coming down at all, it was the driest place on the earth. And there was a woman sitting there. She was by herself. It had been booked for two. And she took it by the stick, and she turned it round and round in her fingers. And she had got her glasses on, her dark ones. And it waited. And it felt it. It was one. It came down on the pink, tock. And it thought, this is it. And it held out every rib that it had got. And there was another one, tock. And it did not let any through. And she looked at it. And she stuck it in her hair. And she got up, and she went down to the sea with it over her ear. Fly in under the rim, round the core, up between the ribs, and out by the cherry.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8ef1224d0cd0c2b976b5f20c3a77a47c, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7a5ac95dd02262db423b7edb18c32949, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c7af3e2199d09292212700629f9e5a7d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 28236200
+    RestlessExitVolume: 28233000
+    FrenzyEnterVolume: 28284600
+    FrenzyExitVolume: 28275000

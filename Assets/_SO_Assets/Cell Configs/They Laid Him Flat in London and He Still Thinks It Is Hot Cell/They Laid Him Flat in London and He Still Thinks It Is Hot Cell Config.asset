@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Laid Him Flat in London and He Still Thinks It Is Hot Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Laid Him Flat in London and He Still Thinks It Is Hot
+  Description: He was a tree in the west of Australia for four hundred years, and it was hot. And then they cut him into bricks, and there were nine thousand of him. And they put him on a ship, and he was laid down in a street in London, outside a theatre. And it rained. And he had not met it. And he waited for it to finish, it would only be a minute. And there were horses. They had been on stones up to then, and it had been like being inside a drum. And the first one put his foot down, and he stopped. And he looked at it. And he put another one down. And he went up on his toes. And there was a sick man in a high window, and he slept, it was the first time. And at night when it was all quiet there would be one brick said, warm, for the time of year. And another one said that he had thought so. And in the summer of eighteen ninety three there was one hot day. And all of the street stood up a bit. It came up in a hump outside the theatre, and it had its eyes shut. Fly in along the boughs, round the back of the trunk, and out up the middle of the road, on your toes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f22bff79ca127773ddf8418db0d5bfda, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 13d50bad09332969d893d5e40c013fa0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2067c224212ad6b48af61d354463e348, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 34511200
+    RestlessExitVolume: 34508000
+    FrenzyEnterVolume: 34558600
+    FrenzyExitVolume: 34549000

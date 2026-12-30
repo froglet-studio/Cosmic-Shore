@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Do Hear About Mice Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Do Hear About Mice
+  Description: The core is his stomach. It was the whole of the winter, for eleven squirrels, and it was going to last until March, and he has had it in the one night. He is a bear. He has jam down his front. He says that it was like that when he came in. Nobody has raised a voice. The one with the clipboard has walked all the way round him, and it took her some time, and she has written down mice, and shown it to him, and he has nodded, slowly, and said that you do hear about mice. There are two mice in the doorway with a small suitcase, holding their hats. They have only this minute got here. They came about the room.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ab21a891e8cf4198a7ba239ddfd68f0a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: cc7030d5a3c347bc2bf185706d52435a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fafee34b90e5c5de295f493be18b855a, type: 3}
+  Sky: {fileID: 2100000, guid: bb1e267862f9dfdf7d721cff5387d9a9, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1be94a94e219c2fa9448a83c552658f7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8bcc6ce8678c54ba39811e955de8eadb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 21500
+    FrenzyExit: 20900
+    RestlessEnterVolume: 69334200
+    RestlessExitVolume: 69331000
+    FrenzyEnterVolume: 69389600
+    FrenzyExitVolume: 69380000

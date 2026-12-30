@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: A Lovely Idea but He Had Not Thought About When to Stop Cell Config
+  m_EditorClassIdentifier:
+  CellName: A Lovely Idea but He Had Not Thought About When to Stop
+  Description: He was fourteen, and they made him the emperor. And nobody had ever told him no. And he had a dinner where all of the food was blue, and he had one where it was all green. And there was one where half of it was wax, and you had to say that it was delicious. And he put people on cushions with air in them, and then somebody let the air out, and they were under the table. And he had a lottery, and you might get ten camels or you might get ten flies. And you could stop the night, and he let the lions in, they had not got any teeth, but nobody had told you. And he had a ceiling made. And it was all in panels, and they turned round. And everybody was lying down, and they had had their pudding. And he looked up, and he nodded. And there was one petal. And it came down very slowly and it went in somebody's drink. And everybody said ah. And then there were some more. And it was roses, and violets. And it was lovely, and it was up to your knees. And they were all laughing. And it did not stop. And he was up on the top table, and he had got his chin on his hand, and he was watching. And it had gone a bit quiet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 52666acbbdf7b4e0b885ec537cd3f47d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d78b68567262c4a611ad650dffd74770, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: bea500c35026375648e14ff0b6adc3d8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b1bea78f345a44ad1283a4323337c9ce, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 23b8e9a84d581a0ce808f22efca9dc16, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 66186200
+    RestlessExitVolume: 66183000
+    FrenzyEnterVolume: 66233600
+    FrenzyExitVolume: 66224000

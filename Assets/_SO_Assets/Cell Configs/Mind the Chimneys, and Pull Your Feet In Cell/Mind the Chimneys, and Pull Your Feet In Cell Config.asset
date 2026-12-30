@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Mind the Chimneys, and Pull Your Feet In Cell Config
+  m_EditorClassIdentifier:
+  CellName: Mind the Chimneys, and Pull Your Feet In
+  Description: It goes out at about ten, when the light is off. The sheets are up for sails, there is a teddy bear in the front with a telescope, and the captain is six and is standing on the pillow. Four of them have got hold of the blanket and are letting it out a bit because the wind has gone round. The church tower is coming up on the left. Fly under the bed between the brass legs, where all of the lost things are, and up over the headboard.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e4c4bfb40ed5b84215573a059fae85f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1a255cd7da9b62f30b491bd8f98524e5, type: 3}
+  Sky: {fileID: 2100000, guid: ee3ad335316bbf196c273e66eac022a3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b232b6183b5aedab8b06997dddcf2188, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5265d7a55d8ccf6a08305548cf05b725, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11900
+    RestlessExit: 11700
+    FrenzyEnter: 21400
+    FrenzyExit: 20800
+    RestlessEnterVolume: 118709200
+    RestlessExitVolume: 118706000
+    FrenzyEnterVolume: 118756600
+    FrenzyExitVolume: 118747000

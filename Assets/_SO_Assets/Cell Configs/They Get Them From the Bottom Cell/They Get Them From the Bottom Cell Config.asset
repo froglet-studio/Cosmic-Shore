@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Get Them From the Bottom Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Get Them From the Bottom
+  Description: The core is the big one. It has got NOT THIS ONE on it, in chalk. The town is a tower, and they ran out of bricks in about 1900. So when anybody wants another room at the top, they come down and take one out of the bottom, where nobody will miss it. It has gone very well. It is a lovely view. There was a wall down here, and there was another wall. The baker is standing on a hat stand. Mr Ogle only came down to have a look, and he leaned on something, and it is no good, he can not come away now. He has asked if somebody could bring him a brick. They are clean out. And the Pinks at the top are having twins. They have been down to look at the big one. They only tapped it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2b230346c59aded6f73244229de22574, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2914894f70a9e197cd3dce005c6c07d2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7047b56bada1fcc1dacdedb315df7a77, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fcf7200b2ec946c20a6f91f44a8322c6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6619cc4a7702a2314507a0bae6eafdc3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 20200
+    FrenzyExit: 19600
+    RestlessEnterVolume: 328744200
+    RestlessExitVolume: 328741000
+    FrenzyEnterVolume: 328799600
+    FrenzyExitVolume: 328790000

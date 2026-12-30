@@ -54,7 +54,7 @@ Statuses: 🔴 open · 🟡 investigating · 🟢 fixed (commit) · ⚪ deferred
 | B42 | Pressing REJOIN right after a bounce does nothing ("Already transitioning - ignoring rejoin"), and a host loss reported during a recovery is dropped, leaving the player in a dead party that reads `InParty` (Garrett's re-host died "server didn't answer any BIND message" inside his bounce) | Fixed 2026-10-31: the Rejoin offer waits for the bounce to end, a join pressed during a transition waits for it (20 s), and a host loss during a transition is acted on when it ends if the link is still down (at most 3 recoveries in 90 s) | 🟡 |
 | B43 | A HOST with others in its party who presses Join or Spectate ends the party for all of them without a word (Caleb's spectate bounced Shombith; his join bounced Yash and Shombith) | Fixed 2026-10-31: refused before teardown with an authored toast (`PartyInviteController.leavePartyFirstToast`); accepting an invite is unchanged | 🟡 |
 | B44 | `NullReferenceException` in `PartyMemberService.SyncFromSession` 0.1 s after a join starts (belac x2, 2026-10-30) | Fixed 2026-10-31: the refresh reads the session after its await and stops when a transition has let it go | 🟡 |
-| B45 | The host's machine freezes long enough for Relay to drop it: one 82.6 s frame in a Maelstrom cell swap to Skein, one 39.6 s freeze on the menu after Regatta and a 14.6 s one during the re-host (all Garrett's machine; the other three did the same swap in 1.2-2.4 s) | Investigated 2026-10-31 (section below): not the prism lay's own work and not its clone watchdog; the frames are spent outside anything the game measures. Each stall now records focus, memory against RAM and async clones in flight (`stallContext`), so the next one names its cause. Open | 🔴 |
+| B45 | The host's machine freezes long enough for Relay to drop it: one 82.6 s frame in a Maelstrom cell swap to Skein, one 39.6 s freeze on the menu after Regatta and a 14.6 s one during the re-host (all Garrett's machine; the other three did the same swap in 1.2-2.4 s) | Investigated 2026-10-31 (section below): not the prism lay's own work and not its clone watchdog; the frames are spent outside anything the game measures. Each stall now records focus, memory against RAM and async clones in flight (`stallContext`), so the next one names its cause. Open. 2026-12-22: two frames of 82.5 s and 142.2 s in Tollway on Soncub's editor, both in `EarlyUpdate.UpdateAsyncReadbackManager` while the editor filmed the match with Unity Recorder; both dropped Relay. 2026-12-28: a filmed match that runs under 20 fps now stops its film (`LiveVideoFrameFloor`), and each stall says whether a film was running (section below). Not proven on a GPU; the scene-load frames are 3-7 s on current logs. Open | 🔴 |
 | B46 | `ArgumentNullException` (Dictionary key) every time a match HUD rebuilds its domain panels while a seat has no name yet: 1,636 times on Garrett's client after Yash rejoined a Serpent match (2026-10-31, `gradi+shombith+yskha-20261031_173835`; Bug Ledger `E-376e5a6f8d`) | Fixed 2026-11-01: `MiniGameHUD.ResolveAIAvatarSprite` answers null for an empty name. Why the reclaimed seat had no name on another client is open (B47) | 🟡 |
 | B47 | A rejoin reclaims the seat (`clientApproved 4 rejoin`, `seatReclaimed ys1`) but the rejoining client logs `Double initialization not allowed!` from `VesselController.Initialize`, and another client sees that seat with no name (B46); the rejoiner left again 35 s later (same test) | Double init root-caused and fixed 2026-11-01 (`claude/mp-rejoin-b47`, section below): the seat claim re-ran `Initialize` on a vessel the roster had already initialised, so the rejoiner got no input, camera or HUD; the claim now hands the live hull over with `ChangePlayer`, as the pilot swap does. Not editor-verified. The missing name is NOT explained: it is `Player.Name` null on Garrett's machine, which pilot is unknown; a one-line warning now names it next time | 🟡 |
 | B48 | After the party lobby drops a host (`Party session gone server-side ... auto-recovering to solo session`), the menu's spawner logs `FindUnprocessedPlayerByOwnerClientId(0) returned NULL` and the pilot is never paired again; the next match seated a pilot who picked Jade on Gold, with no Jade column on the scoreboard (Yash, Thresher Time, 2026-11-07) | Fixed 2026-11-07 (section below): the session-gone recovery restarted the host IN PLACE on the live menu; it now takes the same teardown + Menu_Main reload + solo session as every other route back to a solo menu. Not editor-verified | 🟡 |
@@ -74,6 +74,8 @@ Statuses: 🔴 open · 🟡 investigating · 🟢 fixed (commit) · ⚪ deferred
 | B63 | An invite pressed in the seconds a party session is being replaced (the party the pilot was in ended 3.7 s earlier and the solo session was not up yet): two errors (`[INVITE-SEND] ABORT - party session creation failed`, `[INVITE-SEND] ERROR: Party session unavailable.`, E-b61b021245, E-30eeaa1351; Yash, 3 Dec) and on screen the invite row just reset, with no word | Fixed 2026-12-08 (`claude/angry-lehmann-80850d`): that state is warned once (`PartySessionNotReadyException`), and the friends panel shows its authored "not ready" line, as it does for a missing presence lobby (B37). Not compiled in Unity, not played | 🟡 |
 | B64 | A crystal hit in the menu while the host restarted its NetworkManager after its party session ended: `Rpc methods can only be invoked after starting the NetworkManager!` from `NetworkCrystalManager.RespawnCrystal` (E-b616bf230d; Caleb, 3 Dec, 0.4 s after `InParty->HostingParty`) | Fixed 2026-12-08 (`claude/angry-lehmann-80850d`): `RespawnCrystal` and `RelocateCrystal` do nothing with no session, the split `ExplodeCrystal` already made. Nothing on the wire changed. Not compiled in Unity, not played | 🟡 |
 | B65 | The host is removed from its own party (and the presence lobby) mid-match, 120 s after its lobby websocket died, while the game link on Relay was fine: both players are sent to the menu (`gradi-20261207_225232`, twice in five minutes, in Undertow) | Fixed 2026-12-08 (`claude/lobby-socket-reconnect-1208`): `LobbySocketRecovery` reads the websocket's failure line and sends the lobby service's Reconnect for the party and the presence lobby at 5, 40 and 80 s. That Reconnect stops the removal is NOT proven (it needs a live drop); a socket the server closes cleanly logs nothing and is not covered. Compiled with Unity's Roslyn, not compiled in Unity, not played. Played 11 Dec (`gradi+belac+will-20261211_231425`): Kyoki's websocket failed twice; each time the three Reconnects answered ok and nobody was removed (the first time Kyoki was a guest and stayed in the party 590 s more). Not yet seen on a host mid-match | 🟢 |
+| B66 | One-way invite after a long freeze: the pilot who froze still lists the other pilot with Invite, every Invite press fails (`[INVITE-SEND] ERROR: Object reference not set`), and the other pilot does not list them at all (`bidipta-20261227_223018`, `Ys-work` `027b047861`: beautiful B frozen 1110 s unfocused, then 5 failed invites and 24 `PublishPartyState error` in 270 s) | Fixed 2026-12-28, not compiled in Unity, not played: the service had removed the frozen pilot from the presence lobby and the websocket that carries that news was dead, but the lobby is public so the 10 s read kept succeeding as a non-member. The presence read now checks that it still lists us and, if not, reports `NotInLobby`, which the refresh already answers by rejoining at once (`PresenceLobbyService.LocalPlayerMissing`) | 🟡 |
+| B67 | Back in the menu after a flight (the lava lamp), a JOIN press on a listed pilot does nothing: no cover, no toast, no join (`bidipta+gradi+eaashita-20261228_203022`, `bleeding-edge` `7ebae61754b`: Kyoki listed `1/4` and joinable from 3222 s; from 1944 s to the end, 2,600 s, no `refused`, no `party ...->JoiningParty`, no warning on either instance) | Mitigated 2026-12-28, not compiled in Unity, not played. The record proves the press never reached the party layer; it cannot say where in the menu it stopped. Closed: a menu group left drawn but dead by a flight blend that was cut short (the friends drawer sits under one) now ends on its end state and is restored within a second (`menuGroupHealed`); party refusals went to a toast channel nothing in the menu listens to and now show; a refused press left the row's button greyed; every way out of a press now writes `joinPress` | 🟠 |
 
 *(The table used to list only seven of these. B8 and B11–B16 had entries below
 but no index row, so the index read as "seven bugs, two of them red" while the
@@ -3102,6 +3104,58 @@ markers (`StallFrameMarkers.IncludeScriptMarkers`, previously only the automatic
 3 s after each scene opens (`StallFrameMarkers.Rescan`), so the next Cleave freeze on a tester's editor names its
 script. Built players are unchanged.
 
+### B45 in Tollway (2026-12-22): two frames of 82.5 s and 142.2 s in the GPU read-back, while the editor filmed the match
+
+**What happened.** Soncub's editor (`owner`, bleeding-edge `064af1c440`, test `owner-20261222_040543`, hosting alone
+with AI) froze twice in MinigameTollway, **82.5 s** and **142.2 s**, and Relay dropped the session both times
+(`relayDrop after a 82.5 s freeze 0.3 s earlier`, `player timed out due to inactivity`, `Bouncing to solo menu:
+Connection lost`). Both marks say the same thing and nothing else: `PlayerLoop 82593 ms;
+EarlyUpdate.UpdateAsyncReadbackManager 82359 ms` and `PlayerLoop 142261 ms; EarlyUpdate.UpdateAsyncReadbackManager
+142126 ms`. That is the engine step that finishes asynchronous GPU read-backs; no earlier B45 frame named it. Every
+other freeze of that session is a scene load of 3.2-6.9 s (`Application.LoadLevelAsync Integrate`), under the 9 s that
+drops Relay. The machine was focused, memory flat (8.4-8.6 GB reserved of 32 GB), no async prism clones waiting.
+
+**What was reading the GPU back.** No script under `Assets/_Scripts` calls `AsyncGPUReadback`. Unity Recorder does, on
+every frame it films, and from 2026-12-16 (`5eb0b744d4c`, "record a real MP4 while you play in the editor") to
+2026-12-23 **every** editor filmed **every** match: `ReplayLiveRecorder` started Recorder on
+`ReplayService.RecordingStarted` with `recordVideoWhilePlaying` defaulting to true. In this log the console line
+`[Replay] recording Tollway` is that moment, and the two freezes began **10.7 s** and **15.0 s** after it. Tollway
+was already limited by the GPU on that machine: the diagnostics captures taken just before read 71.0 and 86.6 ms a
+frame on the main thread, 56.5 and 47 ms of it `GfxDeviceD3D12.WaitForLastPresentation.WaitForGPU`.
+
+**The lengths.** 82.5 s and 142.2 s are 22.5 s and 22.2 s plus one and two minutes: the wait looks like a 60 s
+timeout hit once, then twice. Garrett's first B45 frame (2026-10-30, a Maelstrom cell swap to Skein, "outside anything
+the game measures") was **82.6 s**. That one predates the live film, so it is not the same reader; whether it is the
+same engine wait is not known.
+
+**Not proven.** No capture of the frozen frames exists (the Tollway captures of that session were not pushed), and
+it was not reproduced: this needs a GPU. What stands is the marker, the only read-back user in the editor's Play
+path, and the timing against the film's start.
+
+**What already changed (2026-12-23, `e44d1386bb6`).** A match is filmed live only on an editor with the upload server
+and key set, and not on a built-in GPU (`ReplayLiveRecorder.RecordsLive`). An editor that was never set up no longer
+films at all, which removes this for most testers. A set-up editor with its own GPU still films.
+
+**Fix (2026-12-28, `claude/awesome-edison-92t0hw`; ref-compiled, not compiled in Unity, not played).**
+- `LiveVideoFrameFloor` (new, `Editor/ReplayUploads/`): while a match is filmed, the frame rate is averaged over 3 s
+  windows after a 2 s grace; a window under the floor stands the film down. `ReplayLiveRecorder.StandDown` stops
+  Recorder, throws the part away and reports it, so the replay has no video and is rendered after Play like any replay
+  that was not filmed. A paused editor is not a slow match. At Tollway's 13 fps the film stops 5 s in; the freezes came
+  at 11 and 15 s.
+- The floor is `ReplayUploaderSettings.LiveVideoMinFps` (20, 0 = never stop), on the Replay Uploader window as "Stop
+  live video under (fps)".
+- Every stall's `stallContext` now ends `match video filming yes|no` (`FrameStallWatch.VideoCaptureRunning`, set by
+  the recorder), so the next frame in `UpdateAsyncReadbackManager` proves or clears the film.
+- Held by four tests in `ReplayUploaderAutoRenderTests` (a slow match stops before the freeze, a match that holds its
+  frame rate keeps its film, one slow frame and the load decide nothing, a floor of 0 and a pause) and one in
+  `FrameStallWatchTests`.
+
+**Hand test.** A set-up editor (server and key), "Record video while I play" on, a match that runs under 20 fps
+(Tollway at intensity 3 with eight AI on a slow GPU, or the floor raised to 60): within about 5 s the Replay Uploader
+says "live video stopped", no part is left in `Recordings/Videos`, and the replay is rendered after Play. A match
+above the floor keeps its film. To prove the cause: the same slow match with the floor at 0; a freeze in
+`UpdateAsyncReadbackManager` whose `stallContext` says `match video filming yes` settles it.
+
 ## B51 - three simultaneous joins hang in `JoiningParty` for good (2026-12-01)
 
 Run a of the table above. Timeline (UTC, 2026-11-30): all four players created their solo party at 19:43:21-35, three
@@ -3799,3 +3853,104 @@ and no delays do nothing; a refused call does not stop the next try; "not in the
 switch Wi-Fi off and on) so the websocket fails, then play on for three minutes. Expect: the host's console has the
 `[LobbySocketRecovery]` warning, `net_logs.py show` has `lobbySocketLost` and `lobbyReconnect party ok`, and nobody is
 sent to the menu.
+
+## B66 - a pilot removed from the presence lobby during a freeze never notices: one-way invite (2026-12-28, fixed, not compiled in Unity, not played)
+
+**Seen in:** `bidipta-20261227_223018` (`Ys-work` `027b047861`, the editor signed in as beautiful B; the second instance on the
+same PC, Zendria_Guest1, sent no log). Yash's report: beautiful B shows Invite for the guest, the guest shows none for beautiful B.
+
+**Symptom.** One side lists the other with a live Invite that does nothing; the other side does not list the first at all.
+
+**Timeline (beautiful B).** 136 s `onlineAdd Zendria_Guest1`. About 685 s to 1796 s: one frame of 1110.9 s, the editor not
+focused. 1796.2 s the lobby websocket is already closed; 1797.4 s the Relay drops, bounce, re-host by 1814 s. From 1799 s
+`PublishPartyState error: Object reference not set` on every tick (24 times). 1854 s to 1938 s five Invite presses, each
+`[INVITE-SEND] ERROR` at `PublishInvitePayloadsToCurrentPlayer` (`CurrentPlayer` is null). 2068 s the read at last answers
+`SessionNotFound` (most likely the guest closed and the lobby went with it) and the presence layer rejoins.
+
+**Root cause.** The service removes a player it has not heard from. The news comes by push (`RemovedFromSession`,
+`HandlePresenceMembershipLost`), and the websocket was dead. The presence lobby is public, so the safety read of a lobby we
+are no longer in still succeeds: `Players` holds the others, `ISession.CurrentPlayer` (a lookup of our id in `Players`) is
+null. `RefreshAsync` never compared the roster with ourselves, so the online list stayed live, every write threw, and the
+other pilot, reading the same lobby, had no entry for us. Not a guest-account rule, not the Friends service, not the
+load-on-demand merge (it touches no party file and no party object in `Menu_Main.unity`).
+
+**Fix.** `PresenceLobbyService.RefreshAsync`: after a server read, a roster with players and no entry of ours
+(`LocalPlayerMissing`) throws a `SessionException` with `NotInLobby`, what the service would have said. The refresh
+classifies it Gone and runs the recovery it already has (forget the lobby, rejoin, republish through
+`LivePropertySource`). The window drops from "until the lobby is deleted" to one safety read.
+
+**Held by:** `PartyRefreshRecoveryTests.PresenceRead_WithoutOurOwnEntry_IsALostMembership`. In a log: after a long `stall`,
+one `Refresh error (SessionException)` naming `NotInLobby`, then `Presence lobby is gone - rejoining at once`, and no `PublishPartyState error` / `[INVITE-SEND] ERROR` after it.
+
+**The 1110 s frame (read 2026-12-28, not proven).** Most likely the laptop went to sleep; nothing in the record points at
+the game. The record is from a laptop (Ryzen 5 7530U, 16 GB, plugged in, Balanced plan), Windows user Bidipta, at 04:11
+local time, with a scripted performance capture running and nobody at the keyboard. Its own capture 90 s before the freeze
+(`diag_Menu_Main_S2_20261228_041008`) shows 59 fps, the CPU at full speed, 11.8 GB of commit free, no second game among the
+busiest processes, and `DirectorUpdateAnimationBegin` at 0.25 ms a frame. No C# of ours runs in that phase (no animation
+job, playable or animator callback in `Assets/_Scripts`). The freeze ended by itself with the editor still unfocused, and
+the first press came 57 s later. Of the 37 stalls in every shared record it is the only one in that phase; the next longest
+unfocused one is 27 s. That phase is where the main thread first waits on worker threads, which is where a process being
+suspended stops. Proof is on that laptop only: Windows Event Viewer, System log, `Kernel-Power` and `Power-Troubleshooter`
+events at 04:11:44 and 04:30:15 IST on 28 Dec. 
+
+**Kept awake while played (2026-12-28, Yash: "PC / laptop should always be awake when the game is played"; not compiled in
+Unity, not played).** `PartyStayAwake` holds the PC and its display awake on Windows from the first scene until Play ends,
+alone in the menu included, so the freeze of this record (a solo host whose laptop slept) is covered too. The first version
+held it only in a party with others; that rule and its test are gone.
+
+**Hand test.** Two instances on one PC, both in the menu and listing each other. Leave one unfocused until it has frozen for
+over two minutes, then click back into it. Expect: within about 15 s each lists the other again with Invite, and the Invite
+arrives. Before the fix: Invite on the frozen side fails silently and the other side has no row.
+
+## B67 - back from a menu flight, a JOIN press does nothing and leaves nothing in the log (2026-12-28, mitigated, cause not proven, not compiled in Unity, not played)
+
+**Seen in:** `bidipta+gradi+eaashita-20261228_203022` (three players, all on `bleeding-edge` `7ebae61754b`: Yash's laptop
+editor as beautiful B, its second instance as Zendria_Guest1, Garrett as Kyoki). Yash's report: flew the Stoat in the lava
+lamp, came back to the menu, saw Garrett in the online list, pressed JOIN, nothing happened.
+
+**Symptom.** A listed, joinable pilot; a JOIN press; no connecting cover, no toast, no join.
+
+**What the record proves.** The laptop joined Kyoki's party twice earlier in the same Play (150.7 s, 1491.1 s), left at
+1929 s and was alone in its own party (`InParty`) from 1944.0 s. Kyoki's row read `Kyoki 1/4`, joinable, from 3222 s to
+4129 s and from 4228.8 s to the end (4587 s). From 1944 s to the end the laptop's record holds no `refused`, no
+`party InParty->JoiningParty`, no warning and no error from the party layer; the console dropped 0 lines. Every refusal in
+`PartyInviteController` writes a `refused` mark and every join that starts writes the state change, so the press never
+reached `PartyInviteController.JoinPartyAsync`. It stopped in the menu, where nothing was recorded.
+
+**What the record cannot say.** Which menu exit took the press. The candidates that write nothing, all read from the code:
+1. The friends drawer was drawn but took no input. Its host (`UI_Refactored/Safe Area/FriendsDrawerHost`) is the one live
+   entry of `MenuCrystalClickHandler.menuCanvasGroups`, the groups faded out for a flight. The exit blend lerped alpha only
+   and gave input back on its last line; a blend cancelled part-way (`_cts`, cancelled in `OnDisable`; the cancel is silent
+   in an `async UniTaskVoid`) left the group visible with `interactable` and `blocksRaycasts` false, and nothing re-applied
+   them. Nothing else in `Menu_Main.unity` writes that group.
+2. The row dropped the press: inside its 0.4 s action cooldown, or its join mode no longer live.
+3. The profile card's row had been rebuilt under it.
+4. A refusal that was told to nobody: `PartyInviteController.bounceToastChannel` was unassigned on `PartyServices.prefab`,
+   and its only listener (`ToastHolder`) is on five vessel prefabs, never in `Menu_Main`. Ruled OUT for this press (a
+   refusal writes `refused`, and there is none), but it made every refusal and every bounce notice silent.
+
+**Fix (each closes one of the above; none is proven to be the one).**
+- `MenuCrystalClickHandler`: both blends apply their end state in a `finally`, so a blend that is cut short still lands.
+  Once a second, with the menu settled (no flight, no blend), a menu group that is drawn but takes no input is given it
+  back, with one warning and a `menuGroupHealed <n>` mark (`DrawnButUnusable`, `HealUnusableGroups`).
+- `PartyInviteController`: the dead `bounceToastChannel` is gone; refusals and bounce notices go through
+  `ToastNotificationAPI` (what the friends panel already uses). The wait behind another transition, when it gives up after
+  20 s, now writes `refused` and shows the join-failed line instead of only a warning.
+- `FriendsListPanel.OnJoinClicked` / `OnSpectateClicked`: a press that comes back without joining (refused, or asked to
+  confirm leaving a party) gives the row's button back; it stayed greyed until the next list rebuild, so the confirming
+  second press had nothing to land on.
+- The record: `joinPress <name>: <outcome>` from every way out of a press (`sent to the party layer`, `accepts their
+  invite`, `asked to confirm leaving the party`, `no joinable party on the row`, `no party controller`, `dropped, inside
+  the row's press cooldown`, `dropped, the row offers no join (<mode>)`, `profile card: dropped, its row is gone`).
+
+**Held by:** `MenuGroupRestoreTests` (the planted defect: a group at alpha 0.6 with input off is named, healed, and a hidden
+panel is left alone; the end of a blend leaves nothing to heal; `PartyInviteController` holds no `ToastChannel`).
+
+**Reading the next one.** A press with `joinPress ...: sent to the party layer` and no `party InParty->JoiningParty` or
+`refused` after it is the party layer. A press with no `joinPress` at all never reached the row: the pointer did not land
+on the button (look for `menuGroupHealed` near it; if there is none, another surface was over the drawer).
+
+**Hand test.** In the menu with another pilot listed and joinable: fly (double tap), come back, hover their avatar, press
+JOIN on the card. Expect the connecting cover and a join; in the log `joinPress <name>: sent to the party layer`, then
+`party InParty->JoiningParty`. `menuGroupHealed` should not appear; if it does, the heal caught the defect and the press
+after it works.

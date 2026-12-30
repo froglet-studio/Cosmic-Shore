@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Admiral Read It Out and It Says Has Anybody Got a Cat Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Admiral Read It Out and It Says Has Anybody Got a Cat
+  Description: They had been at sea for nine weeks. And there was a light, and there were flags, and the admiral said, at last. And they all stood up straight. And he put the glass to his eye. And he said, H. And the boy wrote it down. And he said, A. And there was a storm coming, you could see it, it had got a sort of a yellow edge. And they had thought it would be about the war. And he read it all out, and it was quiet. And the boy said, sir. And he said, has anybody got a cat. And he had the boy read it to him again. And they had got a cat. Nobody was supposed to know. It was called Susan, it was in with the biscuits. And the admiral said that he knew very well there was a cat. And he sent back, yes. And they all watched. And the flags did not move for a good while. And then they went very fast. And it said, what is it like. And the boy said, sir, the storm. And the admiral was thinking. And he said to put, she is warm. And he said to put, she comes when she likes. Fly round the ring from one flag to the next, and read it out as you go.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e14a0931a4ded76b4926811d92e7d636, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a958f3ce1cdce8cd2aaa376de7aafd59, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c7632ef3fd817271609dc213e281c5c1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9366dbbbf8e0bd74df7ce683fc3855f0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2300
+    RestlessExit: 2100
+    FrenzyEnter: 6100
+    FrenzyExit: 5500
+    RestlessEnterVolume: 21733200
+    RestlessExitVolume: 21730000
+    FrenzyEnterVolume: 21780600
+    FrenzyExitVolume: 21771000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Just Trying to Get Them All In Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Just Trying to Get Them All In
+  Description: The core is the camera. They asked him if he would mind, and he said not at all. There are eleven of them, and there is Uncle Des, who is wide. So he took a step back. He could not get the hat in. He took another one, and he said, bunch up a bit, and that was the deck chairs, and then it was the wall. He is a very careful man. He has not looked round once. He has been back through the post office and the swimming baths, and he has been back through a wedding, and they are in it now as well. He went over the border on Friday, and a soldier asked him for his passport, and he said, in a minute. They are still smiling. They have been saying cheese since Tuesday. The small one wants to know if it has gone off yet. He can get them all in now. He can get everybody in. He can not tell which ones they are.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b24c9921a76b95103738ad29d50c9033, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b5a8ceecfad0a5fbdb48b27018a542aa, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 107b268e4c2e0b8b88674c8bb29c5000, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 22800
+    FrenzyExit: 22200
+    RestlessEnterVolume: 316321200
+    RestlessExitVolume: 316318000
+    FrenzyEnterVolume: 316376600
+    FrenzyExitVolume: 316367000

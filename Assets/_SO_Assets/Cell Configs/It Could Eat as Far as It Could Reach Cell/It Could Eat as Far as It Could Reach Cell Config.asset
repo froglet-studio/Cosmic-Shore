@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Could Eat as Far as It Could Reach Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Could Eat as Far as It Could Reach
+  Description: A knight wrote a book about his travels, and in it there was a plant that had a lamb on it. It grew up on a stalk, as high as your waist, and the stalk went in at the middle, and the lamb could turn round and bend down. It ate the grass that it could get to. When it had eaten all of that, it was finished, so it was careful, and it went slowly round and round. The wool was very white. He said that he had tried some, and it was wonderful. For three hundred years people went to look for it. They asked everybody. The people who lived there were very polite, and said that it must be further on. In the end a man in London cut up a dried one that had been sent to him from China, and it was the root of a fern, and somebody had given it legs. But there really was a plant with wool on it. It was cotton, and nobody at home had ever seen any, and somebody had done his best to explain. The core is the lamb. It has got about a week.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 0a44a4bd4e5abc14ababfd527f85654f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ec65b06330ff33210ea18df457ec2782, type: 3}
+  Sky: {fileID: 2100000, guid: e184715ef668b8717b37151180868f3f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0fb642b821b467ffe8dcc1b087175a5a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e8974d1c7d40bb2b3a61e6aa8eb7c6d8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13600
+    RestlessExit: 13400
+    FrenzyEnter: 33500
+    FrenzyExit: 32900
+    RestlessEnterVolume: 71511200
+    RestlessExitVolume: 71508000
+    FrenzyEnterVolume: 71568600
+    FrenzyExitVolume: 71559000

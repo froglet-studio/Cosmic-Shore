@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Going to Have a War and He Stopped for the Summer Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Going to Have a War and He Stopped for the Summer
+  Description: It is a river and it is in a lot of trouble, and there is a king and he is pointing at it. And he had got some white horses, and they were special, they were holy. And they came to a river, and one of them was showing off, and it jumped in, and it went under and it did not come out. And he was ever so angry. And he said to the river, I will make you so small that a lady can walk over you and not get her knees wet. And he was on his way to a war, and he stopped. And he got all of his soldiers, and he put them in two rows, one row on each side, and he gave them a spade each. And they dug a hundred and eighty ditches on that side and a hundred and eighty on this side, and it took them all the summer. And all the water went off in little bits. And then he went and did the war. And I do not think that the river knew.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b66ec46eeb58c379ed81c130bf7673a3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4e632bd04120c2045f6d55f590929423, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 36067200
+    RestlessExitVolume: 36064000
+    FrenzyEnterVolume: 36114600
+    FrenzyExitVolume: 36105000

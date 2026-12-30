@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Really Very Comfortable Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Really Very Comfortable
+  Description: The core is the big ball. It came down in the autumn, with a bear on it. You think that it is going to be terrible, and you shut your eyes. And then it is like being caught by your mother. So he had a lie down for five minutes. He is still here. They are all still here, there is everybody who ever fell off, there are nine of the Flying Zucchinis, and a man who only came to mend a bulb. They have got beds, and a kettle, and a lamp with a fringe. If somebody turns over then everybody goes up and down a bit. There is an elephant, and nobody likes to ask. And tonight it is the new girl. She has got a parasol. And they have done a bed for her, by the window, with a hot water bottle in it. But she is ever so good. She has not wobbled, and she is more than half way. They have all gone very quiet. And one of them has held up the hot water bottle, just so that she can see it. And she has looked down. And it has been a long day. And she has got one foot in the air.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c483856e4415c5d991e2a636ab45e823, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 082dd95226c8341ec146ba9e0addfc88, type: 3}
+  Sky: {fileID: 2100000, guid: 65d57b4c746b60feab02767f8e8f4027, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0eeaaba94c7aa104799f20123c82913d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 15dd414f0b4e88dce2a1276df757b699, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10300
+    RestlessExit: 10100
+    FrenzyEnter: 22200
+    FrenzyExit: 21600
+    RestlessEnterVolume: 290506200
+    RestlessExitVolume: 290503000
+    FrenzyEnterVolume: 290565600
+    FrenzyExitVolume: 290556000

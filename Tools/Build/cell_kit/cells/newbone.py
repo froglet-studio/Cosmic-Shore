@@ -155,12 +155,12 @@ SHOTS = {
     "diggers": eye(V * 980 + A * 300, A * 560 - V * 60, 92),
     "outside": eye(-V * 700 - A * 860 + S * 200, A * 100, 104),
 }
-PARTS = {"nucleus": "Bronchi", "membrane": "Roots", "cytoplasm": ("Culture", "even"), "sky": "Drifters"}
+PARTS = {"nucleus": "Anatomy", "membrane": "Danse", "cytoplasm": ("Culture", "even"), "sky": "Headstones"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "ReindeerLichen", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.5},
     {"species": "TableCoral", "element": "Space", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.4},
-    {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.35},
+    {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.6},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("BoneSnake", "Space"), ("Stag", "Time"), ("StarMole", "Charge"), ("MoleCricket", "Mass"))]

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Says Do Not Bend Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Says Do Not Bend
+  Description: She is four hundred years old. She has hung in a castle, and over a fire, and for one bad winter in front of a hole. She has never been rolled up before. The core is the Countess. She has come round until her face is looking down the tube, and that is where she has stopped. She has got her best collar on. They have put a stamp on her for a parcel under two pounds. It says do not bend, and it says it on all of the sides, and somebody has sat on it. There is a little spider in here with her. He got in at the framer's. He is the first person she has talked to since sixteen forty one. It has gone round a corner now. She has told him that in her day they sent a man with a horse.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26b758daf9fdeb37a08af735f9dc91af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90a63a222deab3bdab0298c78598f563, type: 3}
+  Sky: {fileID: 2100000, guid: 56f9f2c119b27af9823d93529cb06336, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4e653bf62cfd001afeeedbc36c7daf5d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9097ab31bd177ad0b37dde852fdcb9ed, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 21400
+    FrenzyExit: 20800
+    RestlessEnterVolume: 58999200
+    RestlessExitVolume: 58996000
+    FrenzyEnterVolume: 59080600
+    FrenzyExitVolume: 59071000

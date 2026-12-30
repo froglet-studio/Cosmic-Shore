@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Only Have to Keep Turning Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Only Have to Keep Turning
+  Description: Water will not go up. You can ask it. But if you have got a screw, a very big one, inside a pipe, and you put the bottom in the river and lean it over, then the water gets in the first bit and it thinks that it is going down. It is always going down. It runs down to the bottom of its bit, and all the time the bit is going up. So it goes down all the way to the top. A king had a boat that was so big that it leaked, and somebody had to sort that out, and he was having a bath at the time, I think. They still have them. There is one at the sewage works, and there is one that goes the other way round and does the lights, and fish can go down it. They come out a bit surprised.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c2300f7417dc459fd6474eab056e2986, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a03e98aae6cb2232ff5abdf8fe2ac88a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7c2376d16e762980cef53ea04e0d5c77, type: 3}
+  Sky: {fileID: 2100000, guid: e8474c2cee17c4c46f2df355588a5e5c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2940ee410f596b3aaae9ca84c4e51eeb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cc49c5d209487c7ab2747ffb8d8be0bc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 12400
+    FrenzyExit: 11800
+    RestlessEnterVolume: 89646200
+    RestlessExitVolume: 89643000
+    FrenzyEnterVolume: 89693600
+    FrenzyExitVolume: 89684000

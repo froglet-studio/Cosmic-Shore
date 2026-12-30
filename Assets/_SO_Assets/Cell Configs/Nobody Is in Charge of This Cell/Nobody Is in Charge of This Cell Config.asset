@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Is in Charge of This Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Is in Charge of This
+  Description: They're red dogs and they don't bark. They whistle. You're in a wood in the rain and you can hear somebody whistling for a dog, and it's the dog. There are five of them and nobody's the boss. If one wants to go this way it goes this way, and they see how many come. The puppies eat first and everybody else stands round and lets them, and there's always one who stays home to mind them and it takes turns. It's all very well run. They've chased a tiger up a tree. The tiger didn't tell anybody. They're only playing now, they've been going round for an hour, and it's got to the point where the one in front is the one who's last.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ddf0a83ffd95a2f02d9f92233b7db518, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79d725e18959bc5920e5c9bdb54c5bac, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c7b1c192e3e2a6b9b3dd77d5f8ecd491, type: 3}
+  Sky: {fileID: 2100000, guid: bda5dc865756e573c64e069904e5972c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 59ecc4f2532b4afbdb1ae379ca867478, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1f9cba3843dfd026ad603d43eaaac185, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6100
+    RestlessExit: 5900
+    FrenzyEnter: 15500
+    FrenzyExit: 14900
+    RestlessEnterVolume: 10309200
+    RestlessExitVolume: 10306000
+    FrenzyEnterVolume: 10358600
+    FrenzyExitVolume: 10349000

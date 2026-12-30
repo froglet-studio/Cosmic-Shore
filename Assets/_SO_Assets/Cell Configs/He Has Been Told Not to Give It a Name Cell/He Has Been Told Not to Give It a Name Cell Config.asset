@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Been Told Not to Give It a Name Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Been Told Not to Give It a Name
+  Description: A batfish that's come along on the dive, and the core's his light. It meets him at the ladder. He's told them, he's said there's one that comes with me, and they've said yes, all right. And it's as big as a tea tray and it's as thin as a letter. And he goes round the wreck and it goes round the wreck. He looks in a hole, and it has a look in the hole. He's stopped to do his strap up, and it's stopped. And he's put his thumb up, which means going up. And it's come up with him as far as it can. And it waits there under the boat. And he's not supposed to call it anything. It's called Brian.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 644126f3e525f503003deee35ad4f32b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a26b97c25446cfcfea71b6a61e64de2a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e30f02be3d8291df193775d4605455a2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 12300
+    FrenzyExit: 11700
+    RestlessEnterVolume: 29705200
+    RestlessExitVolume: 29702000
+    FrenzyEnterVolume: 29754600
+    FrenzyExitVolume: 29745000

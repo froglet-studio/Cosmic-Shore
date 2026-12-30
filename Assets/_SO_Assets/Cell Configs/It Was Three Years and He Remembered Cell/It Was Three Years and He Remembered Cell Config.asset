@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Three Years and He Remembered Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Three Years and He Remembered
+  Description: He had run away, and he went in a cave to get out of the sun, and it was somebody's. And it came home. And it was limping. And it did not eat him, it put its paw up. It put it in his lap like a dog does when it wants something. And there was a thorn, it was a big one, and it was all hot. So he got it out and he squeezed it, and it went to sleep with its foot in his hand. And they lived there for three years, and the lion got the dinner. And then he got caught. And they put him in the big round place with all of the people shouting, and they let out the worst one that they had. And it came running. And then it slowed down. And it wagged its tail, and it licked his feet. And all of the people stopped. And they let him go, they let them both go, and he used to walk about in the town with it on a bit of string, and it went in the shops. And people threw flowers on it. And they said, this is the lion who was a friend to a man, and this is the man who was a doctor to a lion. And here is the thing, the one who wrote it down said that he saw it. He said I was there, I was in Rome, I saw it with my own eyes. And everybody else who knew him said that he did tell a lot of fibs. So I do not know. But if I was going to make one up I would not have put in the string.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b73cf9bc0c1cbb93bffc0abeb598a1de, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c85a20478945a95b735df65d0497267e, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5cf5074f3daff3444dda4a6a13f143ea, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7d627b06ea73e88d0e6a975de0c48432, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 28556200
+    RestlessExitVolume: 28553000
+    FrenzyEnterVolume: 28602600
+    FrenzyExitVolume: 28593000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Rang and We Were Out Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Rang and We Were Out
+  Description: There was nobody there. There did not need to be. It was the sort of telescope that listens by itself, and writes down what it hears on a long piece of paper, and somebody comes in on a bicycle now and then to change the paper. What it hears is mostly nothing. It writes down nothing as a one, or as a space. It had been hearing nothing for about four years. Then at sixteen minutes past eleven it heard something, and it was thirty times as loud as nothing, and it went on for seventy two seconds, and it stopped. Three days later a man called Jerry was sitting in his kitchen with a pile of paper, going down the rows with a pen. He got to it. He put a ring round it, and he wrote one word next to it, and it was not a scientific word. They pointed the telescope back at the same place the next night. They have done it more than a hundred times now, and so have a lot of other people, and nobody has ever rung back. It came from somewhere to the left of the Archer. It may have been a comet. It was probably not a comet. The core is the bit of paper.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 59e7ea6085e0b182eac50d36910e0641, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a28716be8d9b180ca39ee84df1a2e2dd, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 16b4485823fcde62e7449b8766575971, type: 3}
+  Sky: {fileID: 2100000, guid: abbb24fbeeda472e16a68f6d6b1d709c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: decf4e1d0b3dd026bcad998060f3f6a3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c891c967d6ea796841c66217bdd98634, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 24200
+    FrenzyExit: 23600
+    RestlessEnterVolume: 57574200
+    RestlessExitVolume: 57571000
+    FrenzyEnterVolume: 57633600
+    FrenzyExitVolume: 57624000

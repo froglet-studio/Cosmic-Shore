@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Wind Is from the Squirrel Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Wind Is from the Squirrel
+  Description: A squirrel on top of a church, sat on the weathervane, with the core for the ball. It used to be a cockerel. That came off in the big wind, it's in somebody's pond. And there's just been the arrow, and nobody's liked to go up. And the squirrel's gone up. It's sat on the back end with its tail out, and it goes round lovely. It's better than the cockerel, it's got more to catch. And the man with the boats looks up every morning, and he looks at the tail, and he says, it'll be from the west. And he's not been wrong. And it's only the Thursday that it went right round four times and pointed at the sea. It'd seen a cat. And there were eleven boats stayed in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90ebb8a17b90206c4c488446c6d6d8ff, type: 3}
+  Sky: {fileID: 2100000, guid: 659c53e132cfeb830cbff004b31438a3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 70282296151eed3a735bb255ce41344b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d6c6ff26e4491d91232984aafc84bafc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 15000
+    FrenzyExit: 14400
+    RestlessEnterVolume: 35283200
+    RestlessExitVolume: 35280000
+    FrenzyEnterVolume: 35332600
+    FrenzyExitVolume: 35323000

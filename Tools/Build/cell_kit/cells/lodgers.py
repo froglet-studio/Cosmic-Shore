@@ -269,12 +269,12 @@ SHOTS = {
     "tail": eye(T[34] + UP * 330 + S * 110, T[8], 96),
     "avenue": eye(-A * 700 + S * 640 - UP * 560, A * 500 + S * 330 - UP * 520, 100),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Labyrinths", "cytoplasm": ("Bubbles", "layers"), "sky": "Edge"}
+PARTS = {"nucleus": "SeedHead", "membrane": "Whaleinside", "cytoplasm": ("Bubbles", "layers"), "sky": "Edge"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "StarMoss", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "Radiolarian", "element": "Space", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.35},
-    {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.35},
+    {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.6},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Tardigrade", "Time"), ("Owl", "Charge"), ("Kitten", "Mass"), ("Earwig", "Space"))]

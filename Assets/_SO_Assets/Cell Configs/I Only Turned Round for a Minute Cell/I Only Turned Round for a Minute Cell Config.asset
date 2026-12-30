@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: I Only Turned Round for a Minute Cell Config
+  m_EditorClassIdentifier:
+  CellName: I Only Turned Round for a Minute
+  Description: They asked it to hold a coat. It's a nice black hole, it wants to help. It hasn't got the coat now. It hasn't got the hat stand either, and it's looking at everybody with its hands behind its back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d7a55f14a3ac4ca31d21de53a54e24ed, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c88ac35d1aaca13fcea05e81e6f17a9e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d0c14c8df47519a455b20a3c7f3687e3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 24600
+    FrenzyExit: 24000
+    RestlessEnterVolume: 55172200
+    RestlessExitVolume: 55169000
+    FrenzyEnterVolume: 55223600
+    FrenzyExitVolume: 55214000

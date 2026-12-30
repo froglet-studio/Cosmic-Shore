@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Put Soot on Him and They Taught Him How to Walk Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Put Soot on Him and They Taught Him How to Walk
+  Description: It is the king and he does not look like it. And he had lost, and there was a big notice up with his name on, and it said a tall black man. And he was six foot two. And there were five brothers and they were woodcutters. And they cut his hair off with some shears and they rubbed soot on his face. And he had a green coat with holes in it. And his shoes were so little that they had to cut the sides. And they taught him how to talk like somebody from there, and he was quite good at that. And they taught him how to walk. And he was not good at it, he still walked like a king. And he had bread and cheese in a wood in the rain. And somebody was sick because he had put some paper between his toes and he did it wrong.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 345e3b8ee3fb3f101d621060c19f2edd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 91d03082b70cb045021d2c0b7a7497e1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e8222bb73daa71eec5bb83cd1f0f4f8f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 9800
+    FrenzyExit: 9200
+    RestlessEnterVolume: 50708200
+    RestlessExitVolume: 50705000
+    FrenzyEnterVolume: 50754600
+    FrenzyExitVolume: 50745000

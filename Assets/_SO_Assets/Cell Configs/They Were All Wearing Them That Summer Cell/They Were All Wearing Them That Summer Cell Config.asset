@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were All Wearing Them That Summer Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were All Wearing Them That Summer
+  Description: It was 1987. There was a young one, she was about ten, and she came up one morning with a salmon on her head. It was dead. She'd put it there. She went about with it all day, very upright, you've got to be with a hat. And by the end of the week there was somebody else in one. And then it was everybody. It went round her whole family, and the next lot across the bay had got it, there were aunties in them, and it lasted about six weeks. And then it stopped. One or two tried it the next year and nobody said anything, and they took it off. That was it. It's not for anything. They'd had their dinner. They're the biggest dolphin there is, they can turn over a boat. And then a few winters ago somebody was out with a camera, off a point, and there was one going by with a salmon on. So they're back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18e0cd02eddb9321218de058897e4a7a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a03e98aae6cb2232ff5abdf8fe2ac88a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 25fa7e4cb315f0cb4fed721308e8cb3a, type: 3}
+  Sky: {fileID: 2100000, guid: 195b42d1112ecd37cf22d56a221f0299, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2ad7393c1cb14441ae8e0c9a4168820d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a6635697aa2a503652fcda1192782f1e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7200
+    RestlessExit: 7000
+    FrenzyEnter: 13600
+    FrenzyExit: 13000
+    RestlessEnterVolume: 11119200
+    RestlessExitVolume: 11116000
+    FrenzyEnterVolume: 11166600
+    FrenzyExitVolume: 11157000

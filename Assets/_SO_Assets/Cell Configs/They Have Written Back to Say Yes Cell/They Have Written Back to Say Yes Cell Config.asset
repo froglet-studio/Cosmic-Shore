@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Written Back to Say Yes Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Written Back to Say Yes
+  Description: The core is the letter. It is not theirs. They got it off the cart on the hill, they got the whole bag, and they were after the money. There were a hundred and fifty envelopes. Snick can read, so he did the opening. There was not any money. And he read this one out, he did it in a silly voice, it was from a man called Cornelius to a lady called Clementina, and he keeps bees. He had seen her once, over a wall. By the second page Snick had stopped doing the voice. They have pinned them all up round the cave in the right order. He writes on a Sunday. They have had the wet summer, and the business about the ladder, and what he thinks when he sees a pear. And there is not one goblin in there with a dry handkerchief. Grub has had to go and stand by the wall. And it was Grub who worked it out. If they have got all of the letters, then she has not got any. She has been going down to that gate since March. So they have done the envelopes up again, they used jam. They are putting the bag back on the hill tonight. And they were not going to touch anything. But they knew that she would say yes, and it is a slow post, and Snick has got lovely handwriting.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90a63a222deab3bdab0298c78598f563, type: 3}
+  Sky: {fileID: 2100000, guid: 33e5dfff4094fd51ff6a6a22ac36fd6b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9ca7b9db15e2f413cf0c78e4105d992d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 98fc624fdaff17ab1ed96abbeb022723, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11100
+    RestlessExit: 10900
+    FrenzyEnter: 22000
+    FrenzyExit: 21400
+    RestlessEnterVolume: 181788200
+    RestlessExitVolume: 181785000
+    FrenzyEnterVolume: 181843600
+    FrenzyExitVolume: 181834000

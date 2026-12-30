@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Drop the Spoon Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Drop the Spoon
+  Description: They ran out of hill. They did not run out of people, so they built the last row of houses half on the edge and half on nothing, with wooden balconies propped up from underneath by beams as thin as your wrist. That was in 1420 and they are still there. If you drop a spoon in the kitchen it is gone, and you count to six. The washing is hung out over three hundred feet of air by a lady who is eighty and does not hold on. There is an iron bridge across for people who are in a hurry, and everybody walks very exactly down the middle of it. Fly along under the balconies looking up between the beams, out across the gorge by the bridge, and down to the river
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 01ca4aada93506472d5e37787f49be7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c350be1fe6a1f52302276b33ba80ab75, type: 3}
+  Sky: {fileID: 2100000, guid: 22fd3f0764e3061238b8d9da412ef5e7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bc90d071c58867e50a98f59abb1beac1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 62cbe18f133e2eb6193ba6d8841f029a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 20200
+    FrenzyExit: 19600
+    RestlessEnterVolume: 72923200
+    RestlessExitVolume: 72920000
+    FrenzyEnterVolume: 72970600
+    FrenzyExitVolume: 72961000

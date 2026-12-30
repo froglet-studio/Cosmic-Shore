@@ -197,12 +197,12 @@ SHOTS = {
     "between": eye(way(1.62, 0.30) * 752, way(0.80, 0.0) * 740, 104, way(1.45, 0.05)),
     "rims": eye(way(0.50, 1.02) * 1120, way(0.05, 0.35) * 640, 98),
 }
-PARTS = {"nucleus": "SeedHead", "membrane": "Contours", "cytoplasm": ("Rod", "layers"), "sky": "Pencil"}
+PARTS = {"nucleus": "Twicealongthetop", "membrane": "Chromosomes", "cytoplasm": ("Rod", "layers"), "sky": "Pencil"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Bromeliad", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Honesty", "element": "Space", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.3},
-    {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.35},
+    {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.6},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Ant", "Mass"), ("Siphon", "Space"), ("Rotifer", "Time"), ("Tripos", "Charge"))]

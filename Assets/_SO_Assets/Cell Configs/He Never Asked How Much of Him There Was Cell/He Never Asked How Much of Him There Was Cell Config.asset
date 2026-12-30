@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Never Asked How Much of Him There Was Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Never Asked How Much of Him There Was
+  Description: He used to be a man. And he had a brother, and their dad got a lot of gold, and he did not want to share it. So he put it in a heap and he lay on it. And he lay on it for that long that he went like that. And his brother found a boy, and he was a strong boy, and he said, you want to be famous. And he made him a sword, and he hit the anvil with it, and it broke. And he made him another one. And the third one went through the anvil. And he said, now, every morning he goes for a drink, he has always gone the same way, and there is a groove. So you dig a hole in it, and you get in the hole, and you wait until he goes over. And an old man came past with one eye. And he said, how many holes have you dug. And he said, one. And he said, I would dig a few more, for it to run into, or you will drown. And he had not thought of that. His friend had not said. And so he got in. And in the morning the ground shook, and there was a lot of puffing, and it spat all over the place. And it went dark. And it was going over him, and it was going over him, and there was so much of it. And he waited until he could hear a heart. And he pushed up as hard as he could. And it all stopped. And a very old voice said, who is down there.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6a42a160ef90e3303f7511022de0f1f6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 836e838bf7878e8e7e29b55b7541a765, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ad8a6faff4986d63772534e00de1f135, type: 3}
+  Sky: {fileID: 2100000, guid: be93bf65fef1b76eac767be9d314eb24, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0b4079cdc9c6e50e3dfe9a1ad60ee0e5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b81374004c5c5638e15054e8fa5e9d40, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 39220200
+    RestlessExitVolume: 39217000
+    FrenzyEnterVolume: 39267600
+    FrenzyExitVolume: 39258000

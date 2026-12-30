@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Could Not Remember What It Was and They Felt Silly Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Could Not Remember What It Was and They Felt Silly
+  Description: They would not pull together. One of them went left and the other one went, oh, you would. And they stood there in the furrow with their heads down, and they were blowing. It was about a turnip. It was three years ago. And the man had shouted at them and he had asked them nicely, and he had sat down. And there was some of that tall stuff in the ditch, it was purple, it was up to his hat. And he picked a bit, and he stuck it on the yoke, in the middle, between the two of them. He did not know why. He thought that it might look nice. And they both of them breathed in. And nobody said anything for a bit. There was a lark. And the one on the left said, was it a turnip. And the one on the right said, I thought that it was a swede. And they looked at each other. And they had got very long eyelashes, the pair of them. And he said, after you. And he said, no, after you. Fly in between the two noses, up through the purple, and come back down the middle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: cdbbfb59f88ca5e2d079fdf910f5166f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0e4a72c75850b9a7f695ac2a50e460d2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: de834d9e67811c69329b61b34610411d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 8200
+    FrenzyExit: 7600
+    RestlessEnterVolume: 37309200
+    RestlessExitVolume: 37306000
+    FrenzyEnterVolume: 37357600
+    FrenzyExitVolume: 37348000

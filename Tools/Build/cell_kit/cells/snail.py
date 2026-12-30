@@ -16,7 +16,7 @@ KEY = "snail"
 SEED = 277
 NAME = "No Hurry"
 DESCRIPTION = "A snail has the core for its shell. Go in at the hole on the far side and wind out between the turns, slide under its foot, and see how far back its silver road goes."
-PARTS = {"nucleus": "Meander", "membrane": "Cilia", "cytoplasm": ("Bubbles", "layers"), "sky": "Marbling"}
+PARTS = {"nucleus": "Hermitcrab", "membrane": "Nestingdolls", "cytoplasm": ("Afterrain", "layers"), "sky": "Stillgoing"}
 ORIGIN = {
     "maker": "a living snail out for a walk after rain",
     "today": "every creature here is quick, and the slow ones are plants",
@@ -162,7 +162,7 @@ SHOTS = {
 FLORA = [
     {"species": "Gunnera", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
     {"species": "Ivy", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
-    {"species": "Fiddlehead", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
+    {"species": "Fiddlehead", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.5},
     {"species": "Morel", "element": "Charge", "count": 4, "cap": 7, "sites": W.WATER, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (

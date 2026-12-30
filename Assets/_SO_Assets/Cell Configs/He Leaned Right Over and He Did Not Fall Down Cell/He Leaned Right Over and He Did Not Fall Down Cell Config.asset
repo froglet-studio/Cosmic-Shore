@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Leaned Right Over and He Did Not Fall Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Leaned Right Over and He Did Not Fall Down
+  Description: He was in every hall in the country, and he was four foot nothing. And he had boots on, and they were as long as his leg. And he danced in them. And he leaned forward, and he went right down till his nose was by the floor, and he did not fall over, because of the boots. And he went along on the ends of them, up in the air, like a person on stilts. And everybody banged on the seats. And his name was Little Tich, and he had got six fingers, and he did not like it when people looked. And he could talk four languages, and he painted, and he could play the cello. And he came on, and it was two minutes, it was all he had got to do. And a Frenchman filmed it, and it is all grey, and it jumps. And there he is. And he puts his hat down on the floor, and he looks at it, and he looks at his boots. And he bends over from a very long way up. And his hat comes up on his head all by itself, or that is what it looks like. And there was a very funny man in France with a pipe and a raincoat, and it was years after, and somebody asked him who was the best. And he said, it was all in the boots.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 416b1717264ef6d1d7bbb752faedf954, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5dbb2917b6e78f4f716ab8821f6ca679, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 96e6e01f2d6b829371f89e301713a199, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 11000
+    FrenzyExit: 10400
+    RestlessEnterVolume: 23075200
+    RestlessExitVolume: 23072000
+    FrenzyEnterVolume: 23121600
+    FrenzyExitVolume: 23112000

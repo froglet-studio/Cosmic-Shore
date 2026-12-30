@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -373,6 +374,7 @@ def build(w):
     old_hill(w)
     river(w)
     core(w)
+    air.fill(w, "tree", "river", (W.TEAMS[0], W.TEAMS[2], W.TEAMS[1]), SHOTS, SEED, second="house")
     land.first(w, "people", "cat", "curtain", "door", "washing", "line", "smoke", "chimney", "roof", "wall", "steel", "block", "boat", "barge", "hook", "sling", "jib", "mast", "stay", "bridge", "hull", "deck", "wire", "pole", "house", "trunk", "leaf", "fence", "cliff", "bank", "water", "grass", "core")
     room.open_starts(w)
 
@@ -405,7 +407,7 @@ SHOTS = {
     "old": look(-Y * 780 + frame(1.0)[0] * 560, -Y * 560, 104, -Y),
     "far": look(eye(4.1, 960, 380), Y * 0, 106, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Cilia", "cytoplasm": ("Leaf", "layers"), "sky": "Nursery"}
+PARTS = {"nucleus": "Village", "membrane": "Hecametostay", "cytoplasm": ("Moorings", "layers"), "sky": "Goingupslowly"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

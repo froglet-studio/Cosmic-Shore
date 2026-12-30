@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Filled in the Whole Door and Left a Hole for One Bee Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Filled in the Whole Door and Left a Hole for One Bee
+  Description: There had been a draught. It was a hole in a lime tree, it was a very good address, but you could have got a cow in at the front. And there was one that said, somebody ought to do something. And they all looked at that one. And that one went out. And it found a poplar with gum on its buds, it was orange and it smelled like a church. And it got it on its knees. And it came home, and it could not get it off. And they had to pull. There were four pulling. And they put a bit in at the edge. And they all went. It was the whole of August, they went to and fro with their knees stuck together. And they did it in rings from the outside in, and it went as hard as a nut. And there was a mouse came, in October. And the door was not there. And it knocked. And there was one put its head out of the hole, it was a hole that fitted it. And the mouse said that it had been told that there was a room. And it said that there was not, there were forty thousand of them. And the mouse said that it was a small mouse. And it looked at the mouse. And it was beginning to sleet. And it said, wait there. And there was a noise of talking. And there was a bit of gum fell out, low down, at the side, it was about as big as a mouse. Fly in by the hole that is left, round the core, past the forty thousand, and shut the door.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9406a77679509d39345fd740f7776096, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 439acb5f0a785fce588cdecbdb8f7ce4, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: adda42fbc6320f72b99f68193e2316a1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 516e4b8eef91d3ee6fe397b11eb9e5ae, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2400
+    RestlessExit: 2200
+    FrenzyEnter: 6500
+    FrenzyExit: 5900
+    RestlessEnterVolume: 55979200
+    RestlessExitVolume: 55976000
+    FrenzyEnterVolume: 56026600
+    FrenzyExitVolume: 56017000

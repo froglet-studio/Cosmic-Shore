@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Only Had a Small One Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Only Had a Small One
+  Description: This is an ordinary aeroplane that somebody has blown up like a balloon. The nose comes off to one side on a hinge, and then you can see right in, and it is as round as a barrel and as big as a church. They are putting another aeroplane in it. There are twenty people pushing at the tail and one person inside who keeps on saying that there is plenty of room. It does not look as if it can fly. It did not look like that before lunch, either.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d4a59c4be7455366e8cfd4474d0913bc, type: 3}
+  Sky: {fileID: 2100000, guid: 82041f72f425f81cdd2b4c0b5dab9494, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8023d39ce905244a4290f9e8ecd8abdf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dcd02d4ac971a8270c475de3c4003537, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12400
+    RestlessExit: 12200
+    FrenzyEnter: 21900
+    FrenzyExit: 21300
+    RestlessEnterVolume: 76602200
+    RestlessExitVolume: 76599000
+    FrenzyEnterVolume: 76649600
+    FrenzyExitVolume: 76640000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Took a Hammer to It, and It Was the Hammer That Went Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Took a Hammer to It, and It Was the Hammer That Went
+  Description: It only wants to be left alone. It is about as big as a marble, as a rule, and it is as round as anything, and it shines. And there was a man, and he had it on the step, and he gave it a tap. And then he gave it a proper one. And it went under the car. And his brother came over, and he had a saw. And it had teeth, when he came. And they put it in the vice, and the vice went. And they had the big hammer out, and the handle bent, look at it, it is like a banana. And there were six of them by this time and they had all got their sleeves rolled up. Nobody wanted a nut. It was not about the nut. And it lay there. It did not have a mark on it. And there was a parrot on the fence, a big blue one. She had been there since nine. And she came down, sideways, along the rail, as if she was only passing. And she picked it up in one foot. And she looked at it, first out of one eye and then out of the other. And she turned it round a bit, as you would if you were looking for the end of the tape. And there was a small sort of a click. And she ate it. And nobody spoke. And she wiped her face on the fence, this side and that side, and she looked at them. She said, who is next. Fly in at the crack, round between the shell and the light, and out again, past the saw and the hammer, and do not say anything to the brother.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f22bff79ca127773ddf8418db0d5bfda, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26e4d89ddf064c3b865375f1e20fe8c2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fc3d6684f5efbb92038b39625a9ecf33, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d7b164e6893c22ad5cb6d6f8879a18ab, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 16098200
+    RestlessExitVolume: 16095000
+    FrenzyEnterVolume: 16146600
+    FrenzyExitVolume: 16137000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said No It Is Not It Is a Very Interesting One Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said No It Is Not It Is a Very Interesting One
+  Description: He had not got any paper, and so he did it on a slate, and he rubbed it out with his elbow. And he was a clerk at the harbour. And he did all these sums and nobody knew what they were. And he sent a letter, and it was nine pages, and it was to a man in England. And two men had got the same letter and they had sent it back. And this one sat up all night with it. And he said, they must be true, because nobody could have made them up. And so he came on a ship. And it was very cold, and he did not know about the blankets, that you get in between, and he had been sleeping on the top in his overcoat. And there was nothing he could eat. And he said that a goddess told him the sums when he was asleep, and she wrote them on his tongue. And he got ill, and the other one came to see him, and he did not know what to say, he never did. And he said, my taxi was one seven two nine and it is rather a dull number. And he said no. And he sat up. And he said, it is two cubes, and you can do it two ways, and it is the very smallest one. And it was. And people get it on the front of a shirt.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 054e97cbf5d677d31bd395f93b3ae639, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99f77f1b25fb7727ec00dea93cebeb48, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7e0438057ac6fc3d1ae923a7800444c9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8207edbebdb1563ae149e1085ae69acb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 8500
+    FrenzyExit: 7900
+    RestlessEnterVolume: 58841200
+    RestlessExitVolume: 58838000
+    FrenzyEnterVolume: 58887600
+    FrenzyExitVolume: 58878000

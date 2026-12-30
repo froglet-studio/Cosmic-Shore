@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was All Written Down in Knots Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was All Written Down in Knots
+  Description: They had ten million people and twenty-five thousand miles of road and they never wrote anything down. That is what the people said who turned up afterwards. They asked to see the books, and there were not any books, there was a man with some string. So they said oh, and they burned a good deal of the string. But it was all in there. One knot is one. A knot with four turns is four. The ones near the top are thousands. A red string is soldiers and a yellow one is gold, and there is one for potatoes, and one for how many of the potatoes were bad. If a village had thirty-one llamas then it was tied in the string, and a boy ran with it, as fast as he could for about two miles, and shouted, and the next boy ran out of a hut and took it without stopping. It went a hundred and fifty miles a day. You could have a fresh fish on top of a mountain. We can read the numbers. There are some strings that are not numbers. They have the wrong sort of knots in the wrong places, and somebody thinks that they are stories. There are about six hundred of them left, and nobody is alive who knows. The core is all of the string that there is. It is not a tangle. It only looks like one from here.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0f9e5bb1cf51a45d6f30ab615a5a3817, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 32ea7822ee9fddcee133a847a1f6ead2, type: 3}
+  Sky: {fileID: 2100000, guid: b6d82873616cf3d9052231c5722c9073, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 79dd534c97d69005957239550bd96f3a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0778d08a349b091d17924b3295f04e75, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12600
+    RestlessExit: 12400
+    FrenzyEnter: 23200
+    FrenzyExit: 22600
+    RestlessEnterVolume: 221039200
+    RestlessExitVolume: 221036000
+    FrenzyEnterVolume: 221093600
+    FrenzyExitVolume: 221084000

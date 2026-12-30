@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: One of Them Is a Mint Cell Config
+  m_EditorClassIdentifier:
+  CellName: One of Them Is a Mint
+  Description: The core is the tongue. It is the best thing that he has got. He has a hammer, and a bottle of acid, and a lens on a string, and he does not use any of those until he has licked it. If it is salty then it is salt. If it sticks to you, it is clay, or it is a bone, and then you say sorry. And if it is gritty on your teeth it is one thing, and if it is not, it is the other. He has licked a cliff. He has licked bits of four continents and a castle, and a thing that turned out to be a soap. So he has given them all a small grey stone each and he says, off you go. They look at each other. It is the second day. Somebody shuts her eyes and does it, and then they all do. Limestone, says one. Limestone. Limestone. And there is one at the end who has gone a bit quiet and is still going.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: aa9413ba6676cc81d4aee988f489a883, type: 3}
+  Sky: {fileID: 2100000, guid: 5925b461c4f42c1c905cdbcf53b431a2, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a3fe918505c95fd7e296b3fe103e2226, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a3d7d3ed769620b4e2cfa52bc89a623b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9700
+    RestlessExit: 9500
+    FrenzyEnter: 20800
+    FrenzyExit: 20200
+    RestlessEnterVolume: 178031200
+    RestlessExitVolume: 178028000
+    FrenzyEnterVolume: 178085600
+    FrenzyExitVolume: 178076000

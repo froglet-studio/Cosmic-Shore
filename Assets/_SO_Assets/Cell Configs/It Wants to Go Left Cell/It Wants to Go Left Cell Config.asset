@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Wants to Go Left Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Wants to Go Left
+  Description: The core is the shopping. She only went in for a cauliflower. It has got three good wheels, and it has got the other one. You can lean on it, and you can talk to it, and it will go straight on for a bit to be polite, and then it goes left. She has stopped arguing with it. They have been all round the car park. They have been over the golf course, and she said good afternoon, and a man took his cap off. They went through somebody's front garden, and there was a dog who came along for that part. It was left at the bank and it was left at the church. The peas have gone soft. The thing is that it does seem to know. It gets quicker. And they have come out at the top of the harbour, with all of the boats in, and the sun going down, and there is a bench there. She had no idea that there was a bench. It has stopped. It is only ticking a bit. She thinks that they will do the bread tomorrow.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0050bbf43cdac559faf1a39f926b2887, type: 3}
+  Sky: {fileID: 2100000, guid: 22b8efd3b60878560ab27e0231724133, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2184d56a015956f97c72c67ccb550812, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6a320266a578f8f97a996f35ac9cf69d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 23800
+    FrenzyExit: 23200
+    RestlessEnterVolume: 325630200
+    RestlessExitVolume: 325627000
+    FrenzyEnterVolume: 325684600
+    FrenzyExitVolume: 325675000

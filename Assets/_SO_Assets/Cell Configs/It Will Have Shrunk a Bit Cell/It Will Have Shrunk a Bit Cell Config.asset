@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Will Have Shrunk a Bit Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Will Have Shrunk a Bit
+  Description: It was the mud that did it. They took it down to the river, one street at a time, and gave it a good scrub, and wrung out the church. Now it is all up there in the wind by its roofs, with a peg at each end, and the people have stayed in, so there is a lot of leaning out of the window. The town hall has gone rather pink. It has got to be in before the dew. Fly along under the line between the front doors.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d53467df508e78d91b50aa3a128261a1, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 82d5e71c944391430f516e38e979fdb5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3142fafcfb3079c45a5543c7421de37c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12200
+    RestlessExit: 12000
+    FrenzyEnter: 21700
+    FrenzyExit: 21100
+    RestlessEnterVolume: 66253200
+    RestlessExitVolume: 66250000
+    FrenzyEnterVolume: 66300600
+    FrenzyExitVolume: 66291000

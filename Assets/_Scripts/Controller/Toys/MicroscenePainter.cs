@@ -68,6 +68,8 @@ namespace CosmicShore.Gameplay
                 if (!Mathf.Approximately(taperTip, 1f))
                     scale *= Mathf.Lerp(1f, taperTip, MetaAt(plan, i).T);
 
+                scale = CapShieldedSize(scale, kindOf[i], pal.MaxShieldedSize);
+
                 plan.Prisms.Add(new PrismLay(new SpawnPoint(p.Position, p.Rotation, scale), domainOf[i], kindOf[i]));
             }
 
@@ -77,6 +79,18 @@ namespace CosmicShore.Gameplay
                 var kind = rng.NextDouble() < pal.OmniCrystalChance ? CrystalKind.Omni : CrystalKind.Elemental;
                 plan.Crystals.Add(new CrystalDrop(pos, kind));
             }
+        }
+
+        /// <summary>
+        /// Holds an armoured prism's longest side to <paramref name="maxSize"/>, shrinking it whole. The
+        /// moods multiply (up to 1.8 x 1.9 x 1.35) and a shield's shell is drawn at 3x the prism, so an
+        /// uncapped one could stand over 100 units across. Runs after the rolls, so it changes no seed.
+        /// </summary>
+        static Vector3 CapShieldedSize(Vector3 scale, PrismKind kind, float maxSize)
+        {
+            if (maxSize <= 0f || kind is not (PrismKind.Shielded or PrismKind.SuperShielded)) return scale;
+            float longest = Mathf.Max(scale.x, Mathf.Max(scale.y, scale.z));
+            return longest > maxSize ? scale * (maxSize / longest) : scale;
         }
 
         static PointMeta MetaAt(MicroscenePlan plan, int i) =>

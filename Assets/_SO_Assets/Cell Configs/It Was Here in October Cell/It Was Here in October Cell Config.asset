@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Here in October Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Here in October
+  Description: Everybody else has gone somewhere warm. There's elk, they've gone down to the town, they're standing outside the hotel. It's thirty below. It's got frost on its eyelashes, it's got a drift on its back that's been there since Tuesday and it hasn't melted, that's how good the coat is. And there's four foot of snow and the grass is at the bottom. You'd use a shovel. It's got its head. That lump on its shoulders, people think that's fat, that's what works the head, it's like a crane. So it puts its face in and it goes left, and it goes right. And it goes left. And there's a bit of grass. It's brown. It has that. And it's got a face like a sugared almond, and it takes one step forward. It does that until April. It doesn't look up when you go past. It doesn't think it's hard, it's just what you do, there's a lot of snow and there's a lot of face.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c33e2d0f4493b8661bfa5b0f21923b7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 8117b8fc578433e57929ec15c4be18c1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: af8b35ff196914fd61c01bdfe2de82e1, type: 3}
+  Sky: {fileID: 2100000, guid: 376374b5422086b2365c0cc9cc754e08, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 74c78b6c7b50bd08136c38478fa29b50, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9240357645f86d16401b9462a728b493, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 22700
+    FrenzyExit: 22100
+    RestlessEnterVolume: 53957200
+    RestlessExitVolume: 53954000
+    FrenzyEnterVolume: 54005600
+    FrenzyExitVolume: 53996000

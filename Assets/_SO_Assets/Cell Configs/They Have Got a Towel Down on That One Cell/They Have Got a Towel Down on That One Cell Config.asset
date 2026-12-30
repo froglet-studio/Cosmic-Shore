@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Got a Towel Down on That One Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Got a Towel Down on That One
+  Description: The core is Geoffrey, he is the big one. Those are his own sun glasses. The seals have always been in this cave, there are nice flat ledges in it all the way up, and you get the sun until four. And there is a family called Entwistle and they come for a fortnight. And on the first morning Mr. Entwistle came down at eight and there was a seal on every ledge. So on the Tuesday he came down at seven, and he put a towel on one, and he went back up to have his egg. The seals had a look at it. Nobody had ever thought of that. On the Wednesday he came at six with four towels, and there were four towels down already, and they were his. They had been on the line. So it was five o'clock on the Thursday, and it was still dark, and he met Geoffrey coming the other way. They both of them had a towel over one arm. They nodded. And it went on like that. By the second Friday nobody was going to bed. And then it was the Saturday and they had to go home, and Mr. Entwistle came down very early to get his towels in, and they had been washed, and they had been folded. But there was the one still out, on the best ledge, the one by the front, where you can see the boats. He thought that they had missed it. There was a stone on it to stop it blowing off, and it had got a note under it, only it was a fish. It is for next year.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e94f3af70c2541f8606651bb9251a9ed, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f6387f95d138aa58cf94bfd4566a81b5, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3e925fb40a6644772e5aff0c8702c268, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7f8fa2eb5e0d6f03bcb23fb75db560b0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11400
+    RestlessExit: 11200
+    FrenzyEnter: 23300
+    FrenzyExit: 22700
+    RestlessEnterVolume: 195203200
+    RestlessExitVolume: 195200000
+    FrenzyEnterVolume: 195265600
+    FrenzyExitVolume: 195256000

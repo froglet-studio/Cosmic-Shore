@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Only Letting Somebody On Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Only Letting Somebody On
+  Description: It is always you that is at the top. It goes round and it is lovely and there is the sea, and there is your house, and then it stops. And it rocks. And you think, they are only letting somebody on. And there is an oak in that one, he has been a tree for three hundred years and he has never been higher than himself. He has got hold of the bar. He has got hold of it so hard that there is a leaf coming out of it. And she says, look, you can see us from here. And they look. And there is a gap. That is where they are. It is a wood with two holes in it, and they have never seen it before, they thought that it was the whole world, and it stops at a road. And neither of them says anything. And then she says, it is smaller than I thought. And he says, it looks very nice though. And somebody down there gets on with a toffee apple, and there is a clunk. And they go down past the lights, and past the man, and they do not get off. He looks at them. He says, again. Fly round with the seats, right round the light, over the top and down the front, and do not rock it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f6d380cbfd92ccab0ee90ab03598bdde, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e936b9cd79e85f4b51ee49764895e8d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 65444371c2c0a339a2a354e267a6aa16, type: 3}
+  Sky: {fileID: 2100000, guid: 507516f2cc9e57fb7f629d20897fd0d6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: eb8213978604955a34fa7cb3f0198062, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 33443fcd4e536f1f759ca8fd82522563, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 4528200
+    RestlessExitVolume: 4525000
+    FrenzyEnterVolume: 4575600
+    FrenzyExitVolume: 4566000

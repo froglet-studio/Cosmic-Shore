@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Only Got What They Had Got On Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Only Got What They Had Got On
+  Description: The bank came down. It just walked, it came down with all of the trees still standing up on it, and it was right across the line. And they were sitting on the fence and they saw it. And the eleven twenty-nine was coming. And the big one said, we have got to stop it, what have we got that is red? And they had got petticoats, two of them, flannel ones, because it was hot and they had been saying how hot they were. And they tore them up. And she said, oh do not tear them, and then she did it as well. And they made six flags. And they stood on the actual line, and it came round the bend and it was not slowing down. And her brother said, get off, it is no good. And she would not get off. She waved and waved. And it was all black and it was enormous, and she was shouting stop, and nobody can hear you if you are a girl and it is a train. And it stopped. It was about as far as from here to that chair. And then she could not stop waving. They had to hold her arms. I did it in assembly, and I was the train. And Priya was her, and she really looked at me. And I was only supposed to stop when Miss put her hand up. And I stopped before. I could not help it. Miss said, that was very good, Daniel, what made you stop there? And I said, she did.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 284652f49943df4532c191c968d0f55a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 352fdcc7818abbaa88c3d5f23bc272ab, type: 3}
+  Sky: {fileID: 2100000, guid: 6614c9c98f6d4d9bf478eea61c124f13, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5f7e64b23fbbe67bfd781db8e14f1003, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e0c7fb593b50c417549df7e7085e2e03, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 38502200
+    RestlessExitVolume: 38499000
+    FrenzyEnterVolume: 38548600
+    FrenzyExitVolume: 38539000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Can Do You a Whole Forest out of the One Potato Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Can Do You a Whole Forest out of the One Potato
+  Description: They said, can you do us a forest. And they thought that he would say no. They had been to see some other people, and it was going to take two hundred years, and there was a fence. And he went and looked in the cupboard. And he said, what size. He got a potato, it was a big one, it had a sort of a face on the end. And he cut it in half and he did a bit of whittling, he had his tongue out. And he put it in the saucer of green. And he looked for somewhere to put it. And he went, dab. And there was a tree. He went, dab, dab, dab, dab. It was a wood. It was going right round behind the sofa. And they got a bit fainter, and he said, those are the ones that are further off. And there was a squirrel in it by tea time. And they stood there. And one of them said, how much is that. And he said, well, it was going to be chips. Fly at the potato, go in at the bottom of the tree and up through the middle of it, and look at the faint ones round the back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7f4886c23fc84694670f130176ec629f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3681b98974f964958d3a1b30e096d210, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1e4f8463350a3284df31a4685fc5bf54, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 7100
+    FrenzyExit: 6500
+    RestlessEnterVolume: 40649200
+    RestlessExitVolume: 40646000
+    FrenzyEnterVolume: 40696600
+    FrenzyExitVolume: 40687000

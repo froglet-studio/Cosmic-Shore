@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said It Would Cheer Him Up and He Drew a Picture of It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said It Would Cheer Him Up and He Drew a Picture of It
+  Description: There was a prince, and he was sad, and nobody could do anything about it. And there was a man who knew about everything, and he had a think. And he said, you want a piano, only not with strings. And he said, you get seven cats, and one of them has got to have a very low voice, and one of them has got to have a very high one, and you put them in a row in order. And when you press down the note it gives a little tap to the tail. And he drew a picture of it, and it was a very good picture. And there was a little window for each of them, and they were looking out. And he never said that he had made one. And everybody told everybody. And there was a king, they said, and he had a bear to play it. And there was a doctor who thought that it would be just the thing for people who never paid any attention. And a lot of people were very cross about it, and they were quite right. And what I think is that somebody tried it, once, in a kitchen. And he got them all sitting in a row. And he went round to the front to sit down. And he looked up, and there was not one of them there. And there was one on the curtain.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5bfd184ea9e39b641be154238483e1d9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 56ee98b22585a470aa4cdb7c324045cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 74823cc5e50a0c164148cbf1a651367b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2a1036a91f009343cb06bcc60044a0de, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 29168200
+    RestlessExitVolume: 29165000
+    FrenzyEnterVolume: 29215600
+    FrenzyExitVolume: 29206000

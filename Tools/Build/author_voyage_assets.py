@@ -42,7 +42,7 @@ from author_pilot_assets import (  # noqa: E402  (shared YAML and enum helpers)
 from author_callsign_assets import CALLSIGNS  # noqa: E402
 
 SPEC = "Docs/Voyages/voyage_slice.json"
-VOYAGE_SCENE = "Assets/_Scenes/Voyage.unity"
+VOYAGE_CATALOG = "Assets/_SO_Assets/Cell Catalogs/Voyage Cell Catalog.asset"
 PILOT_SPEC = "Docs/Pilots/pilots_and_artifacts.json"
 OUT_DIR = "Assets/Resources/Voyages"
 OUT = OUT_DIR + "/VoyageContent.asset"
@@ -266,8 +266,9 @@ def sea_worlds():
         with open(meta, encoding="utf-8") as fh:
             paths[re.search(r"guid: (\w{32})", fh.read()).group(1)] = meta[:-5]
     names = set()
-    for g in re.findall(r"CellConfigs\.Array\.data\[\d+\]'\n *value: *\n *objectReference: \{fileID: \d+, guid: (\w{32})",
-                        read(VOYAGE_SCENE).replace("\r\n", "\n")):
+    # The scene's Cell names a catalog, which lists its worlds by guid and loads each on demand (Docs/ON_DEMAND_ASSETS.md).
+    keys = re.search(r"(?m)^    keys:\n((?:    - \w{32}\n)+)", read(VOYAGE_CATALOG).replace("\r\n", "\n"))
+    for g in re.findall(r"- (\w{32})", keys.group(1) if keys else ""):
         if g in paths:
             with open(paths[g], encoding="utf-8") as fh:
                 names.add(re.search(r"(?m)^  CellName: *(.*?)\s*$", fh.read()).group(1))
@@ -310,7 +311,7 @@ def validate(spec):
             elif (g[0] ** 2 + g[1] ** 2) ** 0.5 < 80:
                 errors.append(f"{l['id']}: galaxy position is inside the Heart's closed well")
         if l.get("world") and l["world"] not in sea_worlds():
-            errors.append(f"{l['id']}: {VOYAGE_SCENE} lists no cell named {l['world']}")
+            errors.append(f"{l['id']}: {VOYAGE_CATALOG} lists no cell named {l['world']}")
         if l["experience"] in SEALED:
             if l.get("vaults", 0) < 1 or not l.get("finds"):
                 errors.append(f"{l['id']}: a vault field or hoard needs vaults and finds")

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Dear Sir, With Reference to Yours of the Fourth Cell Config
+  m_EditorClassIdentifier:
+  CellName: Dear Sir, With Reference to Yours of the Fourth
+  Description: The room is as long as a street and there is a clock at each end, so that nobody can say they did not see. Four hundred people are sitting in rows and typing. All the bells go at the same time. It is all one letter, and it has been going out every day since March. Nobody has written back. In the ninth row somebody has typed something quite different, and is smiling.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 71d9c9103c16634a2850151c43a0e26b, type: 3}
+  Sky: {fileID: 2100000, guid: f46fc943552d42b60f42404769c25c80, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 43d6af6fc34da134706ddb6abe7d5e08, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3bbf97662fca055e6ef883af69ab36a2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13900
+    RestlessExit: 13700
+    FrenzyEnter: 23400
+    FrenzyExit: 22800
+    RestlessEnterVolume: 68407200
+    RestlessExitVolume: 68404000
+    FrenzyEnterVolume: 68453600
+    FrenzyExitVolume: 68444000

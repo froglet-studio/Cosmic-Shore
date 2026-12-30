@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Going to Play It from There Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Going to Play It from There
+  Description: The core is the golf ball. It came in through the window, went twice round the wash basin and stopped by the tap end. A minute after that there was a boot on the sill. He has got plus fours on and a cap, and he has brought all fourteen clubs. She is in the bath. She has got a shower cap and a great deal of foam and a book, and she has said good afternoon, because she was brought up to. He has asked whether she would mind very much keeping still. The boy has come in as well, to hold the towel rail, because it is on his line. They have had a talk about the wind. It is mostly from the airing cupboard. He would play a five, but there is the duck. In the club rules it says that the ball shall be played as it lies, and nothing is said there about baths. The other three gentlemen are waiting on the lawn, and one of them has rung the bell.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3ca9535928adb012131b4dfd4ca06620, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2f83bc1f96883b7b9f4f526a046106de, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 63f40b7c13aaa5c607bcca29d9af676c, type: 3}
+  Sky: {fileID: 2100000, guid: 89c959c09fd041125e1900f5d73c0309, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: eb0aad5eb986232eb965422b1f90e477, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d08585144170c68983da15efd8f85b3c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 19000
+    FrenzyExit: 18400
+    RestlessEnterVolume: 48429200
+    RestlessExitVolume: 48426000
+    FrenzyEnterVolume: 48488600
+    FrenzyExitVolume: 48479000

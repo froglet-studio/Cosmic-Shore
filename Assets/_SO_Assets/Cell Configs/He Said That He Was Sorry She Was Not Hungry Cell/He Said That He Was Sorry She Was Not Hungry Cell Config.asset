@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said That He Was Sorry She Was Not Hungry Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said That He Was Sorry She Was Not Hungry
+  Description: The fox asked the stork round for her dinner. And she had her good feathers on. And he brought it in, and it was soup, and it was in a big flat dish. And he went slop, slop, slop, and it was gone. And she had got the end of her beak wet. And he said, do you not like it. And he knew perfectly well. He had been laughing about it since the morning. And she said, it was lovely, thank you, you must come to me. So he went. He had not had any lunch, so that there would be room. And you could smell it from the road, it was meat, and it was cut up small. And he sat down and he put his napkin on. And she brought it in. And it was in a jar. And the jar was as tall as he was, and it had a neck on it like a drainpipe. And she put her beak down it, all the way, and she had a bit, and she said, mm. And he walked round it. And he put his nose in the top, and it went in as far as the wet part. And he put his tongue down and it did not reach. And he put his paw on the side and it was warm. And he could hear it in there. And she said, is there something the matter with it. And there was one drop, and it had run down the outside. So he had that. And he went home with his tail between his legs, past everybody, and it was only seven o'clock. And she shut the door. And she said to her husband, he has gone all round it. I will not have to wash it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d5732cdc6447e1b948a447baa78a2ea4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f05188e25c1879c0e23ac0ef2df1e4d0, type: 3}
+  Sky: {fileID: 2100000, guid: 348427b1b5ab801b0dff0ba273288d5c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 89b3e2320150555c8308cec88b5a5cca, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bd613e72261514d91881241779a292cc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 49699200
+    RestlessExitVolume: 49696000
+    FrenzyEnterVolume: 49746600
+    FrenzyExitVolume: 49737000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Still Tuesday Down Here Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Still Tuesday Down Here
+  Description: The core is the clock. They have taken the hands off it. It is an experiment. You go down a cave with no sun, and no clock, and nobody to talk to, and you eat when you are hungry, and you go to bed when you are tired, and they stay up at the top and write down what day you think it is. It is for the space people. Mrs Ambrose said that she would do it. She has got five children. She went down on a Tuesday, in January, with a chair and some wool. They ring her up. They say, and what day do you think that it is now, Mrs Ambrose, and she says that it is Tuesday. They have written that down. They are very excited. There is a man come from Geneva. It is November. She knows that it is November. You can tell by the scarf, it is seven hundred feet long, and she does nine inches a night. But if she says so, they will come and get her. She has never had a Tuesday like it. She has just got into the bath.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95fcabf10e52c69b416ffcfabae683cf, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f5d9f59ca033b060aa936ba6fd589f3c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0eb8d642eda49936387066838a836d2a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 22600
+    FrenzyExit: 22000
+    RestlessEnterVolume: 105949200
+    RestlessExitVolume: 105946000
+    FrenzyEnterVolume: 106001600
+    FrenzyExitVolume: 105992000

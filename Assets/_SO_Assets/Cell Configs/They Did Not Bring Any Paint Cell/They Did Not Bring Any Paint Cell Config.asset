@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Did Not Bring Any Paint Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Did Not Bring Any Paint
+  Description: It has been here for sixty years, and it has never once had its face washed. So it is black, all the way across, with moss and smoke and whatever comes down on a wet Sunday. Four people came with ropes and a hose. They are not putting anything on. They are only taking some of the dirt off, and where they have been it is white, and if you go back over the bridge and as far as the cafe you can see that it is a horse. They cannot see that. They are much too close. They have been told left a bit through a radio since breakfast. In ten years it will all have grown back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: fbbf92cd18658d4f4864f1c01eb17a59, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1cfe5a520b796c575428d8f098506093, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1955940fb6a42bbff3b0e77b808e050b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: aaf875bb445ff41ddaee5606a35f5f63, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12000
+    RestlessExit: 11800
+    FrenzyEnter: 21500
+    FrenzyExit: 20900
+    RestlessEnterVolume: 71097200
+    RestlessExitVolume: 71094000
+    FrenzyEnterVolume: 71143600
+    FrenzyExitVolume: 71134000

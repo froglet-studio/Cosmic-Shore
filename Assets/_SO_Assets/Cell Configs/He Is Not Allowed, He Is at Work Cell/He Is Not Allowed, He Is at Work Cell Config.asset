@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Not Allowed, He Is at Work Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Not Allowed, He Is at Work
+  Description: He's called Gerald and he's a constable. He's got a number. He went to school for it, they rode him past a brass band, they shook a bin bag at him, they threw tennis balls, and he had to stand there. He's very good at that. He's stood outside the football since one o'clock and it's come on to rain, it's going down his neck, and there's four thousand people going home cross, and they come round the corner and there's Gerald. They go round him. They can't help it, they get to about there and they stop shouting and somebody says, hello, mate. He's seventeen hands. And there's one who's only up to his knee, she's got a carrot. She's had it in her pocket all day. He's not allowed, he's at work. He's looking straight ahead, like it says in the book. And his bottom lip's gone. It's going out by itself.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1f76d40429292d4492b0ab93cc0030b2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 12ed63109a26aac34caa4e601fe11938, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 082ab70ff5b556490d3e8a14a29a72fd, type: 3}
+  Sky: {fileID: 2100000, guid: 7c2023979195021937a5e11d8d417a38, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2e6d2881acda019729219cea5802f7ac, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6e40df665a750fdfc4e9b20d8c4dbf4d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 18138200
+    RestlessExitVolume: 18135000
+    FrenzyEnterVolume: 18187600
+    FrenzyExitVolume: 18178000

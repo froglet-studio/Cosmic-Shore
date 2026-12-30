@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Knew That Tree Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Knew That Tree
+  Description: There was a hill, and there was another hill, and in between there was a tree. That was all that it was. The Romans did the wall, and they went straight down one side and straight up the other, because they were like that, and about three hundred years ago a seed came down in the bottom, out of the wind. And it was the only one. So people started walking to it. They would say, we will go as far as the tree. They had their sandwiches there. They scattered people there. There were about four hundred people who had been asked to marry somebody under it and most of them had said yes. And one night in a storm there was a noise, and in the morning there were two hills. Well, everybody stood about. And nobody said very much. But you cannot do that to a sycamore, it had thrown seeds everywhere, there are forty-nine of them in pots. And there are green bits, coming up, all round the edge. So this is how it was, and it is how it is going to be. Fly in along the wall, down the hill as fast as you like, through the branches, and up the other side.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9406a77679509d39345fd740f7776096, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90ebb8a17b90206c4c488446c6d6d8ff, type: 3}
+  Sky: {fileID: 2100000, guid: e86648f2440206da8b8f853dd73c79b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: aa5bae81fb9e5961199be1ee53e6f0f6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ccd48f95be0969602438ed7b572cf793, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 82790200
+    RestlessExitVolume: 82787000
+    FrenzyEnterVolume: 82836600
+    FrenzyExitVolume: 82827000

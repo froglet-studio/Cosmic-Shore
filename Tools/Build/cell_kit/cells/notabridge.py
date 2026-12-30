@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -324,6 +325,7 @@ def build(w):
     arches(w)
     river(w)
     core(w)
+    air.fill(w, "boat", "river", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="house")
     land.first(w, "slops", "sign", "person", "beam", "strut", "chimney", "gate", "roof", "house", "boat", "street", "arch", "pier", "side", "river", "bank", "core")
     room.open_starts(w)
 
@@ -356,7 +358,7 @@ SHOTS = {
     "gate": look(at_(math.tau * 0.21 / 3 + 0.46, 30, DECK + 270), at_(math.tau * 0.21 / 3, 0, DECK + 130), 104, dirs(0.6)[0]),
     "far": look(at_(3.9, -620, 820), at_(3.9, 0, 0), 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Ripples", "cytoplasm": ("Drop", "streams"), "sky": "Hush"}
+PARTS = {"nucleus": "Village", "membrane": "Exactchange", "cytoplasm": ("Bathtime", "streams"), "sky": "Rooftops"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

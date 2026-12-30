@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Flower Would Rather Not Know How the Rent Is Paid Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Flower Would Rather Not Know How the Rent Is Paid
+  Description: She is lovely. She is up on a long thin neck, and she is violet, and she nods. And there is a bee that comes, and she is so pleased to see him, she says, do come in, do sit down, and he goes away again covered in dust, and there is no harm done to anybody. And she says to him, you must come and see us properly. She says, come down to the house. And he has seen the house. It is flat. It is on the rock. It is a sort of yellow and it shines, and there is a midge on it. There are a good many midges on it. And they are all being very quiet. And he says, I have got a thing on. And she says, another time, then. And she did ask once. She said down the stalk, she said, how do we manage, we have not got any soil. And there was a bit of a silence. And it rolled up one edge, very slowly. And it said, you leave that side of it to me. And she did. She has got a very good long neck. She said that is what it is for. It is so that he can come and go. Fly in round the violet and down the long neck, right round the light and out low over the yellow leaves, and do not put a foot down, and up again, and say what a nice day it was.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5558c098d9f07e3dcd12db047de8b4c7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 9315630c3ecd9de639d0d829839b0b93, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 31e8817bc78064511f7be9f577c1cd68, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b71c679c65cd735c0bd24846518416e8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 17802200
+    RestlessExitVolume: 17799000
+    FrenzyEnterVolume: 17849600
+    FrenzyExitVolume: 17840000

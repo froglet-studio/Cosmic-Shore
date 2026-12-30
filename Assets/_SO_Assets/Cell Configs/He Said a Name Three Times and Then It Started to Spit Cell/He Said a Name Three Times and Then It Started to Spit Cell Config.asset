@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said a Name Three Times and Then It Started to Spit Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said a Name Three Times and Then It Started to Spit
+  Description: He was the richest man that there had ever been. And a clever man came to stay, and he showed him all of it, he showed him the gold and the plates. And he said, so who do you think is the happiest. And he thought he knew the answer. And the clever man said, oh, there was a man called Tellus, you would not know him. And he said, well who comes second then. And it was not him. And he was quite put out. And the clever man said, you do not know until the end, do you. And he sent him home. And then he wanted a war, and he asked, and they said that if you have a war then a great big kingdom will fall down. So he had one. And it was his. And now he was on a bonfire. And they had lit it, and it had caught all round the edges. And he had got a chain on. And he sat there, and he had not said anything for days. And he said, Solon. And he said it again. And the other king was watching, and he said, what is that he keeps saying. And they asked him, and he told them. And the other king went a funny colour. And he said, put it out, put it out. And they could not. And there was not a cloud anywhere. And something went plop.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 99f8657176ce62c10e1befbdf08b11cb, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0c1e043c2172cb7b8d97a8cd8734cdb2, type: 3}
+  Sky: {fileID: 2100000, guid: aa0cb4dc5701cb905c2ed62c297d2c5f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7ab0ffec8543a4be33b410d0a8fcddeb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e0051087752a2a539f89dda035b2378a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6600
+    RestlessExit: 6400
+    FrenzyEnter: 11800
+    FrenzyExit: 11200
+    RestlessEnterVolume: 40835200
+    RestlessExitVolume: 40832000
+    FrenzyEnterVolume: 40881600
+    FrenzyExitVolume: 40872000

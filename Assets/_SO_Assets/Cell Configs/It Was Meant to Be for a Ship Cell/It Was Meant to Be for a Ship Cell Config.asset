@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Meant to Be for a Ship Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Meant to Be for a Ship
+  Description: He was making a thing for a ship, so that when it was rough the instruments would not get shaken about. So he had got some springs. And he knocked one, and it fell off the shelf. And it should have just fallen down. But it stepped. It stepped on to some books, and then it stepped on to the table, and then it stepped on to the floor, and then it stood up. And he went home and he told his wife. And she looked in the dictionary for two days to find it a name. And they took four hundred of them to a shop, and they were all gone in an hour and a half, and he had thought that nobody would come.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c79fc0b328a4f9f3b93f2b6a2f980612, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ca5231692f6e3a84e8fd40b7388884e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9f2369a00b4a930e4a6e0165a8212974, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: caa4ddbeb9746deed82fa2464e947a82, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4cd5f92979cbd7ed1be56d73cd3dfdc8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 84584200
+    RestlessExitVolume: 84581000
+    FrenzyEnterVolume: 84631600
+    FrenzyExitVolume: 84622000

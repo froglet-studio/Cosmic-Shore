@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Is Very Good, Is It a Boat Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Is Very Good, Is It a Boat
+  Description: They sit still for as long as they can. The teacher holds up a duck. A few of them can do a sheep but that is because they do not have to do anything. One can only do Ireland. There is a boy at the back who did a perfect lion and nobody was looking up. They have a hard week in April. At the end they are let go in ones and twos over a park where there are people lying down. The oldest one has done a castle since before there were any. Fly in under the duck, along the rows of them trying, and out over the people on the grass.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6142420adbabe6134cd2ce6dedff1cba, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 662b9deea15abd3e7a5bd701197bad4d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: afd7c15fffca3ca6962c9334c520c8dd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12400
+    RestlessExit: 12200
+    FrenzyEnter: 21900
+    FrenzyExit: 21300
+    RestlessEnterVolume: 76007200
+    RestlessExitVolume: 76004000
+    FrenzyEnterVolume: 76053600
+    FrenzyExitVolume: 76044000

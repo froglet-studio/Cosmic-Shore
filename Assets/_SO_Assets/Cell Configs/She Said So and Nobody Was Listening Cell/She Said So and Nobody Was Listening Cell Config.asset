@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Said So and Nobody Was Listening Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Said So and Nobody Was Listening
+  Description: He was a god and he fancied her, and he said, I will give you a present, and the present was that she would always know what was going to happen. And she said, thank you very much, and no. And you can not take a present back, not if you are a god. So he spat in her mouth. And after that she always knew what was going to happen, and nobody would ever believe her. And she said, do not let him go to Greece. And they said, he will be back by Tuesday. And she said, do not let that lady off the boat. And they said, oh, but look at her. And then there was the big wooden thing on the beach. And she ran round it with an axe and a torch and she hit it, and you could hear it go clank. And they took the axe off her. And they all had garlands on, and there was dancing, and somebody took some of the wall down to get it in. And she went and sat in the temple with her arms round the statue. And she counted. And it was exactly when she said.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 143cff35a7affae17b44ceed9cc9561d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: bf60e96191f61de9b91c28825dace239, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 0a0fce52f7b3986601356d903acf159e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a34678fbeb3520a3a5974d9b886d2468, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9d3a83c1555ce2f99eeb991bf47b1c79, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 52657200
+    RestlessExitVolume: 52654000
+    FrenzyEnterVolume: 52703600
+    FrenzyExitVolume: 52694000

@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -294,6 +295,7 @@ def build(w):
     waiters(w)
     tiles(w)
     core(w)
+    air.fill(w, "chair", "steps", (W.TEAMS[2], W.TEAMS[0], W.TEAMS[1]), SHOTS, SEED, second="cloud")
     land.first(w, "people", "food", "plate", "stick", "sign", "bulb", "bolt", "mop", "tray", "leg", "cloth", "chair", "umbrella", "shade", "cord", "cloud", "rain", "puddle", "tile", "core")
     room.open_starts(w)
 
@@ -326,7 +328,7 @@ SHOTS = {
     "room": look(TABLES[4] * 640 + turned(TABLES[4], Z) * 260, TABLES[4] * 540, 106, TABLES[4]),
     "far": look(-X * 780 + Y * 560 - Z * 480, Z * 100, 108, Z),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Beads", "cytoplasm": ("Burr", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Feast", "membrane": "Rainclouds", "cytoplasm": ("Burr", "even"), "sky": "Twittwoisfour"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

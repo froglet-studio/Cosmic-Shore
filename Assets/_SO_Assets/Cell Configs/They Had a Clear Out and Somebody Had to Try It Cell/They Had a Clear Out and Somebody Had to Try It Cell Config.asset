@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had a Clear Out and Somebody Had to Try It Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had a Clear Out and Somebody Had to Try It
+  Description: A lord came in the shop, and he had been a long way away. And he had a bit of paper, and it said how to do it. And he said, make me some of this. And there were two of them, and they were chemists, and they had moustaches. And they got everything on the paper. And there were little fishes, and there were onions, and there was a thing off a tree that nobody could say, and there was treacle. And they boiled it. And the smell went up the stairs and it went along the street. And a horse sat down. And they tried it. And they said, that is the most horrible thing that there has ever been. And they put it in a barrel, and they put it in the cellar, right at the back, and they shut the door. And nobody went in. And there was dust on it, and there was a spider, and she had children. And it was two years. And then they were having a clear out, and one of them said, what is this. And the other one said, oh no, not that. And they had to try it, before they threw it away. And one of them held the other one's hand. And he put his finger in. And he did not say anything. And he put his finger in again. And nobody can say the name of it, and it is not allowed to have the lord in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5bfd184ea9e39b641be154238483e1d9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e5c9db924690895c33cae863fa02a29a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: c723a4910bbf38c01f15a9c44bafbf92, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ddd6870dfc9a921a1dc59b4233daf6c2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6dc55f5201caa8493fd146d0881ee000, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 8500
+    FrenzyExit: 7900
+    RestlessEnterVolume: 38752200
+    RestlessExitVolume: 38749000
+    FrenzyEnterVolume: 38799600
+    FrenzyExitVolume: 38790000

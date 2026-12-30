@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Went the Other Way Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Went the Other Way
+  Description: It is a slug the size of a rabbit with two tall ears that it smells with. It eats red weed, and keeps the red. When something large takes an interest it lets all of it go at once, a thick purple cloud that smells exactly like dinner, and while the large thing is busy eating the smell it walks off. It is not quick. It doesn't have to be. Come in at the ears, along its back between the two frills, into the cloud where it comes out, and right over the top of the core from one puff to the next, until you come to the weed that it was all made of.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0f4f4bfd2af3693ccc9a40046aed6c10, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 96e37cb52d605cf170f1652f6e77d13e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: db14d2e0923ad9f2d6e89b9882f34c0c, type: 3}
+  Sky: {fileID: 2100000, guid: 8ad58d89db6b881d6a9c7fa653477d5f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1dad25d7f797675c0aa5c248e41954b7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b1df7a0020011dd60b640c7d67286688, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 21900
+    FrenzyExit: 21300
+    RestlessEnterVolume: 67250200
+    RestlessExitVolume: 67247000
+    FrenzyEnterVolume: 67301600
+    FrenzyExitVolume: 67292000

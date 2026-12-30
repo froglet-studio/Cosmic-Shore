@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is the Nile Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is the Nile
+  Description: The core is the submarine. They have it down here because it is dry, and because of the pub. There are fourteen tables with a lamp on each, and Mrs Pardoe has got the cards, and it is a pound to go in, and the money goes to the lifeboat. And they were on question nine. She had just said it. What is the longest river in the world. And everybody had their heads together, and there was whispering, and the pool in the middle, where they float the candles, went up. It went up like a cake. And it was grey, and it kept on coming, and there was seaweed on it, and it stopped. The candles went round and round. You could have heard a crisp. And the lid went back, and there was a hat, and there was a man under it with a beard and a lot of gold on his arms, and he had a good look at all of them, and at the bunting. He could see that he had come up in the wrong place. But he had heard the last bit through the pipe. He said, it is the Nile. Table six says that he has to join a team.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 47551c9463cf5465018740cb01f08b7c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 26caa1e266cbef6f2f21aa487b2f3415, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2e4df04966e6b37671ddee2a4a406963, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10300
+    RestlessExit: 10100
+    FrenzyEnter: 19700
+    FrenzyExit: 19100
+    RestlessEnterVolume: 73020200
+    RestlessExitVolume: 73017000
+    FrenzyEnterVolume: 73081600
+    FrenzyExitVolume: 73072000

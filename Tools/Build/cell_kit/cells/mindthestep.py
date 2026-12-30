@@ -104,7 +104,7 @@ SHOTS = {
     "swimmer": eye([-250, 330, -1130], [-520, 20, -640], 90),
     "under": eye([-120, -1000, -520], [0, 0, 60], 106),
 }
-PARTS = {"nucleus": "Suds", "membrane": "Shoal", "cytoplasm": ("Drop", "layers"), "sky": "Shallows"}
+PARTS = {"nucleus": "Stairwell", "membrane": "Impossiblestairs", "cytoplasm": ("Thereshe", "swell"), "sky": "Waders"}
 FLORA = [
     {"species": "Dinobryon", "element": "Space", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.7},
     {"species": "Ceratium", "element": "Charge", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.7},

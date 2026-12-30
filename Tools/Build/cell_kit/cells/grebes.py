@@ -16,7 +16,7 @@ KEY = "grebes"
 SEED = 983
 NAME = "May I Have the Pleasure"
 DESCRIPTION = "Two grebes who like each other dive down, come up with a beakful of weed, and rush together until they are standing on the water chest to chest. It lasts a few seconds and settles everything. The core is between them. Fly under the arch of their necks, round one, round the other, and out low over the rings on the water."
-PARTS = {"nucleus": "Peel", "membrane": "Roots", "cytoplasm": ("Drop", "layers"), "sky": "Nursery"}
+PARTS = {"nucleus": "Dirigible", "membrane": "Bigjelly", "cytoplasm": ("Reedbed", "layers"), "sky": "Rushes"}
 ORIGIN = {
     "maker": "two living grebes and the pond they live on",
     "today": "two creatures of one kind meet only to make another",
@@ -137,7 +137,7 @@ SHOTS = {
 FLORA = [
     {"species": "Reed", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "WaterHyacinth", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
-    {"species": "Lotus", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.4},
+    {"species": "Lotus", "element": "Time", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Papyrus", "element": "Charge", "count": 4, "cap": 7, "sites": W.BASKET, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (

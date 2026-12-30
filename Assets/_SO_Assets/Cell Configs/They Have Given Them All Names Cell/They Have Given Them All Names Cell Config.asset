@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Given Them All Names Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Given Them All Names
+  Description: The core is a grain of salt. She came in by mistake. It was a Sunday, and there was a funnel, and somebody was talking. It is all pepper in here. They are small and black and they lie about on their backs, and they look up. There are nineteen holes in the sky. They have given them all names. There is the Big Spoon and the Little Spoon, and there is the Goose, and there is one that has been blocked since the spring, and they call that one Harold. Some evenings the whole of the sky turns over. And it shakes, and somebody goes up and through, and it is a great honour, and nobody has ever come back to say. And then there was her. She is as big as a house and she is square and she has got light in her. And she has been out there. They all came and sat round. They asked her what it was. She thought about it. She thought about the chops, and the draining board, and a very cross man with a napkin. And there was a little one right at the front with its mouth open. And she said that it is all white, as far as you can see. She said that there is a sort of a warm wind, and you go up on it, and it goes quiet. And then somebody says, bless you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e2ee0dd884506ef0d13d2cb8c0d6cc63, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d26477aa0919d5b781f2fe8d44f31712, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 003012b4ffae4f3db04877bcbbe3fde2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4f6e3516ed001b13e926c6d0a97c7c06, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 18900
+    FrenzyExit: 18300
+    RestlessEnterVolume: 207522200
+    RestlessExitVolume: 207519000
+    FrenzyEnterVolume: 207578600
+    FrenzyExitVolume: 207569000

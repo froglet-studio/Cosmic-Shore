@@ -1,6 +1,6 @@
 # Multiplayer — START HERE
 
-**Read this before any multiplayer work on this branch (`Ys-bleeding-edge`), in Unity or in Amoebius.**
+**Read this before any multiplayer work on this branch (`Ys-work`), in Unity or in Amoebius.**
 It holds what the owner wants, the rules that do not change, where everything lives, what is
 done, what the owner still has to test by hand, and what comes next. Each section points to the
 detailed document; this file stays short enough to read first. Keep it current: a session that
@@ -30,7 +30,7 @@ In the owner's words, condensed:
 These are on top of the root `CLAUDE.md`; they are decisions the owner has already made.
 
 - **A party is 4. Never 6, anywhere** (B25: the session's own seat count is the authority).
-- **Push only to `Ys-bleeding-edge`.** No pull request unless the owner asks. Fetch before
+- **Push only to `Ys-work`.** No pull request unless the owner asks. Fetch before
   pushing; merge (never rebase or force-push) someone else's commits.
 - **Do not change Unity versions or packages.** A new dependency in Amoebius (for example
   Steamworks.NET) is flagged to the owner first.
@@ -87,7 +87,7 @@ online), the Bug Hunt's after-Play send (`BugHuntAutoSend`) pushes whatever is n
 
 **The multiplayer sweep** (a scheduled Claude session, once a day; it can also be run by hand from any session):
 
-1. `git fetch origin`, check out `Ys-bleeding-edge` and merge it; `python3 Tools/Build/net_logs.py collect`.
+1. `git fetch origin`, check out `Ys-work` and merge it; `python3 Tools/Build/net_logs.py collect`.
 2. For each test newer than the last sweep (`Docs/PartySystem/SWEEP_LOG.md`, newest first): `net_logs.py show <n>`.
    Read the joins, `stall` and `relayDrop` marks, 429 counts, config-hash mismatches and the loads with RELAY RISK.
    How late a screen was: put one player's `party`, `clientApproved` or `clientLeft` beside the others'
@@ -95,7 +95,7 @@ online), the Bug Hunt's after-Play send (`BugHuntAutoSend`) pushes whatever is n
    `<name> <count>/<max>[ ours][ in match][ no join]`), marked by `RosterMarks` a frame after the screen changed.
    Match each to a bug in `Docs/PartySystem/BUGS.md` (B-number) or open a new one (next free number, checked on
    every branch).
-3. Fix what can be fixed from the code, on `Ys-bleeding-edge` only, with the usual proof (§2: tests in Amoebius,
+3. Fix what can be fixed from the code, on `Ys-work` only, with the usual proof (§2: tests in Amoebius,
    `unity_refcompile`, the gates, the checklist entry). Never push to `bleeding-edge`; never touch the live UGS project.
 4. What needs a person (a hand retest, an editor step, a design call): a hand test in
    `Docs/UNITY_VERIFICATION_CHECKLIST.md`, and, with your person's yes, a swim-lane hand-off (`/handoff-for-test`,
@@ -273,7 +273,7 @@ Each step has the check that proves it done. Update the state in §4 when a step
 ## 7. How a session starts here
 
 1. Read this file, then the document for your track (§3).
-2. `git fetch origin Ys-bleeding-edge` and merge it before working.
+2. `git fetch origin Ys-work` and merge it before working.
 3. Amoebius work: read `Port/CLAUDE.md` and `Port/docs/MULTIPLAYER.md`; build with
    `dotnet build Port/src/CosmicShore.Player` (the .NET 10 SDK); test with
    `dotnet test Port/tests/CosmicShore.Tests`.

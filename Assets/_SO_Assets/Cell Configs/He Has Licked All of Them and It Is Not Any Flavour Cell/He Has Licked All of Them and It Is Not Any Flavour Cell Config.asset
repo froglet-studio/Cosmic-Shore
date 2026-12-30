@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Licked All of Them and It Is Not Any Flavour Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Licked All of Them and It Is Not Any Flavour
+  Description: It was a field of lollipops. Anybody would have thought so. They were dark red, and they were on sticks, and there was nobody about. And there was a boy with a penny. And he looked for the lady. And there was not one. And so he put the penny on a stone, so that it was honest. And he licked one. And it was not any flavour. And he thought, that will be the plain. And he licked the next. And he went right along the row. And there was a cow, and she was watching him, and she had got one in her mouth. And he said, what is yours. And she thought about it. And he had done two hundred by the time that it was getting dark, and he had got a very dry tongue. And he was nearly at the gate. And there was one right on the end. And he nearly did not do it. And it was cherry. It was really cherry. And he has told everybody, and nobody thinks so, and they all went and licked. And the penny has gone from the stone. Fly in between the sticks, and duck, and leave the one on the end.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6d9c1fde336ca6bc608fc0670b77b272, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2a0a1340fe5d59cc67388162673fcb18, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dcc542c6ceafe2b0782cf834911c8321, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 29421200
+    RestlessExitVolume: 29418000
+    FrenzyEnterVolume: 29468600
+    FrenzyExitVolume: 29459000

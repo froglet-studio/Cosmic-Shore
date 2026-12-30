@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Thought That It Was a Roof Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Thought That It Was a Roof
+  Description: They had all gone without him. He had only had a little sleep, and the ship was gone. And he climbed up a tree, and there was sea, and there was sky, and there was a big white thing. And he went to look. And it was smooth, and it had not got a door, and he walked all of the way round it and it was fifty steps. And then it got dark. And it was not a cloud. It was its mum. And she came down, and she sat on it, and she went to sleep, and her foot was like a tree. And he thought, she must go somewhere. So he took off his turban, and he unrolled it, and he tied himself on to her toe. And he did not sleep in case she went. And in the morning she shouted, and she went up, and up, until he could not see the ground, and she came down in a valley, and she picked up a snake that was as big as a bus. And he undid himself quick. And it was all diamonds. The whole floor was. And there was no way out of it and it was full of snakes. And my dad says, never undo your seat belt until it has stopped.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5c650e50e6b35d23314d8bebe0da1921, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5f88fbadf79f87505b374b2642930136, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 97f305b57e6d1d984b376d71d7e439d8, type: 3}
+  Sky: {fileID: 2100000, guid: bb1e267862f9dfdf7d721cff5387d9a9, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4d93d8f45d4697c922947fcaf6469419, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 575e30dfeb340820fb2b49c0d914beed, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 73719200
+    RestlessExitVolume: 73716000
+    FrenzyEnterVolume: 73765600
+    FrenzyExitVolume: 73756000

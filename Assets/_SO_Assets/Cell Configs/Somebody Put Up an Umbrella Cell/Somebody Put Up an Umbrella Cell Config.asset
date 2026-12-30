@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Put Up an Umbrella Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Put Up an Umbrella
+  Description: It hasn't fainted. It's wide awake. It knows exactly what's going on. It's only that its legs have locked, all four of them, like an ironing board, and it was on the grass and now it's on the grass sideways, and then it's gone right over. It's still chewing. There's some people who don't get a fright so much as get stuck in one. He'd only come to the gate to look, and it was starting to spit. So he put his umbrella up and nine goats fell over. He's put it down again. He's said sorry. They get up one at a time, very stiff, like people getting off a coach, and nobody mentions it, and one of them comes over to see if he's got anything in his pocket. He has. It's a paper bag. He's thinking about how he's going to get it out without it making a noise.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a08df73cd0afdf5351c073a9532a427e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e7f74bb22790b42198aee941fbcb7aa2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0c1e043c2172cb7b8d97a8cd8734cdb2, type: 3}
+  Sky: {fileID: 2100000, guid: fc4ec681bfc9f7acf477bd835d150442, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3027464c6a78f62443d55901fa19477c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b7318fca2e91f823ae9354cd06c503c4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 20900
+    FrenzyExit: 20300
+    RestlessEnterVolume: 42375200
+    RestlessExitVolume: 42372000
+    FrenzyEnterVolume: 42423600
+    FrenzyExitVolume: 42414000

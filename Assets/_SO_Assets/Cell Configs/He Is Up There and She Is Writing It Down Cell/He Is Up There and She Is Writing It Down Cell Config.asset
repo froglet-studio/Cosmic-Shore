@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Up There and She Is Writing It Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Up There and She Is Writing It Down
+  Description: He plays the organ in a church, and he thinks that there is something between the stars. So he has built a telescope as long as six carts in the garden, in a wooden frame that turns round on wheels. He stands on a little platform at the very top, in the cold, and shouts down what he sees. His sister sits at the bottom at an open window with a lamp and writes it all down, and on her own nights off she has found eight comets. Before the mirror went in, a king walked through the tube.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a08df73cd0afdf5351c073a9532a427e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e1ef6082efdd2fcf843358a5a832d944, type: 3}
+  Sky: {fileID: 2100000, guid: 9287623278d220c8ac06aa1eddbf53cb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3dc4a362647dd58ebccbba6d7e29cfd4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 599572408a7c0f60faa6aa1f6fda5c9d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 83744200
+    RestlessExitVolume: 83741000
+    FrenzyEnterVolume: 83791600
+    FrenzyExitVolume: 83782000

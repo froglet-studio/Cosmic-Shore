@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Played a Game With the Real Money Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Played a Game With the Real Money
+  Description: The signal was green. So one of them climbed up and he put a glove over it, a big leather one, and he had four batteries, and he made the red one come on. And the train stopped. It was three in the morning. And the driver looked out and he said to the other man, go and ring them up. And the wires were cut. And there were fifteen men in the hedge. And they had brought a driver of their own, and he was somebody they knew, and he was quite old, and he had never driven that sort. He could not make it go. So they had to get the real one back. And they went on as far as a bridge. And they stood in a line all the way down the bank, and they passed the bags along, like you do with buckets. There were a hundred and twenty of them. It took half an hour. And one of them looked at his watch and he said, that is it, and they left eight behind. And they went to a farm, and there was nothing to do, so they played Monopoly. With the money. And they were ever so careful, and they wiped it all down. Only not the ketchup. And not the Monopoly.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3b1ba17d6b24c291dce0d115cb46cfbf, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a958f3ce1cdce8cd2aaa376de7aafd59, type: 3}
+  Sky: {fileID: 2100000, guid: d701537f2d115382e4ef4077fb29f1e6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 47cb3bed051ded62cc28d0ea82c9cd76, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 115cd132c1bc13184135ec5f733f9762, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 27504200
+    RestlessExitVolume: 27501000
+    FrenzyEnterVolume: 27550600
+    FrenzyExitVolume: 27541000

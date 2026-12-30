@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Sent Them to the Hottest Place There Was and They Sold Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Sent Them to the Hottest Place There Was and They Sold
+  Description: He was not very clever, and he had a lot of money, and it got on everybody's nerves. So they used to give him bad ideas. And somebody said, I will tell you what they are crying out for, it is warming pans. They said that they were crying out for them in the West Indies. And it is boiling hot there. And a warming pan is for when your bed is cold. You put the hot coals in, and it has got a long handle, and you give it a rub up and down. So he bought forty two thousand. And he put them in nine ships. And everybody was so happy, they had to hold on to each other. And they got there, and there was a man, and he made treacle. And he had a look at one, and he took the lid off. And he said, that is just what I need, that is a lovely big ladle. And they bought all of them. And they cost more than he had paid. So they told him to send some coal to a place where they dig the coal up. And he did. And they had all just gone on strike. So they said, what about cats. And there was an island, and it was full of rats. And he had a great big house, and he put forty statues in the garden, and he was one of them. And he wrote a book, and it had not got any full stops in. And people did complain. So he did a page of just full stops, and he said that they could put them in where they liked.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 054e97cbf5d677d31bd395f93b3ae639, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 889a02cde610022a2d4e5fabf5b4850c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0e952850814ec02ccf28042c8b96c08d, type: 3}
+  Sky: {fileID: 2100000, guid: 39010340abaa77706250dc8960777d70, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b6deb08eafc83cf05d93b1d8f78badc8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a83d0707508f6eadca14b70c5de8af18, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 34686200
+    RestlessExitVolume: 34683000
+    FrenzyEnterVolume: 34732600
+    FrenzyExitVolume: 34723000

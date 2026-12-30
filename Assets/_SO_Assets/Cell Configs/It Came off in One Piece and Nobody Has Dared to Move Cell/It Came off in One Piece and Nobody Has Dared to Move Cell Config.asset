@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Came off in One Piece and Nobody Has Dared to Move Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Came off in One Piece and Nobody Has Dared to Move
+  Description: You only ever get one. He had been at it since he was fourteen. And it had been a good morning, he had put an edge on it, and there was a bit of pear. And he leaned on it, and it said that word that they say when it is right, it was all one long s. And it came up out of the top. And it went over his hand. And he did not stop. And it did not stop. And there was the end of the bench, and he had gone by it, he was walking, the plank was going along in front of him. And it went round the lamp. And it was one summer in there, and then it was the next one. There was the year with no rain, it was as thin as a hair. There was the year that somebody had tied a horse to it. And the boy had come in with the tea, and he stood there. And it went round him. And you could smell it, it was like a whole orchard thinking. And he had got to the wall. And there it was. It was all the way round the shop and it was still turning a bit. And neither of them said anything. And the boy had got his hand out, and he had got it flat. And it came down on it, the very end. It did not weigh anything. And he said, what do we do with it, and the man said, nothing. He said, that is what it is for. Fly in at the plane, along the inside of the curl, round the core, and do not sneeze.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 258d1e22dfc902e9e6a8f2161a790c03, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 56b83f3d41684a2b73a0a5a7bdafe9d8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 26250200
+    RestlessExitVolume: 26247000
+    FrenzyEnterVolume: 26299600
+    FrenzyExitVolume: 26290000

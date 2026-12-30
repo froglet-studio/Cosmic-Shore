@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Five to Eight and It Would Like Its Sausage Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Five to Eight and It Would Like Its Sausage
+  Description: A gull at the kitchen window, tapping, and the core's what's in the pan. It's come every day since May. He gave it one, once, because it had a bad foot. And it hasn't got a bad foot. It's never had a bad foot. It taps. And if you don't come it taps harder, and if you still don't come it goes round and taps on next door and then comes back, so you know. He went to Spain for a week. He'd to get somebody in. He's told his daughter it's for the cat. They haven't got a cat. They had a cat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6bf8d5011f5997bb2fc4c53f073abdee, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bc9389a10b5ea41e46ce95bc70e6388e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7100
+    RestlessExit: 6900
+    FrenzyEnter: 17200
+    FrenzyExit: 16600
+    RestlessEnterVolume: 33463200
+    RestlessExitVolume: 33460000
+    FrenzyEnterVolume: 33512600
+    FrenzyExitVolume: 33503000

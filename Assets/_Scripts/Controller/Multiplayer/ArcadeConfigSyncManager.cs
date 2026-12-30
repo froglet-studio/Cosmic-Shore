@@ -167,6 +167,9 @@ namespace CosmicShore.Gameplay
             public ulong MaelstromDealtLo;
             /// <summary>Queue positions 64-127 of the host's dealt games.</summary>
             public ulong MaelstromDealtHi;
+            /// <summary>The domain the host's weekly challenge flies (<c>Domains</c> as an int), 0 on an ordinary card.
+            /// Every guest is held to it, as the host is. Protocol version 60.</summary>
+            public int  ChallengeDomain;
 
             /// <summary>True once the host has dealt a Maelstrom set into this lobby.</summary>
             public bool HasMaelstromDeal => MaelstromDealIntensity > 0;
@@ -220,13 +223,14 @@ namespace CosmicShore.Gameplay
                 serializer.SerializeValue(ref MaelstromDealIntensity);
                 serializer.SerializeValue(ref MaelstromDealtLo);
                 serializer.SerializeValue(ref MaelstromDealtHi);
+                serializer.SerializeValue(ref ChallengeDomain);
             }
 
             public bool Equals(LobbySnapshot o) =>
                 Generation == o.Generation && IsOpen == o.IsOpen && GameMode == o.GameMode &&
                 Intensity == o.Intensity && PlayerCount == o.PlayerCount && MaxPlayers == o.MaxPlayers &&
                 DomainCount == o.DomainCount && HumanCount == o.HumanCount &&
-                AIDifficulty == o.AIDifficulty && SameAi(o) && SameSelection(o) && SameMaelstromDeal(o);
+                AIDifficulty == o.AIDifficulty && ChallengeDomain == o.ChallengeDomain && SameAi(o) && SameSelection(o) && SameMaelstromDeal(o);
 
             /// <summary>The Maelstrom's game set and dealt games are the same on both.</summary>
             public bool SameMaelstromDeal(LobbySnapshot o) =>
@@ -724,7 +728,7 @@ namespace CosmicShore.Gameplay
         /// </summary>
         public void CommitConfiguration(int gameMode, int intensity, int playerCount,
                                         int maxPlayers, int humanCount, int domainCount,
-                                        int aiDifficulty)
+                                        int aiDifficulty, int challengeDomain = 0)
         {
             if (!IsServer) return;
 
@@ -736,7 +740,8 @@ namespace CosmicShore.Gameplay
             // guest sat looking at the previous card with nothing able to move them off it. The
             // modal now notifies on its OWN close event so that leak is closed at the source;
             // keying the guard on the card as well means a missed close can never re-open it.
-            if (_isCommitted && _lobby.Value.IsOpen && _lobby.Value.GameMode == gameMode) return;
+            if (_isCommitted && _lobby.Value.IsOpen && _lobby.Value.GameMode == gameMode &&
+                _lobby.Value.ChallengeDomain == challengeDomain) return;
             _isCommitted = true;
 
             _readyClients.Clear();
@@ -776,6 +781,7 @@ namespace CosmicShore.Gameplay
                 DomainCount = domainCount,
                 HumanCount  = Mathf.Max(1, SpectatorSession.CountHumanClients(NetworkManager.Singleton)),
                 AIDifficulty = aiDifficulty,
+                ChallengeDomain = challengeDomain,
             };
             if (gameMode == (int)GameModes.Maelstrom) WriteHostMaelstromDeal();
         }

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said Down a Bit and Then He Said Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said Down a Bit and Then He Said Up
+  Description: He was a priest and he wanted to know about everything. And there was a mountain, and it had gone off not very long before, and it was still smoking, and everybody else was going the other way. And he went up it in the night. And he got to the edge, and he looked in, and he said that it was like looking in at the back door of a very bad place. And it was all lit up red. And it was boiling. And there were holes in it, and there was smoke coming up, and it groaned, and it smelled of eggs. And most people would have had a look and gone home. And he waited until it was light, and he had brought a rope. And he had a man on the other end of it. And they let him down, and he had his notebook. And he said, down a bit. And his boots began to smoke. And he drew it, and he put in where all of the holes were. And he said that the whole world must be like this inside, with fires in the middle and rivers going round, and pipes, and every mountain is only a chimney. And he did a beautiful picture of that, and it was nearly right. And he said, up. And he said it again. And his eyebrows grew back in the spring.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81d39003dc676e12ce9b2b46e323b1fc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b7a68312ee5d9de9eca8ae5ed385a780, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 709cb8cf02caa0b6126139dde2f5f29c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 10600
+    FrenzyExit: 10000
+    RestlessEnterVolume: 36746200
+    RestlessExitVolume: 36743000
+    FrenzyEnterVolume: 36792600
+    FrenzyExitVolume: 36783000

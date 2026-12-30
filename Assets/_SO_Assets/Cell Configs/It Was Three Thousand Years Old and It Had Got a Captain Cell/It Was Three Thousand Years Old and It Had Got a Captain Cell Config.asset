@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Three Thousand Years Old and It Had Got a Captain Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Three Thousand Years Old and It Had Got a Captain
+  Description: It is a stone and it is as tall as a church, and it is in a tin, and it is in the sea. And it was a present, from Egypt, and it was lying down in the sand, and nobody knew how to get it home. And a man made an iron tube and put it round it, like a cigar. And it had got a rudder and a mast and a tiny cabin on the top, and a sail, and they called it Cleopatra. And another ship pulled it along on a rope. And there was a dreadful storm, and it rolled over, and they had to cut the rope. And they looked for it in the morning and it had gone. And they said, well, that is that. And somebody else found it. And it was just bobbing about. And they wanted a lot of money for finding it. And it is by the river in London now, and they put a box underneath, and in the box there are some hairpins and a baby's bottle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8406f3dba1cefac7acf6b0d79d6af017, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4c0cb964722d2948defcf6e39a112566, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 52035200
+    RestlessExitVolume: 52032000
+    FrenzyEnterVolume: 52081600
+    FrenzyExitVolume: 52072000

@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import air
 import land
 import room
 import world as W
@@ -264,6 +265,7 @@ def build(w):
     rocks(w)
     valley(w)
     core(w)
+    air.fill(w, "bucket", "rope", (W.TEAMS[2], W.TEAMS[1], W.TEAMS[0]), SHOTS, SEED, second="candle")
     land.first(w, "people", "net", "rope", "basket", "winch", "dome", "roof", "church", "house", "line", "wall", "top", "rock", "river", "ground", "core")
     room.open_starts(w)
 
@@ -296,7 +298,7 @@ SHOTS = {
     "net": look(PILLARS[8][0] * 760 + (W.tangent_pair(PILLARS[8][0])[0] * math.cos(14.6) + W.tangent_pair(PILLARS[8][0])[1] * math.sin(14.6)) * 330, PILLARS[8][0] * 740, 92, PILLARS[8][0]),
     "far": look(eye(3.4, 1060, 420), Y * 0, 104, Y),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Canopy", "cytoplasm": ("Pappus", "layers"), "sky": "Elder"}
+PARTS = {"nucleus": "Ziggurat", "membrane": "Cliffmonastery", "cytoplasm": ("Billygoat", "layers"), "sky": "Cloudtops"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

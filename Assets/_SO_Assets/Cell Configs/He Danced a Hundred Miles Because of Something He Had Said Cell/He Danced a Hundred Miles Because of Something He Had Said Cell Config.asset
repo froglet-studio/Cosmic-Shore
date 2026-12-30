@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Danced a Hundred Miles Because of Something He Had Said Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Danced a Hundred Miles Because of Something He Had Said
+  Description: There was a man, and he was the funny one, and he had been in all the plays. And he had a row with the one who wrote them, because he would put bits in. So he left. And he said, I bet you that I can dance to Norwich. And it is a hundred miles, more than a hundred. And he had bells on his knees, and he had a man with a drum and a whistle, and he had a man to see that it was fair. And everybody in London came out to see him off, and they gave him sixpences and gingerbread. And it was the middle of the winter. And there was a road with holes in it, and he jumped into one, and it was up to his waist. And somebody jumped in after him to see, and he had to pull him out. And there was a butcher, and he said that he would dance with him to the next town, and he did half a mile. And there was a girl, and she said, lend me some bells. And she tucked her skirt up. And she did the whole mile, and she was not even puffed. And there was snow, and he stayed in bed for that. And the innkeepers all wanted him. And in Norwich they had the band out, and there were so many people that he could not see the ground, and he trod on somebody's petticoat, and it came off. And he jumped over the churchyard wall, right at the end, so as to finish. And they measured it. And they hung his shoes up in the town hall. And he wrote it all down, so that people would not make things up about it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5bfd184ea9e39b641be154238483e1d9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 56ee98b22585a470aa4cdb7c324045cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f2d4146ba40d81d62d6dda1f01c2fda8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f3ff4d0a06e4a266cfcaf4d14fe2a1fa, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 12600
+    FrenzyExit: 12000
+    RestlessEnterVolume: 13787200
+    RestlessExitVolume: 13784000
+    FrenzyEnterVolume: 13833600
+    FrenzyExitVolume: 13824000

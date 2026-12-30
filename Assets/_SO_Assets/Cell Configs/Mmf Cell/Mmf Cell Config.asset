@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Mmf Cell Config
+  m_EditorClassIdentifier:
+  CellName: Mmf
+  Description: He's got four hundred eggs in there. He's had them in there for eight days and he hasn't had anything to eat, because how would he. It's the dads who do it. She gave them to him and went out. Every so often he leans out of his front door and spits the whole lot into the air and catches them again, all of them, so that they get turned over, and everybody watching stops breathing. He built the house himself, it's mostly gravel and he's put a good flat stone by for the roof at night. If anybody comes and asks him the way he's just got to look at them. Tonight they're going to hatch, and he'll open his mouth, and it'll be the first thing he's said for a week, and it'll be children.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e74340d2fd776a4de9ae2a9669c185f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 32b4daed2ce75e05a269cbed905b0981, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 71d9c9103c16634a2850151c43a0e26b, type: 3}
+  Sky: {fileID: 2100000, guid: 2dad2110fc6ac9a28468ba3e72b912f4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 94cd8acac3fdf6ec7484fcc73898bd75, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 615944c0a9758356a2e658bd33308512, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 12600
+    FrenzyExit: 12000
+    RestlessEnterVolume: 34779200
+    RestlessExitVolume: 34776000
+    FrenzyEnterVolume: 34828600
+    FrenzyExitVolume: 34819000

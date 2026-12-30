@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Put a Hundred and Ten Cloves in and It Said Ow Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Put a Hundred and Ten Cloves in and It Said Ow
+  Description: It is so that your coats will smell nice. You take an orange, and you take some cloves, and you push. And it does not say this in the book, but they are nails. That is what the word is, it is only the French for a nail. And it was sitting there, it had come from Seville, it was looking forward to it. It thought it was a hat. And she did the first one. And it said, ow. And she looked round. And nobody else had said it. And she said, sorry. And she did one more. And they went on like that, it was ow, sorry, ow, sorry, all the way round, it took the whole of Sunday. And her thumb went as well. And by the end she said ow and it said sorry. And they had got quite fond. And she put a ribbon on it, and a bow, and she hung it up in the wardrobe in the dark with all of the coats. And it has been there for sixty years. It is about as big as a walnut now. And if you open the door, it still says it. It says Christmas. Fly in at the front, round under the skin, and go out carefully between the nails.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 97121e98216bd05ba9174f20e087b331, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 540c43a3f538bec43df9776a5912b61c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ecf3f8f2fd86f5348f2de4789edff78b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 41050200
+    RestlessExitVolume: 41047000
+    FrenzyEnterVolume: 41097600
+    FrenzyExitVolume: 41088000

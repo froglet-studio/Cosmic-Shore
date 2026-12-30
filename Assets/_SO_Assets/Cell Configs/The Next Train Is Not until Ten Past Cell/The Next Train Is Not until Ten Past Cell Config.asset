@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Next Train Is Not until Ten Past Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Next Train Is Not until Ten Past
+  Description: His wife said not in the house. The neighbours said not in the street. The farmer said not near the cows. So he comes down here on Tuesdays, between the six fifteen and the ten past seven. The core is his face, with his cheeks blown out. He is very happy. It is only the one tune, and he does not know the end of it, so he goes round again. In a tunnel it comes back to you, and there are two of you, and then there are four. The bats have got cotton wool in. They hang here all in a row, with their eyes shut, saying nothing, and the small ones are being told that it will not last for ever. There is an old bat at the end who has taken hers out. She thinks that he is getting better. She has started to move one foot.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cb42c39c9d0b9bed24a69cd5b1ffa64b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56fe0fc866ba51cbc991e1c10d8dcec3, type: 3}
+  Sky: {fileID: 2100000, guid: 9c473d6d5c4b12f75e1c2610d1ef8702, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3489c907b188d4f4d8ae77e4ea2d77b0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e1b91db2107da85d37469eb942afc222, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 21500
+    FrenzyExit: 20900
+    RestlessEnterVolume: 145959200
+    RestlessExitVolume: 145956000
+    FrenzyEnterVolume: 146031600
+    FrenzyExitVolume: 146022000

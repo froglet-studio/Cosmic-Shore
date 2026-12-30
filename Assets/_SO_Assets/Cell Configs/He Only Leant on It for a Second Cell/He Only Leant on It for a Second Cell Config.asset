@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Leant on It for a Second Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Leant on It for a Second
+  Description: It had been a stick for years. It had been a bit of a thorn tree before that, but that was a long time ago and it did not like to go on about it. It had been over some mountains. It had been in a boat, and it had been used on a goose. And he got to the top of the hill, and he was seventy nine, and he said, I am just going to stop for a second. And he stuck it in. And it went in quite a way. And it felt a bit odd. It thought, that is wet. It thought, I know what this is. And it did not want to make a fuss, because it was his stick, he would want it. So it only did one leaf. It did it round the back. And he had taken his shoes off. And it did a flower. It was the middle of winter, and it thought, oh, never mind, and it did all of them. And he woke up, and he was in the shade. And he had got hold of it to pull it out, and he stopped, and he put his hand flat on it, and it was sort of humming. He has not gone any further. He says that it is because of his feet. Fly up round it through the flowers and over the bend, right round the light, and do not try to pull it out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a84676ff7b3b9126afdce8feeb57bd74, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 88bacc05a36fa8301092f068c061cd13, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6e6289040afee8d5126ce2e5815945cf, type: 3}
+  Sky: {fileID: 2100000, guid: 58818987da04b2f7e66d72983a06563f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 475e199872ff37abb44161bc143cec89, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: aa2395f16ede1c7fcc9e25ce298ed942, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 7688200
+    RestlessExitVolume: 7685000
+    FrenzyEnterVolume: 7735600
+    FrenzyExitVolume: 7726000

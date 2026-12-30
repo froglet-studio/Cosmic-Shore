@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Come Up Again over There Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Come Up Again over There
+  Description: The core is the bump. It is the biggest carpet that they have ever sold, and it took forty men to unroll it, and it is a lovely fit. There was only this bump. So they trod on it, and it went flat, and they all clapped. And it came up by the window. Mr. Dunn went over and trod on it there, and then it was by the door. They have been at it since Friday. They have had a man on every corner, and they have had the big roller out, and they have counted to three and all jumped at once. And it was quiet for a minute. Then it came up under Mr. Dunn. It is bigger than it was, and somebody says that it has got warmer. They have asked the shop, and the shop says to leave a wardrobe on it. And this morning they counted up the forty men, to pay them. They have counted them three times now. It is always thirty nine.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6498411d2c2d53d57ff2a6859df8498b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4780475129f17d4f62dc3a659957c1af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f517ea9da9a4b64be55fdd01ba3f6111, type: 3}
+  Sky: {fileID: 2100000, guid: 246189b5dc19eaaf27c2c61166e097b5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a118787d3fd717da88bb5b4bb209cca1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1a9e26f541d986adcdf1f293876e0849, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9000
+    RestlessExit: 8800
+    FrenzyEnter: 19900
+    FrenzyExit: 19300
+    RestlessEnterVolume: 363605200
+    RestlessExitVolume: 363602000
+    FrenzyEnterVolume: 363667600
+    FrenzyExitVolume: 363658000

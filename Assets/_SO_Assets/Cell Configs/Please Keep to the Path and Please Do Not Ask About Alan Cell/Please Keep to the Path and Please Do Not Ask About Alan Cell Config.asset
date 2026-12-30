@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Please Keep to the Path and Please Do Not Ask About Alan Cell Config
+  m_EditorClassIdentifier:
+  CellName: Please Keep to the Path and Please Do Not Ask About Alan
+  Description: There are nine hundred planks. A man put them in, and he did it backwards, he had to, he was standing on the one that he had just done. It took him four winters. And at the start there is a board and it says, keep to the path. And there is a bit after that, somebody has painted it out. And you set off. And it goes bonk, bonk, bonk. And it is lovely in there, it is all green, and it is very still. There are trees standing in it like people at the baths. And it is black, that water, you cannot see in, you can only see you. And somebody always says, how deep is it. Somebody always gets hold of a stick. And they put it in, and they go on putting it in. And they let go. And it goes in by itself. And nobody says anything, and they all move into the middle. And there is a hat. It is just there, by the ninth post. It is quite a good hat. And there is a ring of bubbles comes up next to it, on Sundays, and it says, is it lunch. Fly along the planks, go twice round, and stay in the middle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d5732cdc6447e1b948a447baa78a2ea4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5549c27d3ce4f3ca7d8fc8c65049663d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a6db9d2c55635c4162aba14518cf0a24, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d290d730c1fd9200cf126b25eb6aa105, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 6700
+    FrenzyExit: 6100
+    RestlessEnterVolume: 43250200
+    RestlessExitVolume: 43247000
+    FrenzyEnterVolume: 43297600
+    FrenzyExitVolume: 43288000

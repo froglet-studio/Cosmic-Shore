@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Has Left Him a Button Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Has Left Him a Button
+  Description: The core is a button. It is off a very good coat. He plays the double bass at the bottom of the longest escalator there is. It takes three minutes and ten seconds, so nobody ever hears the whole of anything. They get a bit in the middle. They come down into it, a pair of shoes and then a coat and then a face, and it goes by, and that is that, it is four bars each. He has worked it out. He knows who gets which. The man with the umbrella has had the same four bars since the spring, and he thinks that it is a very sad song. The lady with the cello case gets the funny bit. And somebody stopped. It was tonight. She let three trains go. She heard it go right round and come back in at the front, and she laughed at the end, there is a joke at the very end. She turned out her pockets and she had not got anything. So she pulled it off, she gave it a twist. He has got it on his own coat now. It does not match.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cb42c39c9d0b9bed24a69cd5b1ffa64b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 017837c41e1bab2610ed07ef669a3144, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: af039cf4336c9a5eb0c5f391d8e20a44, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dab344490e5f50a6ee7d45b52e064435, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 21100
+    FrenzyExit: 20500
+    RestlessEnterVolume: 125030200
+    RestlessExitVolume: 125027000
+    FrenzyEnterVolume: 125085600
+    FrenzyExitVolume: 125076000

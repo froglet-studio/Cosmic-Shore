@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: I Would Not Hear of It Cell Config
+  m_EditorClassIdentifier:
+  CellName: I Would Not Hear of It
+  Description: It is only wide enough for one. They came to it at the same time, from the two sides, and each of them stopped, and said after you. The core is the sun, which has gone down between the cliffs every evening since then, right behind them. No, said the other one, please. They have both got very nice manners and they were both brought up by the same sort of aunt. By the second week there were eleven waiting on the left, and a bear with a piano. The ones on the right have put up an awning. Somebody is doing soup. There has been a wedding, between a badger and a badger from the other side, and they threw the ring across. Letters go over by crow. The two goats have not moved except to bow. In June the first one did lift a foot, and so did the other one, at the very same moment, and they both begged pardon, and took it back. You go, they say. No, honestly. I am not in any hurry at all.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 896f3a11ba7b8757042d2efbe864881e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3c74e917fee5a4d884f7cbccd42fe895, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: e8474c2cee17c4c46f2df355588a5e5c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f516ddfba53f636495dd72221b069411, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 08d81c21974a1aff539a9e5ba3756f0b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 19800
+    FrenzyExit: 19200
+    RestlessEnterVolume: 97041200
+    RestlessExitVolume: 97038000
+    FrenzyEnterVolume: 97095600
+    FrenzyExitVolume: 97086000

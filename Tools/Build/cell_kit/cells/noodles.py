@@ -276,11 +276,11 @@ SHOTS = {
     "cakes": look(ring(1.80, 620, 360), ring(2.45, 890, 60), 86, A),
     "tangle": look(ring(5.0, 760, -560), ring(5.6, 560, -300), 90, A),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Steam", "cytoplasm": ("Spoon", "clumps"), "sky": "Gauze"}
+PARTS = {"nucleus": "Meander", "membrane": "Iusuallycutitup", "cytoplasm": ("Kitchen", "clumps"), "sky": "Sittinginfront"}
 FLORA = [
     {"species": "Allium", "element": "Space", "count": 6, "cap": 8, "sites": W.BED, "scale": 0.5},
     {"species": "Clover", "element": "Time", "count": 5, "cap": 8, "sites": W.CLIMB, "scale": 0.5},
-    {"species": "GiantKelp", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
+    {"species": "GiantKelp", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.95},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
     ("Ray", "Space", 4), ("Firefly", "Charge", 6), ("Dragonfly", "Time", 5), ("Beetle", "Mass", 4))]

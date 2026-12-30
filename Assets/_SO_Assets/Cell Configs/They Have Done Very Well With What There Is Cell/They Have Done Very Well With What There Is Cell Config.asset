@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Done Very Well With What There Is Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Done Very Well With What There Is
+  Description: Two swans making a nest out of what there is, and the core's the egg. It's a canal behind a retail park. There isn't a reed for two miles. And there's a crisp packet, and there's a bit of blue rope, and there's half a sign, and there's a traffic cone that somebody's thrown in, and he brings it. He brings it and she looks at it and she puts it where it goes. And he's gone for another. And they've been let down before. It was washed out last year, and the year before that it was boys. And it's got a cone at each corner. And she's sat down on it. And he's stood there with a straw.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5fb8b92747ed1aacc380408bb1c88c58, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3022653d7b9c764a5b4cd2b73e0cd8f0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 41237200
+    RestlessExitVolume: 41234000
+    FrenzyEnterVolume: 41285600
+    FrenzyExitVolume: 41276000

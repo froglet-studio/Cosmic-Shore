@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Got Off Her Wolf and She Gave It One Push Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Got Off Her Wolf and She Gave It One Push
+  Description: He was the one that everybody liked, and he was dead. It was only a bit of a plant that did it. And they had got his ship, and it was the biggest one that there was, and they were going to put him on it, and set light to it, and let it go. And they had put his horse on, and his dad had bent down and put his gold ring on him, and he said something in his ear, and nobody knows what. And then they all pushed. And it did not move. And they were gods, and there were a lot of them, and one of them had a hammer. And they went red. So they sent out for somebody. And she came on a wolf. And it was as big as a barn, and she was driving it with snakes. And she got down, and it took four of them to hold the wolf, and they had to sit on it. And she went round to the front, and she put her hands on it. And she gave it one push. And it went down so fast that all the rollers caught fire, and the ground shook. And the one with the hammer was so cross that he wanted to hit her, and they said, leave it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9142c2a05d74d773ade06e6b10a2d272, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81d39003dc676e12ce9b2b46e323b1fc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: 8712e35a6bb95adc2b61cc53a8949341, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f3acc7e406742b891c14d1238b42323c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5ab29396b1d61274c317a85e452b0fd8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6700
+    RestlessExit: 6500
+    FrenzyEnter: 11900
+    FrenzyExit: 11300
+    RestlessEnterVolume: 44045200
+    RestlessExitVolume: 44042000
+    FrenzyEnterVolume: 44092600
+    FrenzyExitVolume: 44083000

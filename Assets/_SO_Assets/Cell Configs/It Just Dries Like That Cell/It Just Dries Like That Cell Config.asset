@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Just Dries Like That Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Just Dries Like That
+  Description: It isn't cross. It looks as though it's been woken up to sign for a parcel, but that's only the face, that's how it comes. It's got a flat white heart where the face should be, and a black nose in the middle, and round that there's hair. There's a great deal of hair. It comes forward over its forehead and it comes in from the sides, and it goes all down its back like a rug somebody's thrown over it. It sits on a branch and hangs its tail down, and it looks at you out of the middle of it all. Its wife's brown. She's got two neat lines down her cheeks and she's been ready for half an hour. When it rains it goes flat, and then it dries, and it does that. It's tried a parting.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4ec70d3e661aafab95c7cedbc155ab5e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c018972b17ab39f1e2e03e8622ffa618, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90ebb8a17b90206c4c488446c6d6d8ff, type: 3}
+  Sky: {fileID: 2100000, guid: ab783668058048440c79d9c6b78d68a0, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 621c80fdece42002413484831af5ccc6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8dde4fe71fefcd4a34fbec3f484f7cd7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8400
+    RestlessExit: 8200
+    FrenzyEnter: 18300
+    FrenzyExit: 17700
+    RestlessEnterVolume: 21540200
+    RestlessExitVolume: 21537000
+    FrenzyEnterVolume: 21587600
+    FrenzyExitVolume: 21578000

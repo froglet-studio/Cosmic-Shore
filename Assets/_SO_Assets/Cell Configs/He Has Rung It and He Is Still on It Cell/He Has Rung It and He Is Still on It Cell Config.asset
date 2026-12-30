@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Rung It and He Is Still on It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Rung It and He Is Still on It
+  Description: A hedgehog on the desk of a small hotel, sat on the bell, with the core for the bell. He's rung it by sitting on it. And nobody's come. So he's sat a bit harder. It's half past eleven at night, it's November, and he's got a suitcase, it's a conker. He wants the one room. He wants it until March. And a girl's come out from the back with a biscuit in, and she's looked over him and there's nobody there. And she's looked at the bell. And he's got off it, and it's gone ding. And she's got the book out. And she's gone down it with a pencil, and she's said, is it just yourself. And there's forty keys behind her on the hooks. And he's asked if there's one with leaves.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: d7556f3589c5dce61d74ad50eb24e40d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f02abdcd8f5fc2a7e874e6cfa2ce445f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d8cc39b4517f32a066c6d27c447fa253, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6400
+    RestlessExit: 6200
+    FrenzyEnter: 17100
+    FrenzyExit: 16500
+    RestlessEnterVolume: 38714200
+    RestlessExitVolume: 38711000
+    FrenzyEnterVolume: 38763600
+    FrenzyExitVolume: 38754000

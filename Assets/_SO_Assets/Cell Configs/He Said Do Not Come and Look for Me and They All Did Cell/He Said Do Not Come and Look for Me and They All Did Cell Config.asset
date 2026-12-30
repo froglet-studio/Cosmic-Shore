@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said Do Not Come and Look for Me and They All Did Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said Do Not Come and Look for Me and They All Did
+  Description: He had got a map, and there was a bit in the middle with nothing on it. And he said, there is a city in there, and I am calling it Z. And everybody said, there is not. And he had been in there seven times. And he never got ill, and everybody who went with him got ill. And he had met a snake, and it was sixty two feet, and nobody believed him. And when somebody shot arrows at them he told his men to sing, and one of them played the accordion. And it worked. And he took his son, and his son's best friend, and they had two dogs, and one was called Pastor. And he sent a letter. And it said, you need not be afraid of any failure. And that was the last one. And it was a hundred years ago. And he had said, do not come and look for me. And a hundred people did. And there was a film star, and there was a man who had seen an advert in the paper, and somebody asked a medium. And they found a compass, and they found a tin. And then somebody flew over with a sort of light that can see through the trees. And there were roads, and there were squares, and there were ditches, and it was all quite straight. And it was where he said. And he had walked right over it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5911a1deaf80f2a46b8ddc658a925ea5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 68acc8274e6cbc05368bf5e86385607b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ec26d9ca11ca0906a749fedfb3e35863, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5a635a3e463248bf6859498544b92e22, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 50888200
+    RestlessExitVolume: 50885000
+    FrenzyEnterVolume: 50934600
+    FrenzyExitVolume: 50925000

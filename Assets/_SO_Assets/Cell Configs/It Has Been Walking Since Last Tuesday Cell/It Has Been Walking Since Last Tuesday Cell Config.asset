@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been Walking Since Last Tuesday Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been Walking Since Last Tuesday
+  Description: He sits on his board, and he has got his back to the beach, and he is waiting. There are nine of them. They all look at the same bit of sea. And one of them starts to paddle, and it is not that one, and he stops, and he pretends that he was only stretching. And then it comes. It was a storm! It was a storm on the other side of the world, last Tuesday, and nobody was in it. It has been walking ever since. And it gets to the shallow part, and its feet slow down, and its head does not. So it falls over its own feet. That is all that it is. And he stands up. And it goes right over the top of him, and he is in a room, and it is green, and it is round, and it has got one window and it is getting smaller. And he puts his hand in the wall. He says that there is no noise in there. He says that it lasts for about a week. My dad had a watch on him, and it was four seconds. And then the door shut, and there was only his board.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5c650e50e6b35d23314d8bebe0da1921, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3fa9174b8645221cf676901475db13d7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 81a1e79d758360cfcb7b05c8f4758f4c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f3482fc27531c64c30afed2f10af305f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 62cf53478539fabb378c96700d4b8296, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 8500
+    FrenzyExit: 7900
+    RestlessEnterVolume: 28745200
+    RestlessExitVolume: 28742000
+    FrenzyEnterVolume: 28792600
+    FrenzyExitVolume: 28783000

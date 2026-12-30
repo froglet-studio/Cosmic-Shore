@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had to Have Glasses Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had to Have Glasses
+  Description: It took them twenty years, and it is as big as a bus, and it goes round the world above all the weather, so that nothing would ever be blurry again. And they pointed it at a star, and everybody stood round. And it was blurry. They thought that it must only want winding, so they wound it one way, and they wound it the other way. And then a man did some sums and he went very white. Somebody had rubbed the mirror wrong. They had rubbed it most beautifully, it was the smoothest thing that there has ever been. It was only that the machine that told them what shape to do had got a washer in the wrong place, and there was a bit of paint off. It was wrong by as much as a hair, if you cut the hair in fifty. They could not get it down. They could not send up another mirror. And a man was having a shower, in a hotel in Germany, and the shower was on one of those arms that slides up and down and folds out. And he looked at it. So seven of them went up, with a box, as big as a telephone box, and it had ten little mirrors in it, on arms like the shower, and every one of them was wrong as well, exactly the other way. And they put it in. It took five days. And it opened its eye. And there was somebody at the back of the room, late at night, who said, oh. There were galaxies all the way to the edge.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: aa044287baa8470e6d1d1e0d80767a47, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 45efde91108603da3152f0e3c6d9bb11, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c25f72b834d94770039b2c5ebdffeb1a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f07a74093226a65a483ae76f3e6b13d6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 11200
+    FrenzyExit: 10600
+    RestlessEnterVolume: 59414200
+    RestlessExitVolume: 59411000
+    FrenzyEnterVolume: 59460600
+    FrenzyExitVolume: 59451000

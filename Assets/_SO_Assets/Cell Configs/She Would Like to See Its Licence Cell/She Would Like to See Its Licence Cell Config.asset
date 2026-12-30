@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Would Like to See Its Licence Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Would Like to See Its Licence
+  Description: There's a man with a drone, it's from the council, it's doing the shoreline. It's got a camera on and it costs nine hundred dollars. And it's going along, bzzzz, and it's going ever so well. And there's an eagle in a tree. And she's thinking, whose is that. It's going up and down on her beach. It's not said anything. And she's got up. And he's looking at the picture on his little screen, and it's sea, and it's sea, and it's sea, and it's a very big foot. And then it's the sky. And then it's the bottom of a lake. And they've had to fill a form in. And it says, damage to equipment, how. And he's put, eagle. And they've sent it back, and he's put it again. And there's a lady rang him up from the eagles, and she was laughing. She said, she could have been annoyed, or she could have been hungry, or she might just not have liked the noise. He never got it back. She's still got one of the propellers.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: e026cd37b55781045d5836b7bacf6295, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5a18cc676b90c103616a7b563659a436, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 312fc837e8056ec0df965ed498395208, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6300
+    RestlessExit: 6100
+    FrenzyEnter: 15700
+    FrenzyExit: 15100
+    RestlessEnterVolume: 37596200
+    RestlessExitVolume: 37593000
+    FrenzyEnterVolume: 37644600
+    FrenzyExitVolume: 37635000

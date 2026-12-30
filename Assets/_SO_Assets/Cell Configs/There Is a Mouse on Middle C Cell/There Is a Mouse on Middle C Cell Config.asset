@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is a Mouse on Middle C Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is a Mouse on Middle C
+  Description: It has been going plunk since Tuesday. All of the others go the way they should, and that one goes plunk. So the man has come, with his bag, and he has taken off the front, and he has looked in, and he has not said anything for quite a time. She has made it out of hymns. There is most of Abide with Me, and some felt, and a good deal of the green string from the parcel. It is right on top of the hammer, because that is where it is warm, and there are six more in there that are as big as a bean. Nobody knew that there was a wedding ring down here, or a pencil, or a penny with a queen on it, or the end of a crumpet. The core is the nest, and she is looking out of it. She has heard them do the slow one on Sundays, and she likes it. He has put the front back on. He has told them that it is the damp, and to use the next one along until June.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c025178b08f3ba909adeabb025b1bad7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3149d040c9a82cf77d7e4fe51249c0b7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a8aa6b2fc4dc35c514fd0e67ba07c071, type: 3}
+  Sky: {fileID: 2100000, guid: 492d47a36874dd05d7eb5fe9e9f172e2, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 72eb16f0f43659777a7ce5b73d8fdf3b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 51181f37f8b9fd06c6e1c74e95a8cf5c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 76545200
+    RestlessExitVolume: 76542000
+    FrenzyEnterVolume: 76718600
+    FrenzyExitVolume: 76709000

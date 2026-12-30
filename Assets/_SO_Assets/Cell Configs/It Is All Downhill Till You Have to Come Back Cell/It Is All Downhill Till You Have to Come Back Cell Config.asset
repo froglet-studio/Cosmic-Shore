@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is All Downhill Till You Have to Come Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is All Downhill Till You Have to Come Back
+  Description: There is no road. There is only a path, and it goes down the wall of the canyon back and forward and back and forward, eight miles of it, with a drop on one side. Every morning except Sunday ten mules set off from the top in a string with the letters, and somebody's new washing machine, and the bread and the ice cream. It takes them three hours. They walk on the outside edge on purpose, and nobody knows why. At the bottom there is a waterfall the colour of a swimming pool, and a very small post office with its own special stamp. Go down the path behind the last mule, look over the edge, and finish up in the pool.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: cd1feffc90a54a4de765ada6950683c8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0a5184df7a2847f401a0c3d1ba5d0860, type: 3}
+  Sky: {fileID: 2100000, guid: 39bd5564c6d480b6ba8b34c670330acf, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ad4ef563054b47e0b47b848297f77ca8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c64b6ed41c0056e01334af165ec72028, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 18300
+    FrenzyExit: 17700
+    RestlessEnterVolume: 77458200
+    RestlessExitVolume: 77455000
+    FrenzyEnterVolume: 77505600
+    FrenzyExitVolume: 77496000

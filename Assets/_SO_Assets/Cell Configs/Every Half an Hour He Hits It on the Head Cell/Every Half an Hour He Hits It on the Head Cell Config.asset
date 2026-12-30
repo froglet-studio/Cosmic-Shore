@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Every Half an Hour He Hits It on the Head Cell Config
+  m_EditorClassIdentifier:
+  CellName: Every Half an Hour He Hits It on the Head
+  Description: The King asked him to write it all down, so he did. He had been making things for the palace for twenty-five years. He made a boat with a band in it, for parties, and a lady who comes out of a door with a towel, and a machine for lifting water that a fish could have worked. This one is the clock. It is an elephant, which is from India, and the water in it is from Greece. The dragons are Chinese and the carpet is Persian and the man is an Arab, because he thought that everybody ought to be in it. There is a bowl floating in the tummy, with a very small hole in the bottom. It fills up slowly. When half an hour has gone by it sinks, and that pulls a string, and a ball drops out of the top, and the bird goes round, and the ball falls in the mouth of a dragon, and the dragon is heavy now, so it swings right down and puts the ball in a pot, and that pulls the bowl up again. The man at the front hits the elephant with a mallet. Then it goes quiet, and the man with the pen starts going round again, very slowly, and you know what the time is by where he is pointing. It has not once been late. The core is the tummy. If you put your ear on it you can hear the hole.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a3799579f7536f8537a69e25fb145206, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 72c09090b78c67776fb39fa6b0b89801, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 23cc624d3aa34a4abb70e3b1cc330397, type: 3}
+  Sky: {fileID: 2100000, guid: 942e2b3f19cf8730425fe1a773162465, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a6b92d914513607fd32a599d59053121, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 08a44b25e1ea36dca9b29df0c1e3a9eb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12500
+    RestlessExit: 12300
+    FrenzyEnter: 26800
+    FrenzyExit: 26200
+    RestlessEnterVolume: 104163200
+    RestlessExitVolume: 104160000
+    FrenzyEnterVolume: 104245600
+    FrenzyExitVolume: 104236000

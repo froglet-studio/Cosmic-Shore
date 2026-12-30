@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not That Kind of Tree Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not That Kind of Tree
+  Description: There are not any others. You go up, and you go through all of the ordinary ones, and they stop, and they say, we do not go up there. And there it is. It is a gum tree. It has got cousins who live on the beach. And it is standing in snow up to the knees, with its leaves on, and its leaves are hung down flat so that it slides off. It did lean over the first winter, and nobody told it to stop. And it takes its bark off in the summer, in strips, and underneath it is green, and pink, and a sort of a yellow, like the inside of a shell, and it all runs round and round, because the whole tree has been wrung out like a cloth. It is best when it is wet. People come over the hill in the rain, and they are fed up, and they have got a sandwich in a bag, and they see it, and they put their hand on it. Everybody puts their hand on it. It is freezing cold and it is smooth. It is about four hundred. It has been on fire twice, and it came up again from underneath, and it was a bit cross. Fly along under the boughs, on the side where the snow is not, right round the light, and follow one of the stripes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b6fd78a17a2f4707a3ef8b8ccf35a44d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3576a6569ae07b6d598a95430736b6e9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 32ea7822ee9fddcee133a847a1f6ead2, type: 3}
+  Sky: {fileID: 2100000, guid: 376374b5422086b2365c0cc9cc754e08, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4fb25fa22a8f2aca500124a4464ef435, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e8df2a9a5e6c14202c1d6527a3555c30, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 14095200
+    RestlessExitVolume: 14092000
+    FrenzyEnterVolume: 14142600
+    FrenzyExitVolume: 14133000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only to See How Far Apart They Like to Be Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only to See How Far Apart They Like to Be
+  Description: They saw it from an aeroplane. Two of them, side by side, in the middle of all that forest, perfect. Rings. And of course people went mad. There was a man on the television with a map. They said, it is a message, they said, it is where they came down. And in an office there was an old man with a filing cabinet, and he said, oh, is it finished? Because in 1973 they had wanted to know something. They had wanted to know how much room a tree likes. So they put one in the middle, and then ten, and then a ring, and a ring, and each one a bit further out than the one before. And they wrote it down, and they went home, and they waited for fifty years. And the answer is that the ones with more room are taller, and the ones in the middle have got their elbows in. It was only that. It is still the most beautiful thing that anybody ever did to find out something dull. Fly in over the rim, down the steps of it, round the light, and out through the gap where one did not take.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 59d0a6fffa80b3ef40d5a6216544df78, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ce0bf943c21ceb6478dd4af9da4d2d54, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 935c5759ca68cdbe1da80cfad99e94ca, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 350e9337bd3f68641a7bceaccd603e1c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 119bc858467c538d8b723fbaac5c4cb9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 19137200
+    RestlessExitVolume: 19134000
+    FrenzyEnterVolume: 19185600
+    FrenzyExitVolume: 19176000

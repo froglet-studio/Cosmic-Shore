@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Has Dared to Have Another Bun Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Has Dared to Have Another Bun
+  Description: The core is the stone. The street is on top of it. It is one long plank with ten houses on it, and it has got a bend in it, and it goes over to the left and it goes over to the right, and it does not touch anything at all. You have got to think. If Mr Lamb goes out to see his sister then somebody on her side has got to come and stand on his. They pass each other by the piano. They always nod. The piano is on wheels, and that is for when it rains. And nobody has put on any weight since they moved in. There is a scale by the baker's, and he has a look, and he says, well, half of one, perhaps. They have got it perfect. You could put a marble down in the middle of the road and it would stay there. They have got one. It is in a little railing. And there is an aunt coming to stay. She is Mr Lamb's. She is down at the bottom of the ladder. She has got nine trunks and a parrot. And she says that she will only be here for the winter. And the marble has just gone tick.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c79fc0b328a4f9f3b93f2b6a2f980612, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 551c3f22cd80735bf77b634db1bc896a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b5bee8e1b59c0021504031d811d0e390, type: 3}
+  Sky: {fileID: 2100000, guid: ce065d39c030a9e1b5f042e1043b99f6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e35d2773343f57692711842fda9eaf31, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ca85becc9c3f318367e98fb2606bb730, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 19800
+    FrenzyExit: 19200
+    RestlessEnterVolume: 369927200
+    RestlessExitVolume: 369924000
+    FrenzyEnterVolume: 369986600
+    FrenzyExitVolume: 369977000

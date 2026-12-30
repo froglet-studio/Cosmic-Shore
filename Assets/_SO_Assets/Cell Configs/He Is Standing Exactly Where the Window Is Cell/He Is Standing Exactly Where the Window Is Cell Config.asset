@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Standing Exactly Where the Window Is Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Standing Exactly Where the Window Is
+  Description: The whole front of the house is coming down, and it weighs two tons. The man in the flat hat has not noticed. There is a small open window at the top, and he is going to be standing exactly in it, with two inches to spare at each shoulder. They put a nail in the ground to show him where. Half of the people working the camera are looking at the sky instead. Next door there is a custard fight going on, and next to that a man is hanging off a clock over a street that is really only six feet down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d4a59c4be7455366e8cfd4474d0913bc, type: 3}
+  Sky: {fileID: 2100000, guid: 99ae55a72e93cfa2575e2c8a399a8024, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3565205107e21410492434bd6c3b7622, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e8235b275dce296101d1bec8d2266dcf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 20400
+    FrenzyExit: 19800
+    RestlessEnterVolume: 74022200
+    RestlessExitVolume: 74019000
+    FrenzyEnterVolume: 74069600
+    FrenzyExitVolume: 74060000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Sawed the Bottom Off It and Then She Made a Sponge Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Sawed the Bottom Off It and Then She Made a Sponge
+  Description: It is a cake and you can see it from underneath, you can see all of it, and it is going brown. And his job was glass, it was for railway lamps, so that they did not crack when it snowed on them. And her dish had broken, again, and she was cross. And she said, if it is so strong, then bring me some home. And he sawed the bottoms off two big jars, they were for batteries, and he gave them to her. And she made a sponge. And she could see when it was done, she did not have to open the door. And it did not stick, and it did not taste of the last thing. And he took it to work with him, and they all stood round it, and they had a slice each. And they did not believe it was in a jar. And she did it again, with chips and with a pudding. And now there is one in everybody's cupboard, and it has got a burnt bit in the corner that will not come off.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99f77f1b25fb7727ec00dea93cebeb48, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8e32c366802307a2e16353a2abb0ae86, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3fee7015107e4c4cdc9c90c085dd55b7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 65849200
+    RestlessExitVolume: 65846000
+    FrenzyEnterVolume: 65895600
+    FrenzyExitVolume: 65886000

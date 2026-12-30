@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Came Down for the Milk Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Came Down for the Milk
+  Description: A penguin stood in the fridge with the door wide open, and the core's its front. It's ten past two in the morning, and he's come down for the milk. And it's stood there, on the bottom shelf, with the light on behind it. It's moved the salad. It's got one flipper on the butter. It isn't cold in there, it's just right, it's the first proper night it's had since it came. And it's looked at him. And he's looked at it. He's got his dressing gown on. And he's reached round, and it's leaned over a bit to let him, and he's got the milk. And he's said, thank you. And he's shut the door. And he's stood there in the dark. And he's opened it again, to see about the light.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: c89e16ceb59d277d50e4e943205c615e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8de6ef9be9e89866a1e00adf0c8cb7be, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d2d861db9a9d9610c355eb14d0372386, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 14800
+    FrenzyExit: 14200
+    RestlessEnterVolume: 47167200
+    RestlessExitVolume: 47164000
+    FrenzyEnterVolume: 47216600
+    FrenzyExitVolume: 47207000

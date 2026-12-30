@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is an E Missing and Everybody Is Being Very Quiet Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is an E Missing and Everybody Is Being Very Quiet
+  Description: You cannot do it without an E. He had got a poster to do for Saturday, and there were elephants in it, and that is three. And there were two in the drawer. And he had looked under the bench, and he had looked in the cat. And he had asked them. He knew it was silly. And they all looked at the ceiling, the R and the S and the big old W that could not keep a thing to itself. And the W went red. And he said, where has it gone, and none of them could tell him, there was not one of them could say a word without it. And there was a small bit of a noise behind the stove. And there it was. It was on its own, it was face down. It had been in every single thing that he had ever done. It had been in the fire, and the bread, and the end of the war. It had been in the and he and she, it had not sat down for sixty years. And nobody ever says, what a lovely E. And he picked it up. And he had got ink on his hand. And he thought about it. And he got out a big sheet, the best, it was for the mayor. And he put it in the middle, and there was nothing else on there. And he pulled it. And he put it up in the window. And they were all there on the Saturday, there was a queue. Nobody knew what it was for. They only said that they had to come. Fly in between the letters, round the back of the alphabet, round the core, and mind your Ps.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 564a8aa856af0ecd33d9d2230b07e978, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 88e541dcadb6f5f9c991bd7ff9b47a87, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2600
+    RestlessExit: 2400
+    FrenzyEnter: 7400
+    FrenzyExit: 6800
+    RestlessEnterVolume: 43871200
+    RestlessExitVolume: 43868000
+    FrenzyEnterVolume: 43918600
+    FrenzyExitVolume: 43909000

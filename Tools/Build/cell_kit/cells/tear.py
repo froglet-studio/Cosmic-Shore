@@ -182,12 +182,12 @@ SHOTS = {
     "outside": eye(-FRONT * 780 + _x * 780, -FRONT * 500 + _y * 160, 100),
     "gap": eye(FRONT * 690 + _y * 430 + _x * 120, -FRONT * 120 - _x * 260, 104),
 }
-PARTS = {"nucleus": "Druse", "membrane": "Ammonites", "cytoplasm": ("Salt", "layers"), "sky": "Shallows"}
+PARTS = {"nucleus": "Cementmixer", "membrane": "Ammonites", "cytoplasm": ("Salt", "layers"), "sky": "Umbrellas"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "FrostFlower", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
     {"species": "Willow", "element": "Space", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.4},
-    {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.35},
+    {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.6},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Crocodile", "Mass"), ("Midge", "Space"), ("Turtle", "Time"), ("Kitten", "Charge"))]

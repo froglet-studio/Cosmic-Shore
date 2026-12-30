@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Asked His Friend to Stay for a Bit Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Asked His Friend to Stay for a Bit
+  Description: He had a letter from somebody he used to go to school with, and it said, please come. So he went on his horse. And it was a horrible afternoon. And there was the house, and there was a pond in front of it, and it was black, and you could see the house again in it the wrong way up. And the windows looked like eyes. And if you were looking for it, there was a crack. It was ever so thin. It started at the roof and it went down the wall in a zigzag and it went in the water. And his friend was ill. He could not wear anything itchy, and he could not stand any noise at all, only guitars. And his sister was ill as well, and then she died, and they carried her downstairs together, and they screwed the lid on. And a week went by. And there was a storm, and he read him a story to calm him down, and in the story somebody broke a door. And they heard a door. And his friend said, I have been hearing it for days. And then she was there. So he ran. And there was a light behind him, and it was the moon, and it was shining right through the crack. And it was getting wider.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 88f0652b35352e775415ca001ff283fc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 90dfdbc7eb1a3cf308364d2a5ff1d012, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 162292a93278dd1498c8e3e7fdcc88b0, type: 3}
+  Sky: {fileID: 2100000, guid: c4566e051976701b52427b3d1fe8653b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a93aa6b2b0563a8217760ed350881d3f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a017c7876938661fe13a7c91fb745008, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 92145200
+    RestlessExitVolume: 92142000
+    FrenzyEnterVolume: 92191600
+    FrenzyExitVolume: 92182000

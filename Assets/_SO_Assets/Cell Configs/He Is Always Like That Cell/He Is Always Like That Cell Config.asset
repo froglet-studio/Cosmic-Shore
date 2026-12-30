@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Always Like That Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Always Like That
+  Description: People ring up about it. They say, I do not want to interfere, but there is a tree on the corner of our road and it is coming to bits. And it is not. It is a hickory. It has been like that since it was forty. It got its bark on and it was a perfectly good fit, and then it grew, and it never took it back. It is just the sort of a person that it is, it has got its shirt hanging out and it has got odd socks on, and it is the hardest thing in the wood. They make hammers out of it. They make the handles of hammers, and drumsticks, and there was a president who was called after it because nobody could bend him. And there are bats. There are bats in behind every one of those, all day long, folded up like bills. And if you go up to it and you pull a bit off, to be helpful, there is another bit. A pig will walk nine miles for the nuts. And the squirrel does not say how far she came. She has got one in her mouth, and she is looking at you as if you were going to say something about it. Fly up close, right round the light, in behind the loose bits, and do not tidy it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c35a355036c63cd4a24072f128c64105, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c018972b17ab39f1e2e03e8622ffa618, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a36a634022a279872014f87fb9509478, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2284dd2abaac911b8c53fe5f4ff7d34a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 5818200
+    RestlessExitVolume: 5815000
+    FrenzyEnterVolume: 5864600
+    FrenzyExitVolume: 5855000

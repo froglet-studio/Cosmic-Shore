@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Will Not Believe What They Charge for It Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Will Not Believe What They Charge for It
+  Description: It comes along the branch at night when they've all gone home, and it goes through the coffee like somebody going through a box of chocolates. It smells every one. It has that one. It doesn't have that one. It only wants the very best cherries on the hill, and it finds them, and it eats them, and it goes away along the wall. And in the morning there's a man with a small bag. He's following it. He's got a pair of tweezers. He washes them, and he washes them again, and then he roasts them, and it goes on an aeroplane, and there's a lady in a hotel with her eyes closed, saying she's getting chocolate. Nobody's told her. It says on the menu. It's in quite small letters.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c35a355036c63cd4a24072f128c64105, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: bc01773b09d06771c4f55476f76070d6, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0ff7afbaab0e915b9e22c4978a4ef22b, type: 3}
+  Sky: {fileID: 2100000, guid: 65d57b4c746b60feab02767f8e8f4027, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c4ec51510919cea3c13d10391e0789da, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1fb3f8db2a1db29db3c02a7b99f5061b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13200
+    RestlessExit: 13000
+    FrenzyEnter: 23100
+    FrenzyExit: 22500
+    RestlessEnterVolume: 52179200
+    RestlessExitVolume: 52176000
+    FrenzyEnterVolume: 52226600
+    FrenzyExitVolume: 52217000

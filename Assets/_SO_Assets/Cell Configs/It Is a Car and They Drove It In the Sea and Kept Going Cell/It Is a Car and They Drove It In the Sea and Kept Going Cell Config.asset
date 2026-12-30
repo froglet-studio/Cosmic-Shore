@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is a Car and They Drove It In the Sea and Kept Going Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is a Car and They Drove It In the Sea and Kept Going
+  Description: It is a car and it is in the sea. And it had two little propellers under the back bumper, and you steered it with the front wheels, and it did not go fast on the road and it did not go fast in the water. And there were four of them, they were soldiers, and they had two. And they went off from Dover, and they were going to a motor show, it was in Germany. And there was a storm in the middle, and one of them stopped, and the other one had to pull it. And they asked a boat for some more petrol, and the boat thought that it was seeing things. And when they got to France, a policeman stopped them. And he said, have you got anything to declare. And a president had one, and he used to drive his friends down the hill and shout that the brakes had gone.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6aea10b0f098527963f1c334896f86ef, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9463e8485c1d516a3058f48318679e63, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 60816200
+    RestlessExitVolume: 60813000
+    FrenzyEnterVolume: 60862600
+    FrenzyExitVolume: 60853000

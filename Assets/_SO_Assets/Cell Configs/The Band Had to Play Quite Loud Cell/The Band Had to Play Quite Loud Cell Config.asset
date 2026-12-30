@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Band Had to Play Quite Loud Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Band Had to Play Quite Loud
+  Description: They were digging a tunnel and it was under the river, and nobody had ever done one of those. And they had a big iron thing to do it in, with thirty six little rooms, and there was a man in each one, digging out his own bit of the front. And it was horrible, and it dripped, and it smelt. And one day the river came in. It just came in. And they got a boat and they went out on the top and dropped bags of clay on the hole. And everybody was frightened of it after that. So he said, I know, we will have a dinner in it. And they put up red curtains, all down the arches, and they had candles, and fifty important people came in their best clothes. And there was a band, it was soldiers with trumpets. And all the men who did the digging had a table of their own, round the corner. And there was the river, it was right there on top of them. And in two months it came in again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e0801dd79fcdd57abdc2b04555b15459, type: 3}
+  Sky: {fileID: 2100000, guid: d556a0fbedfd364c8faa86e7f24647aa, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 80fc98866413f5f5217588910fce9526, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f6231e5405141f0ee5c8c97e3e6fc44e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 13100
+    FrenzyExit: 12500
+    RestlessEnterVolume: 56049200
+    RestlessExitVolume: 56046000
+    FrenzyEnterVolume: 56095600
+    FrenzyExitVolume: 56086000

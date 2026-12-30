@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Judge Knocked on It Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Judge Knocked on It
+  Description: The core is the scales. He has brought his own. He is a Mr Dunnock, and he is in there with a bicycle pump. It is the night before the show. He came in at the stalk end, he has made a small door and it goes back so that you would never know. It was at ninety-one, and the one next door is at ninety-three. So he is putting some air in it. And he had been going for about an hour, and somebody said good evening. It was the man from next door. He was at the other end. He has got a hose pipe, he is only filling it up a bit, because he had heard that Mr Dunnock was at ninety-four. They had a look at one another. They had a look at both of the gardens, through the little door. And they thought that they might as well sit down. He had got a flask. They have been neighbours for thirty-one years, and it has only ever been marrows. And it turns out that they both like trains. They talked about it for so long that there was a bit of light coming in, green, and there was a voice, and there was a tape measure going round. They sat very still. The judge walked round it twice. He knocked on it. And they both said, come in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9ca607c34ab69abe2f50f86c18468205, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0cdbd407fc62c0fb925d841c4072af4f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b5724323c7359903ef99565bdae762b1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 18300
+    FrenzyExit: 17700
+    RestlessEnterVolume: 107867200
+    RestlessExitVolume: 107864000
+    FrenzyEnterVolume: 107920600
+    FrenzyExitVolume: 107911000

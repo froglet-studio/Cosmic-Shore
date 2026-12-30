@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Told Her Dad That She Would Be Back for Tea Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Told Her Dad That She Would Be Back for Tea
+  Description: She was a typist, and she had never flown over the sea. And she got an aeroplane, and it was second hand, and it was green, and it was made of wood and cloth, and there was nothing over the top of you. And she had a flask, and she had a cushion, and she had a spare propeller, and it was tied on the outside. And she said that she would go to Australia. And the men at the club looked at the floor. And she went. And there was a sandstorm, and she came down in the desert in the middle of it, and she sat on the tail so that it would not blow away, and there were dogs barking. And she ran out of petrol, and she came down on a parade, and all of the soldiers were in rows and then they were not in rows, and she went in at the front door of the barracks. And she went in a ditch, and they mended the wing with some shirts. And there was an ant hill. And it was nineteen days. And everybody in the world was looking at the map. And there it was, all brown, and she was the first one, and she was so tired that she came in a bit bouncy. And they sang to her for weeks. And she had only got one frock with her. And she said, please do not call me anything grand, call me Johnnie.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99f77f1b25fb7727ec00dea93cebeb48, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f5822a9778e2fd3b4a7706bcc3b0cf9d, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 106a95ec40c2fdcd5bdcf1079199f0a1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a14c8be327664f6ab696c859265b2853, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 11000
+    FrenzyExit: 10400
+    RestlessEnterVolume: 26187200
+    RestlessExitVolume: 26184000
+    FrenzyEnterVolume: 26233600
+    FrenzyExitVolume: 26224000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Nothing in the Leg Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Nothing in the Leg
+  Description: He has told everybody. He has told them so many times, without being asked, that there is nothing in the leg. The core is what is in the leg. It is a ruby. It belonged to a queen, and then it belonged to a king, and then for one night it belonged to nobody. He has got a map in there as well, and three gold coins, and a letter from his mother. It rattles when he goes upstairs. He says that it is his knee. It is ten past four, and he is snoring, and something has started to knock on the outside. It is a woodpecker. She does not want the ruby. She has seen a woodworm go in. He lives in there, and he has got a waistcoat, and he has been very careful about where he eats. He has just looked up. There is a beak in the ceiling. There is a parrot at the knot hole, and it has seen the whole lot, and it can talk.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c6d737d193607cf7534c6ca2c1086d2, type: 3}
+  Sky: {fileID: 2100000, guid: 5daeb1fb0d532d691668b6a5d3c729c1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c22fde19cba31538e5a5944776834f24, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5bccde4c685e470617aaa799684db59a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 17500
+    FrenzyExit: 16900
+    RestlessEnterVolume: 66405200
+    RestlessExitVolume: 66402000
+    FrenzyEnterVolume: 66465600
+    FrenzyExitVolume: 66456000

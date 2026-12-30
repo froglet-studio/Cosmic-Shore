@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: If You Poke One Here the Other One Jumps in America Cell Config
+  m_EditorClassIdentifier:
+  CellName: If You Poke One Here the Other One Jumps in America
+  Description: He had noticed something about snails. When two of them have been very fond of each other, he said, there is a sort of thread between them afterwards. You can not see it. It does not get any thinner, however far you take one of them away, and if you poke one then the other one feels it. So all you had to do was to find twenty four pairs, and write a letter of the alphabet by each one, and keep one lot in Paris and send the other lot to America. Then if you wanted to say hello you poked H. A man who owned a gymnasium was paying for it. He had been paying for it for about a year. He came to see. It was all in one room, which was the first thing. There was a big frame of wood, like a scaffold, with a wheel lying flat inside it, and twenty four little zinc bowls, with a bit of blue cloth in each one, and a snail glued on. There was another one just the same on the other side of a curtain. The inventor kept walking from one to the other, to see how they were getting on. It did get some of the letters. The man who owned the gymnasium asked to have it done again with nobody walking about, and the inventor said yes, of course, and went out to get something. The core is the snail for A. She has not felt anything.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: dc80b20fbd4f09adf84d2d27172dc6c9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 995a48794a3d3d5f69e01580181d884a, type: 3}
+  Sky: {fileID: 2100000, guid: 22fd3f0764e3061238b8d9da412ef5e7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3bc3362d9a7d6a49f5b88babb86d35e8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6a2ca2775d0a186c3823a355d1c7ef51, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8100
+    RestlessExit: 7900
+    FrenzyEnter: 16900
+    FrenzyExit: 16300
+    RestlessEnterVolume: 107400200
+    RestlessExitVolume: 107397000
+    FrenzyEnterVolume: 107497600
+    FrenzyExitVolume: 107488000

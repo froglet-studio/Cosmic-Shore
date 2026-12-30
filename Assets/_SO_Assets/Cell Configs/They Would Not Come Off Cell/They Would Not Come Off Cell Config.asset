@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Would Not Come Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Would Not Come Off
+  Description: They were in the window, and they were red, and they were shiny. And the old lady could not see very well, so she did not know that they were red. And she wore them to church. And everybody looked at her feet, and all of the pictures did, and she did not sing, she only thought about her shoes. And there was an old soldier by the gate with a long beard. And he tapped them on the bottom, and he said, what pretty dancing shoes. Stick on tight. And she did one step. She only did one. And then she could not stop. She wanted to go right and they went left. And they went down the steps, and out of the gate, and out in the dark wood, and across the fields, and it rained, and it was sunny, and they went past her own house. And she could not even go in. There were thorns and it did not matter. And I am not going to say how they got them off. It is very bad. But she did, and she looked, and they were still going. They went off by themselves, over the field. And I had some new ones and they lit up. And they did it in assembly when it was the quiet bit.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 02c6e521461acd15da2247839ae0587f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 0901b727fbb8e135a4472aca9e8e41e1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a78de6ac03d77f2a05dd352f34433963, type: 3}
+  Sky: {fileID: 2100000, guid: 427b8d70c4fb4605e3935c25539e8a7c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9627d8eebb20267f03a0ab463c88b0c2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4ae9a457779173fb2c13eaa4bd9636c3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 37985200
+    RestlessExitVolume: 37982000
+    FrenzyEnterVolume: 38031600
+    FrenzyExitVolume: 38022000

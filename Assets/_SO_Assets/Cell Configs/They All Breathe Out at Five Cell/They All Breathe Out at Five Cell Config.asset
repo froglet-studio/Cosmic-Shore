@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They All Breathe Out at Five Cell Config
+  m_EditorClassIdentifier:
+  CellName: They All Breathe Out at Five
+  Description: The core is the captain. He has been holding his breath since ten o'clock. There are four hundred of them, and they are stone, and they stand in rows, and people come from all over the world and lean on the rail and say, look at the detail on that. They are very good at it. They have done it for two thousand years, and nobody has ever been caught. There was a very bad minute in 1987, with a wasp. And at five o'clock the door shuts, and you hear the key, and you hear the lady with the umbrellas say goodnight. And nobody moves. They count to sixty. And then the captain lets go, and they all let go, all at once, and it goes right down the hill, and people in the car park say that there is a wind getting up. And they sit down. They get their feet out. There is a man in the ninth row who has had an itch since a quarter past eleven, and three of them see to him. Somebody has put the kettle on. The horses have got a very good story about a school from Leicester.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 8b593c8318fc9b2df0d73abbcc14b4c8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c02ca24b48bd9056b3d14ff4d13ea1f0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: 6b415a39143a6efb7562bc36d3cb6a4a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2347b235999848bdb927953f07531e58, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0a46d946358a6d163930a8df3ecb9d18, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 22100
+    FrenzyExit: 21500
+    RestlessEnterVolume: 124074200
+    RestlessExitVolume: 124071000
+    FrenzyEnterVolume: 124134600
+    FrenzyExitVolume: 124125000

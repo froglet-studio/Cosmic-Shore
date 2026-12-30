@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Let March Have the Stick for a Minute Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Let March Have the Stick for a Minute
+  Description: It was January, and her stepmother said that she wanted some violets. And she said, it is January. And her stepmother shut the door. So she went up through the snow, and she could not see anything, and then there was a light right up at the top. And it was a fire, and there were twelve people sitting round it on twelve stones. And three of them were old, and three of them were not so old, and three of them were young, and three of them were only children really. And the oldest one had got the stick. And she said, please can I get warm. And he said, what are you doing up here. And she said, I have got to get some violets. And he said, it is January. And then he got up, and he went round to the other side, and he gave the stick to March, and he said, you have my chair for a minute. And March waved it over the fire. And the snow went, and there was grass, and she had to be quick. And then it was strawberries that she wanted. So June had a go. And then her stepsister went up to get some for herself. And he said, what do you want. And she said, what has it got to do with you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b1bc7078bead6b6e6fe20e4d1aef660c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81d39003dc676e12ce9b2b46e323b1fc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 124cafb70c3c89919a0d391252dece52, type: 3}
+  Sky: {fileID: 2100000, guid: 99ae0b7cfab12a71019c8d0e61041acf, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 61adbc7b4c45969a1a7ffeaa73a88b10, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 13a1fa3e9e506cadcfb17b6d21f728b8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 89170200
+    RestlessExitVolume: 89167000
+    FrenzyEnterVolume: 89217600
+    FrenzyExitVolume: 89208000

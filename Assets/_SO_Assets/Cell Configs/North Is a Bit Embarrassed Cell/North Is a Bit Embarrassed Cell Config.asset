@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: North Is a Bit Embarrassed Cell Config
+  m_EditorClassIdentifier:
+  CellName: North Is a Bit Embarrassed
+  Description: The core is a compass. It is pointing at that stone. It is not a big stone. It is over there by the wall, it is about as big as a pig, and it is black, and it is a bit shy. They have got forty compasses, because they are a very careful expedition, and they have all come in from different doors, and they have all put them down flat and waited for the needle to stop. And it is that stone. And they have moved round, and it is still that stone. So are the spoons. A man with a steel button on his coat has had to hold on to a rope. And nobody has ever looked at it before, and now it has got eleven professors looking at it, and they have all gone quiet, and one of them has taken his hat off. It does not know what it has done. It only sat here. There was a goose came in once and walked straight into it, and said sorry. It has started to think that if it breathed in, and turned a bit to the left, they might all go and look at somebody else. They all turned a bit to the left.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 42e14f49915bffcf1674e025f7d26657, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ef9b84598626d5e19c94a2cc39ca4393, type: 3}
+  Sky: {fileID: 2100000, guid: 65d57b4c746b60feab02767f8e8f4027, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cf792dafecbecee69c03c863ad03ddc3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 00fecb3d0a62ed6020ce48fdc188476a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 22900
+    FrenzyExit: 22300
+    RestlessEnterVolume: 186498200
+    RestlessExitVolume: 186495000
+    FrenzyEnterVolume: 186550600
+    FrenzyExitVolume: 186541000

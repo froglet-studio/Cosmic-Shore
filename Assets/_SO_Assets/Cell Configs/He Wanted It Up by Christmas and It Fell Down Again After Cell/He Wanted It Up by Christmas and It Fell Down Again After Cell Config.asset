@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Wanted It Up by Christmas and It Fell Down Again After Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Wanted It Up by Christmas and It Fell Down Again After
+  Description: It is a tower, and it is a house, and it is as tall as a cathedral. And he was the richest boy in England. And he wanted it to be quick. And he had five hundred men, and they did it in the day, and then he had another five hundred, and they did it all night with torches. And he gave them all beer. And they did it so fast that they forgot about the bottom, there was not a proper bottom to it. And it fell down. And he said, oh, I did not see it, what a shame, build it again. And he wanted his Christmas dinner cooked in the new kitchen, and the bricks were still wet. And they brought it in, and he ate it, and the kitchen fell down. And he had a dwarf to open the door, so that the door looked bigger. And it was forty feet. And he sold it. And then it fell down again, and the new man was in at the time, and he did not hear it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4f29d7a73c1b73266038fb4ec6c42743, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6bf8ab952ea9920547037c9203f00816, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ba1485e3afccfcb4308a094ab710d2af, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 11400
+    FrenzyExit: 10800
+    RestlessEnterVolume: 51350200
+    RestlessExitVolume: 51347000
+    FrenzyEnterVolume: 51396600
+    FrenzyExitVolume: 51387000

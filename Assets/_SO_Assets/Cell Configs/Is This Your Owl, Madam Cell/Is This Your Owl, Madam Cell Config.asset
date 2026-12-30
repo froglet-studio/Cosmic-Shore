@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Is This Your Owl, Madam Cell Config
+  m_EditorClassIdentifier:
+  CellName: Is This Your Owl, Madam
+  Description: Shoes in the tray. They have not got shoes. Roots, then. And have you got any liquids, and she says she is a beech, there are about four hundred litres, it is mostly on the way up. And nobody has told them what to do with a beech. So she goes through. And you see it all, on the screen, it comes up in orange. There are her rings, she has been telling everybody she is ninety. And there is a nest, and there is a kite, somebody will be pleased. And a woodpecker, going the other way. And is this your owl, madam. And she says she has never seen it before in her life. And the owl does not say anything either, he turns his head right round and looks at the wall. And would you step this way please, and could you put your arms out. She has got ninety arms. Fly along the belt, in at the arch and through the wood, and out, once round the light. And there is a very small fir at the back who has got a penknife. He did not know it was there. Somebody has carved their name with it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 33e1f0066aa9ed77c8ccc724779eba3a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: f5c2e032c47a2f00f52dd074fef446a9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1bc6b72a563992bb7b34f5c3ce287cb1, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c2925b9f195c98544633dff6aa33a730, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5861c80d8c267683577e9bee2b0f7adf, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 7800
+    FrenzyExit: 7200
+    RestlessEnterVolume: 10955200
+    RestlessExitVolume: 10952000
+    FrenzyEnterVolume: 11003600
+    FrenzyExitVolume: 10994000

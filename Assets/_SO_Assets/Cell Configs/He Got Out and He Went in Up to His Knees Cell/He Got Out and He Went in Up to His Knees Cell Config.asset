@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Got Out and He Went in Up to His Knees Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Got Out and He Went in Up to His Knees
+  Description: There was a prize for the first ones to fly all the way over the sea. And there were two of them, and one did the steering, and the other one did where are we. And they had a toy cat each. And it was night, and there was fog, and they were in the clouds for hours, and you could not see the end of the wing. And they came out of the bottom of a cloud on their side, and there was the sea, and it was standing up next to them like a wall. And he put it straight. And it snowed. And there was ice on the engine, and somebody had to do something about that. And they had a sandwich, and they had some coffee, and it had whisky in it. And it was sixteen hours. And then there was a bit of land. And it was Ireland. And there was a lovely flat green field, and there were some soldiers by it, and they were waving their arms, and the two of them waved back, and they said, aren't they pleased to see us. And they came down very nicely. And it went along, and it went slower, and it stood up on its nose. And it was not a field. And the soldiers came out with planks. And they said, where have you come from. And he said, America. And they all laughed. And both of the cats were quite all right.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 99f8657176ce62c10e1befbdf08b11cb, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 336c7a12c22e02457d515a31b0e07b8c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0951148264eb2e5d69e8b90f7c0d4f30, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 23725200
+    RestlessExitVolume: 23722000
+    FrenzyEnterVolume: 23771600
+    FrenzyExitVolume: 23762000

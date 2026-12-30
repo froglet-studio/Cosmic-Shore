@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Only Wants to Give Him His Hat Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Only Wants to Give Him His Hat Back
+  Description: The core is the boulder. It has been at the top of the slope for two thousand years. Nothing happens, up there. It sits in a sort of a cup, and it gets dripped on. And today there was a man. He was ever so nice. He sat on it. He had a cheese sandwich, and an apple, and he patted it, and he said, that is a good stone. Nobody has ever said that. And then he looked at his watch and he went, and he left it behind. His hat. It is a lovely hat. He cannot have noticed. And the boulder thought, oh, he will want that. So it got up. It has not been up before, and it did not know about the slope. It is doing its best. It is shouting, excuse me. It comes out as a sort of a rumble. And he looked round once, and he ran a good deal faster, and it does not know what it has said. It hopes that he is not going to be cold. If he would only stop, at the bottom, by that wall. It could just pop it on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5b4eb2e48d77c4b8580c4be91ce57788, type: 3}
+  Sky: {fileID: 2100000, guid: fc22e45c3dfcef8eb212dfe675b4b7ff, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a832504c6551926842e22e923fe4f35b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bb975d8341986eff1f91901b1e68370e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 17400
+    FrenzyExit: 16800
+    RestlessEnterVolume: 137598200
+    RestlessExitVolume: 137595000
+    FrenzyEnterVolume: 137649600
+    FrenzyExitVolume: 137640000

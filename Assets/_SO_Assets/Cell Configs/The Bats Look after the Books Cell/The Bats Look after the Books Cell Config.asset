@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Bats Look after the Books Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Bats Look after the Books
+  Description: It is about three hundred years old, and most of it is gold. The shelves go up to the ceiling and there are ladders that slide into the shelves when nobody wants them. There are sixty thousand books. There are a great many things that like to eat books, and most of them are about as long as an eyelash. So there are the walls, which are seven feet thick, and the wood, which smells of something that the beetles do not care for, and there are the bats. Nobody can say when they moved in. They live behind the top shelf, and they are about as big as your thumb, and all day long you would not know, except that sometimes when it is going to rain you can hear them talking. When the door is shut they come out. They go round and round in the dark, and they eat everything that was going to eat a book. Then they go outside for a drink of water, through a gap that nobody has mended, on purpose. There is only one difficulty with it. So every evening somebody goes round with big leather covers and puts them on the tables, and every morning somebody takes them off and gives the floor a wipe. The core is the big globe. It has got its cover half on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3eeb7ab7ec7144e8d9c87e64669b9b41, type: 3}
+  Sky: {fileID: 2100000, guid: 9d24b6f56e65565816a0a965e74d188b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d682066db4603022a9f781c75bb73942, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2fb4d7acebc9bbe484ea5c99ee806f14, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 22500
+    FrenzyExit: 21900
+    RestlessEnterVolume: 222130200
+    RestlessExitVolume: 222127000
+    FrenzyEnterVolume: 222196600
+    FrenzyExitVolume: 222187000

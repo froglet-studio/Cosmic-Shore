@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-27-ecologyspeciescatalog-holds-its-faunas-a-b36d0e",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-27T21:10:45+00:00",
+  "area": "the ecology species catalog, the ecology sync harness and the ship gates",
+  "summary": "EcologySpeciesCatalog holds its faunas as keys (OnDemandList) instead of references; indices are unchanged and floras are unchanged. author_ecology_species_catalog.py writes that format and a deleted fauna config now needs a regeneration. The sync harness compiles three more real files and has two more stubs. ship_gates.py runs two new checks; check_generated_assets.py reads the menu catalog.",
+  "why": "Every scene holds the catalog, so its 1,111 fauna references loaded every creature model with the menu. Not compiled or run in Unity yet, and the harness was not run. Docs/ON_DEMAND_ASSETS.md.",
+  "branch": "claude/ys-load-on-demand-1228",
+  "commit": "c1a31945b",
+  "paths": [
+    "Assets/_Scripts/Utility/DataContainers/EcologySpeciesCatalog.cs",
+    "Tools/Build/author_ecology_species_catalog.py",
+    "Tools/Build/author_spawn_matrix_roster.py",
+    "Tools/Build/check_generated_assets.py",
+    "Tools/Build/ecology_sync_harness",
+    "Tools/Build/ship_gates.py"
+  ]
+}

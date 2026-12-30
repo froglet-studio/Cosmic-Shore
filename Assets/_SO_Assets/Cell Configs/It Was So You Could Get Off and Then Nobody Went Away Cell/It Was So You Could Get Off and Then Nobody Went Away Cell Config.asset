@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was So You Could Get Off and Then Nobody Went Away Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was So You Could Get Off and Then Nobody Went Away
+  Description: It was very shallow. And you came on the boat, and the boat could not get in, and a man carried you, and he had wet trousers, and it was sixpence, and if you were a big lady it was two men. So they built a bridge that did not go to the other side. It went out and out, and it was only so that you could get off. And then they noticed that people had got off, and they had not gone away. And they were walking up and down on it. And they had hats on, and there was a wind. And you could look down between the planks, and there was the sea, and it was green, and it was going about underneath you. And somebody put a chair on it. And somebody put a band on it. And then there was a theatre, and it was right at the end, and it had onions on the roof, and when there was a storm the actors had to shout. And it got a little train. And it was a mile and a third long. And there was a boat that did not look, and it went straight through the middle, and there was a man on the end with his supper. And another one burned, and another one burned. And they mended it. And there is a clock, and there is a man who guesses how heavy you are. And it does not go anywhere. And everybody goes to the end, and they touch the rail, and they come back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4faebd08cd7df99b4e40a175f3c3d5b7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a9a64c763ba03f0e2c96fbf0b64a485d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2f2f32fe9c227b3f9b51c34dae554f43, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 36105200
+    RestlessExitVolume: 36102000
+    FrenzyEnterVolume: 36152600
+    FrenzyExitVolume: 36143000

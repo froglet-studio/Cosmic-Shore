@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Come On Lovely Since Easter Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Come On Lovely Since Easter
+  Description: The core is the old buoy. It came in as clean as a plate, and he nearly sent it back. You have to be patient with a big one. He goes round every morning with the can, and it is sea water, just warm, and he does the undersides. You must never let them dry off in the spring. The nails are easy, and you can do those from a tray. There is a row of bicycles coming on, and a gate that is promised for a country house in June, and it has got to look as if nobody had cared about it for ninety years. That takes a great deal of care. A young man came last week with a tin of oil, only trying to help. They had to sit him down outside. The old man talks to them, and he is quite sure that it makes a difference.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a84676ff7b3b9126afdce8feeb57bd74, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed65fe447e5787153c44bc8b8399350d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c1bdae0dd960d5f284c4a89c5ff1fb50, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7d11a3d8b6a5d0c1fe870d8d79e9eb7f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d7b949b71b266e0acebd91c075afb96f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 20400
+    FrenzyExit: 19800
+    RestlessEnterVolume: 121811200
+    RestlessExitVolume: 121808000
+    FrenzyEnterVolume: 121867600
+    FrenzyExitVolume: 121858000

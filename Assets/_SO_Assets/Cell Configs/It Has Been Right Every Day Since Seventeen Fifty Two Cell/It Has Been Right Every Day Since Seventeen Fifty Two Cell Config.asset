@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been Right Every Day Since Seventeen Fifty Two Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been Right Every Day Since Seventeen Fifty Two
+  Description: There is a man on the wireless, and he has a map. And he said that it would be fine. And there is a farmer, and he has got forty acres of hay lying down, and he has heard the man, and he has got his boots on, and he has gone to ask at the gate. It is very small. You have to get down to it. It is red, it is about as big as a shirt button, it has got five petals and it is flat open or it is shut. It does not go in for a bit of both. And he said, morning. And it was shutting. It was only ten to nine. There was not a cloud, there was a lark, it was as blue as a plate. And he looked at the sky, and he looked at it. And he said, are you sure. And it went on shutting. And he stood up, and it took him some time. And he went home and he got everybody out, he got his mother out, and they had it in by two o'clock, and they were laughing at him. They said, look at it. They said, you and your weeds. And at ten past two there was one drop. It was on his mother. And then it came down like a load of coal. And they stood in the barn door, all of them, with the hay behind them. And the man was on the wireless and he was saying that it was fine. And the farmer went out in it with a jam jar, and he put it over the flower. Fly round the dial, past fair and past change to where the needle is, in between the petals and round the light, and if it is shutting, go home.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2960728fa2ae232fcb74926efbc31c66, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 352f1cee2de9a59a6a0fd705736ec4dd, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0c1e043c2172cb7b8d97a8cd8734cdb2, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2eefc04a9ab059693c32c8a3ef76aaa9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 78dc68313288972f2436f4419dc0cb3f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2700
+    RestlessExit: 2500
+    FrenzyEnter: 7500
+    FrenzyExit: 6900
+    RestlessEnterVolume: 10354200
+    RestlessExitVolume: 10351000
+    FrenzyEnterVolume: 10401600
+    FrenzyExitVolume: 10392000

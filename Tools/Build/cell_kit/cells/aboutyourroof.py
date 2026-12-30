@@ -183,7 +183,7 @@ SHOTS = {
     "hole": eye(X * 960 - UP * 60 + Z * 200, HOLE * 860, UP, 112),
     "back": eye(X * 640 - Z * 160 + UP * 120, -Z * 900 + UP * 40, UP, 112),
 }
-PARTS = {"nucleus": "Shattered", "membrane": "Strata", "cytoplasm": ("Ash", "clumps"), "sky": "Murk"}
+PARTS = {"nucleus": "Batroost", "membrane": "Strata", "cytoplasm": ("Commuters", "clumps"), "sky": "Stalagmites"}
 FLORA = [
     {"species": "FallFern", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 0.75},
     {"species": "LanternCap", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.9},

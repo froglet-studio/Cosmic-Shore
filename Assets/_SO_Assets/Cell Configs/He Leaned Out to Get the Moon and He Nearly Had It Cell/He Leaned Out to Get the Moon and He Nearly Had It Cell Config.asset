@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Leaned Out to Get the Moon and He Nearly Had It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Leaned Out to Get the Moon and He Nearly Had It
+  Description: He wrote poems, and he was the best one that there has ever been. And he did it better when he had had a drink. And the emperor sent for him, and he could not come, he was asleep in the wine shop. And they got him there in the end, and they put some water on his face, and he did it in one go. And he made the most important man in the palace take his boots off for him. So he did not last very long there. And he went off, and he went up and down the rivers. And he had this one about how he was drinking by himself, so he asked the moon to have one, and there was him and the moon and his shadow, and that made three. And one night he was out in a little boat. And it was very still, and he had had a few. And he looked over the side and there it was. And it was right there in the water, and it was huge. And it looked cold. So he leaned out, and he put his arms round it. And that is all anybody knows about it. And some people say that he went off on a whale. And the moon was still up there when they looked, and it was in the river as well.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0842c4fc5e553b7af4140d8f5806e238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 524b1035ae979ec5ba0da23dffe2d37b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 99ae0b7cfab12a71019c8d0e61041acf, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7eae1a5a3622611ebc855c82aedacc93, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2125052f078a0230a517f3bc619132a0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 51098200
+    RestlessExitVolume: 51095000
+    FrenzyEnterVolume: 51144600
+    FrenzyExitVolume: 51135000

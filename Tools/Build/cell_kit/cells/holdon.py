@@ -203,12 +203,12 @@ SHOTS = {
     "tips": eye(on(0, 0.66, 150, 560), on(0, 0.95, -20, 560), 98, along(0, 0.7)),
     "back": eye(on(1, 0.22, 60, 1130), on(1, 0.85, 0, 960), 96, along(1, 0.3)),
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Foam", "cytoplasm": ("Spore", "streams"), "sky": "Abyss"}
+PARTS = {"nucleus": "Movealongplease", "membrane": "Lethairdown", "cytoplasm": ("Suntrap", "streams"), "sky": "Abyss"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 6, "cap": 9, "sites": W.LEDGE, "scale": 0.5},
     {"species": "Haircap", "element": "Space", "count": 6, "cap": 9, "sites": W.BED, "scale": 0.6},
     {"species": "GlowThreads", "element": "Time", "count": 6, "cap": 9, "sites": W.CLIMB, "scale": 0.3},
-    {"species": "Radiolarian", "element": "Space", "count": 3, "cap": 4, "sites": W.BASKET, "scale": 0.25},
+    {"species": "Radiolarian", "element": "Space", "count": 3, "cap": 4, "sites": W.BASKET, "scale": 0.35},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Lacewing", "Space"), ("Isopod", "Mass"), ("Spore", "Mass"), ("Glasscud", "Time"), ("Ladybird", "Charge"))]

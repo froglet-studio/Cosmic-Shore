@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Was Looking and He Did Not Give It Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Was Looking and He Did Not Give It Back
+  Description: It is a hole in the ground and there is a horse in it, it is made of bronze and it is hollow, and it has got little doors. And there was a shepherd and there was an earthquake and the ground opened, and he climbed down to see. And there was a giant in the horse, asleep, and he had not got anything on but a ring. And so he took it. And then he was sitting with all the other shepherds, and he was playing with it, and he turned it round, and they said, where has he gone? And he was still there. And he turned it back, and they said, oh, there you are. And he did it again to see. And he went to the palace, and you can guess, and he was king by Tuesday. And there was a man who told that story and he asked everybody, if you had got it, would you be good? If nobody was ever going to know? And everybody said yes, of course. And he looked at them.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: fc7efb050b88b921aa7cc4ac88055abc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7400c5e61d064fea819af291b205907c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0d05306d576d180566715daa69014bcc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 38108200
+    RestlessExitVolume: 38105000
+    FrenzyEnterVolume: 38155600
+    FrenzyExitVolume: 38146000

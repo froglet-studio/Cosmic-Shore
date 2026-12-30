@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did Thirty Nine Operas and Then He Did the Dinner Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did Thirty Nine Operas and Then He Did the Dinner
+  Description: He was the most famous one in the world, and he wrote so fast that he did one in thirteen days. And he did them in bed. And once he dropped a page on the floor, and it was cold, and he did not want to get out, and so he did another one. And then he was thirty seven, and he stopped. And everybody said, why. And he said, I have got something on the stove. And he had a syringe, and it was silver, and it was for macaroni. And you put the inside in it, and it was goose liver and it was truffles and it was cream and it was a bit of ham. And you had one macaroni at a time. And you put the end in, and you had to push very gently, and you had to think of something slow. And people came on a Saturday, and it was the best people in Paris, and there were eighteen round the table, and the rest of them had to eat before they came and they got to listen. And he did it all himself, and he had got a wig on, and if it was cold he had two wigs on. And he wrote some little ones for the piano, and there was one called four starters, and there was radishes, and there was anchovies, and there was gherkins, and there was butter. And he said that he had only cried three times. And once it was when they did not like his opera. And once it was a violin. And once it was in a boat, and there was a turkey, and it had got truffles in it, and it went over the side.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: fc7efb050b88b921aa7cc4ac88055abc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 16d7a1e55f152f2a5207abc1a453daa7, type: 3}
+  Sky: {fileID: 2100000, guid: 15cf69873c6e677aa62a41da84e71d96, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 082b520b134de0ef2b16aa7fa2a560aa, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a24ef925b8fe2be84fc2f2c6c76b2923, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 11100
+    FrenzyExit: 10500
+    RestlessEnterVolume: 32401200
+    RestlessExitVolume: 32398000
+    FrenzyEnterVolume: 32448600
+    FrenzyExitVolume: 32439000

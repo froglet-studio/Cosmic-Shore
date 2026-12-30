@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was Somebody in the Wall and He Knew All the Buses Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was Somebody in the Wall and He Knew All the Buses
+  Description: It is a farm on a hill and there is something behind the wood, and it is talking. And there was a mum and a dad and a girl and a dog called Mona. And it said that it was a mongoose and that it came from India. And it said that it was extra extra clever. And they put a biscuit up on the beam for it, and a banana. And it went to town, underneath the bus, and it came back and it told them what the bus man had said. And it killed the rabbits for them. And it sang. And some men came to see it from London and it said that it did not like them, and it threw something. And they got some fur, in an envelope, and it was off the dog. And nobody ever saw it, only its tail. And the girl said when she was old that it was not her.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a558714647aa2dd3c83f5667199e71d7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 521379a7fb5dbac0cb7cf73fe6f046b9, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 96e4448023764f5cc197aadbbe0f29b3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dd655146ed35158e299d08dbb50f6fdd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 66610200
+    RestlessExitVolume: 66607000
+    FrenzyEnterVolume: 66656600
+    FrenzyExitVolume: 66647000

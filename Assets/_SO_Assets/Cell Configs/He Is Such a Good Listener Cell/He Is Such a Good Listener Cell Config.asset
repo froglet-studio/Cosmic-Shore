@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Such a Good Listener Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Such a Good Listener
+  Description: The core is his face. It is a turnip. Mrs. Dorcas did it with a spoon, she did not like them flapping over the washing, and she got him up there on a pole with his arms out, and a hat, and she gave him a really horrible look. And they all flew off. And then it was a bit quiet, and one of them came back to see if he was all right. He had not moved. He had got his arms out like that. Well, they thought, bless him, he wants a hug. So they tell him things. You can tell him anything, he never butts in, he does not say, that is nothing, wait until you hear about mine. They queue. There is one who could not stop talking about the owl, and he heard the whole of it, he was up all day with her. They have knitted him a scarf. And word has got about. There were forty when she put him in there, and there are nine thousand, there are some have come from Portugal. And Mrs. Dorcas went up there with a broom to see how he was getting on. She opened her mouth. And he looked at her, with his arms out. She had not meant to say anything. She was in there until it got dark. She told him about her sister and everything. She has got the Tuesdays.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9b8df3cc2e80842fc214eac52075c10c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3de5c9bbb7f50360a04ad2afdee1c4e5, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 71b8287fd88b52b96d010871f61069df, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 756a479ee23dbe988e380b751b56e8dc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11100
+    RestlessExit: 10900
+    FrenzyEnter: 23000
+    FrenzyExit: 22400
+    RestlessEnterVolume: 163229200
+    RestlessExitVolume: 163226000
+    FrenzyEnterVolume: 163284600
+    FrenzyExitVolume: 163275000

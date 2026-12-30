@@ -195,7 +195,7 @@ SHOTS = {
     "back": eye(X * 620 - Z * 160 + UP * 120, -Z * 900 + UP * 40, UP, 112),
     "bell": eye(-Z * 560 + X * 380 + UP * 120, -Z * 1010, UP, 100),
 }
-PARTS = {"nucleus": "Basalt", "membrane": "Scales", "cytoplasm": ("Splinter", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Basalt", "membrane": "Dominoes", "cytoplasm": ("Splinter", "even"), "sky": "Nursery"}
 FLORA = [
     {"species": "MapLichen", "element": "Time", "count": 5, "cap": 8, "sites": W.WATER, "scale": 1.0},
     {"species": "GlowThreads", "element": "Charge", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.8},

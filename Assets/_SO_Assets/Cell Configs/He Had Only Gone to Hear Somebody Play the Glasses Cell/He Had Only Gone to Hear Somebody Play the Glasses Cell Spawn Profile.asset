@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: He Had Only Gone to Hear Somebody Play the Glasses Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 7612fb5b671c336c8cf3e8e756156e97, type: 2}
+  - {fileID: 11400000, guid: 8008ad911b08257fb2a555e330cf6a4f, type: 2}
+  - {fileID: 11400000, guid: 9e76bf6a75884fa53c6d7db297f156dd, type: 2}
+  - {fileID: 11400000, guid: 084e0f860ae21c99ec98f714e23d4605, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 41a0f57d4f1b4f91c0e2a2ad2b841d4c, type: 2}
+  - {fileID: 11400000, guid: 2a4c5643268f375b67fd7edec699437a, type: 2}
+  - {fileID: 11400000, guid: 2b0647594e729ae57a811e287277a31c, type: 2}
+  - {fileID: 11400000, guid: 88efa1235dd66b136fc37c10f41e1be4, type: 2}

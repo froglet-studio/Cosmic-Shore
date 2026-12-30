@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You May Get Wet Cell Config
+  m_EditorClassIdentifier:
+  CellName: You May Get Wet
+  Description: It says so on a board. You may get wet. And your mum reads it, and she looks at the ones getting off, and there is a man wringing out his tie. And she says, how wet, and the boy says, it says may. And you have to sit one behind the other with your knees round your dad, in a log, and it is not a real log, and there is already some water in the bottom, and it is somebody elses. And it goes up. It clanks. You go up past the trees, and you can see the car park. And nobody is saying anything now. And then it is ever so nice, for a bit. You go bobbing along at the top with the birds, round a corner, and you think, well, this is all right. And your dad has seen it. He has gone a funny colour. He is trying to give somebody his glasses. Fly up the clanking bit, along the top where it is nice, once round the light, and then over, with your arms up. They take your photograph. In it your mum is laughing so much that she has got no eyes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: da782bcfa67417c0fc8417ba1651efd9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 75e308a2c06a90785d0575b8278874ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 70a8e8b8d7a82940b82fbbfdf02372a8, type: 3}
+  Sky: {fileID: 2100000, guid: 91b46bb7f573804571ee26f7ba6fe390, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0b6436c38c451337d0f789339d0931e2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e3ea3fa545ee59b7e9be82dd140e1736, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 7900
+    FrenzyExit: 7300
+    RestlessEnterVolume: 6687200
+    RestlessExitVolume: 6684000
+    FrenzyEnterVolume: 6735600
+    FrenzyExitVolume: 6726000

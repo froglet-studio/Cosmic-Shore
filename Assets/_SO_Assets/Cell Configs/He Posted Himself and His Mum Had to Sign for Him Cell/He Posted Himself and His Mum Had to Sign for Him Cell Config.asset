@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Posted Himself and His Mum Had to Sign for Him Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Posted Himself and His Mum Had to Sign for Him
+  Description: It is a postman and he has got a letter and the letter is a man. And he had read the rules, all of them, and the rules said that you could not send anything bigger than this, and they did not say anything about a person. And he thought, I wonder. And so he posted an onion, with the stamp on the onion. And he posted a turnip and he put the address on it with a knife. And a rabbit's skull, and the stamps were on the back and you had to read its nose. And his dog. And they all came. And a shirt collar, and seaweed, and a frying pan. And then he posted himself, and he went by bicycle, there was a man on a bicycle and he went next to it. And he did it again, and once it was dark and foggy. And he did it by registered post, so that he would not get lost. And his father had to sign for him. And he had got forty thousand autographs.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b268c58453ebde4062b92fdcb038ef52, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 73cbdf3e159e25b525487d5ceef739ca, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 106ba9ebeecf9348d72cee5f4e882a67, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 37670200
+    RestlessExitVolume: 37667000
+    FrenzyEnterVolume: 37717600
+    FrenzyExitVolume: 37708000

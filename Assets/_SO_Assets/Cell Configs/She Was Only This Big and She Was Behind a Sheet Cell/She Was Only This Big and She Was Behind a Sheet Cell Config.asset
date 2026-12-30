@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Was Only This Big and She Was Behind a Sheet Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Was Only This Big and She Was Behind a Sheet
+  Description: There was a man with a lantern, and it was in Paris, and it was not long after the trouble. And he had got hold of a church, and it had been shut, and there were still monks in the floor. And you went down some steps, and there was a long passage, and it was painted black, and there was a skeleton pointing. And there was a lamp hanging up, and it went out by itself. And there was somebody playing a glass thing, with wet fingers, and it got into your teeth. And then there was a tiny light, a very long way off. And it was a lady, and she did not have any eyes. And she got bigger. And she was coming, and she got as big as a house, and people put their arms over their heads. And one man got his stick out and hit her. And she was not there. And it was a lantern on wheels, and it was behind a sheet, and they had put wool on the wheels so that you could not hear it. And you had to push it back and screw it in at the same time. And people who had known somebody could ask for them. And one man asked for a king. And he said, I had a recipe for that one, but I have lost it. And the policemen came. And at the end he put the lights up. And he said, that was only pictures. And they all laughed very loud. And there was a real one, on the table, a real skeleton. And he said, and that is how we all finish up. And nobody wanted to be the last one up the stairs.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4ebcfc095f479a04555a6df4977b24ae, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 612a42501742e9253f35d6fc0aecf0d4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 10900
+    FrenzyExit: 10300
+    RestlessEnterVolume: 26270200
+    RestlessExitVolume: 26267000
+    FrenzyEnterVolume: 26316600
+    FrenzyExitVolume: 26307000

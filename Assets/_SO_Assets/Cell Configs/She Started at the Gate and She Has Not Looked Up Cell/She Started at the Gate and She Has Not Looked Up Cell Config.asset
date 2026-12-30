@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Started at the Gate and She Has Not Looked Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Started at the Gate and She Has Not Looked Up
+  Description: The core is the next bit. It is all salt, that hill. It is as white as you like, right down to the bottom, and there was a field next to it with some cows in. And there was one called Doris. She had a lick of it one morning on her way past. That was nine years ago. She likes it. She has gone in at a nice steady pace, and she has made a very good job of the sides, and she has got a mile and three quarters. They have to go in on a bicycle to milk her. They put lamps up. The milk is a bit salty, but it makes a cheese that won a cup, so nobody has said anything. A man came to see if it was safe, and he said that it was the best tunnel he had ever been down, and who was the engineer. She does not look up. She does left, and right, and over the top. And it was a Friday, and she had just done a left, and she put out her tongue for the next one, and it was wet. She stopped. That had never happened before. And there was a little hole there, about as big as a plate. And a tongue came through it from the other side. It was a brown one called Maureen, she had started at the sea. They looked at each other. They have not made the hole any bigger. They do the one bit between them. It is the best bit.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e2ee0dd884506ef0d13d2cb8c0d6cc63, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7f243a68a9c6132886245a43c313f7e6, type: 3}
+  Sky: {fileID: 2100000, guid: 9e480a544232303944ba6d6f6977a968, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 641c1a3d2282862f6d1e27a31bddc1ae, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 46fae175bda859d8ba305cc8e92688a0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11900
+    RestlessExit: 11700
+    FrenzyEnter: 22800
+    FrenzyExit: 22200
+    RestlessEnterVolume: 68208200
+    RestlessExitVolume: 68205000
+    FrenzyEnterVolume: 68263600
+    FrenzyExitVolume: 68254000

@@ -145,12 +145,42 @@ namespace CosmicShore.Tests
         public void EveryNumberASkyIsMadeOfIsInTheShaderAndTheSharedSkyHasTheNewOnesOff()
         {
             var shared = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Graphics/Skyboxes/HyperSeaSkybox.mat");
-            foreach (string strength in new[] { "_CurtainStrength", "_SisterStrength", "_ShaftStrength", "_CurrentStrength" })
+            foreach (string strength in new[] { "_CurtainStrength", "_SisterStrength", "_ShaftStrength", "_CurrentStrength", "_RidgeStrength", "_HaloStrength",
+                "_TrunkStrength", "_RockStrength", "_TownStrength", "_CanvasStrength", "_DrapeStrength", "_SeaStrength", "_ArchStrength", "_ShelfStrength", "_CloudStrength", "_WheelStrength", "_PageStrength", "_StandStrength", "_PipeStrength", "_PaneStrength", "_GlobeStrength", "_GrassStrength" })
             {
                 Assert.GreaterOrEqual(shared.shader.FindPropertyIndex(strength), 0, strength);
                 Assert.AreEqual(0f, shared.GetFloat(strength), $"{strength}: only a cell's own sky lights this");
             }
             Assert.IsFalse(UnityEditor.ShaderUtil.ShaderHasError(shared.shader));
+        }
+
+        /// <summary>What only the next world's sky has is not in this one's compiled variant, so it must wait for the
+        /// dark half way instead of being mixed in from the start.</summary>
+        [Test]
+        public void SceneryOnlyOneSkyHasComesUpInItsOwnHalfOfAPassage()
+        {
+            var from = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Graphics/Skyboxes/HyperSeaSkybox.mat");
+            var to = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Graphics/Skyboxes/CellParts/Sky Savanna.mat");
+            Assert.IsTrue(to.IsKeywordEnabled("_SKY_STAND_0"));
+            // Laid exactly as the next world's, only not lit: the case a plain mix would start too early.
+            var bare = new Material(to);
+            bare.SetFloat("_StandStrength", 0f);
+            bare.shaderKeywords = from.shaderKeywords;
+            var drawn = new Material(from);
+            try
+            {
+                SkyPassage.Blend(drawn, bare, to, 0.4f);
+                Assert.AreEqual(0f, drawn.GetFloat("_StandStrength"), 1e-4f);
+                Assert.IsFalse(drawn.IsKeywordEnabled("_SKY_STAND_0"));
+                SkyPassage.Blend(drawn, bare, to, 0.75f);
+                Assert.AreEqual(to.GetFloat("_StandStrength") * 0.5f, drawn.GetFloat("_StandStrength"), 1e-4f);
+                Assert.IsTrue(drawn.IsKeywordEnabled("_SKY_STAND_0"));
+            }
+            finally
+            {
+                Object.DestroyImmediate(drawn);
+                Object.DestroyImmediate(bare);
+            }
         }
 
         /// <summary>Two kinds of shard: each kind's are numbered without gaps at every count, so each fills its own array

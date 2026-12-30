@@ -172,12 +172,12 @@ SHOTS = {
     "bag": eye(W.unit(way(math.tau * 9.5 / 16) * 0.35 + N) * 1120, W.unit(way(math.tau * 9.5 / 16) * 0.86 + N * 0.62) * 860, 96),
     "under": eye(-N * 860 - X * 560, -X * 120, 108),
 }
-PARTS = {"nucleus": "Radiolarian", "membrane": "Lace", "cytoplasm": ("Culture", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Velodrome", "membrane": "Pondwater", "cytoplasm": ("Culture", "even"), "sky": "Rushes"}
 FLORA = [
     {"species": "GlowThreads", "element": "Mass", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
     {"species": "Clover", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.45},
     {"species": "Edelweiss", "element": "Space", "count": 3, "cap": 5, "sites": W.BED, "scale": 0.45},
-    {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.35},
+    {"species": "Diatom", "element": "Charge", "count": 3, "cap": 5, "sites": W.WATER, "scale": 0.6},
 ]
 FAUNA = [{"species": s, "element": e, "count": 4} for s, e in (
     ("Rotifer", "Time"), ("Daphne", "Charge"), ("Minnow", "Mass"), ("Vorticella", "Space"))]

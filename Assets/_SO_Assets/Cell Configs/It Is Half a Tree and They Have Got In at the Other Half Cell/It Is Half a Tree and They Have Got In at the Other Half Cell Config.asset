@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Half a Tree and They Have Got In at the Other Half Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Half a Tree and They Have Got In at the Other Half
+  Description: It takes two years to make a canoe out of a tree. You have to start at the one end. And they had started, they had got as far as the middle. And there were three brothers. And they were told to go and have a look at it. And they had a look at it. And the front half was a tree. It had leaves on, and there was a pigeon. And the back half was a canoe. And they looked at the back half. And one of them said, we could just sit in it. And they sat in it. And one had brought a paddle, just to hold. And they said, stroke. It was only for a laugh. And there was a bit of a scrape. And it is a very good tree, a totara, it has always wanted to go to sea. And the pigeon looked over the front. And the man came back from his dinner with his chisel, and there were some chips. And they have been seen off the cape. They are going very well. They say that it is lovely in the shade. And the pigeon does the steering. Fly along the side, from the curls to the leaves, and get in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f2ea7db3df677e6860c340faf6ae9c95, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 105821b430bfd9048e51babeab1cdcb1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2500
+    RestlessExit: 2300
+    FrenzyEnter: 6400
+    FrenzyExit: 5800
+    RestlessEnterVolume: 31028200
+    RestlessExitVolume: 31025000
+    FrenzyEnterVolume: 31075600
+    FrenzyExitVolume: 31066000

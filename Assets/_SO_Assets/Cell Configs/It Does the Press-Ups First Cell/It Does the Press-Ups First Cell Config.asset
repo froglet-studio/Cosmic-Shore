@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Does the Press-Ups First Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Does the Press-Ups First
+  Description: It owns this branch, and that one, and about half of a fence. Every morning it goes round them. It climbs up to the end where it can be seen, and does some press-ups, about eight, quite fast, and then it lets down a great big coloured flag from under its chin and holds it out in the sun. Then it puts it away again and looks round. A bit further along somebody else does nine. That is the whole of the argument, and it's been going since the trees. Nobody gets hurt. You can join in. It'll answer a thumb.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d7b49b39121f5f5a81da5a05850acfa8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a80b1731fc13e569e98d220726fb5691, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6e6289040afee8d5126ce2e5815945cf, type: 3}
+  Sky: {fileID: 2100000, guid: 10eea222e9b81c92fb6c5f076c80ec21, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 39989f7f79521e54ddcf8b6cbd846f3a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: badbabe704316c478a8bbbae0bc75a95, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 18000
+    FrenzyExit: 17400
+    RestlessEnterVolume: 24667200
+    RestlessExitVolume: 24664000
+    FrenzyEnterVolume: 24716600
+    FrenzyExitVolume: 24707000

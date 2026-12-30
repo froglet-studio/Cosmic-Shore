@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Done Four Pages and He Has Done the Title Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Done Four Pages and He Has Done the Title
+  Description: A cat walking along the keys of a typewriter, with the core underneath her for the ball that's got the letters on. He's writing a novel. He's been writing it since the spring. He's got the title, and he's got a pipe, and he's gone to look out of the window. And she's got up. She only wanted to be on the other side. And she's gone ggggg, and she's gone 7777, and she's stood on the long one for a bit and thought. And the bell's gone. And she's come back the other way. And he's sat down, and he's looked at it. And he's read it twice. And he's looked at the cat, and he's put his pipe down, and he's said, who's Gggggy. And it won a prize. It's a very sad bit where she stands on the long one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 9d24b6f56e65565816a0a965e74d188b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3b14227a4ec453f84a9a8586211544c3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 67b3c9e08d4d27fcaa36ca96688c160d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 20300
+    FrenzyExit: 19700
+    RestlessEnterVolume: 60341200
+    RestlessExitVolume: 60338000
+    FrenzyEnterVolume: 60390600
+    FrenzyExitVolume: 60381000

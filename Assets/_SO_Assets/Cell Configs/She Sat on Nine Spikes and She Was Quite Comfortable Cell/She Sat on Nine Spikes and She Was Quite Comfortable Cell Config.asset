@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Sat on Nine Spikes and She Was Quite Comfortable Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Sat on Nine Spikes and She Was Quite Comfortable
+  Description: Everybody had told her to wear trousers. And she had said no, because you never know who you might meet. So she had got her long black skirt on, and it was a good thick one, and she had got a hat, and she had got an umbrella. And she was in the jungle, and she was a bit in front. And there was a path, and she thought, oh good, a short cut. And then she was not on the path, and she was in a hole. And it was fifteen feet, and it was for catching something big, and it had got spikes in the bottom of it. And they were as long as your arm nearly, and they were sharp. And there she was, and she was sitting on nine of them. And she had a think. And she was all right. And she had got all of her skirt underneath her, and it had gone up in a big bunch. And she said that if she had listened to people then she would have been done for. And they looked over the edge, and one of them said, are you dead. And she said, not very. And they got a creeper, and they pulled her up. And on the way home she hit a crocodile on the nose, and she poked a hippopotamus with the umbrella, because it was in the way.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: bfa039552a41e184673b5d11acfebe6c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57422aefa0a5359f044ce96b450dd36e, type: 3}
+  Sky: {fileID: 2100000, guid: 47248dca0b00edf2000b788e75633f9e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4eb3689804351ef9f7a0f92680c979a2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 993f6fd59d0fd555344737b7b50a8f5a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 52018200
+    RestlessExitVolume: 52015000
+    FrenzyEnterVolume: 52064600
+    FrenzyExitVolume: 52055000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Goes Straight Over My Aunt's House Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Goes Straight Over My Aunt's House
+  Description: It used to take an hour and a half to get down to work, because the streets go round and round like a dropped piece of string. So now there is a wire. You get in with your shopping and seven other people and a dog, and in ten minutes you are at the bottom, and you can see into everybody's yard on the way. People have started painting their roofs. The red line crosses over the yellow line at the market. Hang on under a cabin over the washing lines, and change at the top.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 52328a095c3bf9fc798264ef66409398, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 297d0d58b872954f0d6b5d729753cffa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d311ad766f1e233549b5bc5b0510dd5c, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ce6051fe159702a9114a653f6d8ccb70, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d7b0497a575e921d8c2872b44bd7524a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 20200
+    FrenzyExit: 19600
+    RestlessEnterVolume: 83818200
+    RestlessExitVolume: 83815000
+    FrenzyEnterVolume: 83864600
+    FrenzyExitVolume: 83855000

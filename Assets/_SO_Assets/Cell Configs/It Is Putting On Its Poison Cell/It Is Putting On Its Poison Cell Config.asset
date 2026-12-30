@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Putting On Its Poison Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Putting On Its Poison
+  Description: That tree's what people used to put on arrows for elephants. The rat's chewing it. It doesn't swallow, it works it up into a paste, very carefully, and then it turns round and does its sides. It's got special hair there, with holes in, like a wick. When it's done it looks like a big soft badger that you'd like to pick up. If anybody comes at it, it doesn't run, it isn't good at that, it parts its hair down the middle and shows them the stripe, like somebody opening a coat, and says go on then. Dogs do go on, once. The ones who lived won't go near it. Nobody knows why it isn't dead itself. It's got a wife, and they do each other's necks. It's very gentle, it's just that you can't hold hands.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4ec70d3e661aafab95c7cedbc155ab5e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1aa3286763484ae34970d2511537c631, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: d99ab9c54325d8ca526d5e98c5b612ac, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 090b7d77fec90ef37511f867b22973e7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d34da16cf4f051e0943b1f9c18abce37, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11100
+    RestlessExit: 10900
+    FrenzyEnter: 22500
+    FrenzyExit: 21900
+    RestlessEnterVolume: 13347200
+    RestlessExitVolume: 13344000
+    FrenzyEnterVolume: 13397600
+    FrenzyExitVolume: 13388000

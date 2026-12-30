@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Got So Big That He Put His Head Through the Lid Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Got So Big That He Put His Head Through the Lid
+  Description: There were three sisters, and they were sewing, and they said what they would do if they were the queen. And one said, I would cook. And one said, I would make a lot of cloth. And one said, I would have a very big baby. And the king was listening at the window. So he married that one. And the other two did the cooking and the sewing, and they were not happy about it. And he went off to a war, and the baby came, and it was very big, and they wrote him a letter. And the sisters changed the letter. And it said, it is not a boy and it is not a girl, it is not a mouse and it is not a frog. And then they changed the one that he sent back. And that one said, put them both in a barrel and put it in the sea. So they did. And they put tar on it. And it was dark, and there were stars going past, and you could not see them. And the boy got bigger every hour. And he said, wave, you go where you like, put us down on something. And it did. And he stood up, and he pushed with his feet and his head, and the bottom came out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13576aa3603b3465161c540189ede60c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2b777c05f597ae73cb7fee0b057b14b4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: ecbc37def528ff5cfa1135133eab301c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 06dfe1013a8c9e5549b4b826d1e24247, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 859ee3d43a6b35ae168a41b7d0c666a9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 65642200
+    RestlessExitVolume: 65639000
+    FrenzyEnterVolume: 65688600
+    FrenzyExitVolume: 65679000

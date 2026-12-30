@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Put It Round the Back to See What Colour It Would Go Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Put It Round the Back to See What Colour It Would Go
+  Description: It is an eye and there is something behind it, and it is a very big needle. Isaac Newton. It was in about 1665, and he was twenty two, and he was at Cambridge, and he wanted to know if colours were outside or if they were in your head. So he got a bodkin. It is a sort of a needle for laces and it is not very sharp. And he put it in between his eye and the bone, as far round the back as he could get it. And he pressed. And there were circles. There were white ones and dark ones and coloured ones, and if he kept rubbing they were very plain, and if he stopped they went. And he wrote it down, and he did a drawing of it, with letters, and it has got his eye, and it has got his hand, and he looks all right about it. And before that he had looked at the sun in a mirror, for as long as he could, to see what that did. And what it did was that everything was the sun. He looked at a wall and there was the sun on it. So he shut himself up in the dark for three days, and he tried to think about something else. And it went off. And nobody had told him to do any of it. And then he bought a bit of glass at a fair, and he put it in the window, and it was a lot easier.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ebf0f2d461281e219502b3c9d05befdf, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a5be0c6702553d81d1db980f05825952, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5c270428c15bda973d271f52036cdad7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 21748200
+    RestlessExitVolume: 21745000
+    FrenzyEnterVolume: 21794600
+    FrenzyExitVolume: 21785000

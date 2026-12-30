@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Saint Has Got a Cold Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Saint Has Got a Cold
+  Description: The core is the round window. It is only the draught. He is on the north side, he has been there since thirteen forty, and he has only got a sheet on. He has been holding it in since Lent. Then there was the quiet bit, and the bishop had just shut his eyes. It went all down the south side like the milk being delivered. There is a very clean patch now, in the shape of a sneeze, and you can see somebody's allotment through it. There is a bit of blue in the font. The angel has found one of her feet. The lamb went out through the hole to have a look, it has never seen the other side, and it is on the leeks. The saint next door has passed him a handkerchief. It was a kind thought. It is glass.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 43f74655669ba0079761ddcd6b0ea8ac, type: 3}
+  Sky: {fileID: 2100000, guid: 9592d3e28c5bbdb9765ace7b49f2a5c7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f96c48a059ceba1b301e905532afad0e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 07218977e2817bb3b69b8eac6d4801a1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12200
+    RestlessExit: 12000
+    FrenzyEnter: 23200
+    FrenzyExit: 22600
+    RestlessEnterVolume: 362269200
+    RestlessExitVolume: 362266000
+    FrenzyEnterVolume: 362329600
+    FrenzyExitVolume: 362320000

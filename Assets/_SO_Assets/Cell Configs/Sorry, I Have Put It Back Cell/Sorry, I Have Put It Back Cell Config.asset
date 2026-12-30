@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Sorry, I Have Put It Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: Sorry, I Have Put It Back
+  Description: It says on the sign. It says it quite big. But it was only a small one, and it was red, and there were such a lot of them. So it went in a pocket. And on the way home the car went. And then the washing machine, and then it was his knee, and then his brother-in-law came to stay. And one night he got up, and he found an envelope. There are thousands of these. Dear sir, please find enclosed. Dear trees, I am so sorry. They cannot put them back, because nobody knows where they go, so there is a heap, and the heap has got a name. The tree does not mind. It has been wood, and it has been mud, and there was a time when it was standing next to something with a neck. It has never been posted before. Fly in between the drums where it cracked, look at the ends of it, all the rings are there, you can count them, and round the light, and down over the letters, and out. Check your pockets.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4e2477988662852c7e696e751cb9e12d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 32aac2ce351020e1739d8c22959041ce, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fb482b5210a02528f559710cbdefc541, type: 3}
+  Sky: {fileID: 2100000, guid: 22bf90430f75f587ad7d61af3339d704, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7e0be8e791447e40695319dbd4ad68b6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8a71005a4eb6d444e723d39eeb8faaad, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7200
+    RestlessExit: 7000
+    FrenzyEnter: 11700
+    FrenzyExit: 11100
+    RestlessEnterVolume: 28016200
+    RestlessExitVolume: 28013000
+    FrenzyEnterVolume: 28063600
+    FrenzyExitVolume: 28054000

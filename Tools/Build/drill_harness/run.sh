@@ -9,7 +9,10 @@ A="$ROOT/Assets/_Scripts"
 DOTNET_ROOT="${DOTNET_ROOT:-$HOME/.dotnet}"
 DOTNET="$DOTNET_ROOT/dotnet"
 CSC=$(ls "$DOTNET_ROOT"/sdk/*/Roslyn/bincore/csc.dll | head -1)
-REFDIR=$(ls -d "$DOTNET_ROOT"/packs/Microsoft.NETCore.App.Ref/*/ref/net8.0 | head -1)
+# The SDK's own reference pack: ref/net8.0 where it has one, else its newest (a .NET 10 SDK has only ref/net10.0).
+REFDIR=$(ls -d "$DOTNET_ROOT"/packs/Microsoft.NETCore.App.Ref/*/ref/net8.0 2>/dev/null | head -1 || true)
+[ -n "$REFDIR" ] || REFDIR=$(ls -d "$DOTNET_ROOT"/packs/Microsoft.NETCore.App.Ref/*/ref/net* 2>/dev/null | sort -V | tail -1 || true)
+if [ -z "$REFDIR" ]; then echo "no reference pack under $DOTNET_ROOT/packs/Microsoft.NETCore.App.Ref" >&2; exit 1; fi
 OUT="${TMPDIR:-/tmp}/drill_harness"
 mkdir -p "$OUT"
 
@@ -36,6 +39,6 @@ printf '%s\n' "$HERE/Unity.cs" "$HERE/Gameplay.cs" "$HERE/Driver.cs" "$HERE/Runn
 "$DOTNET" "$CSC" -nologo -nullable:disable -langversion:latest -nowarn:CS0649,CS0169,CS0414 \
   -out:"$OUT/drill.dll" @"$OUT/refs.rsp" @"$OUT/sources.rsp"
 cat > "$OUT/drill.runtimeconfig.json" <<JSON
-{ "runtimeOptions": { "tfm": "net8.0", "framework": { "name": "Microsoft.NETCore.App", "version": "8.0.0" } } }
+{ "runtimeOptions": { "tfm": "net8.0", "rollForward": "Major", "framework": { "name": "Microsoft.NETCore.App", "version": "8.0.0" } } }
 JSON
 "$DOTNET" "$OUT/drill.dll"

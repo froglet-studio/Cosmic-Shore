@@ -188,7 +188,7 @@ SHOTS = {
     "above": {"pos": P(60, 430, 985).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
     "low": {"pos": P(220, -370, 1010).tolist(), "target": P(0, 20, 0).tolist(), "fov": 120},
 }
-PARTS = {"nucleus": "Chromatin", "membrane": "Kelp", "cytoplasm": ("Minnow", "streams"), "sky": "Shallows"}
+PARTS = {"nucleus": "Kickfromthehip", "membrane": "Riverbank", "cytoplasm": ("Minnow", "arches"), "sky": "Stagline"}
 FLORA = [
     {"species": "CottonGrass", "element": "Mass", "count": 3, "cap": 4, "sites": W.WATER, "scale": 0.4},
     {"species": "NestFern", "element": "Time", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.4},

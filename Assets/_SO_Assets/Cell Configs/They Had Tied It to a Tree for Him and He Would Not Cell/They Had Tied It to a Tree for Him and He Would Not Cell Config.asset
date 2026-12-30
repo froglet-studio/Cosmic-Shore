@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Tied It to a Tree for Him and He Would Not Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Tied It to a Tree for Him and He Would Not
+  Description: There was a president, and he had little glasses, and he had a great many teeth. And he went hunting for a bear. And everybody had got one but him. And it was three days. And he was the president, and it was awkward. So some of them went off with the dogs, and they found one, and it was old, and it was tired, and it had got a bad leg. And they tied it to a willow tree. And they blew a horn. And they said, there you are, Mr President. And he looked at it. And it looked at him. And he said, no. He said that he could not look his children in the face. And there was a man who drew for the paper, and he drew it. And he did the bear a bit smaller, because it looked better. And the next day he did it smaller than that. And it had round ears, and it looked as if it was going to cry. And in Brooklyn there was a man with a sweet shop, and he had a wife, and she could sew. And she saw it, and she got some brown plush, and she stuffed it, and she put on two shoe buttons. And they put it in the window with the newspaper next to it. And somebody wanted it. And then twelve people wanted it. And he wrote to the president, and he said, can we call it after you. And he wrote back, and he said that he did not think that his name would be worth much to the bear business. But they could. And he did not like being called that. And there is one on every bed. And it does not know anything about it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 054e97cbf5d677d31bd395f93b3ae639, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b9e301c103edb2a7b0fd20c42fb7b505, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b9355b6d403e965938d85e32c0a14eb3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 36153200
+    RestlessExitVolume: 36150000
+    FrenzyEnterVolume: 36200600
+    FrenzyExitVolume: 36191000

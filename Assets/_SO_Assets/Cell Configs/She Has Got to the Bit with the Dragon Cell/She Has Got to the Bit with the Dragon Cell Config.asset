@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Got to the Bit with the Dragon Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Got to the Bit with the Dragon
+  Description: The core is the tent. There is a lamp on in it. They wanted to camp in a cave, so they are camping in a cave, and it is very big, and it is very dark, and they have brushed their teeth in a mug. And she said, shall I read you some, and she got out the book. You can see her shadow on the side, with her knees up. She does all of the voices. And it was after about two pages that something at the back of the cave shuffled a bit nearer. There are some bats. There are all of the newts. There are things that nobody has got a name for, with a great many eyes, and they have come and sat down in rows. They have never heard one before. Nobody has breathed since chapter three. And she has got to the bit with the dragon. She does a very good dragon. And right round the back, all the way round, very carefully, so as not to creak, there is somebody with a blanket held up to his chin. He says, in a very small voice, what does it do to him. And she says that they will find out tomorrow.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cf5ee72445ad4091ffdc02172b7363c7, type: 3}
+  Sky: {fileID: 2100000, guid: b95fe364803bc93c26c792b0a476b7f2, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4e0d51bb6ae3c01079b025e3a2f6e62c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e479abcfd5ce37fe8f8c242f4d69ec3c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13400
+    RestlessExit: 13200
+    FrenzyEnter: 27000
+    FrenzyExit: 26400
+    RestlessEnterVolume: 99708200
+    RestlessExitVolume: 99705000
+    FrenzyEnterVolume: 99759600
+    FrenzyExitVolume: 99750000
