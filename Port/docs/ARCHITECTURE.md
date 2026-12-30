@@ -534,6 +534,10 @@ The port answers tools, never web pages: a request that carries an `Origin` head
 every cross-site POST, and `do eval` runs code). When `AMOEBIUS_CONTROL_KEY` is set in the player's environment,
 every request must also repeat it in the `X-Amoebius-Key` header.
 
+**The hulls, for the Atlas** (2026-12-30). `--export-hulls DIR [--hulls Manta,Dolphin]` opens no window: it builds each
+vessel in the prefab container the way the Hangar does (`VesselModelBuilder.TryBuildLive`) and writes its triangles,
+normals and materials as JSON (`src/CosmicShore.Player/HullExport.cs`). froglet-tools' `atlas/tools/hulls.py` runs it.
+
 **A host app's warm player** (the Froglet Hub, 2026-12-19). `amoebius://warm?port=N&owner=HWND[&size=WxH]` makes the
 launcher start the player `--windowed --hidden --borderless --owner HWND --control-port N`, with no launcher window,
 or not at all when the build is not fresh (exit code 3). The launcher honours it only when it was itself started
