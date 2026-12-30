@@ -143,11 +143,11 @@ namespace CosmicShore.Gameplay
             return ArtifactWire.Pack(IndexOf(_catalog.Artifacts, kind), held);
         }
 
-        /// <summary>False in an arena match (the card's <c>ArenaRules</c>): no artifact loads a payload there.</summary>
         /// <summary>The mode being played on this machine (a guest learns it from the host's config sync, which can
         /// land after the vessel is initialised, so <see cref="LateUpdate"/> watches it).</summary>
         static GameModes CurrentMode => CrewStations.GameData != null ? CrewStations.GameData.GameMode : default;
 
+        /// <summary>False in an arena match (the card's <c>ArenaRules</c>): no artifact loads a payload there.</summary>
         static bool ArtifactsAllowedHere => CrewStations.GameData == null || !CrewStations.GameData.IsArenaMatch;
 
         static int IndexOf<T>(System.Collections.Generic.IReadOnlyList<T> list, T item) where T : class
