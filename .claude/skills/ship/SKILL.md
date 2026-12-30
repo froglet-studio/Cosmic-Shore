@@ -171,7 +171,7 @@ The gate LIST is `Tools/Build/ship_gates.py` (since 2026-11-06; `gates.sh` only 
 window runs the same file on Windows, `Docs/SOURCE_CONTROL.md`): add a gate there, never to `gates.sh`.
 
 **The cell check is skipped on a branch that changes nothing it reads** (2026-12-30). `cell_kit/cell.py --check`
-re-measures every shipped cell, half an hour. When the tree differs from its merge-base with `origin/bleeding-edge` in
+re-measures every shipped cell: over an hour on 4 cores (a full gate run took 77 minutes). When the tree differs from its merge-base with `origin/bleeding-edge` in
 none of the files `Tools/Build/cell_kit/inputs.py` names (the generators, every asset, a few named scripts), the gate
 prints `SKIP  cell.py --check: ...` with the trunk commit and is not a failure: its result is the trunk's. `--full` runs
 it all the same. The check fails on any repository file it reads that the list does not name, so the list cannot go

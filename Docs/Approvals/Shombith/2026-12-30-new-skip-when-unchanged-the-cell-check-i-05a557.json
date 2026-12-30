@@ -4,7 +4,7 @@
   "by": "Yash",
   "date": "2026-12-30T19:41:28+00:00",
   "area": "Ship gates (Tools/Build/ship_gates.py)",
-  "summary": "New SKIP_WHEN_UNCHANGED: the cell check is skipped, with a SKIP line naming the trunk commit, when the tree differs from its merge-base with origin/bleeding-edge in none of the files cell_kit/inputs.py names; --full forces it. Why: half an hour a gate run on branches that touch no cell.",
+  "summary": "New SKIP_WHEN_UNCHANGED: the cell check is skipped, with a SKIP line naming the trunk commit, when the tree differs from its merge-base with origin/bleeding-edge in none of the files cell_kit/inputs.py names; --full forces it. The check's time limit goes from 30 to 90 minutes: on 4 cores it timed out at 30, and a full gate run now takes 77. Why: over an hour a gate run on branches that touch no cell.",
   "branch": "claude/youthful-cerf-dqo36r",
   "commit": "6a25f434d"
 }

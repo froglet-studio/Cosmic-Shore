@@ -588,16 +588,16 @@ namespace CosmicShore.Gameplay
             return rush && rush.IsRushing(config.RushLaunchGraceSeconds);
         }
 
-        /// <summary>
-        /// A CLEAN POP gives powder back (<see cref="GrizzlyTriggerBombConfigSO.IsCleanPop"/>): the throw points
-        /// forward and the bomb is close behind. Worked on EVERY peer from its own copy of the hull and the bomb,
-        /// because each peer keeps its own copy of the pool and sizes the next bomb from it.
-        /// </summary>
         /// <summary>SPACE level 5, Wide Pop: a clean pop counts from further away. Read off the replicated upgrade bits
         /// at the pop, so every peer pays the same pop the same way.</summary>
         bool WidePopActive() =>
             _status?.ElementalAbilityHandler != null && _status.ElementalAbilityHandler.IsUpgradeActive(Element.Space);
 
+        /// <summary>
+        /// A CLEAN POP gives powder back (<see cref="GrizzlyTriggerBombConfigSO.IsCleanPop"/>): the throw points
+        /// forward and the bomb is close behind. Worked on EVERY peer from its own copy of the hull and the bomb,
+        /// because each peer keeps its own copy of the pool and sizes the next bomb from it.
+        /// </summary>
         void PayCleanPop(Slot s, Vector3 blastPos, float blastScale, float size01, bool rushing)
         {
             if (_status == null || _resources == null) return;
