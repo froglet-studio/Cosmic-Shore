@@ -292,6 +292,13 @@ Off in the game: `MobileSignInConfig` ships `signInWithPlayGames: 0` with both i
 `Assets/Plugins/Android/PlayGamesSignIn.androidlib` (a Java bridge plus one dependency, Google's
 `play-services-games-v2` 22.1.0). The library's own start-up provider is removed from the manifest, so Play Games
 starts only when the switch is on. It uses Play Games' automatic sign-in only and never shows a sign-in screen.
+(Until 2026-12-29 that removal did nothing, because Gradle never read the library's manifest, and a release build's
+shrinker dropped the bridge; both are fixed in the library's `build.gradle` and `consumer-rules.pro`, and neither fix has
+been through Unity's own build yet: `Docs/UNITY_VERIFICATION_CHECKLIST.md`.)
+
+An `.androidlib` with its own `build.gradle` needs two things Unity does not add: `sourceSets.main.manifest.srcFile
+'AndroidManifest.xml'` (or Gradle builds it with an empty manifest), and a `consumerProguardFiles` keep rule for every
+class C# calls by name (or a release build removes it).
 
 1. **Google Play Console:** the app > Grow users > Play Games Services > Setup and management > Configuration. Create
    the Play Games Services project. Add credentials:
@@ -354,8 +361,9 @@ three Gradle dependencies, `androidx.credentials:credentials:1.6.0`, `androidx.c
 (Apache-2.0) and `com.google.android.libraries.identity.googleid:googleid:1.2.1` (Android SDK licence), which bring
 Google Play services Auth and AndroidX with them; about 1.5 MB after shrinking; two permissions the game never uses
 and Android never asks the player for, `USE_BIOMETRIC` and `USE_FINGERPRINT` (AndroidX Biometric comes with Credential
-Manager; removing them needs a `tools:node="remove"` in the app's own manifest, which the project does not have: a
-remove written in a library's manifest does not reach the app); Google's hidden sign-in activities; and
+Manager; a `<uses-permission ... tools:node="remove" />` line for each in `GoogleSignIn.androidlib/AndroidManifest.xml`
+takes them out, tried in Gradle; not done, because sign-in has never run on a phone without them); Google's hidden
+sign-in activities; and
 `androidx.startup`'s provider, which runs AndroidX's profile installer at launch. The bridge's names are kept from the
 release shrinker by the library's `consumer-rules.pro`.
 

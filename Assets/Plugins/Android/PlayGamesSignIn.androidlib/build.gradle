@@ -8,11 +8,21 @@ android {
 
     defaultConfig {
         minSdk 28
+        consumerProguardFiles 'consumer-rules.pro'
     }
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    // Unity wants an .androidlib's manifest at the folder's root; Gradle looks in src/main and, finding none there,
+    // quietly builds the library with an empty one. Until this line was added (2026-12-29) the removal of Play
+    // Games' start-up provider in that manifest did nothing, and Play Games started at every launch.
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+        }
     }
 }
 

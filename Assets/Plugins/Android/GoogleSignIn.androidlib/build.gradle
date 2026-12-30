@@ -18,6 +18,14 @@ android {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
+
+    // Unity wants an .androidlib's manifest at the folder's root; Gradle looks in src/main and, finding none there,
+    // quietly builds the library with an empty one. With this line what AndroidManifest.xml says is what is built.
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+        }
+    }
 }
 
 dependencies {

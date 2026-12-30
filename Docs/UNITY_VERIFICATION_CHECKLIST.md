@@ -65,6 +65,37 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Play Games sign-in: the start-up provider is really removed and the bridge survives a release build (`claude/nifty-gates-zimj65`, 2026-12-29) — NEVER BUILT BY UNITY, NEVER RUN ON A DEVICE
+
+**What was wrong (seen in real Gradle, AGP 8.10.0, in a project shaped like Unity's: launcher > unityLibrary > the
+`.androidlib`s; not seen in a Unity build):**
+- Gradle never read `PlayGamesSignIn.androidlib/AndroidManifest.xml`. Unity wants that file at the folder's root, Gradle
+  looks in `src/main`, and the library's `build.gradle` did not say where it was, so the library was built with an empty
+  manifest. The `tools:node="remove"` for `PlayGamesInitProvider` in it did nothing: the provider was in the built app,
+  so Play Games started at every launch, switch on or off.
+- A shrunk release build (Minify > Release is on) had no `PlayGamesSignInBridge` class: nothing in Java names it, only
+  C# does, so R8 removed it. `PlayGamesPlatform` would catch the missing class and sign in without Play Games, quietly.
+
+**What changed:** `build.gradle` now points Gradle at the root manifest (`sourceSets.main.manifest.srcFile`) and names a
+new `consumer-rules.pro` that keeps the bridge and its callback. The bridge now answers the C# callback with empty
+strings, never null (a null argument has no type for Unity to find `onResult(string, string)` by; C# already treated
+empty as "no code"). `GoogleSignIn.androidlib` got the same `sourceSets` line. No C# changed.
+
+**What ran:** the same stand-in Gradle project built from the repository's exact files: `PlayGamesInitProvider` is gone
+from the app's manifest and the APK; `PlayGamesSignInBridge`, `requestServerAuthCode` and `Callback.onResult` keep their
+names in the shrunk release. **Never run:** Unity's own Android build, and Play Games on a phone.
+
+1. Any Android build (switch off): in `launcher/build/intermediates/merged_manifests/**/AndroidManifest.xml` there is
+   no `PlayGamesInitProvider`. If there still is, Unity's Gradle project does not use the library's `build.gradle` as
+   written: compare `unityLibrary/PlayGamesSignIn.androidlib/build.gradle` in the generated project with the repo's.
+2. The build starts and plays as before; logcat shows no Play Games line at launch with the switch off.
+3. `signInWithPlayGames` ON (README, "Switching on Google Play Games sign-in"), development build, a phone signed in
+   to Play Games: the existing "Play Games sign-in" checks pass (the game now starts Play Games itself, in
+   `PlayGamesSignInBridge`, which this is the first build to depend on).
+4. The same on a **release** build: Play Games still signs in (before this fix it could not have). Logcat shows no
+   `ClassNotFoundException` for `PlayGamesSignInBridge` and no `No such proxy method`.
+
+
 ### 🔴 Sign in with Google on Android: Google's own account sheet (`claude/nifty-gates-zimj65`, 2026-12-29) — NEVER BUILT BY UNITY, NEVER RUN ON A DEVICE
 
 **What landed:** `Assets/Plugins/Android/GoogleSignIn.androidlib` (a Java bridge over Credential Manager, its
@@ -104,13 +135,11 @@ call to Google or UGS.
 10. If the sheet answers `[28444] Developer console is not set up correctly`: the Android OAuth client for THIS build's
     signing key is missing (README step 5), not a code fault.
 11. Merged manifest of the build (`launcher/build/intermediates/merged_manifests`): `USE_BIOMETRIC` and
-    `USE_FINGERPRINT` are now listed (unused; see the README). Decide whether to remove them in a main manifest.
+    `USE_FINGERPRINT` are now listed (unused; see the README). Decide whether to take them out: two lines in
+    `GoogleSignIn.androidlib/AndroidManifest.xml` do it (tried in Gradle), but then step 5 must be run again on a phone.
 
-**Found on the way, in Play Games sign-in (not changed; Shombith's):** in the same Gradle build,
-`PlayGamesSignIn.androidlib`'s manifest does NOT remove `PlayGamesInitProvider` (the provider is in the merged manifest:
-a remove in a library manifest does not reach the app), and the shrunk release has no `PlayGamesSignInBridge` class at
-all (nothing keeps it, so R8 removes it and the C# call would find no class). Both were seen in the stand-in app, not in
-Unity's build: check a release build's merged manifest and `mapping.txt` before relying on either.
+**Found on the way in Play Games sign-in, and fixed in the entry above this one (2026-12-29):** its start-up provider
+was never removed, and a shrunk release build dropped its bridge class.
 
 
 ### 🔴 Sign in with Google on desktop: the Google button signs in through the browser (`claude/nifty-gates-zimj65`, 2026-12-28) — NOT EDITOR-VERIFIED
