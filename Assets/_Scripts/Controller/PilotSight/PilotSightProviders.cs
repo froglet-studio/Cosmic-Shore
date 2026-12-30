@@ -198,10 +198,14 @@ namespace CosmicShore.Gameplay
     /// stands (<see cref="RaceGateRing.Live"/>) and the Scarab's switches (<see cref="ScarabSwitch.Live"/>), each a
     /// halo the size of its mouth in the colour of the domain it belongs to, white when it belongs to no one. Rings
     /// of another domain are not yours to thread, so they are marked dimmer
-    /// (<see cref="CallsignSetSO.NeedleRivalDim"/>). Goals (Astro League) have no live list yet and are not marked.
+    /// (<see cref="CallsignSetSO.NeedleRivalDim"/>). Where a ring is lit as the pilot's next gate, the other race rings
+    /// are marked at <see cref="RestStrength"/>, so the next one stands out. Goals (Astro League) have no live list yet and are not marked.
     /// </summary>
     public sealed class NeedleSight : PilotSightProvider
     {
+        /// <summary>How strongly a race ring is marked while another one is the pilot's next.</summary>
+        public const float RestStrength = 0.4f;
+
         public override void Gather(in PilotSightContext ctx, ref PilotSightPrismState prisms, PilotSightMarks marks)
         {
             var set = ctx.Set;
@@ -211,11 +215,15 @@ namespace CosmicShore.Gameplay
             var white = set ? set.CrystalMarkColor : Color.white;
 
             var rings = RaceGateRing.Live;
+            bool anyNext = false;
+            for (int i = 0; i < rings.Count && !anyNext; i++)
+                anyNext = rings[i] && rings[i].IsDrawn && rings[i].IsNextForLocalPilot;
             for (int i = 0; i < rings.Count; i++)
             {
                 var ring = rings[i];
                 if (!ring || !ring.IsDrawn) continue;
-                Mark(ctx, marks, ring.transform.position, Mathf.Max(minRadius, ring.Radius), ring.Owner, white, intensity, rivalDim);
+                Mark(ctx, marks, ring.transform.position, Mathf.Max(minRadius, ring.Radius), ring.Owner, white,
+                     anyNext && !ring.IsNextForLocalPilot ? intensity * RestStrength : intensity, rivalDim);
             }
 
             var switches = ScarabSwitch.Live;

@@ -1,8 +1,10 @@
 # Scarab Rally - Technical Documentation
 
-> **Status.** Authored headless on 2026-10-27 (`cece/confident-goodall-6cpxan`). The course and its tests were compiled and
-> RUN outside the editor (400 seeds per intensity, against the card-art harness's Unity shim). **Nothing here has
-> been run in the Unity editor**, and nobody has flown it.
+> **Status.** Reworked 2026-12-29 (Yash, `claude/scarab-rally-intensity-rework`): four closed circuits built like Skim
+> Race's ladder, a road of prisms, juke walls, scenery in Blue and NEEDLE in the seat. The circuit, road and scenery
+> were compiled and RUN outside the editor (`bash Tools/Build/scarab_rally_road_harness/run.sh --self-test`: 53 tests
+> and ten negative controls), and the whole project passes the reference compile. **Nothing here has been run in the
+> Unity editor**, and nobody has flown it: `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "Scarab Rally circuits".
 
 ## Overview
 
@@ -11,8 +13,25 @@
 the throttle drift and juke mechanics similar to sparrows game." Scarab Scramble stays the Scarab's ball game and
 is now its **Mass** card (`ModeGenre`).
 
-An open chain of 24 switch rings is walked through the barren race cell, every pilot flies it in order, and the
-first DOMAIN whose lead runner threads the last ring wins (golf: finish time).
+A closed circuit of switch rings stands in the barren race cell, every pilot flies it in order for the rung's laps,
+and the first DOMAIN whose lead runner threads the last ring wins (golf: finish time).
+
+## The 2026-12-29 rework (Yash): what was asked, and what was built
+
+| Asked | Built | Where |
+|---|---|---|
+| Four intensities for Skim Race's audiences: I1 very beginner friendly (a simple circular layout, a few objects), I2 experienced gamer (comparable to Skim Race's I2, more objects), I3 pro, I4 legendary | Four closed circuits with Skim Race's four race lengths: 24 / 30 / 28 / 26 rings | `ScarabRallyCircuit` |
+| A well-defined, readable track made with prisms that does not look like Skim Race's and is designed round the Scarab's movement | A road to fly INSIDE (Skim Race lays a plate to ride over): kerb studs, floor chevrons, berms outside the corners | `ScarabRallyRoad` |
+| At the higher intensities the roll (the juke: a 40 u sideways dash with a 360 degree roll) is needed to dodge obstacles, not only to pass rings | Juke walls: pairs of slabs that close one half of the road and then the other. 2 / 4 / 6 pairs a lap from I2; from I3 they overlap the centre line and carry danger bars | `ScarabRallyRoad.LayWalls` |
+| "4 occurrences like in Skim Race, to try distances, based on intensity" | Read as: four per-intensity course LENGTHS, Skim Race's own four targets. Each rung has its own lap length and lap count (the table below) | `ScarabRallyCourseSource.AuthoredGateTarget` |
+| Environmental objects in shades of Blue with a slight tint of Jade, Gold and Ruby, so the real rings and switches stand out | Road, walls and berms are Blue. Scenery is Skim Race's sculptures with each piece's main colour turned Blue and its accent kept (62-73% Blue by prism count). The chevrons alone are Jade, Ruby and Gold, one colour a ring leg. The I4 ruins are two Blue to one tinted | `ScarabRallyScenery.Recolour`, `scarabRuinDomains` |
+| A pilot auto-selected for this Time game, so the sight on LB makes the rings more visible | NEEDLE is seated for the local pilot, and NEEDLE's sight (not built before) now marks every gate ring through mass, the next one brightest | `CallsignSet.objectiveSights`, `NeedleSight` |
+
+**Interpretations to confirm.** (1) "4 occurrences" as four race lengths. (2) "Slight tint": a prism's colour is its
+domain and kind and nothing else, so there is no per-prism tint to set; the tint is the accent share of each piece. If
+the Skim Race session (`claude/skim-race-env-colour-pilot`, not pushed when this was written) adds a real tint, the
+scenery adopts it in `Recolour`. (3) Skim Race's cell life per intensity (flora and fauna configs tied to its ribbon)
+is NOT brought over: the scenery here is the laid sculptures and the I4 ruins.
 
 ## The loop, in the Scarab's own terms
 
@@ -22,42 +41,63 @@ first DOMAIN whose lead runner threads the last ring wins (golf: finish time).
 | **Drift** (LT) | Decouples the course from the nose and keeps 100% of the speed | Hairpins (90-150°) are far tighter than the ~87 u full-throttle circle. You either lift or drift |
 | **Juke** (right stick to the rim) | A ~40 u sideways hop (80 u/s for 0.5 s), uncooled | A mouth twisted off your line is a juke, not a correction. The tightest mouth (22 u) is wider than half a juke, so one juke always puts you in it |
 
-## The ladder (`ScarabRallyCourse.ForIntensity`, asserted by `ScarabRallyCourseTests`)
+## The circuits (`ScarabRallyCircuit`, asserted by `ScarabRallyRoadTests`)
 
-| | I1: learn the throttle | I2: drift | I3: the juke | I4: gauntlet |
+Each circuit is a closed polygon with its corners rounded to the rung's corner radius, a pure function of the
+intensity and the shell (480-1080 u in the scene when the cell has no nucleus to size the inside), with no seed: every peer builds the same lap, and the race is the
+same race each time, which is what a time to beat needs. Measured in the scene's shell
+(`bash Tools/Build/scarab_rally_road_harness/run.sh --report`):
+
+| | I1: beginner | I2: experienced | I3: pro | I4: legendary |
 |---|---|---|---|---|
+| Shape | a flat circle, 819 u out | a five-cornered loop, tilted 15 degrees, rising and falling | a three-lobe star, tilted, lifting 90 u | a five-lobe star with kinks, lifting 150 u |
+| Rings a lap x laps = race | 8 x 3 = 24 | 10 x 3 = 30 | 14 x 2 = 28 | 13 x 2 = 26 |
+| Lap length | 5,147 u | 5,346 u | 5,047 u | 6,191 u |
 | Mouth radius | 64 | 46 | 32 | 22 |
-| Hairpins | none | every 2nd corner (90-150°) | every 3rd (90-130°) | every 2nd (110-150°) |
-| Mouth twist (jitter / cap) | 15° / 40° | 25° / 50° | 40° / 60° | 40° / 60° |
-| Legs | 420-620 | 400-620 | 420-620 | 360-520 |
-| Blast Run (fields, doors, keys) | none | none | none | Switchback's pre-gauntlet I4 field (unchanged) |
-| Obstacles | 2 stations a leg, about 135 prisms | 3 a leg, about 290 | 4 a leg, about 520, about 60 of them danger | none (the field) |
-| Garden ruins | none | none | none | up to 7 along the course, 400-560 prisms |
+| Road half width | 84 | 64 | 50 | 40 (one juke) |
+| Tightest corner | 816 u (the circle) | 171 u: hold the throttle and steer | 96 u: just outside the full-throttle circle (~87 u) | 65 u: inside it, lift or drift |
+| Juke-wall pairs a lap | 0 | 2, 264 u apart, plain | 4, 144 u apart, every third bar live | 6, 120 u apart, all live |
+| Road prisms | 478 | 826 | 818 | 1,234 |
+| Scenery prisms (pieces) | 198 (7) | 624 (20) | 1,155 (32) | 803 (22) + 602 of ruins |
 
-**Blast Run only at I4 (2026-11-13, elemental loop step 1).** Switchback became Blast Run on 2026-10-29, two days
-after this race was cut, and Scarab Rally inherited it at every intensity: every second or third leg (every leg from I3)
-carried a block field across the line (a 26-30 u bore, sliders from I2), a door of danger rakes and a Dolphin key
-crystal on the line, which a Scarab's skimmer forges into a ball sitting in its own path; its AI also detoured for
-crystals. That is the Dolphin's question (blast your way through), and it punished the Scarab's: a drift's line runs
-wide of the bore, and the held throttle meets the field. The I3 walls and I4 danger prisms this table used to list had
-been retired with the Classic ladder. Now I1-I3 lay no Blast Run (`ScarabRallyCourse.LaysBlastRun`,
-`SwitchbackController.LaysBlastRun`), so the passive crystals stay and the rings are the whole race, and the AI flies
-the rings and nothing else (`AIDetoursForCrystals` false, Yash's rule). I4 keeps the field it had; whether the I4
-rung should keep it is the ladder's question (loop step 2).
+Ring 0 stands where the road has run straight for 280 u, so the start grid (220 u behind it) is on the road. The
+laps come from `RaceCourseSource.LapsPerRace`, the platform's own lap count (Thresher Time's pattern).
 
-**I4 keeps the sight line (2026-11-14, Garrett's I4 playtest).** "It is too hard to find the rings ... the lime green is
-not visible when it is occluded by so many prisms ... respect sight lines from one ring to another." Two things hid the
-next ring: each blocked gate's DOOR (a plug across the port with an 18 u eye, in front of a 22 u ring) and the field's
-18 u bore. Now I4 without the gauntlet hangs no doors (`SwitchbackBlastRun.LaysDoors`; the door's keepout stays, so the
-field still leaves the mouth clear) and each field keeps a sight bore of the bigger mouth + 12 u (34 u at I4,
-`SwitchbackBlastRun.SightBore`). Measured headless (`SwitchbackBlastRunTests.WithoutTheGauntlet_TheNextRingIsInSightFromTheRingYouLeave`,
-40 Rally I4 courses, rays from five points of the ring you leave to eight points of the next rim, movers at four times):
-85,404 of 147,200 sight lines were blocked before, 0 after. The field stays: 3,112 prisms a course on average, against 3,374.
+**Blast Run is gone from every rung** (`ScarabRallyCourse.LaysBlastRun` is false). I4 had kept Switchback's block
+field; the juke walls are the Scarab's own obstacle and replace it. `ScarabRallyCourse.ForIntensity` (the open walk)
+is still compiled, for the ruins tests, `SwitchbackBlastRunTests`, the sight-line audit and the card-art recipe.
 
-Measured over 400 seeds per level: the walk never fails. Hairpin share is 0 / 50 / 32 / 50%, and the shortest leg
-is 420 / 400 / 420 / 360 u.
+## The road (`ScarabRallyRoad`)
+
+A Scarab does not skim. It carries momentum, slides and hops sideways, so the road is open above and below and each
+part stands where one verb is asked for:
+
+| Part | What it is | Colour | The verb |
+|---|---|---|---|
+| Kerb studs | a pair every 36 u down both edges, shielded so the road outlasts the race | Blue | the width you have to slide in |
+| Chevrons | two arms on the floor (0.55 of the half width under the centre line) pointing the way, every 96 u, twice as often in a bend; none within 30 u of a ring | Jade, Ruby, Gold, changing at each ring | the throttle: read the next leg from a distance |
+| Berms | a banked wall round the OUTSIDE of every corner tighter than 320 u, 4 / 5 / 6 rows high | Blue | the drift: where a wide line ends up |
+| Juke walls | a pair of slabs, the first across one half of the road, the second across the other, a short run later | Blue; live bars are danger prisms | the juke |
+
+**The juke walls.** A slab reaches from the kerb to the centre line at I2 (steer, or juke) and 6 / 8 u past it at
+I3 / I4, so no straight line passes both slabs: the second one is a juke (40 u) from the open half of the first. At
+216 u/s the gaps are 1.2 s, 0.67 s and 0.55 s; the juke takes 0.5 s. No wall stands within 90 u of a ring, in a
+bend, or between 440 u before and 150 u after the start line. The pairs are spread round the lap and alternate
+which side closes first.
+
+## The scenery (`ScarabRallyScenery`)
+
+Yash is happy with Skim Race's layouts per intensity, so the scenery is Skim Race's own generator
+(`SkimRaceSetPieces.Lay`) run on this lap, with three changes. Only the sculptures and landmarks are kept (clusters,
+jellyfish, fish schools, coral fans, shells): the arches, canopies, tunnels, vines and slaloms are made to straddle
+a ribbon, and here the road and its walls do that job. Each piece is moved out past the kerb (40 / 22 / 14 / 10 u
+beyond it) and dropped if it still reaches the road, another piece or a standing ruin. Each piece's main colour
+becomes Blue and its accent stays. Density is 0.2 / 0.8 / 1 / 1 of Skim Race's.
 
 ## The obstacles (I1-I3, 2026-12-29, beautifulb628)
+
+> **Off since 2026-12-30.** These were made for the open walk. On the circuits they would stand on the road, whose berms
+> and juke walls are the obstacles now, so `layObstacles` is off by default. The code and its tests stay.
 
 Asked for as "add some objects to make the game more challenging". Taking Blast Run off I1-I3 (above) left those rungs with
 rings and nothing else. `ScarabRallyObstacles` puts objects back without bringing the Dolphin's question back: nothing
@@ -88,6 +128,13 @@ So I1's obstacles are something to fly past, not a test: that rung teaches the t
 `ScarabRallyObstaclesTests` holds all of this and runs in `Tools/Build/scarab_rally_ruins_harness/run.sh`.
 
 ## The ruins (I4, 2026-11-24, Yash)
+
+> **On the circuit (2026-12-29).** The ruins are still Spearline's, asked for round the circuit's 13 rings, with two
+> changes. There is no block field to cut round (no rung lays Blast Run), and every ruin prism that reaches the road or
+> the scenery's gap beside it is left out, then any ruin left under 24 prisms (`ScarabRallyScenery.KeepRuinsOffTheRoad`,
+> tested). In the scene's shell that leaves 602 of 695 prisms. Colours are two Blue ruins to one tinted (Blue, Blue, Jade,
+> Blue, Blue, Ruby, Blue, Blue, Gold). The text below describes the 2026-11-24 lay on the open walk; its field and
+> sight-bore rules still hold in `ScarabRallyRuins` for a caller that passes a field.
 
 Decoration: the garden ruins Spearline lays round its racing line at I4 (SPEARLINE.md section 2a), round this course's
 rings. `ScarabRallyRuins` CALLS `SpearlineRuins.Lay` with the course's gates and adds no ruin of its own; it only
@@ -163,16 +210,23 @@ before the ruins; the ruins stand outside the lane the AI flies, but that was no
 ## What is reused, and what is new
 
 - **Reused whole:** `SwitchbackController` (`ScarabRallyController` subclasses it and overrides the name, the course
-  source, Blast Run below I4, the crystal detour and what is laid beside the course), `SwitchbackCourse.Generate`, Blast Run at I4, the Regatta AI steering
-  (`AICommitFromApproachPoint`), `RaceGateTurnMonitor`, `GateRaceScoringRuleSO`, `RaceGateObjectiveProvider` and the
-  race-beat toasts.
-- **New:**
-  - `ScarabRallyCourse`: the Scarab's constants and the ladder.
-  - `ScarabRallyCourseSource`: the walk, with Switchback's back-off.
-  - `ScarabRallyObstacles`: the I1-I3 obstacles (above).
-  - `ScarabRallyRuins`: which of Spearline's I4 ruins this course lays (above); the hook is in `ScarabRallyController`.
-  - Their tests, the scene (a clone of `MinigameSwitchback`), the card, the rule, the preview and the toasts.
-  - All the assets come from `Tools/Build/author_scarab_rally_assets.py` (on `hull_time_race.py`).
+  source, Blast Run and the crystal detour), the platform's laps (`RaceCourseSource.LapsPerRace`) and start grid, the
+  Regatta AI steering (`AICommitFromApproachPoint`), `RaceGateTurnMonitor`, `GateRaceScoringRuleSO`,
+  `RaceGateObjectiveProvider`, the race-beat toasts, Skim Race's set-piece generator and Spearline's ruins.
+- **New (2026-12-29):**
+  - `ScarabRallyCircuit`: the four laps. `ScarabRallyCourseSource` now answers them (rings a lap x laps).
+  - `ScarabRallyRoad`: the road parts, the juke walls and the AI's wall dodge. `ScarabRallyScenery`: the scenery and
+    the ruins' road keep-out. All three are pure, so every peer lays the same prisms from the rung and the shell.
+  - `ScarabRallyController.OnCourseRaised` rebuilds the lap, checks the broadcast rings are that lap's (it lays no
+    road beside rings that are not), and lays road, ruins and scenery with `PrismTrailBuilder.LayOne` under its own
+    owner ids, released on despawn. All of it is laid in the scene's one `scarabRuinPrismPrefab`, so the scene did
+    not change.
+  - **Platform, shared with Skim Race:** the pilot seat is a row of `CallsignSet.objectiveSights`, read by
+    `VesselPilotLoadout` for the local human's seat (a deployed squad's seat keeps its slot's pilot), and `NeedleSight`
+    reads `RaceGateRing.Live`, so NEEDLE's sight marks every gate ring of every gate race, the next one brightest.
+    A pilot is a sight and a portrait, photons only, so the vessel flies the same.
+- **From before:** `ScarabRallyCourse` (the Scarab's constants and the ring juke), `ScarabRallyRuins`.
+- All the assets come from `Tools/Build/author_scarab_rally_assets.py` (on `hull_time_race.py`).
 
 ## AI
 
@@ -184,6 +238,10 @@ before the ruins; the ruins stand outside the lane the AI flies, but that was no
   mouth's centre through `ScarabJukeController.TryAutopilotDash`, the same committed dash a person's stick fires. Nothing
   about the vessel changed. **The drift is still owed:** the autopilot's drift is the Dolphin's commit loop in
   `AIPilot`, which Garrett's open #1786 (the nose lead) is changing, so a Scarab drift waits for it.
+- **It jukes round the walls (2026-12-29).** Before the ring juke, each AI hull's line is projected onto every juke
+  wall's plane (`ScarabRallyRoad.DodgeShove`). If it would meet a slab 0.3-0.9 s from now (`aiWallJukeMinSeconds` /
+  `aiWallJukeMaxSeconds`) with `aiWallJukeMargin` 8 u to spare, it jukes toward the open half, through the same
+  replicated dash. Tested on the laid walls; not raced.
 - Its approach uses Switchback's numbers (commit 260, lead 300, through 220), all outside twice that circle.
 - Nobody has raced it yet. The learning sweep picks up recorded races automatically (`AUTO_LEARNING.md`).
 
@@ -202,22 +260,33 @@ Legendary's time (I3 199-254 s against 57) and never finished I4 in 420 s, and E
 | Hard | 8 (was 2.8-3.5) | 66 | 64 | 64 | 144 |
 | Legendary | 15 / 18 (unchanged) | 63 | 57 | 57 | 121 |
 
+**These times are the open walk's (before 2026-12-29).** The circuits are longer (about 15,400 / 16,000 / 10,100 /
+12,300 u a race) and have walls, so every row needs racing again; nothing below was re-measured.
+
 Confirmed through the shipped code on fresh course seeds 4-6: Easy 74-85 s at I1 and 178-213 s at I4, Medium 69-75
 s at I2 and 162-172 s at I4, every race finished. This changes the mode's AI, never the vessel (the LOCKED mode rule).
 
 ## Known limitations
 
-- **The obstacles and the quicker Scarab (both 2026-12-29) have not been seen or flown in Unity**, and the AI times in the
-  tables above were raced before either. The AI steers round danger prisms and flies through plain ones, so expect it to
-  clip a few at I2 and I3. The hand test is in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
-- **The obstacles must appear before the race can start**, and a laid prism waits on game time. A pause during the load
-  therefore stood the bar at 60% for three minutes (Bug Ledger E-9d9bb848ee, 2026-12-29). `PauseSystem.BeginMatchLoad`
-  now refuses pauses until the connecting screen is done, in every mode.
-- The obstacles add volume to the shared race cell, which reads volume for its phase. I4's field does the same already and
-  nothing raises the threshold for either; if I2 or I3 starts in Frenzy, that is why.
-
-- Not run in the editor. The scene is a text clone of Switchback's. It needs one open-and-save in Unity (the
-  Editor then owns its fileIDs), and then `author_scarab_rally_assets.py --check` adopts it.
-- Card art is the placeholder until `/cardart` renders the mode. Its renderer needs a `ScarabRally` recipe; the
-  Switchback branch is the one to copy.
-- The juke is not measured against an actual ring entry. The 40 u figure is `jukeSpeed x jukeDurationSeconds`.
+- **Re-cut on the merge into `Ys-work` (2026-12-30).** The quicker Scarab (+120 u/s^2, a ~87 u full-throttle circle, was
+  102 u) landed beside the circuits, so I4's corners went from 70 to 64 u; I3's 96 u corners sit just outside the
+  circle and can be held at full throttle on a clean line. Skim Race's newer set pieces lay fewer sculptures, so the
+  scenery is thinner than first built, and its new track pieces (fence, jaws, cutoff) are kept out of it.
+- A laid prism waits on game time, so a pause during the load once stood the bar at 60% for three minutes (Bug Ledger
+  E-9d9bb848ee). `PauseSystem.BeginMatchLoad` now refuses pauses until the connecting screen is done, in every mode.
+- Not run in the editor, and not flown. The stills made for the rework are wireframes of the laid prisms from the
+  harness's dump, not the game's renderer.
+- **The AI is steered ring to ring**, in straight lines. On a circuit that line cuts the inside of a corner, across
+  the kerb studs (1.4 u studs 36 u apart, so mostly through the gaps). It has a wall juke and a ring juke and no
+  drift, so I4's 65 u corners cost it speed. Its times are not measured on the circuits.
+- **Cell life is not per intensity.** The scene keeps one cell config (Skim Race's race cell). Skim Race's flora and
+  fauna per rung are tied to its baked ribbon and were not brought over.
+- **The fauna corridor is an open chain** (`SwitchbackController.ApplyFaunaCorridor`, private): the closing leg of the
+  lap, from the last ring back to the first, is not fenced.
+- **Card art and the sight-line audit still draw the open walk** (`card_art_harness`, `sight_line_audit` call
+  `ScarabRallyCourse.ForIntensity`). `/cardart` needs a recipe on `ScarabRallyCircuit` to show the circuit.
+- The mode-seated pilot follows `GameDataSO.GameMode`; check the menu vessel shows the Hangar's pilot again after a
+  race (the checklist).
+- The juke is not measured against an actual wall or ring entry. The 40 u figure is `jukeSpeed x jukeDurationSeconds`.
+- Prism counts are not profiled: I4 lays about 2,640 prisms (road 1,234, scenery 803, ruins 602), under the
+  Blast Run field it replaces (2,600-3,400 plus ruins).
