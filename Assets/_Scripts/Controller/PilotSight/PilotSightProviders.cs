@@ -193,6 +193,49 @@ namespace CosmicShore.Gameplay
         }
     }
 
+    /// <summary>
+    /// NEEDLE: every ring that activates something (CALLSIGNS.md §2, row 16): the race rings a gate race or Skim Race
+    /// stands (<see cref="RaceGateRing.Live"/>) and the Scarab's switches (<see cref="ScarabSwitch.Live"/>), each a
+    /// halo the size of its mouth in the colour of the domain it belongs to, white when it belongs to no one. Rings
+    /// of another domain are not yours to thread, so they are marked dimmer
+    /// (<see cref="CallsignSetSO.NeedleRivalDim"/>). Goals (Astro League) have no live list yet and are not marked.
+    /// </summary>
+    public sealed class NeedleSight : PilotSightProvider
+    {
+        public override void Gather(in PilotSightContext ctx, ref PilotSightPrismState prisms, PilotSightMarks marks)
+        {
+            var set = ctx.Set;
+            float minRadius = set ? set.CrystalMarkRadius : 6f;
+            float intensity = (set ? set.MarkIntensity : 1f) * ctx.Strength;
+            float rivalDim = set ? set.NeedleRivalDim : 0.35f;
+            var white = set ? set.CrystalMarkColor : Color.white;
+
+            var rings = RaceGateRing.Live;
+            for (int i = 0; i < rings.Count; i++)
+            {
+                var ring = rings[i];
+                if (!ring || !ring.IsDrawn) continue;
+                Mark(ctx, marks, ring.transform.position, Mathf.Max(minRadius, ring.Radius), ring.Owner, white, intensity, rivalDim);
+            }
+
+            var switches = ScarabSwitch.Live;
+            for (int i = 0; i < switches.Count; i++)
+            {
+                var sw = switches[i];
+                if (!sw) continue;
+                Mark(ctx, marks, sw.transform.position, minRadius * 2f, sw.PlacerDomain, white, intensity, rivalDim);
+            }
+        }
+
+        static void Mark(in PilotSightContext ctx, PilotSightMarks marks, Vector3 at, float radius, Domains owner,
+                         Color white, float intensity, float rivalDim)
+        {
+            bool owned = owner is Domains.Jade or Domains.Ruby or Domains.Gold;
+            var color = owned && ctx.Colors ? ctx.Colors.GetDomainSignalColor(owner) : white;
+            marks.Add(at, radius, color, owned && owner != ctx.Domain ? intensity * rivalDim : intensity);
+        }
+    }
+
     /// <summary>IVY: every plant (CALLSIGNS.md §2, row 11), marked white at its heart.</summary>
     public sealed class FloraSight : PilotSightProvider
     {
@@ -251,8 +294,8 @@ namespace CosmicShore.Gameplay
     /// <summary>The sight behind each callsign. Null for a callsign whose sight is not built yet.</summary>
     public static class PilotSightProviders
     {
-        // Built: fifteen of the eighteen. RAMPART and HORNET wait on the prism carrying its shielded and danger states
-        // per instance (the shader's predicate needs them); NEEDLE waits on a registry of switches.
+        // Built: sixteen of the eighteen. RAMPART and HORNET wait on the prism carrying its shielded and danger states
+        // per instance (the shader's predicate needs them).
         static readonly PilotSightProvider Ensign = new PrismPredicateSight(PilotVision.Ensign);
         static readonly PilotSightProvider Manger = new MangerSight();
         static readonly PilotSightProvider Anvil = new CrystalSight(Element.Mass);
@@ -268,6 +311,7 @@ namespace CosmicShore.Gameplay
         static readonly PilotSightProvider Bandit = new VesselSight(rivals: true);
         static readonly PilotSightProvider Galleon = new GalleonSight();
         static readonly PilotSightProvider Flume = new FlumeSight();
+        static readonly PilotSightProvider Needle = new NeedleSight();
 
         public static PilotSightProvider For(PilotVision sight) => sight switch
         {
@@ -286,6 +330,7 @@ namespace CosmicShore.Gameplay
             PilotVision.Bandit => Bandit,
             PilotVision.Galleon => Galleon,
             PilotVision.Flume => Flume,
+            PilotVision.Needle => Needle,
             _ => null,
         };
     }
