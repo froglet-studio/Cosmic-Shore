@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-30-cell-py-check-now-watches-its-own-reads-015ddc",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-30T19:41:28+00:00",
+  "area": "Cell kit (Tools/Build/cell_kit)",
+  "summary": "cell.py --check now watches its own reads and fails on a repo file that the new cell_kit/inputs.py does not name; that list lets the ship gates skip the half-hour cell check on a branch that changes none of the files it reads (--full runs it anyway). Cell branches still run it in full.",
+  "branch": "claude/youthful-cerf-dqo36r",
+  "commit": "6a25f434d"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-30-new-skip-when-unchanged-the-cell-check-i-05a557",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-30T19:41:28+00:00",
+  "area": "Ship gates (Tools/Build/ship_gates.py)",
+  "summary": "New SKIP_WHEN_UNCHANGED: the cell check is skipped, with a SKIP line naming the trunk commit, when the tree differs from its merge-base with origin/bleeding-edge in none of the files cell_kit/inputs.py names; --full forces it. Why: half an hour a gate run on branches that touch no cell.",
+  "branch": "claude/youthful-cerf-dqo36r",
+  "commit": "6a25f434d"
+}
