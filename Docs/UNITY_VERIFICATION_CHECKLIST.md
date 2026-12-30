@@ -1929,6 +1929,20 @@ Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (aft
 72. **He Only Knows Three of Them**: is the boy's face clear between the strings?
 73. **It Has Been Following Us Since Crewe**: does the moon read as out of breath?
 
+## 🔴 Launch card: tapping a colour no longer leaves you beside the AI that Add AI placed (`claude/slingshot-launch-colour`, 2026-12-30, Yash) — EDIT-MODE TESTS RUN OUTSIDE UNITY ONLY, NOT PLAYED
+
+Yash, Slingshot I1 at 5:29 AM (flight `flight_Slingshot_Stoat_20261230_052906`): he and an AI both flew Gold, and he did not
+pick Gold. Proven by a test on the old code: pilot on Ruby, the third seat added with Add AI (it goes to Gold), then a Gold
+press on the card gives exactly that race, Gold, Jade, Gold. Add AI picks the team by itself but flagged the seat as placed by hand,
+so the AI did not leave when the pilot landed on its colour. NOT proven: what pressed Gold. No `[ArcadeLaunch]` line was
+sent, so nothing moved him after Start; the records hold nothing about presses on the card. The flight record now writes
+`domainPicks` (what picked the pilot's colour, by gamepad, press, memory, squad or challenge, and how long before Start), so the
+next one can be answered. Also fixed: three AI on one team came back as two on the next open.
+- [ ] Slingshot solo, 3 seats (press Add AI if there are only two): you on Ruby, AI on Jade and Gold. Tap Gold: the Gold AI moves to Ruby at once. Start: three colours, one pilot each.
+- [ ] Put an AI on your own colour on purpose (its seat card, your team), Start, come back, open Slingshot again: that AI is still beside you.
+- [ ] Rampage: you on Ruby, all three AI moved to Jade. Start, come back, open Rampage again: still three AI on Jade.
+- [ ] If you ever fly a colour you did not pick: send the play records (Send to Claude) and say which race. `domainPicks` in that flight names the cause.
+
 ## 🔴 Skim Race: scenery paint and the ring-seeing pilot (`claude/skim-race-env-colour-pilot`, 2026-12-29, Yash) — COMPILED OUTSIDE UNITY ONLY (`unity_refcompile` 0 project errors); EDIT-MODE TESTS NOT RUN, NOT PLAYED
 
 `SKIMRACE.md` §5f. Run `SceneryLookTests` and `PilotSightTests` first.

@@ -871,6 +871,7 @@ namespace CosmicShore.Gameplay
             for (int i = 0; i < _samples.Count && !anyHeld; i++) anyHeld = _samples[i].Held;
             sb.Append("\"pilot\":\"").Append(anyHeld ? "mixed" : "human").Append("\",");
             sb.Append("\"domain\":\"").Append(_domainName).Append("\",");
+            sb.Append("\"domainPicks\":\"").Append(_gameData ? Esc(_gameData.LaunchDomains.LocalPicks) : "").Append("\",");
             sb.Append("\"intensity\":").Append(intensity).Append(',');
             sb.Append("\"rivalDifficulty\":\"").Append(_gameData ? _gameData.RequestedAIDifficulty.ToString() : "").Append("\",");
             AppendRivalDifficulties(sb);
