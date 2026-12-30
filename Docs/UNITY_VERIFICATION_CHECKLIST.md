@@ -50742,3 +50742,27 @@ passes. No Unity compile, no EditMode test and no flight in Unity was run.
    is 1,200 u), and made about 1 bloom in five minutes.
 4. `StandoffController` finds its arena the same way (`no SpawnableStandoff in the scene; the AI gunners are not
    armed`): does the Console show that warning in Standoff?
+
+## 🔴 Scarab Rally: Track Forge laps behind a switch (2026-12-30, `claude/scarab-track-forge-laps`, NOT RUN IN EDITOR)
+
+Scarab Rally can race laps authored in Track Forge (`Docs/Studios/TRACK_FORGE.md`; `SCARABRALLY.md` "The Track Forge
+laps"). The laps here come from the tool's DEFAULT Scarab recipe (no track was confirmed), so the switch ships off and
+the mode still races the circuits of 2026-12-29. Verified outside Unity only: the reference compile, and
+`bash Tools/Build/scarab_rally_road_harness/run.sh --self-test` (the shipped lap, road and scenery code with
+`ScarabRallyRoadTests` and `ScarabRallyTrackForgeTests`, and fifteen negative controls). Nothing was flown.
+- [ ] Test Runner, EditMode: `ScarabRallyTrackForgeTests`, `ScarabRallyRoadTests`, `ScarabRallyCourseTests`,
+      `RaceCourseSourceTests`.
+- [ ] Switch OFF (as shipped): Scarab Rally at I1 to I4 is the same race as before (circle, loop, three lobes, five lobes).
+- [ ] Open `MinigameScarabRally.unity`, select the `ScarabRallyController` object, header **Track Forge laps**, tick
+      **Race Track Forge Laps**. Play I1 to I4 from the scene (or the arcade card): rings, road and scenery stand on the
+      new lap; the console has no "the rings raised are not the intensity N lap's" error and no "does not fit this
+      cell's shell" warning. If that warning shows, note the shell it prints: the laps were authored for 480 to 1,080 u.
+- [ ] The road at I3 and I4: it climbs, dives and leans. Kerbs and chevrons follow it without a visible jump; say
+      whether the berms (now on half the lap, 1,840 and 1,914 prisms) read as a road edge or as clutter, and the frame rate.
+- [ ] There are NO juke walls on these laps at any intensity (the rule needs a long straight). Say whether that is missed.
+- [ ] The start grid at each intensity: all four seats are on the road and face down it.
+- [ ] Fly one race per intensity and note the time (laps are 3, 3, 2, 2; the new I3 and I4 laps are 8,770 and 9,356 u
+      against 5,047 and 6,191 u).
+- [ ] One race per intensity with AI Scarabs: they finish, and stay on the road through the corner rings.
+- [ ] Two machines (or MPPM) with the switch on: both peers see the same road under the same rings.
+- [ ] The arcade card's preview still shows the circuits' rings (it follows `ScarabRallyTrackForgeData.Confirmed`, false).

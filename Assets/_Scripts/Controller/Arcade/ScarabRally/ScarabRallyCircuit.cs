@@ -22,6 +22,8 @@ namespace CosmicShore.Gameplay
         public int[] TurnSign;
         /// <summary>The sample each ring stands on, in race order. Ring 0 is the start line's.</summary>
         public int[] RingSamples;
+        /// <summary>True for a lap authored in Track Forge (<see cref="ScarabRallyTrackForge"/>), false for a circuit.</summary>
+        public bool TrackForge;
 
         public int Count => Points.Length;
         public int Wrap(int i) => ((i % Count) + Count) % Count;
@@ -173,6 +175,22 @@ namespace CosmicShore.Gameplay
             return Mathf.Sqrt(best);
         }
 
+        /// <summary>Fills <see cref="ScarabRallyLap.Radius"/> and <see cref="ScarabRallyLap.TurnSign"/> from the lap's
+        /// points, tangents and sides: the bend, measured over two samples either side so a fillet's first sample is
+        /// not read as a spike. One definition for the circuits and the Track Forge laps (<see cref="ScarabRallyTrackForge"/>).</summary>
+        public static void MeasureBends(ScarabRallyLap lap)
+        {
+            int n = lap.Count;
+            for (int i = 0; i < n; i++)
+            {
+                Vector3 bend = (lap.Tangents[(i + 2) % n] - lap.Tangents[(i + n - 2) % n]) / (4f * lap.Spacing);
+                float k = bend.magnitude;
+                lap.Radius[i] = k < 1f / Straight ? Straight : 1f / k;
+                float side = Vector3.Dot(bend, lap.Sides[i]);
+                lap.TurnSign[i] = lap.Radius[i] > StraightAbove ? 0 : (side >= 0f ? 1 : -1);
+            }
+        }
+
         // ── Construction ─────────────────────────────────────────────────────
 
         /// <summary>The closed polygon with each corner replaced by an arc of its radius (0 = keep the corner).</summary>
@@ -237,15 +255,7 @@ namespace CosmicShore.Gameplay
                 lap.Ups[i] = up;
                 lap.Sides[i] = Vector3.Cross(up, t);
             }
-            // The bend, measured over two samples either side so a fillet's first sample is not read as a spike.
-            for (int i = 0; i < n; i++)
-            {
-                Vector3 bend = (lap.Tangents[(i + 2) % n] - lap.Tangents[(i + n - 2) % n]) / (4f * spacing);
-                float k = bend.magnitude;
-                lap.Radius[i] = k < 1f / Straight ? Straight : 1f / k;
-                float side = Vector3.Dot(bend, lap.Sides[i]);
-                lap.TurnSign[i] = lap.Radius[i] > StraightAbove ? 0 : (side >= 0f ? 1 : -1);
-            }
+            MeasureBends(lap);
 
             // Ring 0 where the road has run straight for a start line's length behind it; the rest evenly round the lap.
             int start = 0, behind = Mathf.CeilToInt(280f / spacing), run = 0;

@@ -5,7 +5,9 @@ The tool that makes the tracks of the Time games. One page, six vessels, four in
 - **Live page:** https://claude.ai/artifact/RB57xU3Sf8nGHkaTe8xp7R (private to Yash until he shares it)
 - **Source:** `Docs/Studios/TrackForge/` (`index.html` the page, `track.js` the generator, `check.cjs` its checks)
 - **Asked for by:** Yash, 2026-12-30, after his talk with Garrett about the Time-game tracks
-- **Status:** round 1. The tool is built. No track is confirmed yet and nothing is built in Unity yet.
+- **Status:** round 1. The tool is built. No track is confirmed yet. Scarab Rally can race Track Forge laps since
+  2026-12-30 (authored from the default Scarab recipe, switch off; `SCARABRALLY.md` "The Track Forge laps"); the
+  other five games are not built.
 
 ## What was asked
 
@@ -111,6 +113,13 @@ centre at the origin and Unity's left-handed axes.
 | Scarab Rally | `ScarabRallyLap` (`Points`, `Tangents`, `Ups`, `Sides`, `Radius`, `RingSamples`) | Fill a lap from `centerline` in place of `ScarabRallyCircuit.Build`; road, walls, berms and scenery already read the lap |
 | Slingshot, Redline, Grizzly Time | `RaceCourseSource.Build` returning `List<RaceGate>` | A course source that returns gates from `stations`; the dressing that assumes straight legs of 380 u or more needs a look |
 | Switchback | `SwitchbackCourse.Generate` (gates) and `SwitchbackFeatureLayout` | Gates from `stations`; doors, keys, blocks and movers through `SetLayout` |
+
+**Scarab Rally is built this way (2026-12-30)** and is the pattern for the others: the recipe line in
+`Tools/Build/track_forge/scarab_rally_recipe.json`, a generator with a `--check` gate
+(`Tools/Build/author_scarab_rally_track_forge_assets.py`, which runs `track.js` in Node through
+`Tools/Build/track_forge/export_scarab_laps.cjs`), the laps as numbers in `ScarabRallyTrackForgeData.cs`, and a
+serialized switch on the controller whose default is whether the recipe was confirmed. To build a confirmed Scarab
+track: `python3 Tools/Build/author_scarab_rally_track_forge_assets.py --line "<the line from the tool>" --confirmed`.
 
 Each of these is its own session, one vessel at a time, after Yash confirms that vessel's track in the tool. Each
 changes a game other people's work sits on (Scarab Rally's circuits are from 2026-12-29), so each starts with

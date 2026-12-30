@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
-# Compile the SHIPPED Scarab Rally circuit, road and scenery (ScarabRallyCircuit, ScarabRallyRoad, ScarabRallyScenery, the
-# Skim Race set pieces the scenery calls) and their SHIPPED edit-mode tests (ScarabRallyRoadTests) against the Skim Race
+# Compile the SHIPPED Scarab Rally circuit, Track Forge laps, road and scenery (ScarabRallyCircuit, ScarabRallyTrackForge,
+# ScarabRallyRoad, ScarabRallyScenery, the Skim Race set pieces the scenery calls) and their SHIPPED edit-mode tests
+# (ScarabRallyRoadTests, ScarabRallyTrackForgeTests) against the Skim Race
 # harness's Unity shim and the Switchback harness's NUnit shim with Roslyn, and RUN every [Test] - no Unity.
 #
 #   bash Tools/Build/scarab_rally_road_harness/run.sh              # every test; exit 0 = all passed
-#   bash Tools/Build/scarab_rally_road_harness/run.sh --report     # each rung's measurements (lap, walls, prisms, colours)
+#   bash Tools/Build/scarab_rally_road_harness/run.sh --report     # each rung's measurements (lap, walls, prisms, colours),
+#                                                                  # for the circuits and then for the Track Forge laps
 #   bash Tools/Build/scarab_rally_road_harness/run.sh --dump DIR   # each rung's rings and prisms as CSV, for a picture
+#                                                                  # (I1.csv..I4.csv the circuits, TF1.csv..TF4.csv Track Forge)
 #   bash Tools/Build/scarab_rally_road_harness/run.sh --self-test  # the tests, plus negative controls that must FAIL
 #
 # Run from the repo root. Needs a .NET SDK (8+): DOTNET_ROOT, else ~/.dotnet, else the folder of `dotnet` on PATH.
@@ -37,7 +40,7 @@ build() {   # $1 = output name, $2 = main type, $3.. = replacements "Name.cs=pat
   : > "$OUT/files.rsp"
   for f in "$ROOT/Tools/Build/skimrace_sim_harness/UnityShim.cs" "$SW/ShimExtra.cs" "$SW/NUnitShim.cs" "$SW/TestRunner.cs" \
     "$HERE/Shim.cs" "$HERE/Report.cs" \
-    "$ROOT/Assets/_Scripts/Data/Enums/PrismKind.cs" "$A/Racing/RaceCourseGeometry.cs" \
+    "$ROOT/Assets/_Scripts/Data/Enums/PrismKind.cs" "$ROOT/Assets/_Scripts/Data/Enums/GameModes.cs" "$A/Racing/RaceCourseGeometry.cs" \
     "$A/Switchback/SwitchbackCourse.cs" "$A/Switchback/SwitchbackBlastRun.cs" "$A/Switchback/SwitchbackFeatures.cs" \
     "$A/Breakwater/BreakwaterStationBuilder.cs" "$A/Breakwater/BreakwaterCourse.cs" \
     "$A/Spearline/SpearlineSeals.cs" "$A/Spearline/SpearlineRuins.cs" \
@@ -45,7 +48,8 @@ build() {   # $1 = output name, $2 = main type, $3.. = replacements "Name.cs=pat
     "$ROOT/Assets/_Scripts/Controller/Environment/Spawning/FloraPlantingSite.cs" \
     "$A/ScarabRally/ScarabRallyCourse.cs" "$A/ScarabRally/ScarabRallyRuins.cs" "$A/ScarabRally/ScarabRallyCircuit.cs" \
     "$A/ScarabRally/ScarabRallyRoad.cs" "$A/ScarabRally/ScarabRallyScenery.cs" \
-    "$ROOT/Assets/_Scripts/Tests/Editor/ScarabRallyRoadTests.cs"; do
+    "$A/ScarabRally/ScarabRallyTrackForge.cs" "$A/ScarabRally/ScarabRallyTrackForgeData.cs" "$A/ScarabRally/ScarabRallyCourseSource.cs" \
+    "$ROOT/Assets/_Scripts/Tests/Editor/ScarabRallyRoadTests.cs" "$ROOT/Assets/_Scripts/Tests/Editor/ScarabRallyTrackForgeTests.cs"; do
     for r in "$@"; do [ "$(basename "$f")" = "${r%%=*}" ] && f="${r#*=}"; done
     [ -f "$f" ] && printf '"%s"\n' "$(native "$f")" >> "$OUT/files.rsp"
   done
@@ -91,4 +95,8 @@ mutate "the scenery may stand on the road" ScarabRallyScenery.cs 's/Mathf.Max(0f
 mutate "the scenery keeps Skim Race's colours" ScarabRallyScenery.cs 's/if (p.Domain != main) continue;/if (true) continue;/' 'if (true) continue;'
 mutate "Skim Race's track pieces count as scenery" ScarabRallyScenery.cs 's/ and <= SkimRaceSetPieces.Shell;/;/' '>= SkimRaceSetPieces.Cluster;'
 mutate "I1 is as dense as I4" ScarabRallyScenery.cs 's/{ 0.2f, 0.8f, 1f, 1f }/{ 1f, 1f, 1f, 1f }/' '{ 1f, 1f, 1f, 1f }'
+mutate "the Track Forge switch is ignored" ScarabRallyTrackForge.cs 's/if (trackForgeLaps)$/if (true)/' 'if (true)'
+mutate "a Track Forge lap that does not fit the shell is raced anyway" ScarabRallyTrackForge.cs 's/if (Fits(lap, inner, outer)) return lap;/if (lap != null) return lap;/' 'if (lap != null) return lap;'
+mutate "the authored up is not squared to the road" ScarabRallyTrackForge.cs 's/up = (up - t \* Vector3.Dot(up, t)).normalized;/up = up.normalized;/' 'up = up.normalized;'
+mutate "a Track Forge lap loses a ring" ScarabRallyTrackForgeData.cs 's/new\[\] { 0, 47, /new[] { 0, /' 'new\[\] { 0, 94,'
 echo "self-test OK"
