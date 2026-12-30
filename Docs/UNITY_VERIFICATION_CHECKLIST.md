@@ -298,6 +298,24 @@ is laid, its boost and its colours are unchanged. Record: `SQUIRREL_CRYSTAL_MORP
 6. Both on the same team, taking crystals close together: each crystal goes to its own pilot's ring.
 7. By eye, on the guest: the plates can now fly well over 60 u in about 0.4 s. Does it read as the crystal becoming the ring?
 8. The host's own pickups, and solo play, look as before.
+### 🔴 B45: launch after a long time in the menu (`claude/fix-menu-trail-launch-freeze`, 2026-12-30, Bidipta) — NOT OPENED IN UNITY, NOT PLAYED, NO GAIN MEASURED
+
+**What landed.** The vessels' trail is cleared behind the launch splash in slices sized to frames of about 250 ms
+(`SceneExitReleasePacer`, `GenericPoolManager.ReleaseAllActivePacedAsync`), the host holds the load for it up to 25 s
+(was 4 s), and a guest clears its own trail in the same seconds. No trail is capped. Full entry: `Docs/PartySystem/BUGS.md`,
+"B45 on a launch after a long menu".
+
+**Verify in editor.**
+1. Test Runner, EditMode: `SceneExitReleasePacerTests` and `PrismPoolReuseTests` pass.
+2. Two players in one party, two machines if possible. Both fly in freestyle for 30 to 40 minutes (the diag overlay's
+   Trail row, "Cell prisms", should pass 100,000), then launch Skim Race. Expect: the splash stays up for up to about 25 s
+   longer than a fresh launch, both players arrive, nobody gets "Host disconnected".
+3. `python3 Tools/Build/net_logs.py show 1` afterwards. Expect on the host a `trailRelease` mark with "back in Ns" and a worst
+   frame under 1 s; no `stall` near 9 s on either player; no `relayDrop` or `clientLeft`. If it says "cut short", note how many
+   were left: the hold is too short or the destroy is dearer than 0.15 ms a prism.
+4. Launch within a minute of reaching the menu. Expect no longer a wait than before and no `trailRelease` mark.
+5. Fly any match, return to the menu, launch again, with one Squirrel and one Dolphin. Expect no old trail drawn in the next
+   scene, new trail at its right size, colour and shield state, and no red error.
 
 ---
 

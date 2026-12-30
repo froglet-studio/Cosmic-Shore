@@ -54,7 +54,7 @@ Statuses: 🔴 open · 🟡 investigating · 🟢 fixed (commit) · ⚪ deferred
 | B42 | Pressing REJOIN right after a bounce does nothing ("Already transitioning - ignoring rejoin"), and a host loss reported during a recovery is dropped, leaving the player in a dead party that reads `InParty` (Garrett's re-host died "server didn't answer any BIND message" inside his bounce) | Fixed 2026-10-31: the Rejoin offer waits for the bounce to end, a join pressed during a transition waits for it (20 s), and a host loss during a transition is acted on when it ends if the link is still down (at most 3 recoveries in 90 s) | 🟡 |
 | B43 | A HOST with others in its party who presses Join or Spectate ends the party for all of them without a word (Caleb's spectate bounced Shombith; his join bounced Yash and Shombith) | Fixed 2026-10-31: refused before teardown with an authored toast (`PartyInviteController.leavePartyFirstToast`); accepting an invite is unchanged | 🟡 |
 | B44 | `NullReferenceException` in `PartyMemberService.SyncFromSession` 0.1 s after a join starts (belac x2, 2026-10-30) | Fixed 2026-10-31: the refresh reads the session after its await and stops when a transition has let it go | 🟡 |
-| B45 | The host's machine freezes long enough for Relay to drop it: one 82.6 s frame in a Maelstrom cell swap to Skein, one 39.6 s freeze on the menu after Regatta and a 14.6 s one during the re-host (all Garrett's machine; the other three did the same swap in 1.2-2.4 s) | Investigated 2026-10-31 (section below): not the prism lay's own work and not its clone watchdog; the frames are spent outside anything the game measures. Each stall now records focus, memory against RAM and async clones in flight (`stallContext`), so the next one names its cause. Open. 2026-12-22: two frames of 82.5 s and 142.2 s in Tollway on Soncub's editor, both in `EarlyUpdate.UpdateAsyncReadbackManager` while the editor filmed the match with Unity Recorder; both dropped Relay. 2026-12-28: a filmed match that runs under 20 fps now stops its film (`LiveVideoFrameFloor`), and each stall says whether a film was running (section below). Not proven on a GPU; the scene-load frames are 3-7 s on current logs. 2026-12-28: an 11.8 s script LateUpdate on Garrett's Skim Race return, just after the exit drain; the script markers of 2 Dec had never matched Unity's names, fixed 2026-12-30 (section below). Cause unknown. 2026-12-30: a 16.5 s frame in the Toy Box, a world preview that loaded nearly every creature; fixed in code, not played (section below). Open | 🔴 |
+| B45 | The host's machine freezes long enough for Relay to drop it: one 82.6 s frame in a Maelstrom cell swap to Skein, one 39.6 s freeze on the menu after Regatta and a 14.6 s one during the re-host (all Garrett's machine; the other three did the same swap in 1.2-2.4 s) | Investigated 2026-10-31 (section below): not the prism lay's own work and not its clone watchdog; the frames are spent outside anything the game measures. Each stall now records focus, memory against RAM and async clones in flight (`stallContext`), so the next one names its cause. Open. 2026-12-22: two frames of 82.5 s and 142.2 s in Tollway on Soncub's editor, both in `EarlyUpdate.UpdateAsyncReadbackManager` while the editor filmed the match with Unity Recorder; both dropped Relay. 2026-12-28: a filmed match that runs under 20 fps now stops its film (`LiveVideoFrameFloor`), and each stall says whether a film was running (section below). Not proven on a GPU; the scene-load frames are 3-7 s on current logs. 2026-12-28: an 11.8 s script LateUpdate on Garrett's Skim Race return, just after the exit drain; the script markers of 2 Dec had never matched Unity's names, fixed 2026-12-30 (section below). Cause unknown. 2026-12-30: a 16.5 s frame in the Toy Box, a world preview that loaded nearly every creature; fixed in code, not played (section below). 2026-12-30: a launch after 40 minutes in the menu froze 9.6 s with 161,322 trail prisms still alive; the trail is now cleared by frame length behind the splash, 25 s at most (section "B45 on a launch after a long menu"); not run in Unity. Open | 🔴 |
 | B46 | `ArgumentNullException` (Dictionary key) every time a match HUD rebuilds its domain panels while a seat has no name yet: 1,636 times on Garrett's client after Yash rejoined a Serpent match (2026-10-31, `gradi+shombith+yskha-20261031_173835`; Bug Ledger `E-376e5a6f8d`) | Fixed 2026-11-01: `MiniGameHUD.ResolveAIAvatarSprite` answers null for an empty name. Why the reclaimed seat had no name on another client is open (B47) | 🟡 |
 | B47 | A rejoin reclaims the seat (`clientApproved 4 rejoin`, `seatReclaimed ys1`) but the rejoining client logs `Double initialization not allowed!` from `VesselController.Initialize`, and another client sees that seat with no name (B46); the rejoiner left again 35 s later (same test) | Double init root-caused and fixed 2026-11-01 (`claude/mp-rejoin-b47`, section below): the seat claim re-ran `Initialize` on a vessel the roster had already initialised, so the rejoiner got no input, camera or HUD; the claim now hands the live hull over with `ChangePlayer`, as the pilot swap does. Not editor-verified. The missing name is NOT explained: it is `Player.Name` null on Garrett's machine, which pilot is unknown; a one-line warning now names it next time | 🟡 |
 | B48 | After the party lobby drops a host (`Party session gone server-side ... auto-recovering to solo session`), the menu's spawner logs `FindUnprocessedPlayerByOwnerClientId(0) returned NULL` and the pilot is never paired again; the next match seated a pilot who picked Jade on Gold, with no Jade column on the scoreboard (Yash, Thresher Time, 2026-11-07) | Fixed 2026-11-07 (section below): the session-gone recovery restarted the host IN PLACE on the live menu; it now takes the same teardown + Menu_Main reload + solo session as every other route back to a solo menu. Not editor-verified | 🟡 |
@@ -2934,6 +2934,49 @@ and that run wore a colour set other than Photic (`UIThemeLive.RepaintAll`, abou
 the new release and no wait, at 50,800 active prisms in all, had a 3.4 s load frame. Not measured: a guest, two
 machines, a build, a real 20-minute idle. The 21.9 s freeze on the menu after a return and the 72 s Cleave freeze are
 untouched; their cause is still unknown.
+
+**Superseded 2026-12-30:** the 12 ms a frame and the 4 s limit did not hold for a 40-minute menu; see the next section.
+
+### B45 on a launch after a long menu (2026-12-30): the trail is cleared by frame length, not 12 ms a frame
+
+**Seen** (`belac-20261229_172836`, Caleb hosting in his editor, `bleeding-edge` `8c817a6c97`, Skim Race after about 40
+minutes in the menu): `trailRelease cut short at 4.0s with 161322 of 171973 left`, then a 9.6 s frame. No guest was
+connected by then (`clientLeft 1` 19 s earlier), so nobody was dropped; a guest or Relay would have been at the limit.
+
+**Why the release of 2026-11-22 could not keep up.** It worked 12 ms a frame. Its stopwatch also missed the dear part:
+the pool keeps 300 prisms, so nearly all of a long trail is destroyed, and `Destroy` runs at the end of the frame.
+
+**Change.**
+- `SceneExitReleasePacer`: one allowance a frame for all trail pools, resized from the length of the frame before so
+  that a frame behind the splash lasts about 250 ms. Once the next scene is active, what is left goes at 64 a frame.
+- `GenericPoolManager.ReleaseAllActivePacedAsync`: overflow is destroyed directly, not reparented, deactivated and then
+  destroyed; newest first; its render entities go in one structural change a slice (`PrismRenderService.DestroyBatch`).
+- `trailReleaseMaxSeconds` 4 -> 25. It is a ceiling: a trail that is gone earlier holds nothing.
+- A guest starts clearing its own trail when its launch splash goes up (`SceneLoader.LaunchGame`), so it uses the host's
+  hold; before, it started when the host's load arrived. Nothing new crosses the wire.
+- The `trailRelease` mark now ends with the hold's worst frame.
+
+**What it should do, by arithmetic only.** At the two costs measured for a destroy on 2026-11-20 (57 and 150
+microseconds a prism) 171,973 prisms are 10 to 26 s of work, so about 12 to 32 s of hold; the dear end would still be
+cut at 25 s with roughly a fifth left. A 20,000-prism trail is 2 to 4 s. Not measured: there was no Unity editor.
+
+**How much of the 9.6 s is prisms.** Not known; no marker in that frame names them. Its markers nest, so they do not
+add up: `UpdatePreloading` 7756 ms holds the 6058 ms integrate, and `AwakeFromLoad` 1206 ms and the 1507 ms of first
+`Start`s are the new scene's own. That leaves at most about 6.5 s that could grow with the prisms alive, `GC.Collect`
+(1166 ms) included. The same machine's return to the menu four minutes later, with 3,319 trail prisms, had a worst load
+frame of 1.1 s, but that is a different scene.
+
+**The menu's trail itself is not capped, on purpose** (a design decision: LOCKED, Yash 2026-11-27 and Caleb 2026-11-19).
+By code reading the trail that reached 162,627 is most likely FREESTYLE's: on Desktop the lava lamp already waits at
+20,000 prisms in the cell (`lavaLampCellPrismBudget`), while freestyle never waits (`freestyleCellPrismBudget` 0). That
+session grew from 15,984 prisms at 495 s to 162,627 at 2,378 s, about 4,700 a minute. The options for the owners:
+
+| Option | What the player sees | Effect on the launch |
+|---|---|---|
+| A. Leave it | Nothing changes | The hold grows with time spent flying, up to 25 s; past that the load's frame grows again |
+| B. The freestyle pen waits at a budget (the field exists; 20,000 was tried 21-26 Nov and taken out: the trail stopped for good away from the cell) | The trail stops until something grazes it | At 20,000: a 2 to 4 s hold |
+| C. The oldest trail fades once the trail is long | The near trail always lays; the far end of a long flight is lost | At 40,000: a 3 to 8 s hold, and the menu's frame rate stops falling with time |
+| D. The oldest trail leaves only out of view or far from the pilot | The same as C, seldom noticed; flying back finds it gone | As C |
 
 ### B45 on the menu after a return (2026-11-21): not reproduced on one PC; the next freeze names its work
 
