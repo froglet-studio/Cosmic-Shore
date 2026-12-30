@@ -699,6 +699,7 @@ namespace EcologySyncHarness
                 myNca.Bite(3, new string('x', 400));
                 world.Run(3f);
                 Check(swarm.Live == 39 && swarm.HostSheds == 1 && swarm.Members[1] == 9, $"the host shed {swarm.HostSheds} member(s) for the guest's one kill (live {swarm.Live})");
+                Check(mine.Live == 39 && mine.Laid == 0 && mine.Shed == 0, $"the guest laid {mine.Laid} phantom member(s) and shed {mine.Shed} while the host's census caught up");
                 Check(nca.Bites == 2 && nca.Scars.Count == 2, $"the host took {nca.Bites} bites for the guest's two");
                 Check(nca.LastBiter == "", $"a bite reported under a name no player can have was credited to '{nca.LastBiter.Substring(0, Math.Min(8, nca.LastBiter.Length))}...'");
                 Settle(world, host);

@@ -65,6 +65,21 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 A guest killing swarm members (`claude/fix-guest-creature-desync`, 2026-12-30, Bidipta) — NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN IN UNITY, NOT PLAYED
+
+**What landed.** A guest no longer lays a member to replace one it just killed, and no longer reports the members it sheds
+to match the host as kills (`Docs/Multiplayer/BUGS.md`; hand test E9). No protocol change.
+**Proven without the editor.** `VirtualBodyWireTests` and the ecology sync harness; with the fix taken out, six cases fail.
+
+1. Test Runner, Edit Mode, `VirtualBodyWireTests`: all pass.
+2. Two players, same build, each with its own MPPM tag. Host: Toy Box, Cell Selector, the Swarm cell. The guest joins and
+   both fly to the same swarm. Turn on the Ecology log channel: each swarm logs its count every 10 s.
+3. The guest shoots ONE member. Expect: one member dies on each screen, one crystal on each, and for the next 10 s the
+   guest sees no new egg bloom followed by a second death.
+4. The guest shoots five or more quickly. Expect: both logs settle on the same count, lower by the number killed.
+5. Nobody shoots for two minutes. Expect: the two counts stay together and the swarm does not dwindle by one every second
+   or so (before the fix, any drop on the host could start that).
+
 ### 🔴 Editor waits: the Play snapshot copies only what Unity saves, git is asked once a session, the compile timer measures to usable (2026-12-28)
 
 Never opened in Unity: checked by the reference compile (editor configuration) and the ship gates only. Editor-only code; nothing that ships changes. Files: `Assets/_Scripts/Editor/PlayModeSOProtector.cs`, `Assets/_Scripts/Editor/FrogletTools/FrogletGit.cs`, `Assets/_Scripts/Editor/Diagnostics/BugHuntAutoSend.cs`, `CompileTimingMonitor.cs`, `DiagnosticsWindow.cs`.

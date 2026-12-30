@@ -290,6 +290,9 @@ to a population. Members per swarm are unchanged (Performance never changes the 
   there (a local proxy's `Fauna.ReportKill` runs; its client branch reaches the server's stats). The host is told
   (`FaunaStreamRequest.VirtualLoss`: the anchor, the member's element, the point) and sheds its own member nearest the
   point, of that element, WITHOUT credit - so the kill counts once.
+- Until the census shows that loss the guest does not lay to replace it (`PendingVirtualLosses`: let go when the census
+  drops, or after 4 s, so a loss the host never applies is laid back). Only a kill is reported: a member a puppet sheds
+  to match the census is not (`SwarmFauna.ShedProxy`).
 - What is each peer's own: every member's individual path inside the body (like a plant's shape).
 
 **The NCA creature** (`NcaCreatureFauna.Replication.cs`):
