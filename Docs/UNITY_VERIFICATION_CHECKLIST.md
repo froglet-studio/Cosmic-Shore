@@ -213,6 +213,38 @@ types were missing); no Unity compile; no play.
 4. Repeat step 2 for Kraken, Moth Court, Siphonophore, Showcase and Shapeshifters.
 5. Shapeshifters world: take the loose artifact with RB and stay within 60 units of a shapeshifter holding a real animal's
    form for 2.5 s. It becomes that animal, with no visible hitch.
+### 🔴 Fauna prism scan: a creature's sense costs less among many prisms (`claude/fix-fauna-prism-scan-spikes`, 2026-12-30, Bidipta) — NOT COMPILED IN UNITY, NOT PLAYED, FRAME TIME NOT MEASURED
+
+**From** a capture on 2026-12-29 (Caleb's machine `belac`, Menu_Main, ~177,000 prism entities, 18 fps, window unfocused,
+a second preview camera on, so a worst case and not a clean number): `LightFauna.Tick.PrismScan` p95 59.8 ms, max
+69.9 ms; `LightFauna.Feed` max 57.5 ms.
+
+**What landed.** (1) `PrismSpatialIndex.QuerySphere` / `QuerySegment`: a bucket walk of more than 64 buckets runs as
+`BucketCapsuleScanJob` (Burst), same hits in the same order. An 82 u sense covers ~10,000 buckets; past ~10,000 index
+slots the query stops using the Burst linear pass and walked those buckets in managed code, per creature. (2)
+`FaunaPrismScan` (out of `LightFauna.UpdateBehavior`) skips work that cannot change the answer: a creature that does
+not graze ignores plain prisms before reading their transform, and a health prism that is neither nearer than the best
+meal nor inside the separation radius is not asked whether it is food. The next-bite search
+(`FindNearestEdibleInFeedingRange`) checks distance before food. Ranges, creatures, prisms and cadence are unchanged.
+
+**Checked without Unity:** `FaunaPrismScanTests` (new scan against the old loop) passes 12 of 12 on engine stubs, and
+fails on three deliberately broken copies of the scan. The new order test for the Burst walk has NOT run.
+`unity_refcompile`: editor configuration has no error in the changed files; the player configuration exits 1 on 33 errors, 0 of
+them in changed files (Unity packages that could not be downloaded), so the compile check is NOT complete.
+
+**Needs the editor:**
+- [ ] It compiles; EditMode `FaunaPrismScanTests` and `PrismSpatialIndexTests` pass (the new one is
+      `WideBucketWalk_MatchesTheManagedWalk_InOrder`).
+- [ ] Before and after, the same protocol twice, on the parent commit and on this one: Code Optimization Release, Burst
+      on, no second camera, window focused, Menu_Main played for the same time (10 minutes or more, so the cell
+      fills), then `capture fauna_before 15` / `capture fauna_after 15`, then
+      `python3 Tools/Build/perf_capture_report.py before.json after.json`. Compare `LightFauna.Tick.PrismScan` and
+      `LightFauna.Feed` (p95, max); `PrismSpatialIndex.BucketScan` and `.LinearScan` split the query from the loop.
+      Note the prism count in both: runs with different counts do not compare.
+- [ ] Menu and one fauna-heavy game: light fauna still graze, keep apart and hunt as before; same with a guest.
+
+**Still open:** each creature still reads the transform of every prism it may eat in range, and a bite still pays
+for the prisms it consumes. If `PrismScan` stays high while `BucketScan` is small, that read is what is left.
 
 ### 🔴 Editor waits: the Play snapshot copies only what Unity saves, git is asked once a session, the compile timer measures to usable (2026-12-28)
 

@@ -536,6 +536,26 @@ namespace CosmicShore.Gameplay
             _mouth = mouthGO.transform;
         }
 
+        /// <summary>This creature's own answers to <see cref="FaunaPrismScan"/>.</summary>
+        readonly struct PrismScanRules : IFaunaPrismScanRules
+        {
+            readonly LightFauna _self;
+            public PrismScanRules(LightFauna self) => _self = self;
+
+            public bool IsEdible(Prism prism, Vector3 position) => _self.IsEdibleForHerbivore(prism, position);
+
+            /// <summary>Another creature's body shows up in the scan as its child HealthPrisms, so ask the owning Fauna
+            /// (the BASE class: a predator eats ANY prey species). A predator's own body resolves to itself, and other
+            /// predators are neighbours, not prey. Domain is ignored: predation is a diet, not a team fight.</summary>
+            public bool IsHuntedBody(HealthPrism body)
+            {
+                var prey = body.ResolveOwnerFauna();
+                return prey && prey != _self && FaunaDiets.IsPrey(prey.Diet);
+            }
+
+            public bool IsOwnDomain(HealthPrism body) => body.LifeForm && body.LifeForm.domain == _self.domain;
+        }
+
         void UpdateBehavior()
         {
             if (!data || _withering)
@@ -668,7 +688,6 @@ namespace CosmicShore.Gameplay
             // Intentional feeding: the tick SELECTS the nearest edible prism; the actual
             // approach → face → suction sequence runs per-frame in UpdateFeeding.
             Prism feedCandidate = null;
-            float bestFeedSqr = float.PositiveInfinity;
 
             // Aggression 2 drops friendly avoidance (same-domain ships, fauna, and
             // health prisms stop contributing to separation). Cross-domain entities
@@ -704,115 +723,21 @@ namespace CosmicShore.Gameplay
             }
 
             // --- Prism populations via the spatial index -------------------------
-            // Snapshot of live prisms in range (Fauna.PrismScratch). Entries can be
-            // consumed/predated by our own side effects mid-loop, so each is
-            // re-checked - the same contract collider snapshots had.
+            // Trail and flora prisms and other creatures' bodies: the nearest edible one is the meal, the rest push
+            // (FaunaPrismScan; this creature's own rules answer it through PrismScanRules).
             using (s_TickPrismScanMarker.Auto())
             {
-                // A full cell puts hundreds to thousands of prisms inside the detection radius and this loop visits
-                // every one of them for every creature, so each position is read ONCE: this creature's before the
-                // loop (it does not move during its own tick) and each prism's once per visit. Not the spatial
-                // index's copy: for about 9% of the prisms sensed in the menu cell it is more than 1 cm off the
-                // transform (up to 34 m, measured 2026-11-26), which would move the meal and the separation push.
                 Vector3 myPosition = transform.position;
                 var spatialIndex = PrismSpatialIndex.EnsureInstance();
                 int prismCount = spatialIndex != null && spatialIndex.IsAvailable
                     ? spatialIndex.QuerySphere(myPosition, detectionRadius, PrismScratch)
                     : 0;
 
-                for (int pi = 0; pi < prismCount; pi++)
-                {
-                    var prism = PrismScratch[pi];
-                    if (!prism || prism.destroyed) continue;
-
-                    Vector3 prismPosition = prism.transform.position;
-                    Vector3 diff = myPosition - prismPosition;
-                    float sqr = diff.sqrMagnitude;
-                    if (sqr <= 0f) continue;
-
-                    // Predator diet: hunt herbivore fauna. Another creature's body shows up
-                    // here as its child HealthPrisms, so walk up to the owning Fauna (only
-                    // HealthPrisms can be fauna bodies - plain prisms skip the walk). We match
-                    // the Fauna BASE (not LightFauna) so a predator eats ANY herbivore species
-                    // - LightFauna (brittlestar) and Boid (tadpole) alike. The creature is the
-                    // nearest Fauna ancestor of its body prisms, so managers (also Fauna,
-                    // but with no body in the scene) are never returned. A predator's own body
-                    // resolves to `this` and is skipped; other predators (FaunaDiets.IsPrey false)
-                    // are neighbors, not prey, so predators don't cannibalize. Predation
-                    // ignores domain - it is a diet relationship, not a team fight - so
-                    // predators always have prey even in a single-domain cell.
-                    if (diet == FaunaDiet.Predator && prism is HealthPrism preyBody)
-                    {
-                        // Stamped owner (field read) instead of a GetComponentInParent walk
-                        // per neighbor per tick; the walk-and-backfill fallback preserves
-                        // the nearest-Fauna-ancestor semantics for unstamped species.
-                        var prey = preyBody.ResolveOwnerFauna();
-                        if (prey && prey != this && FaunaDiets.IsPrey(prey.Diet))
-                        {
-                            // Prey bodies never repel a hunting predator — a shark doesn't
-                            // avoid its dinner. Environment prisms (flora / trails / other
-                            // predators) keep their separation push below, so the predator
-                            // still maneuvers around obstacles to reach its prey. The actual
-                            // kill is mouth-driven: TryDevourPreyAtMouth (per-frame) devours
-                            // prey within a danger-prism length of the mouth.
-                            neighborCount++;
-                            continue;
-                        }
-                        // Not prey (flora / another predator's body): predators don't eat
-                        // prism mass, so fall through for separation only - the consume
-                        // calls below are gated to Herbivore.
-                    }
-
-                    // Handle other fauna/health prisms
-                    if (prism is HealthPrism otherHealthBlock)
-                    {
-                        neighborCount++;
-
-                        // Herbivore: one edibility check per prism decides BOTH roles —
-                        // FOOD ATTRACTS AND NEVER REPELS (edible prisms are feed candidates,
-                        // exempt from separation), while non-edible mass (own canopy, the
-                        // nucleus claim, fauna bodies) keeps pushing us away. Flora are
-                        // HealthPrisms, so before this split a brittlestar's own food
-                        // repelled it from separationRadius (70) out while feeding needed
-                        // consumeRadius (40) — approach geometry decided whether it ever ate,
-                        // which read as "swims past a lot of mass before feeding".
-                        // (The diet rule is spatialized through Cell.IsPreyForHerbivore —
-                        // see IsEdibleForHerbivore. Intentional feeding: don't vacuum;
-                        // remember the NEAREST edible prism, UpdateFeeding approaches it,
-                        // turns to face it, and only then starts the suction.)
-                        if (diet == FaunaDiet.Herbivore && IsEdibleForHerbivore(prism, prismPosition))
-                        {
-                            // A painted prism ranks closer (PaintedPrey: an Angler's paint is preferred, never forced).
-                            float rank = PaintedPrey.Rank(prism, sqr);
-                            if (rank < bestFeedSqr)
-                            {
-                                bestFeedSqr = rank;
-                                feedCandidate = prism;
-                            }
-                            continue;
-                        }
-
-                        bool sameDomain = otherHealthBlock.LifeForm && otherHealthBlock.LifeForm.domain == domain;
-
-                        if (sqr < separationRadiusSqr && !(dropFriendlyAvoidance && sameDomain))
-                            separation += diff / sqr;
-
-                        continue;
-                    }
-
-                    // Handle blocks (trail prisms) — same spatialized diet rule as above
-                    // (plain prisms never contributed separation here, so only the
-                    // feed-candidate role applies).
-                    if (diet == FaunaDiet.Herbivore)
-                    {
-                        float rank = PaintedPrey.Rank(prism, sqr);
-                        if (rank < bestFeedSqr && IsEdibleForHerbivore(prism, prismPosition))
-                        {
-                            bestFeedSqr = rank;
-                            feedCandidate = prism;
-                        }
-                    }
-                }
+                var scan = FaunaPrismScan.Run(PrismScratch, prismCount, myPosition, diet, separationRadiusSqr,
+                    dropFriendlyAvoidance, separation, new PrismScanRules(this));
+                separation = scan.Separation;
+                neighborCount += scan.Neighbors;
+                feedCandidate = scan.Meal;
             }
 
             // Herbivore intent: adopt the tick's nearest edible prism as the feed target
@@ -1057,15 +982,18 @@ namespace CosmicShore.Gameplay
             var spatialIndex = PrismSpatialIndex.EnsureInstance();
             if (spatialIndex == null || !spatialIndex.IsAvailable) return null;
 
-            int found = spatialIndex.QuerySphere(transform.position, _consumeRadius, FeedScratch);
+            Vector3 myPosition = transform.position;
+            int found = spatialIndex.QuerySphere(myPosition, _consumeRadius, FeedScratch);
             Prism best = null;
             float bestSqr = float.PositiveInfinity;
             for (int i = 0; i < found; i++)
             {
                 var prism = FeedScratch[i];
-                if (!IsEdibleForHerbivore(prism)) continue;
-                float d = (prism.transform.position - transform.position).sqrMagnitude;
-                if (d < bestSqr) { bestSqr = d; best = prism; }
+                if (!prism || prism.destroyed) continue;
+                // Distance first: a prism no nearer than the best meal so far need not be asked whether it is food.
+                Vector3 prismPosition = prism.transform.position;
+                float d = (prismPosition - myPosition).sqrMagnitude;
+                if (d < bestSqr && IsEdibleForHerbivore(prism, prismPosition)) { bestSqr = d; best = prism; }
             }
             return best;
         }
