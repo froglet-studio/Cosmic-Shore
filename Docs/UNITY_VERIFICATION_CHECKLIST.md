@@ -50572,6 +50572,9 @@ Edit-mode tests to run: `GrizzlyTriggerBombTests`, `GrizzlyTimeKegsTests`, `Griz
 - [ ] **Two machines (or MPPM)**: each peer sees the other's bomb planted in the same place and popped at the same
       moment; both powder bars agree after ten pops. A tap near 0.2 s may plant on one peer and throw on the other: say if seen.
 - [ ] Console clean: no `[GrizzlyTriggerBomb]` errors.
+- [ ] **Wide Pop (Space level 5, added the same day):** the Trigger Bombs card reads "Wide Pop" as its upgrade. At
+      Space 5, pop a planted bomb about 20 u behind you: powder comes back. Below Space 4 the same late pop gives none.
+      The card's upgraded icon still shows the old shield-in-a-blast art.
 
 ## 🔴 Scarab: Mass-Space AI search in Tollway and Wrecking Ball flew nothing (2026-12-27, `claude/ai-train-scarab-massspace-1227`, NOT RUN IN EDITOR)
 

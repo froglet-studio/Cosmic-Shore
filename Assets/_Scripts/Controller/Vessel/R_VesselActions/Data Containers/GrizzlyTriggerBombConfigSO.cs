@@ -80,6 +80,8 @@ namespace CosmicShore.Gameplay
         float cleanPopRefund = 0.2f;
         [SerializeField, Tooltip("How squarely forward a clean pop's throw must point: the least dot product of the throw's direction and the nose. 0.5 = within 60 degrees of the nose.")]
         [Range(-1f, 1f)] float cleanPopMinForward = 0.5f;
+        [SerializeField, Min(0f), Tooltip("SPACE level 5, Wide Pop: the clean pop's radius while the pilot's Space upgrade is live (world units). It never narrows the clean pop, and a pop still has to be inside the blast.")]
+        float widePopRadius = 25f;
 
         [Header("Rush launch (B: along the nose through the blast)")]
         [SerializeField, Tooltip("While a Grizzly Rush burst (B) is live, a blast that catches the pilot throws them ALONG THE NOSE instead of away from the bomb, whatever side the bomb is on (the design owner's ask, 2026-11-25; first built on the branch grizzly-v4). Same strength and falloff as the away launch. Off = Rush changes nothing.")]
@@ -170,6 +172,12 @@ namespace CosmicShore.Gameplay
         public float PlantSizeFloor => plantSizeFloor;
         public float CleanPopRadius => cleanPopRadius;
         public float CleanPopRefund => cleanPopRefund;
+        public float WidePopRadius => widePopRadius;
+
+        /// <summary>How far behind the hull a bomb may be for its pop to be clean: <see cref="CleanPopRadius"/>, or the
+        /// wider <see cref="WidePopRadius"/> while the pilot's Space level-5 upgrade (Wide Pop) is live.</summary>
+        public float CleanPopRadiusFor(bool widePop) =>
+            widePop && cleanPopRadius > 0f ? Mathf.Max(cleanPopRadius, widePopRadius) : cleanPopRadius;
         public bool RushLaunchesForward => rushLaunchesForward;
         public float RushLaunchGraceSeconds => rushLaunchGraceSeconds;
         public AOEExplosion[] AoePrefabs => aoePrefabs;
@@ -217,13 +225,14 @@ namespace CosmicShore.Gameplay
         /// Is this a CLEAN POP: the hull inside the blast (<paramref name="blastRadius"/>), the bomb within
         /// <see cref="CleanPopRadius"/> of it, and the throw (<see cref="LaunchDirection"/>) pointing forward by at
         /// least <c>cleanPopMinForward</c>? A bomb still ahead of the nose throws the pilot back, so it is never
-        /// clean; neither is one popped from the blast's far edge. Pure; edit-mode tested.
+        /// clean; neither is one popped from the blast's far edge. <paramref name="widePop"/> is the pilot's Space
+        /// level-5 upgrade: the same rule from further away (<see cref="CleanPopRadiusFor"/>). Pure; edit-mode tested.
         /// </summary>
-        public bool IsCleanPop(Vector3 bombToHull, Vector3 hullForward, bool rushing, float blastRadius)
+        public bool IsCleanPop(Vector3 bombToHull, Vector3 hullForward, bool rushing, float blastRadius, bool widePop = false)
         {
             if (cleanPopRadius <= 0f || cleanPopRefund <= 0f) return false;
             float d = bombToHull.magnitude;
-            if (d > blastRadius || d > cleanPopRadius) return false;
+            if (d > blastRadius || d > CleanPopRadiusFor(widePop)) return false;
             return Vector3.Dot(LaunchDirection(bombToHull, hullForward, rushing), hullForward.normalized) > cleanPopMinForward;
         }
 
