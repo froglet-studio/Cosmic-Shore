@@ -38,6 +38,23 @@ namespace CosmicShore.Gameplay
 
         public event Action<Domains, Domains> OnTeamChanged;
 
+        /// <summary>
+        /// The paint this prism wears (<see cref="PrismLook"/>): its domain's own, or the scenery paint of a mode's
+        /// environment. Photons only; no rule reads it. A stolen prism is a pilot's mass and goes back to its
+        /// domain's paint, and environment-pool reuse resets it.
+        /// </summary>
+        public PrismLook Look { get; private set; }
+
+        /// <summary>Change the paint with no transition (a lay states it before the prism is first seen).</summary>
+        public void SetLook(PrismLook look)
+        {
+            if (Look == look) return;
+            Look = look;
+            if (!materialAnimator) materialAnimator = GetComponent<MaterialPropertyAnimator>();
+            if (materialAnimator && TryResolveMaterials(currentDomain, out var trans, out var opaque))
+                materialAnimator.BindMaterialsImmediate(trans, opaque);
+        }
+
         private void Awake()
         {
             prism = GetComponent<Prism>();
@@ -50,8 +67,8 @@ namespace CosmicShore.Gameplay
             {
                 Domain = domain;
                 materialAnimator.UpdateMaterial(
-                    _themeManagerData.GetTeamTransparentBlockMaterial(domain),
-                    _themeManagerData.GetTeamBlockMaterial(domain)
+                    _themeManagerData.GetTeamTransparentBlockMaterial(domain, Look),
+                    _themeManagerData.GetTeamBlockMaterial(domain, Look)
                 );
             }
         }
@@ -62,6 +79,7 @@ namespace CosmicShore.Gameplay
             if (!materialAnimator) materialAnimator = GetComponent<MaterialPropertyAnimator>();
 
             currentDomain = Domains.Blue;
+            Look = PrismLook.Domain;
 
             if (!TryResolveMaterials(Domains.Blue, out var trans, out var opaque))
             {
@@ -120,6 +138,9 @@ namespace CosmicShore.Gameplay
             // The steal's DETAIL LEVEL (Docs/PRISM_ANIMATION.md §4.12): close to the viewer and within the
             // budget, the old colours SHED off the prism as a skin and the prism takes its new colour at
             // once; otherwise the ordinary grade. Squinted at, the two are the same transition.
+            // Stolen mass is a pilot's: it wears the thief's own colour, never the scenery paint it was laid in.
+            // Set without a rebind; the team change below binds the new materials.
+            Look = PrismLook.Domain;
             if (TryShed(newDomain)) nextGradeSeconds = 0f;
 
             ChangeTeam(newDomain);
@@ -165,23 +186,23 @@ namespace CosmicShore.Gameplay
             var props = prism.prismProperties;
             if (props.IsDangerous)
             {
-                transparent = _themeManagerData.GetTeamTransparentDangerousBlockMaterial(domain);
-                opaque = _themeManagerData.GetTeamDangerousBlockMaterial(domain);
+                transparent = _themeManagerData.GetTeamTransparentDangerousBlockMaterial(domain, Look);
+                opaque = _themeManagerData.GetTeamDangerousBlockMaterial(domain, Look);
             }
             else if (props.IsShielded)
             {
-                transparent = _themeManagerData.GetTeamTransparentShieldedBlockMaterial(domain);
-                opaque = _themeManagerData.GetTeamShieldedBlockMaterial(domain);
+                transparent = _themeManagerData.GetTeamTransparentShieldedBlockMaterial(domain, Look);
+                opaque = _themeManagerData.GetTeamShieldedBlockMaterial(domain, Look);
             }
             else if (props.IsSuperShielded)
             {
-                transparent = _themeManagerData.GetTeamTransparentSuperShieldedBlockMaterial(domain);
-                opaque = _themeManagerData.GetTeamSuperShieldedBlockMaterial(domain);
+                transparent = _themeManagerData.GetTeamTransparentSuperShieldedBlockMaterial(domain, Look);
+                opaque = _themeManagerData.GetTeamSuperShieldedBlockMaterial(domain, Look);
             }
             else
             {
-                transparent = _themeManagerData.GetTeamTransparentBlockMaterial(domain);
-                opaque = _themeManagerData.GetTeamBlockMaterial(domain);
+                transparent = _themeManagerData.GetTeamTransparentBlockMaterial(domain, Look);
+                opaque = _themeManagerData.GetTeamBlockMaterial(domain, Look);
             }
             return transparent != null && opaque != null;
         }

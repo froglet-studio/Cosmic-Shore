@@ -11,9 +11,6 @@ LB (keyboard V) for the local pilot only, fades the strength, weights a runtime 
 publishes `_PilotVisionStrength / Sight / Domain / Volume`. The prism sights are answered in
 `PrismDestructionSight.hlsl` after the existing composition (no slot in Lit's peer bank, no graph edit); MANGER's
 volume is in the shader with no provider yet; RAMPART and HORNET need prism states the instance does not carry yet.
-NEEDLE's sight was built 2026-12-29 (`NeedleSight`): it marks every gate ring standing (`RaceGateRing.Live`), the
-pilot's next one brightest; Scarab switches and goals are not marked yet. A game can seat a callsign for its match
-(`ModePilots`: Scarab Rally seats NEEDLE), for the local human only; a deployed squad's seat keeps its slot's pilot.
 Crystal and vessel marks are one instanced draw (`PilotSightMarks`, `PilotSightMark.shader`); the cost is not
 measured yet. Until §6 step 2 lands on Shombith's `PilotSO`, a tester picks the sight on the set's **Unassigned
 Sight**. The hull plate (the one shared bit) waits on where each hull's plate sits (/vessel-model). Hand tests:
@@ -30,6 +27,16 @@ in a scrolled column. FLUME (18) has its sight too: `FlumeSight` traces every li
 **Built 2026-11-07 ([`INVENTORY.md`](INVENTORY.md) §3).** Every pilot is now a unique person (`PilotRecord`) in the
 account's crew: a name, human plus two animals, a faction, a homeworld, a backstory and a growing chronicle, on one
 callsign. A squad seat and the Hangar seat hold the person; the match still plays the callsign.
+
+**Built 2026-12-29 (Yash, `claude/skim-race-env-colour-pilot`, unverified in the editor): NEEDLE, and a mode that
+seats its sight.** `NeedleSight` marks every drawn race ring (`RaceGateRing.Live`) and Scarab switch
+(`ScarabSwitch.Live`) with a halo the size of its mouth, in its owner's domain colour, another domain's at
+`needleRivalDim` (0.35); goals have no live list yet. `CallsignSet.objectiveSights` (rows in
+`author_callsign_assets.py` `OBJECTIVE_SIGHTS`) names, per game mode, the sight seated for the local pilot whatever
+the Hangar seat holds: Skim Race and Scarab Rally seat NEEDLE, so LB lights the rings a Time game asks the pilot to
+thread. The Hangar seat is not written and a squad's seat is untouched. **This puts a mode above the player's own
+pilot choice in the listed modes: queued for Garrett's `/approve`.** Sixteen of the eighteen sights are built
+(RAMPART and HORNET wait on per-instance prism states).
 
 **Decided since (Garrett, 2026-10-28): a pilot is a person layered on a callsign.** The eighteen `PilotSO`s above are
 the **callsigns**: the ability and the sight, shared by every crew. A pilot in your Ark crew is a unique person (name,

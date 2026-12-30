@@ -24,14 +24,15 @@ and the first DOMAIN whose lead runner threads the last ring wins (golf: finish 
 | A well-defined, readable track made with prisms that does not look like Skim Race's and is designed round the Scarab's movement | A road to fly INSIDE (Skim Race lays a plate to ride over): kerb studs, floor chevrons, berms outside the corners | `ScarabRallyRoad` |
 | At the higher intensities the roll (the juke: a 40 u sideways dash with a 360 degree roll) is needed to dodge obstacles, not only to pass rings | Juke walls: pairs of slabs that close one half of the road and then the other. 2 / 4 / 6 pairs a lap from I2; from I3 they overlap the centre line and carry danger bars | `ScarabRallyRoad.LayWalls` |
 | "4 occurrences like in Skim Race, to try distances, based on intensity" | Read as: four per-intensity course LENGTHS, Skim Race's own four targets. Each rung has its own lap length and lap count (the table below) | `ScarabRallyCourseSource.AuthoredGateTarget` |
-| Environmental objects in shades of Blue with a slight tint of Jade, Gold and Ruby, so the real rings and switches stand out | Road, walls and berms are Blue. Scenery is Skim Race's sculptures with each piece's main colour turned Blue and its accent kept (67-74% Blue by prism count). The chevrons alone are Jade, Ruby and Gold, one colour a ring leg. The I4 ruins are two Blue to one tinted | `ScarabRallyScenery.Recolour`, `scarabRuinDomains` |
-| A pilot auto-selected for this Time game, so the sight on LB makes the rings more visible | NEEDLE is seated for the local pilot, and NEEDLE's sight (not built before) now marks every gate ring through mass, the next one brightest | `ModePilots`, `NeedleSight` |
+| Environmental objects in shades of Blue with a slight tint of Jade, Gold and Ruby, so the real rings and switches stand out | Road, walls and berms are Blue prisms. The scenery and the I4 ruins wear the Skim Race session's scenery paint (`Time Game Scenery Look`: Blue with a 0.22 tint of each prism's own colour), set on the controller. The chevrons alone are plain Jade, Ruby and Gold, one colour a ring leg | `scarabSceneryLook`, `ScarabRallyController.ResolveSceneryLook` |
+| A pilot auto-selected for this Time game, so the sight on LB makes the rings more visible | NEEDLE is seated for the local pilot and its sight marks every gate ring. Both are the Skim Race session's work (`claude/skim-race-env-colour-pilot`), which already lists Scarab Rally; nothing was added here | `CallsignSetSO.objectiveSights`, `NeedleSight` |
 
-**Interpretations to confirm.** (1) "4 occurrences" as four race lengths. (2) "Slight tint": a prism's colour is its
-domain and kind and nothing else, so there is no per-prism tint to set; the tint is the accent share of each piece. If
-the Skim Race session (`claude/skim-race-env-colour-pilot`, not pushed when this was written) adds a real tint, the
-scenery adopts it in `Recolour`. (3) Skim Race's cell life per intensity (flora and fauna configs tied to its ribbon)
-is NOT brought over: the scenery here is the laid sculptures and the I4 ruins.
+**Interpretations to confirm.** (1) "4 occurrences" as four race lengths. (2) The tint is the Skim Race session's
+paint, worn by the scenery and the ruins only; the road, walls and berms are plain Blue prisms, so that an obstacle
+reads as an obstacle. With no look on the controller the scenery falls back to a recolour by domain (each piece's
+main colour Blue, its accent kept: `ScarabRallyScenery.Recolour`). The scene's cell config is shared with other races
+and was not given the look, so the cell's own flora and fauna are not tinted here. (3) Skim Race's cell life per
+intensity (flora and fauna configs tied to its ribbon) is NOT brought over.
 
 ## The loop, in the Scarab's own terms
 
@@ -188,10 +189,9 @@ before the ruins; the ruins stand outside the lane the AI flies, but that was no
     road beside rings that are not), and lays road, ruins and scenery with `PrismTrailBuilder.LayOne` under its own
     owner ids, released on despawn. All of it is laid in the scene's one `scarabRuinPrismPrefab`, so the scene did
     not change.
-  - **Platform, shared (Affects: the Skim Race session, anyone on pilots):** `ModePilots` (one row a game: the
-    callsign it seats), read by `VesselPilotLoadout` for the local human's seat (a deployed squad's seat keeps its
-    slot's pilot); `NeedleSight` and `RaceGateRing.Live`, so NEEDLE's sight marks every gate ring of every gate race.
-    A pilot is a sight and a portrait, photons only, so the vessel flies the same.
+  - **Reused from the Skim Race session:** the pilot a game seats (`CallsignSetSO.objectiveSights`, read by
+    `VesselPilotLoadout`), `NeedleSight` with `RaceGateRing.Live`, and the scenery paint (`SceneryLookSO`, `PrismLook`).
+    This branch merges `claude/skim-race-env-colour-pilot` and adds only the `scarabSceneryLook` field.
 - **From before:** `ScarabRallyCourse` (the Scarab's constants and the ring juke), `ScarabRallyRuins`.
 - All the assets come from `Tools/Build/author_scarab_rally_assets.py` (on `hull_time_race.py`).
 
@@ -246,8 +246,6 @@ s at I2 and 162-172 s at I4, every race finished. This changes the mode's AI, ne
   lap, from the last ring back to the first, is not fenced.
 - **Card art and the sight-line audit still draw the open walk** (`card_art_harness`, `sight_line_audit` call
   `ScarabRallyCourse.ForIntensity`). `/cardart` needs a recipe on `ScarabRallyCircuit` to show the circuit.
-- The mode-seated pilot follows `GameDataSO.GameMode`; check the menu vessel shows the Hangar's pilot again after a
-  race (the checklist).
 - The juke is not measured against an actual wall or ring entry. The 40 u figure is `jukeSpeed x jukeDurationSeconds`.
 - Prism counts are not profiled: I4 lays about 3,100 prisms (road 1,258, scenery 1,223, ruins 654), under the
   Blast Run field it replaces (2,600-3,400 plus ruins).

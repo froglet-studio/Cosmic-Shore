@@ -117,11 +117,14 @@ namespace CosmicShore.Gameplay
                 pilot = _catalog.FirstPilotFor(_class, null);
                 seat = pilot ? pilot.Id : null;   // the crew's person on that callsign, if any
             }
-            // A game that seats a pilot of its own (ModePilots) flies that callsign instead, where the hull can.
-            if (ModePilot(_class) is { } modePilot)
+            // A mode may seat the sight that shows its objective (CallsignSetSO.ObjectiveSightFor; Yash, 2026-12-29:
+            // each vessel's Time game seats the pilot whose LB lights its rings). The Hangar seat is not written: it
+            // is the player's again in every other mode. Photons only, as every pilot is.
+            var objective = PilotSight.Set.ObjectiveSightFor(_mode);
+            if (_catalog.FirstPilotWithSight(objective, _class, null) is { } forMode && forMode != pilot)
             {
-                pilot = modePilot;
-                seat = modePilot.Id;
+                pilot = forMode;
+                seat = pilot.Id;   // the crew's person on that callsign, if any
             }
             if (pilot) _localPilotCode = (ushort)(IndexOf(_catalog.Pilots, pilot) + 1);
             PilotLoadoutStore.TryGetPilot(seat, out _person);
@@ -129,26 +132,6 @@ namespace CosmicShore.Gameplay
             string slotted = PilotLoadoutStore.GetSlottedArtifact(_class);
             if (_catalog.TryGetArtifact(slotted, out var kind) && kind.Requirement != null && kind.Requirement.IsMetBy(_class, null))
                 _localArtifactCode = Encode(slotted);
-        }
-
-        /// <summary>The game being played, as this peer knows it now (a client learns it after its vessel exists).</summary>
-        static GameModes CurrentMode => CrewStations.GameData != null ? CrewStations.GameData.GameMode : GameModes.Random;
-
-        /// <summary>The pilot the game being played seats for a <paramref name="vesselClass"/> hull
-        /// (<see cref="ModePilots.SightFor"/>), or null: no match, a game with no pilot of its own, or no pilot on that
-        /// callsign this hull can fly.</summary>
-        PilotSO ModePilot(VesselClassType vesselClass)
-        {
-            var sight = ModePilots.SightFor(CurrentMode);
-            if (sight == PilotVision.None) return null;
-            var pilots = _catalog.Pilots;
-            for (int i = 0; i < pilots.Count; i++)
-            {
-                var pilot = pilots[i];
-                if (pilot && pilot.Vision == sight && pilot.Requirement != null && pilot.Requirement.IsMetBy(vesselClass, null))
-                    return pilot;
-            }
-            return null;
         }
 
         /// <summary>The held artifact <paramref name="artifactId"/> names, packed whole for the network; 0 when the hoard
@@ -159,6 +142,10 @@ namespace CosmicShore.Gameplay
             if (!_catalog.TryGetArtifact(held.Kind(), out var kind)) return 0;
             return ArtifactWire.Pack(IndexOf(_catalog.Artifacts, kind), held);
         }
+
+        /// <summary>The mode being played on this machine (a guest learns it from the host's config sync, which can
+        /// land after the vessel is initialised, so <see cref="LateUpdate"/> watches it).</summary>
+        static GameModes CurrentMode => CrewStations.GameData != null ? CrewStations.GameData.GameMode : default;
 
         /// <summary>False in an arena match (the card's <c>ArenaRules</c>): no artifact loads a payload there.</summary>
         static bool ArtifactsAllowedHere => CrewStations.GameData == null || !CrewStations.GameData.IsArenaMatch;
@@ -175,8 +162,8 @@ namespace CosmicShore.Gameplay
         void LateUpdate()
         {
             if (!_initialized || _status == null) return;
-            if (_status.VesselType != _class || _deploymentVersion != SquadDeployment.Version || CurrentMode != _mode)
-                ResolveLocalChoice();   // the Vessel Changer swapped the hull, a squad was deployed or recalled, or the game changed
+            if (_status.VesselType != _class || _deploymentVersion != SquadDeployment.Version || _mode != CurrentMode)
+                ResolveLocalChoice();   // the Vessel Changer swapped the hull, a squad was deployed or recalled, or the mode arrived
             if (_net && _net.IsSpawned && _net.IsOwner)
             {
                 if (_net.NetPilot.Value != _localPilotCode) _net.NetPilot.Value = _localPilotCode;

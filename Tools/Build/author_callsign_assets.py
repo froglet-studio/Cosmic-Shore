@@ -91,6 +91,15 @@ LOOK = {
 }
 UNASSIGNED_SIGHT = 0   # PilotVision.None: LB does nothing until a pilot carries a sight
 
+# The sight a mode seats for the local pilot, whatever the Hangar seat holds (Yash, 2026-12-29): each vessel's Time game
+# seats the callsign whose LB lights its objective. (GameModes member, its value, PilotVision value). One row per mode:
+# to add a Time game, add its row and re-run. NEEDLE (16) lights every race ring and Scarab switch.
+OBJECTIVE_SIGHTS = [
+    ('SkimRace', 33, 16),
+    ('ScarabRally', 72, 16),
+]
+NEEDLE_RIVAL_DIM = 0.35   # how bright another domain's ring is marked against yours
+
 
 def guid_of(meta):
     for line in open(os.path.join(ROOT, meta), encoding='utf-8'):
@@ -135,6 +144,10 @@ def set_asset(callsigns=CALLSIGNS, briefs=BRIEFS):
     out += '  crystalMarkColor: {r: 1, g: 1, b: 1, a: 1}\n'
     out += f'  markIntensity: {num(LOOK["markIntensity"])}\n  markMinScreenRadius: {num(LOOK["markMinScreenRadius"])}\n'
     out += f'  unassignedSight: {UNASSIGNED_SIGHT}\n'
+    out += '  objectiveSights:\n' if OBJECTIVE_SIGHTS else '  objectiveSights: []\n'
+    for _, mode, sight in OBJECTIVE_SIGHTS:
+        out += f'  - mode: {mode}\n    sight: {sight}\n'
+    out += f'  needleRivalDim: {num(NEEDLE_RIVAL_DIM)}\n'
     return out
 
 
@@ -196,6 +209,15 @@ def validate(callsigns=CALLSIGNS, briefs=BRIEFS):
         errors.append('two callsigns share a first letter (CALLSIGNS.md §2: every first letter different)')
     if len(set(words)) != len(words):
         errors.append('a callsign word is used twice')
+    modes_text = open(os.path.join(ROOT, 'Assets/_Scripts/Data/Enums/GameModes.cs'), encoding='utf-8').read()
+    modes = {name: int(v) for name, v in re.findall(r'^\s*(\w+)\s*=\s*(\d+),', modes_text, re.M)}
+    for name, mode, sight in OBJECTIVE_SIGHTS:
+        if modes.get(name) != mode:
+            errors.append(f'OBJECTIVE_SIGHTS: {name} is {mode} here but {modes.get(name)} in GameModes.cs')
+        if sight not in values.values():
+            errors.append(f'OBJECTIVE_SIGHTS: {name} seats sight {sight}, which is no PilotVision value')
+    if len({m for _, m, _ in OBJECTIVE_SIGHTS}) != len(OBJECTIVE_SIGHTS):
+        errors.append('OBJECTIVE_SIGHTS: a mode has two rows')
     return errors
 
 

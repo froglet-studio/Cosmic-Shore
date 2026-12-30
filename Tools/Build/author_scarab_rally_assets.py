@@ -11,7 +11,7 @@ using the throttle drift and juke mechanics"). Since 2026-12-29 (Yash) its four 
 like Skim Race's: a closed circuit per rung (ScarabRallyCircuit: 8x3, 10x3, 14x2, 13x2 rings, Skim
 Race's 24 / 30 / 28 / 26), a road of prisms the rings stand on (ScarabRallyRoad: kerbs, chevrons,
 berms and the juke walls), Skim Race's scenery round it in Blue with a tint (ScarabRallyScenery), and
-NEEDLE in the seat (ModePilots), whose sight marks the rings. Scarab Scramble stays the Scarab's ball game.
+NEEDLE in the seat (CallsignSetSO.objectiveSights, the Skim Race session's table), whose sight marks the rings. Scarab Scramble stays the Scarab's ball game.
 
 THE DONOR IS SWITCHBACK'S SCENE (barren race cell, equatorial spawn ring, the I3/I4 features
 prefab). The clone swaps the controller script (ScarabRallyController : SwitchbackController keeps
@@ -46,6 +46,10 @@ FIELDS = """  rule: {{fileID: 11400000, guid: {rule}, type: 2}}
 # Spearline's seals and ruins use. scarabRuinDomains is left to the controller's initializer (Blue with a tint).
 SPAWNABLE_PRISM = lib.existing_guid("Assets/_Prefabs/Trails/SpawnablePrism.prefab")
 RUIN_FIELDS = f"  scarabRuinPrismPrefab: {{fileID: 4563009547826722997, guid: {SPAWNABLE_PRISM}, type: 3}}\n"
+# The paint the scenery and the ruins wear (Yash, 2026-12-29: Blue with a slight tint): the Skim Race session's look
+# asset. On the controller, not the cell config, because the scene's cell config is shared with other races.
+SCENERY_LOOK = lib.existing_guid("Assets/_SO_Assets/Cell Configs/Time Game Scenery Look.asset")
+RUIN_FIELDS += f"  scarabSceneryLook: {{fileID: 11400000, guid: {SCENERY_LOOK}, type: 2}}\n"
 
 htr.author(dict(
     member="ScarabRally", display="Scarab Rally", hull="Scarab", class_id=lib.VESSEL_CLASS_ID["Scarab"],
@@ -58,9 +62,6 @@ htr.author(dict(
         "ScarabRallyRoad":         f"{MODE_DIR}/ScarabRallyRoad.cs",
         "ScarabRallyScenery":      f"{MODE_DIR}/ScarabRallyScenery.cs",
         "ScarabRallyRoadTests":    "Assets/_Scripts/Tests/Editor/ScarabRallyRoadTests.cs",
-        # The pilot a game seats: a platform table this mode adds (its first row is Scarab Rally's NEEDLE).
-        "ModePilots":              "Assets/_Scripts/Controller/Arcade/ModePilots.cs",
-        "ModePilotsTests":         "Assets/_Scripts/Tests/Editor/ModePilotsTests.cs",
         "ScarabRallyRuinsTests":   "Assets/_Scripts/Tests/Editor/ScarabRallyRuinsTests.cs",
         "ScarabRallyCourseTests":  "Assets/_Scripts/Tests/Editor/ScarabRallyCourseTests.cs",
     },

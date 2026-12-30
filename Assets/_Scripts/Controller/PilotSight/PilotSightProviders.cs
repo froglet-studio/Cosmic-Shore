@@ -193,6 +193,49 @@ namespace CosmicShore.Gameplay
         }
     }
 
+    /// <summary>
+    /// NEEDLE: every ring that activates something (CALLSIGNS.md §2, row 16): the race rings a gate race or Skim Race
+    /// stands (<see cref="RaceGateRing.Live"/>) and the Scarab's switches (<see cref="ScarabSwitch.Live"/>), each a
+    /// halo the size of its mouth in the colour of the domain it belongs to, white when it belongs to no one. Rings
+    /// of another domain are not yours to thread, so they are marked dimmer
+    /// (<see cref="CallsignSetSO.NeedleRivalDim"/>). Goals (Astro League) have no live list yet and are not marked.
+    /// </summary>
+    public sealed class NeedleSight : PilotSightProvider
+    {
+        public override void Gather(in PilotSightContext ctx, ref PilotSightPrismState prisms, PilotSightMarks marks)
+        {
+            var set = ctx.Set;
+            float minRadius = set ? set.CrystalMarkRadius : 6f;
+            float intensity = (set ? set.MarkIntensity : 1f) * ctx.Strength;
+            float rivalDim = set ? set.NeedleRivalDim : 0.35f;
+            var white = set ? set.CrystalMarkColor : Color.white;
+
+            var rings = RaceGateRing.Live;
+            for (int i = 0; i < rings.Count; i++)
+            {
+                var ring = rings[i];
+                if (!ring || !ring.IsDrawn) continue;
+                Mark(ctx, marks, ring.transform.position, Mathf.Max(minRadius, ring.Radius), ring.Owner, white, intensity, rivalDim);
+            }
+
+            var switches = ScarabSwitch.Live;
+            for (int i = 0; i < switches.Count; i++)
+            {
+                var sw = switches[i];
+                if (!sw) continue;
+                Mark(ctx, marks, sw.transform.position, minRadius * 2f, sw.PlacerDomain, white, intensity, rivalDim);
+            }
+        }
+
+        static void Mark(in PilotSightContext ctx, PilotSightMarks marks, Vector3 at, float radius, Domains owner,
+                         Color white, float intensity, float rivalDim)
+        {
+            bool owned = owner is Domains.Jade or Domains.Ruby or Domains.Gold;
+            var color = owned && ctx.Colors ? ctx.Colors.GetDomainSignalColor(owner) : white;
+            marks.Add(at, radius, color, owned && owner != ctx.Domain ? intensity * rivalDim : intensity);
+        }
+    }
+
     /// <summary>IVY: every plant (CALLSIGNS.md §2, row 11), marked white at its heart.</summary>
     public sealed class FloraSight : PilotSightProvider
     {
@@ -248,37 +291,6 @@ namespace CosmicShore.Gameplay
         }
     }
 
-    /// <summary>
-    /// NEEDLE: every ring that activates something (Docs/Pilots/CALLSIGNS.md §2, row 16), marked through mass at the
-    /// size of its mouth. Today that is every race gate standing (<see cref="RaceGateRing.Live"/>, read only): the
-    /// pilot's next gate at full strength, the rest of the course fainter, so the way round reads from anywhere on it.
-    /// An owned gate is marked in its domain's colour, a neutral one in the set's white. Scarab switches and goals join
-    /// when they keep a list of their own.
-    /// </summary>
-    public sealed class NeedleSight : PilotSightProvider
-    {
-        /// <summary>How strongly a gate that is not the pilot's next one is marked, against the next one.</summary>
-        public const float RestStrength = 0.4f;
-
-        public override void Gather(in PilotSightContext ctx, ref PilotSightPrismState prisms, PilotSightMarks marks)
-        {
-            var set = ctx.Set;
-            float minRadius = set ? set.CrystalMarkRadius : 6f;
-            float intensity = (set ? set.MarkIntensity : 1f) * ctx.Strength;
-            var white = set ? set.CrystalMarkColor : Color.white;
-            var live = RaceGateRing.Live;
-            for (int i = 0; i < live.Count; i++)
-            {
-                var ring = live[i];
-                if (!ring || !ring.IsDrawn) continue;
-                bool owned = ring.Owner is Domains.Jade or Domains.Ruby or Domains.Gold;
-                var color = owned && ctx.Colors ? ctx.Colors.GetDomainSignalColor(ring.Owner) : white;
-                marks.Add(ring.transform.position, Mathf.Max(minRadius, ring.Radius), color,
-                          ring.IsNextForLocalPilot ? intensity : intensity * RestStrength);
-            }
-        }
-    }
-
     /// <summary>The sight behind each callsign. Null for a callsign whose sight is not built yet.</summary>
     public static class PilotSightProviders
     {
@@ -317,8 +329,8 @@ namespace CosmicShore.Gameplay
             PilotVision.Wingman => Wingman,
             PilotVision.Bandit => Bandit,
             PilotVision.Galleon => Galleon,
-            PilotVision.Needle => Needle,
             PilotVision.Flume => Flume,
+            PilotVision.Needle => Needle,
             _ => null,
         };
     }

@@ -64,8 +64,9 @@ namespace CosmicShore.Gameplay
             try
             {
                 var team = cachedPrism.Domain;
-                activeOpaqueMaterial = _themeManagerData.GetTeamBlockMaterial(team);
-                activeTransparentMaterial = _themeManagerData.GetTeamTransparentBlockMaterial(team);
+                var look = cachedPrism.Look;
+                activeOpaqueMaterial = _themeManagerData.GetTeamBlockMaterial(team, look);
+                activeTransparentMaterial = _themeManagerData.GetTeamTransparentBlockMaterial(team, look);
                 
                 if (activeOpaqueMaterial != null && activeTransparentMaterial != null && MeshRenderer != null)
                 {

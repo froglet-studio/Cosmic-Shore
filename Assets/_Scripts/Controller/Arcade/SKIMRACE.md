@@ -422,6 +422,64 @@ kept. What is added is laid mass, by `SpawnableSkimRaceLifeformSites` from `Skim
 is in `Docs/Reports/SKIM_RACE_LOW_END_2026-12-27.md`), and the AI: `SkimRacePilot` treats every nearby prism as an
 obstacle, so it will fly round the arches and under the roofs more slowly than a person. It was not retrained.
 
+### 5f. Scenery paint and the pilot who sees the rings (2026-12-29, not run in Unity)
+
+Yash, 2026-12-29: in play the rings could not be told from the environment. Two changes, both photons only. No
+track, anchor, count, lane, species, budget or rule changed on any rung.
+
+**Why the scenery was domain-coloured.** By request (§5d, 2026-12-27: "beautiful colors using our jade, gold and
+ruby"): every set piece and garden ruin is laid OWNED by Jade, Ruby or Gold (33% of the volume each), and the cell's
+spawner gives each plant and creature a random domain. A prism is painted from its owner's material, so thousands of
+Jade, Ruby and Gold prisms stood round rings painted in the same three colours.
+
+**The scenery paint.** Ownership stays exactly as it was (a hull is still not slowed by a plain prism of its own
+colour, a grazer still spares its own, the cell's volume books are untouched). Only the paint changes:
+
+- A prism has a **look** beside its domain (`PrismLook`: `Domain` or `Scenery`, held by `PrismTeamManager`, read
+  wherever a prism picks a material). `Scenery` draws the owner's tier in the **scenery materials**, which
+  `ThemeManager` keeps for the four domains beside the domain materials.
+- Each scenery colour is `SceneryLookSO.Paint`: the worn colour set's **Blue** colour for that tier, with a slight
+  tint of the owner's (`domainTint` 0.22) and a little less brightness (`brightness` 0.8, so the Blue track, the
+  rings and the pilots' trails are the brightest things in the cell). Both inputs are the colour set's own fields, so
+  the paint follows every set and no colour is authored (`colour_trace.py --check` passes unchanged). A danger prism
+  keeps the set's danger rim whole: a hazard reads as one.
+- A **cell config names the look** (`CellConfigDataSO.SceneryLook`). `Cell.ResolveSceneryLook()` tells the theme to
+  wear it and answers `Scenery`; everything that lays scenery in the cell asks it: the environment build
+  (`PrismLayLook`, a scope round the spawn, so cached and baked lays need no change), every lifeform's prisms
+  (`HealthBlockTracker.Add`), and the garden ruins (`SkimRaceController.Ruins.cs`). A cell with no look is unchanged.
+- **A stolen scenery prism wears the thief's real colour**: it is a pilot's mass from then on.
+- Skim Race's four cells name `Assets/_SO_Assets/Cell Configs/Time Game Scenery Look.asset`, written by
+  `author_skimrace_cell_life_assets.py` (the two weights are `SCENERY_TINT` and `SCENERY_BRIGHTNESS` there).
+  **Any other mode's cell reuses it with one line in its cell config** (Scarab Rally is next, on its own branch).
+
+What is NOT repainted: the Blue track and its markers, the rings, crystals, vessels and their trails; a creature's
+spindles (they were never domain-coloured); a creature drawn by its own instanced renderer (none is in these cells);
+the debris of a broken scenery prism, which bursts in its owner's colour.
+
+**The pilot who sees the rings.** The mechanism already existed: every vessel's pilot carries one sight, shown while
+LB (keyboard V) is held, with the rest of the world dimmed (`Docs/Pilots/CALLSIGNS.md`). What it did for Skim Race
+before: the Squirrel flew whatever pilot the Hangar seat held (the first callsign, ENSIGN, when unset), and the one
+sight made for rings, NEEDLE, had no code behind it, so LB could never light a ring.
+
+- **NEEDLE is built** (`NeedleSight`): every drawn race ring (`RaceGateRing.Live`) and Scarab switch gets a halo the
+  size of its mouth, through mass, in its owner's domain colour (white for a neutral ring). Another domain's rings
+  are marked at 35% (`CallsignSet.needleRivalDim`), so yours are the bright ones.
+- **A mode seats its sight** (`CallsignSet.objectiveSights`, written by `author_callsign_assets.py`
+  `OBJECTIVE_SIGHTS`): in a listed mode the local pilot's seat holds the first pilot who carries that sight and can
+  fly the hull, whatever the Hangar seat holds (`VesselPilotLoadout.ResolveLocalChoice`). The Hangar seat is not
+  written, so every other mode still flies the player's own pilot. Rows today: Skim Race and Scarab Rally, both
+  NEEDLE (Scarab Rally stands the same `RaceGateRing`s). A new Time game is one row.
+- A deployed squad's seat keeps its slot's pilot (voyages); an AI has no sight. Nothing reads the sight to decide an
+  outcome, and nothing about the vessel changes.
+
+**Tests** (written, not run in the editor): `SceneryLookTests`, and `PilotSightTests`
+(`NeedleLightsRingsAndSwitches`, `ATimeGameSeatsThePilotWhoseSightShowsItsRings`).
+
+**Not yet checked in the editor:** how the blue scenery reads against the Blue track and the kelp wall on each rung
+and in each colour set (the tint and brightness are the two dials), whether Jade, Ruby and Gold pieces can still be
+told apart well enough to choose a line, the halo's size and brightness on a ring at range, and the cost of the
+24 extra materials (8 block tiers for each of Jade, Ruby and Gold scenery; Blue's are never used here).
+
 ### 6. Ready State & Countdown
 
 ```
