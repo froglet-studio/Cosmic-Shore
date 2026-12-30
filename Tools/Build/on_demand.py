@@ -19,6 +19,7 @@ their own generators, which call `sync()` here when they change a list:
     Assets/_SO_Assets/Toys/Toy_SpawnMatrix.asset               fauna ElementKeys author_spawn_matrix_roster.py
     Assets/_SO_Assets/Cell Catalogs/*.asset                    cells             author_cell_catalog.py
     Assets/Resources/WorldLibrary.asset                        ConfigKey         cell_kit/arenas.py
+    Assets/_SO_Assets/Shapeshifters/Shapeshifter Shapes.asset  species ElementKeys  author_shapeshifter_cell.py
 
     py Tools/Build/on_demand.py              # write the handles the lists name; remove the rest
     py Tools/Build/on_demand.py --check      # fail when a handle is missing, stale or differs (a ship gate)
@@ -48,6 +49,7 @@ SOURCES = (
     "Assets/_SO_Assets/Toys/Toy_SpawnMatrix.asset",
     "Assets/_SO_Assets/Cell Catalogs/*.asset",
     "Assets/Resources/WorldLibrary.asset",
+    "Assets/_SO_Assets/Shapeshifters/Shapeshifter Shapes.asset",
 )
 
 GUID = r"[0-9a-f]{32}"

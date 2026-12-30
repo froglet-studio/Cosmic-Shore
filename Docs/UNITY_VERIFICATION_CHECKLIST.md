@@ -65,6 +65,19 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Previewing a shapeshifter world no longer loads every creature (`claude/fix-menu-load-freeze`, 2026-12-30, Bidipta) — NOT OPENED IN UNITY, NOT PLAYED, REF-COMPILED IN PART (player and editor: 0 errors in the changed files; 33 elsewhere, in files using Unity packages that session could not download)
+
+`Shapeshifter Shapes.asset` names its 2,028 species by key (Docs/PartySystem/BUGS.md, "B45 in the Toy Box").
+
+1. Open the project: no compile errors. Test Runner, EditMode: `ShapeshifterTests` all green.
+2. **Fresh editor start** (a second open in one session finds the assets in memory). Play from Bootstrap, online, in the
+   menu. Toy Box > Cell Selector > press **Volvox**. Expect its model within about a second. Before: about 16 s frozen.
+3. Press Switch: Volvox builds as before, with its flora and its colony. Stop Play: `net_logs.py show 1` lists no `stall`
+   near the press.
+4. Repeat step 2 for Kraken, Moth Court, Siphonophore, Showcase and Shapeshifters.
+5. Shapeshifters world: take the loose artifact with RB and stay within 60 units of a shapeshifter holding a real animal's
+   form for 2.5 s. It becomes that animal, with no visible hitch.
+
 ### 🔴 Editor waits: the Play snapshot copies only what Unity saves, git is asked once a session, the compile timer measures to usable (2026-12-28)
 
 Never opened in Unity: checked by the reference compile (editor configuration) and the ship gates only. Editor-only code; nothing that ships changes. Files: `Assets/_Scripts/Editor/PlayModeSOProtector.cs`, `Assets/_Scripts/Editor/FrogletTools/FrogletGit.cs`, `Assets/_Scripts/Editor/Diagnostics/BugHuntAutoSend.cs`, `CompileTimingMonitor.cs`, `DiagnosticsWindow.cs`.

@@ -54,7 +54,7 @@ Statuses: 🔴 open · 🟡 investigating · 🟢 fixed (commit) · ⚪ deferred
 | B42 | Pressing REJOIN right after a bounce does nothing ("Already transitioning - ignoring rejoin"), and a host loss reported during a recovery is dropped, leaving the player in a dead party that reads `InParty` (Garrett's re-host died "server didn't answer any BIND message" inside his bounce) | Fixed 2026-10-31: the Rejoin offer waits for the bounce to end, a join pressed during a transition waits for it (20 s), and a host loss during a transition is acted on when it ends if the link is still down (at most 3 recoveries in 90 s) | 🟡 |
 | B43 | A HOST with others in its party who presses Join or Spectate ends the party for all of them without a word (Caleb's spectate bounced Shombith; his join bounced Yash and Shombith) | Fixed 2026-10-31: refused before teardown with an authored toast (`PartyInviteController.leavePartyFirstToast`); accepting an invite is unchanged | 🟡 |
 | B44 | `NullReferenceException` in `PartyMemberService.SyncFromSession` 0.1 s after a join starts (belac x2, 2026-10-30) | Fixed 2026-10-31: the refresh reads the session after its await and stops when a transition has let it go | 🟡 |
-| B45 | The host's machine freezes long enough for Relay to drop it: one 82.6 s frame in a Maelstrom cell swap to Skein, one 39.6 s freeze on the menu after Regatta and a 14.6 s one during the re-host (all Garrett's machine; the other three did the same swap in 1.2-2.4 s) | Investigated 2026-10-31 (section below): not the prism lay's own work and not its clone watchdog; the frames are spent outside anything the game measures. Each stall now records focus, memory against RAM and async clones in flight (`stallContext`), so the next one names its cause. Open. 2026-12-22: two frames of 82.5 s and 142.2 s in Tollway on Soncub's editor, both in `EarlyUpdate.UpdateAsyncReadbackManager` while the editor filmed the match with Unity Recorder; both dropped Relay. 2026-12-28: a filmed match that runs under 20 fps now stops its film (`LiveVideoFrameFloor`), and each stall says whether a film was running (section below). Not proven on a GPU; the scene-load frames are 3-7 s on current logs. Open | 🔴 |
+| B45 | The host's machine freezes long enough for Relay to drop it: one 82.6 s frame in a Maelstrom cell swap to Skein, one 39.6 s freeze on the menu after Regatta and a 14.6 s one during the re-host (all Garrett's machine; the other three did the same swap in 1.2-2.4 s) | Investigated 2026-10-31 (section below): not the prism lay's own work and not its clone watchdog; the frames are spent outside anything the game measures. Each stall now records focus, memory against RAM and async clones in flight (`stallContext`), so the next one names its cause. Open. 2026-12-22: two frames of 82.5 s and 142.2 s in Tollway on Soncub's editor, both in `EarlyUpdate.UpdateAsyncReadbackManager` while the editor filmed the match with Unity Recorder; both dropped Relay. 2026-12-28: a filmed match that runs under 20 fps now stops its film (`LiveVideoFrameFloor`), and each stall says whether a film was running (section below). Not proven on a GPU; the scene-load frames are 3-7 s on current logs. 2026-12-30: a 16.5 s frame in the Toy Box, a world preview that loaded nearly every creature; fixed in code, not played (section below). Open | 🔴 |
 | B46 | `ArgumentNullException` (Dictionary key) every time a match HUD rebuilds its domain panels while a seat has no name yet: 1,636 times on Garrett's client after Yash rejoined a Serpent match (2026-10-31, `gradi+shombith+yskha-20261031_173835`; Bug Ledger `E-376e5a6f8d`) | Fixed 2026-11-01: `MiniGameHUD.ResolveAIAvatarSprite` answers null for an empty name. Why the reclaimed seat had no name on another client is open (B47) | 🟡 |
 | B47 | A rejoin reclaims the seat (`clientApproved 4 rejoin`, `seatReclaimed ys1`) but the rejoining client logs `Double initialization not allowed!` from `VesselController.Initialize`, and another client sees that seat with no name (B46); the rejoiner left again 35 s later (same test) | Double init root-caused and fixed 2026-11-01 (`claude/mp-rejoin-b47`, section below): the seat claim re-ran `Initialize` on a vessel the roster had already initialised, so the rejoiner got no input, camera or HUD; the claim now hands the live hull over with `ChangePlayer`, as the pilot swap does. Not editor-verified. The missing name is NOT explained: it is `Player.Name` null on Garrett's machine, which pilot is unknown; a one-line warning now names it next time | 🟡 |
 | B48 | After the party lobby drops a host (`Party session gone server-side ... auto-recovering to solo session`), the menu's spawner logs `FindUnprocessedPlayerByOwnerClientId(0) returned NULL` and the pilot is never paired again; the next match seated a pilot who picked Jade on Gold, with no Jade column on the scoreboard (Yash, Thresher Time, 2026-11-07) | Fixed 2026-11-07 (section below): the session-gone recovery restarted the host IN PLACE on the live menu; it now takes the same teardown + Menu_Main reload + solo session as every other route back to a solo menu. Not editor-verified | 🟡 |
@@ -3155,6 +3155,43 @@ films at all, which removes this for most testers. A set-up editor with its own 
 says "live video stopped", no part is left in `Recordings/Videos`, and the replay is rendered after Play. A match
 above the floor keeps its film. To prove the cause: the same slow match with the floor at 0; a freeze in
 `UpdateAsyncReadbackManager` whose `stallContext` says `match video filming yes` settles it.
+
+### B45 in the Toy Box (2026-12-28): previewing Volvox loaded nearly every creature in one frame (2026-12-30, fixed in code, not compiled in Unity, not played)
+
+**Seen in:** `gradi-20261228_215328` (Garrett, editor, `bleeding-edge` `7ebae61754b`, hosting alone, Debug code
+optimization). A variant tile is pressed at 49.3 s; `stall 16.5s in Menu_Main` ends at 65.9 s, `stallFrame
+Update.ScriptRunBehaviourUpdate 16462 ms; Loading.AwakeFromLoad 9873 ms`; `Cell swap -> Volvox` at 68.3 s.
+
+**Cause (likely; the link to Volvox is inferred).** Not the page: its rows are drawn from the catalog and load nothing. A
+PRESS on a world's tile builds its preview at once (`ToyConfigureModal.Select` > `CellSelectorToy.BuildShellPreview` >
+`Cell.ConfigAt` > `Resources.Load`), and that loads the world with everything it references. Volvox's colony names
+`Shapeshifter Shapes.asset`, which held 2,028 creature configs by reference. Counted by following references from the
+files, against what `Menu_Main` already holds:
+
+| World picked | Before | After |
+|---|---|---|
+| Volvox | 29,742 files, 2,279 MB | 112 files, 14 MB |
+| the other 566 worlds of the menu's list | at most 587 files, 49 MB | unchanged |
+
+Six worlds reached that asset (Shapeshifter, Showcase, Kraken, Moth Court, Siphonophore, Volvox). That the frozen press
+was on Volvox is read from the swap: its load report has a worst frame of 0.47 s, so Volvox was already in memory, and no
+other stall was recorded. The 6.6 s outside `AwakeFromLoad` is most likely the reading of the same files; no marker says so.
+
+**Not the cause:** the diagnostics capture. `PerfAutoCapture` starts it after a slow spell, and it logged its start at
+65.8 s, as the frame ended.
+
+**A built player** follows the same references, so it had the same load; how long it took there was never measured.
+
+**Fix.** The species are named by key (`Species.ElementKeys`, Docs/ON_DEMAND_ASSETS.md) and one is loaded when a
+shapeshifter becomes it. `ShapeshifterFixer` asked for the species every frame; it now asks `IsConvertible`, which loads
+nothing. The preview, the worlds and what a shapeshifter can become are unchanged.
+
+**The lobby loss at 193.2 s: possible, not proven.** The service removes a player 120 s after it marks them disconnected
+(B65), and a frozen editor can be marked so (B66). The removal was noticed 127 s after the freeze ended, from both lobbies
+at once, which fits. But no `lobbySocketLost` or `relayDrop` was recorded, so nothing shows a connection died in the freeze.
+
+**Held by:** `ShapeshifterTests.TheShapesLoadNoSpeciesUntilOneIsMade` and `AskingWhetherThereIsASpeciesAgreesWithTheSpecies`
+(not run), `author_shapeshifter_cell.py --check`, `on_demand.py --check`.
 
 ## B51 - three simultaneous joins hang in `JoiningParty` for good (2026-12-01)
 

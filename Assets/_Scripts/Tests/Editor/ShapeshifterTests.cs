@@ -310,6 +310,40 @@ namespace CosmicShore.Tests
             }
         }
 
+        /// <summary>The species are named by KEY (Docs/ON_DEMAND_ASSETS.md). As references they loaded about 29,700 files
+        /// with any world that has a shapeshifter in it: a 16.5 s frame when Volvox was previewed in the Toy Box while
+        /// hosting (2026-12-28). The only creatures the shapes may hold by reference are its own five.</summary>
+        [Test]
+        public void TheShapesLoadNoSpeciesUntilOneIsMade()
+        {
+            var shapes = Shapes();
+            int held = 0;
+            foreach (var path in AssetDatabase.GetDependencies(AssetDatabase.GetAssetPath(shapes), false))
+                if (AssetDatabase.GetMainAssetTypeAtPath(path) == typeof(FaunaConfigurationSO)) held++;
+            Assert.LessOrEqual(held, 5, "the shapes hold species by reference again: every one loads with the shapes");
+        }
+
+        [Test]
+        public void AskingWhetherThereIsASpeciesAgreesWithTheSpecies()
+        {
+            var shapes = Shapes();
+            var lib = shapes.Library;
+            var elements = new[] { Element.Charge, Element.Mass, Element.Space, Element.Time };
+            int asked = 0;
+            for (int i = 0; i < lib.Forms.Length && asked < 40; i++)
+                foreach (var e in elements)
+                {
+                    bool has = shapes.HasSpecies(i, e);
+                    if (has) asked++;
+                    var config = shapes.SpeciesFor(i, e);
+                    Assert.AreEqual(has, (bool)config, $"{lib.Forms[i].Name} {e}");
+                    if (config) Assert.AreEqual(e, config.Element, $"{lib.Forms[i].Name}: the key in the {e} slot is another element's");
+                }
+            Assert.Greater(asked, 0, "no form is a species");
+            Assert.IsFalse(shapes.HasSpecies(-1, Element.Mass));
+            Assert.IsFalse(shapes.HasSpecies(0, Element.None));
+        }
+
         // ── The cell ────────────────────────────────────────────────────────
 
         [Test]
