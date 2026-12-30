@@ -40818,7 +40818,7 @@ clean; `element_ability_table.py Grizzly` shows 4/4 scaling and 4/4 L5 gates. No
    visible through mass. Un-plant (or drop below Charge 4): the marks fade out within a quarter second, none stick.
    Allies and your own hull are never marked; an AI Grizzly marks nothing on anyone's screen.
 3. At level 5 of each element the card swaps to its upgraded picture: Battle Sight (Charge), Claimed Fire (Mass),
-   Safe Detonation (Space), Vector Control (Time); below level 4 it swaps back.
+   Wide Pop (Space; Safe Detonation until 2026-12-30), Vector Control (Time); below level 4 it swaps back.
 ## 🔴 Swordfish: the Rhino-named sword classes and assets renamed (2026-11-13, Garrett's project thread, NOT RUN IN EDITOR)
 
 Branch `claude/swordfish-rename`. Every class, script and asset only the Swordfish uses lost its Rhino name
@@ -50546,6 +50546,48 @@ now refuses a pause from the launch until the connecting screen is done, in ever
 - [ ] A two-player match loads on both machines, and a guest can open the pause menu once the race runs.
 - [ ] Test Runner, EditMode: `PauseDuringLoadTests`.
 
+## 🔴 Grizzly Time: a crystal in every second keg (2026-12-31, `claude/ys-grizzly-1230-335a7f`, NOT RUN IN EDITOR)
+
+Yash's "Build it" for the lab's "kegs give powder". Built as the cell's crystals placed in the kegs
+(`GrizzlyTimeController.PlaceKegCrystals`), so no vessel meter is written by the mode. `GRIZZLYTIME.md` §0.
+
+- [ ] **Where they are:** in Grizzly Time, kegs 2, 4, 6 and 8 of the lap each show a crystal at their heart, at every
+      intensity. No crystal floats free in the cell any more. `kegCrystalEvery` reads 2 on the controller.
+- [ ] **Taking one:** fly up to a crystal keg and plant a bomb in it, or Rush through it. The crystal is taken, and
+      the Energy bar and the bomb rack both fill. It grows back at the same keg.
+- [ ] **Is it too easy to take?** Fly the ring mouths only, never going to a keg, for two laps. Count the crystals
+      taken by accident: the aim is none, and one on a tight corner is the known risk.
+- [ ] **Does a standing keg hide it?** Note whether the crystal is seen clearly inside a standing keg, and whether
+      you take it before or after the keg opens.
+- [ ] **Pace:** with the crystals, is Rush too free? Compare a lap with `kegCrystalEvery` 2, 0 and 4.
+- [ ] **A client:** on a second machine, the crystals sit in the same four kegs and a taken one comes back for both.
+- [ ] **Text:** the card and the start hint each say every second keg holds a crystal.
+- [ ] **Replay:** after a replay the crystals are in the kegs again; back in the menu, another mode's crystals are
+      where that mode puts them.
+
+## 🔴 Idle pilot flies on AI, your own hull too (2026-12-30, `claude/wizardly-euler-344m88`, Yash) — COMPILED OUTSIDE UNITY ONLY (`unity_refcompile` 0 project errors), NOT PLAYED
+
+`IdleGuestAutopilot` (editor only, guests only) became `IdlePilotAutopilot`: host, solo and guest, the editor AND
+development builds (never a release build: it compiles out with `PilotControl`, Threat Board T6). Touch and the mouse
+now count as input. On by default; off with FrogletTools > Multiplayer > Idle Pilot Flies On AI, or in a build the
+Third Eye (F2) > Settings > "Idle pilot flies on AI".
+
+Ship gates (`.claude/skills/ship/gates.sh`), 2026-12-30 in the cloud container: 193 gates passed, 0 failed; the run was
+stopped at its 30 minute limit during the slow cell checks, so the gates after `author_shapeshifter_cell.py --check`
+did not run. The change touches no cell.
+
+- [ ] Solo, any arcade game: leave every control alone for 4 s once the turn runs. The AI flies your hull. Touch a
+      key, the mouse, a pad or the screen: you fly again at once, with no stuck boost or held ability.
+- [ ] Repeat in one game per input family (keyboard and mouse, pad, phone touch in a development build), and with a
+      vessel whose mode arms its own AI steering (a gate race) and one that does not.
+- [ ] Open the pause menu while the AI holds the hull and click in it: the AI keeps the hull; after resuming, the
+      first input gives it back.
+- [ ] Let the turn END while the AI holds the hull: the end screen, a replay and the return to the menu all take
+      input normally (the aid only gives the hull back during a running turn).
+- [ ] Hand the hull to the AI with the Third Eye's AI toggle, then press a key: it STAYS with the AI (the aid only
+      takes back a hull it handed over).
+- [ ] Two editors, host and guest both idle: both hulls fly on the AI; each comes back on its own machine's input.
+
 ## 🔴 Grizzly bombs: plant and pop, clean pop, Rush launch, bomb pips (2026-12-30, `claude/ys-grizzly-1230-335a7f`, NOT RUN IN EDITOR)
 
 Yash chose "plant and pop" in the Grizzly Bomb Lab (`Docs/Studios/GRIZZLY_BOMB_LAB.md`). A vessel change, so it applies
@@ -50574,7 +50616,9 @@ Edit-mode tests to run: `GrizzlyTriggerBombTests`, `GrizzlyTimeKegsTests`, `Griz
 - [ ] Console clean: no `[GrizzlyTriggerBomb]` errors.
 - [ ] **Wide Pop (Space level 5, added the same day):** the Trigger Bombs card reads "Wide Pop" as its upgrade. At
       Space 5, pop a planted bomb about 20 u behind you: powder comes back. Below Space 4 the same late pop gives none.
-      The card's upgraded icon still shows the old shield-in-a-blast art.
+      At Space 5 the card's picture swaps to the Wide Pop icon (redrawn 2026-12-31: a blast low left, two arcs
+      widening out of it, the Grizzly beyond them, all white); it reads at the card's size and swaps back below
+      Space 4.
 
 ## 🔴 Scarab: Mass-Space AI search in Tollway and Wrecking Ball flew nothing (2026-12-27, `claude/ai-train-scarab-massspace-1227`, NOT RUN IN EDITOR)
 

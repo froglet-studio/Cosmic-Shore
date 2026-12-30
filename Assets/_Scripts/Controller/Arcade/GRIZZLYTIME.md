@@ -4,7 +4,8 @@
 > pilot flies **two laps** of it in order (16 gates; two since 2026-10-26); the first **domain** whose
 > **lead runner** clears the last gate of the last lap wins, on finish **time** (golf). A **powder keg**
 > stands beside every ring (2026-11-11, §0): open it with your own bomb, or Rush through it (2026-11-20,
-> §0.1), and the gate is yours; a bomb blown from the keg's exit side throws you down the next leg. The
+> §0.1), and the gate is yours; a bomb blown from the keg's exit side throws you down the next leg. Every second
+> keg holds a crystal that fills the Grizzly's energy and bombs (2026-12-31, §0 "Keg crystals"). The
 > race the Grizzly was asked for, alongside its arena mode **Grizzly Charge** (`62`).
 
 ## 0. The powder kegs (2026-11-11)
@@ -74,6 +75,32 @@ in, and `kegsAtGates` turns them off).
   `Docs/AudioSystem/sound_placeholders.json`) and `kegRammedEvent` (new, EMPTY).
 - **Cut from the spec:** the finish demolition wave (bursting every keg on the local finish would open them for the
   AIs still racing on the host), the I4 twins (above).
+- **Keg crystals (2026-12-31, Yash: "Build it").** The heart of every second keg holds one of the cell's crystals
+  (`GrizzlyTimeKegs.CrystalKegs`, `CrystalEvery` 2: kegs 2, 4, 6 and 8 of the lap's eight). The pilot who comes to the
+  keg, to plant a bomb in it or to ram it, takes the crystal, and the Grizzly's own crystal rule fills its Energy and
+  its bombs (Resupply, `GRIZZLY_TRIGGER_BOMBS.md`). It grows back in place.
+  - **The asked-for rule was "an opened keg fills the powder and gives one Rush of energy"** (the design lab's switch,
+    `Docs/Studios/GRIZZLY_BOMB_LAB.md`). Written as a mode that fills a hull's meters, that breaks the locked rule that
+    a mode never changes the vessel. So it is built with the environment: the server hands the cell's crystal manager
+    the keg hearts as course keys (`PlaceKegCrystals`; Switchback's seam, as Thresher Time's nests use it) and writes
+    no meter of any hull. The differences from the lab's rule:
+    - A crystal fills the whole Energy tank (four Rushes), not one Rush. That is why it is every second keg and not
+      every keg; the Energy a pilot can take in a lap is then about the lab's "one Rush a keg" (not flown).
+    - The keg does not lock the crystal. A Grizzly's skimmer reaches 30 u (`Grizzly.prefab`, DummySkimmer), so the
+      pilot at the keg takes it opened or not. What keeps it a reward for the keg line is where the keg stands: no
+      crystal is nearer than 34 u to any ring-to-ring line over 400 seeds of every intensity
+      (`A_keg_crystal_is_never_on_the_ring_to_ring_line`). The crystal's own collider adds some reach, so a pilot on
+      the line may brush one on the tightest corners; a flight has to judge that.
+    - **The cell's own free crystals are gone from this mode** while the keys are set (the manager lays one crystal
+      per key and no others): before, one per pilot plus one floated in the cell, off the course.
+  - `kegCrystalEvery` on the controller sets it (0 = off, the cell's crystals come back). The field is not in the
+    scene, so its initializer (`GrizzlyTimeKegs.CrystalEvery`) is what ships; the generator fails if the number stops
+    matching the card and the hint, or if the scene loses its `NetworkCrystalManager`.
+  - The AI is not changed and does not aim at crystals. An AI that rams a crystal keg passes through its heart, so it
+    takes the crystal too. Its lap times above were measured before this and before plant and pop.
+  - Text: the card and the start hint each gained one sentence. No new sound, toast id or wire message.
+  - Checked offline: `GrizzlyTimeKegsTests` (3 new tests, with a negative control), the generator's `--check`.
+    **Not run in Unity, not flown.**
 
 ### 0.1 The fun pass (2026-11-20): the bank shot fixed, Rush in the race
 
