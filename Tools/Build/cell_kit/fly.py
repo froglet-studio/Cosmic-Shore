@@ -66,23 +66,37 @@ def shorten(text):
 
 
 def offer(cell, keys):
-    """A WAITING cell is in no list, so the Toy Box cannot find it: list it in the menu's catalog, with the handle the
-    game loads it through, until the flight is over. Returns what puts the files back as they were."""
+    """A WAITING cell is in no list, so the Toy Box cannot find it, and its files are in Parked/, where the game does not
+    look (parked.py): move them into Assets/ and list the cell in the menu's catalog, with the handle the game loads it
+    through, until the flight is over. Returns what puts the files back as they were: called with `lists_only` once the
+    menu has read its catalog (the lists go back early, so a `cell.py list` run meanwhile is not undone), and whole after
+    the last flight. The game loads a cell when it is CHOSEN, through its handle, so the handle and the files stay until
+    then: taken away with the lists, every flight of a waiting cell ended in "The world did not change"."""
     wanted = cell.cells(keys)                                                # stops here on a key that is no cell, before a list is touched
     was = {ROOT / p: (ROOT / p).read_bytes() for p in LISTS}
+    cell.parked.bring([(m.KEY, m.NAME) for m in wanted], str(ROOT))
+    cell.on_demand.forget_index(str(ROOT))
     for p, b in was.items():
         p.write_text(shorten(b.decode()), newline="")
     made = cell.on_demand.ensure([cell.enlist(m, cell.SCENES[:1]) for m in wanted], str(ROOT))
     ours = {p: p.read_bytes() for p in was}
 
-    def put_back():
+    def put_back(lists_only=False):
         for p, b in was.items():
             # only if nobody has written the file since: a `cell.py list` run while the game loads was undone this way once
             if ours[p] != b and p.read_bytes() == ours[p]:
                 p.write_bytes(b)
+        if lists_only:
+            return
+        # Only a cell that still waits: one a `cell.py list` listed during the flight keeps its handle and its files.
+        still = [m for m in wanted if m.KEY in cell.waiting.folders()]
+        guids = {cell.parked.config_guid(m.KEY, m.NAME) for m in still}
         for handle in made:                                                  # a waiting cell's handle goes with its listing
-            if os.path.exists(handle):
+            if os.path.basename(handle).split(".")[0] in guids and os.path.exists(handle):
                 os.remove(handle)
+        said = []                                                            # back to Parked/, unless a list names it now
+        if cell.parked.settle([m.KEY for m in still], root=str(ROOT), say=said.append, staged=False):
+            print("\n".join(said), flush=True)
     return put_back
 
 
@@ -133,15 +147,19 @@ def main():
     PREFS.parent.mkdir(parents=True, exist_ok=True)
     PREFS.write_text(json.dumps({**(json.loads(PREFS.read_text()) if PREFS.exists() else {}), **HIGH}))
     put_back = offer(cell, a.keys)
-    log = open(out / "game.log", "w")
-    proc = subprocess.Popen(["xvfb-run", "-a", "-s", "-screen 0 1280x720x24", str(exe), "--frames", "2000000", "--render-from",
-                             "2000000000", "--size", "1280x720", "--control-port", str(a.port)], env=env, stdout=log, stderr=subprocess.STDOUT)
-    p, failed, stopped = game.Player(a.port), [], 0
+    try:                                                                     # a launch that fails must not leave the cell listed
+        log = open(out / "game.log", "w")
+        proc = subprocess.Popen(["xvfb-run", "-a", "-s", "-screen 0 1280x720x24", str(exe), "--frames", "2000000", "--render-from",
+                                 "2000000000", "--size", "1280x720", "--control-port", str(a.port)], env=env, stdout=log, stderr=subprocess.STDOUT)
+        p, failed, stopped = game.Player(a.port), [], 0
+    except BaseException:
+        put_back()
+        raise
     try:
         p.wait_scene({"Authentication", "Menu_Main"}, 240)
         game.first_run_prompts(p)
         p.wait_scene({"Menu_Main"}, 240)
-        put_back()
+        put_back(lists_only=True)
         p.wait(60)
         for key in a.keys:
             m = cell.cells([key])[0]

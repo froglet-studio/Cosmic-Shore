@@ -32,7 +32,8 @@ same species in every build that has it:
 On a branch that adds species use --wait, not the plain write. Two branches that each append to this one file always
 conflict; --wait leaves the trunk's catalog as it is and drops a marker per new species (Tools/Build/cell_kit/waiting.py),
 so the branches share no file. It also takes back what this branch had already appended, so it settles a conflict here.
-The configs of a WAITING cell or species are left out until `cell_kit/cell.py list` lists them (the ship gates run --check).
+The configs of a WAITING cell or species are left out until `cell_kit/cell.py list <key>` or `list --species` lists them (the ship
+gates run --check). A bare `cell.py list` is refused since 2026-12-30.
 """
 import argparse
 import os
@@ -319,7 +320,7 @@ def wait(root, base_text):
         raise SystemExit("these belong to a cell that is neither listed nor waiting (cell_kit/cell.py write <key>):\n  "
                          + "\n  ".join(cells))
     names = sorted({waiting.add_species(p, root) for p in new})
-    print(f"{len(names)} species wait to be listed (cell_kit/cell.py list): {', '.join(names)}" if names
+    print(f"{len(names)} species wait to be listed (cell_kit/cell.py list --species, or with the cell that names them): {', '.join(names)}" if names
           else "no new species: the catalog is the trunk's")
     return 0
 

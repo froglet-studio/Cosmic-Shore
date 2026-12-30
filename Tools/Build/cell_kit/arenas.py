@@ -148,11 +148,14 @@ def starts(layout):
     return out
 
 
-def layouts():
-    """[(module, layout)] of every kit cell as shipped."""
+def layouts(unless=None):
+    """[(module, layout)] of every kit cell as shipped, wherever it lives (cell.layout_path). `unless(module)`: a cell
+    the caller would only throw away, so its layout is not read (thousands of cells wait, a megabyte and more each)."""
     out = []
     for m in cell.cells():
-        path = os.path.join(cell.REPO, f"Assets/_SO_Assets/Cell Configs/{m.NAME} Cell/{m.KEY}.bytes")
+        if unless and unless(m):
+            continue
+        path = os.path.join(cell.REPO, cell.layout_path(m))
         if os.path.exists(path):
             with open(path, "rb") as fh:
                 out.append((m, W.decode(fh.read())))
@@ -251,9 +254,11 @@ def check(keys=None):
         return [f"{LIBRARY} is missing"]
     bad = mode_problems()
     rows, later = [], []
-    for m, layout in layouts():
+    waits = set(cell.waiting.folders())                   # read once: there are thousands of markers
+    unasked = (lambda m: m.KEY in waits and m.KEY not in keys and not shipped_starts(text, m)) if keys else None
+    for m, layout in layouts(unasked):
         ring = shipped_starts(text, m)
-        if not ring and cell.waiting.has(m.KEY):
+        if not ring and m.KEY in waits:
             if not keys or m.KEY in keys:
                 later.append((m, layout))
             continue
@@ -279,9 +284,7 @@ def write(keys=None):
     old = read_library()
     waits = set(cell.waiting.folders()) - set(keys) if keys is not None else ()
     rows, found = [], {}
-    for m, layout in layouts():
-        if m.KEY in waits:
-            continue
+    for m, layout in layouts(lambda m: m.KEY in waits):
         ring = shipped_starts(old, m) if old and keys is not None and m.KEY not in keys else None
         found[m.KEY] = ring if ring and len(ring) == PILOTS else None
         rows.append((m, layout))
@@ -290,6 +293,7 @@ def write(keys=None):
         with cell.workers(len(search)) as each:
             found.update(zip((k for k, _layout in search), each(starts, [layout for _k, layout in search])))
     rows, made, ok = [], rows, True
+    still = set(cell.waiting.folders())                   # read once: there are thousands of markers
     for m, layout in made:
         ring = found[m.KEY]
         if None in ring:                                        # keep its old starts, and still save everyone else's new ones
@@ -298,7 +302,7 @@ def write(keys=None):
             ring = shipped_starts(old, m) if old else None
             if not ring or len(ring) != PILOTS:
                 continue
-        if m.KEY not in cell.waiting.folders():
+        if m.KEY not in still:
             rows.append((m, layout, ring))
         print(f"  {m.NAME:<12} starts " + "  ".join(f"{n}: {r:g}u {t:g}deg" for n, (r, t) in enumerate(ring, 1)))
     path = os.path.join(cell.REPO, LIBRARY)
