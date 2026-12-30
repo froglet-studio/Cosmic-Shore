@@ -201,12 +201,12 @@ g.emit_asset(RULE, G_RULE, header(EXISTING["GateRaceScoringRuleSO"], "GrizzlyTim
 g.emit_asset(CARD, G_CARD, header(EXISTING["SO_ArcadeGame"], "ArcadeGameGrizzlyTime") + f"""  Mode: {MODE_ID}
   IsMultiplayer: 1
   DisplayName: Grizzly Time
-  Description: Grizzlies only, against the clock. Your speed is your bombs - squeeze LT or
-    RT to fire, pull again to freeze it, let go to blow it, and the blast throws you away
-    from the bomb. A powder keg stands beside every ring - open it with a bomb or Rush
-    through it and the gate is yours. Freeze a bomb in the keg, fly just past it toward the
-    next ring and let go, and the blast throws you down the next leg. Two laps. Fastest
-    domain home wins.
+  Description: Grizzlies only, against the clock. Your speed is your bombs - tap LT or
+    RT to plant a bomb at your nose, fly over it and tap again to pop it, and the blast
+    throws you away from the bomb. Hold the trigger to throw the bomb instead. A powder keg
+    stands beside every ring - open it with a bomb or Rush through it and the gate is yours.
+    Plant a bomb in the keg, fly just past it toward the next ring and pop it, and the blast
+    throws you down the next leg. Two laps. Fastest domain home wins.
   IconActive: {{fileID: 21300000, guid: {EXISTING['IconActive']}, type: 3}}
   IconInactive: {{fileID: 21300000, guid: {EXISTING['IconInactive']}, type: 3}}
   CardBackground: {{fileID: 21300000, guid: {lib.card_background('GrizzlyTime')}, type: 3}}
@@ -362,8 +362,8 @@ g.emit_asset(TOASTS, G_TOASTS, header(lib.SCRIPT_GUIDS["GameToastConfigSO"], "Ga
              lib.toast(131, "{0} is on the home stretch - gate {1}/{2}", tint_domain=1, domain_names=0) +
              lib.toast(132, "{0} is on the final lap", tint_domain=1, domain_names=0) +
              lib.toast(30, "Comeback system is on", domain_names=0, alpha=0.9) +
-             lib.toast(TOAST_HINT, "Open a keg and its gate is yours: bomb it, or Rush through it. Freeze a bomb in "
-                                   "the keg, fly just past it toward the next ring and let go: the blast throws you "
+             lib.toast(TOAST_HINT, "Open a keg and its gate is yours: bomb it, or Rush through it. Plant a bomb in "
+                                   "the keg, fly just past it toward the next ring and pop it: the blast throws you "
                                    "down the leg.", domain_names=0) +
              lib.toast(TOAST_BANK_SHOT, "Bank shot ({0})", tint_domain=1, domain_names=0) +
              lib.toast(TOAST_RAM_KEY, "Rammed open ({0})", tint_domain=1, domain_names=0))
