@@ -316,6 +316,20 @@ lists this player; if not it throws `NotInLobby` and the refresh rejoins at once
       included, `powercfg /requests` in an admin terminal lists Unity (or the game exe) under SYSTEM and DISPLAY. After Play
       stops, it lists neither.
 
+### 🔴 Orca refuel ladder and Pod Hunt AI search (`claude/ai-train-podhunt-1227`, 2026-12-28, Yash) — NOT OPENED IN UNITY
+
+`OrcaArcadeSettingsSO.aiRefuelBelowMissiles` changed from one number to a per-level ladder (Easy, Medium, Hard,
+Legendary), read by `OrcaArcadeHelm` like the other ladders. Pod Hunt is 1, 1, 1, 2; Depth Charge and Ice Shelf are
+1, 1, 1, 1 (their behaviour is unchanged, and neither was flown). Ran offline: the reference compile (no errors in
+project code), the three generators' `--check`, the headless search (PODHUNT.md, "AI (step 3)").
+- [ ] Unity compiles with no error in `OrcaArcadeSettingsSO` or `OrcaArcadeHelm`.
+- [ ] `PodHuntSettings`, `DepthChargeSettings` and `IceShelfSettings` open with a four-entry `Ai Refuel Below Missiles`
+      list (1, 1, 1, 2 for Pod Hunt; 1, 1, 1, 1 for the other two), not an empty list.
+- [ ] Pod Hunt, Orcas 2v2, AI seats at Easy, I2: the AI helms hunt and score about as before (headless about half a
+      blast a seat a minute).
+- [ ] Pod Hunt, Orcas 2v2, AI seats at Legendary, I2: the hulls go to an omni crystal sooner, score clearly more and
+      the match reaches the target of 15.
+
 ### 🔴 Five vessels on PC: the hand flight the per-vessel sections leave out (`Ys-work`, 2026-12-27, Yash) — NOT FLOWN
 
 These checks sit beside the Squirrel, Dolphin, Manta, Stoat and Scarab sections of the same day. Fly them on a controller first (Yash,
