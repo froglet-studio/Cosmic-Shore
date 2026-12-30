@@ -1,0 +1,27 @@
+{
+  "id": "2026-12-30-scarab-rally-seats-needle-for-the-local-68ec68",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-30T00:12:15+00:00",
+  "area": "pilots and callsigns; Scarab Rally I4",
+  "summary": "Scarab Rally seats NEEDLE for the local pilot whatever the Hangar seat holds (new ModePilots table read in VesselPilotLoadout), NEEDLE's sight is built (marks every gate ring), and Scarab Rally I4 no longer lays Switchback's Blast Run field (juke walls on a closed circuit replace it)",
+  "why": "Yash asked for Scarab Rally's four intensities built like Skim Race's, a juke needed for obstacles, and a pilot auto-selected so LB shows the rings",
+  "branch": "claude/scarab-rally-intensity-rework",
+  "lane": "scarabrally",
+  "commit": "8c817a6c9",
+  "paths": [
+    "Assets/_Scripts/Controller/Arcade/ModePilots.cs",
+    "Assets/_Scripts/Controller/Arcade/ScarabRally/ScarabRallyCourse.cs",
+    "Assets/_Scripts/Controller/PilotSight/PilotSightProviders.cs",
+    "Assets/_Scripts/Controller/Vessel/VesselPilotLoadout.cs"
+  ],
+  "loop": {
+    "vessels": [
+      "Scarab"
+    ],
+    "elements": [
+      "Time"
+    ],
+    "step": "2"
+  }
+}

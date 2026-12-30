@@ -11,6 +11,9 @@ LB (keyboard V) for the local pilot only, fades the strength, weights a runtime 
 publishes `_PilotVisionStrength / Sight / Domain / Volume`. The prism sights are answered in
 `PrismDestructionSight.hlsl` after the existing composition (no slot in Lit's peer bank, no graph edit); MANGER's
 volume is in the shader with no provider yet; RAMPART and HORNET need prism states the instance does not carry yet.
+NEEDLE's sight was built 2026-12-29 (`NeedleSight`): it marks every gate ring standing (`RaceGateRing.Live`), the
+pilot's next one brightest; Scarab switches and goals are not marked yet. A game can seat a callsign for its match
+(`ModePilots`: Scarab Rally seats NEEDLE), for the local human only; a deployed squad's seat keeps its slot's pilot.
 Crystal and vessel marks are one instanced draw (`PilotSightMarks`, `PilotSightMark.shader`); the cost is not
 measured yet. Until §6 step 2 lands on Shombith's `PilotSO`, a tester picks the sight on the set's **Unassigned
 Sight**. The hull plate (the one shared bit) waits on where each hull's plate sits (/vessel-model). Hand tests:

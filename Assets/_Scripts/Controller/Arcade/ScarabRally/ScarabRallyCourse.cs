@@ -100,11 +100,14 @@ namespace CosmicShore.Gameplay
         public static float RingRadiusForIntensity(int intensity) =>
             new[] { WidestRingRadius, 46f, 32f, 22f }[Mathf.Clamp(intensity, 1, 4) - 1];
 
-        /// <summary>Whether a Scarab Rally intensity lays Switchback's Blast Run (block fields, doors, key crystals): only
-        /// I4. I1-I3 are the bare ring course, so the throttle, the drift and the juke are the whole question
-        /// (<c>ScarabRallyController.LaysBlastRun</c>, SCARABRALLY.md "The ladder").</summary>
-        public static bool LaysBlastRun(int intensity) => intensity >= 4;
+        /// <summary>Whether a Scarab Rally intensity lays Switchback's Blast Run (block fields, doors, key crystals): none
+        /// does. I1-I3 dropped it on 2026-11-13 and I4 on 2026-12-29, when the race got a road and juke walls of its own
+        /// (<see cref="ScarabRallyRoad"/>). Kept as the one answer the controller, the sight-line audit and the tests ask.</summary>
+        public static bool LaysBlastRun(int intensity) => false;
 
+        /// <summary>The open walk this race flew until 2026-12-29 (the circuits replaced it, <see cref="ScarabRallyCircuit"/>).
+        /// No race flies it now. It is still what the ruins tests, the Blast Run sight-line test, the sight-line audit and
+        /// the card-art harness generate a Scarab course from; SCARABRALLY.md "Known limitations" lists them.</summary>
         public static SwitchbackCourseSettings ForIntensity(int intensity)
         {
             int i = Mathf.Clamp(intensity, 1, 4);

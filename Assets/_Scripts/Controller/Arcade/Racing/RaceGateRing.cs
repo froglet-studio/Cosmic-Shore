@@ -46,6 +46,25 @@ namespace CosmicShore.Gameplay
     /// </summary>
     public class RaceGateRing : MonoBehaviour
     {
+        static readonly List<RaceGateRing> s_live = new();
+
+        /// <summary>Every gate ring standing now, on this peer (read only). NEEDLE's sight marks them
+        /// (<c>NeedleSight</c>, Docs/Pilots/CALLSIGNS.md row 16); nothing decides an outcome from it.</summary>
+        public static IReadOnlyList<RaceGateRing> Live => s_live;
+
+        /// <summary>Whether this ring is lit as the local pilot's next gate.</summary>
+        public bool IsNextForLocalPilot => _visualOwner != null ? _visualOwner.IsNextForLocalPilot : _isNext;
+
+        /// <summary>Whether the ring is drawn: built, not being taken down, and not hidden by its mode.</summary>
+        public bool IsDrawn => !_retired && _visualOwner == null && _visual && _visual.gameObject.activeInHierarchy;
+
+        void OnEnable() { if (!s_live.Contains(this)) s_live.Add(this); }
+
+        void OnDisable() => s_live.Remove(this);
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        static void ResetOnLoad() => s_live.Clear();
+
         /// <summary>Position in the ordered course. Matches the index a pilot reports.</summary>
         public int Index { get; private set; }
 

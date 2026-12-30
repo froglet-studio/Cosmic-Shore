@@ -65,6 +65,35 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Scarab Rally circuits: four closed tracks, a road of prisms, juke walls, Blue scenery and NEEDLE in the seat (`claude/scarab-rally-intensity-rework`, 2026-12-29, Yash) — REF-COMPILED (0 errors in project code), PURE CODE RUN OFFLINE (53 tests, 10 negative controls), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN IN UNITY, NOT PLAYED
+
+What changed: `Assets/_Scripts/Controller/Arcade/SCARABRALLY.md`, "The 2026-12-29 rework". Run the edit-mode tests
+`ScarabRallyRoadTests`, `ScarabRallyCourseTests`, `ScarabRallyRuinsTests`, `ModePilotsTests`, `PilotSightTests`,
+`RaceCourseSourceTests` and `RaceStartGridTests` first.
+
+1. Arcade > Scarab Rally, I1, one AI. Expect: a flat circle of 8 lime-to-neutral rings on a road (Blue kerb studs,
+   chevrons on the floor in Jade, Ruby and Gold), a dozen Blue sculptures off the road, no walls. The race is 3 laps
+   (24 rings) and the lap counter and "final lap" toast agree.
+2. The start: every pilot stands on the road behind ring 0, facing it, with no prism between the grid and the ring.
+3. I2: a tilted, rising loop of 10 rings x 3 laps; Blue berms outside each corner; two pairs of Blue slabs a lap, each
+   closing one half of the road. You can steer or juke round them. Hitting one slows you and does no harm.
+4. I3: a three-lobe star, 14 rings x 2 laps; four pairs a lap that overlap the centre line, with some danger bars.
+   Flying straight down the middle meets a slab; one juke (right stick to the rim) clears it.
+5. I4: a five-lobe star, 13 rings x 2 laps; six pairs, all danger bars; corners tighter than the full-throttle circle
+   (lift or drift); the garden ruins stand off the road. Judge: is 0.55 s between slabs flyable, and is the 40 u road
+   half too narrow.
+6. Every rung: no prism stands in a ring's mouth; the road reads from a ring to the next; the real rings and the
+   team crystals stand out from the Blue scenery. Judge the tint (how much Jade, Ruby and Gold the scenery shows).
+7. The AI (all four difficulties, I1-I4): finishes every race, jukes round the walls instead of ploughing through
+   them, and does not get stuck on a berm or a kerb. Its times on the circuits are not measured.
+8. The pilot: the HUD shows NEEDLE in a Scarab Rally match whatever pilot the Hangar has seated for the Scarab. Hold
+   LB (keyboard V): every ring is marked through the scenery, the next one brightest. Back in the menu and in any
+   other game, the Hangar's own pilot is seated again.
+9. NEEDLE's sight in another gate race (Switchback, with NEEDLE seated in the Hangar): the rings are marked there too.
+10. A client in a two-player match sees the same road, walls and scenery as the host, and NEEDLE in its own seat.
+11. Frame rate at I4 on a phone (about 3,100 laid prisms; the Blast Run field it replaces was 2,600-3,400).
+12. Replay (scene reload) and leaving the match: no road or scenery prism is left behind.
+
 ### 🔴 B45 in Tollway: a filmed match that runs under 20 fps stops its live video (`claude/awesome-edison-92t0hw`, 2026-12-28, Yash) — REF-COMPILED (player and editor, 0 errors in project code), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED, CAUSE NOT PROVEN ON A GPU
 
 **What landed.** `LiveVideoFrameFloor` (new) and `ReplayLiveRecorder.StandDown`: while Unity Recorder films a match in

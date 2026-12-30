@@ -248,11 +248,42 @@ namespace CosmicShore.Gameplay
         }
     }
 
+    /// <summary>
+    /// NEEDLE: every ring that activates something (Docs/Pilots/CALLSIGNS.md §2, row 16), marked through mass at the
+    /// size of its mouth. Today that is every race gate standing (<see cref="RaceGateRing.Live"/>, read only): the
+    /// pilot's next gate at full strength, the rest of the course fainter, so the way round reads from anywhere on it.
+    /// An owned gate is marked in its domain's colour, a neutral one in the set's white. Scarab switches and goals join
+    /// when they keep a list of their own.
+    /// </summary>
+    public sealed class NeedleSight : PilotSightProvider
+    {
+        /// <summary>How strongly a gate that is not the pilot's next one is marked, against the next one.</summary>
+        public const float RestStrength = 0.4f;
+
+        public override void Gather(in PilotSightContext ctx, ref PilotSightPrismState prisms, PilotSightMarks marks)
+        {
+            var set = ctx.Set;
+            float minRadius = set ? set.CrystalMarkRadius : 6f;
+            float intensity = (set ? set.MarkIntensity : 1f) * ctx.Strength;
+            var white = set ? set.CrystalMarkColor : Color.white;
+            var live = RaceGateRing.Live;
+            for (int i = 0; i < live.Count; i++)
+            {
+                var ring = live[i];
+                if (!ring || !ring.IsDrawn) continue;
+                bool owned = ring.Owner is Domains.Jade or Domains.Ruby or Domains.Gold;
+                var color = owned && ctx.Colors ? ctx.Colors.GetDomainSignalColor(ring.Owner) : white;
+                marks.Add(ring.transform.position, Mathf.Max(minRadius, ring.Radius), color,
+                          ring.IsNextForLocalPilot ? intensity : intensity * RestStrength);
+            }
+        }
+    }
+
     /// <summary>The sight behind each callsign. Null for a callsign whose sight is not built yet.</summary>
     public static class PilotSightProviders
     {
-        // Built: fifteen of the eighteen. RAMPART and HORNET wait on the prism carrying its shielded and danger states
-        // per instance (the shader's predicate needs them); NEEDLE waits on a registry of switches.
+        // Built: sixteen of the eighteen. RAMPART and HORNET wait on the prism carrying its shielded and danger states
+        // per instance (the shader's predicate needs them).
         static readonly PilotSightProvider Ensign = new PrismPredicateSight(PilotVision.Ensign);
         static readonly PilotSightProvider Manger = new MangerSight();
         static readonly PilotSightProvider Anvil = new CrystalSight(Element.Mass);
@@ -268,6 +299,7 @@ namespace CosmicShore.Gameplay
         static readonly PilotSightProvider Bandit = new VesselSight(rivals: true);
         static readonly PilotSightProvider Galleon = new GalleonSight();
         static readonly PilotSightProvider Flume = new FlumeSight();
+        static readonly PilotSightProvider Needle = new NeedleSight();
 
         public static PilotSightProvider For(PilotVision sight) => sight switch
         {
@@ -285,6 +317,7 @@ namespace CosmicShore.Gameplay
             PilotVision.Wingman => Wingman,
             PilotVision.Bandit => Bandit,
             PilotVision.Galleon => Galleon,
+            PilotVision.Needle => Needle,
             PilotVision.Flume => Flume,
             _ => null,
         };
