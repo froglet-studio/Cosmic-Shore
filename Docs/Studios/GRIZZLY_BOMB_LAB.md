@@ -47,6 +47,9 @@ from the bomb, makes the pop a timing skill with a reward, and includes B's Rush
 
 A Time game proposal rides beside the options as its own switch: **an opened keg fills the powder and gives one Rush
 of energy.** It is a Grizzly Time change only and needs a yes against the rule that a mode never changes the vessel.
+Yash said "Build it" on 2026-12-31. It is built without breaking that rule, as a crystal in the heart of every second
+keg, which is not the lab's rule exactly: the crystal fills the whole Energy tank, and the pilot at the keg takes it
+opened or not (`Assets/_Scripts/Controller/Arcade/GRIZZLYTIME.md` §0, "Keg crystals").
 
 ## What each option would change in the game
 

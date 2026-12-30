@@ -50546,6 +50546,25 @@ now refuses a pause from the launch until the connecting screen is done, in ever
 - [ ] A two-player match loads on both machines, and a guest can open the pause menu once the race runs.
 - [ ] Test Runner, EditMode: `PauseDuringLoadTests`.
 
+## 🔴 Grizzly Time: a crystal in every second keg (2026-12-31, `claude/ys-grizzly-1230-335a7f`, NOT RUN IN EDITOR)
+
+Yash's "Build it" for the lab's "kegs give powder". Built as the cell's crystals placed in the kegs
+(`GrizzlyTimeController.PlaceKegCrystals`), so no vessel meter is written by the mode. `GRIZZLYTIME.md` §0.
+
+- [ ] **Where they are:** in Grizzly Time, kegs 2, 4, 6 and 8 of the lap each show a crystal at their heart, at every
+      intensity. No crystal floats free in the cell any more. `kegCrystalEvery` reads 2 on the controller.
+- [ ] **Taking one:** fly up to a crystal keg and plant a bomb in it, or Rush through it. The crystal is taken, and
+      the Energy bar and the bomb rack both fill. It grows back at the same keg.
+- [ ] **Is it too easy to take?** Fly the ring mouths only, never going to a keg, for two laps. Count the crystals
+      taken by accident: the aim is none, and one on a tight corner is the known risk.
+- [ ] **Does a standing keg hide it?** Note whether the crystal is seen clearly inside a standing keg, and whether
+      you take it before or after the keg opens.
+- [ ] **Pace:** with the crystals, is Rush too free? Compare a lap with `kegCrystalEvery` 2, 0 and 4.
+- [ ] **A client:** on a second machine, the crystals sit in the same four kegs and a taken one comes back for both.
+- [ ] **Text:** the card and the start hint each say every second keg holds a crystal.
+- [ ] **Replay:** after a replay the crystals are in the kegs again; back in the menu, another mode's crystals are
+      where that mode puts them.
+
 ## 🔴 Grizzly bombs: plant and pop, clean pop, Rush launch, bomb pips (2026-12-30, `claude/ys-grizzly-1230-335a7f`, NOT RUN IN EDITOR)
 
 Yash chose "plant and pop" in the Grizzly Bomb Lab (`Docs/Studios/GRIZZLY_BOMB_LAB.md`). A vessel change, so it applies
