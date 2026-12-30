@@ -65,11 +65,26 @@ namespace CosmicShore.Gameplay
         /// </summary>
         protected virtual bool UseSceneReloadForReplay => false;
 
+        /// <summary>
+        /// Guest: a new match's scene is here, so what the host sent for the LAST one no longer counts. Only the host runs
+        /// <see cref="GameDataSO.ResetRuntimeData"/> between matches; without this a guest's cell finds the old world, course
+        /// and "synced" flag still set, chooses before the new config lands, and keeps the old arena for the whole match.
+        /// </summary>
+        public static void ForgetHostConfig(GameDataSO gameData)
+        {
+            gameData.GameConfigSynced = false;
+            gameData.CourseVariant = -1;
+            gameData.World = null;
+        }
+
         public override void OnNetworkSpawn()
         {
             base.OnNetworkSpawn();
 
             RearmGameStartStatsReset();   // fresh scene = fresh game
+
+            // Before the host's config for THIS match can arrive: Netcode holds an object's messages until it has spawned.
+            if (!IsServer) ForgetHostConfig(gameData);
 
             // Fair play (Threat Board T4, T9): every peer reports each match to the server.
             if (CosmicShore.Core.MatchReportGate.IsActive) MatchReporter.Attach(gameObject, gameData);

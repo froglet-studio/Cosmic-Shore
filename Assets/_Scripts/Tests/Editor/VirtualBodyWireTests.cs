@@ -243,10 +243,7 @@ namespace CosmicShore.Tests
             FaunaConfigurationSO clone = null;
             try
             {
-                var field = typeof(EcologySpeciesCatalog).GetField("faunas",
-                    System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-                Assert.NotNull(field, "the catalog's fauna list moved: update this test");
-                field.SetValue(catalog, new List<FaunaConfigurationSO> { stranger, authored });
+                catalog.SetFaunas(new List<FaunaConfigurationSO> { stranger, authored });
 
                 clone = UnityEngine.Object.Instantiate(authored);
                 Assert.AreEqual(EcologySpeciesCatalog.None, catalog.IndexOf(clone), "an unregistered clone is unlisted");

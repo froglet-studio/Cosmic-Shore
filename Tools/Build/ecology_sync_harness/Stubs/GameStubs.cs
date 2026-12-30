@@ -621,6 +621,9 @@ namespace CosmicShore.Gameplay
         public void SetReplicatedStartingController(Domains? d) => ReplicatedStarting = d;
         public void ApplyAuthoritativePhaseAndDomain(CellPhase phase, Domains d) { Phase = phase; DominantDomain = d; }
         public List<CellConfigDataSO> CellConfigs = new();
+        // Cell.ConfigList.cs: the config id on the wire is the index in the cell's list (here, a plain list).
+        public int ConfigIndexOf(CellConfigDataSO config) => config && CellConfigs != null ? CellConfigs.IndexOf(config) : -1;
+        public CellConfigDataSO ConfigAt(int index) => CellConfigs != null && index >= 0 && index < CellConfigs.Count ? CellConfigs[index] : null;
         public bool IsSatellite { get; set; }
         public int SuctionFrames = 6, LayFrames = 4;
         public int BootIndex = -1;                           // CellTypeChoiceOptions.EnvironmentFree's BootIndex(); -1 = Random

@@ -93,6 +93,13 @@ namespace CosmicShore.Utility
         /// <summary>The batch begun with <see cref="BeginAsyncClone"/> has integrated, failed or been abandoned.</summary>
         public static void EndAsyncClone() { if (s_asyncClonesInFlight > 0) s_asyncClonesInFlight--; }
 
+        /// <summary>
+        /// True while the editor films the match with Unity Recorder (set by <c>ReplayLiveRecorder</c>). Recorder reads a
+        /// picture back from the GPU every frame, and the 82.5 s and 142.2 s frames of 2026-12-22 (B45, Tollway) were
+        /// spent in <c>EarlyUpdate.UpdateAsyncReadbackManager</c>; each stall's context now says whether a film was running.
+        /// </summary>
+        public static bool VideoCaptureRunning;
+
         /// <summary>The longest stall recorded this Play, in seconds (0 when none).</summary>
         public static double LongestStallSeconds { get; private set; }
 
@@ -227,8 +234,9 @@ namespace CosmicShore.Utility
             double managedMB  = GC.GetTotalMemory(false) / MB;
             int    ramMB      = SystemInfo.systemMemorySize;
             return string.Format(CultureInfo.InvariantCulture,
-                "focused {0}; Unity reserved {1:0} MB, managed {2:0} MB, of {3} MB RAM; async prism clones waiting {4}",
-                Application.isFocused ? "yes" : "no", reservedMB, managedMB, ramMB, s_asyncClonesInFlight);
+                "focused {0}; Unity reserved {1:0} MB, managed {2:0} MB, of {3} MB RAM; async prism clones waiting {4}; match video filming {5}",
+                Application.isFocused ? "yes" : "no", reservedMB, managedMB, ramMB, s_asyncClonesInFlight,
+                VideoCaptureRunning ? "yes" : "no");
         }
 
         static string SafeContext()
@@ -247,6 +255,7 @@ namespace CosmicShore.Utility
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         internal static void Reset()
         {
+            VideoCaptureRunning = false;
             s_lastFrameAt = double.NaN;
             s_lastScene = null;
             s_recentStalls.Clear();

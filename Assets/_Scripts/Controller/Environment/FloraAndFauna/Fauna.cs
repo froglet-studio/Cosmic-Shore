@@ -1524,6 +1524,10 @@ namespace CosmicShore.Gameplay
                 yield return _bodyShieldWait;
                 var body = _bodyPrisms;
                 if (body == null || body.Length == 0) continue;
+                // CacheBodyPrisms can swap in a SHORTER array during the wait (a body that shed or re-formed
+                // its prisms). The cursor kept from the longer one then indexed past the end, the exception
+                // ended this coroutine, and the creature never took a shield back again (E-b1bfa8968e).
+                if (next >= body.Length) next = 0;
                 for (int tried = 0; tried < body.Length; tried++)
                 {
                     var hp = body[next];

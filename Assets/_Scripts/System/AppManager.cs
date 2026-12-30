@@ -100,6 +100,8 @@ namespace CosmicShore.Core
         [Inject] NetworkMonitor networkMonitor;
         [Inject] ApplicationStateMachine applicationStateMachine;
         [Inject] ReconnectService reconnectService;
+        // Eagerly resolved so it hears a sign-in expiry from boot: nothing else asks for it.
+        [Inject] ExpiredSessionSignIn expiredSessionSignIn;
         // Injected so the facade is constructed at bootstrap - it has no other
         // injection point until consumers appear, and its event subscriptions
         // (sign-in, game lifecycle, pause/quit) must exist from app start.
@@ -492,6 +494,17 @@ namespace CosmicShore.Core
                     gameData,
                     networkMonitorDataVariable,
                     _bootstrapConfig == null || _bootstrapConfig.VerboseLogging),
+                lifetime: Lifetime.Singleton,
+                resolution: Resolution.Lazy
+            );
+
+            // Signs in again after the SDK's session expired, in the main menu only (ExpiredSessionSignIn).
+            builder.RegisterFactory(
+                _ => new ExpiredSessionSignIn(
+                    AuthenticationServiceFacade.Shared(authenticationDataVariable, authenticationWithLog),
+                    applicationStateDataVariable,
+                    gameData,
+                    authenticationWithLog),
                 lifetime: Lifetime.Singleton,
                 resolution: Resolution.Lazy
             );

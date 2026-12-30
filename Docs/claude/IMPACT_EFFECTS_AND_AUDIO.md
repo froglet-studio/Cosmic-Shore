@@ -218,6 +218,17 @@ sound (engine, drift, ambient, creature loop) use a `StudioEventEmitter` on the 
 the event exposed — or a small controller that owns its own `EventReference` field, like
 `ShipAudioController`, `DriftAudioController`, `ProximityBoostAudioController`.
 
+**A vessel ability plays through `AudioSystem.PlayVesselSFXEvent(event, position, status)`.** Most events in the FMOD
+project are 2D, and a 2D event ignores the position it is given: in Slingshot (found 2026-12-23) every AI Stoat's warp
+and fling sounded on the player's hull at full volume from anywhere on the course. This call plays a 2D event for the
+local pilot only, and a 3D one for everybody. The Stoat uses it; other hulls still call `PlaySFXEvent`.
+
+**One frame starts few sounds** (`OneShotFrameGate`, inside `FMODOneShotVolumeHelper`, so every one-shot passes it): each
+event once a frame, unless a repeat is under half the distance of the ones already in, and at most
+`AudioSystem.maxOneShotStartsPerFrame` (6) in all. A category that plays once per prism also belongs in
+`throttledCategories`. Do not cull by FMOD's reported max distance: `Block Destroy Clip` says 80 u and is audible past
+300 u (its falloff is an automation curve).
+
 **Create, attach and release through `FmodSafe`; resolve volume through `AudioSystem`.**
 `RuntimeManager.CreateInstance` THROWS for an event no loaded bank knows (renamed, deleted, stale
 GUID, banks still loading) and for a system that failed to initialise; a controller that retried it

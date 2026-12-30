@@ -64,10 +64,10 @@ MonoBehaviour:
   - Element: 4
     AbilityLabel: Drift Charge
     AbilityDescription: 'Drift to bank boost, let go to spend it - the drift IS the
-      charge, and the lower card fills with it. Time sets how fast the bank fills,
-      x1 at rest and x2.5 at level 10, so a high-Time Dolphin banks a full boost in
-      one short drift. Time does not touch the boost''s speed; it also halves the crystal
-      seeding''s 15 s recharge by level 10. At level 5 the drift
+      charge, and the lower card fills with it. Time sets how fast the bank fills:
+      a full bank takes 2.6 s of drift at rest and 1.3 s at level 10, so a high-Time
+      Dolphin banks a full boost in one short drift. Time does not touch the boost''s
+      speed; it also halves the crystal seeding''s 15 s recharge by level 10. At level 5 the drift
       itself becomes the ward - while drifting a danger prism''s all-element drain
       does not land.'
     Input: 2
