@@ -65,6 +65,122 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Play Games sign-in: the start-up provider is really removed and the bridge survives a release build (`claude/nifty-gates-zimj65`, 2026-12-29) — NEVER BUILT BY UNITY, NEVER RUN ON A DEVICE
+
+**What was wrong (seen in real Gradle, AGP 8.10.0, in a project shaped like Unity's: launcher > unityLibrary > the
+`.androidlib`s; not seen in a Unity build):**
+- Gradle never read `PlayGamesSignIn.androidlib/AndroidManifest.xml`. Unity wants that file at the folder's root, Gradle
+  looks in `src/main`, and the library's `build.gradle` did not say where it was, so the library was built with an empty
+  manifest. The `tools:node="remove"` for `PlayGamesInitProvider` in it did nothing: the provider was in the built app,
+  so Play Games started at every launch, switch on or off.
+- A shrunk release build (Minify > Release is on) had no `PlayGamesSignInBridge` class: nothing in Java names it, only
+  C# does, so R8 removed it. `PlayGamesPlatform` would catch the missing class and sign in without Play Games, quietly.
+
+**What changed:** `build.gradle` now points Gradle at the root manifest (`sourceSets.main.manifest.srcFile`) and names a
+new `consumer-rules.pro` that keeps the bridge and its callback. The bridge now answers the C# callback with empty
+strings, never null (a null argument has no type for Unity to find `onResult(string, string)` by; C# already treated
+empty as "no code"). `GoogleSignIn.androidlib` got the same `sourceSets` line. No C# changed.
+
+**What ran:** the same stand-in Gradle project built from the repository's exact files: `PlayGamesInitProvider` is gone
+from the app's manifest and the APK; `PlayGamesSignInBridge`, `requestServerAuthCode` and `Callback.onResult` keep their
+names in the shrunk release. **Never run:** Unity's own Android build, and Play Games on a phone.
+
+1. Any Android build (switch off): in `launcher/build/intermediates/merged_manifests/**/AndroidManifest.xml` there is
+   no `PlayGamesInitProvider`. If there still is, Unity's Gradle project does not use the library's `build.gradle` as
+   written: compare `unityLibrary/PlayGamesSignIn.androidlib/build.gradle` in the generated project with the repo's.
+2. The build starts and plays as before; logcat shows no Play Games line at launch with the switch off.
+3. `signInWithPlayGames` ON (README, "Switching on Google Play Games sign-in"), development build, a phone signed in
+   to Play Games: the existing "Play Games sign-in" checks pass (the game now starts Play Games itself, in
+   `PlayGamesSignInBridge`, which this is the first build to depend on).
+4. The same on a **release** build: Play Games still signs in (before this fix it could not have). Logcat shows no
+   `ClassNotFoundException` for `PlayGamesSignInBridge` and no `No such proxy method`.
+
+
+### 🔴 Sign in with Google on Android: Google's own account sheet (`claude/nifty-gates-zimj65`, 2026-12-29) — NEVER BUILT BY UNITY, NEVER RUN ON A DEVICE
+
+**What landed:** `Assets/Plugins/Android/GoogleSignIn.androidlib` (a Java bridge over Credential Manager, its
+`build.gradle` with three dependencies: `androidx.credentials:credentials:1.6.0`,
+`androidx.credentials:credentials-play-services-auth:1.6.0`, `com.google.android.libraries.identity.googleid:googleid:1.2.1`;
+and `consumer-rules.pro`), `GoogleAndroidSignIn.cs`, and the Android switch `androidSignIn` on
+`Assets/Resources/GoogleSignInConfig.asset` (**ships off**). `GooglePlatformSignIn` asks the sheet on Android and the
+browser everywhere else; both ask for the same Web application client. Setup: `Tools/UGS/README.md`, step 5.
+
+**What ran without Unity:** `unity_refcompile` (player and editor; neither defines `UNITY_ANDROID`, so the whole project
+was also compiled once with that symbol, through a temporary config of the checker that was not committed: no error in
+`GoogleAndroidSignIn.cs`, against Unity's own `UnityEngine.AndroidJNIModule`);
+the library and a stand-in app that never names the bridge, built by real Gradle (AGP 8.10.0, compileSdk 36, minSdk 28)
+as a shrunk release: build succeeds, the bridge class, `requestIdToken` and `Callback.onResult` keep their names.
+**Never run:** Unity's own Android build (its Gradle project, its launcher manifest), the sheet on a phone, and any
+call to Google or UGS.
+
+**With `androidSignIn` OFF (today's build):**
+1. An Android build still builds (Gradle resolves the three new dependencies), and installs and starts as before. A
+   release build prints one `e: ... googleid ... incompatible version of Kotlin` line from lint: not an error.
+2. Sign-in window on the phone: the Google button is dimmed with the "not available yet" toast, as before.
+3. Test Runner > EditMode > `GoogleSignInTests`: 15 pass.
+
+**With it ON (after README steps 1 to 3 and 5; a phone with Google Play services):**
+4. Development build, sign-in window: the Google button is at full strength. Press it: the window shows the spinner
+   face (not "Finish in your browser") and Google's account sheet slides up over the game.
+5. Choose an account: the sheet closes, the game goes on to the pilot-name step (a new account) or the menu (a
+   returning one). Swipe the game away and open it again: the same pilot, with no window.
+6. Press Google and close the sheet (back, or tap outside): the window says the sign-in did not finish, with Try
+   again. Logcat shows no `No such proxy method`.
+7. The same Google account on a computer (desktop checks below) and on the phone: the same pilot on both.
+8. As a guest on the phone, Settings > Account > Google > LINK with an account that has no pilot: the row reads
+   linked. With an account that already has a pilot: the row shows the "link did not work" line and no conflict window
+   (a phone cannot change pilot); both pilots are unchanged.
+9. A **release** build (Minify > Release is on), step 5 once: this is the check that R8 kept the bridge. If the button
+   fails with `ClassNotFoundException` in logcat, `consumer-rules.pro` did not reach Unity's build.
+10. If the sheet answers `[28444] Developer console is not set up correctly`: the Android OAuth client for THIS build's
+    signing key is missing (README step 5), not a code fault.
+11. Merged manifest of the build (`launcher/build/intermediates/merged_manifests`): `USE_BIOMETRIC` and
+    `USE_FINGERPRINT` are now listed (unused; see the README). Decide whether to take them out: two lines in
+    `GoogleSignIn.androidlib/AndroidManifest.xml` do it (tried in Gradle), but then step 5 must be run again on a phone.
+
+**Found on the way in Play Games sign-in, and fixed in the entry above this one (2026-12-29):** its start-up provider
+was never removed, and a shrunk release build dropped its bridge class.
+
+
+### 🔴 Sign in with Google on desktop: the Google button signs in through the browser (`claude/nifty-gates-zimj65`, 2026-12-28) — NOT EDITOR-VERIFIED
+
+**What landed:** `GooglePlatformSignIn` (the `IPlatformSignIn` behind `SignInProvider.Google`), `GoogleBrowserSignIn`,
+`GoogleLoopbackListener`, `GoogleIdToken`, `GoogleSignInConfigSO` + `Assets/Resources/GoogleSignInConfig.asset`
+(**ships off**), `UgsPilotSession` (the save / sign-out / close steps `PasswordPlatformSignIn` had, now shared).
+`AppManager` registers Password(Google(No)). Setup: `Tools/UGS/README.md`, "Switching on Sign in with Google".
+
+**What ran without Unity:** `unity_refcompile` (player and editor), `gates.sh`, and the listener itself in a real
+Chromium: a posted token is handed over, an answer with another sign-in's `state` is refused and the wait goes on, a
+token left after the `#` is relayed, `access_denied` is reported, a port in use is skipped, a timeout cancels.
+**Never run:** any call to Google or to UGS (there is no client ID yet), and nothing in the editor.
+
+**With the config OFF (today's build), nothing may change:**
+1. Authentication.unity, Play with no saved session: the Google button is dimmed and pressing it shows the "not
+   available yet" toast, as before. Settings > Account: the Google row is locked, as before.
+2. Test Runner > EditMode > `GoogleSignInTests`: 12 pass. `PlatformSignInAndEntitlementsTests` still pass.
+3. Settings > Account > Sign out (signed in with a username): saves, signs out and stops Play, as before
+   (`UgsPilotSession` now runs those steps).
+
+**With the config ON (after the three setup steps, development environment):**
+4. Sign-in window: the Google button is at full strength and takes the pad's focus after Sign in with Username. Press
+   it: the window shows "Finish in your browser" with Open again and Cancel, and the browser opens Google's account
+   chooser.
+5. Choose an account: the tab says "You are signed in", the game goes on to the pilot-name step (a new Google account)
+   or the menu (a returning one). Stop Play, Play again: the same pilot, with no window.
+6. Cancel while waiting: back to the chooser. Open again: a second tab opens and the first tab, if finished now, says
+   "Sign-in did not finish" and changes nothing. Close Google's tab without choosing and wait: after `timeoutSeconds`
+   the window says the sign-in did not finish, with Try again.
+7. Another program on port 51731 (`python3 -m http.server 51731 --bind 127.0.0.1`): the sign-in still works, on 51732.
+8. As a guest, Settings > Account > Google > LINK, with a Google account that has no pilot: the row reads linked, and
+   Sign out appears. Sign out, sign in with Google: the same pilot, progress kept.
+9. As a second guest (new profile), LINK the SAME Google account: the conflict window opens with this pilot's name and
+   "your Google pilot", and no counts on either card. Keep: nothing changes. Fly: this pilot is saved, the game stops,
+   and the next Play is the Google pilot.
+10. A Windows IL2CPP player: step 5 once (sockets and `Application.OpenURL` in a built player).
+11. iOS and the browser Toybox: the Google button stays locked. Android: locked while `androidSignIn` is off (the
+    entry above this one).
+
+
 ### 🔴 Editor waits: the Play snapshot copies only what Unity saves, git is asked once a session, the compile timer measures to usable (2026-12-28)
 
 Never opened in Unity: checked by the reference compile (editor configuration) and the ship gates only. Editor-only code; nothing that ships changes. Files: `Assets/_Scripts/Editor/PlayModeSOProtector.cs`, `Assets/_Scripts/Editor/FrogletTools/FrogletGit.cs`, `Assets/_Scripts/Editor/Diagnostics/BugHuntAutoSend.cs`, `CompileTimingMonitor.cs`, `DiagnosticsWindow.cs`.
@@ -79,6 +195,36 @@ Never opened in Unity: checked by the reference compile (editor configuration) a
 6. With GitHub Desktop or Task Manager showing processes: save a script twice within a few minutes. After the second compile no `git.exe` starts (before this change three started after every compile, plus a fetch).
 7. Pull a commit while the editor is open. After the reload one `git fetch` of `bugledger/<user>` runs (the fix sync still follows a pull at once).
 8. FrogletTools, Diagnostics, Compile Timing: press Start, make a one-line edit and save. Without touching the window the new row appears with a seventh value, "Median usable" shows under "Median total", and usable is not smaller than total. An older `compile-timing.csv` is now beside it as `compile-timing.previous-<time>.csv`.
+### 🔴 Scarab Rally circuits: four closed tracks, a road of prisms, juke walls, Blue scenery and NEEDLE in the seat (`claude/scarab-rally-intensity-rework`, 2026-12-29, Yash) — REF-COMPILED (0 errors in project code), PURE CODE RUN OFFLINE (53 tests, 10 negative controls), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN IN UNITY, NOT PLAYED
+
+What changed: `Assets/_Scripts/Controller/Arcade/SCARABRALLY.md`, "The 2026-12-29 rework". Run the edit-mode tests
+`ScarabRallyRoadTests`, `ScarabRallyCourseTests`, `ScarabRallyRuinsTests`, `PilotSightTests`,
+`RaceCourseSourceTests` and `RaceStartGridTests` first.
+
+1. Arcade > Scarab Rally, I1, one AI. Expect: a flat circle of 8 lime-to-neutral rings on a road (Blue kerb studs,
+   chevrons on the floor in Jade, Ruby and Gold), a dozen Blue sculptures off the road, no walls. The race is 3 laps
+   (24 rings) and the lap counter and "final lap" toast agree.
+2. The start: every pilot stands on the road behind ring 0, facing it, with no prism between the grid and the ring.
+3. I2: a tilted, rising loop of 10 rings x 3 laps; Blue berms outside each corner; two pairs of Blue slabs a lap, each
+   closing one half of the road. You can steer or juke round them. Hitting one slows you and does no harm.
+4. I3: a three-lobe star, 14 rings x 2 laps; four pairs a lap that overlap the centre line, with some danger bars.
+   Flying straight down the middle meets a slab; one juke (right stick to the rim) clears it.
+5. I4: a five-lobe star, 13 rings x 2 laps; six pairs, all danger bars; corners tighter than the full-throttle circle
+   (lift or drift); the garden ruins stand off the road. Judge: is 0.55 s between slabs flyable, and is the 40 u road
+   half too narrow.
+6. Every rung: no prism stands in a ring's mouth; the road reads from a ring to the next; the real rings and the
+   team crystals stand out from the Blue scenery. Judge the tint (how much Jade, Ruby and Gold the scenery shows).
+   The scenery and the I4 ruins wear the Skim Race scenery paint (`scarabSceneryLook` on the controller, Blue with a
+   slight tint); the kerbs, berms, walls and chevrons do not. Judge whether the walls still read as obstacles beside it.
+7. The AI (all four difficulties, I1-I4): finishes every race, jukes round the walls instead of ploughing through
+   them, and does not get stuck on a berm or a kerb. Its times on the circuits are not measured.
+8. The pilot: the HUD shows NEEDLE in a Scarab Rally match whatever pilot the Hangar has seated for the Scarab. Hold
+   LB (keyboard V): every ring is marked through the scenery, the next one brightest. Back in the menu and in any
+   other game, the Hangar's own pilot is seated again.
+9. NEEDLE's sight in another gate race (Switchback, with NEEDLE seated in the Hangar): the rings are marked there too.
+10. A client in a two-player match sees the same road, walls and scenery as the host, and NEEDLE in its own seat.
+11. Frame rate at I4 on a phone (about 2,640 laid prisms; the Blast Run field it replaces was 2,600-3,400).
+12. Replay (scene reload) and leaving the match: no road or scenery prism is left behind.
 
 ### 🔴 B45 in Tollway: a filmed match that runs under 20 fps stops its live video (`claude/awesome-edison-92t0hw`, 2026-12-28, Yash) — REF-COMPILED (player and editor, 0 errors in project code), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED, CAUSE NOT PROVEN ON A GPU
 
@@ -204,6 +350,7 @@ show the same name. The card still lights only while LT is held alone.
 - [ ] Stoat, Slingshot I1 to I4 and Shockfront I1 to I4 with AI: each match starts, the AI finishes or bites, the match ends.
 - [ ] Scarab, Scarab Rally I1 to I4, Undertow I2, Tollway I2 and Wrecking Ball I2 with AI: each match starts, the AI plays, the
       match ends.
+
 
 ### 🔴 Ninety-six more caves, from Somebody Has Put a Towel On It to He Threw It Up and It Has Not Come Down (2026-12-28)
 
@@ -50384,3 +50531,30 @@ now refuses a pause from the launch until the connecting screen is done, in ever
 - [ ] Pause, then Main Menu, then launch another mode: it loads and is not frozen. The menu still pauses off Home.
 - [ ] A two-player match loads on both machines, and a guest can open the pause menu once the race runs.
 - [ ] Test Runner, EditMode: `PauseDuringLoadTests`.
+
+## 🔴 Grizzly bombs: plant and pop, clean pop, Rush launch, bomb pips (2026-12-30, `claude/ys-grizzly-1230-335a7f`, NOT RUN IN EDITOR)
+
+Yash chose "plant and pop" in the Grizzly Bomb Lab (`Docs/Studios/GRIZZLY_BOMB_LAB.md`). A vessel change, so it applies
+in Grizzly Time, Grizzly Charge, Standoff, Brood Rush, Regatta and freestyle. Doc: `R_VesselActions/GRIZZLY_TRIGGER_BOMBS.md`
+("Plant and pop"). Verified outside Unity only: both assemblies compile with Unity's own compiler and references
+(0 errors), and the five Grizzly edit-mode test files ran on the engine port (83 of 83 passed; 7 are new in
+`GrizzlyTriggerBombTests`). The two HUD pips were written into `Grizzly.prefab` by hand and have never been seen.
+Edit-mode tests to run: `GrizzlyTriggerBombTests`, `GrizzlyTimeKegsTests`, `GrizzlyTimeCourseTests`.
+- [ ] Open `Grizzly.prefab`: no missing-script or missing-reference warnings; `GrizzlyHUD` has two new children,
+      `BombPipLeft` and `BombPipRight`, at the two ends of the powder bar.
+- [ ] Toybox, Grizzly, Explosives, pad. **Tap RT**: a bomb appears just ahead of the nose, already armed, and the powder
+      bar drops by about a third. Fly over it and **tap RT again**: it blows on the pull and you are thrown forward.
+- [ ] **Clean pop**: pop it just after you pass it: the powder bar jumps back up and RT's pip jumps. Pop it late: thrown
+      forward, no powder back. Pop it before you reach it: thrown back.
+- [ ] **Hold RT about half a second, let go**: the bomb is thrown down range as before; pull to freeze, let go to blow.
+- [ ] **Rush launch**: plant a bomb, turn so it sits beside you, Rush (B) and pop it: thrown along the nose, not sideways.
+- [ ] **Pips**: dim with no bomb, half lit while the trigger is held, lit while a bomb flies, lit and beating while one
+      waits. LT's pip is on the left in LT's bomb colour, RT's on the right. Neither covers the powder bar or a card.
+- [ ] **Keyboard**: the two Shift keys plant and pop. Tap one Shift five times fast: say whether Windows Sticky Keys opens.
+- [ ] **Phone layout**: the bomb buttons plant on a tap and throw on a hold.
+- [ ] **Grizzly Time, I1 to I4, with AI Grizzlies**: each AI plants a bomb at its nose, flies over it and pops it behind,
+      leaves none hanging, and finishes. Note the AI's finish times: they were 70 / 72 / 82 / 83 s before this change.
+- [ ] **Regatta with an AI Grizzly**: note where it finishes; its pace was measured before this change.
+- [ ] **Two machines (or MPPM)**: each peer sees the other's bomb planted in the same place and popped at the same
+      moment; both powder bars agree after ten pops. A tap near 0.2 s may plant on one peer and throw on the other: say if seen.
+- [ ] Console clean: no `[GrizzlyTriggerBomb]` errors.

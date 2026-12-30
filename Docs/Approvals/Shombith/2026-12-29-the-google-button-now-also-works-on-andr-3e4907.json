@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-29-the-google-button-now-also-works-on-andr-3e4907",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-29T13:58:20+00:00",
+  "area": "UGS sign-in (the Google button) and the Android sign-in plugins",
+  "summary": "The Google button now also works on Android: a new Android library (GoogleSignIn.androidlib, Credential Manager + Google ID, three new Gradle dependencies) gets a Google ID token from Google's own account sheet for the same Web client as desktop, behind its own switch androidSignIn, which ships off. Play Games sign-in is not changed, but a Gradle build of both libraries showed two things in it to check: its manifest remove of PlayGamesInitProvider does not reach the app, and a shrunk release build drops PlayGamesSignInBridge (nothing keeps it).",
+  "why": "Yash asked for Android sign-in after the desktop provider; phones cannot use the browser hand-back, so they need Google's SDK. Never built by Unity or run on a phone: Docs/UNITY_VERIFICATION_CHECKLIST.md has the checks, Tools/UGS/README.md step 5 the Google Cloud setup (an Android OAuth client per signing key).",
+  "branch": "claude/nifty-gates-zimj65",
+  "commit": "0a1f400b1",
+  "paths": [
+    "Assets/Plugins/Android/GoogleSignIn.androidlib",
+    "Assets/Resources/GoogleSignInConfig.asset",
+    "Assets/_Scripts/ScriptableObjects/GoogleSignInConfigSO.cs",
+    "Assets/_Scripts/System/Systems/Authentication/GoogleAndroidSignIn.cs",
+    "Assets/_Scripts/System/Systems/Authentication/GooglePlatformSignIn.cs",
+    "Tools/UGS/README.md"
+  ]
+}

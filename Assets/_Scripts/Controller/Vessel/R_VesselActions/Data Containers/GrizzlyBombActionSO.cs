@@ -8,8 +8,9 @@ namespace CosmicShore.Gameplay
     /// WEAPON (<see cref="GrizzlyWeaponModeExecutor"/>, cycled on LB / RB / E), design ask
     /// 2026-10-16:
     /// <list type="bullet">
-    /// <item><b>Explosives</b> - the TRIGGER BOMBS: pull arms, release fires (sized by the pull's
-    /// peak pressure), pull again freezes, release detonates. GRIZZLY_TRIGGER_BOMBS.md.</item>
+    /// <item><b>Explosives</b> - the TRIGGER BOMBS: a tap plants a bomb at the nose and the next pull
+    /// pops it; a held pull arms, its release fires (sized by the pull's peak pressure), pull again
+    /// freezes, release detonates. GRIZZLY_TRIGGER_BOMBS.md.</item>
     /// <item><b>Plasma claw</b> - LT sprays a cone forward from the LEFT front of the hull, RT from
     /// the RIGHT front, for as long as it is held; live pressure sets the cone's size, always the
     /// Grizzly's shortest-range weapon. Letting go SWIPES the claw down and across toward the centre line

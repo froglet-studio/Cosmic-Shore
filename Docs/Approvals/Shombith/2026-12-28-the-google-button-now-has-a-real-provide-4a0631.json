@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-28-the-google-button-now-has-a-real-provide-4a0631",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-28T19:19:22+00:00",
+  "area": "sign-in and the UGS backend (IPlatformSignIn, the temporary username sign-in)",
+  "summary": "The Google button now has a real provider behind it (GooglePlatformSignIn, desktop and editor, through the browser), shipped OFF; PasswordPlatformSignIn's save / sign-out / close steps moved unchanged into UgsPilotSession so both providers share them; the link-conflict cards show no counts for a pilot known by name only.",
+  "why": "Yash asked for Sign in with Google at the start screen to work; it was a locked placeholder with nothing behind it. Switching it on needs a Google Web application client and the Google provider in the UGS dashboard, which is yours to do or refuse (Tools/UGS/README.md, 'Switching on Sign in with Google').",
+  "branch": "claude/nifty-gates-zimj65",
+  "commit": "684e3e1b7",
+  "paths": [
+    "Assets/Resources/GoogleSignInConfig.asset",
+    "Assets/_Scripts/System/AppManager.cs",
+    "Assets/_Scripts/System/Systems/Authentication",
+    "Assets/_Scripts/UI/Modals/AccountPromptWindow.cs",
+    "Tools/UGS/README.md"
+  ]
+}

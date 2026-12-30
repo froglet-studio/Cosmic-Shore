@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-30-plant-and-pop-a-tap-of-lt-or-rt-plants-a-94c12f",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-30T00:45:50+00:00",
+  "area": "the Grizzly's trigger bombs",
+  "summary": "Plant and pop: a tap of LT or RT plants a full bomb 6 u ahead of the nose and the next pull pops it; a pull held past 0.2 s still throws the bomb as before. A pop that throws you forward with the bomb within 15 u gives 0.2 powder back. A blast taken during a Rush throws you along the nose (your grizzly-v4 ask of 2026-11-26, rebuilt on today's code; without a Rush the throw is still away from the bomb). The autopilot plants and pops. Two HUD pips show each trigger's bomb.",
+  "why": "Yash chose it in the Grizzly Bomb Lab on 2026-12-30: a forward throw took four trigger actions inside a second, and recorded Grizzly Time pilots held 0.66 to 0.81 of their powder because their hands were the limit. It applies wherever the Grizzly flies (Grizzly Time, Grizzly Charge, Standoff, Brood Rush, Regatta), and the AI's pace is not measured again yet. Every number is a dial on GrizzlyTriggerBombConfig.asset; plantTapSeconds 0 restores the old gesture.",
+  "branch": "claude/ys-grizzly-1230-335a7f",
+  "commit": "53af919e6",
+  "paths": [
+    "Assets/_Prefabs/Spacevessels/Grizzly.prefab",
+    "Assets/_SO_Assets/VesselActions/Grizzly/GrizzlyTriggerBombConfig.asset",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/Data Containers/GrizzlyTriggerBombConfigSO.cs",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/GrizzlyRushActionExecutor.cs",
+    "Assets/_Scripts/Controller/Vessel/R_VesselActions/Executors/GrizzlyTriggerBombExecutor.cs"
+  ],
+  "loop": {
+    "vessels": [
+      "Grizzly"
+    ],
+    "elements": [
+      "Time",
+      "Space"
+    ],
+    "step": "1"
+  }
+}

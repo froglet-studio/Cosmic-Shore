@@ -1,11 +1,18 @@
 # Grizzly — Trigger Bombs (LT + RT)
 
-Each trigger owns **one bomb**. Pull and release to fire it; pull again to **freeze** it where it
-is; let go to **detonate** it. How hard you squeeze is the bomb: the peak pressure of the firing
-pull sets the **ammo spent** and the **size** of both the bomb and its blast. A Grizzly inside its
-own blast is **thrown away from the bomb**. **Only the trigger detonates a bomb** — never a clock,
-never a contact. A bomb **cruises** — constant velocity, no drag, no range limit — until the
-trigger freezes it **or it touches another vessel**, which freezes it too.
+Each trigger owns **one bomb**, and has two gestures (plant and pop, 2026-12-30):
+
+- **Tap** (a pull let go inside 0.2 s): the bomb is **planted**, already frozen, 6 u ahead of the muzzle. Fly over
+  it and **pull again to pop it** behind you.
+- **Hold, then let go**: the bomb is **thrown** down range, as before. Pull again to **freeze** it where it is; let
+  go to **detonate** it. How hard you squeeze is the bomb: the peak pressure of the firing pull sets the **ammo
+  spent** and the **size** of both the bomb and its blast. (A planted bomb is always a full bomb.)
+
+A Grizzly inside its own blast is **thrown away from the bomb**; while **Rushing** it is thrown **along its nose**
+instead. A pop that throws you forward with the bomb within 15 u is a **clean pop** and gives 0.2 powder back.
+**Only the trigger detonates a bomb** — never a clock, never a contact. A thrown bomb **cruises** — constant
+velocity, no drag, no range limit — until the trigger freezes it **or it touches another vessel**, which freezes
+it too.
 
 History, all at the design owner's request after playtests:
 
@@ -128,7 +135,8 @@ momentum."*
 | State | Pull | Release |
 |---|---|---|
 | Idle | **arm** — this pull's peak pressure is the bomb | — |
-| Arming | — | **fire**: spend ammo, launch a visible bomb |
+| Arming | — | inside 0.2 s: **plant** it, frozen, 6 u ahead. Later: **fire** it down range. Either way the ammo is spent here |
+| Planted | **pop** it where it sits | — (the tap's own let-go) |
 | InFlight (cruising) | **freeze** the bomb in place | — |
 | InFlight → **touches another vessel** | (frozen for you, where it touched) | — |
 | Frozen | — (idempotent) | **detonate** it where it hangs |
@@ -158,6 +166,36 @@ A bomb is retired without a blast only on **turn end**, the executor being **dis
 **re-`Initialize`** — a bomb that can fly forever is exactly the one that could leak, so those
 three are the whole of its retirement. An unfrozen bomb flies on until one of them, however far.
 
+- **2026-11-26 — Rush through the blast (the design owner, on the branch `grizzly-v4`, never merged):** *"I want
+  the dash to make the ship boost forward through a bomb blast no matter what angle it goes in from it just
+  accelerates forward, only when the B boost is activated."* Rebuilt on today's code on 2026-12-30 (below). That
+  branch's other half, Space growing the blast, was not carried over: the canon pass of 2026-12-11 gave blast
+  width to Charge and throw reach to Space.
+- **2026-12-30 — plant and pop (Yash, after flying three options in the Grizzly Bomb Lab,
+  `Docs/Studios/GRIZZLY_BOMB_LAB.md`):** a tap plants the bomb at the nose and the next pull pops it; a clean pop
+  gives powder back; a held pull still throws the bomb as before. Why: one forward throw took a pull, a release,
+  a pull and a release inside a second, and the recorded Grizzly Time pilots held 0.66 to 0.81 of their powder
+  because their hands, not the pool, were the limit. Not yet flown in the game by a person.
+
+## Plant and pop (2026-12-30)
+
+| | Rule | Config (`GrizzlyTriggerBombConfig.asset`) |
+|---|---|---|
+| **Tap** | A pull let go inside the tap time plants the bomb, already frozen, ahead of the muzzle. A longer pull throws it. | `plantTapSeconds` 0.2 (0 = no planting, the old gesture); `plantAheadDistance` 6 |
+| **Size** | A planted bomb is at least this size whatever the tap's pressure, because a quick tap rarely reads a full squeeze. It costs what a bomb of that size costs. | `plantSizeFloor` 1 (every plant is a full bomb, 0.35 powder) |
+| **Pop** | A planted bomb goes off on the trigger's next **pull** (a thrown, frozen bomb still goes off on the release). | — |
+| **Clean pop** | Your own blast throws you forward (within 60 degrees of the nose) with the bomb inside the clean radius: powder back. A smaller bomb gives back the same share of its cost, so a pop always costs something. | `cleanPopRadius` 15; `cleanPopRefund` 0.2; `cleanPopMinForward` 0.5 |
+| **Rush launch** | A blast that catches the hull during a Rush burst, or just after it, throws it along the nose whatever side the bomb is on. | `rushLaunchesForward` on; `rushLaunchGraceSeconds` 0.15 |
+
+What it changes for the pilot: a forward throw is tap, fly over, tap. A full bomb costs 0.35 and a clean pop gives
+0.2 back, so a clean pop costs 0.15, which the pool refills in one second: clean pops can follow one another for
+as long as the timing holds, where a thrown bomb is one every 2.3 s. A bomb popped while it is still ahead of the
+nose throws you back, as before.
+
+**It is a vessel change, so it applies everywhere the Grizzly flies:** Grizzly Time, Grizzly Charge, Standoff, Brood
+Rush, Regatta, freestyle and the menu's autopilot. The Grizzly's pace in Regatta and the AI's Grizzly Time laps
+were measured on the old gesture and must be measured again (not done: no game run on 2026-12-30).
+
 ## The launch — away from the bomb, three times harder
 
 `GrizzlyTriggerBombExecutor.LaunchSelf`, applied at detonation:
@@ -167,6 +205,9 @@ three are the whole of its retirement. An unfrozen bomb flies on until one of th
   you back. (Sitting exactly on it, the nose stands in for "away".) The charged cannon still
   launches you along the nose (`VesselImpulseByExplosionEffectSO`); only the trigger bombs push
   away from themselves.
+- **Mid-Rush, along the nose.** A blast that catches the hull while a Rush burst is live (or inside 0.15 s of its
+  end) throws it along its nose instead, whatever side the bomb is on (`LaunchDirection`, `rushLaunchesForward`).
+  Same strength and falloff. Without a Rush the throw stays away from the bomb (Garrett, 2026-11-25).
 - **Strength:** the blast's own impulse, `blast scale / ExplosionDuration (1.2 s)`, ×
   `selfLaunchMultiplier` (**11.25** since the 20-80 blast of 2026-11-20: a blast 2.5 times smaller, a multiplier
   2.5 times larger, the same launch; it was 4.5 on the 50-200 blast) — **full at the bomb,
@@ -180,8 +221,8 @@ three are the whole of its retirement. An unfrozen bomb flies on until one of th
   Grizzly takes keeps the 100. A full squeeze ridden close hands over 750 u/s at the bomb, sits
   **on the 300 ceiling for its whole second** — 350 u/s with cruise, seven times cruise — and
   carries the hull **~300 u** (`GrizzlyTimeCourse.CarryAfterLaunch`).
-- **Reach:** blast radius is half its scale (the AOE sphere's collider radius is 0.5): **100 u**
-  for a full squeeze, **25 u** for a tap.
+- **Reach:** blast radius is half its scale (the AOE sphere's collider radius is 0.5): **40 u**
+  for a full bomb, **10 u** for the smallest thrown one.
 - **Your own trail is SPARED.** The blast is spawned with `AffectSelfOverride = false`: your own
   domain's mass shields instead of breaking and teammates are untouched, while enemy mass and
   pilots inside it are hit and knocked back radially (the impulse effect's bystander path). The
@@ -353,14 +394,22 @@ so slightly lagged) copies of the hulls, so a bomb that only GRAZES a rival can 
 and fly on on another. A clean hit stops on all of them. The blast then goes off where each peer's
 copy hangs; the launch that matters (the owner's) uses the owner's copy.
 
+**Tap or hold is timed on each peer** (2026-12-30), from its own receipt of the press to its own receipt of the
+release, as the charged cannon timed its hold. A pull let go within the network's jitter of the 0.2 s tap time can
+be a plant on one peer and a throw on another; an autopilot sends both in one frame, a tap everywhere. The clean
+pop's powder is worked on every peer from its own copies of the hull and the bomb, because each peer keeps its own
+copy of the pool and sizes the next bomb from it. Not checked on two machines.
+
 ## AI
 
 `GrizzlyTriggerBombExecutor`'s **autopilot drive**, on the simulating machine: while the stick is
-straight (inside `aiFireStickBand` 0.35) and the pool can buy a full bomb, fire one; freeze it
-**18 u** ahead (`aiFreezeDistance`); **fly past it** and detonate once it is **10 u behind**
-(`aiDetonateBehindDistance`, well inside the 100 u blast), or after 1.5 s frozen — so the AI is
-thrown forward, away from its bomb, and never leaves one hanging. Triggers alternate at most every
-0.6 s; every step goes through the replicated press/release, so every peer runs the same bomb.
+straight (inside `aiFireStickBand` 0.35) and the pool can buy a full bomb, **tap** a trigger, which plants a full
+bomb 6 u ahead; **fly over it** and pop it once it is behind and the throw is aimed (next paragraph), or after
+1.5 s — so the AI is thrown forward, away from its bomb, and never leaves one hanging. Its pops are usually clean
+ones, so it gets the powder back as a pilot does. Triggers alternate at most every
+0.6 s; every step goes through the replicated press/release, so every peer runs the same bomb. With planting off
+(`plantTapSeconds` 0) the same tap throws the bomb and the drive freezes it 4.6 u ahead (`aiFreezeDistance`) and
+blows it behind, as it did before 2026-12-30.
 Gated on the PILOT, so the menu's lava-lamp Grizzly and released companions bomb-jump too.
 `aiFireStickBand = 0` turns it off.
 
@@ -372,7 +421,9 @@ through the hull points within **25 degrees** of the next ring (`aiLaunchAimDegr
 `AIPilot.ObjectivePosition`; at least `aiLaunchMinSeparation` 6 u from the bomb), or as the hull is about to leave
 the blast; and it fires no bomb while that ring is closer than **100 u** (`aiLaunchMinRange`). Judge, 4 fresh
 seeds alone: **250 -> 180 s**. Grizzly Time (2 seeds, Legendary): I1 80 -> 72, I2 68 -> 65, I3 95 -> 85, I4 74 -> 86 s.
-`aiLaunchAimDegrees = 180` restores the old drive.
+`aiLaunchAimDegrees = 180` restores the old drive (pop once the bomb is `aiDetonateBehindDistance` 14 u behind).
+These times are from before plant and pop: the autopilot now spends two presses on a jump, not four, and gets
+powder back, so it will bomb more often. Not measured again.
 
 **Longer launches were measured and are slower** (same judge, 3 seeds each): a 600 u/s ceiling (twice the
 distance) took 308-392 s unaimed and did not finish in 400 s aimed; 2 s launches did not finish; 1.5 s took
@@ -410,6 +461,9 @@ launch only pays in a race if it can be steered, which Garrett declined on 2026-
 | `projectileSpeed` | 180 | Muzzle speed over the hull's; the bomb then cruises at that velocity, unlimited range |
 | `minProjectileScale` / `maxProjectileScale` | 2 / 4 | Bomb diameter — small on purpose |
 | `sideYawDegrees` | 3 | LT left / RT right |
+| `plantTapSeconds` / `plantAheadDistance` / `plantSizeFloor` | 0.2 / 6 / 1 | A tap plants: how short a tap, how far ahead, the least size (2026-12-30) |
+| `cleanPopRadius` / `cleanPopRefund` / `cleanPopMinForward` | 15 / 0.2 / 0.5 | The clean pop: how close, the powder back for a full bomb, how squarely forward |
+| `rushLaunchesForward` / `rushLaunchGraceSeconds` | on / 0.15 | A blast taken mid-Rush throws along the nose |
 | `minBlastScale` / `maxBlastScale` | 20 / 80 (since 2026-11-20; were 50 / 200) | Blast diameter → reach (½: 10 to 40 u) and launch strength |
 | `selfLaunchMultiplier` / `selfLaunchCeiling` / `selfLaunchSeconds` / `selfLaunchEdgeStrength` | 11.25 / 300 / 1 / 0.5 | The launch away from the bomb |
 | `fallbackDangerColor` / `sideHueShift` | (1, 0.072, 0.105) / 0.045 | Danger shade per trigger |
@@ -459,7 +513,18 @@ Not run in the editor — no Unity in the authoring sessions. Steps:
 7. **Other shoves unchanged.** Get knocked back by an enemy blast, or Rush: no harder than before.
 8. **Your trail survives** your own blast; an enemy trail inside it breaks; an enemy pilot inside
    it is knocked away.
-9. **Pressure.** Feather LT: a tiny bomb, small dip, a 25 u blast. Full squeeze: a 100 u blast.
+9. **Pressure.** Hold LT lightly for a moment, then let go: a tiny bomb is thrown, small dip, a 10 u blast. Hold a
+   full squeeze, then let go: a 40 u blast.
+9a. **Plant and pop (2026-12-30).** Tap RT: a bomb appears just ahead of the nose, already armed (spikes out, ring
+   collapsing), and the powder bar drops by about a third. Fly over it and tap RT again: it blows on the PULL and
+   you are thrown forward. Tap twice at once, before you reach it: you are thrown back.
+9b. **Clean pop.** Pop the bomb just after you pass it: the powder bar jumps back up (about 0.2) and RT's pip
+   jumps. Pop it late (well behind you): thrown forward, no powder back.
+9c. **Rush launch.** Plant a bomb, turn so it sits beside you, press Rush (B / T) and pop it: you are thrown
+   along your nose, not sideways. Without Rush: sideways.
+9d. **The pips.** Two small dots sit at the ends of the powder bar, LT left and RT right, in each bomb's own
+   colour: dim with no bomb, half lit while the trigger is held, lit while a bomb flies, lit and beating while
+   one waits (planted or frozen). The Space card flashes on every blast.
 10. **Turn end** with a bomb cruising or frozen: it disappears with no blast.
 11. **X does nothing** in any mode (2026-10-16).
 11b. **Claw:** LB to PLASMA CLAW. Feather LT: a short, narrow claw from the left front; squeeze: the full
@@ -469,8 +534,8 @@ Not run in the editor — no Unity in the authoring sessions. Steps:
     while LT is held; let go and the PiP closes. RT again within 3 s does nothing.
 11d. **Bombs off:** fire a bomb, switch to the claw: the bomb vanishes without a blast; the
     triggers spray, they do not bomb.
-12. **AI** — an AI Grizzly fires, freezes, flies past and blows its bombs, lunging forward each
-    time, and leaves none flying.
+12. **AI** — an AI Grizzly plants a bomb at its nose, flies over it and pops it behind, lunging forward each
+    time, and leaves none hanging.
 13. **MPPM two clients** — each peer sees the other's bombs in their two shades, cruise, freeze
     (on the trigger and on a hull) and blow in the same places.
 14. **Console clean** — no `[GrizzlyTriggerBomb]` errors; no missing-script warnings on
@@ -498,9 +563,12 @@ Not run in the editor — no Unity in the authoring sessions. Steps:
   It was not moved: the bombs already spare the pilot's own domain at every level
   (`AffectSelfOverride = false`), so on the bombs the upgrade would grant nothing. A new Space 5 for
   the bombs is a design call (an open slot), not made here.
-- **No per-trigger HUD pips** beyond the Ammo bar. `OnBombStateChanged` / `OnBombFired` /
-  `OnBombDetonated` are the hooks — a hanging bomb is a good candidate for one (it is easy to
-  forget which trigger has a bomb out).
+- **Per-trigger HUD pips (2026-12-30).** `GrizzlyHUDController` binds `OnBombStateChanged`,
+  `OnBombDetonated` and `OnCleanPop` to two pips on `Grizzly.prefab` (`BombPipLeft`, `BombPipRight`, at the ends of
+  the powder bar), tinted with each bomb's own colour. Written into the prefab by hand; not seen in the editor.
+- **The Shift keys.** The bombs sit on the two Shift keys on a keyboard, and plant and pop is a tapping gesture:
+  five quick taps of one Shift key open Windows Sticky Keys. Not tested in the game. The mouse buttons are the
+  other binding.
 - **The cannon still launches along the nose, under the shared 100 u/s cap.** If it should push
   away from its blast too, or throw harder, that is one branch in
   `VesselImpulseByExplosionEffectSO` (its self path) — a design call, not made here.

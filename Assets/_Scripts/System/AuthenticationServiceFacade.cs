@@ -534,7 +534,8 @@ namespace CosmicShore.Core
 
         // Provider stubs for future platform sign-in. Kept on purpose (Shombith, 2026-11-29): the sign-in UI stays, and
         // the buttons of providers that are not switched on are locked (SignInProvidersSO.showUnavailableAsLocked).
-        // These do nothing; the real sign-ins are System/Steam/SteamSignIn.cs and System/PlatformSignIn/.
+        // These do nothing; the real sign-ins are System/Steam/SteamSignIn.cs, System/PlatformSignIn/ and, for the
+        // Google button, System/Systems/Authentication/GooglePlatformSignIn.cs.
         public Task SignInWithGoogleAsync(string idToken) => Task.CompletedTask;
         public Task SignInWithAppleAsync(string identityToken) => Task.CompletedTask;
         public Task SignInWithFacebookAsync(string accessToken) => Task.CompletedTask;

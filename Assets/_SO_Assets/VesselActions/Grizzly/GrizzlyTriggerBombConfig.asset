@@ -22,6 +22,14 @@ MonoBehaviour:
   minProjectileScale: 2
   maxProjectileScale: 4
   sideYawDegrees: 3
+  plantTapSeconds: 0.2
+  plantAheadDistance: 6
+  plantSizeFloor: 1
+  cleanPopRadius: 15
+  cleanPopRefund: 0.2
+  cleanPopMinForward: 0.5
+  rushLaunchesForward: 1
+  rushLaunchGraceSeconds: 0.15
   throwReach:
     Enabled: 1
     Value: 1
