@@ -19,23 +19,33 @@ namespace CosmicShore.Gameplay
     [CreateAssetMenu(fileName = "ShapeshifterLibrary", menuName = "ScriptableObjects/LifeForms/FaunaPrefab/Shapeshifter Library")]
     public sealed class ShapeshifterLibraryAsset : ScriptableObject
     {
-        /// <summary>A species a shapeshifter can be converted to: the form it must hold, and the fauna to restore.</summary>
+        /// <summary>
+        /// A species a shapeshifter can be converted to: the form it must hold, and the fauna to restore. The fauna is
+        /// named by KEY and loaded only when a shapeshifter becomes it (Docs/ON_DEMAND_ASSETS.md): as references these
+        /// rows loaded nearly every creature in the game with any world that has a shapeshifter in it.
+        /// </summary>
         [Serializable]
         public struct Species
         {
             [Tooltip("The form's name in the library (a body of the fauna ladder that is also a fauna of the game).")]
             public string Form;
-            [Tooltip("The species' config for each element, in the order Charge, Mass, Space, Time. A missing one cannot be restored.")]
-            public FaunaConfigurationSO Charge, Mass, Space, Time;
+            [Tooltip("The KEY (the config's guid) of the species' config for each element, in the order Charge, Mass, Space, " +
+                     "Time. An empty one cannot be restored. Written by author_shapeshifter_cell.py.")]
+            public string[] ElementKeys;
 
-            public FaunaConfigurationSO For(Element element) => element switch
+            /// <summary>The key of the species' config for <paramref name="element"/>, or null. Loads nothing.</summary>
+            public string KeyFor(Element element)
             {
-                Element.Charge => Charge,
-                Element.Mass => Mass,
-                Element.Space => Space,
-                Element.Time => Time,
-                _ => null,
-            };
+                int slot = element switch
+                {
+                    Element.Charge => 0,
+                    Element.Mass => 1,
+                    Element.Space => 2,
+                    Element.Time => 3,
+                    _ => -1,
+                };
+                return slot >= 0 && ElementKeys != null && slot < ElementKeys.Length ? ElementKeys[slot] : null;
+            }
         }
 
         [Header("The library (generated: unity_export.py)")]
@@ -486,8 +496,19 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>The species config a shapeshifter of <paramref name="element"/> holding <paramref name="form"/>
-        /// can be converted to, or null when that form is no fauna of the game (or its config is not authored).</summary>
+        /// can be converted to, or null when that form is no fauna of the game (or its config is not authored). LOADS the
+        /// species the first time it is asked for: to ask only whether there is one, use <see cref="HasSpecies"/>.</summary>
         public FaunaConfigurationSO SpeciesFor(int form, Element element)
+        {
+            string key = SpeciesKey(form, element);
+            return string.IsNullOrEmpty(key) ? null : OnDemandAssets.Load<FaunaConfigurationSO>(key);
+        }
+
+        /// <summary>True when a shapeshifter of <paramref name="element"/> holding <paramref name="form"/> could be
+        /// converted to a species. Loads nothing, so it can be asked every frame.</summary>
+        public bool HasSpecies(int form, Element element) => !string.IsNullOrEmpty(SpeciesKey(form, element));
+
+        string SpeciesKey(int form, Element element)
         {
             var lib = Library;
             if (lib == null || form < 0 || form >= lib.Forms.Length) return null;
@@ -502,7 +523,7 @@ namespace CosmicShore.Gameplay
                 }
             }
             int row = _speciesOfForm[form];
-            return row < 0 ? null : species[row].For(element);
+            return row < 0 ? null : species[row].KeyFor(element);
         }
     }
 }
