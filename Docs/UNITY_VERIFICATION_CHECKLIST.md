@@ -65,6 +65,28 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 The menu ends multiplayer mode (`claude/fix-stale-multiplayer-flag`, 2026-12-30, Bidipta) — NOT COMPILED IN UNITY, NOT PLAYED
+
+**What landed.** `GameDataSO.IsMultiplayerMode` stayed set after a return from a multiplayer match, so a sign-in in the
+menu started the match setup there. `MainMenuController` clears it when Menu_Main loads (host, guest, offline);
+`ReconnectService` clears it before it re-runs the boot chain. Entry: `Docs/Reports/BUG_HUNT.md` section 4.
+**Proven without the editor.** `MenuEndsMultiplayerModeTests` 3 of 3 headless on Amoebius, 0 of 3 with the fix taken out.
+**Not run.** `unity_refcompile` could not finish (packages.unity.com is blocked in that session, so the UGS session
+types were missing); no Unity compile; no play.
+
+**Verify in editor** (MPPM, two players, each with its own tag)
+1. Test Runner, Edit Mode: `MenuEndsMultiplayerModeTests` (3), `OfflineSessionTests`, `ExpiredSessionSignInTests` pass.
+2. Party up, play a multiplayer match to the scoreboard, Main Menu. Expect: both land in the menu, still partied. In the
+   Inspector, the GameDataSO asset's `Is Multiplayer Mode` is off on both.
+3. Same party, launch again without leaving the menu. Expect: both load the match, and the flag is on for both.
+4. Back to the menu. On the host, use the online/offline indicator to go offline, then to reconnect. Expect: each time the
+   Authentication scene, then the menu. Never `Using existing party session` or `before game session create/join` in
+   the console, and no match session made.
+5. Party up again and launch. Expect: a normal match on both.
+6. Offline: play a match against AI, return to the menu, launch another. Expect: both matches start normally.
+7. In a match, cut the network until the disconnect notice shows, restore it, and press Reconnect if it is offered.
+   Expect: the menu, with a working host, and no match setup on the way.
+
 ### 🔴 Editor waits: the Play snapshot copies only what Unity saves, git is asked once a session, the compile timer measures to usable (2026-12-28)
 
 Never opened in Unity: checked by the reference compile (editor configuration) and the ship gates only. Editor-only code; nothing that ships changes. Files: `Assets/_Scripts/Editor/PlayModeSOProtector.cs`, `Assets/_Scripts/Editor/FrogletTools/FrogletGit.cs`, `Assets/_Scripts/Editor/Diagnostics/BugHuntAutoSend.cs`, `CompileTimingMonitor.cs`, `DiagnosticsWindow.cs`.
