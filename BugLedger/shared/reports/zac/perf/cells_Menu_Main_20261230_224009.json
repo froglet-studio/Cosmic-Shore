@@ -1,9 +1,9 @@
 {
     "scene": "Menu_Main",
-    "timestamp": "2026-12-30 13:41:24",
+    "timestamp": "2026-12-30 22:40:09",
     "label": "",
-    "secondsSinceSceneLoad": 79.278564453125,
-    "floraObjectsInScene": 21,
+    "secondsSinceSceneLoad": 77.96263122558594,
+    "floraObjectsInScene": 20,
     "faunaObjectsInScene": 14,
     "cells": [
         {
@@ -18,9 +18,9 @@
             "postInitDeferred": false,
             "activeSpawner": "RandomLifeSpawner",
             "phase": "Calm",
-            "liveVolume": 2101351.75,
-            "liveEnvironmentVolume": 2069479.125,
-            "livePrismCount": 7597,
+            "liveVolume": 1996594.25,
+            "liveEnvironmentVolume": 1972725.375,
+            "livePrismCount": 7199,
             "floraPlantingEnabled": true,
             "faunaSpawningEnabled": true,
             "diagnosticHold": false,
@@ -37,17 +37,17 @@
             "floraPopulationScale": 1.0,
             "floraPrismScale": 1.0,
             "faunaPopulationScale": 1.0,
-            "floraLiveTotal": 21,
+            "floraLiveTotal": 20,
             "faunaLiveTotal": 14,
             "flora": [
                 {
                     "config": "Garland Arbor Flora Config Data",
                     "prefab": "ArborFlora",
-                    "live": 5,
+                    "live": 4,
                     "initialBatch": 3,
                     "seedFloor": 3,
                     "cap": 5,
-                    "atCap": true,
+                    "atCap": false,
                     "spawnProbability": 1.0
                 },
                 {
