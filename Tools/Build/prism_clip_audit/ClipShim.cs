@@ -50,12 +50,6 @@ public class ShapeCollisionTrigger : MonoBehaviour
 
 namespace UnityEngine
 {
-    public partial struct Vector3
-    {
-        public static Vector3 positiveInfinity => new Vector3(float.PositiveInfinity, float.PositiveInfinity, float.PositiveInfinity);
-        public static Vector3 negativeInfinity => new Vector3(float.NegativeInfinity, float.NegativeInfinity, float.NegativeInfinity);
-    }
-
     /// <summary>Blast Run's field context keeps per-station bounding spheres as Vector4 (centre, radius).</summary>
     public struct Vector4
     {

@@ -172,7 +172,7 @@ namespace CosmicShore.Gameplay
         bool ShortOfMissiles(Helm h)
         {
             for (int s = 1; s < OrcaCrew.Seats; s++)
-                if (h.Crew.MissilesAt(s) >= _settings.aiRefuelBelowMissiles) return false;
+                if (h.Crew.MissilesAt(s) >= Rung(_settings.aiRefuelBelowMissiles, h)) return false;
             return true;
         }
 

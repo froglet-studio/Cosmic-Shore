@@ -17,6 +17,7 @@ namespace CosmicShore.UI
 
         bool _hasPendingDomainPick;
         Domains _pendingDomainPick;
+        OwnDomainPick _pendingDomainPickBy;
         SO_ArcadeGame _pendingDomainPickGame;
         float _pendingDomainPickSince;
 
@@ -27,10 +28,11 @@ namespace CosmicShore.UI
         /// The tile is not lit while the pick waits (the screen still shows only what the server holds); the
         /// newest pick wins.
         /// </summary>
-        void ParkDomainPick(Domains domain)
+        void ParkDomainPick(Domains domain, OwnDomainPick by)
         {
             _hasPendingDomainPick = true;
             _pendingDomainPick = domain;
+            _pendingDomainPickBy = by;
             _pendingDomainPickGame = _selectedGame;
             _pendingDomainPickSince = Time.unscaledTime;
         }
@@ -54,7 +56,7 @@ namespace CosmicShore.UI
             if (!_addAiArmed && ResolveLocalOwnedPlayer() != null)
             {
                 _hasPendingDomainPick = false;
-                HandleDomainSelected(_pendingDomainPick);
+                HandleDomainSelected(_pendingDomainPick, _pendingDomainPickBy);
                 return;
             }
 

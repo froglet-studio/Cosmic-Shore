@@ -70,6 +70,9 @@ namespace CosmicShore.Gameplay
         void OnEnable() => Live.Add(this);
         void OnDisable() => Live.Remove(this);
 
+        /// <summary>Whether this ring is lit as the local pilot's next gate.</summary>
+        public bool IsNextForLocalPilot => _visualOwner != null ? _visualOwner.IsNextForLocalPilot : _isNext;
+
         /// <summary>True while this gate's own ring is drawn: built, not hidden, not coming down, and not a
         /// coincident gate that draws through another's ring.</summary>
         public bool IsDrawn => !_retired && _visualOwner == null && _visual && _visual.gameObject.activeInHierarchy;

@@ -45,7 +45,7 @@ Statuses: 🔴 open · 🟡 investigating · 🟢 fixed (commit) · ⚪ deferred
 | B33 | In the editor, a new Play starts inside the PREVIOUS Play's party session (no domain reload), so the first ~30 s fail with "lobby not found" | Root-caused & fixed 2026-10-17: `GameDataSO.ActiveSession` outlived Play and `CreateAsync` no-oped on it. Needs an editor retest | 🟡 |
 | B34 | In the editor, `ObjectDisposedException: Cannot access a disposed object. Object name: '$lobby!!!…'` some time after Play stops (Bug Ledger E-c523697cae, all four testers) | Root-caused 2026-10-17 in the SDK source: B33's leaked session meets Wire's Play-exit teardown. The console copy is filtered; the leak is B33 | 🟡 |
 | B35 | Every direct join fails: the host logs `NetworkConfig mismatch`, the joiner gets `NetworkManagerStartFailed` and falls back to hosting alone (Caleb and Gradi, five tests 21-23 Oct) | Root-caused & fixed 2026-10-24: 11 of the 31 network prefabs committed a wrong `GlobalObjectIdHash`, and each editor used the wrong or the right one depending on what it had opened in edit mode. Committed Unity's values; the gate fails on a wrong one; each test log records the config. Needs a two-machine retest | 🟡 |
-| B36 | The Relay drops the host ("player timed out due to inactivity", "allocation is invalid", transport failure, bounce to the menu with "Connection lost") | Root-caused 2026-10-25: Relay cuts a player it has not heard from for ~10 s, and the transport only pings from the main thread. The owner's three drops each came ~3 s after a Bloomrush scene teardown, in a mode that ran at 190-680 ms a frame on that machine. Freezes are now recorded in the test log and each drop names the one it followed; the freeze itself needs a profile. Measured since: the boot's menu load (10-62 s frames on three machines) and a menu Cell swap (24.2 s returning 76,115 trail prisms; fixed 2026-10-29). **Boot drop fixed 2026-11-01:** the boot loads Menu_Main before its Relay host starts (the bounce paths' order), so that load no longer runs with a live Relay. Drops after a freeze in a match, a Cell swap or a return to the menu remain | 🟠 |
+| B36 | The Relay drops the host ("player timed out due to inactivity", "allocation is invalid", transport failure, bounce to the menu with "Connection lost") | Root-caused 2026-10-25: Relay cuts a player it has not heard from for ~10 s, and the transport only pings from the main thread. The owner's three drops each came ~3 s after a Bloomrush scene teardown, in a mode that ran at 190-680 ms a frame on that machine. Freezes are now recorded in the test log and each drop names the one it followed; the freeze itself needs a profile. Measured since: the boot's menu load (10-62 s frames on three machines) and a menu Cell swap (24.2 s returning 76,115 trail prisms; fixed 2026-10-29). **Boot drop fixed 2026-11-01:** the boot loads Menu_Main before its Relay host starts (the bounce paths' order), so that load no longer runs with a live Relay. **Two limits, not one (2026-12-30):** Relay's 10 s is reset by any message to or from the player, so it only cuts a player who is alone; in a party the cut came from our transport's own disconnect timeout, set to 10 s (Garrett's host froze 11.8 s on 28 Dec, kept its Relay link, and both guests bounced). That timeout is now 20 s, which outlasts every party-breaking freeze on record (11.8-17.9 s); not played. A solo host frozen past 10 s is still dropped by Relay, and a freeze past 20 s still breaks a party | 🟠 |
 | B37 | "Could not create presence lobby: Object reference not set..." then "[INVITE-SEND] ABORT - presence lobby is null" (Bug Ledger E-6b79cd07f1, E-ca3bc5cbe1; Gradi and Shombith, 2-11 Sep) | Fixed 2026-10-25 (cause likely, not proven: the log kept only the message): the join waits for Unity Services and a sign-in; a create failure the rejoin recovers from is a warning, anything else is logged with its stack; an invite with no presence lobby tells the player. The lobby-less session itself was fixed 2026-10-08 (the boot-time rejoin) | 🟡 |
 | B38 | "[PartyInviteController] Recovery failed" after Play stops: "This can only be used during play mode" or "Value cannot be null. Parameter name: asyncOperation" (Bug Ledger E-41b7610878, belac 19 Oct; E-0de9ec6c70, Gradi, Sep) | Root-caused & fixed 2026-10-25: the recovery and the leave-lobby flow awaited the party leave and the Netcode shutdown, and loaded Menu_Main after Play had stopped. Each step after an await now stops once Play has ended or the controller is gone | 🟡 |
 | B39 | The ONLINE list shows a player who has only pressed Play: they sit in the presence lobby 7-24 s before their menu is up (the four-player test of 2026-10-30), and an invite or join sent then goes nowhere | Fixed 2026-10-31: a player publishes `ready` the first time their lava lamp is shown (`LavaLampPresence`), and only players with it are listed. Needs a two-machine retest | 🟡 |
@@ -54,7 +54,7 @@ Statuses: 🔴 open · 🟡 investigating · 🟢 fixed (commit) · ⚪ deferred
 | B42 | Pressing REJOIN right after a bounce does nothing ("Already transitioning - ignoring rejoin"), and a host loss reported during a recovery is dropped, leaving the player in a dead party that reads `InParty` (Garrett's re-host died "server didn't answer any BIND message" inside his bounce) | Fixed 2026-10-31: the Rejoin offer waits for the bounce to end, a join pressed during a transition waits for it (20 s), and a host loss during a transition is acted on when it ends if the link is still down (at most 3 recoveries in 90 s) | 🟡 |
 | B43 | A HOST with others in its party who presses Join or Spectate ends the party for all of them without a word (Caleb's spectate bounced Shombith; his join bounced Yash and Shombith) | Fixed 2026-10-31: refused before teardown with an authored toast (`PartyInviteController.leavePartyFirstToast`); accepting an invite is unchanged | 🟡 |
 | B44 | `NullReferenceException` in `PartyMemberService.SyncFromSession` 0.1 s after a join starts (belac x2, 2026-10-30) | Fixed 2026-10-31: the refresh reads the session after its await and stops when a transition has let it go | 🟡 |
-| B45 | The host's machine freezes long enough for Relay to drop it: one 82.6 s frame in a Maelstrom cell swap to Skein, one 39.6 s freeze on the menu after Regatta and a 14.6 s one during the re-host (all Garrett's machine; the other three did the same swap in 1.2-2.4 s) | Investigated 2026-10-31 (section below): not the prism lay's own work and not its clone watchdog; the frames are spent outside anything the game measures. Each stall now records focus, memory against RAM and async clones in flight (`stallContext`), so the next one names its cause. Open. 2026-12-22: two frames of 82.5 s and 142.2 s in Tollway on Soncub's editor, both in `EarlyUpdate.UpdateAsyncReadbackManager` while the editor filmed the match with Unity Recorder; both dropped Relay. 2026-12-28: a filmed match that runs under 20 fps now stops its film (`LiveVideoFrameFloor`), and each stall says whether a film was running (section below). Not proven on a GPU; the scene-load frames are 3-7 s on current logs. Open | 🔴 |
+| B45 | The host's machine freezes long enough for Relay to drop it: one 82.6 s frame in a Maelstrom cell swap to Skein, one 39.6 s freeze on the menu after Regatta and a 14.6 s one during the re-host (all Garrett's machine; the other three did the same swap in 1.2-2.4 s) | Investigated 2026-10-31 (section below): not the prism lay's own work and not its clone watchdog; the frames are spent outside anything the game measures. Each stall now records focus, memory against RAM and async clones in flight (`stallContext`), so the next one names its cause. Open. 2026-12-22: two frames of 82.5 s and 142.2 s in Tollway on Soncub's editor, both in `EarlyUpdate.UpdateAsyncReadbackManager` while the editor filmed the match with Unity Recorder; both dropped Relay. 2026-12-28: a filmed match that runs under 20 fps now stops its film (`LiveVideoFrameFloor`), and each stall says whether a film was running (section below). Not proven on a GPU; the scene-load frames are 3-7 s on current logs. 2026-12-28: an 11.8 s script LateUpdate on Garrett's Skim Race return, just after the exit drain; the script markers of 2 Dec had never matched Unity's names, fixed 2026-12-30 (section below). Cause unknown. 2026-12-30: a 16.5 s frame in the Toy Box, a world preview that loaded nearly every creature; fixed in code, not played (section below). 2026-12-30: a launch after 40 minutes in the menu froze 9.6 s with 161,322 trail prisms still alive; the trail is now cleared by frame length behind the splash, 25 s at most (section "B45 on a launch after a long menu"); not run in Unity. Open | 🔴 |
 | B46 | `ArgumentNullException` (Dictionary key) every time a match HUD rebuilds its domain panels while a seat has no name yet: 1,636 times on Garrett's client after Yash rejoined a Serpent match (2026-10-31, `gradi+shombith+yskha-20261031_173835`; Bug Ledger `E-376e5a6f8d`) | Fixed 2026-11-01: `MiniGameHUD.ResolveAIAvatarSprite` answers null for an empty name. Why the reclaimed seat had no name on another client is open (B47) | 🟡 |
 | B47 | A rejoin reclaims the seat (`clientApproved 4 rejoin`, `seatReclaimed ys1`) but the rejoining client logs `Double initialization not allowed!` from `VesselController.Initialize`, and another client sees that seat with no name (B46); the rejoiner left again 35 s later (same test) | Double init root-caused and fixed 2026-11-01 (`claude/mp-rejoin-b47`, section below): the seat claim re-ran `Initialize` on a vessel the roster had already initialised, so the rejoiner got no input, camera or HUD; the claim now hands the live hull over with `ChangePlayer`, as the pilot swap does. Not editor-verified. The missing name is NOT explained: it is `Player.Name` null on Garrett's machine, which pilot is unknown; a one-line warning now names it next time | 🟡 |
 | B48 | After the party lobby drops a host (`Party session gone server-side ... auto-recovering to solo session`), the menu's spawner logs `FindUnprocessedPlayerByOwnerClientId(0) returned NULL` and the pilot is never paired again; the next match seated a pilot who picked Jade on Gold, with no Jade column on the scoreboard (Yash, Thresher Time, 2026-11-07) | Fixed 2026-11-07 (section below): the session-gone recovery restarted the host IN PLACE on the live menu; it now takes the same teardown + Menu_Main reload + solo session as every other route back to a solo menu. Not editor-verified | 🟡 |
@@ -76,6 +76,8 @@ Statuses: 🔴 open · 🟡 investigating · 🟢 fixed (commit) · ⚪ deferred
 | B65 | The host is removed from its own party (and the presence lobby) mid-match, 120 s after its lobby websocket died, while the game link on Relay was fine: both players are sent to the menu (`gradi-20261207_225232`, twice in five minutes, in Undertow) | Fixed 2026-12-08 (`claude/lobby-socket-reconnect-1208`): `LobbySocketRecovery` reads the websocket's failure line and sends the lobby service's Reconnect for the party and the presence lobby at 5, 40 and 80 s. That Reconnect stops the removal is NOT proven (it needs a live drop); a socket the server closes cleanly logs nothing and is not covered. Compiled with Unity's Roslyn, not compiled in Unity, not played. Played 11 Dec (`gradi+belac+will-20261211_231425`): Kyoki's websocket failed twice; each time the three Reconnects answered ok and nobody was removed (the first time Kyoki was a guest and stayed in the party 590 s more). Not yet seen on a host mid-match | 🟢 |
 | B66 | One-way invite after a long freeze: the pilot who froze still lists the other pilot with Invite, every Invite press fails (`[INVITE-SEND] ERROR: Object reference not set`), and the other pilot does not list them at all (`bidipta-20261227_223018`, `Ys-work` `027b047861`: beautiful B frozen 1110 s unfocused, then 5 failed invites and 24 `PublishPartyState error` in 270 s) | Fixed 2026-12-28, not compiled in Unity, not played: the service had removed the frozen pilot from the presence lobby and the websocket that carries that news was dead, but the lobby is public so the 10 s read kept succeeding as a non-member. The presence read now checks that it still lists us and, if not, reports `NotInLobby`, which the refresh already answers by rejoining at once (`PresenceLobbyService.LocalPlayerMissing`) | 🟡 |
 | B67 | Back in the menu after a flight (the lava lamp), a JOIN press on a listed pilot does nothing: no cover, no toast, no join (`bidipta+gradi+eaashita-20261228_203022`, `bleeding-edge` `7ebae61754b`: Kyoki listed `1/4` and joinable from 3222 s; from 1944 s to the end, 2,600 s, no `refused`, no `party ...->JoiningParty`, no warning on either instance) | Mitigated 2026-12-28, not compiled in Unity, not played. The record proves the press never reached the party layer; it cannot say where in the menu it stopped. Closed: a menu group left drawn but dead by a flight blend that was cut short (the friends drawer sits under one) now ends on its end state and is restored within a second (`menuGroupHealed`); party refusals went to a toast channel nothing in the menu listens to and now show; a refused press left the row's button greyed; every way out of a press now writes `joinPress` | 🟠 |
+| B68 | A guest is dropped from the party 16 s before the host launches, told "Host disconnected", and neither log says why (`belac` hosting, `bidipta` a guest, 2026-12-29: host `partyRemove beautiful B`, then `clientLeft 1` 1.8 s later) | Cause LIKELY, not proven: the guest was taken out of the party session, most likely by the host's ✕ (a kick, which has no confirmation and left no mark). Proven: the guest's own machine closed the link after that, so it was no freeze, timeout or Relay drop. No behaviour changed; every way out of a party now writes who and why (`partyKick`, `partyGone`, `sessionLost`, `sessionLeft`, `linkClosed`). Not compiled in Unity, not played | 🟠 |
+| B69 | A join into a party whose host has just left waits about 30 s behind the cover before it returns to the menu (`bidipta-20261229_172122`, Bug Ledger E-1a19b98b0d) | Fixed 2026-12-30 (`claude/fix-join-host-loss-wait`, section below): the host was lost while the UGS join call was still returning, so the connection wait began after the client had already stopped and never saw it stop. A join's waits now end on the host loss itself. `PartyJoinHostLossTests` (6). Not compiled in Unity, not played | 🟡 |
 
 *(The table used to list only seven of these. B8 and B11–B16 had entries below
 but no index row, so the index read as "seven bugs, two of them red" while the
@@ -2577,6 +2579,62 @@ attempts now run with the menu loaded behind the splash, then the offline notice
 **Still open:** a 10 s freeze during a match or on the return to the menu (B45) still drops a live Relay host; this
 change only takes the boot out of that window. The boot's long frame itself is unexplained (engine-side, unattributed; cold and warm boots, per the 29 Oct section above).
 
+**Two limits, not one: the transport's timeout raised from 10 s to 20 s (2026-12-30; not played).**
+
+*What the 28 Dec test shows.* Garrett's editor host (`7ebae61754b`, `net_20261228_203052_main`) froze 11.8 s on the
+return from a three-player Skim Race (B45, "the return from Skim Race"). Read from both sides:
+
+| | Host (Garrett) | Guest (Bidipta, `net_20261228_203022_main`) |
+|---|---|---|
+| Scene exit drain done | 1376.5 s | 1409.2 s |
+| The frozen frame | 1377.0 to 1388.8 s | - |
+| Then | `clientLeft 2`, `clientLeft 1` as the frame ends | `bounce Host disconnected` at 1419.5 s, 10.3 s after its drain |
+| Relay | no `relayDrop`, no transport failure; it went on hosting | - |
+
+The host never lost Relay. Each guest gave up 10 s after it last heard from the host: Unity Transport's
+`DisconnectTimeoutMS`, 10 000 on `NetworkManager.prefab` since 7 Oct (`8a0eaa0d503`, down from the package's 30 000).
+B60's four freezes of 15.1-16.5 s (4 Dec) and its 15.8 s one (23 Nov) read the same way from the other side: the
+frozen client's allocation was still valid, and it was the host's transport that had timed it out.
+
+*Why Relay kept the frozen player.* Unity's Relay message protocol (PING): "Relay servers automatically disconnect
+clients after 10 seconds of inactivity. Any message received by the Relay server involving this client, either as a
+sender or receiver, resets this timeout." A frozen player in a party is still a receiver: the others keep sending
+to it. So Relay's 10 s cuts a player who is ALONE (every boot drop, the owner's solo Bloomrush of 20 Oct), and in a
+party the first limit reached is our own setting. Cause 1 above ("Relay disconnects a player it has heard nothing
+from") is true only of a solo host.
+
+*What changed.* `m_DisconnectTimeoutMS: 20000` on `NetworkManager.prefab` (one line; nothing crosses the wire
+differently, `ProtocolVersion` unchanged, and two builds with different values play together, each using its own).
+Every party-breaking freeze on record is under it: 11.8 s (28 Dec), 15.1-16.5 s (four, 4 Dec), 15.8 s (23 Nov),
+17.9 s (a guest loading Bloomrush, 15 Nov). `FrameStallWatch`'s warning and header say which limit applies.
+Held by `TransportTimeoutTests` (3): over Relay's 10 s and over 17.9 s, under the package's 30 s, heartbeat at most 2 s.
+
+*The cost.* A player who is really gone (a crash, a lost network, a phone app suspended) is noticed after 20 s where
+it was 10: a guest of a dead host waits that long for the bounce, and a dead guest's vessel stands still that long
+before the AI takes its seat. A player who leaves on purpose still goes at once (the transport sends a disconnect),
+and a client the host has already dropped still leaves on Relay's third `not connected` answer (B60). 30 s was
+refused on 7 Oct because "a dead peer holds the ready gate and its vessel for 30 s before anyone is told"
+(`Docs/MultiplayerArchitecture/REVIEW_INVITE_AND_RESILIENCE.md` 5.5); 20 s is the smallest round value over the
+record, not a measured optimum.
+
+*What it does not do.*
+- A solo host frozen past 10 s is still dropped by Relay and bounced. No setting of ours moves that limit, and a
+  keep-alive from another thread is not possible (B60: the allocation is bound to the transport's own socket).
+- A freeze past 20 s still breaks a party (the 82.5 s and 142.2 s Tollway frames, an editor paused for minutes).
+- The freezes themselves are B45. The 11.8 s LateUpdate frame is unnamed; `claude/fix-match-end-host-freeze`
+  (in flight, 30 Dec) makes the next one name its script.
+- Whether Netcode's own state survives a 10-20 s gap is unproven: frames of 5.0 s (two guests) and 7.3 s (one guest)
+  on a host dropped nobody on 28 Dec, and nothing over 10 s has been possible until now.
+
+**Hand test (two machines, or the editor and MPPM Player 2, the guest in the host's party, in a match):**
+1. Pause the HOST's editor for 15 s, then resume. Expect: the guest's world stands still and then carries on; no
+   `Host disconnected` bounce on the guest, no `clientLeft` on the host. With the old value the guest bounced at 10 s.
+2. Pause the GUEST's editor for 15 s, then resume. Expect: the guest carries on in the same match; the host's record
+   has no `clientLeft` and no `leaverToAI` for it.
+3. Stop the guest's Play outright (or pull its network) and time the host: `clientLeft` and the AI takeover come about
+   20 s later. Then the other way: stop the host, and the guest bounces to its own menu after about 20 s.
+4. A solo host paused 15 s is still dropped by Relay (`relayDrop`), as before: this is the limit that did not move.
+
 ## B37 — "Could not create presence lobby: Object reference not set to an instance of an object" 🟡 (fixed 2026-10-25; cause likely, not proven)
 
 **Seen in.** Bug Ledger `E-6b79cd07f1` (Gradi, 5 times, and Shombith, twice, 2-11 Sep) and, in the same
@@ -2934,6 +2992,49 @@ the new release and no wait, at 50,800 active prisms in all, had a 3.4 s load fr
 machines, a build, a real 20-minute idle. The 21.9 s freeze on the menu after a return and the 72 s Cleave freeze are
 untouched; their cause is still unknown.
 
+**Superseded 2026-12-30:** the 12 ms a frame and the 4 s limit did not hold for a 40-minute menu; see the next section.
+
+### B45 on a launch after a long menu (2026-12-30): the trail is cleared by frame length, not 12 ms a frame
+
+**Seen** (`belac-20261229_172836`, Caleb hosting in his editor, `bleeding-edge` `8c817a6c97`, Skim Race after about 40
+minutes in the menu): `trailRelease cut short at 4.0s with 161322 of 171973 left`, then a 9.6 s frame. No guest was
+connected by then (`clientLeft 1` 19 s earlier), so nobody was dropped; a guest or Relay would have been at the limit.
+
+**Why the release of 2026-11-22 could not keep up.** It worked 12 ms a frame. Its stopwatch also missed the dear part:
+the pool keeps 300 prisms, so nearly all of a long trail is destroyed, and `Destroy` runs at the end of the frame.
+
+**Change.**
+- `SceneExitReleasePacer`: one allowance a frame for all trail pools, resized from the length of the frame before so
+  that a frame behind the splash lasts about 250 ms. Once the next scene is active, what is left goes at 64 a frame.
+- `GenericPoolManager.ReleaseAllActivePacedAsync`: overflow is destroyed directly, not reparented, deactivated and then
+  destroyed; newest first; its render entities go in one structural change a slice (`PrismRenderService.DestroyBatch`).
+- `trailReleaseMaxSeconds` 4 -> 25. It is a ceiling: a trail that is gone earlier holds nothing.
+- A guest starts clearing its own trail when its launch splash goes up (`SceneLoader.LaunchGame`), so it uses the host's
+  hold; before, it started when the host's load arrived. Nothing new crosses the wire.
+- The `trailRelease` mark now ends with the hold's worst frame.
+
+**What it should do, by arithmetic only.** At the two costs measured for a destroy on 2026-11-20 (57 and 150
+microseconds a prism) 171,973 prisms are 10 to 26 s of work, so about 12 to 32 s of hold; the dear end would still be
+cut at 25 s with roughly a fifth left. A 20,000-prism trail is 2 to 4 s. Not measured: there was no Unity editor.
+
+**How much of the 9.6 s is prisms.** Not known; no marker in that frame names them. Its markers nest, so they do not
+add up: `UpdatePreloading` 7756 ms holds the 6058 ms integrate, and `AwakeFromLoad` 1206 ms and the 1507 ms of first
+`Start`s are the new scene's own. That leaves at most about 6.5 s that could grow with the prisms alive, `GC.Collect`
+(1166 ms) included. The same machine's return to the menu four minutes later, with 3,319 trail prisms, had a worst load
+frame of 1.1 s, but that is a different scene.
+
+**The menu's trail itself is not capped, on purpose** (a design decision: LOCKED, Yash 2026-11-27 and Caleb 2026-11-19).
+By code reading the trail that reached 162,627 is most likely FREESTYLE's: on Desktop the lava lamp already waits at
+20,000 prisms in the cell (`lavaLampCellPrismBudget`), while freestyle never waits (`freestyleCellPrismBudget` 0). That
+session grew from 15,984 prisms at 495 s to 162,627 at 2,378 s, about 4,700 a minute. The options for the owners:
+
+| Option | What the player sees | Effect on the launch |
+|---|---|---|
+| A. Leave it | Nothing changes | The hold grows with time spent flying, up to 25 s; past that the load's frame grows again |
+| B. The freestyle pen waits at a budget (the field exists; 20,000 was tried 21-26 Nov and taken out: the trail stopped for good away from the cell) | The trail stops until something grazes it | At 20,000: a 2 to 4 s hold |
+| C. The oldest trail fades once the trail is long | The near trail always lays; the far end of a long flight is lost | At 40,000: a 3 to 8 s hold, and the menu's frame rate stops falling with time |
+| D. The oldest trail leaves only out of view or far from the pilot | The same as C, seldom noticed; flying back finds it gone | As C |
+
 ### B45 on the menu after a return (2026-11-21): not reproduced on one PC; the next freeze names its work
 
 **Seen** in the two-machine test of 2026-11-20 (`gradi+yskha-20261120_004226`, Garrett hosting, Yash a guest, both on
@@ -3155,6 +3256,81 @@ films at all, which removes this for most testers. A set-up editor with its own 
 says "live video stopped", no part is left in `Recordings/Videos`, and the replay is rendered after Play. A match
 above the floor keeps its film. To prove the cause: the same slow match with the floor at 0; a freeze in
 `UpdateAsyncReadbackManager` whose `stallContext` says `match video filming yes` settles it.
+
+### B45 on the return from Skim Race (2026-12-28): 11.8 s in one script LateUpdate, and why the record could not name it
+
+**What happened.** Garrett's editor host (`7ebae61754b`, net record `net_20261228_203052_main`) froze **11.8 s** on the
+return to the menu and both guests left. The mark: `PlayerLoop 11836 ms; PreLateUpdate.ScriptRunBehaviourLateUpdate
+11761 ms`. The same shape twice more, so it is not one machine:
+
+| Return | Exit drain | Then | LateUpdate frame |
+|---|---|---|---|
+| Garrett, 28 Dec, 1st | 2211 destroyed, 1548 parked | +0.3 s | 5.0 s |
+| Garrett, 28 Dec, 2nd | 319 destroyed, 2822 parked | - | none of 3 s |
+| Garrett, 28 Dec, last | 370 destroyed, 2822 parked | +0.5 s | **11.8 s** |
+| Bidipta, 29 Dec (`net_20261229_172122_main`) | 2265 destroyed, 1548 parked | about 0 s | 3.0 s |
+
+The length does not follow the prisms destroyed or parked: the same 2822 parked gave no freeze and the longest one.
+
+**Why no script was named.** Garrett's build had the 2 Dec change. Its test asked for a marker name ending in
+`.LateUpdate()`; Unity's names end in ` [Invoke]` (`Assembly-CSharp.dll!CosmicShore.Gameplay::CrystalRaceRing.LateUpdate()
+[Invoke]`: all 31 distinct Update-family names in one shared Skim Race capture, none without it). It never matched.
+
+**A lead, not a finding.** `SceneLoader` starts the menu's asynchronous load as soon as the drain and the trail release
+finish, which is where all three freezes begin. A script that then loads an asset synchronously, or completes a job
+while the workers are busy loading, would stand still for a time that depends on the load and not on the prisms.
+Nothing recorded shows either; no such call was found in the LateUpdates that captures show running in Skim Race.
+
+**What the next freeze says** (`StallFrameMarkers`, 2026-12-30):
+- Unity's callback markers, matched by their real names and printed as `CrystalRaceRing.LateUpdate()`. Whether Unity
+  offers these to recorders at all is undocumented and unchecked.
+- So also every `ProfilerMarker` of our own, by its category. These do record on Garrett's editor (935 of 935 frames in
+  his diag of 28 Dec). Fifteen shared scripts without one got one: the camera, flora pump, race ring, fauna sync, limb
+  driver, vessel animation, scene cover, settings, third eye, pilot, occlusion and vision shading `LateUpdate`s, and the
+  theme, voyage board and input `Update`s.
+- What the main thread waited in: `JobHandle.Complete`, `Loading.ReadObject`, `Mono.JIT` and the like.
+- `no script marker named most of it (recording ...)` when the recorders missed it.
+- A `stallMarkers` mark after a scene opens counts what is being recorded, so a gap shows without a freeze.
+
+**Still unnamed:** a script outside those groups if Unity does not list its callbacks, and a class that first runs in
+the frozen frame itself. **The freeze is not fixed.**
+
+### B45 in the Toy Box (2026-12-28): previewing Volvox loaded nearly every creature in one frame (2026-12-30, fixed in code, not compiled in Unity, not played)
+
+**Seen in:** `gradi-20261228_215328` (Garrett, editor, `bleeding-edge` `7ebae61754b`, hosting alone, Debug code
+optimization). A variant tile is pressed at 49.3 s; `stall 16.5s in Menu_Main` ends at 65.9 s, `stallFrame
+Update.ScriptRunBehaviourUpdate 16462 ms; Loading.AwakeFromLoad 9873 ms`; `Cell swap -> Volvox` at 68.3 s.
+
+**Cause (likely; the link to Volvox is inferred).** Not the page: its rows are drawn from the catalog and load nothing. A
+PRESS on a world's tile builds its preview at once (`ToyConfigureModal.Select` > `CellSelectorToy.BuildShellPreview` >
+`Cell.ConfigAt` > `Resources.Load`), and that loads the world with everything it references. Volvox's colony names
+`Shapeshifter Shapes.asset`, which held 2,028 creature configs by reference. Counted by following references from the
+files, against what `Menu_Main` already holds:
+
+| World picked | Before | After |
+|---|---|---|
+| Volvox | 29,742 files, 2,279 MB | 112 files, 14 MB |
+| the other 566 worlds of the menu's list | at most 587 files, 49 MB | unchanged |
+
+Six worlds reached that asset (Shapeshifter, Showcase, Kraken, Moth Court, Siphonophore, Volvox). That the frozen press
+was on Volvox is read from the swap: its load report has a worst frame of 0.47 s, so Volvox was already in memory, and no
+other stall was recorded. The 6.6 s outside `AwakeFromLoad` is most likely the reading of the same files; no marker says so.
+
+**Not the cause:** the diagnostics capture. `PerfAutoCapture` starts it after a slow spell, and it logged its start at
+65.8 s, as the frame ended.
+
+**A built player** follows the same references, so it had the same load; how long it took there was never measured.
+
+**Fix.** The species are named by key (`Species.ElementKeys`, Docs/ON_DEMAND_ASSETS.md) and one is loaded when a
+shapeshifter becomes it. `ShapeshifterFixer` asked for the species every frame; it now asks `IsConvertible`, which loads
+nothing. The preview, the worlds and what a shapeshifter can become are unchanged.
+
+**The lobby loss at 193.2 s: possible, not proven.** The service removes a player 120 s after it marks them disconnected
+(B65), and a frozen editor can be marked so (B66). The removal was noticed 127 s after the freeze ended, from both lobbies
+at once, which fits. But no `lobbySocketLost` or `relayDrop` was recorded, so nothing shows a connection died in the freeze.
+
+**Held by:** `ShapeshifterTests.TheShapesLoadNoSpeciesUntilOneIsMade` and `AskingWhetherThereIsASpeciesAgreesWithTheSpecies`
+(not run), `author_shapeshifter_cell.py --check`, `on_demand.py --check`.
 
 ## B51 - three simultaneous joins hang in `JoiningParty` for good (2026-12-01)
 
@@ -3954,3 +4130,86 @@ on the button (look for `menuGroupHealed` near it; if there is none, another sur
 JOIN on the card. Expect the connecting cover and a join; in the log `joinPress <name>: sent to the party layer`, then
 `party InParty->JoiningParty`. `menuGroupHealed` should not appear; if it does, the heal caught the defect and the press
 after it works.
+
+## B68 - a guest dropped just before the launch, with no reason in either log (2026-12-30, cause likely, reasons now recorded, not played)
+
+**Seen in:** `bugledger/belac` `net_20261229_172836_main` (host, `bleeding-edge` `8c817a6c976`) and `bugledger/bidipta`
+`net_20261229_172122_main` (guest, `Ys-work` `37d8de1ea23`). Same `netConfig` hash on both.
+
+**Timeline** (seconds after the guest's Play start, from the UTC stamps; the two PC clocks disagree by about 1-3 s, so the
+order ACROSS machines inside those seconds is not evidence, the order within one machine is):
+
+| t | Machine | What |
+|---|---|---|
+| 2933.4 | guest | the launch lobby closes (`open=False`), 22.9 s before the host launches |
+| 2940.1 | host | `partyRemove beautiful B` |
+| 2941.9 | host | `clientLeft 1` |
+| 2943.2 | guest | both vessels despawn |
+| 2943.7 | guest | the disconnect callback ("Host left/disconnected"), `bounce Host disconnected` |
+| 2943.8 | guest | `Clearing session reference`; the SDK warns `Failed to stop session: session was never started` |
+| 2956.3 | host | the Skim Race launch |
+
+**Proven.** The guest's own NetworkManager was shut down on the guest's machine. In Netcode 2.13.3 a client whose link is
+closed by the other end gets its disconnect callback first and despawns after (`DisconnectEventHandler`: callback, then
+`Shutdown(true)`); one that shuts itself down despawns first (`ShutdownInternal`: despawn, then the connection). Here the
+despawn came 0.5 s before the callback. The same log holds the opposite order at 3168 s, a drop from the other end. None
+of our code did it: the guest's Party channel was on and no shutdown, leave or transition line precedes it, and
+`ActiveSession` was still set. That leaves the Sessions SDK, which closes the link when it learns this player is no
+longer in the session (the SDK's source could not be read here, so that step is by elimination).
+
+**Every path that can remove a player, against this record:**
+
+| Path | Verdict |
+|---|---|
+| Host ✕ (party slot, friends row), `party kick`: `KickPartyMemberAsync` | **Fits.** It takes the row off first and calls the service second, so `partyRemove` precedes `clientLeft` by a round trip. It logged only on the Party channel, which was off on the host |
+| The lobby service removes the guest (dead websocket, 120 s, B65) | Unlikely. It removes the player from every lobby, and the host kept the guest's Online row (no `onlineRemove`) and the guest kept its presence lobby |
+| Fair-play check (`CheckJoinedMemberPoolAsync`) | Out: it runs when a member joins; the guest had been in for 32 minutes |
+| Two short party reads (`AbsenceStrikes`) | Out as the cause: it only takes the row off, nothing in the game disconnects a client for it |
+| Guest's Leave, quit, a new join, offline, region change | Out: each writes a mark or clears the session before the link closes; none did |
+| Relay drop, transport failure, freeze (B36, B45, B60) | Out: no `relayDrop`, no `stall`, and the guest closed the link itself |
+| Session deleted (the host left) | Out: the guest joined the same session id again at 3168 s |
+| Arcade lobby close and launch | Out: the lobby sync carries no removal, and the launch came 16 s later |
+
+So: a kick is the likely cause, not a proven one. Only the host's player can say whether the ✕ was pressed.
+
+**Changed (the record, not the behaviour).** Marks, one per event: on the host `partyKick <name>: by <method>`
+and `partyGone <name>: <why>`; on the guest `sessionLost <why>` and `linkClosed by this machine | by the
+host, or timed out; <Netcode's reason>`; on either `sessionLeft host|guest`
+(`PartyDropReasons.cs`; the words are in `net_scenarios.py` MARKS). Nothing on the wire changed.
+
+**Reading the next one.** `partyKick` on the host: a kick, and which button. `partyGone ... said they left` with
+`sessionLeft guest` on the guest and no `sessionLost` or `linkClosed` before it: the guest left. The same with `sessionLost` and no `partyKick`: the lobby service did it.
+`linkClosed by the host, or timed out` with no `sessionLost`: the link, not the party.
+
+**Open, for a decision:** neither ✕ asks for confirmation, and a removed guest is told "Host disconnected", which is wrong.
+
+**Held by:** `PartyDropReasonsTests` (7), run headless on Amoebius, not in Unity.
+
+**Hand test:** `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "Why a guest left the party".
+
+## B69 - a join whose host has just left waits out its whole connection timeout (2026-12-30, fixed, not compiled in Unity, not played)
+
+**Seen in:** `bidipta-20261229_172122` (`bleeding-edge` `37d8de1ea2`), Bug Ledger `E-1a19b98b0d`.
+
+**Symptom.** Join on a pilot who is closing the game: the cover stays up for about 30 s more, then the menu comes back.
+
+**Timeline (the joiner).** 3160.7 s Join pressed. 3165.0 s the Netcode client starts, 3167.6 s it is connected. 3168.0 s
+`Host left/disconnected`, `HandleHostLoss queued - a transition is running`; 3168.1 s the network has stopped. 3168.3 s the UGS
+join call returns. 3168.4 s the connection wait begins, with nothing running. 3198.4 s `Client connection not confirmed after
+30s`, then the bounce.
+
+**Root cause.** `NetworkTransitionService.WaitForClientConnectionAsync` ends early when it sees the client run and then stop.
+Here both had happened before it began, so it treated the client as not started yet and used its whole limit (30 s in
+`Bootstrap.unity`). The host loss was known all along, but a queued loss was read only when the transition ended
+(`EndTransition`, B42). The ready wait (30 s) and the spectate wait (45 s) did not listen for it either.
+
+**Fix.** `PartyInviteController`, both join paths (Accept; Join, Spectate and Rejoin): the three waits run through
+`WaitUnlessHostLostAsync`, which ends them once a host loss was reported since the join began AND Netcode has stopped
+(`PartyJoinGate.JoinLostItsHost`). The record is cleared after the join's own shutdown, so the disconnect that shutdown raises
+does not count, and a loss from an attempt the join has replaced does not count while the new client runs. One bounce with the
+join-failed line; it takes the queued loss with it, so no second bounce follows. The limit on queued bounces is unchanged.
+
+**Held by:** `PartyJoinHostLossTests`. In a log: a `joinHostLost <flow>: Host disconnected` mark, then `bounce`, within a second
+of the UGS join call returning.
+
+**Hand test.** `Docs/UNITY_VERIFICATION_CHECKLIST.md`, B69.

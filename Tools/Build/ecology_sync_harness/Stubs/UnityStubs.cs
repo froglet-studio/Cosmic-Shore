@@ -343,3 +343,14 @@ namespace UnityEditor
         public static string GUIDToAssetPath(string guid) => "";
     }
 }
+
+namespace Unity.Profiling
+{
+    /// <summary>FaunaPopulationSync times its LateUpdate for the freeze record; here the marker does nothing.</summary>
+    public readonly struct ProfilerMarker
+    {
+        public ProfilerMarker(string name) { }
+        public AutoScope Auto() => default;
+        public readonly struct AutoScope : System.IDisposable { public void Dispose() { } }
+    }
+}

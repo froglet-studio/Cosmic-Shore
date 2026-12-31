@@ -104,6 +104,15 @@ namespace CosmicShore.Gameplay
         /// </summary>
         private string _pendingHostLoss;
 
+        /// <summary>
+        /// The host loss reported since the running join shut down this machine's own network, or null. Cleared by
+        /// <see cref="ArmJoinHostLoss"/>, so the disconnect our own shutdown raises never counts against the join (B69).
+        /// </summary>
+        private string _joinHostLoss;
+
+        /// <summary>Cancels the join wait running now (<see cref="WaitUnlessHostLostAsync"/>); null when none runs.</summary>
+        private CancellationTokenSource _joinWaitCts;
+
         /// <summary>Times of the bounces <see cref="EndTransition"/> started, so a Relay that keeps refusing us cannot loop for ever.</summary>
         private readonly System.Collections.Generic.Queue<float> _queuedBounceTimes = new();
         private const int   MaxQueuedBouncesPerWindow = 3;
@@ -142,6 +151,12 @@ namespace CosmicShore.Gameplay
             Instance = this;
             // [Inject] fields (_networkTransition, gameData) are populated by Reflex
             // between Awake and Start - do not access them here.
+        }
+
+        // Checked each frame rather than in HandleHostLossAsync: Netcode raises the loss while it is still stopping.
+        void Update()
+        {
+            if (_joinWaitCts != null && JoinLostItsHost) _joinWaitCts.Cancel();
         }
 
         void OnDestroy()
@@ -237,6 +252,7 @@ namespace CosmicShore.Gameplay
                 // Player.OnNetworkDespawn removes from gameData.Players but leaves
                 // LocalPlayer and Vessels pointing at destroyed objects.
                 _networkTransition.ClearStaleReferences();
+                ArmJoinHostLoss();
 
                 // Step 2: Join the inviter's party session via HostConnectionService.
                 if (HostConnectionService.Instance == null)
@@ -256,8 +272,8 @@ namespace CosmicShore.Gameplay
                 // Step 3: Wait for Netcode client connection - HONOR the result.
                 // A false here means Netcode never connected (a real failure), so
                 // bounce immediately rather than proceeding into a guaranteed hang.
-                bool connected = await _networkTransition
-                    .WaitForClientConnectionAsync(connectionTimeoutSeconds, ct).AsMainThread();
+                bool connected = await WaitUnlessHostLostAsync(
+                    waitCt => _networkTransition.WaitForClientConnectionAsync(connectionTimeoutSeconds, waitCt), ct);
                 if (!connected)
                 {
                     CSDebug.LogError("[PartyInviteController] Netcode client never connected - bouncing to solo menu.");
@@ -279,7 +295,8 @@ namespace CosmicShore.Gameplay
                 // On timeout, bounce back to the player's own solo menu - the splash
                 // can never stay stuck.
                 CSDebug.LogVerbose(CSLogChannel.Party, "[PartyInviteController] Awaiting client-ready (local vessel initialized)");
-                bool ready = await WaitForClientReadyAsync(joinReadyTimeoutSeconds, ct);
+                bool ready = await WaitUnlessHostLostAsync(
+                    waitCt => WaitForClientReadyAsync(joinReadyTimeoutSeconds, waitCt), ct);
                 if (!ready)
                 {
                     CSDebug.LogError("[PartyInviteController] OnClientReady never fired within budget - bouncing to solo menu.");
@@ -314,6 +331,10 @@ namespace CosmicShore.Gameplay
             catch (OperationCanceledException)
             {
                 CSDebug.LogVerbose(CSLogChannel.Party, "[PartyInviteController] Accept flow cancelled.");
+            }
+            catch (JoinHostLostException lost)
+            {
+                await BounceFromLostJoinAsync("accept", lost);
             }
             catch (ProtocolMismatchException pm)
             {
@@ -572,6 +593,7 @@ namespace CosmicShore.Gameplay
 
                 await _networkTransition.ShutdownAsync(shutdownTimeoutSeconds, ct).AsMainThread();
                 _networkTransition.ClearStaleReferences();
+                ArmJoinHostLoss();
 
                 if (HostConnectionService.Instance == null)
                 {
@@ -583,8 +605,8 @@ namespace CosmicShore.Gameplay
                 await joinSession().AsMainThread();
                 CSDebug.LogVerbose(CSLogChannel.Party, $"[PartyInviteController] {label}: joined session via UGS.");
 
-                bool connected = await _networkTransition
-                    .WaitForClientConnectionAsync(connectionTimeoutSeconds, ct).AsMainThread();
+                bool connected = await WaitUnlessHostLostAsync(
+                    waitCt => _networkTransition.WaitForClientConnectionAsync(connectionTimeoutSeconds, waitCt), ct);
                 if (!connected)
                 {
                     CSDebug.LogError($"[PartyInviteController] {label}: Netcode client never connected - bouncing to solo menu.");
@@ -598,8 +620,8 @@ namespace CosmicShore.Gameplay
                 }
 
                 bool ready = expectLocalVessel
-                    ? await WaitForClientReadyAsync(joinReadyTimeoutSeconds, ct)
-                    : afterConnected == null || await afterConnected(ct);
+                    ? await WaitUnlessHostLostAsync(waitCt => WaitForClientReadyAsync(joinReadyTimeoutSeconds, waitCt), ct)
+                    : afterConnected == null || await WaitUnlessHostLostAsync(afterConnected, ct);
                 if (!ready)
                 {
                     CSDebug.LogError($"[PartyInviteController] {label}: never became ready within budget - bouncing to solo menu.");
@@ -633,6 +655,10 @@ namespace CosmicShore.Gameplay
             catch (OperationCanceledException)
             {
                 CSDebug.LogVerbose(CSLogChannel.Party, $"[PartyInviteController] {label} cancelled.");
+            }
+            catch (JoinHostLostException lost)
+            {
+                await BounceFromLostJoinAsync(label, lost);
             }
             catch (ProtocolMismatchException pm)
             {
@@ -868,6 +894,47 @@ namespace CosmicShore.Gameplay
             }
         }
 
+        /// <summary>Starts a join's host-loss record, once this machine's own network is down and before the join begins.</summary>
+        private void ArmJoinHostLoss() => _joinHostLoss = null;
+
+        private bool JoinLostItsHost => PartyJoinGate.JoinLostItsHost(_joinHostLoss != null, IsNetcodeRunning());
+
+        /// <summary>
+        /// Runs one of a join's waits (connected, ready, watching) and ends it as soon as the join has lost its host, by
+        /// throwing <see cref="JoinHostLostException"/>. B69: on 2026-12-29 the host left while the UGS join call was
+        /// still returning, so the client had connected AND stopped before the connection wait began. That wait ends
+        /// early only when it sees the client run and then stop, so it sat out its whole 30 s with the loss queued.
+        /// </summary>
+        private async UniTask<bool> WaitUnlessHostLostAsync(Func<CancellationToken, UniTask<bool>> wait, CancellationToken ct)
+        {
+            if (JoinLostItsHost) throw new JoinHostLostException(_joinHostLoss);
+
+            using var waitCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            _joinWaitCts = waitCts; // Update cancels it on a host loss
+            bool succeeded = false;
+            try { succeeded = await wait(waitCts.Token).AsMainThread(); }
+            catch (OperationCanceledException) when (waitCts.IsCancellationRequested && !ct.IsCancellationRequested) { }
+            finally { _joinWaitCts = null; }
+
+            // Asked of the token too: some waits answer a cancel with false instead of throwing
+            // (SpectatorController.WaitUntilWatchingAsync).
+            bool endedByLoss = waitCts.IsCancellationRequested && !ct.IsCancellationRequested;
+            if (endedByLoss || (!succeeded && JoinLostItsHost)) throw new JoinHostLostException(_joinHostLoss);
+            return succeeded;
+        }
+
+        /// <summary>
+        /// The one bounce of a join that lost its host. It answers the queued host loss too, so
+        /// <see cref="EndTransition"/> does not start a second bounce with a second message for the same loss.
+        /// </summary>
+        private async UniTask BounceFromLostJoinAsync(string label, JoinHostLostException lost)
+        {
+            CSDebug.LogError($"[PartyInviteController] {label}: {lost.Message} Bouncing to solo menu.");
+            NetSessionRecorder.Mark("joinHostLost", $"{label}: {lost.Reason}");
+            _pendingHostLoss = null;
+            await BounceToSoloMenuAsync(joinFailedToast);
+        }
+
         /// <summary>
         /// Public entry for HOST-LOSS recovery: a client whose host left/disconnected
         /// (or whose transport failed) bounces to its OWN solo menu + host, exactly like a
@@ -885,7 +952,9 @@ namespace CosmicShore.Gameplay
             if (_transitioning)
             {
                 // Kept, not dropped: EndTransition acts on it if the link is still down when this transition ends.
+                // A join in its waits reads _joinHostLoss and ends now (WaitUnlessHostLostAsync).
                 _pendingHostLoss = reason;
+                _joinHostLoss    = reason;
                 CSDebug.LogVerbose(CSLogChannel.Party, $"[PartyInviteController] HandleHostLoss queued - a transition is running ({reason}).");
                 return;
             }
@@ -1047,6 +1116,17 @@ namespace CosmicShore.Gameplay
             var nm = NetworkManager.Singleton;
             if (nm == null || !nm.IsListening || nm.ShutdownInProgress) return false;
             return nm.IsServer || nm.IsConnectedClient;
+        }
+
+        /// <summary>
+        /// Whether Netcode is running on this machine, connected or still connecting. Tests substitute it.
+        /// </summary>
+        internal static Func<bool> IsNetcodeRunning { get; set; } = NetcodeIsRunning;
+
+        internal static bool NetcodeIsRunning()
+        {
+            var nm = NetworkManager.Singleton;
+            return nm != null && nm.IsListening && !nm.ShutdownInProgress;
         }
 
         /// <summary>Waits up to <paramref name="seconds"/> (unscaled) for the running transition to end. True when it did.</summary>

@@ -45,11 +45,11 @@ namespace CosmicShore.Gameplay
         [Tooltip("Seconds of the goal's own velocity the helm leads its stand-off point by.")]
         public float[] aiLeadSeconds = { 0f, 0.2f, 0.4f, 0.6f };
 
-        [Header("AI helm - shared")]
         [Tooltip("When every gunner's magazine holds fewer missiles than this, the helm goes for the nearest omni crystal " +
-                 "first (an omni crystal gives every seat a missile).")]
-        [Min(0f)] public float aiRefuelBelowMissiles = 1f;
+                 "first (an omni crystal gives every seat a missile). Higher reloads sooner, so the hull fires more.")]
+        public float[] aiRefuelBelowMissiles = { 1f, 1f, 1f, 1f };
 
+        [Header("AI helm - shared")]
         [Tooltip("How strongly the helm prefers HUMAN rivals: an AI rival must be this many times cheaper to steal the " +
                  "goal. 1 = no preference.")]
         [Min(1f)] public float aiHumanFocus = 1.5f;

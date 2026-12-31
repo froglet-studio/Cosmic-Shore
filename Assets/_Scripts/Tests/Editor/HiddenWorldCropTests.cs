@@ -1,6 +1,9 @@
 using CosmicShore.Gameplay;
 using NUnit.Framework;
+using System.IO;
+using System.Text.RegularExpressions;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace CosmicShore.Tests
 {
@@ -93,6 +96,72 @@ namespace CosmicShore.Tests
                 Assert.AreEqual(before.x, view.xMin + after.x * view.width, 1e-4f);
                 Assert.AreEqual(before.y, view.yMin + after.y * view.height, 1e-4f);
             }
+        }
+
+        [Test]
+        public void AMenuVeil_CountsAsABacking_AndAThinnerDimDoesNot()
+        {
+            WithOverlay(canvas =>
+            {
+                var veil = Backing(canvas, "Veil", 0.95f);
+                Assert.IsTrue(HiddenWorldCrop.Covers(veil));
+                Assert.IsFalse(HiddenWorldCrop.IsSolid(veil), "the world still shows through it, so what is behind may not sleep");
+                Assert.IsFalse(HiddenWorldCrop.IsBehindCover(canvas, new Rect(10f, 10f, 20f, 20f)));
+
+                Assert.IsTrue(HiddenWorldCrop.IsSolid(Backing(canvas, "Solid", 1f)));
+                Assert.IsFalse(HiddenWorldCrop.Covers(Backing(canvas, "Settings dim", 0.82f)));
+            });
+        }
+
+        [Test]
+        public void AVeilStillFadingIn_IsNotABackingYet()
+        {
+            WithOverlay(canvas =>
+            {
+                var veil = Backing(canvas, "Veil", 0.95f);
+                veil.canvasRenderer.SetAlpha(0.5f);
+                Assert.IsFalse(HiddenWorldCrop.Covers(veil));
+            });
+        }
+
+        [TestCase("Arcade/ArcadeView")]
+        [TestCase("Arena/ArenaView")]
+        [TestCase("Codex/CodexView")]
+        [TestCase("Configure/LeaderboardView")]
+        [TestCase("Hangar/HangarView")]
+        [TestCase("Mission/MissionView")]
+        [TestCase("Port/PortView")]
+        [TestCase("Profile/ProfileView")]
+        [TestCase("Toybox/ToyboxView")]
+        [TestCase("Toybox/ToyConfigureView")]
+        public void EveryMenuWindowsVeil_IsThickEnoughToStandAPictureBehind(string view)
+        {
+            string yaml = File.ReadAllText($"Assets/_Prefabs/UI Elements/Main Menu Screens/{view}.prefab");
+            var owner = Regex.Match(yaml, @"--- !u!1 &(-?\d+)\r?\nGameObject:(?:(?!--- !u!)[\s\S])*?m_Name: (?:Veil|Backdrop)\r?\n");
+            Assert.IsTrue(owner.Success, "no Veil or Backdrop");
+            var image = Regex.Match(yaml, @"m_GameObject: \{fileID: " + owner.Groups[1].Value +
+                @"\}(?:(?!--- !u!)[\s\S])*?m_Color: \{[^}]*a: ([\d.]+)\}(?:(?!--- !u!)[\s\S])*?m_Sprite: \{fileID: 0\}");
+            Assert.IsTrue(image.Success, "the veil is no longer a plain Image");
+            float alpha = float.Parse(image.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture);
+            Assert.GreaterOrEqual(alpha, HiddenWorldCrop.VeilAlpha, "a thinner veil draws the whole world again on a built-in GPU");
+        }
+
+        static void WithOverlay(System.Action<Transform> test)
+        {
+            var go = new GameObject("overlay", typeof(Canvas));
+            go.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
+            try { test(go.transform); }
+            finally { Object.DestroyImmediate(go); }
+        }
+
+        // Far past every edge, so it covers whatever size the test runner's screen has.
+        static Image Backing(Transform canvas, string name, float alpha)
+        {
+            var image = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image)).GetComponent<Image>();
+            image.rectTransform.SetParent(canvas, false);
+            image.rectTransform.sizeDelta = new Vector2(20000f, 20000f);
+            image.color = new Color(0f, 0f, 0f, alpha);
+            return image;
         }
 
         static Vector2 Viewport(Matrix4x4 projection, Vector3 viewPoint)
