@@ -1,0 +1,445 @@
+{
+    "schemaVersion": 1,
+    "reportId": "c4666d712333",
+    "timestamp": "2026-12-31T21:36:31.8801023Z",
+    "source": {
+        "origin": 0,
+        "platform": "WindowsEditor",
+        "deviceModel": "To Be Filled By O.E.M. (To Be Filled By O.E.M.)",
+        "unityVersion": "6000.3.17f1"
+    },
+    "gitBranch": "bleeding-edge",
+    "gitCommitHash": "21a855cac93",
+    "trigger": "Game launch — ScarabScramble → MinigameScarabScramble",
+    "loadKind": "launch",
+    "completionReason": "Superseded by new load (Cell swap -> Hood)",
+    "interrupted": false,
+    "sceneFrom": "Menu_Main",
+    "sceneTo": "MinigameScarabScramble",
+    "gameMode": "ScarabScramble",
+    "intensity": 2,
+    "totalPlayers": 6,
+    "humanPlayers": 3,
+    "aiBackfill": 3,
+    "isMultiplayer": false,
+    "networkRole": "Client",
+    "connectedClients": 0,
+    "totalMs": 6295.365234375,
+    "visualReadyMs": 4877.6689453125,
+    "waitMs": 19.51025390625,
+    "humanWaitMs": 0.0,
+    "workMs": 6275.85498046875,
+    "unattributedMs": 2870.486572265625,
+    "framesDuringLoad": 163,
+    "avgFpsDuringLoad": 25.89206314086914,
+    "worstFrameMs": 2965.9833984375,
+    "droppedSpans": 0,
+    "spans": [
+        {
+            "id": 0,
+            "parentId": -1,
+            "depth": 0,
+            "label": "Client scene load (Maelstrom)",
+            "category": 0,
+            "categoryName": "Scene Load",
+            "startMs": 2870.486572265625,
+            "endMs": 4747.5078125,
+            "durationMs": 1877.021240234375,
+            "exclusiveMs": 1868.597900390625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false,
+            "holdsFrame": false,
+            "background": false
+        },
+        {
+            "id": 1,
+            "parentId": 0,
+            "depth": 1,
+            "label": "First frame after the scene load (Maelstrom: Start calls, first layout and render)",
+            "category": 0,
+            "categoryName": "Scene Load",
+            "startMs": 4739.08447265625,
+            "endMs": 6275.85498046875,
+            "durationMs": 1536.7705078125,
+            "exclusiveMs": 579.6875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false,
+            "holdsFrame": true,
+            "background": false
+        },
+        {
+            "id": 2,
+            "parentId": 1,
+            "depth": 2,
+            "label": "Roster pull retry wait (client, 1500ms)",
+            "category": 1,
+            "categoryName": "Netcode & Sync",
+            "startMs": 4747.02978515625,
+            "endMs": 5809.11279296875,
+            "durationMs": 1062.0830078125,
+            "exclusiveMs": 0.0,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false,
+            "holdsFrame": false,
+            "background": false
+        },
+        {
+            "id": 3,
+            "parentId": 2,
+            "depth": 3,
+            "label": "Pair init - inject + vessel.Initialize (Kyoki)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 4798.802734375,
+            "endMs": 4836.50830078125,
+            "durationMs": 37.70556640625,
+            "exclusiveMs": 37.70556640625,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false,
+            "holdsFrame": false,
+            "background": false
+        },
+        {
+            "id": 4,
+            "parentId": 2,
+            "depth": 3,
+            "label": "Pair init - inject + vessel.Initialize (beautiful B)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 4836.88818359375,
+            "endMs": 4858.26025390625,
+            "durationMs": 21.3720703125,
+            "exclusiveMs": 21.3720703125,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false,
+            "holdsFrame": false,
+            "background": false
+        },
+        {
+            "id": 5,
+            "parentId": 2,
+            "depth": 3,
+            "label": "Pair init - inject + vessel.Initialize (Lion)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "startMs": 4858.61376953125,
+            "endMs": 4877.21826171875,
+            "durationMs": 18.6044921875,
+            "exclusiveMs": 18.6044921875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false,
+            "holdsFrame": false,
+            "background": false
+        },
+        {
+            "id": 6,
+            "parentId": 2,
+            "depth": 3,
+            "label": "Covered garbage collect after the load (GC.Collect)",
+            "category": 0,
+            "categoryName": "Scene Load",
+            "startMs": 4878.0712890625,
+            "endMs": 5756.67626953125,
+            "durationMs": 878.60498046875,
+            "exclusiveMs": 878.60498046875,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false,
+            "holdsFrame": false,
+            "background": false
+        },
+        {
+            "id": 7,
+            "parentId": 2,
+            "depth": 3,
+            "label": "Reveal settle frames (the collect's frame ends)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "startMs": 5756.68505859375,
+            "endMs": 6295.365234375,
+            "durationMs": 538.68017578125,
+            "exclusiveMs": 19.51025390625,
+            "isWait": true,
+            "isHumanWait": false,
+            "truncated": true,
+            "offMainThread": false,
+            "holdsFrame": false,
+            "background": false
+        },
+        {
+            "id": 8,
+            "parentId": 7,
+            "depth": 4,
+            "label": "Cell membrane+nucleus instantiate (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 5766.5009765625,
+            "endMs": 5767.18603515625,
+            "durationMs": 0.68505859375,
+            "exclusiveMs": 0.68505859375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false,
+            "holdsFrame": false,
+            "background": false
+        },
+        {
+            "id": 9,
+            "parentId": 7,
+            "depth": 4,
+            "label": "Cell density grid allocation (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "startMs": 5767.1923828125,
+            "endMs": 5767.30322265625,
+            "durationMs": 0.11083984375,
+            "exclusiveMs": 0.11083984375,
+            "isWait": false,
+            "isHumanWait": false,
+            "truncated": false,
+            "offMainThread": false,
+            "holdsFrame": false,
+            "background": false
+        }
+    ],
+    "slices": [
+        {
+            "category": 0,
+            "name": "Scene Load",
+            "attributedMs": 3326.890380859375,
+            "percent": 52.84666061401367,
+            "spanCount": 3,
+            "waitMs": 0.0
+        },
+        {
+            "category": -1,
+            "name": "Unattributed (engine & other)",
+            "attributedMs": 2870.486572265625,
+            "percent": 45.596824645996097,
+            "spanCount": 0,
+            "waitMs": 0.0
+        },
+        {
+            "category": 3,
+            "name": "Vessels & Players",
+            "attributedMs": 77.68212890625,
+            "percent": 1.2339574098587037,
+            "spanCount": 3,
+            "waitMs": 0.0
+        },
+        {
+            "category": 2,
+            "name": "Scripted Delays",
+            "attributedMs": 19.51025390625,
+            "percent": 0.30991455912590029,
+            "spanCount": 1,
+            "waitMs": 19.51025390625
+        },
+        {
+            "category": 5,
+            "name": "Cell & Environment",
+            "attributedMs": 0.7958984375,
+            "percent": 0.01264260895550251,
+            "spanCount": 2,
+            "waitMs": 0.0
+        }
+    ],
+    "topCosts": [
+        {
+            "label": "Client scene load (Maelstrom)",
+            "category": 0,
+            "categoryName": "Scene Load",
+            "count": 1,
+            "totalMs": 1877.021240234375,
+            "exclusiveMs": 1868.597900390625,
+            "maxSingleMs": 1877.021240234375,
+            "isWait": false
+        },
+        {
+            "label": "Covered garbage collect after the load (GC.Collect)",
+            "category": 0,
+            "categoryName": "Scene Load",
+            "count": 1,
+            "totalMs": 878.60498046875,
+            "exclusiveMs": 878.60498046875,
+            "maxSingleMs": 878.60498046875,
+            "isWait": false
+        },
+        {
+            "label": "First frame after the scene load (Maelstrom: Start calls, first layout and render)",
+            "category": 0,
+            "categoryName": "Scene Load",
+            "count": 1,
+            "totalMs": 1536.7705078125,
+            "exclusiveMs": 579.6875,
+            "maxSingleMs": 1536.7705078125,
+            "isWait": false
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (Kyoki)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 37.70556640625,
+            "exclusiveMs": 37.70556640625,
+            "maxSingleMs": 37.70556640625,
+            "isWait": false
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (beautiful B)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 21.3720703125,
+            "exclusiveMs": 21.3720703125,
+            "maxSingleMs": 21.3720703125,
+            "isWait": false
+        },
+        {
+            "label": "Reveal settle frames (the collect's frame ends)",
+            "category": 2,
+            "categoryName": "Scripted Delays",
+            "count": 1,
+            "totalMs": 538.68017578125,
+            "exclusiveMs": 19.51025390625,
+            "maxSingleMs": 538.68017578125,
+            "isWait": true
+        },
+        {
+            "label": "Pair init - inject + vessel.Initialize (Lion)",
+            "category": 3,
+            "categoryName": "Vessels & Players",
+            "count": 1,
+            "totalMs": 18.6044921875,
+            "exclusiveMs": 18.6044921875,
+            "maxSingleMs": 18.6044921875,
+            "isWait": false
+        },
+        {
+            "label": "Cell membrane+nucleus instantiate (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 0.68505859375,
+            "exclusiveMs": 0.68505859375,
+            "maxSingleMs": 0.68505859375,
+            "isWait": false
+        },
+        {
+            "label": "Cell density grid allocation (cell 0)",
+            "category": 5,
+            "categoryName": "Cell & Environment",
+            "count": 1,
+            "totalMs": 0.11083984375,
+            "exclusiveMs": 0.11083984375,
+            "maxSingleMs": 0.11083984375,
+            "isWait": false
+        },
+        {
+            "label": "Roster pull retry wait (client, 1500ms)",
+            "category": 1,
+            "categoryName": "Netcode & Sync",
+            "count": 1,
+            "totalMs": 1062.0830078125,
+            "exclusiveMs": 0.0,
+            "maxSingleMs": 1062.0830078125,
+            "isWait": true
+        }
+    ],
+    "stalls": [
+        {
+            "atMs": 6275.85888671875,
+            "durationMs": 2965.9833984375,
+            "during": "Client scene load (Maelstrom)",
+            "work": "PlayerLoop 2957 ms; EarlyUpdate.UpdatePreloading 1790 ms; Loading.UpdatePreloading 1790 ms; Application.Integrate Assets in Background 1790 ms; Application.LoadLevelAsync Integrate 1735 ms; GC.Collect 1693 ms; Destroy 715 ms; UnloadScene 708 ms; GameObject.ActivateAwakeRecursively 419 ms; GameObject.Deactivate 417 ms | scripts: NetworkMessageManager.DeserializeAndHandle.ClientRpcMessage 963 ms; KitRectMask2D.UnparkText 52 ms; GameObject.AddComponent 49 ms; NetworkMessageManager.DeserializeAndHandle.CreateObjectMessage 46 ms"
+        }
+    ],
+    "marks": [
+        {
+            "atMs": 0.0,
+            "label": "Load started — Game launch — ScarabScramble → MinigameScarabScramble"
+        },
+        {
+            "atMs": 1.9797999858856202,
+            "label": "SceneLoader deferred scene load to server (client waits for Netcode scene pull)"
+        },
+        {
+            "atMs": 14.63379955291748,
+            "label": "Panel at Start: I2 3 seats 3 domains | H0:Gold/Squirrel H1:Jade/Sparrow H2:Ruby/Squirrel |"
+        },
+        {
+            "atMs": 2870.4833984375,
+            "label": "Netcode scene load begins: Maelstrom"
+        },
+        {
+            "atMs": 4739.078125,
+            "label": "Unity scene loaded: Maelstrom (Single)"
+        },
+        {
+            "atMs": 4747.505859375,
+            "label": "Netcode scene load complete: Maelstrom (client 2)"
+        },
+        {
+            "atMs": 4877.67041015625,
+            "label": "Client ready — splash cleared, vessel visible"
+        },
+        {
+            "atMs": 5756.70556640625,
+            "label": "Client ready — splash cleared, vessel visible"
+        },
+        {
+            "atMs": 5767.3154296875,
+            "label": "Client ready — splash cleared, vessel visible"
+        },
+        {
+            "atMs": 6274.17041015625,
+            "label": "Client ready — splash cleared, vessel visible"
+        },
+        {
+            "atMs": 6274.9599609375,
+            "label": "Netcode scene load completed on ALL clients: Maelstrom"
+        }
+    ],
+    "counters": [],
+    "accumulators": [
+        {
+            "label": "Prism creation completion (visibility, collider, grow stamp, SOAP, spatial bind)",
+            "count": 67,
+            "totalMs": 13.738300323486329,
+            "maxSingleMs": 0.3310999870300293
+        }
+    ],
+    "errors": [],
+    "hints": [
+        {
+            "id": "giant-stall",
+            "severity": 1,
+            "title": "A single frame froze for over a second",
+            "finding": "Worst frame: 3.0s during \"Client scene load (Maelstrom)\".",
+            "fixAdvice": "That work runs synchronously in one frame — spread it across frames (coroutine/UniTask batches) or pool/preload the assets.",
+            "matchedMarker": ""
+        },
+        {
+            "id": "unattributed",
+            "severity": 0,
+            "title": "A large share of the load is unattributed",
+            "finding": "2.9s (46%) had no active span.",
+            "fixAdvice": "Add LoadInsights.Measure(...) spans around the code that runs there (check the stalls list and timeline gaps for where).",
+            "matchedMarker": ""
+        }
+    ]
+}
