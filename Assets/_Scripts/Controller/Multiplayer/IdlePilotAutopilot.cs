@@ -169,6 +169,7 @@ namespace CosmicShore.Gameplay
             if (pad != null &&
                 (pad.leftStick.ReadValue().sqrMagnitude > StickDeadZoneSqr ||
                  pad.rightStick.ReadValue().sqrMagnitude > StickDeadZoneSqr ||
+                 pad.dpad.ReadValue().sqrMagnitude > StickDeadZoneSqr ||
                  pad.leftTrigger.ReadValue() > TriggerDeadZone ||
                  pad.rightTrigger.ReadValue() > TriggerDeadZone ||
                  pad.buttonSouth.isPressed || pad.buttonEast.isPressed ||
