@@ -2166,6 +2166,14 @@ the guest in the host's party in the menu. After each step the guest joins again
 - [ ] As a guest in a hosted Skim Race the same holds (the mode reaches a guest by the config sync, after the
       vessel is up).
 - [ ] Scarab Rally: LB lights its course rings the same way (its row is in the same list).
+## 🔴 Configure panel: three teams stay three teams (`claude/relaxed-brahmagupta-lpo93k`, 2026-12-30, Bidipta) — NOT OPENED IN UNITY
+
+Tested on the no-Unity runner only.
+
+1. Slingshot: + AI on Jade, then take Gold yourself. The panel and the match show one pilot on each of Jade, Ruby, Gold.
+2. Put an AI on the same team as the card's own AI without moving yourself: the card's own AI stays where it is.
+3. Launch at intensity 4 with Record Insight Mode on: the load report's marks hold "Panel at Start: I4 ..." and
+   "Launched: I4 ...". No `[ArcadeLaunch]` error in the console.
 
 ## 🔴 Skim Race at 60 fps on built-in graphics (`Ys-work`, 2026-12-27, Yash) — COMPILED OUTSIDE UNITY ONLY; EDIT-MODE TESTS NOT RUN, NOT PLAYED, GAIN NOT MEASURED
 

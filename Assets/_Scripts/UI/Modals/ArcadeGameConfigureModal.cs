@@ -495,6 +495,8 @@ namespace CosmicShore.UI
             _readyCount = 0;
             _vesselConfirmed = false;
             _vesselSeat = OwnVesselSeat;
+            _seatsDealtForHumans.Clear();
+            _reopenedSeats = null;
             ReleaseArenaHullClaim();
 
             // Before anything reads a control: the panel decides WHICH intensity row, domain tiles
@@ -536,6 +538,7 @@ namespace CosmicShore.UI
             RestoreRememberedRoster();
             RestoreRememberedDomain();
             RefreshRoster();
+            _reopenedSeats = null;   // from here on a pilot who moves deals the default seats again
 
             // The Vessels row opens on Pick, after the commit (the lobby it publishes into is open now).
             ResetVesselSelection();
@@ -812,11 +815,26 @@ namespace CosmicShore.UI
                 changed = true;
             }
 
-            if (ArcadeSeatTerms.ResolveDefaultSeats(config.AIDomains, config.AIPlacedByHand, EachHumansDomain(),
-                                                    config.DomainCount))
+            var humanDomains = EachHumansDomain();
+
+            // An AI added, moved or kicked by hand leaves the default seats where they are; a human who moved deals
+            // them again. While a card re-opens, the seats it was launched with are the ones to keep.
+            humanDomains.Sort();
+            bool humansMoved = !humanDomains.SequenceEqual(_seatsDealtForHumans);
+            _seatsDealtForHumans = humanDomains;
+
+            if (ArcadeSeatTerms.ResolveDefaultSeats(config.AIDomains, config.AIPlacedByHand, humanDomains,
+                                                    config.DomainCount,
+                                                    humansMoved ? _reopenedSeats : config.AIDomains))
                 changed = true;
             return changed;
         }
+
+        // Where the humans stood when the default AI seats were last dealt, sorted. Emptied when a card opens.
+        List<Domains> _seatsDealtForHumans = new();
+
+        // The remembered AI seats, only while SetSelectedGame re-opens a card on them; else null.
+        List<Domains> _reopenedSeats;
 
         /// <summary>
         /// The Add AI toggle. While armed, tapping a domain tile PLACES an AI on that domain
@@ -2572,6 +2590,7 @@ namespace CosmicShore.UI
                 SpawnChipForPlayer(p,
                     NetworkManager.Singleton ? NetworkManager.Singleton.LocalClientId : 0UL,
                     PlayerDataService.Instance);
+                RefreshRoster();   // the default AI seats answer this move too, chip or no chip
                 RefreshStartAvailability();
                 return;
             }
@@ -2932,7 +2951,8 @@ namespace CosmicShore.UI
             // own, and any close that is not marked as a launch now broadcasts a dismissal.
             _launching = true;
 
-            bool shouldLaunch = ShouldLocalPlayerLaunch(hostConnectionData, arcadeConfigSyncManager != null);
+            bool shouldLaunch = IsLaunchAuthority();
+            var shown = ShownTerms();   // read before the sync below touches anything
 
             // The setup that is about to fly is the one to remember - written here, before the
             // config below is reset, and never on a mere ready press (a pilot who readies and
@@ -2966,7 +2986,9 @@ namespace CosmicShore.UI
             // this, clients sit on the menu/modal with no transition visual
             // until the network scene load arrives.
             CSDebug.LogVerbose(CSLogChannel.NetworkFlow, $"[FLOW-2] [ArcadeConfigModal] Calling gameData.InvokeGameLaunch() (launchAuthority={shouldLaunch})");
+            var launched = shouldLaunch ? LaunchedTerms() : null;
             gameData.InvokeGameLaunch();
+            RecordLaunch(shown, launched);
 
             // Clear runtime state so it can't resurface after returning to menu
             _selectedGame = null;
