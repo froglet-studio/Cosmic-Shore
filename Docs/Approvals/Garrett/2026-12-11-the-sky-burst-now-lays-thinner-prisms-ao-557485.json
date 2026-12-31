@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-11-the-sky-burst-now-lays-thinner-prisms-ao-557485",
+  "to": "Garrett",
+  "by": "Caleb",
+  "date": "2026-12-11T19:47:26+00:00",
+  "area": "the Sparrow's Sky Burst",
+  "summary": "The Sky Burst now lays thinner prisms: AOEConicSkyBurst.prefab baseBlockScale 3x3x10 to 1.95x1.95x10 (same 72 shielded prisms, same cone), which brings the Sparrow's Brood Rush index from about 1.5 to 0.97 / 1.02 in the judge.",
+  "why": "Garrett's 0.99 Sparrow reading was a judge artifact (Sky Burst pool broke after each process's first match); the real ~1.5 is half Sky Burst shield shells, which the trail lever cannot reach. Caleb chose the shape in the Sky Burst shaper. Reaches every mode the Sparrow flies; Broadside and its own games not re-judged.",
+  "branch": "claude/project-thread-uxf4fs",
+  "commit": "f509fa06b",
+  "paths": [
+    "Assets/_Prefabs/Projectile/AOEConicSkyBurst.prefab"
+  ],
+  "loop": {
+    "vessels": [
+      "Sparrow"
+    ],
+    "elements": [
+      "Mass",
+      "Space"
+    ]
+  }
+}

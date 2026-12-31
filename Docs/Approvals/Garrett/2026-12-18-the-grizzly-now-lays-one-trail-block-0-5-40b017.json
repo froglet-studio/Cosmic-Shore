@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-18-the-grizzly-now-lays-one-trail-block-0-5-40b017",
+  "to": "Garrett",
+  "by": "Caleb",
+  "date": "2026-12-18T20:12:10+00:00",
+  "area": "the Grizzly",
+  "summary": "The Grizzly now lays ONE trail block (0.5 wide x 5 tall x 3 long, every 9, Gap 0) instead of two rails; its old Gap 17 was wider than the slab, so both rails were squeezed to 0.5-wide slivers (missed by the Aug 24 ClampHalfGap fix).",
+  "why": "Caleb: the Grizzly is a one-thumb flyer, so one trail. Brood Rush judge 2.2x fair share -> 1.3x; Caleb's three Unity runs read good, not crushing.",
+  "branch": "claude/project-thread-nntgin",
+  "commit": "a51cac539",
+  "paths": [
+    "Assets/_Prefabs/Spacevessels/Grizzly.prefab"
+  ],
+  "loop": {
+    "vessels": [
+      "Grizzly"
+    ]
+  }
+}

@@ -3045,6 +3045,16 @@ inspector; the species should appear in its place and the shapeshifter be drawn 
 
 ---
 
+### 🔴 Sparrow Sky Burst lays thinner prisms (`claude/caleb-arena`, 2026-12-11, Caleb) — JUDGED IN AMOEBIUS, NOT OPENED IN UNITY, NOT PLAYED
+
+`AOEConicSkyBurst.prefab` `baseBlockScale` 3 x 3 x 10 to 1.95 x 1.95 x 10 (Caleb's pick in the Sky Burst shaper): same 72 shielded
+prisms on the same cone, each 0.65 as thick. Judge: Sparrow Brood Rush index 1.49 / 1.52 to 0.97 / 1.02 (60 / 30 fps).
+- [ ] Fly the Sparrow in the Toybox, fire a Sky Burst: the blast sphere is unchanged, then a cone of thinner shielded prisms lands ahead of it.
+- [ ] The nearest, smallest prisms still read as prisms (the pool's 0.5 floor keeps them from vanishing).
+- [ ] Brood Rush with an AI Sparrow: its score is no longer far ahead of the field.
+
+---
+
 ### 🔴 The website keeps HDR, so bloom sees HDR colours again (`cece/practical-planck-fuq2v8`, 2026-12-11, Garrett) — REF-COMPILED (0 errors in changed files; 33 from packages this session could not fetch), NOT COMPILED IN UNITY, NOT RUN IN A BROWSER
 
 **What landed.** The Web profile starts every browser on the Low preset (for CPU reasons), and Low's row in
@@ -43657,12 +43667,18 @@ Meerkat, Sparrow, Stoat and Urchin AIs a learned ability cycle and steering in M
 `UrchinAutopilotConfig_Hijack` / `_BroodRush`. Measured in Amoebius only; not run in the Unity editor. The reference
 compile has 0 errors in the changed files.
 
-- [ ] Brood Rush with AI Meerkat, Sparrow and Stoat: the Meerkat AI forms and shortens solitons, the Sparrow AI goes
+- [x] Brood Rush with AI Meerkat, Sparrow and Stoat: the Meerkat AI forms and shortens solitons, the Sparrow AI goes
       stationary and fires its guns, the Stoat AI slings. No errors in the console when they spawn.
+      **Passed by hand, Caleb, 2026-11-30** (Unity editor): the Sparrow AI went stationary and fired between stretches of
+      flying, the Stoat AI slung (the space-warp visual in pairs), the Meerkat AI made solitons. Console errors were not
+      reported either way.
 - [ ] Regatta with the same hulls: their AIs fly exactly as before (no soliton, sling or stationary presses there).
 - [ ] Warren, Cave-in, Salvo, Wildlife Liberation, Fulmen, Hijack at I1 and I4: the AI plays, nothing stalls.
+      **Out of Caleb's arena project (Caleb, 2026-11-30):** left to Yash's Arcade swim lane, where he already works.
 - [ ] Multiplayer host with an AI Sparrow in Brood Rush: a client sees its guns fire (AI presses replicate once #2322's
       AutopilotPressTravels lands).
+      **Partial, Caleb, 2026-12-08** (Unity editor, multiplayer): a client saw a Sparrow's guns fire in the Toybox, and
+      probably in the Sparrow's Charge game too. Not yet seen with an AI Sparrow in Brood Rush, so this stays open.
 
 ## The Sparrow's barrel roll spins continuously while held (2026-11-28)
 
@@ -46128,6 +46144,16 @@ rules at their card bars); `author_murmuration_cell.py --check`; `unity_port.py 
 - [ ] A member that gets hungry leaves its flock to eat and rejoins; nobody starves en masse.
 - [ ] Possess a member with the Jewel Wasp: it answers the rider, and the flock carries on without it.
 - [ ] Profiler: Fauna.Murmuration.Step under 0.2 ms a frame for the four flocks, 0 B GC after the first second.
+
+## 🟢 Grizzly lays one trail block (2026-12-18, claude/project-thread-nntgin -> claude/caleb-arena) — EDITOR-VERIFIED (Caleb flew it, 2026-12-17/18)
+
+`Grizzly.prefab` VesselPrismController (874579555101021522): BaseScale 10x5x5 -> 0.5x5x3, initialWavelength 13 -> 9,
+minWavelength 11 -> 7.6, Gap 17 -> 0, MinimumGap 1 -> 0 (one trail, no rails). Caleb flew it in the Toybox and in three
+Brood Rush runs (good, not crushing). Brood Rush judge: 2.2x -> 1.3x fair share. Report:
+`Docs/Reports/ArenaHandoff/BROODRUSH_GRIZZLY_THICKNESS_SWEEP_2026-12-17.md`.
+- [x] Toybox: the Grizzly lays a single block trail behind it, no squeezed side slivers.
+- [x] Brood Rush: the Grizzly places near the top but does not run away with the match.
+- [ ] Broadside and Regatta: the Grizzly's trail reads as one ribbon (not re-checked in those modes).
 
 ## 🔴 Rhino rework: throttle, Rush, Energize, Braker Maker, the Plow cone (2026-12-15, claude/rework-rhino-ubcxqh, NOT RUN IN EDITOR)
 
