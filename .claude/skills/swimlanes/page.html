@@ -68,7 +68,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tpop button span.sw{display:flex;gap:2px}.tpop button span.sw i{width:8px;height:18px}
 
 /* page and its entrance: sections rise in, cards stagger 40 ms, eight at most */
-.page{padding-top:30px;padding-bottom:64px;display:flex;flex-direction:column;gap:22px}
+/* above the sea (fixed, z-index 0): a re-render without .rise leaves plain sections, which would paint under it */
+.page{position:relative;z-index:1;padding-top:30px;padding-bottom:64px;display:flex;flex-direction:column;gap:22px}
 .rise{animation:rise var(--t-panel) var(--ease) both;animation-delay:calc(min(var(--i,0),8) * 40ms)}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
