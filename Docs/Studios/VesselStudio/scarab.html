@@ -6,7 +6,8 @@
 <!-- Scarab Studio, round 1 (Yash, 2026-12-31): the Scarab as Unity ships it, then the TUMBLE beside it, a design: RT rolls the
      hull forward and LT rolls it backward ("make Scarab of Vessel studio same as in Unity currently, then add this new RT / LT
      feature of pitch rolling forward / backward ... I will test first in artifact"). One dropdown (keys 1 2 3) swaps the two.
-     Its simulation is scarab-sim.js: SHIP = what ships, KNOBS = the design. Nothing of the Tumble is in Unity. -->
+     Its simulation is scarab-sim.js: SHIP = what ships, KNOBS = the Tumble, whose SHIPPED numbers Unity
+     clones (ScarabTumbleConfig.asset, Ys-work, for play test). -->
 <style>
   :root {
     color-scheme: dark;
@@ -62,7 +63,7 @@
   .feed { position: absolute; right: 10px; bottom: 10px; display: grid; gap: 4px; justify-items: end; max-width: 46%; }
   .feed div { font-size: 12px; background: #0b0d16cc; border: 1px solid var(--line); padding: 2px 8px; border-radius: 4px; }
   .camtag { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); font: 600 11px/1 var(--mono); color: var(--muted); background: #0b0d16b3; border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; white-space: nowrap; }
-  .overlay { position: absolute; inset: 0; display: grid; place-items: center; background: #05060cb3; padding: 16px; }
+  .overlay { position: absolute; inset: 0; z-index: 7; display: grid; place-items: center; background: #05060cb3; padding: 16px; }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; max-width: 520px; display: grid; gap: 10px; }
   .card h2 { margin: 0; text-transform: uppercase; }
   .card p { margin: 0; color: var(--muted); }
@@ -159,7 +160,7 @@
   <header class="top">
     <a class="back" href="index.html">&larr; Vessel Studio</a>
     <h1>Scarab Studio</h1>
-    <span class="round">Round 1 · the Tumble (a design; nothing of it is in Unity)</span>
+    <span class="round">Round 1 · the Tumble (in Unity on Ys-work, for play test)</span>
     <p class="sub">The Scarab as Unity ships it today, and a new way to fly it: RT rolls the hull forward, LT rolls it backward. Hold a trigger and it just works. Tap in time with the landing and the rolls chain into more top speed. Roll back into a turn to aim, and the speed you shed is kept as wind that launches you out of it. Press 1, 2 or 3 to swap between Unity today, the plain rolls and the full Tumble while you fly.</p>
   </header>
 
@@ -212,8 +213,7 @@
     <aside>
       <div class="panel" id="grp-scene">
         <h3>Scene</h3>
-        <label class="field" title="Scarab Rally is the game's own course: 24 rings, with the obstacles its four intensities place. The Ball yard is lab-only free practice: balls to strike, rings to put them through, crystals to forge, prisms to break."><span>Scene</span><select id="sceneSel" class="arp-seg"><option value="rally">Scarab Rally (a race)</option><option value="yard">Ball yard (free practice)</option></select></label>
-        <label class="field" title="The game builds a new Rally course from a seed each time. These were exported from its own course code."><span>Layout</span><select id="seedSel" class="arp-seg"></select></label>
+        <label class="field" title="Scarab Rally is the game's own course: the Track Forge laps, with their road, juke walls, scenery and (at I4) ruins. The Ball yard is lab-only free practice: balls to strike, rings to put them through, crystals to forge, prisms to break."><span>Scene</span><select id="sceneSel" class="arp-seg"><option value="rally">Scarab Rally (a race)</option><option value="yard">Ball yard (free practice)</option></select></label>
         <div id="scenePanel"></div>
         <p class="note" id="courseInfo"></p>
       </div>
@@ -235,7 +235,7 @@
         <ul class="how" id="modeHow"></ul>
       </div>
       <div class="panel" id="grp-tumble">
-        <h3>Tumble settings <span class="l5">lab-only</span></h3>
+        <h3>Tumble settings <span class="l5">Unity: ScarabTumbleConfig</span></h3>
         <label class="check" title="Both triggers pressed together turn the hull round and keep part of its speed."><input type="checkbox" id="flipOn"> LT + RT together: half roll (turn round)</label>
         <div id="knobs" style="display:grid;gap:10px"></div>
         <div class="btns"><button class="btn small" id="knobReset" type="button">Back to the proposal</button></div>
@@ -276,7 +276,7 @@
       <div class="panel" id="grp-score">
         <h3>Scorecard <button class="btn small" id="scoreBtn" type="button">Run</button></h3>
         <div class="tblwrap"><table class="tbl"><thead><tr><th>Course</th><th title="The shipped Scarab at each AI level">Unity today<br>Hard · Med · Easy</th><th title="RT and LT roll the hull, no chain, no wind">Plain rolls<br>Hard</th><th title="The full Tumble, RT only held, never tapped: what a new player gets">Tumble, only holding<br>Hard</th><th title="The full Tumble with back rolls off">Tumble, no back roll<br>Hard</th><th title="The full Tumble at each AI level">Tumble, full<br>Hard · Med · Easy</th><th title="Clean landings per race at each level">Clean landings<br>Hard · Med · Easy</th></tr></thead><tbody id="score"></tbody></table></div>
-        <p class="note" id="scoreNote">Finish times in seconds, one AI alone on the course, the median of its layouts. Holding should match Unity today (nobody gets slower), and tapping well should beat both.</p>
+        <p class="note" id="scoreNote">Finish times in seconds, one AI alone on the course, the median of three seeds. Holding should match Unity today (nobody gets slower), and tapping well should beat both.</p>
       </div>
       <div class="panel" id="grp-runs">
         <h3>Runs</h3>
@@ -296,14 +296,15 @@
           <summary>Where the numbers come from, and what is not modelled</summary>
           <ul>
             <li>Flight (Unity today): <code>ScarabVesselTransformer.cs</code> and <code>Scarab.prefab</code>. RT is an analog throttle: 120 u/s² along the nose, up to 216 u/s (205 at Time 0), and 120 u/s² of drag when you let go. Turn 120°/s plus 0.1 per u/s. Time doubles the acceleration at 10 and gives Snap Dash at 5 (double-tap RT: 500 u/s for 0.4 s, every 5 s).</li>
-            <li><b>LT is not empty in Unity today.</b> It is the analog drift: turn ×1.4 to ×1.8 while the grip falls from 1 to 0.25. The full Tumble keeps that drift inside the back roll. The plain rolls drop it.</li>
+            <li><b>The Tumble is in Unity too</b> (Ys-work, 2026-12-31, for play test): <code>ScarabTumble.cs</code> is this page's step line for line, and <code>ScarabTumbleConfig.asset</code> holds these numbers. "Unity today" here means the flight before it, which that asset's Style switch still flies.</li>
+            <li><b>LT was not empty before the Tumble.</b> It is the analog drift: turn ×1.4 to ×1.8 while the grip falls from 1 to 0.25. The full Tumble keeps that drift inside the back roll. The plain rolls drop it.</li>
             <li>The Juke (right stick): 80 u/s for 0.5 s across your course, no cooldown. To the rim it also throws the Shove, a plate 45 u in radius every 4.25 s that breaks prisms, kicks balls and takes five element levels off a rival for 4 s.</li>
             <li>Switch (A): a 24 u ring 150 u ahead; flown through, it raises a dais of prisms. The dais here is a simple disc, not the game's rosette. One charge, back in 60 s or when threaded.</li>
             <li>Balls: <code>AstroLeagueSettings.asset</code> (300 u/s at most, drag 0.35, a hit adds 2.5×). Nucleus Seeding studs a ball on the nucleus every 14 s, three at most. An omni crystal is forged into a ball.</li>
-            <li>Courses: the game's own <code>ScarabRallyCourse</code>, obstacles, switchbacks and ruins, compiled and exported by <code>Tools/Build/scarab_rally_lab_export</code>. The moving groups of I4 are drawn at rest. These are the bleeding-edge courses of 2026-12-31; the Track Forge laps confirmed that day on Ys-work are not in this page yet.</li>
+            <li>Courses: the game's own Track Forge laps (<code>ScarabRallyTrackForge</code>, confirmed on Ys-work 2026-12-31) with the road, the juke walls, the scenery and the ruins the mode lays, compiled and exported by <code>Tools/Build/scarab_rally_lab_export</code>. Broken prisms stay broken for the race here. The AI jukes at a wall by the game's own rule (<code>ScarabRallyRoad.DodgeShove</code>).</li>
             <li>The hull is the game's Scarab.fbx. The legs, wing cases, horn and antennae follow <code>ScarabAnimation</code>, simplified.</li>
             <li>Prisms: the hull breaks one and keeps its speed. A danger prism takes one level off each element for 4 s.</li>
-            <li>Lab-only: every Tumble number, the Ball yard, and how well each AI level times a landing (off by 0.03, 0.08 or 0.13 s). The other AI mistakes are the Skim Race AI's (<code>SkimRaceDifficulty.asset</code>).</li>
+            <li>Lab-only: the Ball yard, the chain and wind meters, and how well each AI level times a landing (off by 0.03, 0.08 or 0.13 s). The other AI mistakes are the Skim Race AI's (<code>SkimRaceDifficulty.asset</code>).</li>
             <li>Not modelled: hitting trail prisms, shielded prisms bouncing you, fauna, crystals' petals, the nucleus as a solid body in the Rally, and the network. Read times as relative.</li>
           </ul>
         </details>
@@ -351,12 +352,12 @@
     { name: 'Bowler', lv: { charge: 2, mass: 0, space: 8, time: 2 }, info: 'Space: big balls. Fly it in the Ball yard.' },
   ];
   const COURSE = {
-    1: { label: 'I1', note: '24 wide rings (64 u), a few loose stones' }, 2: { label: 'I2', note: '46 u rings, stones on the wide side' },
-    3: { label: 'I3', note: '32 u rings, danger stones' }, 4: { label: 'I4', note: '22 u rings, dense fields and ruins' },
+    1: { label: 'I1', note: '3 laps of 8 rings, wide mouths (64 u), an open road' }, 2: { label: 'I2', note: '3 laps of 10 rings (46 u), 4 juke walls' },
+    3: { label: 'I3', note: '2 laps of 14 rings (32 u), 8 juke walls, tight bends' }, 4: { label: 'I4', note: '2 laps of 13 rings (22 u), 12 juke walls, ruins' },
   };
 
   // ================= settings =================
-  const S = { scene: 'rally', course: 1, layout: 0, mode: 'tumble', rivalMode: 'same', players: [{ ai: false, domain: 'jade', level: 'Hard', style: 'Fresh' }], view: 0, cam: 'Chase', speed: 1, thinking: true, autoRestart: false,
+  const S = { scene: 'rally', course: 1, mode: 'tumble', rivalMode: 'same', players: [{ ai: false, domain: 'jade', level: 'Hard', style: 'Fresh' }], view: 0, cam: 'Chase', speed: 1, thinking: true, autoRestart: false,
     idleHold: true, type: 'Fresh', lv: Object.assign({}, TYPES[0].lv), knobs: X.knobDefaults(), invertY: false, rumble: true, padNose: SHIP.noseFollowPad, sound: {} };
   const LS = 'cs.studio.scarab.v1';
   try { const s = JSON.parse(localStorage.getItem(LS) || 'null'); if (s) Object.assign(S, s, { lv: Object.assign({}, S.lv, s.lv), knobs: Object.assign({}, S.knobs, s.knobs) }); } catch (e) { /* storage blocked */ }
@@ -382,7 +383,7 @@
     if (fresh) { drawnP = 0; shellOf = new Map(); shellMesh.count = 0; }
     for (; drawnP < W.prisms.length && drawnP < MAXP; drawnP++) {
       const p = W.prisms[drawnP]; sc.set(p.h[0] * 2, p.h[1] * 2, p.h[2] * 2); m4.compose(p.pos, p.quat, sc); prismMesh.setMatrixAt(drawnP, m4);
-      tmpC.copy(p.domain ? tmpC.set(domOf(p.domain).color).lerp(KIND_C[0], 0.25) : KIND_C[p.kind]); prismMesh.setColorAt(drawnP, tmpC);
+      if (p.kind === 1 || !p.domain) tmpC.copy(KIND_C[p.kind]); else tmpC.set(domOf(p.domain).color).lerp(KIND_C[0], p.painted ? 0.6 : 0.2); prismMesh.setColorAt(drawnP, tmpC);
       if (p.kind >= 2 && shellMesh.count < 1200) { sc.multiplyScalar(1.14); m4.compose(p.pos, p.quat, sc); shellMesh.setMatrixAt(shellMesh.count, m4); shellMesh.setColorAt(shellMesh.count, KIND_C[2]); shellOf.set(p.i, shellMesh.count++); }
     }
     for (const p of W.killed) { if (p.i < drawnP) prismMesh.setMatrixAt(p.i, ZERO); if (shellOf.has(p.i)) shellMesh.setMatrixAt(shellOf.get(p.i), ZERO); if (!fresh) shatter(p); }
@@ -466,7 +467,7 @@
     if (W.scene === 'rally') {
       const lo = new V(1e9, 1e9, 1e9), hi = lo.clone().negate(); for (const g of W.gates) { lo.min(g.c); hi.max(g.c); }
       ENV.placeField(lo.add(hi).multiplyScalar(0.5), 1900, 1300);
-      W.gates.forEach((g, i) => { const m = new THREE.Mesh(torus(g.r, 1.5 + g.r * 0.02), MAT.later); m.position.copy(g.c); m.lookAt(g.c.clone().add(g.n)); m.userData.gate = i; add(m, view.rings); });
+      W.gates.slice(0, W.perLap).forEach((g, i) => { const m = new THREE.Mesh(torus(g.r, 1.5 + g.r * 0.02), MAT.later); m.position.copy(g.c); m.lookAt(g.c.clone().add(g.n)); m.userData.gate = i; add(m, view.rings); });
       const core = new THREE.Mesh(new THREE.IcosahedronGeometry(ScarabRallyCourses.nucleus, 3), MAT.core); add(core);
     } else {
       ENV.placeField(new V(), 900, 700);
@@ -488,7 +489,7 @@
     if (W.dirty || W.killed.length) syncPrisms(W);
     drawShards(dt);
     const VP = viewed();
-    if (W.scene === 'rally' && VP.gate !== lastGate) { lastGate = VP.gate; for (const m of view.rings) { m.visible = m.userData.gate >= VP.gate; m.material = m.userData.gate === VP.gate ? MAT.next : MAT.later; } }
+    if (W.scene === 'rally' && VP.gate !== lastGate) { lastGate = VP.gate; const at = VP.gate % W.perLap, left = W.gates.length - VP.gate; for (const m of view.rings) { const ahead = (m.userData.gate - at + W.perLap) % W.perLap; m.visible = ahead < left; m.material = ahead === 0 ? MAT.next : MAT.later; } }
     W.pilots.forEach((P, i) => {
       const h = view.hulls[i]; h.position.lerpVectors(P.prev, P.pos, alpha); h.quaternion.copy(P.prevQ).slerp(P.quat, alpha); pose(P, h, dt, alpha);
       const ln = view.lines[i], show = S.thinking && !!P.ai && P.finishT == null; ln.visible = show;
@@ -608,13 +609,11 @@
   const typeOf = (n) => TYPES.find((t) => t.name === n) || TYPES[0];
   const modeFor = (i) => i === 0 || S.rivalMode === 'same' ? S.mode : S.rivalMode;
   function specs() { return S.players.map((p, i) => ({ ai: p.ai ? p.level : null, domain: p.domain, style: i === 0 ? S.type : p.style, lv: Object.assign({}, i === 0 ? S.lv : typeOf(p.style).lv), mode: modeFor(i), brain: brainOf() })); }
-  function layouts() { return ScarabRallyCourses.courses[S.course].length; }
   function newRace() {
-    S.layout = Math.min(S.layout, layouts() - 1);
-    W = X.makeWorld({ scene: S.scene, intensity: S.course, course: S.layout, seed: seedN++, knobs: S.knobs, specs: specs() }); acc = 0; idleHeld = false;
+    W = X.makeWorld({ scene: S.scene, intensity: S.course, seed: seedN++, knobs: S.knobs, specs: specs() }); acc = 0; idleHeld = false;
     mountWorld(); race = 'ready'; paused = false; feed.length = 0; toast.t = -9; renderFeed(); drawWorld(0, 0, 1); placeCamera(0, true);
     $('ovTitle').textContent = S.scene === 'rally' ? 'Scarab Rally, intensity ' + S.course : 'Ball yard'; $('startBtn').textContent = 'Start'; $('overlay').hidden = false;
-    $('ovText').textContent = (S.scene === 'rally' ? 'Fly through 24 rings in order. The gold one is next. ' : 'Free practice: knock balls through the gold rings, break the walls, pick up crystals. ') + (S.mode === 'tumble' ? 'Hold RT to fly. Then try tapping it each time the hull lands, when the dial turns green.' : S.mode === 'plain' ? 'RT rolls forward, LT rolls backward.' : 'This is the Scarab as it is in Unity: RT is the throttle, LT the drift.');
+    $('ovText').textContent = (S.scene === 'rally' ? 'Fly ' + W.laps + ' laps through the rings in order. The gold one is next. ' : 'Free practice: knock balls through the gold rings, break the walls, pick up crystals. ') + (S.mode === 'tumble' ? 'Hold RT to fly. Then try tapping it each time the hull lands, when the dial turns green.' : S.mode === 'plain' ? 'RT rolls forward, LT rolls backward.' : 'This is the Scarab as it is in Unity: RT is the throttle, LT the drift.');
     $('courseInfo').textContent = S.scene === 'rally' ? COURSE[S.course].label + ': ' + COURSE[S.course].note + '. ' + W.prisms.length + ' prisms.' : 'Lab-only: not a mode in the game.';
     syncRail();
   }
@@ -625,7 +624,7 @@
   }
   function finishRace() {
     race = 'finished'; const order = W.pilots.slice().sort((a, b) => (a.finishT ?? 1e9) - (b.finishT ?? 1e9) || b.gate - a.gate);
-    for (const P of W.pilots) runs.unshift({ course: 'I' + S.course + ' layout ' + (S.layout + 1), pilot: P.i === 0 && !P.spec.ai ? 'You' : domOf(P.domain).name + ' (AI ' + P.spec.ai + ')', mode: X.MODES[P.mode], time: P.finishT, place: order.indexOf(P) + 1, top: P.top, cleans: P.cleans, best: P.best, launches: P.launches, hits: P.hits });
+    for (const P of W.pilots) runs.unshift({ course: 'I' + S.course, pilot: P.i === 0 && !P.spec.ai ? 'You' : domOf(P.domain).name + ' (AI ' + P.spec.ai + ')', mode: X.MODES[P.mode], time: P.finishT, place: order.indexOf(P) + 1, top: P.top, cleans: P.cleans, best: P.best, launches: P.launches, hits: P.hits });
     runs.length = Math.min(runs.length, 40); try { localStorage.setItem(LS + '.runs', JSON.stringify(runs)); } catch (e) { /* storage blocked */ } renderRuns();
     const me = W.pilots[0]; $('ovTitle').textContent = me.finishT != null ? (W.pilots.length > 1 ? 'Place ' + (order.indexOf(me) + 1) + ' · ' : '') + me.finishT.toFixed(1) + ' s' : 'Race over';
     $('ovText').textContent = me.finishT != null && me.mode === 'tumble' ? me.cleans + ' clean landings, best chain ' + me.best + ', ' + me.launches + ' launches, top speed ' + Math.round(me.top) + ' u/s.' : 'Top speed ' + Math.round(me.top) + ' u/s, ' + me.hits + ' prisms hit.';
@@ -662,7 +661,7 @@
       save(); if (k === 'course' || k === 'players') newRace();
     },
   });
-  $('sceneSel').addEventListener('change', (e) => { S.scene = e.target.value; save(); newRace(); }); $('seedSel').addEventListener('change', (e) => { S.layout = +e.target.value; save(); newRace(); });
+  $('sceneSel').addEventListener('change', (e) => { S.scene = e.target.value; save(); newRace(); });
   $('rivalMode').addEventListener('change', (e) => { S.rivalMode = e.target.value; save(); setFlight(S.mode); }); $('modeSel').addEventListener('change', (e) => setFlight(e.target.value));
   $('idleHold').addEventListener('change', (e) => { S.idleHold = e.target.checked; save(); }); $('invertY').addEventListener('change', (e) => { S.invertY = e.target.checked; save(); }); $('rumble').addEventListener('change', (e) => { S.rumble = e.target.checked; save(); }); $('flipOn').addEventListener('change', (e) => { S.knobs.flip = e.target.checked; save(); });
   $('padNose').addEventListener('input', (e) => { S.padNose = +e.target.value; $('padNoseO').textContent = S.padNose.toFixed(1) + ' /s'; save(); });
@@ -686,7 +685,7 @@
   function applyLevels() { save(); syncRail(); const P = W && W.pilots[0]; if (P) { P.lv = Object.assign({}, S.lv); P.m = X.mults(P.lv); P.style = S.type; } }
   for (let i = 0; i < 10; i++) $('mChain').appendChild(elx('i'));
   function syncRail() {
-    $('sceneSel').value = S.scene; const ss = $('seedSel'); if (ss.childElementCount !== layouts()) { ss.textContent = ''; for (let i = 0; i < layouts(); i++) { const o = elx('option', null, 'Layout ' + (i + 1)); o.value = i; ss.appendChild(o); } } ss.value = S.layout; ss.disabled = S.scene !== 'rally';
+    $('sceneSel').value = S.scene;
     $('modeSel').value = S.mode; $('rivalMode').value = S.rivalMode; $('idleHold').checked = S.idleHold; $('invertY').checked = S.invertY; $('rumble').checked = S.rumble; $('flipOn').checked = S.knobs.flip; $('padNose').value = S.padNose; $('padNoseO').textContent = S.padNose.toFixed(1) + ' /s';
     const T = MODE_TEXT[S.mode]; $('modeInfo').textContent = T.info; const ul = $('modeHow'); ul.textContent = ''; for (const [a, b] of T.how) { const li = elx('li'); li.append(elx('b', null, a + ': '), document.createTextNode(b)); ul.appendChild(li); }
     for (const id in knobRows) { const r = knobRows[id]; r.inp.value = S.knobs[id]; r.out.textContent = +(+S.knobs[id]).toFixed(2) + (r.k.unit ? ' ' + r.k.unit : ''); }
@@ -703,7 +702,7 @@
   // ---- the scorecard: one column per question (D5); holding only and no back roll are its controls ----
   const COLS = [['uH', 'unity', 'Hard', { brake: false }], ['uM', 'unity', 'Medium', { brake: false }], ['uE', 'unity', 'Easy', { brake: false }], ['pH', 'plain', 'Hard', {}], ['hold', 'tumble', 'Hard', { tap: false }], ['noBack', 'tumble', 'Hard', { brake: false }], ['tH', 'tumble', 'Hard', {}], ['tM', 'tumble', 'Medium', {}], ['tE', 'tumble', 'Easy', {}]];
   const med = (a) => { const v = a.map((x) => x == null ? 1e9 : x).sort((x, y) => x - y), m = v[(v.length - 1) >> 1]; return m >= 1e9 ? null : m; }, avg = (a) => a.reduce((x, y) => x + y, 0) / a.length;
-  function scoreCell(course, col, knobs) { const [, mode, level, brain] = col, n = ScarabRallyCourses.courses[course].length, rs = []; for (let k = 0; k < 3; k++) rs.push(X.raceHeadless({ intensity: course, course: k % n, seed: 11 + k, knobs: knobs || S.knobs, specs: [{ ai: level, domain: 'jade', style: 'Fresh', lv: TYPES[0].lv, mode, brain }] })[0]); return { t: med(rs.map((r) => r.t)), cleans: avg(rs.map((r) => r.cleans)), all: rs.map((r) => r.t) }; }
+  function scoreCell(course, col, knobs) { const [, mode, level, brain] = col, rs = []; for (let k = 0; k < 3; k++) rs.push(X.raceHeadless({ intensity: course, seed: 11 + k, knobs: knobs || S.knobs, specs: [{ ai: level, domain: 'jade', style: 'Fresh', lv: TYPES[0].lv, mode, brain }] })[0]); return { t: med(rs.map((r) => r.t)), cleans: avg(rs.map((r) => r.cleans)), all: rs.map((r) => r.t) }; }
   const fmt = (c) => !c ? '·' : c.t != null ? c.t.toFixed(1) : 'DNF';
   function renderScore(R) {
     const tb = $('score'); tb.textContent = '';
@@ -755,7 +754,7 @@
   function hud() {
     if (!W) return; const P = viewed(), K = W.knobs, full = P.mode === 'tumble', name = P.i === 0 && !P.spec.ai ? 'You' : domOf(P.domain).name + ' · AI ' + P.spec.ai;
     $('hWho').textContent = name + ' · ' + X.MODES[P.mode] + ' · u/s'; $('hSpeed').textContent = (P.rev && P.speed > 2 ? '-' : '') + Math.round(P.speed);
-    $('hGate').textContent = P.finishT != null ? 'Finished · ' + P.finishT.toFixed(1) + ' s' : W.scene === 'rally' ? 'Ring ' + Math.min(P.gate + 1, W.gates.length) + ' / ' + W.gates.length : 'Balls through: ' + P.goals;
+    $('hGate').textContent = P.finishT != null ? 'Finished · ' + P.finishT.toFixed(1) + ' s' : W.scene === 'rally' ? 'Lap ' + (Math.floor(Math.min(P.gate, W.gates.length - 1) / W.perLap) + 1) + ' / ' + W.laps + ' · ring ' + (Math.min(P.gate, W.gates.length - 1) % W.perLap + 1) + ' / ' + W.perLap : 'Balls through: ' + P.goals;
     $('bChain').hidden = $('bWind').hidden = !full; const ceil = P.m.top * (1 + K.linkGain * P.chain); $('hChain').textContent = P.chain + ' / ' + K.links + ' · top ' + Math.round(ceil) + ' u/s'; [...$('mChain').children].forEach((d, i) => { d.hidden = i >= K.links; d.classList.toggle('on', i < P.chain); });
     $('hWind').textContent = Math.round(P.wind) + ' u/s'; $('mWind').style.width = clamp(P.wind / K.windCap, 0, 1) * 100 + '%';
     const pl = Math.max(0, P.plateAt - W.t); $('hPlate').textContent = pl > 0 ? pl.toFixed(1) + ' s' : 'ready'; $('mPlate').style.width = (1 - pl / P.m.plateCd) * 100 + '%'; $('hSwitch').textContent = P.liveSwitch ? 'placed' : P.charge >= 1 ? 'ready' : Math.ceil((1 - P.charge) * SHIP.sw.recharge) + ' s'; $('mSwitch').style.width = P.charge * 100 + '%';

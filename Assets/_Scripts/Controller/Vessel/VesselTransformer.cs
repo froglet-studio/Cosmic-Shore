@@ -642,7 +642,7 @@ public partial class VesselTransformer : MonoBehaviour
         /// (<c>SkimRacePilot</c> leads every corner by <see cref="RotationFollowRate"/>, trained
         /// pilots learned against it), and a remote player's replica is not ours to simulate.</para>
         /// </summary>
-        protected float NoseFollowFraction(Quaternion target, float dt)
+        protected virtual float NoseFollowFraction(Quaternion target, float dt)
         {
             float fleet = LERP_AMOUNT * dt;
             if (!IsLocalHumanPilot)
@@ -1515,6 +1515,12 @@ public partial class VesselTransformer : MonoBehaviour
             //    honest physics: this frame's thrust should not itself be rotated by this frame's
             //    grip.
             float speedNow = _velocity.magnitude;
+            if (StepOwnVelocity(ref _velocity, dt))
+            {
+                PublishVectorStep(_velocity.magnitude, dt);
+                return;
+            }
+
             if (speedNow > 1e-4f)
             {
                 float convergence = NoseConvergence(dt);
@@ -1540,31 +1546,7 @@ public partial class VesselTransformer : MonoBehaviour
             //    the ceiling needs it as a floor so it can only bound GAIN, never brake.
             speedNow = ShapeSpeed(_velocity.magnitude, speedNow, dt);
             _velocity = speedNow > 1e-4f ? _velocity.normalized * speedNow : Vector3.zero;
-
-            // `speed` stays the fleet's API — the rotation scalers read it — so it tracks the
-            // vector's magnitude exactly.
-            speed = speedNow;
-            _lastPublishedSpeed = speedNow;
-
-            // Modifier channels are UNCHANGED by the flight model and must stay live during a
-            // drift: throttleMultiplier is how a danger prism slows you and velocityShift is how
-            // knockback moves you. Freezing either while drifting would make a drifting vessel
-            // immune to danger prisms — a locked-design violation wearing a feel change's costume.
-            float effectiveSpeed = speedNow * throttleMultiplier;
-
-            if (toggleManualThrottle)
-                effectiveSpeed = Mathf.Lerp(0, effectiveSpeed, InputStatus.Throttle);
-
-            // Warp field: see MoveShipScalar.
-            float warp = WarpFieldRuntime.ScaleAt(transform.position);
-            effectiveSpeed *= warp;
-
-            // The REAL speed: what the hull covers per second of the world's clock.
-            VesselStatus.Speed = effectiveSpeed * Mathf.Max(0f, FlightTimeScale);
-            VesselStatus.Course = speedNow > 1e-4f ? _velocity / speedNow : transform.forward;
-            _lastPublishedCourse = VesselStatus.Course;
-
-            transform.position += (effectiveSpeed * VesselStatus.Course + velocityShift * warp) * dt;
+            PublishVectorStep(speedNow, dt);
         }
 
         void MoveShipScalar()

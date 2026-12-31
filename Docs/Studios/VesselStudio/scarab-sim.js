@@ -30,29 +30,37 @@
     danger: { levels: 1, seconds: 4, cooldown: 1 },                                                            // VesselElementalDebuffByDangerPrismEffect.asset (its tuned -0.1 read as one level)
     hull: 4.5, trail: { size: [2, 2, 5], every: 7, back: 4 },                                                  // Scarab.prefab (VesselPrismController BaseScale, wavelength, offset)
   };
-  // ================= the Tumble: a design, every default a proposal =================
+  // ================= the Tumble: in Unity since 2026-12-31 (ScarabTumble.cs), every number still a proposal to tune =================
+  // The Tumble's numbers, once: Tools/Build/studio_to_unity.py writes them into ScarabTumbleConfig.asset
+  const SHIPPED = {
+    rollTime: 0.5, push: 60, glide: 35, links: 5, linkGain: 0.06, early: 0.14,
+    late: 0.1, tighten: 0.5, chainHold: 0.6, heldRolls: 4, brake: 90, store: 0.8,
+    windCap: 150, windFade: 1.4, backNose: 7, reverse: 108, flipKeep: 0.7, ballPower: 1.3,
+    launchTime: 0.15, overDrag: 60, hardMax: 290, flipTime: 0.55, flipPress: 0.12, linkKick: 1.25,
+    jukeClean: 0.3,
+  };
   const KNOBS = [
-    { key: 'rollTime', group: 'Roll', label: 'One roll takes', min: 0.3, max: 0.9, step: 0.01, v: 0.5, unit: 's', tip: 'Seconds for one 360 degree somersault, forward or backward. Shorter = a faster beat and more taps.' },
-    { key: 'push', group: 'Roll', label: 'Push per forward roll', min: 30, max: 120, step: 1, v: 60, unit: 'u/s', tip: 'Speed one full forward roll adds along the nose. 60 u/s every 0.5 s is exactly the 120 u/s2 engine Unity ships, so holding RT reaches top speed in the same time.' },
-    { key: 'glide', group: 'Roll', label: 'Glide drag (no trigger)', min: 0, max: 120, step: 5, v: 35, unit: 'u/s2', tip: 'How fast speed bleeds off when neither trigger is pressed. Unity ships 120; softer here, so letting go to time the next tap costs little.' },
-    { key: 'links', group: 'Chain', label: 'Links at most', min: 0, max: 10, step: 1, v: 5, unit: '', tip: 'How many clean landings can stack. 0 turns the chain off.' },
-    { key: 'linkGain', group: 'Chain', label: 'Top speed per link', min: 0, max: 0.15, step: 0.01, v: 0.06, unit: 'x', tip: 'Each link raises the top speed by this share of 216 u/s. Five links at 0.06 = 281 u/s.' },
-    { key: 'early', group: 'Chain', label: 'Landing window: before', min: 0.02, max: 0.3, step: 0.01, v: 0.14, unit: 's', tip: 'Tapping this long before the hull lands still counts as clean (the next roll waits for the landing). The wing cases crack open when the window opens.' },
-    { key: 'late', group: 'Chain', label: 'Landing window: after', min: 0, max: 0.3, step: 0.01, v: 0.1, unit: 's', tip: 'Tapping this long after the landing still counts as clean.' },
-    { key: 'tighten', group: 'Chain', label: 'Window at a full chain', min: 0.2, max: 1, step: 0.05, v: 0.5, unit: 'x', tip: 'The landing window shrinks as the chain grows, down to this share of it at a full chain. The first link is easy; keeping five is the skill you keep getting better at.' },
-    { key: 'chainHold', group: 'Chain', label: 'Chain survives a pause of', min: 0.2, max: 2, step: 0.05, v: 0.6, unit: 's', tip: 'Coast longer than this with no roll and the chain is gone.' },
-    { key: 'heldRolls', group: 'Chain', label: 'Held rolls per lost link', min: 1, max: 12, step: 1, v: 4, unit: '', tip: 'Just holding RT keeps rolling, but every this many held rolls costs one link. So a chain needs one clean tap now and then, not mashing.' },
-    { key: 'brake', group: 'Back roll', label: 'Speed shed per back roll', min: 30, max: 200, step: 5, v: 90, unit: 'u/s', tip: 'What one full backward roll takes off your speed.' },
-    { key: 'store', group: 'Back roll', label: 'Share kept as wind', min: 0, max: 1, step: 0.05, v: 0.8, unit: 'x', tip: 'How much of the shed speed is stored. The next forward roll releases it along the NEW nose. 0 turns the launch off.' },
-    { key: 'windCap', group: 'Back roll', label: 'Wind holds at most', min: 40, max: 240, step: 10, v: 150, unit: 'u/s', tip: 'The most speed the coil can hold.' },
-    { key: 'windFade', group: 'Back roll', label: 'Wind fades over', min: 0.3, max: 4, step: 0.1, v: 1.4, unit: 's', tip: 'After you let go of LT a full coil is empty again after this long. Launch before it is gone.' },
-    { key: 'backNose', group: 'Back roll', label: 'Nose follow while rolling back', min: 1.5, max: 15, step: 0.5, v: 7, unit: '/s', tip: 'How fast the hull catches up with your stick during a back roll. Unity ships 1.5 /s on a pad, a soft lag; the back roll is where you want to aim sharply.' },
-    { key: 'reverse', group: 'Back roll', label: 'Backward top speed', min: 0, max: 216, step: 4, v: 108, unit: 'u/s', tip: 'Hold LT past a standstill and the hull keeps rolling backward up to this speed.' },
-    { key: 'flipKeep', group: 'Turnaround', label: 'Speed kept in a half roll', min: 0.2, max: 1, step: 0.05, v: 0.7, unit: 'x', tip: 'Press LT and RT together: the hull turns round and keeps this share of its speed.' },
-    { key: 'ballPower', group: 'Ball', label: 'Power shot', min: 1, max: 2.5, step: 0.05, v: 1.3, unit: 'x', tip: 'Hitting a ball during a forward roll launches it this much harder and straighter along your nose. During a back roll it goes over your head, behind you.' },
+    { key: 'rollTime', group: 'Roll', label: 'One roll takes', min: 0.3, max: 0.9, step: 0.01, v: SHIPPED.rollTime, unit: 's', tip: 'Seconds for one 360 degree somersault, forward or backward. Shorter = a faster beat and more taps.' },
+    { key: 'push', group: 'Roll', label: 'Push per forward roll', min: 30, max: 120, step: 1, v: SHIPPED.push, unit: 'u/s', tip: 'Speed one full forward roll adds along the nose. 60 u/s every 0.5 s is exactly the 120 u/s2 engine Unity ships, so holding RT reaches top speed in the same time.' },
+    { key: 'glide', group: 'Roll', label: 'Glide drag (no trigger)', min: 0, max: 120, step: 5, v: SHIPPED.glide, unit: 'u/s2', tip: 'How fast speed bleeds off when neither trigger is pressed. Unity ships 120; softer here, so letting go to time the next tap costs little.' },
+    { key: 'links', group: 'Chain', label: 'Links at most', min: 0, max: 10, step: 1, v: SHIPPED.links, unit: '', tip: 'How many clean landings can stack. 0 turns the chain off.' },
+    { key: 'linkGain', group: 'Chain', label: 'Top speed per link', min: 0, max: 0.15, step: 0.01, v: SHIPPED.linkGain, unit: 'x', tip: 'Each link raises the top speed by this share of 216 u/s. Five links at 0.06 = 281 u/s.' },
+    { key: 'early', group: 'Chain', label: 'Landing window: before', min: 0.02, max: 0.3, step: 0.01, v: SHIPPED.early, unit: 's', tip: 'Tapping this long before the hull lands still counts as clean (the next roll waits for the landing). The wing cases crack open when the window opens.' },
+    { key: 'late', group: 'Chain', label: 'Landing window: after', min: 0, max: 0.3, step: 0.01, v: SHIPPED.late, unit: 's', tip: 'Tapping this long after the landing still counts as clean.' },
+    { key: 'tighten', group: 'Chain', label: 'Window at a full chain', min: 0.2, max: 1, step: 0.05, v: SHIPPED.tighten, unit: 'x', tip: 'The landing window shrinks as the chain grows, down to this share of it at a full chain. The first link is easy; keeping five is the skill you keep getting better at.' },
+    { key: 'chainHold', group: 'Chain', label: 'Chain survives a pause of', min: 0.2, max: 2, step: 0.05, v: SHIPPED.chainHold, unit: 's', tip: 'Coast longer than this with no roll and the chain is gone.' },
+    { key: 'heldRolls', group: 'Chain', label: 'Held rolls per lost link', min: 1, max: 12, step: 1, v: SHIPPED.heldRolls, unit: '', tip: 'Just holding RT keeps rolling, but every this many held rolls costs one link. So a chain needs one clean tap now and then, not mashing.' },
+    { key: 'brake', group: 'Back roll', label: 'Speed shed per back roll', min: 30, max: 200, step: 5, v: SHIPPED.brake, unit: 'u/s', tip: 'What one full backward roll takes off your speed.' },
+    { key: 'store', group: 'Back roll', label: 'Share kept as wind', min: 0, max: 1, step: 0.05, v: SHIPPED.store, unit: 'x', tip: 'How much of the shed speed is stored. The next forward roll releases it along the NEW nose. 0 turns the launch off.' },
+    { key: 'windCap', group: 'Back roll', label: 'Wind holds at most', min: 40, max: 240, step: 10, v: SHIPPED.windCap, unit: 'u/s', tip: 'The most speed the coil can hold.' },
+    { key: 'windFade', group: 'Back roll', label: 'Wind fades over', min: 0.3, max: 4, step: 0.1, v: SHIPPED.windFade, unit: 's', tip: 'After you let go of LT a full coil is empty again after this long. Launch before it is gone.' },
+    { key: 'backNose', group: 'Back roll', label: 'Nose follow while rolling back', min: 1.5, max: 15, step: 0.5, v: SHIPPED.backNose, unit: '/s', tip: 'How fast the hull catches up with your stick during a back roll. Unity ships 1.5 /s on a pad, a soft lag; the back roll is where you want to aim sharply.' },
+    { key: 'reverse', group: 'Back roll', label: 'Backward top speed', min: 0, max: 216, step: 4, v: SHIPPED.reverse, unit: 'u/s', tip: 'Hold LT past a standstill and the hull keeps rolling backward up to this speed.' },
+    { key: 'flipKeep', group: 'Turnaround', label: 'Speed kept in a half roll', min: 0.2, max: 1, step: 0.05, v: SHIPPED.flipKeep, unit: 'x', tip: 'Press LT and RT together: the hull turns round and keeps this share of its speed.' },
+    { key: 'ballPower', group: 'Ball', label: 'Power shot', min: 1, max: 2.5, step: 0.05, v: SHIPPED.ballPower, unit: 'x', tip: 'Hitting a ball during a forward roll launches it this much harder and straighter along your nose. During a back roll it goes over your head, behind you.' },
   ];
   const knobDefaults = () => { const o = { flip: true }; for (const k of KNOBS) o[k.key] = k.v; return o; };
-  const LAB = { launchTime: 0.15, overDrag: 60, hardMax: 290, flipTime: 0.55, flipPress: 0.12, linkKick: 1.25, jukeClean: 0.3, limit: 260, start: 300 };   // lab-only: a launch's release time, the bleed over the top speed, the absolute top, the race limit, the start line
+  const LAB = { launchTime: SHIPPED.launchTime, overDrag: SHIPPED.overDrag, hardMax: SHIPPED.hardMax, flipTime: SHIPPED.flipTime, flipPress: SHIPPED.flipPress, linkKick: SHIPPED.linkKick, jukeClean: SHIPPED.jukeClean, limit: 260, start: 300 };   // lab-only: a launch's release time, the bleed over the top speed, the absolute top, the race limit, the start line
 
   const MODES = { unity: 'Unity today', plain: 'Tumble, plain', tumble: 'Tumble, full' };
   // the AI: nose follow by level is the game's (aiScarabNoseFollowByIntensity); notice and misjudge are the Skim Race levels
@@ -95,6 +103,7 @@
         for (let z = Math.floor((pos.z - r) / CELL); z <= Math.floor((pos.z + r) / CELL); z++) { const k = hkey(x, y, z), a = W.grid.get(k); if (a) a.push(p); else W.grid.set(k, [p]); }
     return p;
   }
+  const HUES = ['blue', 'jade', 'ruby', 'gold'];   // the export's domain index
   function killPrism(W, p) { if (p.dead) return; p.dead = true; W.dirty = true; W.killed.push(p); }
   const cellAt = (W, v) => W.grid.get(hkey(Math.floor(v.x / CELL), Math.floor(v.y / CELL), Math.floor(v.z / CELL)));
 
@@ -103,14 +112,16 @@
   function hold(P, on, seed) { P.ai = on ? makeMind('Hard', seed || 7) : null; P.noseK = on ? LEVELS.Hard.nose : null; P.want = 0; P.rt.on = P.lt.on = true; }
   /* swap how a hull flies, in flight */
   function setMode(P, mode) { P.mode = mode; P.chain = 0; P.wind = 0; P.roll = null; P.launch = null; P.flip = null; P.spin = P.prevSpin = 0; P.want = 0; P.rev = false; }
-  /* o = { scene: 'rally' | 'yard', intensity 1..4, course index, specs: [{ ai, domain, style, lv, mode, brain }], seed, knobs } */
+  /* o = { scene: 'rally' | 'yard', intensity 1..4, specs: [{ ai, domain, style, lv, mode, brain }], seed, knobs } */
   function makeWorld(o) {
-    const W = { o, scene: o.scene, t: 0, n: 0, rand: rng(o.seed * 7919 + 13), knobs: o.knobs || knobDefaults(), prisms: [], grid: new Map(), dirty: true, killed: [], events: [], gates: [], balls: [], switches: [], plates: [], crystals: [], goals: [], pilots: [], over: false, limit: LAB.limit, score: 0 };
+    const W = { o, scene: o.scene, t: 0, n: 0, rand: rng(o.seed * 7919 + 13), knobs: o.knobs || knobDefaults(), prisms: [], grid: new Map(), dirty: true, killed: [], events: [], gates: [], walls: [], balls: [], switches: [], plates: [], crystals: [], goals: [], pilots: [], over: false, limit: LAB.limit, score: 0 };
     let start, dir;
     if (o.scene === 'rally') {
       const data = root.ScarabRallyCourses.courses[o.intensity], C = data[(o.course || 0) % data.length];
-      W.gates = C.gates.map((g) => ({ c: new V(g[0], g[1], g[2]), n: new V(g[3], g[4], g[5]).normalize(), r: g[6] }));
-      for (let i = 0; i < C.prisms.length; i += 11) { const p = C.prisms; addPrism(W, new V(p[i], p[i + 1], p[i + 2]), new Q(p[i + 3], p[i + 4], p[i + 5], p[i + 6]).normalize(), [p[i + 7], p[i + 8], p[i + 9]], p[i + 10], null); }
+      W.laps = C.laps; W.perLap = C.rings.length;
+      for (let lap = 0; lap < C.laps; lap++) C.rings.forEach((g, i) => W.gates.push({ c: new V(g[0], g[1], g[2]), n: new V(g[3], g[4], g[5]).normalize(), r: g[6], ring: i, lap }));
+      W.walls = C.walls.map((w) => ({ c: new V(w[0], w[1], w[2]), axis: new V(w[3], w[4], w[5]), up: new V(w[6], w[7], w[8]), side: new V(w[9], w[10], w[11]), overlap: w[12], outer: w[13], half: w[14] }));
+      for (let i = 0, p = C.prisms, n = root.ScarabRallyCourses.stride; i < p.length; i += n) addPrism(W, new V(p[i], p[i + 1], p[i + 2]), new Q(p[i + 3], p[i + 4], p[i + 5], p[i + 6]).normalize(), [p[i + 7], p[i + 8], p[i + 9]], p[i + 10], HUES[p[i + 11] % 10]).painted = p[i + 11] >= 10;
       dir = W.gates[0].n.clone(); start = W.gates[0].c.clone().addScaledVector(dir, -LAB.start);
     } else buildYard(W), dir = new V(0, 0, -1), start = new V(0, 0, 260);
     const b = basis(dir), q0 = lookQuat(dir);
@@ -167,7 +178,8 @@
   }
   function press(W, P, dir, depth) {
     const K = W.knobs, full = P.mode === 'tumble', R = P.roll, win = windowOf(W, P);
-    if (full && K.flip && !P.flip && Math.abs(P.rt.at - P.lt.at) < LAB.flipPress && P.rt.on && P.lt.on) {   // both triggers together
+    if (P.flip) return;   // a half roll finishes first: a trigger still held then rolls on
+    if (full && K.flip && Math.abs(P.rt.at - P.lt.at) < LAB.flipPress && P.rt.on && P.lt.on) {   // both triggers together
       P.flip = { s: 0, v0: P.vel.clone() }; P.roll = null; P.spin = Math.round(P.spin / TAU) * TAU; P.launch = null; P.flips++; P.wind = 0; tell(W, P, 'flip', 'Half roll: turned round'); return;
     }
     if (!R) { startRoll(W, P, dir, full && (W.t - P.landT <= win.late || W.t < P.cleanUntil), depth); return; }
@@ -229,7 +241,7 @@
     const grip = trig <= 1 ? lerp(D.grip[0], D.grip[1], shallow) : lerp(D.grip[1], D.grip[2], deep);
     const ex = ease(2 * inp.L.x), ey = ease(2 * inp.L.y), rate = (SHIP.turn + SHIP.turnBySpeed * P.speed) * turnMul * DEG * dt;
     if (P.flip) {
-      const f = P.flip, s0 = f.s; f.s = Math.min(1, f.s + dt / LAB.flipTime); const e = (s) => s * s * (3 - 2 * s), da = Math.PI * (e(f.s) - e(s0));
+      const f = P.flip, s0 = f.s; f.s += dt / LAB.flipTime; if (f.s > 1 - 1e-6) f.s = 1; const e = (s) => s * s * (3 - 2 * s), da = Math.PI * (e(f.s) - e(s0));
       dq.setFromAxisAngle(AY, da); P.nav.multiply(dq); P.quat.multiply(dq); P.vel.copy(f.v0).multiplyScalar(1 - (1 + K.flipKeep) * e(f.s)); P.rev = false;
       if (f.s >= 1) { P.flip = null; P.landT = W.t; nose = fwdOf(P.quat); P.vel.copy(nose).multiplyScalar(f.v0.length() * K.flipKeep); }
     } else {
@@ -411,6 +423,17 @@
     if (lat < g.r * 0.6 && -along < 260) return c.addScaledVector(g.n, 40);
     return c.addScaledVector(g.n, -back);
   }
+  const toStick = (P, d) => { const x = d.dot(rightOf(P.quat)), y = d.dot(upOf(P.quat)), k = Math.hypot(x, y) || 1; return { x: x / k, y: y / k }; };
+  /* ScarabRallyRoad.DodgeShove: a live wall that this hull meets 0.3 to 0.9 s from now, with an 8 u margin; the way clear of it */
+  function dodgeWall(W, P) {
+    for (const w of W.walls) {
+      const cl = P.vel.dot(w.axis); if (cl < 1) continue;
+      const t = w.c.clone().sub(P.pos).dot(w.axis) / cl; if (t < 0.3 || t > 0.9) continue;
+      const off = P.pos.clone().addScaledVector(P.vel, t).sub(w.c), across = off.dot(w.side);
+      if (Math.abs(off.dot(w.up)) < w.half + 8 && across > -w.overlap - 8 && across < w.outer + 8) return w.side.clone().negate();
+    }
+    return null;
+  }
   function aiInput(W, P) {
     const A = P.ai, K = W.knobs, out = { L: { x: 0, y: 0 }, R: { x: 0, y: 0 }, lt: 0, rt: 0, a: false };
     if (W.n % 2 === 0 || !A.last) {   // decides 60 times a second
@@ -442,8 +465,10 @@
     if (W.scene === 'rally' && P.finishT == null && W.t >= A.seenAt && !A.off) {
       if (A.push && W.t < A.push.until) out.R = A.push;
       else if (P.jukeArmed && W.t > (A.jukeAt || 0)) {
+        const wall = dodgeWall(W, P);   // a juke wall first: it is nearer than the ring
+        if (wall) { A.push = Object.assign(toStick(P, wall), { until: W.t + 0.12 }); A.jukeAt = W.t + 0.5; out.R = A.push; return out; }
         const g = W.gates[P.gate], cl = P.vel.dot(g.n), al = g.c.clone().sub(P.pos).dot(g.n), s = cl > 20 ? al / cl : -1;
-        if (s > 0.6 && s < 1.4) { const miss = P.pos.clone().addScaledVector(P.vel, s).sub(g.c); miss.addScaledVector(g.n, -miss.dot(g.n)); const over = miss.length() - (g.r - 6); if (over > 0 && miss.length() < 40 + g.r * 0.4 + 6) { miss.normalize().negate(); const x = miss.dot(rightOf(P.quat)), y = miss.dot(upOf(P.quat)), k = Math.hypot(x, y) || 1; A.push = { x: x / k, y: y / k, until: W.t + 0.12 }; A.jukeAt = W.t + 0.8; out.R = A.push; } }
+        if (s > 0.6 && s < 1.4) { const miss = P.pos.clone().addScaledVector(P.vel, s).sub(g.c); miss.addScaledVector(g.n, -miss.dot(g.n)); const over = miss.length() - (g.r - 6); if (over > 0 && miss.length() < 40 + g.r * 0.4 + 6) { A.push = Object.assign(toStick(P, miss.normalize().negate()), { until: W.t + 0.12 }); A.jukeAt = W.t + 0.8; out.R = A.push; } }
       }
     }
     return out;
