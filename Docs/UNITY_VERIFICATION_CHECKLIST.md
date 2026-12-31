@@ -51020,6 +51020,7 @@ the card's preview. Verified outside Unity only: the reference compile, and
 - [ ] One race per intensity with AI Scarabs: they finish, and stay on the road through the corner rings.
 - [ ] Two machines (or MPPM) with the switch on: both peers see the same road under the same rings.
 - [ ] The arcade card's preview shows the new laps' rings (it follows `ScarabRallyTrackForgeData.Confirmed`, true).
+
 ## 🔴 The return to the menu: shorter hold, named freezes (2026-12-31, `claude/festive-davinci-s01a56`, NOT RUN IN EDITOR)
 
 The menu's cell no longer waits 0.75 s before building its world on a return from a match, the Arcade and Arena grids are
