@@ -1,47 +1,47 @@
 {
     "scene": "MinigameSkimRace",
-    "timestamp": "2026-12-29 10:11:27",
+    "timestamp": "2026-12-31 09:33:49",
     "label": "",
-    "secondsSinceSceneLoad": 22.44230842590332,
-    "floraObjectsInScene": 28,
-    "faunaObjectsInScene": 16,
+    "secondsSinceSceneLoad": 108.70659637451172,
+    "floraObjectsInScene": 20,
+    "faunaObjectsInScene": 52,
     "cells": [
         {
             "id": 0,
             "gameObject": "RacingCell",
-            "config": "Skim Race I3 Cell Config",
-            "spawnProfile": "Skim Race I3 Spawn Profile",
+            "config": "Skim Race I2 Cell Config",
+            "spawnProfile": "Skim Race I2 Spawn Profile",
             "configChoice": "IntensityWise",
             "isSatellite": false,
             "satelliteEcologyEnabled": false,
             "postInitialized": true,
             "postInitDeferred": false,
             "activeSpawner": "IntensityWiseLifeSpawner",
-            "phase": "Calm",
-            "liveVolume": 523189.15625,
-            "liveEnvironmentVolume": 497397.5,
-            "livePrismCount": 5146,
-            "floraPlantingEnabled": true,
+            "phase": "Frenzy",
+            "liveVolume": 477940.75,
+            "liveEnvironmentVolume": 461367.625,
+            "livePrismCount": 9504,
+            "floraPlantingEnabled": false,
             "faunaSpawningEnabled": true,
             "diagnosticHold": false,
-            "restlessEnterVolume": 655907.5625,
-            "frenzyEnterVolume": 767907.5625,
-            "frenzyExitVolume": 652721.4375,
-            "frenzyEnterCount": 95989,
-            "frenzyExitCount": 81590,
+            "restlessEnterVolume": 430861.46875,
+            "frenzyEnterVolume": 542861.5,
+            "frenzyExitVolume": 461432.28125,
+            "frenzyEnterCount": 67858,
+            "frenzyExitCount": 57679,
             "membraneRadius": 1200.0,
             "expectedNucleusRadius": 391.9114685058594,
             "nucleusIsControlZone": true,
             "faunaReleaseTier": 2147483647,
-            "controllingDomain": "Gold",
+            "controllingDomain": "Ruby",
             "floraPopulationScale": 1.0,
             "floraPrismScale": 1.0,
             "faunaPopulationScale": 1.0,
-            "floraLiveTotal": 28,
-            "faunaLiveTotal": 16,
+            "floraLiveTotal": 20,
+            "faunaLiveTotal": 52,
             "flora": [
                 {
-                    "config": "Skim Race Tendril Flora I3",
+                    "config": "Skim Race Tendril Flora I2",
                     "prefab": "TendrilFlora",
                     "live": 3,
                     "initialBatch": 3,
@@ -51,7 +51,7 @@
                     "spawnProbability": 1.0
                 },
                 {
-                    "config": "Skim Race Anemone Flora I3",
+                    "config": "Skim Race Anemone Flora I2",
                     "prefab": "AnemoneFlora",
                     "live": 4,
                     "initialBatch": 4,
@@ -61,7 +61,7 @@
                     "spawnProbability": 1.0
                 },
                 {
-                    "config": "Skim Race Radiolarian Flora I3",
+                    "config": "Skim Race Radiolarian Flora I2",
                     "prefab": "RadiolarianFlora",
                     "live": 2,
                     "initialBatch": 2,
@@ -71,32 +71,22 @@
                     "spawnProbability": 1.0
                 },
                 {
-                    "config": "Skim Race Fiddlehead Flora I3",
+                    "config": "Skim Race Fiddlehead Flora I2",
                     "prefab": "FiddleheadFlora",
-                    "live": 7,
-                    "initialBatch": 7,
-                    "seedFloor": 7,
-                    "cap": 7,
-                    "atCap": true,
-                    "spawnProbability": 1.0
-                },
-                {
-                    "config": "Skim Race Clover Flora I3",
-                    "prefab": "CloverFlora",
-                    "live": 7,
-                    "initialBatch": 7,
-                    "seedFloor": 7,
-                    "cap": 7,
-                    "atCap": true,
-                    "spawnProbability": 1.0
-                },
-                {
-                    "config": "Skim Race GlowThreads Flora I3",
-                    "prefab": "GlowThreadsFlora",
                     "live": 5,
                     "initialBatch": 5,
                     "seedFloor": 5,
                     "cap": 5,
+                    "atCap": true,
+                    "spawnProbability": 1.0
+                },
+                {
+                    "config": "Skim Race Clover Flora I2",
+                    "prefab": "CloverFlora",
+                    "live": 6,
+                    "initialBatch": 6,
+                    "seedFloor": 6,
+                    "cap": 6,
                     "atCap": true,
                     "spawnProbability": 1.0
                 }
@@ -105,29 +95,19 @@
                 {
                     "config": "Skim Race Tadpole Fauna Config Data",
                     "prefab": "TadPoleFauna",
-                    "live": 13,
+                    "live": 40,
                     "initialBatch": 12,
                     "cap": 40,
-                    "atCap": false,
+                    "atCap": true,
                     "spawnProbability": 1.0,
                     "releaseTier": 0
                 },
                 {
                     "config": "Skim Race Brittlestar Fauna Config Data",
                     "prefab": "MassBrittlestarFauna",
-                    "live": 3,
+                    "live": 12,
                     "initialBatch": 4,
                     "cap": 16,
-                    "atCap": false,
-                    "spawnProbability": 1.0,
-                    "releaseTier": 0
-                },
-                {
-                    "config": "Skim Race Shark Fauna I3",
-                    "prefab": "MassSharkFauna",
-                    "live": 0,
-                    "initialBatch": 1,
-                    "cap": 2,
                     "atCap": false,
                     "spawnProbability": 1.0,
                     "releaseTier": 0
@@ -135,5 +115,7 @@
             ]
         }
     ],
-    "notes": []
+    "notes": [
+        "Cell 0: planting is OFF because the phase is Frenzy."
+    ]
 }
