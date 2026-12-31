@@ -1,0 +1,280 @@
+{
+  "schema": "cosmicshore.nettestlog.v1",
+  "engine": "unity",
+  "peer": "main",
+  "isVirtualPlayer": false,
+  "why": "bounce",
+  "user": "Zac",
+  "unityVersion": "6000.3.17f1",
+  "branch": "claude/brittle-star-trail",
+  "commit": "94c4a6ab22b",
+  "playStartedUtc": "2026-12-31T14:50:50.5533799Z",
+  "playEndedUtc": "2026-12-31T14:57:20.4014181Z",
+  "record": {
+    "schema": "cosmicshore.netsession.v1",
+    "startedUtc": "2026-12-31T14:50:59.9558966Z",
+    "durationSeconds": 380.30999755859377,
+    "buildGuid": "00000000000000000000000000000000",
+    "platform": "WindowsEditor",
+    "isOfflineSession": false,
+    "role": "host",
+    "counters": {
+        "requests": 28,
+        "lobbyReads": 32,
+        "retries": 1,
+        "coalesced": 0,
+        "budgetExhausted": 0,
+        "rateLimited": 0,
+        "transient": 0,
+        "benign": 1,
+        "conflict": 0,
+        "full": 0,
+        "gone": 0,
+        "fatal": 0,
+        "presenceForceReset": 0,
+        "offlineFallback": 0,
+        "partyRosterPush": 0,
+        "presencePush": 4,
+        "lobbyReadsPerSecond": 0.08414188772439957
+    },
+    "verdict": {
+        "offlineFallbacksWhileOnline": 0,
+        "forceResets": 0,
+        "budgetExhaustions": 0,
+        "rateLimited": 0
+    },
+    "lifecycle": [
+        {
+            "t": 0.00012959999730810523,
+            "e": "testPurpose",
+            "detail": "play"
+        },
+        {
+            "t": 62.88700485229492,
+            "e": "partyAdd",
+            "detail": "Meshak (you)"
+        },
+        {
+            "t": 62.89067840576172,
+            "e": "party",
+            "detail": "Disconnected->InPresenceLobby"
+        },
+        {
+            "t": 62.893951416015628,
+            "e": "party",
+            "detail": "InPresenceLobby->HostingParty"
+        },
+        {
+            "t": 67.57484436035156,
+            "e": "clientApproved",
+            "detail": "0"
+        },
+        {
+            "t": 68.05647277832031,
+            "e": "netConfig",
+            "detail": "hash=22b01d1e0c406b4c prefabs=30 234294682:Rhino 297461143:Angler 336337177:BrittleStar 504450242:Termite 515096987:Grizzly 532772460:Honeyguide 758961507:StatsManager 873610668:Urchin 1012147755:Stoat 1066882345:NetworkVesselSpawner 1124080984:Sparrow 1234547654:AstroLeagueBall 1554866019:Serpent 1887398589:Thresher 1945657574:TigerMoth 2256742461:Squirrel 2437889963:Orca 2640575084:Jacks 2854954169:Falcon 3347286452:Goby 3392890734:Manta 3401243537:Shrike 3404334551:Dolphin 3630817127:Swordfish 3827091966:Scarab 3939330856:Player 3950253892:JewelWasp 4022926403:Starling 4044113297:Wrasse 4221370039:Meerkat"
+        },
+        {
+            "t": 72.90812683105469,
+            "e": "stall",
+            "detail": "4.7s in Menu_Main"
+        },
+        {
+            "t": 72.90867614746094,
+            "e": "stallContext",
+            "detail": "focused yes; Unity reserved 3572 MB, managed 2020 MB, of 23923 MB RAM; async prism clones waiting 0; match video filming no"
+        },
+        {
+            "t": 73.02820587158203,
+            "e": "stallFrame",
+            "detail": "PlayerLoop 4843 ms; Loading.AwakeFromLoad 1265 ms"
+        },
+        {
+            "t": 73.2303695678711,
+            "e": "partyCleared",
+            "detail": ""
+        },
+        {
+            "t": 73.23053741455078,
+            "e": "partyAdd",
+            "detail": "Meshak (you)"
+        },
+        {
+            "t": 73.23059844970703,
+            "e": "party",
+            "detail": "HostingParty->InParty"
+        },
+        {
+            "t": 116.42628479003906,
+            "e": "readyGate",
+            "detail": "BrittleStarTimeController: Meshak pressed Ready"
+        },
+        {
+            "t": 211.53561401367188,
+            "e": "readyGate",
+            "detail": "BrittleStarTimeController: Meshak pressed Ready"
+        },
+        {
+            "t": 324.85650634765627,
+            "e": "stall",
+            "detail": "78.3s in MinigameBrittleStarTime"
+        },
+        {
+            "t": 324.8565368652344,
+            "e": "stallContext",
+            "detail": "focused no; Unity reserved 4805 MB, managed 2231 MB, of 23923 MB RAM; async prism clones waiting 0; match video filming no"
+        },
+        {
+            "t": 325.58441162109377,
+            "e": "stallFrame",
+            "detail": "no recorded marker held the frame (the time was outside the player loop)"
+        },
+        {
+            "t": 325.8536376953125,
+            "e": "relayDrop",
+            "detail": "after a 78.3 s freeze 1.0 s earlier"
+        },
+        {
+            "t": 325.8594055175781,
+            "e": "advertiseSolo",
+            "detail": "bounce"
+        },
+        {
+            "t": 325.8619384765625,
+            "e": "bounce",
+            "detail": "Connection lost"
+        },
+        {
+            "t": 330.1045837402344,
+            "e": "party",
+            "detail": "InParty->HostingParty"
+        },
+        {
+            "t": 336.2452392578125,
+            "e": "clientApproved",
+            "detail": "0"
+        },
+        {
+            "t": 336.3339538574219,
+            "e": "netConfig",
+            "detail": "hash=22b01d1e0c406b4c prefabs=30 234294682:Rhino 297461143:Angler 336337177:BrittleStar 504450242:Termite 515096987:Grizzly 532772460:Honeyguide 758961507:StatsManager 873610668:Urchin 1012147755:Stoat 1066882345:NetworkVesselSpawner 1124080984:Sparrow 1234547654:AstroLeagueBall 1554866019:Serpent 1887398589:Thresher 1945657574:TigerMoth 2256742461:Squirrel 2437889963:Orca 2640575084:Jacks 2854954169:Falcon 3347286452:Goby 3392890734:Manta 3401243537:Shrike 3404334551:Dolphin 3630817127:Swordfish 3827091966:Scarab 3939330856:Player 3950253892:JewelWasp 4022926403:Starling 4044113297:Wrasse 4221370039:Meerkat"
+        },
+        {
+            "t": 337.58294677734377,
+            "e": "partyCleared",
+            "detail": ""
+        },
+        {
+            "t": 337.58306884765627,
+            "e": "partyAdd",
+            "detail": "Meshak (you)"
+        },
+        {
+            "t": 337.5831298828125,
+            "e": "party",
+            "detail": "HostingParty->InParty"
+        }
+    ],
+    "lifecycleDropped": 0
+},
+  "console": {
+    "errors": 4,
+    "warnings": 41,
+    "dropped": 0,
+    "lines": [
+      {"t": 1.067, "type": "log", "msg": "[Adaptive Performance] Only default scaler profile available. Reset all scalers to default profile."},
+      {"t": 2.178, "type": "warning", "msg": "Entities.Graphics should be used with URP Forward+. Change Rendering Path on URP_Asset_Renderer for best compatibility.", "at": "Unity.Debug:LogWarning (object) (at ./Library/PackageCache/com.unity.entities@f6e02210e263/Unity.Entities/Stubs/Unity/Debug.cs:13)"},
+      {"t": 2.308, "type": "warning", "msg": "[DeveloperUnlockGate] ALL ENTITLEMENTS OPEN - every vessel, game mode, intensity and the Vessel Hangar are unlocked, and the quest graph is stood down. This is the shipped default until the FTUE is designed. Turn it off in the Froglet Toolbox (Quest Debug or Vessel Unlock tab) to test real progression or the FTUE itself.", "at": "CosmicShore.Core.DeveloperUnlockGate:AnnounceOnce () (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/System/Progression/DeveloperUnlockGate.cs:152)"},
+      {"t": 2.416, "type": "log", "msg": "Root Bindings Installed from 'ContainerScope'"},
+      {"t": 2.424, "type": "log", "msg": "Root Bindings Installed from 'AppManager'"},
+      {"t": 2.431, "type": "log", "msg": "Scene (Bootstrap) Bindings Installed"},
+      {"t": 7.38, "type": "log", "msg": "Overriding environment to 'development' through InitializationOptions"},
+      {"t": 7.609, "type": "warning", "msg": "[Vivox] Not set up on this machine: Edit > Project Settings > Services > Vivox holds no server, so faction messages in the Port stay offline. Nothing else uses Vivox. To switch it on: Tools/UGS/README.md, \"Switching on faction messages (Vivox)\".", "at": "Unity.Services.Vivox.VivoxLogger:LogException (System.Exception) (at ./Library/PackageCache/com.unity.services.vivox@c9029deeec82/Runtime/SDK/Utils/VivoxLogger.cs:16)"},
+      {"t": 8.377, "type": "warning", "msg": "[DailyChallengeSystem] Arcade or TrainingGames not ready - daily challenge unavailable.", "at": "CosmicShore.Core.DailyChallengeSystem:TryFetchDailyChallenge (CosmicShore.Data.DailyChallenge&) (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/System/DailyChallengeSystem.cs:147)"},
+      {"t": 8.387, "type": "log", "msg": "<color=blue><b>Gamepad Detected:</b> 'DualSense Wireless Controller' (DualSense Wireless Controller)\n<b>Controller Type:</b> PlayStation</color>"},
+      {"t": 11.409, "type": "log", "msg": "[UGSDataService] Vessel unlocks normalized to the starter set (Squirrel only)."},
+      {"t": 12.244, "type": "log", "msg": "Container Bootstrap (-29871258) disposed"},
+      {"t": 12.256, "type": "log", "msg": "Scene (Authentication) Bindings Installed"},
+      {"t": 13.532, "type": "warning", "msg": "Failed to create material drawer Header with arguments 'Seamless mouth (a crystal wormhole, Docs CRYSTAL_WORMHOLE.md)'", "at": "UnityEditor.MaterialPropertyHandler:GetShaderPropertyDrawer (string,bool&)"},
+      {"t": 61.905, "type": "log", "msg": "Container Authentication (655481549) disposed"},
+      {"t": 62.597, "type": "warning", "msg": "[OfflineUIGate] 'Mission_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 62.598, "type": "warning", "msg": "[OfflineUIGate] 'ToyboxScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 62.599, "type": "warning", "msg": "[OfflineUIGate] 'MissionScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 62.6, "type": "warning", "msg": "[OfflineUIGate] 'Arena_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 62.601, "type": "warning", "msg": "[OfflineUIGate] 'Toybox_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 62.603, "type": "warning", "msg": "[OfflineUIGate] 'ArenaScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 62.612, "type": "warning", "msg": "[OfflineUIGate] 'Arcade_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 62.613, "type": "warning", "msg": "[OfflineUIGate] 'ArcadeScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 62.615, "type": "log", "msg": "Scene (Menu_Main) Bindings Installed"},
+      {"t": 66.148, "type": "log", "msg": "[GameModeProgressionService] ProgressionBackendGate closed — cloud record ignored; progression is session-local and starts fresh each launch."},
+      {"t": 68.561, "type": "warning", "msg": "[FriendsServiceFacade] Initialization failed: Command 2 timed out.", "at": "CosmicShore.Core.FriendsServiceFacade/<InitializeAsync>d__9:MoveNext () (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/System/FriendsServiceFacade.cs:76)"},
+      {"t": 68.564, "type": "warning", "msg": "[FriendsInitializer] Friends service did not come up; will retry on the next sign-in event.", "at": "CosmicShore.Gameplay.FriendsInitializer/<InitializeFriendsAsync>d__28:MoveNext () (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Party/FriendsInitializer.cs:297)"},
+      {"t": 69.087, "type": "warning", "msg": "[EnvironmentPrismPool] Async clone batch (2048 prisms) not integrated after 4s — forcing WaitForCompletion. The engine's async-instantiate budget is being starved by other loading.", "at": "CosmicShore.Gameplay.EnvironmentPrismPool/<GetBatchAsync>d__9:MoveNext () (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/PoolsAndBuffers/EnvironmentPrismPool.cs:149)"},
+      {"t": 75.064, "type": "log", "msg": "QosJob: executing job with 10000ms timeout"},
+      {"t": 75.073, "type": "log", "msg": "QosJob: send to 34.146.99.138:7778 took 5ms"},
+      {"t": 75.077, "type": "log", "msg": "QosJob: send to 8.231.126.202:7778 took 3ms"},
+      {"t": 75.078, "type": "log", "msg": "QosJob: send to 34.142.230.217:7778 took 1ms"},
+      {"t": 75.08, "type": "log", "msg": "QosJob: send to 34.116.71.234:7778 took 1ms"},
+      {"t": 75.081, "type": "log", "msg": "QosJob: send to 34.116.187.244:7778 took 0ms"},
+      {"t": 75.083, "type": "log", "msg": "QosJob: send to 34.88.56.54:7778 took 2ms"},
+      {"t": 75.084, "type": "log", "msg": "QosJob: send to 34.90.19.193:7778 took 0ms"},
+      {"t": 75.086, "type": "log", "msg": "QosJob: send to 35.199.98.209:7778 took 2ms"},
+      {"t": 75.087, "type": "log", "msg": "QosJob: send to 35.194.37.245:7778 took 0ms"},
+      {"t": 75.089, "type": "log", "msg": "QosJob: send to 34.74.55.21:7778 took 2ms"},
+      {"t": 75.09, "type": "log", "msg": "QosJob: send to 34.169.230.114:7778 took 1ms"},
+      {"t": 75.46, "type": "log", "msg": "QosJob: received 55 responses of 55/55 in 370ms waiting avg 7ms per response"},
+      {"t": 75.461, "type": "log", "msg": "QosJob: took 398ms to process 11 servers"},
+      {"t": 79.042, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Squirrel_Charge_HullFusionBake' is STALE (the hull has 13239 vertices, the bake 13238). Solving Squirrel/Charge at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1490)"},
+      {"t": 79.077, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Squirrel_Mass_HullFusionBake' is STALE (the hull has 13239 vertices, the bake 13238). Solving Squirrel/Mass at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1490)"},
+      {"t": 79.082, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Squirrel_Space_HullFusionBake' is STALE (the hull has 13239 vertices, the bake 13238). Solving Squirrel/Space at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1490)"},
+      {"t": 79.086, "type": "warning", "msg": "[CrystalMorph] [HullFusion] 'Squirrel_Time_HullFusionBake' is STALE (the hull has 13239 vertices, the bake 13238). Solving Squirrel/Time at runtime on a worker instead - re-run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1490)"},
+      {"t": 82.237, "type": "warning", "msg": "[AuthScene] Relay session not ready (attempt 1/3) - retrying HCS init...", "at": "CosmicShore.Core.AuthenticationSceneController/<LoadMainMenuNetworkedAsync>d__80:MoveNext () (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/System/AuthenticationSceneController.cs:1069)"},
+      {"t": 115.722, "type": "log", "msg": "[LoadInsights] ● Recording load — Game launch — BrittleStarTime → MinigameBrittleStarTime"},
+      {"t": 119.024, "type": "log", "msg": "Container Menu_Main (753508709) disposed"},
+      {"t": 119.102, "type": "log", "msg": "Scene (MinigameBrittleStarTime) Bindings Installed"},
+      {"t": 120.65, "type": "warning", "msg": "[CrystalMorph] [HullFusion] BrittleStar/Charge has no bake. Solving it at runtime on a worker instead - run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1490)"},
+      {"t": 120.653, "type": "warning", "msg": "[CrystalMorph] [HullFusion] BrittleStar/Mass has no bake. Solving it at runtime on a worker instead - run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1490)"},
+      {"t": 120.657, "type": "warning", "msg": "[CrystalMorph] [HullFusion] BrittleStar/Space has no bake. Solving it at runtime on a worker instead - run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1490)"},
+      {"t": 120.661, "type": "warning", "msg": "[CrystalMorph] [HullFusion] BrittleStar/Time has no bake. Solving it at runtime on a worker instead - run FrogletTools > Vessels > Wiring > Bake Crystal Hull Fusions and push its output.", "at": "CosmicShore.Gameplay.CrystalHullFusion:WarnOnce (string,string) (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Environment/Crystals/CrystalHullFusion.cs:1490)"},
+      {"t": 122.491, "type": "log", "msg": "[LoadInsights] ■ Load report ready — 6.75s · Loaded — arena complete (laid + grown), connecting screen done → C:/Users/Zac/AppData/LocalLow/Froglet Games/Cosmic Shore\\Benchmarks/LoadInsights\\load_MinigameBrittleStarTime_20261231_145253_c0aba5725efd.json"},
+      {"t": 130.049, "type": "warning", "msg": "[MouseFlight] One-thumb mouse controls are NOT engaged: unknown reason. Flight stays on the dual-WASD keyboard scheme. See _Scripts/Controller/IO/ONE_THUMB_MOUSE_CONTROLS.md.", "at": "CosmicShore.Gameplay.MouseFlightDiagnostics:Decline (CosmicShore.Gameplay.MouseFlightDiagnostics/Reason,string) (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/IO/MouseFlightDiagnostics.cs:79)"},
+      {"t": 213.635, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1143)"},
+      {"t": 213.889, "type": "log", "msg": "Container MinigameBrittleStarTime (-625004827) disposed"},
+      {"t": 213.966, "type": "log", "msg": "Scene (MinigameBrittleStarTime) Bindings Installed"},
+      {"t": 334.26, "type": "warning", "msg": "[Net] The game froze for 78.3 s in MinigameBrittleStarTime while online. Unity Relay drops a connection after about 10 s without traffic, so this session may end with 'player timed out due to inactivity' (Docs/PartySystem/BUGS.md B36).", "at": "CosmicShore.Utility.FrameStallWatch:ObserveFrame (string) (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/FrameStallWatch.cs:172)"},
+      {"t": 334.987, "type": "warning", "msg": "[Net] What held that frozen frame: no recorded marker held the frame (the time was outside the player loop)", "at": "CosmicShore.Utility.FrameStallWatch:ObserveFrame (string) (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/FrameStallWatch.cs:130)"},
+      {"t": 335.22, "type": "error", "msg": "DTLS handshake failed at step 12 (SERVER_CHANGE_CIPHER_SPEC). Closing connection.", "at": "Unity.Jobs.JobHandle:Complete ()"},
+      {"t": 335.225, "type": "error", "msg": "Failed to establish connection with the Relay server.", "at": "Unity.Jobs.JobHandle:Complete ()"},
+      {"t": 335.247, "type": "error", "msg": "Transport failure! Relay allocation needs to be recreated, and NetworkManager restarted. Use NetworkManager.OnTransportFailure to be notified of such events programmatically.", "at": "Unity.Netcode.Transports.UTP.UnityTransport:OnEarlyUpdate () (at ./Library/PackageCache/com.unity.netcode.gameobjects@277a288a1cea/Runtime/Transports/UTP/UnityTransport.cs:1187)"},
+      {"t": 335.251, "type": "error", "msg": "[Netcode] Host is shutting down due to network transport failure of UnityTransport!", "at": "Unity.Netcode.Logging.ContextualLogger:Log (UnityEngine.LogType,Unity.Netcode.Logging.Context) (at ./Library/PackageCache/com.unity.netcode.gameobjects@277a288a1cea/Runtime/Logging/ContextualLogger.cs:153)"},
+      {"t": 335.254, "type": "warning", "msg": "[Net] Transport failure - bouncing to solo menu.", "at": "CosmicShore.Gameplay.MultiplayerSetup/<OnTransportFailure>d__41:MoveNext () (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Multiplayer/MultiplayerSetup.cs:680)"},
+      {"t": 335.263, "type": "warning", "msg": "[PartyInviteController] Bouncing to solo menu: Connection lost", "at": "CosmicShore.Gameplay.PartyInviteController/<BounceToSoloMenuAsync>d__48:MoveNext () (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Party/PartyInviteController.cs:983)"},
+      {"t": 335.345, "type": "warning", "msg": "[CustomCameraController] The player camera lost its follow target while on screen, so it stopped following the ship. No live player vessel to re-latch onto. The Transform it was following was DESTROYED without the camera being re-pointed.", "at": "CosmicShore.Gameplay.CustomCameraController:RecoverLostFollowTarget () (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/Controller/Camera/CustomCameraController.cs:1143)"},
+      {"t": 337.07, "type": "log", "msg": "Container MinigameBrittleStarTime (-1047171518) disposed"},
+      {"t": 337.727, "type": "warning", "msg": "[OfflineUIGate] 'Mission_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 337.728, "type": "warning", "msg": "[OfflineUIGate] 'ToyboxScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 337.729, "type": "warning", "msg": "[OfflineUIGate] 'MissionScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 337.73, "type": "warning", "msg": "[OfflineUIGate] 'Arena_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 337.731, "type": "warning", "msg": "[OfflineUIGate] 'Toybox_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 337.732, "type": "warning", "msg": "[OfflineUIGate] 'ArenaScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 337.734, "type": "warning", "msg": "[OfflineUIGate] 'Arcade_Panel' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 337.735, "type": "warning", "msg": "[OfflineUIGate] 'ArcadeScreenModal' has no objects or controls wired - it will do nothing.", "at": "CosmicShore.UI.OfflineUIGate:OnValidate () (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/UI/Elements/OfflineUIGate.cs:179)"},
+      {"t": 337.737, "type": "log", "msg": "Scene (Menu_Main) Bindings Installed"},
+      {"t": 341.598, "type": "warning", "msg": "[EnvironmentPrismPool] Async clone batch (2048 prisms) not integrated after 4s — forcing WaitForCompletion. The engine's async-instantiate budget is being starved by other loading.", "at": "CosmicShore.Gameplay.EnvironmentPrismPool/<GetBatchAsync>d__9:MoveNext () (at A:/GitHub/Cosmic-Shore/Assets/_Scripts/Utility/PoolsAndBuffers/EnvironmentPrismPool.cs:149)"},
+      {"t": 344.186, "type": "log", "msg": "QosJob: executing job with 10000ms timeout"},
+      {"t": 344.187, "type": "log", "msg": "QosJob: send to 34.146.99.138:7778 took 1ms"},
+      {"t": 344.189, "type": "log", "msg": "QosJob: send to 8.231.126.202:7778 took 2ms"},
+      {"t": 344.19, "type": "log", "msg": "QosJob: send to 34.142.230.217:7778 took 0ms"},
+      {"t": 344.192, "type": "log", "msg": "QosJob: send to 34.116.71.234:7778 took 3ms"},
+      {"t": 344.193, "type": "log", "msg": "QosJob: send to 34.116.187.244:7778 took 0ms"},
+      {"t": 344.196, "type": "log", "msg": "QosJob: send to 34.88.56.54:7778 took 4ms"},
+      {"t": 344.197, "type": "log", "msg": "QosJob: send to 34.90.19.193:7778 took 1ms"},
+      {"t": 344.2, "type": "log", "msg": "QosJob: send to 35.199.98.209:7778 took 3ms"},
+      {"t": 344.2, "type": "log", "msg": "QosJob: send to 35.194.37.245:7778 took 0ms"},
+      {"t": 344.202, "type": "log", "msg": "QosJob: send to 34.74.55.21:7778 took 1ms"},
+      {"t": 344.203, "type": "log", "msg": "QosJob: send to 34.169.230.114:7778 took 0ms"},
+      {"t": 344.576, "type": "log", "msg": "QosJob: received 55 responses of 55/55 in 372ms waiting avg 7ms per response"},
+      {"t": 344.576, "type": "log", "msg": "QosJob: took 390ms to process 11 servers"}
+    ]
+  }
+}
