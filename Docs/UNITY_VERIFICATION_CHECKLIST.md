@@ -2269,6 +2269,18 @@ Not checked: the Unity editor, `unity_refcompile` (it does not run on Windows), 
 6. Hangar or Configure, Dolphin, Time: the Drift Charge text says a full bank takes 2.6 s at rest and 1.3 s at level 10.
    In flight at Time 0, hold the drift from an empty boost meter: it fills in about 2.6 s.
 
+### 🔴 The Bends' AI numbers moved into an asset; Rampage's card text (2026-12-27, Yash) - REF-COMPILE OK, NOT COMPILED IN UNITY, NOT PLAYED
+
+Values are unchanged, so the AI should fly as before. Checked on 2026-12-31 while merging into Ys-work: the reference compile
+(player and editor), and `BendsSettingsTests` 7 of 7 outside Unity against stand-in Unity types. Nothing ran in Unity.
+
+1. The project compiles with no `error CS` (new `BendsSettingsSO.cs`). EditMode: `BendsSettingsTests` pass.
+2. Open `MinigameBends`: the controller's Settings slot holds `BendsSettings`; the asset reads 1.25 / 0.35 / 2400 / 2 / 3 / 2400 / 2.7.
+3. Arcade > The Bends I2 with AI: no "[BendsController] no settings asset wired" warning, and an AI near a crystal turns
+   its nose toward a rival.
+4. Arcade > Rampage: the card no longer names 2,000 prisms or one crystal (the target is 2,000 / 1,700 / 1,300 / 1,000 by
+   intensity, and only I4 has one crystal). The text fits the card.
+
 ### 🔴 The weekly challenge's lock shows on the seat card, holds the whole party, and never reaches an ordinary card (`claude/weekly-challenge-lock`, 2026-12-24) — RIG TESTS PASS ON THE ENGINE PORT, REF-COMPILE INCOMPLETE (0 errors in changed files; a Unity package could not be downloaded), NOT COMPILED IN UNITY, NOT PLAYED
 
 1. Arcade > the weekly challenge card. The seat card reads SET BY CHALLENGE in full (not cut off), the team flown is

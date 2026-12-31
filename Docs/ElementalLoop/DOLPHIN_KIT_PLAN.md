@@ -146,6 +146,29 @@ pilots means one blast in the whole arena at a time.
 
 The card's description now says what a bend does to the rival's blast. Text only, on the card asset.
 
+### 2.2 The AI for The Bends: what it takes to train it, in order (2026-12-28)
+
+The board says step 3 is to do. No AI match of this game has been recorded in the real game, and none has been flown by
+the judge. **The 2026-12-27 version of this list said the headless game does not boot. That no longer holds**: it boots on
+a 16 GB cloud machine (row 3), and Undertow, the same shape of game, is being searched that way. Worked out by reading;
+nothing here was run.
+
+| # | Step | State | Whose |
+|---|---|---|---|
+| 1 | A person flies I2, then I1, I3 and I4, and answers the Fun Cards (steps 1 and 2 come before 3) | open | Yash |
+| 2 | The AI's numbers in an asset a search can set (`BendsSettings.asset`, BENDS.md) | written, NOT compiled; the checks need Yash's OK | this branch |
+| 3 | The headless game boots: three .NET memory settings (`PLAYER_HEAP_ENV`, `Tools/Compute/evaluators/regatta_judge.py`) | works in the cloud on `claude/funny-mayer-bv1bl5`; about 10 GB and 150 s to the menu, so one match at a time on 16 GB | Yash's AI session |
+| 4 | A judge for any combat-point game (`charge_judge.py`, `charge_ai_search.py`; `"combat": true` in `RaceJudge.cs`, Shombith's engine) | on the same branch, has flown Undertow; not on `Ys-work` | Yash's AI session |
+| 5 | One line in `charge_judge.py` once 2 and 4 are on one branch: `"Bends": ("Dolphin", G + "BendsSettings.asset")` (today `None`, so its AI has nothing to search) | waits for 2 and 4 | a session |
+| 6 | Baseline on I1-I4, then `charge_ai_search.py run`, `confirm` on fresh seeds, `write`, all with `--game Bends` | waits for 5 | a session on its own 16 GB cloud machine with .NET 10 |
+| 7 | One hand comparison the search cannot make: the drift boost is off for the AI here (`DolphinAIBoostPolicy.disabledInModes` holds 42). Taking Rampage off that list, with more throttle, made its AI faster and raised its volume score 6-15 % | waits for 5 | a session |
+
+Four genes: how often the AI picks a rival, its extra lead, its range, and how much it prefers a silenced rival. **Try
+the extra lead first** (`aiInterceptLeadSeconds`, 0.35 s here): in Undertow's search so far, more lead alone took the
+composite from 7.4 to 12.5 (1.2 s) and 18.3 (1.8 s), three seeds, not yet confirmed on fresh ones
+(`claude/ai-train-undertow-1227`, UNDERTOW.md). That is a different hull and weapon, so it says where to look, not what
+to write. A match is a race to 3 bends, so each one says little: use more seeds than the other Charge games.
+
 ## 3. Mass-Space: one game
 
 **Creator or destroyer? Destroyer.** Echo Obliteration (Space) removes volume. Crystal Seeding (Mass) makes crystals,
@@ -180,6 +203,47 @@ first team to 3 broods wins, scored on the volume books.
 retired and the trained AI, the forest and the four configs carry. Its present rule, first domain to smash 2,000 rival
 prisms, is then the Party candidate (section 5). The other way is a new card and Rampage deleted (ruling 6: retired
 cards are deleted, not parked). **Not built: this is decision 1.**
+
+### 3.1 Decision 1, checked against today's code (2026-12-27)
+
+**What Rampage scores now.** The first team to smash 2,000 / 1,700 / 1,300 / 1,000 prisms (I1-I4) that are not its own
+colour. Plants count, and so does rival trail.
+
+**What Brood Rush's rule would change for a player.**
+
+| | Now | On the brood rule |
+|---|---|---|
+| Win | first team to the prism target | first team to 3 broods |
+| Where the match is | the forest, all over the cell | the centre |
+| Breaking plants | the score | charges the blast, scores nothing |
+| Your own trail | worth nothing | laid in the centre, it holds the centre for your team |
+| The blast | aim out, at the thickest plants | aim in, at a rival team's trail |
+| Clock | none | every 30 s the team holding the centre scores |
+
+**Garrett has already ruled most of it** (`PLAN.md`): one Mass-Space game a vessel on Brood Rush's rule (row 2), the
+Dolphin as pilot (row 7), and on 2026-12-09 that only team mass inside the nucleus counts. What is open is whether
+Rampage's own card becomes that game, and when.
+
+**What this section 3 gets wrong today.** It lets the forest grow into the nucleus and be pruned. `Flora.ResolvePlantRadius`
+plants nothing inside a nucleus that is a control zone, and flora is not on the volume books, so pruning it would pay no
+pilot. Leave the forest outside, as fuel, and let trail hold the centre, as in Brood Rush.
+
+**What has to be built.**
+
+| Piece | Size | Note |
+|---|---|---|
+| Scene: Brood Rush's controller, monitor and rule in place of Rampage's | S | reuse as they are (Caleb's code) |
+| Four cell configs: full waves, one creature kind instead of tadpoles and sharks | S | Rampage's cells are shared by The Bends and others, so these are new copies |
+| The wave clock beside a forest | S-M | **the real blocker.** The four-intensity clock (`UseScoredWaveClock`) refuses a profile that has plants, because the restart at GO plants the first batch again. It needs a restart of the creature clock alone: shared ecology code, Garrett's area |
+| Card, toasts, preview, generator, tests | M | from the unmerged prototype (PR #2653), which has the rule on one intensity and no forest |
+| The AI | M, then training | it flies to crystals and aims at plants; it must lay trail in the centre and aim at rivals' trail. Blocked with the rest (section 2.2, row 3) |
+
+About 2 to 3 sessions, as section 7 says, without the AI's training.
+
+**Recommended: yes.** Rampage keeps its card and takes the brood rule; today's rule is kept as the Party candidate
+(section 5). The cost is that smashing the forest, the loudest thing the Dolphin does, stops being the score. So fly
+Rampage I2 first: if it is the most fun of the three as it stands, keep it as the Party game from day one and give the
+brood game its own card.
 
 ## 4. Omni crystals, and level 5 earned instead of given
 
