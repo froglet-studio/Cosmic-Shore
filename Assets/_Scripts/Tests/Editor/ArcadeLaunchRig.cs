@@ -423,6 +423,9 @@ namespace CosmicShore.Tests
             Field(Modal, "hostConnectionData").SetValue(Modal, data);
         }
 
+        /// <summary>No party list at all: a pilot on their own (undoes <see cref="HoldAStalePartyList"/>).</summary>
+        public void DropPartyList() => Field(Modal, "hostConnectionData").SetValue(Modal, null);
+
         /// <summary>The host's open reaching this machine as a guest (<c>HandleConfigOpenedOnClient</c>).</summary>
         public void HostOpensOnThisGuest(SO_ArcadeGame card, int intensity, int challengeDomain = 0)
         {

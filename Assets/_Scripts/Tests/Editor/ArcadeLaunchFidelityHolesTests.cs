@@ -1,6 +1,7 @@
 #if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using CosmicShore.Data;
 using CosmicShore.Gameplay;
@@ -332,6 +333,40 @@ namespace CosmicShore.Tests
             _rig.TapAddAiOnTile(Domains.Ruby);
             _rig.PressIntensity(4);
             Assert.IsNull(StartAndCheck(card), "the second match, with the party list stale");
+        }
+
+        /// <summary>
+        /// Scarab Rally re-opens on the intensity 4 it last flew and is started with nothing touched (Bidipta and
+        /// Yash, 2026-12-31: "we just clicked Start, we saw our intensities were set to 4 by default, yet it loaded
+        /// intensity 1"). The menu seeds the shared intensity with 1 before the card opens and again while it is
+        /// open; Start must write the 4 the card shows, also on a host whose party list is stale.
+        /// </summary>
+        [TestCase(false, false)]
+        [TestCase(true, false)]
+        [TestCase(false, true)]
+        [TestCase(true, true)]
+        public void ScarabRally_ReopenedOnFour_AndStartedUntouched_LaunchesFour(bool menuSeedsWhileOpen, bool stalePartyList)
+        {
+            var card = Card(_rig.ArcadeGames, GameModes.ScarabRally);
+            _rig.DropPartyList();
+            _rig.ForgetLaunches();
+            _rig.Open(card);
+            _rig.PressIntensity(4);
+            Assert.IsNull(StartAndCheck(card), "the match that made 4 the card's default");
+            _rig.ReturnToMenu();
+            Assert.AreEqual(1, _rig.GameData.SelectedIntensity.Value, "control: the menu seeds 1");
+
+            if (stalePartyList) _rig.HoldAStalePartyList();
+            _rig.Open(card);
+            Assert.AreEqual(4, _rig.LitIntensity(), "the card re-opens on 4");
+            if (menuSeedsWhileOpen) _rig.MenuSeedsWhileCardOpen();
+
+            // Read inside the match and its rematches: StartAndCheck goes back to the menu, which seeds 1 again.
+            var read = new List<int>();
+            Assert.IsNull(StartAndCheck(card, null, () => read.Add(_rig.GameData.SelectedIntensity.Value),
+                                        () => read.Add(_rig.GameData.SelectedIntensity.Value)), "started untouched");
+            Assert.Greater(read.Count, 1, "the match and a rematch were read");
+            CollectionAssert.AreEqual(Enumerable.Repeat(4, read.Count), read, "the match and its rematches read 4");
         }
 
         /// <summary>
