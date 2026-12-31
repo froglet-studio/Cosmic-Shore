@@ -1,4 +1,6 @@
 #if UNITY_EDITOR
+using CosmicShore.Data;
+using CosmicShore.Gameplay;
 using CosmicShore.UI;
 using NUnit.Framework;
 
@@ -13,6 +15,20 @@ namespace CosmicShore.Tests
     public class SharedVesselPanelTests
     {
         const int Own = -1;
+
+        [TestCase(VesselClassType.Any)]
+        [TestCase(VesselClassType.Random)]
+        public void SparringPartner_FliesThePlayersHull_WhenThePreviewNamesNone(VesselClassType unnamed)
+        {
+            Assert.AreEqual(VesselClassType.Manta, AIHullSeating.SparringHull(unnamed, VesselClassType.Manta));
+        }
+
+        [Test]
+        public void SparringPartner_FliesThePreviewsHull_WhenItNamesOne()
+        {
+            Assert.AreEqual(VesselClassType.Rhino,
+                            AIHullSeating.SparringHull(VesselClassType.Rhino, VesselClassType.Manta));
+        }
 
         [Test]
         public void TappingAnAiSeat_SelectsIt()

@@ -328,7 +328,10 @@ ordinary networked pipeline (`MenuServerPlayerVesselInitializer.RequestSpawnAiCo
 Spawn Matrix hangar's path, never a parallel local bot), seated at the mode's **seat 1**
 (`SpawnPose`/`ResolveSpawnPose` grew a seat parameter: hand-placed modes use their second
 authored pose, ring modes the second ring slot), in the first active domain that is not the
-player's. The spawn API returns no handle, so the session snapshots the AI player set before
+player's. **Its hull** is the one the preview names; a card with several hulls names none (`Any`), and
+the partner then flies the hull the player is flying (`AIHullSeating.SparringHull`). Until 2026-12-31
+`Any` went to the spawner as it was, so Broadside, Brood Rush and Regatta logged "No prefab registered
+for vessel type Any" and previewed with no partner. The spawn API returns no handle, so the session snapshots the AI player set before
 asking and polls ~5 s for the arrival, then `RetargetCell`s its `AIPilot` at the satellite (the
 same serialized-cellData trap §3 records). It is despawned — vessel NetworkObject first, then
 player — at all three places the AI retarget is restored (exit-flight, stop, abort), and the

@@ -1043,19 +1043,26 @@ namespace CosmicShore.Gameplay
             var nm = Unity.Netcode.NetworkManager.Singleton;
             if (!nm || !nm.IsServer) return;      // a party client cannot spawn networked bots
 
+            // Any / Random is a "no hull named" answer, never something to spawn. SwapVessel reads it as
+            // "keep the player's hull"; the partner has to resolve it too. Passed on raw, the spawner had no
+            // prefab for "Any" and every several-hull card previewed solo (ledger E-c928286e9f, E-fae86e6882).
+            var player = gameData?.LocalPlayer;
+            if (!Alive(player?.Vessel)) return;
+            var hull = AIHullSeating.SparringHull(ResolveVessel(definition), player.Vessel.VesselStatus.VesselType);
+
             int generation = _sparringGeneration;
 
             var before = new HashSet<Player>();
             foreach (var ip in gameData.Players)
                 if (ip is Player p && p.NetIsAI.Value) before.Add(p);
 
-            // Their seat, their hull, a domain that is not yours - a duel wants two colours.
+            // Their seat, that hull, a domain that is not yours - a duel wants two colours.
             var localDomain = gameData?.LocalPlayer?.Domain ?? Domains.Jade;
             var domain = Domains.Ruby;
             foreach (var d in GameDataSO.ActiveDomains)
                 if (d != localDomain) { domain = d; break; }
 
-            vesselInitializer.RequestSpawnAiCompanion(ResolveVessel(definition), domain,
+            vesselInitializer.RequestSpawnAiCompanion(hull, domain,
                                                       _arena.SpawnPose(definition, seat: 1));
 
             // Find the arrival. Deliberately NOT cancelled by `ct`: the request is already

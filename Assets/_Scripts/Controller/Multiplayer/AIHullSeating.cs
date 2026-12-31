@@ -27,6 +27,14 @@ namespace CosmicShore.Gameplay
             hull != VesselClassType.Any && hull != VesselClassType.Random;
 
         /// <summary>
+        /// The hull a mode preview's sparring partner flies: the hull the preview names, else the one the
+        /// player is flying. A card with several hulls (Broadside, Brood Rush, Regatta) names none (Any), and
+        /// the preview then keeps the player's own hull, so the partner matches it.
+        /// </summary>
+        public static VesselClassType SparringHull(VesselClassType previewHull, VesselClassType flownHull) =>
+            IsConcrete(previewHull) ? previewHull : flownHull;
+
+        /// <summary>
         /// Whether an AI on <paramref name="seatDomain"/> is an OPPONENT seat that flies the
         /// card's pinned <paramref name="opponentHull"/>. False whenever the card pins nothing,
         /// so a card without the field keeps its ordinary draw for every seat.

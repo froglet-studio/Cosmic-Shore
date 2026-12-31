@@ -65,6 +65,16 @@ entry here rather than leaving it in a PR body or a chat message that scrolls aw
 
 ---
 
+### 🔴 Arena previews: the AI partner appears (`claude/zen-sagan-xp4btx`, 2026-12-31, Caleb) — NOT COMPILED IN UNITY, NOT PLAYED
+
+A card with several hulls asked the spawner for a partner of vessel type "Any", so none came
+(`ModePreviewSession.SpawnSparringPartnerAsync`, ledger E-c928286e9f and E-fae86e6882). It now flies your hull.
+
+1. Host, in the menu: open **Broadside** in the Arena and click into its preview window to fly it. Within about 5
+   seconds one AI ship of your own class, in another colour, is in the preview. No red "No prefab ... Any" line.
+2. The same on **Brood Rush** and **Regatta**.
+3. Leave each preview: the AI ship goes with it, and none is left flying in the menu.
+
 ### 🔴 The menu ends multiplayer mode (`claude/fix-stale-multiplayer-flag`, 2026-12-30, Bidipta) — NOT COMPILED IN UNITY, NOT PLAYED
 
 **What landed.** `GameDataSO.IsMultiplayerMode` stayed set after a return from a multiplayer match, so a sign-in in the
