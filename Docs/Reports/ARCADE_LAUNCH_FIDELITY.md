@@ -280,7 +280,8 @@ seat and domain counts, a pilot's hull, an AI's hull, and every field of the com
 **Open: "I choose intensity 4, it played intensity 1" (Bidipta, 2026-12-30).** Not reproduced and its cause is not
 known. One uploaded match has both of that day's symptoms: Yash's Slingshot of 2026-12-30 05:29:06 (`Ys-work`
 158e20e540), intensity 1, the pilot and one AI on Gold and the other AI on Jade, between an intensity 3 and an
-intensity 4 match with one pilot a team. No report says what the panel showed. Since this branch every launch from the
+intensity 4 match with one pilot a team. No report says what the panel showed. (Its teams were traced on `Ys-work`
+the same day to Add AI, `LaunchColourPickTests`; its intensity was not.) Since this branch every launch from the
 panel writes "Panel at Start: ..." and "Launched: ..." into its load report's marks, and logs an error when they
 differ (`ArcadeGameConfigureModal.LaunchRecord.cs`). Read those first when it is reported again: a load report with no
 "Panel at Start" mark was launched by another route (the end screen's breath button, a replay, a voyage).

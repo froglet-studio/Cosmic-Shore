@@ -815,10 +815,9 @@ namespace CosmicShore.UI
                 changed = true;
             }
 
-            var humanDomains = EachHumansDomain();
-
             // An AI added, moved or kicked by hand leaves the default seats where they are; a human who moved deals
             // them again. While a card re-opens, the seats it was launched with are the ones to keep.
+            var humanDomains = EachHumansDomain();
             humanDomains.Sort();
             bool humansMoved = !humanDomains.SequenceEqual(_seatsDealtForHumans);
             _seatsDealtForHumans = humanDomains;

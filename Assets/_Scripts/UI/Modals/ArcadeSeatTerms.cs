@@ -158,13 +158,15 @@ namespace CosmicShore.UI
         {
             if (aiDomains == null || placedByHand == null || placedByHand.Count != aiDomains.Count) return;
             var humans = new List<Domains>(humanDomains ?? System.Array.Empty<Domains>());
+            // Never more teams than pilots: a kick is about to drop the third team, and the AI still on it would hop.
+            domainCount = System.Math.Min(domainCount, System.Math.Max(1, humans.Count + aiDomains.Count));
 
             // One flag changes what the seats after it resolve to, so start again after each.
             for (bool flagged = true; flagged;)
             {
                 flagged = false;
                 var resolved = new List<Domains>(aiDomains);
-                ResolveDefaultSeats(resolved, new List<bool>(placedByHand), humans, domainCount);
+                ResolveDefaultSeats(resolved, new List<bool>(placedByHand), humans, domainCount, keep: aiDomains);
                 for (int i = 0; i < resolved.Count && !flagged; i++)
                 {
                     if (placedByHand[i] || resolved[i] == aiDomains[i]) continue;
