@@ -30,7 +30,7 @@ That profile tells us the following:
 | Transport / NAT | Unity Transport over **UGS Relay**. Sessions are created with `.WithRelayNetwork()`, so NAT is never an issue, and nobody's IP is exposed. | `Controller/Multiplayer/MultiplayerSetup.cs:436-443`, `Controller/Party/Services/PartySessionService.cs:229-235` |
 | Sessions / lobby | Two layers: a **presence lobby** (who is online), plus a **party session** (the people you play with, max 4) created by the inviter. | `Controller/Party/`, `Docs/PresenceSystem/`, `Docs/PartySystem/` |
 | Matchmaking | **None.** Play is invite-only, with no `WithMatchmaking` / Matchmaker / QuickJoin. | grep |
-| Tick rate | `TickRate: 30`. `EnableTimeResync: 1` since 2026-11-01 (`TimeResyncInterval: 30`). Heartbeat 500 ms, connect timeout 1 s × 10 attempts. | `NetworkManager.prefab` |
+| Tick rate | `TickRate: 30`. `EnableTimeResync: 1` since 2026-11-01 (`TimeResyncInterval: 30`). Heartbeat 500 ms, connect timeout 1 s × 10 attempts, disconnect timeout 20 s (10 s until 2026-12-30, B36). | `NetworkManager.prefab` |
 | Ship authority | **Owner-authoritative movement.** Every vessel prefab uses `ClientNetworkTransform` (`OnIsServerAuthoritative() => false`). Owner-written input state (`InputStatus` `n_xSum`, `n_throt`, …) and owner-written `Player` NetworkVariables (name, vessel, avatar). The host owns roster and score state (`NetDomain`, `NetIsAI`, …, `Server` write). | `Utility/Network/ClientNetworkTransform.cs`, `_Prefabs/Spacevessels/*.prefab`, `Controller/IO/InputStatus.cs:37-41`, `Controller/Player/Player.cs:30-111` |
 | NetworkTransform | All 17 vessel prefabs (`ClientNetworkTransform`): `Interpolate: 1`, `PositionMaxInterpolationTime: 0.1`, position threshold 0.001. Since 2026-11-01: `UseQuaternionSynchronization: 1`, `UseQuaternionCompression: 1`, `UseHalfFloatPrecision: 1`, `UseUnreliableDeltas: 1`, and scale not synced (only Tiger Moth had synced it). | `_Prefabs/Spacevessels/*.prefab` |
 | Prisms / trails | **Not NetworkObjects.** Each peer grows trails locally from the replicated ship motion. Destruction and steals are **reported to the host** by ServerRpc (`ReportEnvironmentPrismDestroyed_ServerRpc`, `ReportPrismStolen_ServerRpc`), and the host scores. This is the main reason bandwidth stays small despite thousands of prisms. | `Controller/Player/Player.cs:722-820`, `Controller/Managers/StatsManager.cs:417-432` |
@@ -249,7 +249,7 @@ Do **not** move to dedicated servers before there is ranked play with stakes. Do
 
 - Session membership survives a short drop.
 - NGO needs a new connection plus approval. The game has to map the returning `PlayerId` back to the seat and re-own the ship.
-- `HeartbeatTimeoutMS` / `ClientConnectionBufferTimeout` decide how fast a drop is declared.
+- `DisconnectTimeoutMS` (20 s) decides how fast a silent peer is declared gone; a peer that leaves on purpose goes at once. It is also how long a frozen party member survives (B36).
 
 **Cosmic Shore.** It is already built: AI takeover on drop, then seat reclaim by UGS PlayerId through a connection-approval payload, with the client side in `DisconnectNotice`. The AI holds the seat for the rest of the match, not just 60 s, and the score is preserved on the Player object. (The first draft of this doc missed this.)
 

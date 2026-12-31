@@ -88,8 +88,14 @@ namespace CosmicShore.Core
             HoldOrientationWhileCovering();
         }
 
+        static readonly Unity.Profiling.ProfilerMarker s_lateUpdateMarker = new("SceneTransitionManager.LateUpdate");
+
         // Whatever raised or lowered the cover (a fade, SetFadeImmediate, the boot's own splash), the screen follows it.
-        void LateUpdate() => HoldOrientationWhileCovering();
+        void LateUpdate()
+        {
+            using var stallScope = s_lateUpdateMarker.Auto();
+            HoldOrientationWhileCovering();
+        }
 
         /// <summary>
         /// While the cover is up something heavy is loading under it, so the screen keeps the orientation it has

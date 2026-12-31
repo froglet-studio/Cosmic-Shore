@@ -51,17 +51,17 @@ def sheet(key, shots, out, width=960):
 KEPT = 12                                                                    # how many of each list stay for a flight
 MENU_CATALOG = "Assets/_SO_Assets/Cell Catalogs/Menu Cell Catalog.asset"     # the menu Cell's worlds (author_cell_catalog.py)
 LISTS = (MENU_CATALOG, "Assets/Resources/WorldLibrary.asset", "Assets/_SO_Assets/Lifeforms/EcologySpeciesCatalog.asset",
-         "Assets/_SO_Assets/Toys/Toy_SpawnMatrix.asset", "Assets/_SO_Assets/Shapeshifters/Shapeshifter Shapes.asset")
+         "Assets/_SO_Assets/Toys/Toy_SpawnMatrix.asset")
 
 
 def shorten(text):
     """One of LISTS with only its first few entries, where it still names them by reference. The menu loaded everything
     these named: every listed cell and every creature and plant there is. On 2026-12-26 that was 24,700 meshes: over ten
     minutes and 11 GB before a flight began. Since 2026-12-28 the cells and creatures are named by KEY and load when they
-    are chosen (Docs/ON_DEMAND_ASSETS.md), so those lists pass through here whole; the plants and the shapeshifters'
-    shapes are still references and are still cut. A cell brings its own creatures with it, so a flight misses nothing."""
+    are chosen (Docs/ON_DEMAND_ASSETS.md), so those lists pass through here whole; the plants are still
+    references and are still cut. A cell brings its own creatures with it, so a flight misses nothing."""
     one = r"  - .*\n(?:    .*\n)*"
-    return re.sub(rf"(?m)^(  (?:worlds|faunas|floras|faunaSpecies|floraSpecies|species):\n)((?:{one})+)",
+    return re.sub(rf"(?m)^(  (?:worlds|faunas|floras|faunaSpecies|floraSpecies):\n)((?:{one})+)",
                   lambda e: e[1] + "".join(re.findall(rf"(?m)^{one}", e[2])[:KEPT]), text)
 
 

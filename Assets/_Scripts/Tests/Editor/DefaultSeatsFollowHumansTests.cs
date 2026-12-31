@@ -79,6 +79,39 @@ namespace CosmicShore.Tests
             Assert.AreEqual(Domains.Ruby, ai[0]);
         }
 
+        /// <summary>Bidipta, 2026-12-30, Slingshot: two on Jade and one on Gold where three teams were chosen.</summary>
+        [Test]
+        public void PilotMoves_ADefaultSeatDoesNotJoinAnAiPlacedByHand_WhileAnotherTeamIsAsGood()
+        {
+            var byHand = new List<bool> { false, true };
+            foreach (int domainCount in new[] { 2, 3 })
+            {
+                // The default AI on Ruby, one put on Jade by hand, and the pilot leaves Jade for Gold.
+                var ai = new List<Domains> { Domains.Ruby, Domains.Jade };
+                ArcadeSeatTerms.ResolveDefaultSeats(ai, byHand, new[] { Domains.Gold }, domainCount);
+                CollectionAssert.AreEqual(new[] { Domains.Ruby, Domains.Jade }, ai, $"{domainCount} domains");
+
+                // The same with both AI on Ruby: the default one makes the third team.
+                ai = new List<Domains> { Domains.Ruby, Domains.Ruby };
+                ArcadeSeatTerms.ResolveDefaultSeats(ai, byHand, new[] { Domains.Gold }, domainCount);
+                CollectionAssert.AreEqual(new[] { Domains.Jade, Domains.Ruby }, ai, $"{domainCount} domains, both on Ruby");
+            }
+        }
+
+        [Test]
+        public void AnAiPlacedByHandOnADefaultSeatsTeam_LeavesTheDefaultSeatThere()
+        {
+            // Three domains: Ruby and Gold tie for the default seat, and the pilot has not moved.
+            var byHand = new List<bool> { false, true };
+            var ai = new List<Domains> { Domains.Ruby, Domains.Ruby };
+            Assert.IsFalse(ArcadeSeatTerms.ResolveDefaultSeats(ai, byHand, new[] { Domains.Jade }, 3, keep: ai));
+            Assert.AreEqual(Domains.Ruby, ai[0]);
+
+            // Control: the same roster once a human has moved is dealt again.
+            Assert.IsTrue(ArcadeSeatTerms.ResolveDefaultSeats(ai, byHand, new[] { Domains.Jade }, 3));
+            Assert.AreEqual(Domains.Gold, ai[0]);
+        }
+
         [Test]
         public void Resolve_IsStable_WhenNothingMoved()
         {

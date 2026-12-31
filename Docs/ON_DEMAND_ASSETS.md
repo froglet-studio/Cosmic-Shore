@@ -32,6 +32,7 @@ minutes and 11 GB before a flight began.
 | The voyage Cell's worlds | `Voyage.unity` | 564 references in the scene | `Voyage Cell Catalog.asset` (keys) | `author_cell_catalog.py` |
 | Every creature, for the network | `EcologySpeciesCatalog.asset`, held by every scene | 1,111 references | keys (`faunas`) | `author_ecology_species_catalog.py` |
 | The Spawn Matrix's creature rows | `Toy_SpawnMatrix.asset`, reached from `Resources/Toybox.asset` and `Codex.asset` | 540 rows of references | `ElementKeys` | `author_spawn_matrix_roster.py` |
+| What a shapeshifter can become | `Shapeshifter Shapes.asset`, reached from six worlds | 2,028 references | `ElementKeys` (since 2026-12-30) | `author_shapeshifter_cell.py` |
 | The worlds a mode can be played in | `Resources/WorldLibrary.asset`, loaded by the menu's Cell | 550 references | `ConfigKey`, `ConfigName`, `CellName` | `cell_kit/arenas.py` |
 
 Plants stay references: a flora config and what it references is small. An arcade scene's Cell still lists its four
@@ -62,6 +63,15 @@ world's config is loaded when the cell becomes it, when its preview is opened, o
 In code: ask the Cell through `ConfigCount`, `ListingAt(i)`, `ConfigAt(i)` and `ConfigIndexOf(config)`
 (`Cell.ConfigList.cs`). `Cell.AvailableConfigs` is only the by-reference list and is empty for a cataloged cell.
 
+**Ask whether, before asking which.** A question asked every frame must not load. `ShapeshifterLibraryAsset.HasSpecies`
+(and `ShapeshifterFauna.IsConvertible`) answer from the keys; `SpeciesFor` (`ConvertibleTo`) loads one species, when a
+shapeshifter is made into it.
+
+**One reference undoes a key.** Until 2026-12-30 `Shapeshifter Shapes.asset` held its species by reference, so previewing
+or picking any of six worlds (Shapeshifter, Showcase, Kraken, Moth Court, Siphonophore, Volvox) loaded about 29,700 files
+in one frame: the 16.5 s freeze of `gradi-20261228_215328` (Docs/PartySystem/BUGS.md, B45). Volvox now brings 112 files
+(14 MB) the menu does not already hold, from 29,742 (2,279 MB).
+
 ## Working with the lists
 
 | You did | Run |
@@ -79,8 +89,6 @@ handle has no key.
 
 ## Not done
 
-- `Shapeshifter Shapes.asset` still holds its shapes by reference. It is not on the menu's load path; it loads when one
-  of six worlds that use it is picked (Shapeshifter, Showcase, Kraken, Moth Court, Siphonophore, Volvox).
 - bleeding-edge has the same lists by reference.
 - The handles are under `Resources`, so a player build includes every listed world and creature, as it did before.
   This change is about what loads when, not about build size.

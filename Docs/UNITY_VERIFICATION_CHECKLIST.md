@@ -180,6 +180,104 @@ token left after the `#` is relayed, `access_denied` is reported, a port in use 
 11. iOS and the browser Toybox: the Google button stays locked. Android: locked while `androidSignIn` is off (the
     entry above this one).
 
+### 🔴 The menu ends multiplayer mode (`claude/fix-stale-multiplayer-flag`, 2026-12-30, Bidipta) — NOT COMPILED IN UNITY, NOT PLAYED
+
+**What landed.** `GameDataSO.IsMultiplayerMode` stayed set after a return from a multiplayer match, so a sign-in in the
+menu started the match setup there. `MainMenuController` clears it when Menu_Main loads (host, guest, offline);
+`ReconnectService` clears it before it re-runs the boot chain. Entry: `Docs/Reports/BUG_HUNT.md` section 4.
+**Proven without the editor.** `MenuEndsMultiplayerModeTests` 3 of 3 headless on Amoebius, 0 of 3 with the fix taken out.
+**Not run.** `unity_refcompile` could not finish (packages.unity.com is blocked in that session, so the UGS session
+types were missing); no Unity compile; no play.
+
+**Verify in editor** (MPPM, two players, each with its own tag)
+1. Test Runner, Edit Mode: `MenuEndsMultiplayerModeTests` (3), `OfflineSessionTests`, `ExpiredSessionSignInTests` pass.
+2. Party up, play a multiplayer match to the scoreboard, Main Menu. Expect: both land in the menu, still partied. In the
+   Inspector, the GameDataSO asset's `Is Multiplayer Mode` is off on both.
+3. Same party, launch again without leaving the menu. Expect: both load the match, and the flag is on for both.
+4. Back to the menu. On the host, use the online/offline indicator to go offline, then to reconnect. Expect: each time the
+   Authentication scene, then the menu. Never `Using existing party session` or `before game session create/join` in
+   the console, and no match session made.
+5. Party up again and launch. Expect: a normal match on both.
+6. Offline: play a match against AI, return to the menu, launch another. Expect: both matches start normally.
+7. In a match, cut the network until the disconnect notice shows, restore it, and press Reconnect if it is offered.
+   Expect: the menu, with a working host, and no match setup on the way.
+### 🔴 Previewing a shapeshifter world no longer loads every creature (`claude/fix-menu-load-freeze`, 2026-12-30, Bidipta) — NOT OPENED IN UNITY, NOT PLAYED, REF-COMPILED IN PART (player and editor: 0 errors in the changed files; 33 elsewhere, in files using Unity packages that session could not download)
+
+`Shapeshifter Shapes.asset` names its 2,028 species by key (Docs/PartySystem/BUGS.md, "B45 in the Toy Box").
+
+1. Open the project: no compile errors. Test Runner, EditMode: `ShapeshifterTests` all green.
+2. **Fresh editor start** (a second open in one session finds the assets in memory). Play from Bootstrap, online, in the
+   menu. Toy Box > Cell Selector > press **Volvox**. Expect its model within about a second. Before: about 16 s frozen.
+3. Press Switch: Volvox builds as before, with its flora and its colony. Stop Play: `net_logs.py show 1` lists no `stall`
+   near the press.
+4. Repeat step 2 for Kraken, Moth Court, Siphonophore, Showcase and Shapeshifters.
+5. Shapeshifters world: take the loose artifact with RB and stay within 60 units of a shapeshifter holding a real animal's
+   form for 2.5 s. It becomes that animal, with no visible hitch.
+### 🔴 Fauna prism scan: a creature's sense costs less among many prisms (`claude/fix-fauna-prism-scan-spikes`, 2026-12-30, Bidipta) — NOT COMPILED IN UNITY, NOT PLAYED, FRAME TIME NOT MEASURED
+
+**From** a capture on 2026-12-29 (Caleb's machine `belac`, Menu_Main, ~177,000 prism entities, 18 fps, window unfocused,
+a second preview camera on, so a worst case and not a clean number): `LightFauna.Tick.PrismScan` p95 59.8 ms, max
+69.9 ms; `LightFauna.Feed` max 57.5 ms.
+
+**What landed.** (1) `PrismSpatialIndex.QuerySphere` / `QuerySegment`: a bucket walk of more than 64 buckets runs as
+`BucketCapsuleScanJob` (Burst), same hits in the same order. An 82 u sense covers ~10,000 buckets; past ~10,000 index
+slots the query stops using the Burst linear pass and walked those buckets in managed code, per creature. (2)
+`FaunaPrismScan` (out of `LightFauna.UpdateBehavior`) skips work that cannot change the answer: a creature that does
+not graze ignores plain prisms before reading their transform, and a health prism that is neither nearer than the best
+meal nor inside the separation radius is not asked whether it is food. The next-bite search
+(`FindNearestEdibleInFeedingRange`) checks distance before food. Ranges, creatures, prisms and cadence are unchanged.
+
+**Checked without Unity:** `FaunaPrismScanTests` (new scan against the old loop) passes 12 of 12 on engine stubs, and
+fails on three deliberately broken copies of the scan. The new order test for the Burst walk has NOT run.
+`unity_refcompile`: editor configuration has no error in the changed files; the player configuration exits 1 on 33 errors, 0 of
+them in changed files (Unity packages that could not be downloaded), so the compile check is NOT complete.
+
+**Needs the editor:**
+- [ ] It compiles; EditMode `FaunaPrismScanTests` and `PrismSpatialIndexTests` pass (the new one is
+      `WideBucketWalk_MatchesTheManagedWalk_InOrder`).
+- [ ] Before and after, the same protocol twice, on the parent commit and on this one: Code Optimization Release, Burst
+      on, no second camera, window focused, Menu_Main played for the same time (10 minutes or more, so the cell
+      fills), then `capture fauna_before 15` / `capture fauna_after 15`, then
+      `python3 Tools/Build/perf_capture_report.py before.json after.json`. Compare `LightFauna.Tick.PrismScan` and
+      `LightFauna.Feed` (p95, max); `PrismSpatialIndex.BucketScan` and `.LinearScan` split the query from the loop.
+      Note the prism count in both: runs with different counts do not compare.
+- [ ] Menu and one fauna-heavy game: light fauna still graze, keep apart and hunt as before; same with a guest.
+
+**Still open:** each creature still reads the transform of every prism it may eat in range, and a bite still pays
+for the prisms it consumes. If `PrismScan` stays high while `BucketScan` is small, that read is what is left.
+### 🔴 A late join after a joust: the colony's carried members (`claude/fix-guest-creature-desync`, 2026-12-30, Bidipta) — NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN IN UNITY, NOT PLAYED
+
+**What landed.** Protocol 61: a colony's topology names the jousted members it still carries, so a guest who joins after the
+joust sees their prisms riding the body (`Docs/Multiplayer/BUGS.md`; hand test E8). Every player needs this build.
+**Proven without the editor.** The wire only (`ShapeshifterTests` ported to the ecology sync harness). Bearing the member is
+Unity-bound and never ran.
+
+1. Test Runner, Edit Mode, `ShapeshifterTests`: all pass.
+2. Host alone: Toy Box, Cell Selector, the shapeshifter cell. Joust one member off the kaiju (fly into its crystal faster
+   than it swims). Its limb withers and its prisms ride on at its station.
+3. NOW the second player joins (own MPPM tag, same build) and flies to the kaiju. Expect: the same prisms at the same
+   station as on the host, with no crystal and no limb there, nothing dropped or exploding as the guest arrives, and no
+   error in either console.
+4. The host shoots those prisms one at a time, then the guest shoots some of another carried member. Expect: each goes on
+   both screens.
+5. The host shoots a LIVING member to pieces, so the colony closes ranks. Expect: the carried prisms are left behind as a
+   skeleton at the same place on both screens.
+6. With both in from the start, joust a member. Expect: exactly as before (the limb withers on both, one crystal each).
+
+### 🔴 A guest killing swarm members (`claude/fix-guest-creature-desync`, 2026-12-30, Bidipta) — NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN IN UNITY, NOT PLAYED
+
+**What landed.** A guest no longer lays a member to replace one it just killed, and no longer reports the members it sheds
+to match the host as kills (`Docs/Multiplayer/BUGS.md`; hand test E9). No protocol change.
+**Proven without the editor.** `VirtualBodyWireTests` and the ecology sync harness; with the fix taken out, six cases fail.
+
+1. Test Runner, Edit Mode, `VirtualBodyWireTests`: all pass.
+2. Two players, same build, each with its own MPPM tag. Host: Toy Box, Cell Selector, the Swarm cell. The guest joins and
+   both fly to the same swarm. Turn on the Ecology log channel: each swarm logs its count every 10 s.
+3. The guest shoots ONE member. Expect: one member dies on each screen, one crystal on each, and for the next 10 s the
+   guest sees no new egg bloom followed by a second death.
+4. The guest shoots five or more quickly. Expect: both logs settle on the same count, lower by the number killed.
+5. Nobody shoots for two minutes. Expect: the two counts stay together and the swarm does not dwindle by one every second
+   or so (before the fix, any drop on the host could start that).
 ### 🔴 The import after a pull: 8,319 waiting cells moved out of `Assets/` into `Parked/` (`claude/intelligent-dijkstra-97cixu`, 2026-12-30, Yash) — NOT OPENED IN UNITY, IMPORT TIME NOT MEASURED
 
 Never opened in Unity: no editor is attached to a cloud session. What was run instead: every moved file is an exact rename (126,815 of them); no file left under `Assets/`, `Packages/` or `ProjectSettings/` contains the guid of a moved file (67,567 guids searched, text and binary); the handles, cell catalog, species catalog, meta and project checks pass; fourteen cells (six parked, the three half-listed, five listed) still equal their Python. `Assets/` went from 257,014 tracked files to 130,199. Files: `Tools/Build/cell_kit/parked.py`, `cell.py`, `Parked/README.md`.
@@ -239,6 +337,94 @@ What changed: `Assets/_Scripts/Controller/Arcade/SCARABRALLY.md`, "The 2026-12-2
 10. A client in a two-player match sees the same road, walls and scenery as the host, and NEEDLE in its own seat.
 11. Frame rate at I4 on a phone (about 2,640 laid prisms; the Blast Run field it replaces was 2,600-3,400).
 12. Replay (scene reload) and leaving the match: no road or scenery prism is left behind.
+### 🔴 The turn timer no longer sends an RPC after the network stops (`claude/fix-turn-timer-rpc-after-stop`, 2026-12-30, Bidipta) — NOT COMPILED IN UNITY, NOT PLAYED
+
+**What landed.** Bug Ledger E-b616bf230d (Zac, 2026-12-29): "Rpc methods can only be invoked after starting the
+NetworkManager!" from `NetworkTimeBasedTurnMonitor`. A network shutdown despawns a scene object and leaves it alive, and
+`TurnMonitorController.OnNetworkDespawn` dropped its turn-end subscription without stopping the monitors, so their loops
+ticked on. It now stops them. A timer that is not on the network shows its own time and sends nothing; the Joust and
+Astro League monitors had the same fault and got the same fix.
+
+**Proven without the editor.** The 3 tests pass headless on Amoebius; the controller one fails with the fix taken out. The two
+"sends no RPC" tests pass there either way (Amoebius does not refuse the RPC as Netcode does), so only Unity proves them.
+
+**Verify in editor.**
+- [ ] Test Runner, Edit Mode: `TurnMonitorNetworkStopTests` passes (3 tests).
+- [ ] Bloomrush, solo: once the timer is counting, stop Play. Repeat five times (it is a race with the one-second tick).
+      Expect: no "Rpc methods can only be invoked after starting the NetworkManager!" in the Console. Once more, leaving
+      through the pause menu to the main menu instead: same.
+- [ ] Bloomrush, two players (MPPM or two machines): both timers count down together, one second a tick, and the turn
+      ends at 0 on both, as before. Then the host stops Play mid-turn: no RPC error on either.
+- [ ] Joust and Astro League, two players: the joust count and the match clock (kickoff, a goal's pause, overtime) read the
+      same on both, as before; stopping the host mid-match logs no RPC error.
+### 🔴 Squirrel: the crystal becomes the boost ring for guests too (`claude/fix-squirrel-ring-morph-guest`, 2026-12-30, Bidipta) — REF-COMPILED, NOT COMPILED IN UNITY, NOT PLAYED, CAUSE LIKELY BUT NOT PROVEN
+
+**What landed.** `SquirrelCrystalMorph` takes the ring its own pickup laid (`CrystalPickupDispatch`, `PickupRingMatch`) instead
+of any ring within 60 u of the collect, which a fast guest had already flown past when its pickup came back from the host. The
+"no usable Shielded boost ring" warning now lists each ring it refused, the check that refused it and the distance. Where the ring
+is laid, its boost and its colours are unchanged. Record: `SQUIRREL_CRYSTAL_MORPH.md` §3.
+
+**Verify in editor.**
+1. Test Runner, EditMode: `PickupRingMatchTests` and `CrystalMorphPanelCensusTests` pass.
+2. Two machines, a host and a guest, both on Squirrel in Skim Race. On both, turn on FrogletTools ▸ Toolbox ▸ Logging ▸
+   CrystalMorph before the match.
+3. The guest threads at least ten rings at full boost. Each time the crystal opens and its plates fly to the ring ahead; the
+   crystal does not hang still and fade. The guest's console has no "no usable Shielded boost ring".
+4. To prove the cause: read the guest's "took ring #1 N u from the collect" lines. Distances over 60 are pickups the old
+   check refused. If all are under 60, the cause was something else.
+5. If the warning still appears, copy its "Rings refused" part: it names the check. "0 ring(s) seen" is a second pickup inside
+   0.15 s, which lays no ring by design.
+6. Both on the same team, taking crystals close together: each crystal goes to its own pilot's ring.
+7. By eye, on the guest: the plates can now fly well over 60 u in about 0.4 s. Does it read as the crystal becoming the ring?
+8. The host's own pickups, and solo play, look as before.
+### 🔴 B45: launch after a long time in the menu (`claude/fix-menu-trail-launch-freeze`, 2026-12-30, Bidipta) — NOT OPENED IN UNITY, NOT PLAYED, NO GAIN MEASURED
+
+**What landed.** The vessels' trail is cleared behind the launch splash in slices sized to frames of about 250 ms
+(`SceneExitReleasePacer`, `GenericPoolManager.ReleaseAllActivePacedAsync`), the host holds the load for it up to 25 s
+(was 4 s), and a guest clears its own trail in the same seconds. No trail is capped. Full entry: `Docs/PartySystem/BUGS.md`,
+"B45 on a launch after a long menu".
+
+**Verify in editor.**
+1. Test Runner, EditMode: `SceneExitReleasePacerTests` and `PrismPoolReuseTests` pass.
+2. Two players in one party, two machines if possible. Both fly in freestyle for 30 to 40 minutes (the diag overlay's
+   Trail row, "Cell prisms", should pass 100,000), then launch Skim Race. Expect: the splash stays up for up to about 25 s
+   longer than a fresh launch, both players arrive, nobody gets "Host disconnected".
+3. `python3 Tools/Build/net_logs.py show 1` afterwards. Expect on the host a `trailRelease` mark with "back in Ns" and a worst
+   frame under 1 s; no `stall` near 9 s on either player; no `relayDrop` or `clientLeft`. If it says "cut short", note how many
+   were left: the hold is too short or the destroy is dearer than 0.15 ms a prism.
+4. Launch within a minute of reaching the menu. Expect no longer a wait than before and no `trailRelease` mark.
+5. Fly any match, return to the menu, launch again, with one Squirrel and one Dolphin. Expect no old trail drawn in the next
+   scene, new trail at its right size, colour and shield state, and no red error.
+
+---
+### 🔴 The prism layout bakes are current again (`claude/kind-ride-uesyzd`, 2026-12-29) - NOT RUN IN UNITY
+
+**What landed.** `bake_prism_layouts.py` compiles and passes `--check` again. Harvest, Jackstraw and Shatterplane 1-4
+are re-baked (identical layouts; only the generator source hash in the header moved). Salvo's yards 1, 3 and 4 have a
+bake for the first time (yard 2 shares Boneyard 2's); until now the game generated them live. No Unity script changed.
+
+**Verify in editor.** `PrismLayoutBakeTests` passes. Play Salvo at I1, I3 and I4, and Harvest, Jackstraw and
+Shatterplane at any rung: no `[PrismLayoutBake]` warning in the console, and the arenas look as before.
+
+### 🔴 B36: a party outlasts a freeze of up to 20 s (`claude/awesome-edison-92t0hw`, 2026-12-30, Yash) — REF-COMPILED, NOT OPENED IN UNITY, NOT PLAYED
+
+**What landed.** `m_DisconnectTimeoutMS` on `NetworkManager.prefab` 10000 -> 20000. Garrett's host froze 11.8 s on
+28 Dec, kept its Relay link, and both guests bounced at 10 s: the cut was the transport's own timeout, since Relay keeps
+a frozen player bound while the others send to it. `FrameStallWatch`'s warning says which limit applies.
+`TransportTimeoutTests` (3, new) read the prefab. Full write-up: `Docs/PartySystem/BUGS.md`, B36 "Two limits, not one".
+
+**Verify in editor**
+- [ ] `TransportTimeoutTests` and `FrameStallWatchTests` pass (EditMode).
+- [ ] Open `NetworkManager.prefab`: Unity Transport > Disconnect Timeout MS reads 20000, and no scene overrides it.
+- [ ] Two machines or editor + MPPM Player 2, in a match: pause the HOST 15 s and resume. The guest carries on, no
+      `Host disconnected` bounce, no `clientLeft` on the host.
+- [ ] The same with the GUEST paused 15 s: no `clientLeft` / `leaverToAI` on the host.
+- [ ] Stop the guest's Play outright: the host's `clientLeft` and the AI takeover come about 20 s later (10 s before).
+      Stop the host instead: the guest bounces to its menu after about 20 s. Say if 20 s feels too long to wait.
+- [ ] A solo host paused 15 s is still dropped by Relay (`relayDrop`): unchanged, the limit that cannot move.
+
+**First-pass tuning.** 20 s is the smallest round value over the party-breaking freezes on record (11.8-17.9 s),
+not a measured optimum. Whether Netcode's state survives a 10-20 s gap cleanly is unproven.
 
 ### 🔴 B45 in Tollway: a filmed match that runs under 20 fps stops its live video (`claude/awesome-edison-92t0hw`, 2026-12-28, Yash) — REF-COMPILED (player and editor, 0 errors in project code), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED, CAUSE NOT PROVEN ON A GPU
 
@@ -307,6 +493,26 @@ is NOT proven: these changes close the silent exits found by reading, and the ma
       `joinPress <name>: asked to confirm leaving the party`; press again within 4 s and the join goes ahead.
 - [ ] A dropped host still shows its notice in the menu after the bounce ("Host disconnected"): it now comes from
       `ToastNotificationAPI`, so check it appears once and reads right.
+
+### 🔴 B69: joining a party whose host has just left (`claude/fix-join-host-loss-wait`, 2026-12-30, Bidipta) — NOT COMPILED IN UNITY, NOT PLAYED
+
+**What landed.** A join (Accept, Join, Spectate, Rejoin) ends as soon as its host is known to be lost, instead of waiting out its
+30 s limit. Cause and log: `Docs/PartySystem/BUGS.md` B69 (`bidipta-20261229_172122`).
+
+**Proven without the editor.** The wait logic, copied from the source into a small .NET program: a loss before the wait, a loss
+during it, our own shutdown, a replaced attempt, an ordinary timeout and a cancel.
+
+**Not run.** A Unity compile, the edit-mode tests, any play run. `unity_refcompile` could not resolve the Sessions SDK in the
+cloud session (its package host is blocked), so it failed on files this change does not touch.
+
+- [ ] The project compiles, and `PartyJoinHostLossTests` passes.
+- [ ] Two players, A and B, both in the menu. B presses JOIN on A; about 5 s later, while B's screen is still covered, A stops
+      Play. Expect: B is back in its own menu a few seconds after A goes, not 30 s later, and only once. B's log has one
+      `joinHostLost` mark and one `bounce`. A must go after B's client has started: too early gives the "party has ended" path.
+- [ ] The same with an invite from A that B accepts.
+- [ ] The same with B pressing SPECTATE while A is in a match.
+- [ ] Healthy joins, five times: B joins A and A stays. Expect: B lands in A's party each time, with no `joinHostLost` mark.
+- [ ] After a bounce, B can join another party or be invited at once.
 
 ### 🔴 B66: a one-way invite after a long freeze (`Ys-work`, 2026-12-28, Yash) — NOT COMPILED IN UNITY, NOT PLAYED
 
@@ -1956,6 +2162,20 @@ next one can be answered. Also fixed: three AI on one team came back as two on t
 - [ ] Put an AI on your own colour on purpose (its seat card, your team), Start, come back, open Slingshot again: that AI is still beside you.
 - [ ] Rampage: you on Ruby, all three AI moved to Jade. Start, come back, open Rampage again: still three AI on Jade.
 - [ ] If you ever fly a colour you did not pick: send the play records (Send to Claude) and say which race. `domainPicks` in that flight names the cause.
+## 🔴 Why a guest left the party (`claude/fix-guest-drop-before-launch`, 2026-12-30, Bidipta) — BUILDS AND ITS TESTS PASS HEADLESS ON AMOEBIUS; `unity_refcompile` INCOMPLETE (the Sessions SDK could not be downloaded; no error on a changed line); NOT OPENED IN UNITY, NOT PLAYED
+
+`Docs/PartySystem/BUGS.md` B68. Only the test log changed. Run `PartyDropReasonsTests`, `PartyPushAndVoidedReadTests` and
+`AbsenceStrikesTests` first. Then two players on this branch (two PCs, or the editor and one MPPM player with its own tag),
+the guest in the host's party in the menu. After each step the guest joins again. Stop Play on both, then
+`python3 Tools/Build/net_logs.py show 1`:
+- [ ] The host presses ✕ on the guest's party slot. Host: `partyKick <guest>: by OnKickSlotPressed`, then `partyRemove`,
+      then `clientLeft`. Guest: `linkClosed by this machine; ...` and `sessionLost removed from the session ...`. This is
+      the 29 Dec order; if the guest's marks differ, the SDK step in B68 is wrong.
+- [ ] The host presses ✕ on the guest's friends-panel row: the same, `by OnKickMemberClicked`.
+- [ ] The guest presses Leave on the party slots. Guest: `advertiseSolo leave`, `sessionLeft guest`, no `sessionLost`.
+      Host: `partyGone <guest>: the lobby service said they left or were removed`, no `partyKick`.
+- [ ] The host stops Play. Guest: `linkClosed` and a `bounce`.
+- [ ] A party that plays one Skim Race and returns writes none of these marks while nobody leaves.
 
 ## 🔴 Skim Race: scenery paint and the ring-seeing pilot (`claude/skim-race-env-colour-pilot`, 2026-12-29, Yash) — COMPILED OUTSIDE UNITY ONLY (`unity_refcompile` 0 project errors); EDIT-MODE TESTS NOT RUN, NOT PLAYED
 
@@ -1986,6 +2206,14 @@ next one can be answered. Also fixed: three AI on one team came back as two on t
 - [ ] As a guest in a hosted Skim Race the same holds (the mode reaches a guest by the config sync, after the
       vessel is up).
 - [ ] Scarab Rally: LB lights its course rings the same way (its row is in the same list).
+## 🔴 Configure panel: three teams stay three teams (`claude/relaxed-brahmagupta-lpo93k`, 2026-12-30, Bidipta) — NOT OPENED IN UNITY
+
+Tested on the no-Unity runner only.
+
+1. Slingshot: + AI on Jade, then take Gold yourself. The panel and the match show one pilot on each of Jade, Ruby, Gold.
+2. Put an AI on the same team as the card's own AI without moving yourself: the card's own AI stays where it is.
+3. Launch at intensity 4 with Record Insight Mode on: the load report's marks hold "Panel at Start: I4 ..." and
+   "Launched: I4 ...". No `[ArcadeLaunch]` error in the console.
 
 ## 🔴 Skim Race at 60 fps on built-in graphics (`Ys-work`, 2026-12-27, Yash) — COMPILED OUTSIDE UNITY ONLY; EDIT-MODE TESTS NOT RUN, NOT PLAYED, GAIN NOT MEASURED
 
@@ -44326,6 +44554,19 @@ Compiled outside the editor with Roslyn and Unity's own response files (0 errors
 - [ ] Run `RequireInterfaceAttributeTests` (EditMode): all pass (it now expects five consumers).
 - [ ] `git status` after the import shows no new `TesterWhatsNewPanel.cs.meta` or `Ark.meta` change.
 
+## 🔴 A freeze names its script, second try (2026-12-30, B45 on the Skim Race return, Bidipta)
+
+The 2 Dec version below never matched Unity's marker names (`Docs/PartySystem/BUGS.md`, "B45 on the return from Skim
+Race"). NOT OPENED IN UNITY: no editor was available, the edit-mode tests did not run. This only names the freeze; it
+does not fix it.
+
+- [ ] The project compiles; run `FrameStallWatchTests` (EditMode). `OurOwnMarkers_AreFoundByTheRecorders` is the one that needs the real engine.
+- [ ] **Quick check, one minute, one player:** turn the `NetworkFlow` log channel on, press Play, wait on the menu for 5 s after it opens. The Console says `[Net] Freeze markers recording: engine N, waits N, script callbacks N, our own markers N`. `our own markers` must be over 50.
+- [ ] Write down `script callbacks`. Over 100: every script is covered. 0: Unity does not offer them to recorders, only scripts with a `ProfilerMarker` can be named, and the next step is markers on the remaining ones.
+- [ ] The line does not end in "stopped at the ceiling of 2000".
+- [ ] Skim Race flies at the same frame rate as before; no hitch over about 50 ms at 3, 20 and 60 s after the scene opens (the top-ups).
+- [ ] Host a Skim Race with two guests and return to the menu, several times. After a freeze of 3 s or more, `net_logs.py show` prints `stallFrame` with a script or marker name after `ScriptRunBehaviourLateUpdate`.
+
 ## A freeze in an online editor session names its script (2026-12-02, B45 in Cleave)
 
 `StallFrameMarkers` now records each script's Update, FixedUpdate, LateUpdate, Start and trigger-callback markers in
@@ -46274,6 +46515,22 @@ run offline: every species grew whole, stayed still when finished and mended aft
 7. Spawn Matrix: the ten fungi, all four elements, garden sized. Mass wears its shields without them overlapping, Charge is all
    danger, Space is wide and thin. Thumbnails draw.
 8. Two players in one of the cells: each mushroom stands in the same place, at the same height and turn, on both screens.
+
+## 🔴 One picture of the world behind the other menu windows (2026-12-30, `claude/lucid-darwin-g7f77w`, NOT RUN IN UNITY)
+
+`HiddenWorldStill`, `WindowCoverSearch`, `ScreenSwitcher.WorldCover`. Run in Amoebius (Hangar, Port, Codex, Arcade, a game's
+window over it, Toy Box, Home between them): the picture comes and goes with each. Amoebius ignores `Camera.rect`, so the
+strip behind the top bar can only be judged in Unity. About 6 minutes, on a PC with built-in graphics; on a graphics card
+first type `menuworld still` in the Diagnostics overlay (Ctrl+D).
+
+- [ ] Frame rate with the Arcade open: `ab "menuworld live" "menuworld still" 20 4`. Write both in the 12-30 row of
+      `Docs/PERFORMANCE_OPTIMIZATION.md`. Then the Hangar, the Toy Box, the Port.
+- [ ] Open the Arcade, Arena, Toy Box, a toy, Voyage, Hangar, Port, Codex, Profile and the weekly leaderboard. **Pass:** the faint
+      world behind each has the same colours as with `menuworld live`, with no flash or black frame as it opens or closes.
+- [ ] The strip behind the top bar still moves, and is not stretched.
+- [ ] The picture holds the plants, the creatures and the cell's wall, not only the sky and the prisms.
+- [ ] Toy Box, a toy, fly it: the flight is drawn whole from its first frame. Same for a double tap on Home and a match started.
+- [ ] Resize the Game view with the Arcade open. **Pass:** the faint world fits the new shape.
 
 ## 🔴 Built-in GPUs: lighter graphics defaults, no live match video, no hidden Toy Box preview (2026-12-23, `claude/lucid-darwin-g7f77w`, NOT RUN IN EDITOR)
 
@@ -50533,11 +50790,11 @@ Seen in Amoebius, not opened in Unity. They wait to be listed; then Toy Box, Cel
 31. **He Had a Gold Collar and It Said His Name**: does the goose read?
 32. **You Are Allowed Wax but You Must Not Use a Hairpin**: does the moustache read?
 
-## 🔴 Lava lamp: biggest shielded prisms at half size (2026-12-29, `claude/relaxed-shannon-580yl3`, NOT RUN IN EDITOR)
+## 🔴 Lava lamp: biggest shielded prisms at 40% of their first size (2026-12-31, `claude/relaxed-shannon-580yl3`, NOT RUN IN EDITOR)
 
-Measured offline, not seen in the game. `Menu_Main`, default cell (Garland), fly the Squirrel. Mass creatures are the shielded ones.
+Measured offline, not seen in the game. `Menu_Main`, default cell (Garland), fly the Squirrel. Mass creatures are the shielded ones. Half size was played on 2026-12-30 and was still too big, so it is 20% smaller again.
 
-1. Mass shark and Mass QuadFish: are their shields about half as long as before, still sitting on the body, with no odd gaps?
+1. Mass shark and Mass QuadFish: are their shields about a fifth shorter than on 2026-12-30, still sitting on the body, with no odd gaps?
 2. Shark teeth, and the Time, Space and Charge forms: unchanged?
 3. Garland's gold super-shielded cubes (blossom centres, one over each terrace): a sensible size?
 4. Wander belt: do its shielded prisms still read as armour, the longest shell about 33 units?

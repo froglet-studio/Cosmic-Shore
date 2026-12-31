@@ -258,7 +258,7 @@ keeps the latest payload for each channel and sends it to late joiners right aft
     the orbit, the last closing of ranks, the death style, flags (inside the membrane, departing,
     swims a path), the radius it is easing to, and the ids of members that LEFT ALIVE since the last
     topology: a puppet lets those swim free, and kills every other member the host stops naming.
-    Member ids are the host's (`NextMemberId`, 0-127), not the layout index, so an absorbed member
+    Member ids are the host's (`NextMemberId`, 0-126; with `CarriedBit` set, a jousted member whose prisms the body carries, protocol 61), not the layout index, so an absorbed member
     and a daughter colony's members keep one id on every peer) and `WormTopologyState` (9 + 3 bytes a segment: the chain as host
     segment ids and roles, the death style, the tail whip). Members are not streamed: a member's or
     segment's prism loss rides the colony's stream id (`ColonyMemberPrism`: 7-bit member, 9-bit
@@ -290,6 +290,9 @@ to a population. Members per swarm are unchanged (Performance never changes the 
   there (a local proxy's `Fauna.ReportKill` runs; its client branch reaches the server's stats). The host is told
   (`FaunaStreamRequest.VirtualLoss`: the anchor, the member's element, the point) and sheds its own member nearest the
   point, of that element, WITHOUT credit - so the kill counts once.
+- Until the census shows that loss the guest does not lay to replace it (`PendingVirtualLosses`: let go when the census
+  drops, or after 4 s, so a loss the host never applies is laid back). Only a kill is reported: a member a puppet sheds
+  to match the census is not (`SwarmFauna.ShedProxy`).
 - What is each peer's own: every member's individual path inside the body (like a plant's shape).
 
 **The NCA creature** (`NcaCreatureFauna.Replication.cs`):

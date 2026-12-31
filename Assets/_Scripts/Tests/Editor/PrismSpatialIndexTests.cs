@@ -659,6 +659,68 @@ namespace CosmicShore.Tests
             }
         }
 
+        /// <summary>
+        /// A walk of more than 64 buckets runs as BucketCapsuleScanJob. Callers depend on the ORDER as well as the set (a
+        /// creature's mouthful takes the first few in range), so it must equal the managed walk it replaced, kept here.
+        /// </summary>
+        [Test]
+        public void WideBucketWalk_MatchesTheManagedWalk_InOrder()
+        {
+            var rng = new System.Random(20261230);
+            Vector3 Point(float half) => new(
+                ((float)rng.NextDouble() * 2f - 1f) * half,
+                ((float)rng.NextDouble() * 2f - 1f) * half,
+                ((float)rng.NextDouble() * 2f - 1f) * half);
+            var prisms = new List<Prism>();
+            for (int i = 0; i < 900; i++) prisms.Add(SpawnRegisteredPrism(Point(30f)));
+            // Removals, restores and moves shuffle the chains inside the buckets.
+            for (int i = 0; i < 900; i += 7) _index.MarkDestroyed(prisms[i].SpatialIndexId);
+            for (int i = 0; i < 900; i += 21) _index.MarkRestored(prisms[i].SpatialIndexId);
+            for (int i = 3; i < 900; i += 11) _index.UpdatePosition(prisms[i].SpatialIndexId, Point(30f));
+
+            var buckets = Field<NativeParallelMultiHashMap<Unity.Mathematics.int3, int>>("_buckets");
+            var spatial = Field<NativeArray<PrismSpatialData>>("_spatial");
+            var slots = Field<Prism[]>("_prisms");
+
+            for (int q = 0; q < 40; q++)
+            {
+                Vector3 a = Point(20f), b = q % 2 == 0 ? a : a + Point(8f);
+                float radius = 13f + q * 0.2f;
+                var min = (Unity.Mathematics.int3)Unity.Mathematics.math.floor(
+                    ((Unity.Mathematics.float3)Vector3.Min(a, b) - radius) / PrismSpatialIndex.BucketSizeMeters);
+                var max = (Unity.Mathematics.int3)Unity.Mathematics.math.floor(
+                    ((Unity.Mathematics.float3)Vector3.Max(a, b) + radius) / PrismSpatialIndex.BucketSizeMeters);
+                int walked = (max.x - min.x + 1) * (max.y - min.y + 1) * (max.z - min.z + 1);
+                Assert.That(walked, Is.InRange(65, _index.HighWaterMark), "this query would not take the Burst walk");
+
+                Unity.Mathematics.float3 from = a, along = (Unity.Mathematics.float3)b - from;
+                float lengthSq = Unity.Mathematics.math.lengthsq(along);
+                var expected = new List<Prism>();
+                for (int x = min.x; x <= max.x; x++)
+                for (int y = min.y; y <= max.y; y++)
+                for (int z = min.z; z <= max.z; z++)
+                {
+                    if (!buckets.TryGetFirstValue(new Unity.Mathematics.int3(x, y, z), out int idx, out var it)) continue;
+                    do
+                    {
+                        var s = spatial[idx];
+                        if ((s.Flags & PrismFlags.JobSkipMask) != PrismFlags.JobPassValue) continue;
+                        if (PrismSpatialIndex.DistanceToSegmentSq(s.Position, from, along, lengthSq) > radius * radius)
+                            continue;
+                        expected.Add(slots[idx]);
+                    } while (buckets.TryGetNextValue(out idx, ref it));
+                }
+
+                Assert.IsNotEmpty(expected, "an empty query tests nothing");
+                if (q % 2 == 0) _index.QuerySphere(a, radius, _results);
+                else _index.QuerySegment(a, b, radius, _results);
+                CollectionAssert.AreEqual(expected, _results, $"query {q}, r={radius}");
+            }
+        }
+
+        T Field<T>(string name) => (T)typeof(PrismSpatialIndex)
+            .GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(_index);
+
         // ProjectileSweepBatch skips a round's QuerySegment when SegmentsOccupied says 0, so a 0 must mean
         // QuerySegment finds nothing - on the bucket walk, and with a destroyed prism in the field.
         [Test]

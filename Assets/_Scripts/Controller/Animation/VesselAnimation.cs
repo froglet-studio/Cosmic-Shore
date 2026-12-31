@@ -485,8 +485,11 @@ namespace CosmicShore.Gameplay
             }
         }
 
+        static readonly Unity.Profiling.ProfilerMarker s_lateUpdateMarker = new("VesselAnimation.LateUpdate");
+
         protected virtual void LateUpdate()
         {
+            using var stallScope = s_lateUpdateMarker.Auto();
             for (int i = 0; i < _elementShapes.Count; i++)
             {
                 var shape = _elementShapes[i];

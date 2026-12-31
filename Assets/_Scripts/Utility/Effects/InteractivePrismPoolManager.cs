@@ -1,3 +1,4 @@
+using CosmicShore.ECS;
 using CosmicShore.Gameplay;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -12,9 +13,11 @@ namespace CosmicShore.Utility
         [SerializeField] private ScriptableEventNoParam OnResetForReplay;
         [SerializeField] private ScriptableEventBool OnSceneTransition;
 
-        /// <summary>Milliseconds a frame one pool spends handing its trail back at a scene exit. A field, not a
-        /// constant, so a measurement can set it (0 hands back 32 a frame, near the old fixed 100).</summary>
-        public static float SceneExitReleaseMsPerFrame = 12f;
+        // One allowance for every trail pool: they release in the same frames, so they share the frame.
+        static SceneExitReleasePacer s_pacer = new();
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetPacer() => s_pacer = new SceneExitReleasePacer();
 
         static readonly System.Collections.Generic.List<InteractivePrismPoolManager> s_live = new();
 
@@ -31,15 +34,22 @@ namespace CosmicShore.Utility
         }
 
         /// <summary>
-        /// Every live trail pool starts handing its prisms back, a time slice a frame. For a guest, when the
-        /// host's scene load arrives: the SOAP scene-transition event below is local to the host, so a guest's
-        /// pools used to release everything in one go inside the load's frame (1.15 s for 57,000 prisms,
-        /// Docs/PartySystem/BUGS.md B45).
+        /// Every live trail pool starts handing its prisms back, a slice a frame. For a guest: the SOAP
+        /// scene-transition event below is local to the host, so a guest's pools used to release everything in one
+        /// go inside the load's frame (1.15 s for 57,000 prisms, Docs/PartySystem/BUGS.md B45). Called when its
+        /// launch splash goes up, so it works through the host's hold, and again when the host's load arrives, for
+        /// what was laid in between.
         /// </summary>
         public static void BeginReleaseAllForSceneExit()
         {
             for (int i = 0; i < s_live.Count; i++)
-                if (s_live[i]) s_live[i].ReleaseAllActiveBudgetedAsync(SceneExitReleaseMsPerFrame).Forget();
+                if (s_live[i]) s_live[i].BeginSceneExitRelease();
+        }
+
+        void BeginSceneExitRelease()
+        {
+            s_pacer.BeginCovered();
+            ReleaseAllActivePacedAsync(s_pacer).Forget();
         }
 
         private void OnEnable()
@@ -74,7 +84,7 @@ namespace CosmicShore.Utility
             // Release all active prisms back to pool before scene unload
             // to prevent visual artifacts from leaking across scene transitions.
             if (!isLoading)
-                ReleaseAllActiveBudgetedAsync(SceneExitReleaseMsPerFrame).Forget();
+                BeginSceneExitRelease();
         }
 
         private void HandleActiveSceneChanged(Scene oldScene, Scene newScene)
@@ -83,6 +93,9 @@ namespace CosmicShore.Utility
             // Works on both host and client - critical for clients where the
             // SOAP OnSceneTransition event never fires (Netcode drives their scene load).
             ReleaseAllActive();
+
+            // Whatever a paced release still holds goes on under the next scene, at the small slice.
+            s_pacer.EndCovered();
         }
 
         public override Prism Get(Vector3 position, Quaternion rotation, Transform parent = null, bool worldPositionStays = true)
@@ -103,6 +116,22 @@ namespace CosmicShore.Utility
         protected override void OnReturnedToPool(Prism instance)
         {
             if (instance) instance.OnReturnToPool -= Release;
+        }
+
+        static readonly System.Collections.Generic.List<PrismRenderHandle> s_discardedHandles = new();
+
+        // The companion entities go in one structural change. Left to Prism.OnDisable and OnDestroy, each is hidden
+        // and then destroyed by a change of its own.
+        protected override void OnDiscardingOverflow(System.Collections.Generic.List<Prism> items)
+        {
+            s_discardedHandles.Clear();
+            for (int i = 0; i < items.Count; i++)
+            {
+                s_discardedHandles.Add(items[i].RenderHandle);
+                items[i].RenderHandle = PrismRenderHandle.Invalid;
+            }
+            PrismRenderService.DestroyBatch(s_discardedHandles);
+            s_discardedHandles.Clear();
         }
 
         public override void Release(Prism instance)
