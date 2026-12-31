@@ -454,8 +454,11 @@ namespace CosmicShore.UI
 
         internal string ElementName(Element e) => _rules.ElementName(e);
 
+        static readonly Unity.Profiling.ProfilerMarker s_updateMarker = new("VoyageBoard.Update");
+
         void Update()
         {
+            using var stallScope = s_updateMarker.Auto();
             float dt = Time.unscaledDeltaTime;
             _crew.Tick(dt);
             if (_page == Page.Sea)

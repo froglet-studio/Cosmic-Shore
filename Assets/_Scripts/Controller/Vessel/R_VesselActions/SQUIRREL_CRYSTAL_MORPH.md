@@ -122,7 +122,7 @@ Squirrel hull touches an omni crystal
               SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner
                 └─ SpawnableRings → BoostRingBuilder.LayRing → RingLaid
                       └─ SquirrelCrystalMorph.OnRingLaid
-                            filters: same domain · Shielded · within ringCaptureRadius
+                            PickupRingMatch: laid by THIS pickup · same domain · Shielded
                             CrystalMorphMeshBuilder.TryBuild(cage, 8 octahedra)
                             prism.SetOwnerHidden(true) × 8
                             ONE stamp: _CrystalMorph = (PrismClock.Now, geometry s, stagger)
@@ -145,6 +145,19 @@ swallowed its ring), held the crystal's body for `targetGraceSeconds` and faded 
 omni crystal with no collider on every screen but the collector's (seen host-side when a joined
 client's Squirrel collected). Elemental crystals took the same path and had the same double run.
 
+**A ring is matched by PICKUP, never by distance (2026-12-30).** `VesselImpactor.ExecuteOmniCrystalImpact`
+opens a `CrystalPickupDispatch` scope; the ring is laid synchronously inside it (`AOEBlockSpawner` has no
+delay before its first ring), so `BoostRingBuilder` stamps the pickup's id on the `BoostRingLay` and the
+morph takes the ring with its own id. Until then the ring had to stand within `ringCaptureRadius` (60 u) of
+the collect. A guest runs its own pickup's effects one round trip after collecting, and the ring is laid at
+the ship, so a fast guest's own ring failed that test and the crystal faded out: 64 and 67 "no usable
+Shielded boost ring" warnings for one guest and 27 for another in the playtests of 28 and 29 December,
+against 0-1 on hosts. Over 190 omni pickups in that week's Skim Race recordings, the ring would stand over
+60 u away for 27% at a 0.25 s delay, 44% at 0.3 s, 61% at 0.4 s and 72% at 0.5 s. The delay itself was never
+recorded, so the cause is LIKELY, not proven. The warning now names, for each ring it refused, the check and
+the distance. The id is local to a machine and is not sent. On a guest the plates still fly from where the
+crystal was to where the ring really is, which can be a long way.
+
 **The morph does not lay the ring, and must not.** One authority for the ring; if it never comes
 (the explosion effect's 0.15 s anti-spam cooldown swallows a second pickup), the morph holds the
 crystal still for `targetGraceSeconds`, then fades it out with a warning that names the sibling.
@@ -163,6 +176,7 @@ crystal still for `targetGraceSeconds`, then fades it out with a warning that na
 | `R_VesselActions/SquirrelCrystalMorph.cs` | the ring target: listen, measure the shields, hold, settle, reveal |
 | `…/Abstract Effect Types/VesselOmniCrystalRetirementSO.cs` | the per-hull slot's type |
 | `…/Vessel Crystal Effects/SquirrelCrystalMorphByCrystalEffectSO.cs` + `_SO_Assets/…/SquirrelCrystalMorphByCrystal.asset` | the Squirrel's retirement, wired in `SquirrelImpactorDataContainer` |
+| `R_VesselActions/PickupRingMatch.cs` + `ImpactEffects/Impactors/CrystalPickupDispatch.cs` | which laid ring is this pickup's own; `Tests/Editor/PickupRingMatchTests.cs` |
 | `Controller/Environment/Spawning/BoostRingBuilder.cs` | `RingLaid` + `BoostRingLay`, listener isolated |
 | `ImpactEffects/Impactors/{OmniCrystalImpactor,VesselImpactor,CrystalImpactData}.cs` | husk suppression, retirement-first dispatch, `Origin` carry |
 | `Tests/Editor/CrystalMorphPanelCensusTests.cs` | twelve census gates (incl. the full 64-face ring) |
@@ -186,7 +200,7 @@ duration (`Docs/ECOSYSTEM.md` §31).
 | `fillerPhase` | 0 | struts and rims absorbed first |
 | `panelPhaseStart` / `panelPhaseEnd` | 0.55 / 1 | each shield assembles face by face across this band |
 | `targetGraceSeconds` | 1.5 | how long to wait for the ring |
-| `ringCaptureRadius` | 60 | how far a ring may be from the collect and still be this pickup's |
+| `ringCaptureRadius` | 60 | not read by the Squirrel (it matches by pickup, §3); the other waiting morphs use it |
 
 Inspection: set `duration` to 9 (20×) on the asset; every other timing is a fraction of it.
 

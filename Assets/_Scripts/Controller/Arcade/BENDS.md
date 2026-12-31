@@ -445,6 +445,23 @@ nothing. The mode was written before silence and its AI did not know. Two reads 
 Not done: a silenced AI still flies to crystals (it has no other objective in this mode), so it can still waste one.
 Not run in the Unity editor.
 
+### 2026-12-27 - the AI's numbers live in an asset, so they can be trained
+
+The aim dials were fields on the scene's controller, where a search cannot reach them. They are `BendsSettings.asset`
+now (`BendsSettingsSO`, written by `author_bends_assets.py`), with the same values, so nothing about the AI changes:
+
+| Was, on the scene | Now, in the asset | A search may move it |
+|---|---|---|
+| `aiAimRetargetSeconds` | `aiRetargetSeconds` 1.25 | yes |
+| `aiAimLeadSeconds` | `aiInterceptLeadSeconds` 0.35 | yes |
+| `aiAimMaxRange` | `aiMaxRange` 2400 | yes |
+| `aiAimSilencedFocus` | `aiSilencedFocus` 2 | yes |
+| `aiAimHumanFocus` | `aiHumanFocus` 3 | no: a design call about people, which a match of AIs cannot score |
+| `aiAimBlastReach`, `aiAimBlastDuration` | `blastReach` 2400, `blastDuration` 2.7 | no: they mirror the weapon, so they carry no `ai` prefix; the generator fails if the prefab moves |
+
+The names in the sections above are the old ones. The order of the training, and what blocks it, is
+`Docs/ElementalLoop/DOLPHIN_KIT_PLAN.md` section 2.2. NOT compiled, tested or run in Unity.
+
 ---
 
 ## Everyone starts at zero

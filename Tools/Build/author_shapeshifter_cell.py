@@ -498,8 +498,9 @@ ECOLOGY_STEPS_A_SECOND = 20  # the lab's controller steps a game second (its tim
 
 
 def shapes_asset(forms):
-    ref = lambda g: f"{{fileID: 11400000, guid: {g}, type: 2}}" if g else "{fileID: 0}"
-    rows = "".join(f"  - Form: {name}\n" + "".join(f"    {e}: {ref(g.get(e))}\n" for e in ELEMENTS)
+    # by KEY, in the order Charge, Mass, Space, Time (ShapeshifterLibraryAsset.Species): as references these rows loaded
+    # 29,700 files with any world that has a shapeshifter in it (Docs/ON_DEMAND_ASSETS.md)
+    rows = "".join(f"  - Form: {name}\n    ElementKeys:\n" + "".join(f"    - {g.get(e, '')}\n" for e in ELEMENTS)
                    for name, g in species_rows(forms))
     return arboretum.HEADER % (guid("script:ShapeshifterLibraryAsset"), "Shapeshifter Shapes") + (
         f"  library: {{fileID: 4900000, guid: {meta_guid(LIBRARY)}, type: 3}}\n"
