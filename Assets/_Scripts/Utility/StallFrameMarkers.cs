@@ -33,10 +33,10 @@
 //   - Census says how many of each kind are recording, and a script-phase stall no script marker explains says so.
 // Whether Unity lists its "[Invoke]" markers to recorders is not documented: the census in the record answers it.
 //
-// THE NAMES, NOT ONLY THE CONTAINERS (2026-12-31, the return to the menu): in 20 recorded returns the eight longest
-// markers were always the engine's nested containers (PlayerLoop > EarlyUpdate.UpdatePreloading > ... > AwakeFromLoad),
-// so about 1 s of Start() calls and 1 s of Awake() calls never named a script. Scripts now have their own short list
-// after the engine's, Awake and OnEnable are recorded too
+// THE NAMES, NOT ONLY THE CONTAINERS (2026-12-31, the return to the menu): a load frame of 4.7 s holds about 1 s of
+// Start() and 1 s of Awake() calls. Even with the names matched, each script is far shorter than the engine's nested
+// containers (PlayerLoop > EarlyUpdate.UpdatePreloading > ... > AwakeFromLoad), which fill the list. So scripts have
+// their own short list after the engine's, Awake and OnEnable are recorded too
 // (last, so the ceiling never costs another marker its place), and the load report reads the same markers for each of its
 // stalls (ReadLastFrame).
 //

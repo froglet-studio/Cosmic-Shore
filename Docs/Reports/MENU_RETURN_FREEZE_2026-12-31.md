@@ -63,13 +63,16 @@ runs beside the world's build, which finishes later.
    card although the step before had just measured all of them. It now does so only if something sticks out. Small.
 3. **The load report names the time.** New lines for everything in section 2, plus "First frame after the scene load",
    which takes that frame's time back from any wait that started inside it. Older reports read exactly as before.
-4. **Frozen frames name scripts.** The mark listed the eight longest markers, and those were always the engine's nested
-   containers. Scripts now get their own list, `Awake` and `OnEnable` are included, and every frame over 150 ms in a load
-   report carries the same line.
+4. **Frozen frames name scripts.** None of the 20 recorded returns named one, because Unity's names end in ` [Invoke]`
+   and the old test did not match them, so no script was recorded at all (found and fixed on Ys-work, `5a3d64be07`; an
+   earlier version of this note gave a wrong reason). Scripts now also get their own list, since each is far shorter
+   than the engine's containers, `Awake` and `OnEnable` are included, and every frame over 150 ms in a load report
+   carries the same line.
 
 **Checked in Amoebius**, old code against new, Slingshot → menu: the world starts building 66 ms after the player is
-ready instead of 1,366 ms, and unnamed time went from 4,443 ms to 19 ms. Skim Race: 41 ms unnamed. **The 0.7 s saving is
-not measured**: Amoebius counts waits in frames, not seconds. No Unity editor has run any of this.
+ready instead of 1,366 ms, and unnamed time went from 4,443 ms to 19 ms. Skim Race: 41 ms unnamed. Run again
+with Ys-work merged in: 66 ms and 17 ms after Slingshot, 75 ms and 29 ms after Skim Race. **The 0.7 s saving is not
+measured**: Amoebius counts waits in frames, not seconds. No Unity editor has run any of this.
 
 ## 4. What needs a measurement in Unity
 
@@ -79,7 +82,7 @@ windows, play online, and do two returns each from Slingshot and Skim Race. Stop
 | Question | Where to read it | What it decides |
 |---|---|---|
 | Did the return get about 0.7 s shorter? | The gap between "Client ready" and the world's lay: under 0.1 s | Keeps or reverts change 1 |
-| Which scripts hold `Start` and `Awake`? | The big frame's `scripts:` list | If `ArcadeExploreView.Start()` is over 100 ms, fill those grids when their window first opens |
+| Which scripts hold `Start` and `Awake`? | The big frame's `scripts:` list. The record's `stallMarkers` line must show more than 0 script callbacks; at 0, Unity does not offer them and only our own markers are named | If `ArcadeExploreView.Start()` is over 100 ms, fill those grids when their window first opens |
 | How much is text? | The `TMP` markers of the big frame | Over 500 ms: build off-screen windows' texts later, spread over frames |
 | Is our own collect redundant? | "Covered garbage collect" | Unity has already collected in the swap. Before removing ours, check that no collect over 50 ms lands in the first minute of the menu |
 | What is in the cover's last frame, the second frame, and Skim Race's early frame? | Their stall lines | Names three blocks of 0.3 to 2 s each |
