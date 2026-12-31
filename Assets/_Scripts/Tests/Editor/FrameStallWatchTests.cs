@@ -63,7 +63,10 @@ namespace CosmicShore.Tests
         [TestCase("Assembly-CSharp.dll!::VisibilityFlushHost.LateUpdate() [Invoke]", "Scripts", true, StallFrameMarkers.Kind.ScriptCallback)]
         [TestCase("FMODUnity.dll!FMODUnity::RuntimeManager.Update() [Invoke]", "Scripts", true, StallFrameMarkers.Kind.ScriptCallback)]
         [TestCase("Assembly-CSharp.dll!CosmicShore.Gameplay::ImpactorBase.OnTriggerEnter() [Invoke]", "Scripts", true, StallFrameMarkers.Kind.ScriptCallback)]
-        [TestCase("Assembly-CSharp.dll!CosmicShore.Gameplay::Prism.Awake() [Invoke]", "Scripts", true, StallFrameMarkers.Kind.None)]
+        [TestCase("Assembly-CSharp.dll!CosmicShore.Gameplay::Prism.Awake() [Invoke]", "Scripts", true, StallFrameMarkers.Kind.LoadCallback)]
+        [TestCase("KitText.OnEnable()", "Scripts", true, StallFrameMarkers.Kind.LoadCallback)]
+        [TestCase("KitText.OnEnable()", "Scripts", false, StallFrameMarkers.Kind.None)]
+        [TestCase("Assembly-CSharp.dll!CosmicShore.Gameplay::Prism.OnDestroy() [Invoke]", "Scripts", true, StallFrameMarkers.Kind.None)]
         [TestCase("Skimmer.FixedUpdate()", "Scripts", true, StallFrameMarkers.Kind.ScriptCallback)]
         [TestCase("CustomCameraController.LateUpdate", "Scripts", true, StallFrameMarkers.Kind.OwnMarker)]
         [TestCase("PrismRender.VisibilityFlush", "Scripts", true, StallFrameMarkers.Kind.OwnMarker)]
@@ -108,7 +111,7 @@ namespace CosmicShore.Tests
             Frame(11.8);
             _markers = System.Array.Empty<System.Collections.Generic.KeyValuePair<string, long>>();
             Frame(0.02);
-            Assert.AreEqual($"PlayerLoop 11836 ms; PreLateUpdate.ScriptRunBehaviourLateUpdate 11761 ms; {script} 11700 ms",
+            Assert.AreEqual($"PlayerLoop 11836 ms; PreLateUpdate.ScriptRunBehaviourLateUpdate 11761 ms | scripts: {script} 11700 ms",
                 FrameMarks().Single());
         }
 
@@ -139,6 +142,38 @@ namespace CosmicShore.Tests
 
             Frame(0.02);
             Assert.AreEqual(1, FrameMarks().Length, "one mark per stall");
+        }
+
+        // The return to the menu, 2026-12: twenty recorded freezes named only the engine's nested containers, because each
+        // script's Start was far below 5% of the frame.
+        [Test]
+        public void AStall_NamesItsLargestScripts_AfterTheEnginesContainers()
+        {
+            Frame(0.02);
+            _markers = new[]
+            {
+                Ms("PlayerLoop", 4600), Ms("EarlyUpdate.UpdatePreloading", 3100), Ms("EarlyUpdate.ScriptRunDelayedStartupFrame", 980),
+                Ms("ScreenSwitcher.Start()", 40), Ms("ArcadeExploreView.Start()", 120), Ms("KitText.OnEnable()", 60), Ms("CreditsModal.Start()", 4),
+            };
+            Frame(4.7);
+            _markers = System.Array.Empty<System.Collections.Generic.KeyValuePair<string, long>>();
+            Frame(0.02);
+            CollectionAssert.AreEqual(
+                new[] { "PlayerLoop 4600 ms; EarlyUpdate.UpdatePreloading 3100 ms; EarlyUpdate.ScriptRunDelayedStartupFrame 980 ms" +
+                        " | scripts: ArcadeExploreView.Start() 120 ms; KitText.OnEnable() 60 ms; ScreenSwitcher.Start() 40 ms" },
+                FrameMarks(), "scripts are ranked among themselves; one under 10 ms is left out");
+        }
+
+        [Test]
+        public void ReadingOneFrameForTheLoadReport_LeavesTheStallBeingFoldedAlone()
+        {
+            Frame(0.02);
+            _markers = new[] { Ms("PlayerLoop", 4600) };
+            Frame(4.7);
+            Assert.AreEqual("PlayerLoop 4600 ms", StallFrameMarkers.ReadLastFrame(4.7));
+            _markers = new[] { Ms("PlayerLoop", 30) };
+            Frame(0.03);
+            CollectionAssert.AreEqual(new[] { "PlayerLoop 4630 ms" }, FrameMarks());
         }
 
         [Test]

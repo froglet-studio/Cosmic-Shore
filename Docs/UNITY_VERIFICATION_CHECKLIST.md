@@ -2240,6 +2240,8 @@ Tested on the no-Unity runner only.
 2. Put an AI on the same team as the card's own AI without moving yourself: the card's own AI stays where it is.
 3. Launch at intensity 4 with Record Insight Mode on: the load report's marks hold "Panel at Start: I4 ..." and
    "Launched: I4 ...". No `[ArcadeLaunch]` error in the console.
+4. Scarab Rally, on its own with AI: launch once at intensity 4, go back to the menu, and when the card re-opens on 4
+   press Start without touching anything. The pause menu's setup line reads "Intensity 4".
 
 ## 🔴 Skim Race at 60 fps on built-in graphics (`Ys-work`, 2026-12-27, Yash) — COMPILED OUTSIDE UNITY ONLY; EDIT-MODE TESTS NOT RUN, NOT PLAYED, GAIN NOT MEASURED
 
@@ -51133,3 +51135,17 @@ the card's preview. Verified outside Unity only: the reference compile, and
 - [ ] One race per intensity with AI Scarabs: they finish, and stay on the road through the corner rings.
 - [ ] Two machines (or MPPM) with the switch on: both peers see the same road under the same rings.
 - [ ] The arcade card's preview shows the new laps' rings (it follows `ScarabRallyTrackForgeData.Confirmed`, true).
+
+## 🔴 The return to the menu: shorter hold, named freezes (2026-12-31, `claude/festive-davinci-s01a56`, NOT RUN IN EDITOR)
+
+The menu's cell no longer waits 0.75 s before building its world on a return from a match, the Arcade and Arena grids are
+measured once less, and load reports and frozen-frame marks name scripts. Compiled outside Unity, run in Amoebius. The
+time saved and the marker names need the editor (`Docs/Reports/MENU_RETURN_FREEZE_2026-12-31.md` section 4).
+
+- [ ] Release code optimization, no other Unity open, online: return to the menu twice from Slingshot and twice from Skim
+      Race. The loading screen dissolves into a finished world: no prisms appearing late, no audio break-up.
+- [ ] In those load reports the lay starts under 0.1 s after "Client ready", and "Unattributed" is under 0.3 s.
+- [ ] The biggest stall's `work` line has a `PlayerLoop` close to the stall's length and a `scripts:` list.
+- [ ] A cold boot still shows the menu as before; a guest returning with the host sees the finished world too.
+- [ ] The Arcade and Arena grids scroll to their last card, and the last card can be pressed.
+- [ ] Test Runner, EditMode: `LoadInsightsAttributionTests`, `FrameStallWatchTests`, `BootRevealBeforeHostTests`.

@@ -277,14 +277,25 @@ seat and domain counts, a pilot's hull, an AI's hull, and every field of the com
    base and found all four failing there too, none introduced by this branch. `check_agent_first.py` names six
    oversize files and one string-named lookup, none of them a file this branch changes. Both reference compiles pass.
 
-**Open: "I choose intensity 4, it played intensity 1" (Bidipta, 2026-12-30).** Not reproduced and its cause is not
-known. One uploaded match has both of that day's symptoms: Yash's Slingshot of 2026-12-30 05:29:06 (`Ys-work`
-158e20e540), intensity 1, the pilot and one AI on Gold and the other AI on Jade, between an intensity 3 and an
-intensity 4 match with one pilot a team. No report says what the panel showed. (Its teams were traced on `Ys-work`
-the same day to Add AI, `LaunchColourPickTests`; its intensity was not.) Since this branch every launch from the
-panel writes "Panel at Start: ..." and "Launched: ..." into its load report's marks, and logs an error when they
-differ (`ArcadeGameConfigureModal.LaunchRecord.cs`). Read those first when it is reported again: a load report with no
-"Panel at Start" mark was launched by another route (the end screen's breath button, a replay, a voyage).
+**"The panel said intensity 4, it played intensity 1" (Bidipta, 2026-12-30, Slingshot; Bidipta and Yash, 2026-12-31,
+Scarab Rally, "we just clicked Start"). One way it happens was found and is closed; whether it is what they hit is not
+proven.** Until row 14's fix (in `Ys-work` since 2026-12-31 00:53 UTC) a host whose party list named it somebody's
+guest skipped the whole launch write at Start. If the shared intensity had been put back to 1 while the card was open,
+the match launched on that 1: `SHOWN -> LAUNCHED intensity: 4 -> 1`, reproduced on the rig with the fix taken out.
+Both conditions are needed. With the fix in, Start always writes what the panel shows.
+
+- Test: `ScarabRally_ReopenedOnFour_AndStartedUntouched_LaunchesFour`, four cases (the menu's seed while the card is
+  open or not, the party list stale or not). All pass on `Ys-work`; the case with both fails without the fix.
+- Real play on Amoebius, `Ys-work` a45b11ee63, a card remembered at 4 and started untouched, from a fresh start and
+  again after returning to the menu from that match: shown, launched and seated all 4, both times.
+- Not known: what put the 1 back while their card was open, and whether their party list was stale. No uploaded match
+  shows it. Yash's Scarab Rally of 2026-12-31 00:09:51 IST is recorded at 4 and was built at 4 (13 rings a lap, mouth
+  radius 22). An earlier trace, Yash's Slingshot of 2026-12-30 05:29:06 (`158e20e540`), has intensity 1 and no record
+  of what the panel showed.
+- If it is seen again on a build with the fix: the pause menu's setup line names the match's intensity, and the load
+  report's marks "Panel at Start: ..." and "Launched: ..." (`ArcadeGameConfigureModal.LaunchRecord.cs`) say which side
+  was wrong. A load report with no "Panel at Start" mark was launched by another route (the end screen's breath
+  button, a replay, a voyage).
 
 ## 7. Not covered, and why
 
