@@ -34,7 +34,7 @@ game where appropriate. Dolphin uses its jaw silhouette to good effect in its sp
 8. **The sheet's BEFORE must come from HEAD, not disk**, or the first write erases its own comparison
    (the first `--check` after writing drew new vs new). `author.py committed()` reads `git show`.
 9. **A spent generator must stand down on the files the kit now owns and keep the rest**:
-   `author_manta_icon_placeholders.py` keeps the metas and folder metas; `author_urchin_hud.py`
+   `author_manta_icon_placeholders.py` kept the metas and folder metas (retired 2026-12-31, nothing left to write); `author_urchin_hud.py`
    keeps the metas, the HUD variant and the charge-ring gauge. Both `--check` clean, and a re-run
    cannot put the placeholder back.
 10. **Soar is the weakest of the eight** (a ray at 60, a delta at 40); it is the one to ask about

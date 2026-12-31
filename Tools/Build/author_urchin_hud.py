@@ -10,7 +10,7 @@ pilot flew with no ability row, no element flowers and no control chips.
 This writes three things, each the way the fleet's sibling hulls already carry them:
 
 1. PLACEHOLDER icon sprites (128 px, white silhouettes, the house icon language of
-   `author_manta_icon_placeholders.py` / `author_butterfly_icon_placeholders.py`, whose raster
+   `author_butterfly_icon_placeholders.py`, whose raster
    primitives this imports) into `Assets/_Graphics/Icons/AbilityIcons/Urchin/`, for the art pass
    to replace 1:1. Each names the ACT:
 

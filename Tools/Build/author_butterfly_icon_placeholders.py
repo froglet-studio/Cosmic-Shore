@@ -6,8 +6,7 @@ LOCKED -- which is honest, and which leaves the Fold's recharge veil sweeping ov
 plate with nothing under it. That is indistinguishable from a recharge nobody is driving
 (the Serpent's report, one vessel over), and it is what the playtest asked to fix.
 
-These are deliberate PLACEHOLDERS in the house icon language, 128 px like the Manta's
-(Tools/Build/author_manta_icon_placeholders.py, the schema this tool copies), for the art
+These are deliberate PLACEHOLDERS in the house icon language, 128 px, for the art
 pass to replace 1:1. Each names the ACT rather than the vessel -- three of the four could
 otherwise be "a wing" and be unreadable at the 40 px they are drawn at:
 

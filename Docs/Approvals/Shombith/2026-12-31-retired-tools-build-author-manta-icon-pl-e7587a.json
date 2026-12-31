@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-31-retired-tools-build-author-manta-icon-pl-e7587a",
+  "to": "Shombith",
+  "by": "Caleb",
+  "date": "2026-12-31T19:48:03+00:00",
+  "area": "Tools/Build generators",
+  "summary": "Retired Tools/Build/author_manta_icon_placeholders.py, one of the drifting generators listed on 2026-11-20.",
+  "why": "The icon kit has owned the Manta icons since 2026-10-24; the script had nothing left to write and a re-run would have changed the committed Manta_Yawstery.png.meta guid. The PNGs, metas and folder metas stay.",
+  "branch": "claude/zen-sagan-xp4btx",
+  "lane": "manta",
+  "commit": "874b2ce7d",
+  "paths": [
+    "Tools/Build/author_manta_icon_placeholders.py"
+  ]
+}

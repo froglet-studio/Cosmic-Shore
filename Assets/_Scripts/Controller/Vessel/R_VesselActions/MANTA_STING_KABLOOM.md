@@ -354,10 +354,9 @@ toast surface competes with the game's one dedicated toast feed in the upper rig
 go through `GameToastAPI` or not at all.
 
 The four-icon row is authored in Manta.prefab at the fleet-standard wirer bands
-(charge → mass → space → time), bound in `AbilityDisplayOrder`, with **generated placeholder
-silhouettes** (bomb / turn arrow / bloom / chevrons —
-`Tools/Build/author_manta_icon_placeholders.py`, 128 px white-on-transparent at
-`_Graphics/Icons/AbilityIcons/Manta/`) so the cards read before the art pass replaces them 1:1.
+(charge → mass → space → time), bound in `AbilityDisplayOrder`. It first shipped with generated
+placeholder silhouettes (bomb / turn arrow / bloom / chevrons); the art pass below replaced them, and
+their generator was retired on 2026-12-31.
 
 **The 2026-11-07 icon pass** replaced the placeholders with kit parts (`Tools/Build/icon_kit/specs/manta.py`,
 `Docs/Icons/ABILITY_ICON_SKILL_PLAN.md` §8): Sting draws a rival wearing a bomb per plant on the shared-fuse plate, Decoy
@@ -496,9 +495,8 @@ GameObject, which `OnDestroy` already handles.
 
 ## 10. Follow-ups
 
-- **Icon art**: the four ability icons ship with GENERATED placeholder silhouettes
-  (`author_manta_icon_placeholders.py`). The art polish pass owns the real sprites per the
-  spec's ownership note — replace the four PNGs 1:1 (same guids) or rewire the icon Images.
+- **Icon art**: DONE (2026-10-24, parts 2026-11-07). The icon kit owns the sprites
+  (`Tools/Build/icon_kit/specs/manta.py`); the placeholder generator is retired.
 - **Time L5 is open** — Wake Highway was cut (§5); the next proposal goes through FLEET_MAPS.
 - **Pre-existing dangling refs** on Manta.prefab's `ElementalBarsController` (config/view) —
   present at the branch base, not introduced here; the view falls back to Resources.

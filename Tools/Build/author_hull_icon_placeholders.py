@@ -12,7 +12,7 @@ Three hulls had no art of their own on the four-icon ability row:
 These are deliberate PLACEHOLDERS - every file is named `*-PLACEHOLDER.png` (the
 Squirrel's HuntIcon-PLACEHOLDER convention), so a grep for PLACEHOLDER finds every one the
 art pass owes. Clean white silhouettes in the house icon language, 128 px like the Manta's
-and Butterfly's (Tools/Build/author_manta_icon_placeholders.py is the schema this copies),
+and Butterfly's (Tools/Build/author_butterfly_icon_placeholders.py has the same schema),
 for the art pass to replace 1:1 by overwriting the PNG and keeping the .meta guid. White
 matters: the Scarab's view TINTS its icons as gauges (ready / recharging, switch charges,
 ball energy), and a white source is the only one a multiply tint reproduces exactly.
@@ -41,8 +41,8 @@ Drawing a picture for one would be inventing an ability (/vessel skill section 3
 Pure-python PNG raster (no PIL), donor-cloned sprite .meta (Icon_Generate.png.meta) with
 maxTextureSize dropped to 128, deterministic guids, idempotent, --check. Each hull's folder
 .meta is emitted too - a folder without one gets a fresh guid re-minted on every other
-machine (asset-surgery rule). The shared AbilityIcons/ parent folder .meta is OWNED by
-author_manta_icon_placeholders.py and is only asserted present here, never written.
+machine (asset-surgery rule). The shared AbilityIcons/ parent folder .meta is committed
+and is only asserted present here, never written.
 
     python3 Tools/Build/author_hull_icon_placeholders.py           # (re)author
     python3 Tools/Build/author_hull_icon_placeholders.py --check   # fail on drift
@@ -264,7 +264,7 @@ def sprite_guid(name: str) -> str:
 
 def main() -> int:
     assert os.path.exists(os.path.join(ROOT, ICON_ROOT + ".meta")), (
-        f"{ICON_ROOT}.meta is missing - run author_manta_icon_placeholders.py, which owns it")
+        f"{ICON_ROOT}.meta is missing - it is a committed file: git checkout origin/bleeding-edge -- {ICON_ROOT}.meta")
 
     for hull, icons in HULLS.items():
         for name, fn in icons.items():

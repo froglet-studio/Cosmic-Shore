@@ -191,6 +191,6 @@ another name (a placeholder, borrowed art) carries `REBIND` steps in its spec - 
 the count of references it expects - and `before=` so the sheet still shows what it replaced; references
 outside the HUD (another screen's prefab) are left to their owners. When a hull moves onto the
 kit, its old generator **stands down** on the PNGs (keeps the metas and anything else it owns, prints
-where the PNGs now come from) - `author_manta_icon_placeholders.py` and `author_urchin_hud.py` are
+where the PNGs now come from) - `author_urchin_hud.py` is
 the pattern; a generator that still re-emits the placeholder would undo the art on its next run
 (CLAUDE.md, the spent one-shot rule). Status of each hull: `Docs/Icons/ABILITY_ICON_SKILL_PLAN.md` §8.

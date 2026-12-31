@@ -6,7 +6,7 @@
 | `.meta` | the house 128 px sprite meta (`Icon_Generate.png.meta` lineage: sprite, maxTextureSize 128, no mipmaps) with the icon's guid | `icon_kit/author.py` copies `Manta_Kabloom.png.meta`'s shape for a NEW icon |
 | The guid never moves | the HUD binds the sprite by guid; a redraw writes the PNG and leaves the `.meta` | `AbilityIconBinding.sprite` on `<Hull>HUDVariant.prefab` (or `Manta.prefab`, `Jacks.prefab`); `--check` on the old generator asserts the metas |
 | New icon guid | `md5("CosmicShore/IconKit/<Hull>/<name>")` | `author.py guid_for` |
-| Folder metas | `AbilityIcons.meta` and `<Hull>.meta` exist and are committed (a folder without one is re-minted on every machine) | `author_manta_icon_placeholders.py` owns `AbilityIcons.meta`; a hull's generator owns its folder's |
+| Folder metas | `AbilityIcons.meta` and `<Hull>.meta` exist and are committed (a folder without one is re-minted on every machine) | `AbilityIcons.meta` is a committed file no generator writes; a hull's generator owns its folder's |
 | Drawn at | 60 px (`AbilityLockupStyle.asset` `iconBoxSize`); scale = 60 / authored size, so every 128 px icon lands at x0.47 | `Docs/ABILITY_LOCKUP.md` |
 | Order | Charge, Mass, Space, Time, left to right, under the flower that upgrades it | `VesselHUDView.AbilityDisplayOrder`; `Docs/claude/VESSEL_HUD_AND_ELEMENTS.md` |
 | Tint | a VIEW tints an icon by state (a flash, a gauge) or by team (a domain colour); never by element - the rev 3 element colouring is OFF (`elementColour: 0`, `check_ui_colors.py`); the petals are never tinted | `Docs/claude/VESSEL_HUD_AND_ELEMENTS.md` "Elements have no colour" |

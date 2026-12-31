@@ -6,7 +6,7 @@
   Space   Kabloom  the bloom, wider: one jagged blast ring round a small core
   Time    Soar     the Manta itself at speed: its top-view silhouette banked, one motion bar behind each wing
 
-Before (author_manta_icon_placeholders.py, 2026-08): a round bomb, a bent arrow, a flower, three chevrons.
+Before (generated placeholders, 2026-08; their generator was retired 2026-12-31): a round bomb, a bent arrow, a flower, three chevrons.
 """
 import math
 

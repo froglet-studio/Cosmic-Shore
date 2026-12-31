@@ -455,7 +455,7 @@ Two tools close it, and the split is deliberate — art and wiring go stale for 
 
 | tool | writes |
 |---|---|
-| `Tools/Build/author_butterfly_icon_placeholders.py` | four 128 px PLACEHOLDER silhouettes under `_Graphics/Icons/AbilityIcons/Butterfly/`, the Manta's scheme (`author_manta_icon_placeholders.py`) |
+| `Tools/Build/author_butterfly_icon_placeholders.py` | four 128 px PLACEHOLDER silhouettes under `_Graphics/Icons/AbilityIcons/Butterfly/` |
 | `Tools/Build/author_butterfly_ability_row.py` | the four hosts + icons + the wing-meter Image into the HUD variant, and the bindings |
 
 Each icon names the **ACT**, not the vessel — three of the four could otherwise be "a wing" and be
