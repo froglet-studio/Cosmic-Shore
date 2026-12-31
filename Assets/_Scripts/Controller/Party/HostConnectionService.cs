@@ -1345,7 +1345,7 @@ namespace CosmicShore.Gameplay
             await controller.LeavePartyAndReturnToMenuAsync();
         }
 
-        public async UniTask KickPartyMemberAsync(string playerId)
+        public async UniTask KickPartyMemberAsync(string playerId, [System.Runtime.CompilerServices.CallerMemberName] string by = "")
         {
             if (!connectionData.IsPartyHost)
             {
@@ -1358,6 +1358,7 @@ namespace CosmicShore.Gameplay
                 return;
             }
 
+            PartyDropReasons.MarkKick(connectionData, playerId, by);
             connectionData.RemovePartyMember(playerId);
 
             if (_partySessionService.ActiveSession != null)

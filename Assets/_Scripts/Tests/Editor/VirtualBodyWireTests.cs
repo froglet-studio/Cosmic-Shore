@@ -209,6 +209,140 @@ namespace CosmicShore.Tests
             Assert.IsFalse(VirtualCensusRules.ShouldPublish(false, 100f, 10f, 0.5f), "unchanged: never");
         }
 
+        // ── A guest's own kills, until the host's census shows them (BUGS.md, 2026-12-24) ───────────────────────────
+
+        static VirtualBodyCensus CensusOf(params int[] members)
+        {
+            var c = new VirtualBodyCensus();
+            int live = 0;
+            for (int e = 0; e < 4; e++) { c.Set(e, members[e]); live += members[e]; }
+            c.Live = (ushort)live;
+            return c;
+        }
+
+        [Test]
+        public void AReportedLossIsHeldUntilTheCensusShowsIt()
+        {
+            var pending = new PendingVirtualLosses();
+            pending.Report(1, 10f);
+            Assert.AreEqual(1, pending.Live);
+            Assert.AreEqual(1, pending.Of(1));
+            Assert.AreEqual(0, pending.Of(0));
+
+            pending.Confirm(CensusOf(5, 5, 5, 5), CensusOf(5, 5, 5, 5));
+            Assert.AreEqual(1, pending.Live, "a census that did not drop confirms nothing");
+            pending.Confirm(CensusOf(5, 5, 5, 5), CensusOf(6, 5, 5, 5));
+            Assert.AreEqual(1, pending.Live, "a birth confirms nothing");
+
+            // the whole count drops when the host's member starts to die, its element's count once the core has let it go
+            var dying = CensusOf(5, 5, 5, 5);
+            dying.Live = 19;
+            pending.Confirm(CensusOf(5, 5, 5, 5), dying);
+            Assert.AreEqual(0, pending.Live);
+            Assert.AreEqual(1, pending.Of(1), "its element still counts it");
+            pending.Confirm(dying, CensusOf(5, 4, 5, 5));
+            Assert.AreEqual(0, pending.Of(1));
+        }
+
+        [Test]
+        public void LossesConfirmedTogetherLateOrPastWhatIsPendingLeaveNothingOwed()
+        {
+            var pending = new PendingVirtualLosses();
+            for (int i = 0; i < 3; i++) pending.Report(2, i);
+            pending.Confirm(CensusOf(5, 5, 5, 5), CensusOf(5, 5, 3, 5));
+            Assert.AreEqual(1, pending.Live, "two of three, in one census");
+            pending.Expire(100f, 4f);
+            Assert.AreEqual(0, pending.Live);
+            pending.Confirm(CensusOf(5, 5, 3, 5), CensusOf(5, 5, 2, 5));
+            Assert.AreEqual(0, pending.Live, "the late third confirmation finds nothing and owes nothing");
+            pending.Report(2, 101f);
+            pending.Confirm(CensusOf(5, 5, 2, 5), CensusOf(0, 0, 0, 0));
+            Assert.AreEqual(0, pending.Live, "a drop past what is pending");
+            Assert.AreEqual(0, pending.Of(2));
+        }
+
+        [Test]
+        public void ALossTheHostNeverConfirmsIsLetGoOldestFirst()
+        {
+            var pending = new PendingVirtualLosses();
+            pending.Report(0, 10f);
+            pending.Report(3, 12f);
+            pending.Expire(13.9f, 4f);
+            Assert.AreEqual(2, pending.Live);
+            pending.Expire(14f, 4f);
+            Assert.AreEqual(1, pending.Live);
+            Assert.AreEqual(0, pending.Of(0));
+            Assert.AreEqual(1, pending.Of(3));
+            pending.Expire(16f, 4f);
+            Assert.AreEqual(0, pending.Live);
+        }
+
+        /// <summary>
+        /// A guest's copy against its host in steps of 0.1 s, one element: the guest kills <paramref name="kills"/>
+        /// members at step 0, the host applies <paramref name="applied"/> of them after a trip and its census (half a
+        /// second apart at most) takes another trip back. The guest follows by the shipped rules, as
+        /// SwarmFauna.FollowCensus does. Returns what the guest laid and shed on the way, and both final counts.
+        /// </summary>
+        static (int laid, int shed, int guest, int host) Follow(int kills, int applied, int tripSteps, int hostBirthAtStep = -1)
+        {
+            int host = 40, guest = 40 - kills, laid = 0, shed = 0;
+            var published = CensusOf(40, 0, 0, 0);
+            var seen = published;
+            int publishedAt = -100;
+            var wire = new Queue<(int step, VirtualBodyCensus census)>();
+            var pending = new PendingVirtualLosses();
+            for (int i = 0; i < kills; i++) pending.Report(0, 0f);
+            for (int step = 1; step < 200; step++)
+            {
+                if (step == tripSteps) host -= applied;
+                if (step == hostBirthAtStep) host++;
+                var census = CensusOf(host, 0, 0, 0);
+                if (VirtualCensusRules.ShouldPublish(!census.Equals(published), step, publishedAt, 5f))
+                {
+                    published = census;
+                    publishedAt = step;
+                    wire.Enqueue((step + tripSteps, census));
+                }
+                while (wire.Count > 0 && wire.Peek().step <= step)
+                {
+                    var next = wire.Dequeue().census;
+                    pending.Confirm(seen, next);
+                    seen = next;
+                }
+                pending.Expire(step * 0.1f, 4f);
+                if (VirtualCensusRules.Excess(guest, seen.Live) > 0) { guest--; shed++; }
+                else if (guest < seen.Live - pending.Live && VirtualCensusRules.Funding(seen[0] - pending.Of(0), guest, 1f, 0f) > 0f) { guest++; laid++; }
+            }
+            return (laid, shed, guest, host);
+        }
+
+        [Test]
+        public void AGuestsKillsLayNoPhantomMember()
+        {
+            foreach (int kills in new[] { 1, 3, 12 })
+            foreach (int tripSteps in new[] { 1, 6, 12 })
+                Assert.AreEqual((0, 0, 40 - kills, 40 - kills), Follow(kills, kills, tripSteps), $"{kills} kills, {tripSteps * 0.1f:F1} s each way");
+        }
+
+        [Test]
+        public void AKillTheHostRejectsComesBackOnTheGuest()
+        {
+            Assert.AreEqual((1, 0, 40, 40), Follow(1, 0, 3), "the only one");
+            Assert.AreEqual((1, 0, 38, 38), Follow(3, 2, 3), "one of three");
+        }
+
+        [Test]
+        public void AKillConfirmedAfterTheWaitStillEndsAtTheHostsCount()
+        {
+            var end = Follow(1, 1, 30);     // three seconds each way: past the wait
+            Assert.AreEqual(39, end.host);
+            Assert.AreEqual(39, end.guest);
+        }
+
+        [Test]
+        public void ABirthThatHidesTheConfirmationOnlyDelaysTheMember() =>
+            Assert.AreEqual((1, 0, 40, 40), Follow(1, 1, 3, hostBirthAtStep: 3));
+
         [Test]
         public void TheStreamFliesTheSwarmAndTheNcaCreatureButNotBuildersOrSubstrates()
         {

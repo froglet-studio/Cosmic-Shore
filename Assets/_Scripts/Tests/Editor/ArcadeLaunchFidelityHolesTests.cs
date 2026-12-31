@@ -263,6 +263,78 @@ namespace CosmicShore.Tests
         }
 
         /// <summary>
+        /// Bidipta, 2026-12-30, Slingshot: three pilots meant for three teams launched as two on Jade and one on Gold.
+        /// The host puts an AI on Jade by hand, then takes Gold: the seat the card filled by itself stays on Ruby,
+        /// because Jade already holds the AI the host put there. It used to hop onto Jade.
+        /// </summary>
+        [Test]
+        public void Slingshot_AnAiPutOnJade_ThenThePilotTakesGold_ThreePilotsStandOnThreeTeams()
+        {
+            var card = Card(_rig.ArcadeGames, GameModes.Slingshot);
+            _rig.ForgetLaunches();
+            _rig.Open(card);
+            Assert.AreEqual(Domains.Ruby, _rig.Shown().ai[0].domain, "the card fills its own seat on Ruby");
+            Assert.IsTrue(_rig.TapAddAiOnTile(Domains.Jade), "+ AI on Jade");
+            Assert.IsTrue(_rig.TapDomainTile(Domains.Gold), "the pilot takes Gold");
+
+            var shown = _rig.Shown();
+            Assert.AreEqual(Domains.Gold, shown.humans[0].domain, shown.ToString());
+            CollectionAssert.AreEqual(new[] { Domains.Ruby, Domains.Jade },
+                new[] { shown.ai[0].domain, shown.ai[1].domain }, shown.ToString());
+            Assert.IsNull(StartAndCheck(card));
+        }
+
+        /// <summary>
+        /// A default AI that stayed beside one placed by hand comes back beside it: the card re-opens on the roster it
+        /// launched (found by the matrix, The Bends, random 11, while the tie rule above was written).
+        /// </summary>
+        [Test]
+        public void Slingshot_ADefaultSeatBesideAnAiPlacedByHand_ReopensWhereItLaunched()
+        {
+            var card = Card(_rig.ArcadeGames, GameModes.Slingshot);
+            _rig.ForgetLaunches();
+            _rig.Open(card);
+            _rig.TapDomainTile(Domains.Ruby);
+            Assert.IsTrue(_rig.TapAddAiOnTile(Domains.Gold), "+ AI on Gold, which opens the third team");
+            Assert.IsTrue(_rig.TapKickAi(1));
+            Assert.IsTrue(_rig.TapAddAiOnTile(_rig.Shown().ai[0].domain), "+ AI beside the default one");
+            var shown = _rig.Shown();
+            Assert.AreEqual(shown.ai[0].domain, shown.ai[1].domain, shown.ToString());
+            Assert.IsNull(StartAndCheck(card));
+
+            _rig.ReturnToMenu();
+            _rig.Open(card);
+            var again = _rig.Shown();
+            CollectionAssert.AreEqual(new[] { shown.ai[0].domain, shown.ai[1].domain },
+                new[] { again.ai[0].domain, again.ai[1].domain }, $"launched {shown}, re-opened {again}");
+        }
+
+        /// <summary>
+        /// A host whose party list still says it is somebody's guest launches what its panel shows. The launch used to
+        /// be written only when the party list named this machine the host, while the server loads the match either
+        /// way: the second match below started on the first one's AI seats.
+        /// </summary>
+        [Test]
+        public void Slingshot_AHostWithAStalePartyList_StillLaunchesWhatThePanelShows()
+        {
+            var card = Card(_rig.ArcadeGames, GameModes.Slingshot);
+            _rig.ForgetLaunches();
+            _rig.Open(card);
+            _rig.TapDomainTile(Domains.Ruby);
+            _rig.TapAddAiOnTile(Domains.Gold);
+            Assert.IsNull(StartAndCheck(card), "the first match");
+            _rig.ReturnToMenu();
+            _rig.ForgetLaunches();
+
+            _rig.HoldAStalePartyList();
+            _rig.Open(card);
+            _rig.TapDomainTile(Domains.Gold);
+            _rig.TapAddAiOnTile(Domains.Ruby);
+            _rig.PressIntensity(4);
+            Assert.IsNull(StartAndCheck(card), "the second match, with the party list stale");
+        }
+
+        /// <summary>
         /// The DRAWN reading reads: on an arcade card and on an arena card with two AI, every pedestal's team is read,
         /// every AI's level is read and a hull icon is read. If the panel's art changes so that a reading goes blind
         /// (a tint no longer matched against the palette, a level line re-worded), this fails instead of the matrix

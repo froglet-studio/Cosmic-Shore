@@ -2274,6 +2274,28 @@ namespace CosmicShore.ECS
             handle = PrismRenderHandle.Invalid;
         }
 
+        /// <summary><see cref="Destroy"/> for many prisms in one structural change. The caller invalidates its
+        /// own handles; unusable ones are skipped.</summary>
+        public static void DestroyBatch(List<PrismRenderHandle> handles)
+        {
+            if (handles == null || handles.Count == 0 || _world == null || !_world.IsCreated) return;
+
+            var entities = new Unity.Collections.NativeArray<Entity>(handles.Count, Unity.Collections.Allocator.Temp);
+            int n = 0;
+            for (int i = 0; i < handles.Count; i++)
+            {
+                var handle = handles[i];
+                if (!IsUsable(in handle)) continue;
+                s_pendingVisibility.Remove(handle.Entity);   // indices recycle, as in Destroy
+                DropPendingTransform(handle.Entity);
+                entities[n++] = handle.Entity;
+            }
+            if (n > 0)
+                _world.EntityManager.DestroyEntity(entities.GetSubArray(0, n));
+            LiveEntityCount = Mathf.Max(0, LiveEntityCount - n);
+            entities.Dispose();
+        }
+
         // ------------------------------------------------------------------
         // Helpers
         // ------------------------------------------------------------------

@@ -16,14 +16,14 @@ MonoBehaviour:
   entries:
   - Element: 3
     AbilityLabel: Trigger Bombs
-    AbilityDescription: 'LT and RT each own a bomb in Explosives: pull and release to fire it, sized by how hard you squeezed; pull again to freeze it; let go to blow it. A blast you sit in throws you away from the bomb, so leave it behind you and blow it to be thrown forward. Space throws the bombs further: their muzzle speed grows x1 at rest to x1.35 at level 10. The level-5 upgrade still sits on the retired charged cannon; the bombs already spare your own domain.'
+    AbilityDescription: 'LT and RT each own a bomb in Explosives: tap to plant it at your nose and tap again to pop it, or hold and let go to throw it, sized by how hard you squeezed, then pull to freeze it and let go to blow it. A blast you sit in throws you away from the bomb, so fly over a planted bomb and pop it behind you to be thrown forward. A pop from close behind gives powder back, and a blast taken mid-Rush throws you along your nose. Space throws the bombs further: their muzzle speed grows x1 at rest to x1.35 at level 10. At level 5 a clean pop counts from further behind you.'
     Input: 1
     UnlockLevel: 5
     RelockBelowLevel: 4
     LatchPolicy: 0
-    UpgradeLabel: Safe Detonation
-    UpgradeDescription: Friendly fire off - your explosions no longer damage allied
-      vessels or your own domain's prisms. Self-propulsion is unaffected.
+    UpgradeLabel: Wide Pop
+    UpgradeDescription: A clean pop counts from further away - pop a bomb well behind
+      you and still get powder back.
   - Element: 2
     AbilityLabel: Weapon Systems
     AbilityDescription: 'Y (or LB) cycles three weapons and the triggers follow: Explosives (a bomb on each trigger), the plasma claw (LT the left claw, RT the right; pressure sizes it, letting go slashes it down and across) and the sniper (LT scope with pressure zoom, RT fire). Every enemy prism the claw lights refills your energy, and Mass sets how much (2.5x at level 10). At level 5 the claw stops destroying what it burns and STEALS it for your team.'

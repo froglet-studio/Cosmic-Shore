@@ -100,8 +100,12 @@ g.emit_asset("Assets/_SO_Assets/Scoring Rules/PodHuntScoringRule.asset", G_ASSET
 """)
 
 # ── 3. Settings ──────────────────────────────────────────────────────────────
+# Pod Hunt's own rung of the shared helm: the Legendary hull reloads when every magazine is under 2 missiles, the
+# other levels at 1 (the search of 2026-12-28, PODHUNT.md "AI (step 3)": 2 on every level put Easy above the shipped
+# Legendary and levelled Medium, Hard and Legendary).
+AI_LADDERS = {"aiRefuelBelowMissiles": [1, 1, 1, 2]}
 g.emit_asset("Assets/_SO_Assets/Games/PodHuntSettings.asset", G_ASSET["PodHuntSettings"],
-             orca.settings_yaml("PodHuntSettings"))
+             orca.settings_yaml("PodHuntSettings", AI_LADDERS))
 
 # ── 4. Arcade card (2/2 is a RULE: a blast never scores on a team-mate, so a solo lobby has nobody to hunt) ──
 DESCRIPTION = ("Orcas only - a pod hunt through the Boneyard's wreckage. Every blast that reaches a rival hull is a "
@@ -200,7 +204,7 @@ g.set_end_condition("podHuntBlastTarget", after="glasshouseRoundSeconds", value=
 if 0.25 * BLAST_TARGET * COMEBACK_RATE < 1.0:
     errors.append(f"comeback rate {COMEBACK_RATE} is dead against target {BLAST_TARGET}: a quarter-of-target "
                   f"deficit buys {0.25 * BLAST_TARGET * COMEBACK_RATE:.2f} element levels (< 1)")
-orca.validate_shared(g, errors)
+orca.validate_shared(g, errors, AI_LADDERS)
 orca.validate_enums(g, errors, "PodHunt", MODE_ID, "PodHuntHint", TOAST_HINT)
 eco = g.read("Assets/_Scripts/ScriptableObjects/EndConditionOverridesSO.cs")
 if f"DefaultPodHuntBlastTarget = {BLAST_TARGET};" not in eco:

@@ -30,7 +30,10 @@ served from one bake, and this fails rather than freezing one of them.
     python3 Tools/Build/bake_prism_layouts.py --self-test  # prove --check catches a bad bake
 
 Run it after ANY change to a cell environment's generator, its prefab, the base class or the
-format. Needs a dotnet 8 SDK reachable through DOTNET_ROOT (default ~/.dotnet).
+format, comments included: a bake records its generator's source hash. Needs bash and a dotnet SDK
+(DOTNET_ROOT, ~/.dotnet, or a system one; `python3 Tools/Build/unity_refcompile/dotnet_from_nuget.py`
+installs it). Both checks are ship gates (ship_gates.py), so without those two they say SKIPPED and
+exit 0; a bake without them fails.
 """
 import argparse
 import hashlib
@@ -46,6 +49,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "Tools/Build"))
 import audit_prism_clipping as apc  # noqa: E402  prefab discovery and the harness
+import check_ecology_sync  # noqa: E402  the one rule that picks a usable dotnet root
 import render_card_backgrounds as rcb  # noqa: E402  the one reader of a generator prefab
 
 OUT_DIR = ROOT / "Assets/Resources/PrismLayouts"
@@ -108,6 +112,15 @@ def unread_fields(prefab, fid, node):
     return out
 
 
+def cannot_run():
+    """Why this machine cannot run the harness, or None when it can."""
+    if not shutil.which("bash"):
+        return "no bash"
+    if not check_ecology_sync.dotnet_root():
+        return "no dotnet SDK with Roslyn and a reference pack; python3 Tools/Build/unity_refcompile/dotnet_from_nuget.py"
+    return None
+
+
 def run_harness(tmp):
     """Bake every baked prefab at each of BAKE_INTENSITIES into tmp; returns the harness rows by
     entry name and the (prefab, fid, shape) list."""
@@ -127,8 +140,7 @@ def run_harness(tmp):
                          "out": str(Path(tmp) / f"{len(spec)}.bytes")})
     sp = Path(tmp) / "bake_spec.json"
     sp.write_text(json.dumps(spec))
-    env = dict(os.environ)
-    env.setdefault("DOTNET_ROOT", str(Path.home() / ".dotnet"))
+    env = dict(os.environ, DOTNET_ROOT=check_ecology_sync.dotnet_root())
     res = subprocess.run(["bash", str(apc.HARNESS), "--bake", str(sp)], capture_output=True, text=True, env=env)
     if res.returncode != 0:
         sys.stderr.write(res.stderr[-4000:])
@@ -225,6 +237,13 @@ def main():
     ap.add_argument("--check", action="store_true", help="fail when a committed bake is stale")
     ap.add_argument("--self-test", action="store_true", help="prove --check catches a bad bake")
     a = ap.parse_args()
+
+    why = cannot_run()
+    if why:
+        if a.check or a.self_test:
+            print(f"bake_prism_layouts: SKIPPED, no bake was checked ({why})")
+            return 0
+        raise SystemExit(f"cannot bake: {why}")
 
     with tempfile.TemporaryDirectory() as tmp:
         files, manifest = bake(tmp)

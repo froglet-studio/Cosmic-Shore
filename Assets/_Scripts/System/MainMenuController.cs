@@ -164,6 +164,12 @@ namespace CosmicShore.Core
             // Same for arena seating: the menu is not a match, so no hull is exclusive and the
             // pilot-swap gesture has no teammate to reach.
             _gameData.IsArenaMatch = false;
+
+            // The match is over on this machine, so the session is no longer in multiplayer mode. Left set, the next
+            // sign-in ran MultiplayerSetup's match setup from the menu. Cleared here and not in SceneLoader's return:
+            // every peer loads this scene, while a guest follows the host's load and never runs that return. The next
+            // launch sets it again (SyncFromArcadeGame on the host, the config sync RPC on a guest).
+            _gameData.IsMultiplayerMode = false;
             _gameData.OpponentAIVesselClass = VesselClassType.Random;
 
             // The host's Player NetworkObject was spawned in the Auth scene, where

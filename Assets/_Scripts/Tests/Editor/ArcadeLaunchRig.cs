@@ -409,6 +409,20 @@ namespace CosmicShore.Tests
             finally { isServer.SetValue(_network, true); }
         }
 
+        /// <summary>
+        /// This machine hosts its own network, but its party list still holds another pilot and says it is their guest
+        /// (a party that was left, a join that failed).
+        /// </summary>
+        public void HoldAStalePartyList()
+        {
+            var data = ScriptableObject.CreateInstance<HostConnectionDataSO>();
+            data.PartyMembers = ScriptableObject.CreateInstance<ScriptableListPartyPlayerData>();
+            data.PartyMembers.Add(new PartyPlayerData("host", "Host", 1));
+            data.PartyMembers.Add(new PartyPlayerData("local", "Local", 2));
+            data.IsPartyHost = false;
+            Field(Modal, "hostConnectionData").SetValue(Modal, data);
+        }
+
         /// <summary>The host's open reaching this machine as a guest (<c>HandleConfigOpenedOnClient</c>).</summary>
         public void HostOpensOnThisGuest(SO_ArcadeGame card, int intensity, int challengeDomain = 0)
         {
