@@ -18,6 +18,7 @@ prefab). The clone swaps the controller script (ScarabRallyController : Switchba
 every serialized field the donor has), the scoring rule asset, the detection clamp, and the Netcode
 ids; the card's Vessels list clamps every seat - AI included - to the Scarab.
 """
+import json
 import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -45,6 +46,10 @@ FIELDS = """  rule: {{fileID: 11400000, guid: {rule}, type: 2}}
 # The prism the road, the scenery and the I4 garden ruins are laid in (SCARABRALLY.md): the same SpawnablePrism
 # Spearline's seals and ruins use. scarabRuinDomains is left to the controller's initializer (Blue with a tint).
 SPAWNABLE_PRISM = lib.existing_guid("Assets/_Prefabs/Trails/SpawnablePrism.prefab")
+# The switch that races the Track Forge laps: on once their recipe is confirmed. The scene states it (2026-12-31), and
+# author_scarab_rally_track_forge_assets.py keeps it in step when the recipe changes.
+with open("Tools/Build/track_forge/scarab_rally_recipe.json", encoding="utf-8") as _recipe:
+    TRACK_FORGE_FIELD = f"  raceTrackForgeLaps: {int(json.load(_recipe)['confirmed'])}\n"
 RUIN_FIELDS = f"  scarabRuinPrismPrefab: {{fileID: 4563009547826722997, guid: {SPAWNABLE_PRISM}, type: 3}}\n"
 # The paint the scenery and the ruins wear (Yash, 2026-12-29: Blue with a slight tint): Skim Race's scenery look.
 # On the controller, not the cell config, because the scene's cell config is shared with other races.
@@ -73,7 +78,7 @@ htr.author(dict(
     # The detection clamp: the Scarab tops out at 324 u/s (Time 10) and its snap dash is a burst on top;
     # 1400 covers twice anything it flies, a ~47 u step at 60 fps - still under a respawn's jump.
     new_fields=FIELDS.format(rule="__RULE__", speed=1400),
-    new_field_lines=RUIN_FIELDS,
+    new_field_lines=TRACK_FORGE_FIELD + RUIN_FIELDS,
     max_speed=600,
     # The race length is the circuit's (ScarabRallyCourseSource.AuthoredGateTarget: 24 / 30 / 28 / 26 by rung, laps x
     # the rung's rings a lap); scarabRallyGateTarget keeps I1's 24 and no longer shapes the course. laps = I1's.
