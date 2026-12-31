@@ -104,6 +104,26 @@ namespace EcologySyncHarness
                 }
             });
 
+#if !ECOSYNC_BASE
+            Case(G, "ShapeshifterTests.AKaijuTopologyTellsALateJoinerWhomTheBodyCarries (ported)", () =>
+            {
+                var sent = new KaijuTopologyState { Epoch = 3, Members = new[] { (byte)0, KaijuTopologyState.Carried(5), KaijuTopologyState.NoMember }, Left = new byte[] { 9 } };
+                var bytes = new byte[sent.SizeOf];
+                Check(sent.TryWrite(bytes, out _) && KaijuTopologyState.TryRead(bytes, out sent), "round trip");
+                Check(sent.FateOf(0) == ColonyMemberFate.Lives && sent.FateOf(5) == ColonyMemberFate.Carried &&
+                      sent.FateOf(9) == ColonyMemberFate.Left && sent.FateOf(7) == ColonyMemberFate.Died, "each member's fate");
+                Check(sent.AnyoneLives, "one lives");
+                sent.Members[0] = KaijuTopologyState.NoMember;
+                Check(!sent.AnyoneLives, "a body of carried dead alone is laid down");
+                for (int i = 0; i <= KaijuTopologyState.MostMemberId; i++)
+                {
+                    Check(KaijuTopologyState.TryStation((byte)i, out byte id, out bool carried) && id == i && !carried, $"living {i}");
+                    Check(KaijuTopologyState.TryStation(KaijuTopologyState.Carried((byte)i), out id, out carried) && id == i && carried, $"carried {i}");
+                }
+                Check(!KaijuTopologyState.TryStation(KaijuTopologyState.NoMember, out _, out _), "nobody");
+            });
+#endif
+
             Case(G, "ShapeshifterTests.AWormTopologyRoundTripsAndTheLongestWormFitsOneChannel (ported; the config scan needs assets)", () =>
             {
                 var sent = new WormTopologyState

@@ -565,7 +565,7 @@ namespace CosmicShore.Tests
             foreach (var colony in lib.Colonies)
             {
                 Assert.LessOrEqual(colony.Hi, KaijuTopologyState.MostMembers, $"{colony.Name} at {colony.Hi} crystals");
-                Assert.LessOrEqual(colony.Hi, ColonyMemberPrism.MostMember + 1, $"{colony.Name}: member ids must fit 7 bits");
+                Assert.LessOrEqual(colony.Hi, KaijuTopologyState.MostMemberId + 1, $"{colony.Name}: member ids must fit 7 bits, less the one that marks nobody");
                 for (int c = colony.HurtTo; c <= colony.Hi; c++)
                     Assert.AreEqual(c, colony.Layout(c).Length, $"{colony.Name}: the layout for {c} crystals names {c} stations");
             }
@@ -596,6 +596,50 @@ namespace CosmicShore.Tests
                 }
                 Assert.AreEqual(around.Radius, rebuilt.Radius);
             }
+        }
+
+        [Test]
+        public void AKaijuTopologyTellsALateJoinerWhomTheBodyCarries()
+        {
+            // station 0 lives, station 1 was jousted and is carried, station 2 is empty, station 3 holds the highest id
+            var sent = new KaijuTopologyState
+            {
+                Epoch = 3, DeathStyle = (byte)LifeformDeathStyle.Withered,
+                Members = new[] { (byte)0, KaijuTopologyState.Carried(5), KaijuTopologyState.NoMember, KaijuTopologyState.Carried(KaijuTopologyState.MostMemberId) },
+                Left = new byte[] { 9 },
+            };
+            var bytes = new byte[sent.SizeOf];
+            Assert.IsTrue(sent.TryWrite(bytes, out _));
+            Assert.AreEqual(KaijuTopologyState.HeaderSize + 5, bytes.Length, "a carried member costs its station's byte and no more");
+            Assert.IsTrue(KaijuTopologyState.TryRead(bytes, out var got));
+
+            Assert.AreEqual(ColonyMemberFate.Lives, got.FateOf(0));
+            Assert.AreEqual(ColonyMemberFate.Carried, got.FateOf(5));
+            Assert.AreEqual(ColonyMemberFate.Carried, got.FateOf(KaijuTopologyState.MostMemberId));
+            Assert.AreEqual(ColonyMemberFate.Left, got.FateOf(9));
+            Assert.AreEqual(ColonyMemberFate.Died, got.FateOf(7));
+            Assert.IsTrue(got.AnyoneLives);
+
+            Assert.IsTrue(KaijuTopologyState.TryStation(got.Members[1], out byte id, out bool carried));
+            Assert.AreEqual(5, id);
+            Assert.IsTrue(carried);
+            Assert.IsFalse(KaijuTopologyState.TryStation(got.Members[2], out _, out _), "an empty station names nobody");
+
+            got.Members[0] = KaijuTopologyState.NoMember;
+            Assert.IsFalse(got.AnyoneLives, "a body of carried dead alone is laid down");
+        }
+
+        [Test]
+        public void NoCarriedMemberReadsAsAnEmptyStationOrAsAnotherMember()
+        {
+            for (int i = 0; i <= KaijuTopologyState.MostMemberId; i++)
+            {
+                Assert.IsTrue(KaijuTopologyState.TryStation((byte)i, out byte id, out bool carried));
+                Assert.IsTrue(id == i && !carried, $"living {i}");
+                Assert.IsTrue(KaijuTopologyState.TryStation(KaijuTopologyState.Carried((byte)i), out id, out carried));
+                Assert.IsTrue(id == i && carried, $"carried {i}");
+            }
+            Assert.AreEqual(KaijuTopologyState.NoMember, KaijuTopologyState.Carried(KaijuTopologyState.MostMemberId + 1));
         }
 
         [Test]

@@ -245,6 +245,25 @@ them in changed files (Unity packages that could not be downloaded), so the comp
 
 **Still open:** each creature still reads the transform of every prism it may eat in range, and a bite still pays
 for the prisms it consumes. If `PrismScan` stays high while `BucketScan` is small, that read is what is left.
+### 🔴 A late join after a joust: the colony's carried members (`claude/fix-guest-creature-desync`, 2026-12-30, Bidipta) — NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN IN UNITY, NOT PLAYED
+
+**What landed.** Protocol 61: a colony's topology names the jousted members it still carries, so a guest who joins after the
+joust sees their prisms riding the body (`Docs/Multiplayer/BUGS.md`; hand test E8). Every player needs this build.
+**Proven without the editor.** The wire only (`ShapeshifterTests` ported to the ecology sync harness). Bearing the member is
+Unity-bound and never ran.
+
+1. Test Runner, Edit Mode, `ShapeshifterTests`: all pass.
+2. Host alone: Toy Box, Cell Selector, the shapeshifter cell. Joust one member off the kaiju (fly into its crystal faster
+   than it swims). Its limb withers and its prisms ride on at its station.
+3. NOW the second player joins (own MPPM tag, same build) and flies to the kaiju. Expect: the same prisms at the same
+   station as on the host, with no crystal and no limb there, nothing dropped or exploding as the guest arrives, and no
+   error in either console.
+4. The host shoots those prisms one at a time, then the guest shoots some of another carried member. Expect: each goes on
+   both screens.
+5. The host shoots a LIVING member to pieces, so the colony closes ranks. Expect: the carried prisms are left behind as a
+   skeleton at the same place on both screens.
+6. With both in from the start, joust a member. Expect: exactly as before (the limb withers on both, one crystal each).
+
 ### 🔴 A guest killing swarm members (`claude/fix-guest-creature-desync`, 2026-12-30, Bidipta) — NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN IN UNITY, NOT PLAYED
 
 **What landed.** A guest no longer lays a member to replace one it just killed, and no longer reports the members it sheds
