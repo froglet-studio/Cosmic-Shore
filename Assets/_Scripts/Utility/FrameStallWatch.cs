@@ -12,6 +12,12 @@
 //   machine. Nothing in the log said a frame had frozen, so the drops read as a network fault. This
 //   records the freeze; the drop then names it (MultiplayerSetup.OnTransportFailure, "relayDrop").
 //
+// TWO LIMITS, NOT ONE (2026-12-30): Relay's 10 s is reset by any message to OR from the player, so it cuts a
+//   player who is ALONE (a solo host). A frozen player in a party stays bound to Relay while the others send to
+//   them; there the limit is the transport's own disconnect timeout on the other players' machines
+//   (UnityTransport on NetworkManager.prefab, 20 s since this date; it was 10 s when Garrett's host froze
+//   11.8 s on 28 Dec, kept its Relay link and lost both guests).
+//
 // WHAT IT SAYS ABOUT A STALL (2026-10-31): the four-player test of 30 Oct lost its host to frames of 82.6 s,
 // 39.6 s and 14.6 s on one machine, and nothing recorded what that machine was doing: the other three did the
 // same cell swap in 1.2-2.4 s. Each stall is now followed by a "stallContext" mark: whether the game (or the
@@ -39,8 +45,9 @@ namespace CosmicShore.Utility
         public const double STALL_SECONDS = 3.0;
 
         /// <summary>
-        /// Unity Relay drops a connection after about 10 s without traffic. A stall this long (seconds)
-        /// gets a warning, since the session may end because of it.
+        /// Unity Relay drops a player who is alone after about 10 s without traffic. A stall this long (seconds)
+        /// gets a warning, since the session may end because of it. In a party the limit is the transport's
+        /// disconnect timeout (NetworkManager.prefab), which is longer.
         /// </summary>
         public const double RELAY_RISK_SECONDS = 9.0;
 
@@ -167,8 +174,9 @@ namespace CosmicShore.Utility
                 CSDebug.LogWarning($"[Net] A frame of {seconds} s in {where} while online.");
             if (frame >= RELAY_RISK_SECONDS)
                 CSDebug.LogWarning($"[Net] The game froze for {seconds} s in {where} while online. Unity Relay drops a " +
-                                   "connection after about 10 s without traffic, so this session may end with 'player timed out " +
-                                   "due to inactivity' (Docs/PartySystem/BUGS.md B36).");
+                                   "player who is alone after about 10 s without traffic ('player timed out due to " +
+                                   "inactivity'); in a party the other players give up at their transport's disconnect " +
+                                   "timeout (NetworkManager.prefab). This session may end (Docs/PartySystem/BUGS.md B36).");
             return frame;
         }
 

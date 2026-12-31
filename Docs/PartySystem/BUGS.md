@@ -45,7 +45,7 @@ Statuses: 🔴 open · 🟡 investigating · 🟢 fixed (commit) · ⚪ deferred
 | B33 | In the editor, a new Play starts inside the PREVIOUS Play's party session (no domain reload), so the first ~30 s fail with "lobby not found" | Root-caused & fixed 2026-10-17: `GameDataSO.ActiveSession` outlived Play and `CreateAsync` no-oped on it. Needs an editor retest | 🟡 |
 | B34 | In the editor, `ObjectDisposedException: Cannot access a disposed object. Object name: '$lobby!!!…'` some time after Play stops (Bug Ledger E-c523697cae, all four testers) | Root-caused 2026-10-17 in the SDK source: B33's leaked session meets Wire's Play-exit teardown. The console copy is filtered; the leak is B33 | 🟡 |
 | B35 | Every direct join fails: the host logs `NetworkConfig mismatch`, the joiner gets `NetworkManagerStartFailed` and falls back to hosting alone (Caleb and Gradi, five tests 21-23 Oct) | Root-caused & fixed 2026-10-24: 11 of the 31 network prefabs committed a wrong `GlobalObjectIdHash`, and each editor used the wrong or the right one depending on what it had opened in edit mode. Committed Unity's values; the gate fails on a wrong one; each test log records the config. Needs a two-machine retest | 🟡 |
-| B36 | The Relay drops the host ("player timed out due to inactivity", "allocation is invalid", transport failure, bounce to the menu with "Connection lost") | Root-caused 2026-10-25: Relay cuts a player it has not heard from for ~10 s, and the transport only pings from the main thread. The owner's three drops each came ~3 s after a Bloomrush scene teardown, in a mode that ran at 190-680 ms a frame on that machine. Freezes are now recorded in the test log and each drop names the one it followed; the freeze itself needs a profile. Measured since: the boot's menu load (10-62 s frames on three machines) and a menu Cell swap (24.2 s returning 76,115 trail prisms; fixed 2026-10-29). **Boot drop fixed 2026-11-01:** the boot loads Menu_Main before its Relay host starts (the bounce paths' order), so that load no longer runs with a live Relay. Drops after a freeze in a match, a Cell swap or a return to the menu remain | 🟠 |
+| B36 | The Relay drops the host ("player timed out due to inactivity", "allocation is invalid", transport failure, bounce to the menu with "Connection lost") | Root-caused 2026-10-25: Relay cuts a player it has not heard from for ~10 s, and the transport only pings from the main thread. The owner's three drops each came ~3 s after a Bloomrush scene teardown, in a mode that ran at 190-680 ms a frame on that machine. Freezes are now recorded in the test log and each drop names the one it followed; the freeze itself needs a profile. Measured since: the boot's menu load (10-62 s frames on three machines) and a menu Cell swap (24.2 s returning 76,115 trail prisms; fixed 2026-10-29). **Boot drop fixed 2026-11-01:** the boot loads Menu_Main before its Relay host starts (the bounce paths' order), so that load no longer runs with a live Relay. **Two limits, not one (2026-12-30):** Relay's 10 s is reset by any message to or from the player, so it only cuts a player who is alone; in a party the cut came from our transport's own disconnect timeout, set to 10 s (Garrett's host froze 11.8 s on 28 Dec, kept its Relay link, and both guests bounced). That timeout is now 20 s, which outlasts every party-breaking freeze on record (11.8-17.9 s); not played. A solo host frozen past 10 s is still dropped by Relay, and a freeze past 20 s still breaks a party | 🟠 |
 | B37 | "Could not create presence lobby: Object reference not set..." then "[INVITE-SEND] ABORT - presence lobby is null" (Bug Ledger E-6b79cd07f1, E-ca3bc5cbe1; Gradi and Shombith, 2-11 Sep) | Fixed 2026-10-25 (cause likely, not proven: the log kept only the message): the join waits for Unity Services and a sign-in; a create failure the rejoin recovers from is a warning, anything else is logged with its stack; an invite with no presence lobby tells the player. The lobby-less session itself was fixed 2026-10-08 (the boot-time rejoin) | 🟡 |
 | B38 | "[PartyInviteController] Recovery failed" after Play stops: "This can only be used during play mode" or "Value cannot be null. Parameter name: asyncOperation" (Bug Ledger E-41b7610878, belac 19 Oct; E-0de9ec6c70, Gradi, Sep) | Root-caused & fixed 2026-10-25: the recovery and the leave-lobby flow awaited the party leave and the Netcode shutdown, and loaded Menu_Main after Play had stopped. Each step after an await now stops once Play has ended or the controller is gone | 🟡 |
 | B39 | The ONLINE list shows a player who has only pressed Play: they sit in the presence lobby 7-24 s before their menu is up (the four-player test of 2026-10-30), and an invite or join sent then goes nowhere | Fixed 2026-10-31: a player publishes `ready` the first time their lava lamp is shown (`LavaLampPresence`), and only players with it are listed. Needs a two-machine retest | 🟡 |
@@ -2577,6 +2577,62 @@ attempts now run with the menu loaded behind the splash, then the offline notice
 
 **Still open:** a 10 s freeze during a match or on the return to the menu (B45) still drops a live Relay host; this
 change only takes the boot out of that window. The boot's long frame itself is unexplained (engine-side, unattributed; cold and warm boots, per the 29 Oct section above).
+
+**Two limits, not one: the transport's timeout raised from 10 s to 20 s (2026-12-30; not played).**
+
+*What the 28 Dec test shows.* Garrett's editor host (`7ebae61754b`, `net_20261228_203052_main`) froze 11.8 s on the
+return from a three-player Skim Race (B45, "the return from Skim Race"). Read from both sides:
+
+| | Host (Garrett) | Guest (Bidipta, `net_20261228_203022_main`) |
+|---|---|---|
+| Scene exit drain done | 1376.5 s | 1409.2 s |
+| The frozen frame | 1377.0 to 1388.8 s | - |
+| Then | `clientLeft 2`, `clientLeft 1` as the frame ends | `bounce Host disconnected` at 1419.5 s, 10.3 s after its drain |
+| Relay | no `relayDrop`, no transport failure; it went on hosting | - |
+
+The host never lost Relay. Each guest gave up 10 s after it last heard from the host: Unity Transport's
+`DisconnectTimeoutMS`, 10 000 on `NetworkManager.prefab` since 7 Oct (`8a0eaa0d503`, down from the package's 30 000).
+B60's four freezes of 15.1-16.5 s (4 Dec) and its 15.8 s one (23 Nov) read the same way from the other side: the
+frozen client's allocation was still valid, and it was the host's transport that had timed it out.
+
+*Why Relay kept the frozen player.* Unity's Relay message protocol (PING): "Relay servers automatically disconnect
+clients after 10 seconds of inactivity. Any message received by the Relay server involving this client, either as a
+sender or receiver, resets this timeout." A frozen player in a party is still a receiver: the others keep sending
+to it. So Relay's 10 s cuts a player who is ALONE (every boot drop, the owner's solo Bloomrush of 20 Oct), and in a
+party the first limit reached is our own setting. Cause 1 above ("Relay disconnects a player it has heard nothing
+from") is true only of a solo host.
+
+*What changed.* `m_DisconnectTimeoutMS: 20000` on `NetworkManager.prefab` (one line; nothing crosses the wire
+differently, `ProtocolVersion` unchanged, and two builds with different values play together, each using its own).
+Every party-breaking freeze on record is under it: 11.8 s (28 Dec), 15.1-16.5 s (four, 4 Dec), 15.8 s (23 Nov),
+17.9 s (a guest loading Bloomrush, 15 Nov). `FrameStallWatch`'s warning and header say which limit applies.
+Held by `TransportTimeoutTests` (3): over Relay's 10 s and over 17.9 s, under the package's 30 s, heartbeat at most 2 s.
+
+*The cost.* A player who is really gone (a crash, a lost network, a phone app suspended) is noticed after 20 s where
+it was 10: a guest of a dead host waits that long for the bounce, and a dead guest's vessel stands still that long
+before the AI takes its seat. A player who leaves on purpose still goes at once (the transport sends a disconnect),
+and a client the host has already dropped still leaves on Relay's third `not connected` answer (B60). 30 s was
+refused on 7 Oct because "a dead peer holds the ready gate and its vessel for 30 s before anyone is told"
+(`Docs/MultiplayerArchitecture/REVIEW_INVITE_AND_RESILIENCE.md` 5.5); 20 s is the smallest round value over the
+record, not a measured optimum.
+
+*What it does not do.*
+- A solo host frozen past 10 s is still dropped by Relay and bounced. No setting of ours moves that limit, and a
+  keep-alive from another thread is not possible (B60: the allocation is bound to the transport's own socket).
+- A freeze past 20 s still breaks a party (the 82.5 s and 142.2 s Tollway frames, an editor paused for minutes).
+- The freezes themselves are B45. The 11.8 s LateUpdate frame is unnamed; `claude/fix-match-end-host-freeze`
+  (in flight, 30 Dec) makes the next one name its script.
+- Whether Netcode's own state survives a 10-20 s gap is unproven: frames of 5.0 s (two guests) and 7.3 s (one guest)
+  on a host dropped nobody on 28 Dec, and nothing over 10 s has been possible until now.
+
+**Hand test (two machines, or the editor and MPPM Player 2, the guest in the host's party, in a match):**
+1. Pause the HOST's editor for 15 s, then resume. Expect: the guest's world stands still and then carries on; no
+   `Host disconnected` bounce on the guest, no `clientLeft` on the host. With the old value the guest bounced at 10 s.
+2. Pause the GUEST's editor for 15 s, then resume. Expect: the guest carries on in the same match; the host's record
+   has no `clientLeft` and no `leaverToAI` for it.
+3. Stop the guest's Play outright (or pull its network) and time the host: `clientLeft` and the AI takeover come about
+   20 s later. Then the other way: stop the host, and the guest bounces to its own menu after about 20 s.
+4. A solo host paused 15 s is still dropped by Relay (`relayDrop`), as before: this is the limit that did not move.
 
 ## B37 — "Could not create presence lobby: Object reference not set to an instance of an object" 🟡 (fixed 2026-10-25; cause likely, not proven)
 
