@@ -13,7 +13,10 @@ import com.google.android.gms.games.PlayGamesSdk;
  */
 public final class PlayGamesSignInBridge {
 
-    /** Answered exactly once: an auth code, or null with a short reason. */
+    /**
+     * Answered exactly once: an auth code and an empty reason, or an empty code and a short reason. Never null: the
+     * C# side is found by its argument types, and a null has none.
+     */
     public interface Callback {
         void onResult(String authCode, String error);
     }
@@ -28,18 +31,18 @@ public final class PlayGamesSignInBridge {
                 final GamesSignInClient client = PlayGames.getGamesSignInClient(activity);
                 client.isAuthenticated().addOnCompleteListener(auth -> {
                     if (!auth.isSuccessful() || auth.getResult() == null || !auth.getResult().isAuthenticated()) {
-                        callback.onResult(null, "not_signed_in");
+                        callback.onResult("", "not_signed_in");
                         return;
                     }
                     client.requestServerSideAccess(serverClientId, false).addOnCompleteListener(code -> {
-                        if (code.isSuccessful() && code.getResult() != null)
-                            callback.onResult(code.getResult(), null);
+                        if (code.isSuccessful() && code.getResult() != null && !code.getResult().isEmpty())
+                            callback.onResult(code.getResult(), "");
                         else
-                            callback.onResult(null, "auth_code_failed");
+                            callback.onResult("", "auth_code_failed");
                     });
                 });
             } catch (RuntimeException e) {
-                callback.onResult(null, "init_failed");
+                callback.onResult("", "init_failed");
             }
         });
     }

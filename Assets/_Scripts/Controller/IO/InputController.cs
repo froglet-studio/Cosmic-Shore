@@ -79,8 +79,11 @@ namespace CosmicShore.Gameplay
             multiMouseService = null;
         }
 
+        static readonly Unity.Profiling.ProfilerMarker s_updateMarker = new("InputController.Update");
+
         private void Update()
         {
+            using var stallScope = s_updateMarker.Auto();
             if (!isInitialized)
                 return;
             

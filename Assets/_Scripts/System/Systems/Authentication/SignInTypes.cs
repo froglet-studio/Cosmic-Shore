@@ -38,6 +38,9 @@ namespace CosmicShore.Core
         public readonly int Crystals;
         public readonly int Vessels;
         public readonly int QuestsDone;
+        /// <summary>The three counts are this pilot's. False when only the name is known (a pilot the game is not
+        /// signed in as cannot be read), and the window then shows no counts instead of zeros.</summary>
+        public readonly bool StatsKnown;
 
         public PilotSummary(string name, int crystals, int vessels, int questsDone)
         {
@@ -45,7 +48,20 @@ namespace CosmicShore.Core
             Crystals = crystals;
             Vessels = vessels;
             QuestsDone = questsDone;
+            StatsKnown = true;
         }
+
+        PilotSummary(string name)
+        {
+            Name = name ?? string.Empty;
+            Crystals = 0;
+            Vessels = 0;
+            QuestsDone = 0;
+            StatsKnown = false;
+        }
+
+        /// <summary>A pilot known by name only.</summary>
+        public static PilotSummary NameOnly(string name) => new(name);
     }
 
     public readonly struct SignInOutcome

@@ -47,10 +47,6 @@ namespace CosmicShore.Core
 
         bool Offered => _words && _words.Enabled;
 
-        /// <summary>Signing out closes the game, which only a desktop build (or the editor) may do.</summary>
-        static bool CanCloseGame =>
-            Application.isEditor || (!Application.isMobilePlatform && Application.platform != RuntimePlatform.WebGLPlayer);
-
         public bool IsAvailable(SignInProvider provider) => Mine(provider) ? Offered : _inner.IsAvailable(provider);
 
         public bool UsesBrowser(SignInProvider provider) => !Mine(provider) && _inner.UsesBrowser(provider);
@@ -62,7 +58,7 @@ namespace CosmicShore.Core
 
         /// <summary>A pilot with a username signs out and back in on any device; a guest may leave too, after the
         /// guest warning (Settings > Account), to sign in with a username made elsewhere.</summary>
-        public bool CanSignOut => _inner.CanSignOut || (Offered && CanCloseGame && _auth != null && _auth.IsSignedIn);
+        public bool CanSignOut => _inner.CanSignOut || (Offered && UgsPilotSession.CanCloseGame && _auth != null && _auth.IsSignedIn);
 
         public bool CanDeleteAccount => _inner.CanDeleteAccount;
 
@@ -93,18 +89,13 @@ namespace CosmicShore.Core
                 await _inner.SignOutAsync(ct);
                 return;
             }
-            if (!Offered || !CanCloseGame) return;
+            if (!Offered || !UgsPilotSession.CanCloseGame) return;
 
             // The pilot's last changes go to ITS account before the session is dropped.
-            if (_flush != null)
-            {
-                try { await _flush().AsUniTask(); }
-                catch (Exception e) { CSDebug.LogWarning($"[PasswordSignIn] Flush before sign-out failed: {e.Message}"); }
-            }
-            await MainThreadDispatcher.SwitchToMainThreadAsync();
+            await UgsPilotSession.FlushAsync(_flush, "PasswordSignIn");
             _auth?.SignOut(clearSessionToken: true);
             _changed?.Invoke();
-            CloseGame();
+            UgsPilotSession.CloseGame();
         }
 
         public UniTask<AccountDeletionStatus> DeleteAccountAsync(CancellationToken ct) => _inner.DeleteAccountAsync(ct);
@@ -121,7 +112,7 @@ namespace CosmicShore.Core
             await MainThreadDispatcher.SwitchToMainThreadAsync();
             var done = new UniTaskCompletionSource<bool>();
             var window = PasswordSignInWindow.Open(mode,
-                async (action, username, password) => await EnsureServicesAsync()
+                async (action, username, password) => await UgsPilotSession.EnsureServicesAsync(_auth, "PasswordSignIn")
                     ? await UgsPasswordAccount.RunAsync(action, username, password, _words)
                     : _words.OfflineLine,
                 ok => done.TrySetResult(ok));
@@ -129,31 +120,11 @@ namespace CosmicShore.Core
                 return await done.Task;
         }
 
-        /// <summary>Unity Services may not have started (the game was launched without a connection). Try again here, or
-        /// the window answered "No connection" for the rest of the launch, however good the connection had become.</summary>
-        async UniTask<bool> EnsureServicesAsync()
-        {
-            if (_auth == null) return true;
-            try
-            {
-                await _auth.EnsureInitializedAsync().AsMainThread();
-                return true;
-            }
-            catch (Exception e)
-            {
-                await MainThreadDispatcher.SwitchToMainThreadAsync();
-                CSDebug.LogWarning($"[PasswordSignIn] Unity Services did not start: {e.Message}");
-                return false;
-            }
-        }
-
         /// <summary>The signed-in account's username, or null. The first ask after a cached sign-in fetches the player's
         /// info once (a session restored from its token may not carry the username) and redraws the Account tab.</summary>
         string Username()
         {
-            IAuthenticationService svc;
-            try { svc = AuthenticationService.Instance; }
-            catch (Exception) { return null; }
+            var svc = UgsPilotSession.Service;
             if (svc == null || !svc.IsSignedIn) return null;
             var name = svc.PlayerInfo?.Username;
             if (string.IsNullOrEmpty(name) && _infoAskedFor != svc.PlayerId)
@@ -176,15 +147,6 @@ namespace CosmicShore.Core
                 _infoAskedFor = null;   // ask again the next time the Account tab draws; a saved pilot must not read as a guest
                 CSDebug.LogVerbose(CSLogChannel.CloudData, $"[PasswordSignIn] Player info not fetched: {e.Message}");
             }
-        }
-
-        static void CloseGame()
-        {
-#if UNITY_EDITOR
-            UnityEditor.EditorApplication.isPlaying = false;
-#else
-            Application.Quit();
-#endif
         }
     }
 }

@@ -1,0 +1,35 @@
+// Sign in with Google on Android (the Google button; GoogleAndroidSignIn.cs). Unity adds this folder to the Android
+// build as a library module. Three dependencies, all Google's: Credential Manager, its Google Play services
+// provider, and the Google ID library. Docs: Tools/UGS/README.md, "Switching on Sign in with Google".
+// A release build's lint step prints one "e: ... googleid ... incompatible version of Kotlin" line: lint cannot read
+// that library's metadata. It is not a build error and the build goes on.
+apply plugin: 'com.android.library'
+
+android {
+    namespace 'com.froglet.cosmicshore.googlesignin'
+    compileSdk 36
+
+    defaultConfig {
+        minSdk 28
+        consumerProguardFiles 'consumer-rules.pro'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    // Unity wants an .androidlib's manifest at the folder's root; Gradle looks in src/main and, finding none there,
+    // quietly builds the library with an empty one. With this line what AndroidManifest.xml says is what is built.
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.credentials:credentials:1.6.0'
+    implementation 'androidx.credentials:credentials-play-services-auth:1.6.0'
+    implementation 'com.google.android.libraries.identity.googleid:googleid:1.2.1'
+}

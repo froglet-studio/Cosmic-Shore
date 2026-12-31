@@ -643,3 +643,24 @@ least one options round; together they are the pre-send review in SKILL.md §3 s
 98. **A sprite another hull binds is not yours to redraw.** `Stoat_Fulmen.png` lives in the Stoat's folder but the
     Meerkat's omni card binds its guid. The Stoat's new omni picture is a new sprite (`Stoat_Lookout.png`) and a
     `fields=` rebind; sweep the guid across `Assets/` before changing any picture.
+
+## 2026-12-31 - the Grizzly's Space 5 card: the upgrade changed and its picture did not
+
+Yash, 2026-12-30, choosing what Space level 5 does on the bombs: "Wide pop". Then: "Redraw the icon". Not reviewed by
+Garrett; one candidate shipped out of three drawn.
+
+99. **A level-5 card is its own sprite, so a re-scoped upgrade leaves the old idea on screen.** The map's label and
+    text moved to Wide Pop on 2026-12-30 and the card went on showing Safe Detonation's shield. When an
+    `UpgradeLabel` changes, the binding's `upgradedSprite` is part of the same change: grep the spec for the old name.
+100. **A reach that grows is drawn as fronts, not as a bigger blast.** The blast keeps the base card's own burst and
+    size, two arcs widen out of it, and the hull sits beyond the outer one (lesson 59). One arc and a hull read as the
+    Time 5 card's steered bar; two say "further".
+101. **Two fronts and a real hull on the card's diagonal are as big as they get.** The blast, two 8 px fronts with
+    6 px gaps and a 52 px hull use the whole 116 px box corner to corner (coverage 0.15). A front that crosses the
+    hull is cut into specks at 40 px: keep every part clear of the next instead of cutting one round another.
+102. **Renaming a sprite moves it in the colour grade record.** `Docs/VesselModels/colour_grade.json` keys every
+    texture by path with a hash of its bytes, so a rename or a redraw makes `colour_grade.py --check` call the record
+    stale. Move the entry (the first 16 hex of the file's SHA-1) in the same commit.
+103. **On Windows the kit rewrites every PNG of the hull with different bytes and the same pixels.** `--check` compares
+    pixels and stays green, but `git status` shows eight files nobody drew. Restore them (`git checkout --`) and
+    commit only the icon that changed.

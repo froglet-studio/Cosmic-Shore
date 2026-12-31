@@ -35,7 +35,11 @@ MonoBehaviour:
   - 0.2
   - 0.4
   - 0.6
-  aiRefuelBelowMissiles: 1
+  aiRefuelBelowMissiles:
+  - 1
+  - 1
+  - 1
+  - 1
   aiHumanFocus: 1.5
   aiShelfLoopRadius: 160
   aiShelfLoopPoints: 6

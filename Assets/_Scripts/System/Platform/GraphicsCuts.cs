@@ -33,6 +33,7 @@ namespace CosmicShore.Core
             s_loaded = false;
             s_builtInGpu = null;
             SkyOnceOverride = null;
+            StillWorldOverride = null;
         }
 
         /// <summary>The quality preset whose cuts are in force, or null before settings applied.</summary>
@@ -131,6 +132,13 @@ namespace CosmicShore.Core
         /// a GPU built into the CPU, on a preset that asks for it.</summary>
         public static bool DrawsSkyOnce =>
             SkyOnceOverride ?? (BuiltInGpu && (Current?.DrawSkyOnceOnBuiltInGpu ?? false));
+
+        /// <summary>A tester's word for this Play session (console <c>menuworld still|live|auto</c>); null = by the GPU.</summary>
+        public static bool? StillWorldOverride { get; set; }
+
+        /// <summary>Behind a menu window whose veil lets 5% of the world through, one picture of the world stands in for
+        /// it (<c>HiddenWorldStill</c>): a GPU built into the CPU only, so no other player loses the drift behind it.</summary>
+        public static bool StillsWorldBehindMenus => StillWorldOverride ?? BuiltInGpu;
 
         /// <summary>The sky drawn in place of <paramref name="authored"/>, or null to keep it: the tier's
         /// replacement first, then the preset's bake when the preset in force asks for one.</summary>

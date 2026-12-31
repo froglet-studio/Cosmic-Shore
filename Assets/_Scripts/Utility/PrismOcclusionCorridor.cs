@@ -452,7 +452,13 @@ namespace CosmicShore.Utility
         [DefaultExecutionOrder(10000)]
         sealed class Publisher : MonoBehaviour
         {
-            void LateUpdate() => Publish();
+            static readonly Unity.Profiling.ProfilerMarker s_lateUpdateMarker = new("PrismOcclusionCorridor.LateUpdate");
+
+            void LateUpdate()
+            {
+                using var stallScope = s_lateUpdateMarker.Auto();
+                Publish();
+            }
             void OnDisable() => PublishOff();
         }
     }

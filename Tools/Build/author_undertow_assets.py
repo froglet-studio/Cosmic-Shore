@@ -71,6 +71,7 @@ EXISTING["Vessel_Scarab"] = lib.VESSELS["Scarab"]
 EXISTING["BendsController"] = guid("script/BendsController")
 EXISTING["BendsPointTurnMonitor"] = guid("script/BendsPointTurnMonitor")
 EXISTING["BendsScoringRule"] = guid("asset/BendsScoringRule")
+EXISTING["BendsSettings"] = guid("asset/BendsSettings")
 # the Rampage cells the donor scene carries, replaced by Wildlife Liberation's four
 RAMPAGE_DIR = "Assets/_SO_Assets/Cell Configs/Rampage Cell"
 WL_DIR = "Assets/_SO_Assets/Cell Configs/Wildlife Liberation Cell"
@@ -171,9 +172,9 @@ g.emit_asset("Assets/_SO_Assets/Games/UndertowSettings.asset", G_ASSET["Undertow
   secondMilestoneFraction: 0.5
   progressSampleSeconds: 0.5
   aiRetargetSeconds: 1.25
-  aiInterceptLeadSeconds: 0.6
+  aiInterceptLeadSeconds: 1.8
   aiHumanFocus: 3
-  aiDashRange: 60
+  aiDashRange: 120
   aiWildlifeDashRange: 50
   aiDashSampleSeconds: 0.4
 """)
@@ -258,13 +259,7 @@ OLD_FIELDS = f"""  rule: {{fileID: 11400000, guid: {EXISTING['BendsScoringRule']
   firstMilestoneFraction: 0.25
   secondMilestoneFraction: 0.5
   progressSampleSeconds: 0.5
-  aiAimRetargetSeconds: 1.25
-  aiAimLeadSeconds: 0.35
-  aiAimBlastReach: 2400
-  aiAimBlastDuration: 2.7
-  aiAimHumanFocus: 3
-  aiAimSilencedFocus: 2
-  aiAimMaxRange: 2400
+  settings: {{fileID: 11400000, guid: {EXISTING['BendsSettings']}, type: 2}}
 """
 NEW_FIELDS = f"""  settings: {{fileID: 11400000, guid: {G_ASSET['UndertowSettings']}, type: 2}}
   rule: {{fileID: 11400000, guid: {G_ASSET['UndertowScoringRule']}, type: 2}}
@@ -314,7 +309,7 @@ if BEND_POINTS < 1:
     errors.append("a bend is worth nothing - the mode would score nothing")
 
 sc = g.files[f"{lib.SCENES_DIR}/MinigameUndertow.unity"]
-for name in ("BendsController", "BendsPointTurnMonitor", "BendsScoringRule"):
+for name in ("BendsController", "BendsPointTurnMonitor", "BendsScoringRule", "BendsSettings"):
     if EXISTING[name] in sc:
         errors.append(f"cloned scene still references {name}")
 for i in range(1, 5):

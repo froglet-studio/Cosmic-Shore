@@ -1,9 +1,12 @@
-"""Cells and species that are in the project but not yet in the lists every branch shares.
+"""Cells and species that are written but not yet in the lists every branch shares.
 
 Four generated files hold a line for every cell: Menu_Main and Voyage (the cell list), WorldLibrary.asset and
 EcologySpeciesCatalog.asset. Two branches that each add a cell always conflicted there, so each had to be rebuilt after the
 other landed. A new cell now leaves them alone and drops a marker of its own, waiting/<key>, holding its asset folder. Two such
-branches share no file. `cell.py list` writes every waiting cell into the lists and removes the markers.
+branches share no file. `cell.py list <key> ...` writes waiting cells into the lists and removes their markers.
+
+The marker holds the folder the cell will have under Assets/ once it is listed. Until then the cell's files are in Parked/,
+outside what Unity imports (parked.py): the same path with Parked in place of Assets.
 
 A new plant or creature waits the same way, for the species catalog alone: `author_ecology_species_catalog.py --wait` drops
 waiting/species/<species>, holding the start of its configs' paths. Until it is listed a guest's Spawn Matrix releases it on
@@ -48,6 +51,11 @@ def folders(root=REPO):
             with open(os.path.join(d, key), encoding="utf-8") as fh:
                 out[key] = fh.read().strip()
     return out
+
+
+def has(key, root=REPO):
+    """Is this cell waiting? Asks for its one marker: folders() reads all of them, thousands, on every call."""
+    return key != "species" and os.path.isfile(os.path.join(root, FOLDER, key))
 
 
 def add(key, folder):

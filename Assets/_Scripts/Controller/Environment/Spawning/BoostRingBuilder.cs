@@ -31,9 +31,14 @@ namespace CosmicShore.Gameplay
         public readonly Domains Domain;
         /// <summary>The prisms, in ring order. Live, conserved mass — read it, never retire it.</summary>
         public readonly IReadOnlyList<Prism> Prisms;
+        /// <summary>The omni pickup whose effects laid it (<see cref="CrystalPickupDispatch"/>), or
+        /// <see cref="CrystalPickupDispatch.None"/> for a joust's or an ability's ring.</summary>
+        public readonly int Pickup;
 
-        public BoostRingLay(Pose pose, in BoostRingSpec spec, Domains domain, IReadOnlyList<Prism> prisms)
+        public BoostRingLay(Pose pose, in BoostRingSpec spec, Domains domain, IReadOnlyList<Prism> prisms,
+                            int pickup)
         {
+            Pickup = pickup;
             Pose = pose;
             Spec = spec;
             Domain = domain;
@@ -123,7 +128,8 @@ namespace CosmicShore.Gameplay
             {
                 try
                 {
-                    RingLaid?.Invoke(new BoostRingLay(pose, spec, domain, laid));
+                    RingLaid?.Invoke(new BoostRingLay(pose, spec, domain, laid,
+                                                     CrystalPickupDispatch.Current));
                 }
                 catch (System.Exception e)
                 {

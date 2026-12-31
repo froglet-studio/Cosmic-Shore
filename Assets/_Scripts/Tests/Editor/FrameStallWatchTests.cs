@@ -53,21 +53,73 @@ namespace CosmicShore.Tests
         string[] FrameMarks() => NetSessionRecorder.BuildRecord().lifecycle
             .Where(e => e.e == "stallFrame").Select(e => e.detail).ToArray();
 
-        // Cleave, 2026-12-02: a 9.4 s editor-host frame was named only "Update.ScriptRunBehaviourUpdate 9340 ms". With
-        // script markers on, each script's Update (and FixedUpdate, trigger callbacks) is recorded too.
-        [TestCase("Update.ScriptRunBehaviourUpdate", false, true)]
-        [TestCase("GC.Collect", false, true)]
-        [TestCase("SwordfishSwordAutopilot.Update()", false, false)]
-        [TestCase("SwordfishSwordAutopilot.Update()", true, true)]
-        [TestCase("DOTweenComponent.Update()", true, true)]
-        [TestCase("Skimmer.FixedUpdate()", true, true)]
-        [TestCase("SkimmerImpactor.OnTriggerEnter()", true, true)]
-        [TestCase("PrismRenderService.LateUpdate()", true, true)]
-        [TestCase("Prism.Create.Visibility", true, false)]
-        [TestCase("", true, false)]
-        public void ScriptMarkers_AreRecordedOnlyWhenAskedFor(string marker, bool includeScripts, bool wanted)
+        // Cleave, 2026-12-02: a 9.4 s editor-host frame was named only "Update.ScriptRunBehaviourUpdate 9340 ms".
+        // Skim Race, 2026-12-28: an 11.8 s one still was, because Unity's real names (these, copied from the shared
+        // Profiler captures) carry an assembly in front and " [Invoke]" behind.
+        [TestCase("Update.ScriptRunBehaviourUpdate", "PlayerLoop", false, StallFrameMarkers.Kind.Engine)]
+        [TestCase("GC.Collect", "GC", false, StallFrameMarkers.Kind.Engine)]
+        [TestCase("Assembly-CSharp.dll!CosmicShore.Gameplay::CrystalRaceRing.LateUpdate() [Invoke]", "Scripts", false, StallFrameMarkers.Kind.None)]
+        [TestCase("Assembly-CSharp.dll!CosmicShore.Gameplay::CrystalRaceRing.LateUpdate() [Invoke]", "Scripts", true, StallFrameMarkers.Kind.ScriptCallback)]
+        [TestCase("Assembly-CSharp.dll!::VisibilityFlushHost.LateUpdate() [Invoke]", "Scripts", true, StallFrameMarkers.Kind.ScriptCallback)]
+        [TestCase("FMODUnity.dll!FMODUnity::RuntimeManager.Update() [Invoke]", "Scripts", true, StallFrameMarkers.Kind.ScriptCallback)]
+        [TestCase("Assembly-CSharp.dll!CosmicShore.Gameplay::ImpactorBase.OnTriggerEnter() [Invoke]", "Scripts", true, StallFrameMarkers.Kind.ScriptCallback)]
+        [TestCase("Assembly-CSharp.dll!CosmicShore.Gameplay::Prism.Awake() [Invoke]", "Scripts", true, StallFrameMarkers.Kind.None)]
+        [TestCase("Skimmer.FixedUpdate()", "Scripts", true, StallFrameMarkers.Kind.ScriptCallback)]
+        [TestCase("CustomCameraController.LateUpdate", "Scripts", true, StallFrameMarkers.Kind.OwnMarker)]
+        [TestCase("PrismRender.VisibilityFlush", "Scripts", true, StallFrameMarkers.Kind.OwnMarker)]
+        [TestCase("PrismRender.VisibilityFlush", "Scripts", false, StallFrameMarkers.Kind.None)]
+        [TestCase("Inl_UniversalRenderTotal", "Scripts", true, StallFrameMarkers.Kind.None)]
+        [TestCase("Some.EngineMarker", "Render", true, StallFrameMarkers.Kind.None)]
+        [TestCase("JobHandle.Complete", "Jobs", true, StallFrameMarkers.Kind.Wait)]
+        [TestCase("", "Scripts", true, StallFrameMarkers.Kind.None)]
+        public void Markers_AreRecordedByKind(string marker, string category, bool includeScripts, object kind)
         {
-            Assert.AreEqual(wanted, StallFrameMarkers.Wanted(marker, includeScripts));
+            Assert.AreEqual(kind, StallFrameMarkers.Classify(marker, category, includeScripts));
+        }
+
+        [TestCase("Assembly-CSharp.dll!CosmicShore.Gameplay::CrystalRaceRing.LateUpdate() [Invoke]", "CrystalRaceRing.LateUpdate()")]
+        [TestCase("Assembly-CSharp.dll!::VisibilityFlushHost.LateUpdate() [Invoke]", "VisibilityFlushHost.LateUpdate()")]
+        [TestCase("Loose.Update() [Invoke]", "Loose.Update()")]
+        [TestCase("PrismRender.VisibilityFlush", "PrismRender.VisibilityFlush")]
+        public void AMark_NamesTheScriptWithoutUnitysDecoration(string marker, string shown)
+        {
+            Assert.AreEqual(shown, StallFrameMarkers.DisplayName(marker));
+        }
+
+        [Test]
+        public void AScriptFreeze_SaysWhenNoScriptMarkerNamesIt()
+        {
+            Frame(0.02);
+            // The 28 Dec 2026 record, word for word.
+            _markers = new[] { Ms("PlayerLoop", 11836), Ms("PreLateUpdate.ScriptRunBehaviourLateUpdate", 11761), Ms("FloraGrowthPump.LateUpdate", 700) };
+            Frame(11.8);
+            _markers = System.Array.Empty<System.Collections.Generic.KeyValuePair<string, long>>();
+            Frame(0.02);
+            StringAssert.Contains("no script marker named most of it (recording engine 0, waits 0, script callbacks 0, our own markers 0)",
+                FrameMarks().Single());
+        }
+
+        [TestCase("PrismRender.VisibilityFlush")]
+        [TestCase("CrystalRaceRing.LateUpdate()")]
+        public void AScriptFreeze_IsNamedByItsScript(string script)
+        {
+            Frame(0.02);
+            _markers = new[] { Ms("PlayerLoop", 11836), Ms("PreLateUpdate.ScriptRunBehaviourLateUpdate", 11761), Ms(script, 11700) };
+            Frame(11.8);
+            _markers = System.Array.Empty<System.Collections.Generic.KeyValuePair<string, long>>();
+            Frame(0.02);
+            Assert.AreEqual($"PlayerLoop 11836 ms; PreLateUpdate.ScriptRunBehaviourLateUpdate 11761 ms; {script} 11700 ms",
+                FrameMarks().Single());
+        }
+
+        /// <summary>A real recorder on a marker of our own: the path that does not depend on Unity's naming.</summary>
+        [Test]
+        public void OurOwnMarkers_AreFoundByTheRecorders()
+        {
+            var marker = new Unity.Profiling.ProfilerMarker("FrameStallWatchTests.Probe");
+            using (marker.Auto()) { }
+            StallFrameMarkers.EnsureStarted();
+            StringAssert.DoesNotContain("our own markers 0", StallFrameMarkers.Census());
         }
 
         [Test]

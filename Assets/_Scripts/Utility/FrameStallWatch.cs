@@ -12,6 +12,12 @@
 //   machine. Nothing in the log said a frame had frozen, so the drops read as a network fault. This
 //   records the freeze; the drop then names it (MultiplayerSetup.OnTransportFailure, "relayDrop").
 //
+// TWO LIMITS, NOT ONE (2026-12-30): Relay's 10 s is reset by any message to OR from the player, so it cuts a
+//   player who is ALONE (a solo host). A frozen player in a party stays bound to Relay while the others send to
+//   them; there the limit is the transport's own disconnect timeout on the other players' machines
+//   (UnityTransport on NetworkManager.prefab, 20 s since this date; it was 10 s when Garrett's host froze
+//   11.8 s on 28 Dec, kept its Relay link and lost both guests).
+//
 // WHAT IT SAYS ABOUT A STALL (2026-10-31): the four-player test of 30 Oct lost its host to frames of 82.6 s,
 // 39.6 s and 14.6 s on one machine, and nothing recorded what that machine was doing: the other three did the
 // same cell swap in 1.2-2.4 s. Each stall is now followed by a "stallContext" mark: whether the game (or the
@@ -39,8 +45,9 @@ namespace CosmicShore.Utility
         public const double STALL_SECONDS = 3.0;
 
         /// <summary>
-        /// Unity Relay drops a connection after about 10 s without traffic. A stall this long (seconds)
-        /// gets a warning, since the session may end because of it.
+        /// Unity Relay drops a player who is alone after about 10 s without traffic. A stall this long (seconds)
+        /// gets a warning, since the session may end because of it. In a party the limit is the transport's
+        /// disconnect timeout (NetworkManager.prefab), which is longer.
         /// </summary>
         public const double RELAY_RISK_SECONDS = 9.0;
 
@@ -167,8 +174,9 @@ namespace CosmicShore.Utility
                 CSDebug.LogWarning($"[Net] A frame of {seconds} s in {where} while online.");
             if (frame >= RELAY_RISK_SECONDS)
                 CSDebug.LogWarning($"[Net] The game froze for {seconds} s in {where} while online. Unity Relay drops a " +
-                                   "connection after about 10 s without traffic, so this session may end with 'player timed out " +
-                                   "due to inactivity' (Docs/PartySystem/BUGS.md B36).");
+                                   "player who is alone after about 10 s without traffic ('player timed out due to " +
+                                   "inactivity'); in a party the other players give up at their transport's disconnect " +
+                                   "timeout (NetworkManager.prefab). This session may end (Docs/PartySystem/BUGS.md B36).");
             return frame;
         }
 
@@ -267,28 +275,47 @@ namespace CosmicShore.Utility
             s_pendingOfflineLogSeconds = 0;
             LogEveryStall = false;
             s_rescanScene = 0;
-            s_rescanAt = double.NaN;
+            s_sceneOpenedAt = double.NaN;
+            s_rescansDone = 0;
+            s_lastCensus = null;
             StallFrameMarkers.Stop();
         }
 
         static int s_generation;
 
-        /// <summary>Seconds after a scene opens before the marker set is topped up: long enough for its scripts to
-        /// have run once, so a marker they register late is there to record (StallFrameMarkers.Rescan).</summary>
-        const double RESCAN_DELAY_SECONDS = 3.0;
+        /// <summary>Seconds after a scene opens at which the marker set is topped up: once its scripts have run, then
+        /// again for what arrives later (vessels spawn when every guest has loaded; pooled effects at the first hit).
+        /// A marker exists only once its class has run (StallFrameMarkers.Rescan).</summary>
+        static readonly double[] RescanDelaysSeconds = { 3.0, 20.0, 60.0 };
         static int s_rescanScene;
-        static double s_rescanAt = double.NaN;
+        static double s_sceneOpenedAt = double.NaN;
+        static int s_rescansDone;
+        static string s_lastCensus;
 
         static void RescanAfterSceneOpens(int sceneHandle)
         {
             if (sceneHandle != s_rescanScene)
             {
                 s_rescanScene = sceneHandle;
-                s_rescanAt = Now() + RESCAN_DELAY_SECONDS;
+                s_sceneOpenedAt = Now();
+                s_rescansDone = 0;
             }
-            if (double.IsNaN(s_rescanAt) || Now() < s_rescanAt) return;
-            s_rescanAt = double.NaN;
+            if (s_rescansDone >= RescanDelaysSeconds.Length ||
+                Now() - s_sceneOpenedAt < RescanDelaysSeconds[s_rescansDone]) return;
+            s_rescansDone++;
             StallFrameMarkers.Rescan();
+            MarkCensus();
+        }
+
+        /// <summary>How many markers of each kind are recording, in the record and the log, when that changed: the
+        /// check that the next freeze can be named, without waiting for one.</summary>
+        static void MarkCensus()
+        {
+            string census = StallFrameMarkers.Census();
+            if (census == s_lastCensus) return;
+            s_lastCensus = census;
+            NetSessionRecorder.Mark("stallMarkers", census);
+            CSDebug.LogVerbose(CSLogChannel.NetworkFlow, $"[Net] Freeze markers recording: {census}");
         }
 
         /// <summary>One frame boundary per frame, for the whole Play, whatever scene is loaded.</summary>
