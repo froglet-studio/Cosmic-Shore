@@ -124,6 +124,24 @@ namespace CosmicShore.Tests
             });
         }
 
+        [Test]
+        public void ThePictureOfTheMenu_DiesWithTheMenusScene()
+        {
+            var home = new GameObject("menu camera");
+            var still = HiddenWorldStill.CreateIn(home.scene);
+            try
+            {
+                Assert.AreEqual(home.scene, still.gameObject.scene);
+                Assert.AreEqual(HideFlags.None, still.gameObject.hideFlags,
+                    "Unity keeps a DontSave object through a scene load, and the picture then covers the match");
+            }
+            finally
+            {
+                Object.DestroyImmediate(still.gameObject);
+                Object.DestroyImmediate(home);
+            }
+        }
+
         [TestCase("Arcade/ArcadeView")]
         [TestCase("Arena/ArenaView")]
         [TestCase("Codex/CodexView")]

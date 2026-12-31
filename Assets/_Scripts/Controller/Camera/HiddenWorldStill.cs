@@ -42,11 +42,20 @@ namespace CosmicShore.Gameplay
         {
             if (!s_instance)
             {
-                var go = new GameObject("[HiddenWorldStill]") { hideFlags = HideFlags.DontSave };
-                SceneManager.MoveGameObjectToScene(go, cam.gameObject.scene);
-                s_instance = go.AddComponent<HiddenWorldStill>();
+                s_instance = CreateIn(cam.gameObject.scene);
             }
             return s_instance.ShowUpTo(cam, top);
+        }
+
+        /// <summary>
+        /// The picture's object, in the menu camera's scene and dying with it. No <c>HideFlags.DontSave</c>: Unity does not
+        /// destroy such an object when a scene loads, so the menu's picture stood over the match (Bidipta, 2026-12-31).
+        /// </summary>
+        public static HiddenWorldStill CreateIn(Scene scene)
+        {
+            var go = new GameObject("[HiddenWorldStill]");
+            SceneManager.MoveGameObjectToScene(go, scene);
+            return go.AddComponent<HiddenWorldStill>();
         }
 
         /// <summary>No window covers the world: the picture and its memory go.</summary>
