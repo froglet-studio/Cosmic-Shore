@@ -2214,6 +2214,8 @@ Tested on the no-Unity runner only.
 2. Put an AI on the same team as the card's own AI without moving yourself: the card's own AI stays where it is.
 3. Launch at intensity 4 with Record Insight Mode on: the load report's marks hold "Panel at Start: I4 ..." and
    "Launched: I4 ...". No `[ArcadeLaunch]` error in the console.
+4. Scarab Rally, on its own with AI: launch once at intensity 4, go back to the menu, and when the card re-opens on 4
+   press Start without touching anything. The pause menu's setup line reads "Intensity 4".
 
 ## 🔴 Skim Race at 60 fps on built-in graphics (`Ys-work`, 2026-12-27, Yash) — COMPILED OUTSIDE UNITY ONLY; EDIT-MODE TESTS NOT RUN, NOT PLAYED, GAIN NOT MEASURED
 
