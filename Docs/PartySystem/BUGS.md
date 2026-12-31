@@ -76,6 +76,7 @@ Statuses: 🔴 open · 🟡 investigating · 🟢 fixed (commit) · ⚪ deferred
 | B65 | The host is removed from its own party (and the presence lobby) mid-match, 120 s after its lobby websocket died, while the game link on Relay was fine: both players are sent to the menu (`gradi-20261207_225232`, twice in five minutes, in Undertow) | Fixed 2026-12-08 (`claude/lobby-socket-reconnect-1208`): `LobbySocketRecovery` reads the websocket's failure line and sends the lobby service's Reconnect for the party and the presence lobby at 5, 40 and 80 s. That Reconnect stops the removal is NOT proven (it needs a live drop); a socket the server closes cleanly logs nothing and is not covered. Compiled with Unity's Roslyn, not compiled in Unity, not played. Played 11 Dec (`gradi+belac+will-20261211_231425`): Kyoki's websocket failed twice; each time the three Reconnects answered ok and nobody was removed (the first time Kyoki was a guest and stayed in the party 590 s more). Not yet seen on a host mid-match | 🟢 |
 | B66 | One-way invite after a long freeze: the pilot who froze still lists the other pilot with Invite, every Invite press fails (`[INVITE-SEND] ERROR: Object reference not set`), and the other pilot does not list them at all (`bidipta-20261227_223018`, `Ys-work` `027b047861`: beautiful B frozen 1110 s unfocused, then 5 failed invites and 24 `PublishPartyState error` in 270 s) | Fixed 2026-12-28, not compiled in Unity, not played: the service had removed the frozen pilot from the presence lobby and the websocket that carries that news was dead, but the lobby is public so the 10 s read kept succeeding as a non-member. The presence read now checks that it still lists us and, if not, reports `NotInLobby`, which the refresh already answers by rejoining at once (`PresenceLobbyService.LocalPlayerMissing`) | 🟡 |
 | B67 | Back in the menu after a flight (the lava lamp), a JOIN press on a listed pilot does nothing: no cover, no toast, no join (`bidipta+gradi+eaashita-20261228_203022`, `bleeding-edge` `7ebae61754b`: Kyoki listed `1/4` and joinable from 3222 s; from 1944 s to the end, 2,600 s, no `refused`, no `party ...->JoiningParty`, no warning on either instance) | Mitigated 2026-12-28, not compiled in Unity, not played. The record proves the press never reached the party layer; it cannot say where in the menu it stopped. Closed: a menu group left drawn but dead by a flight blend that was cut short (the friends drawer sits under one) now ends on its end state and is restored within a second (`menuGroupHealed`); party refusals went to a toast channel nothing in the menu listens to and now show; a refused press left the row's button greyed; every way out of a press now writes `joinPress` | 🟠 |
+| B69 | A join into a party whose host has just left waits about 30 s behind the cover before it returns to the menu (`bidipta-20261229_172122`, Bug Ledger E-1a19b98b0d) | Fixed 2026-12-30 (`claude/fix-join-host-loss-wait`, section below): the host was lost while the UGS join call was still returning, so the connection wait began after the client had already stopped and never saw it stop. A join's waits now end on the host loss itself. `PartyJoinHostLossTests` (6). Not compiled in Unity, not played | 🟡 |
 
 *(The table used to list only seven of these. B8 and B11–B16 had entries below
 but no index row, so the index read as "seven bugs, two of them red" while the
@@ -3954,3 +3955,30 @@ on the button (look for `menuGroupHealed` near it; if there is none, another sur
 JOIN on the card. Expect the connecting cover and a join; in the log `joinPress <name>: sent to the party layer`, then
 `party InParty->JoiningParty`. `menuGroupHealed` should not appear; if it does, the heal caught the defect and the press
 after it works.
+
+## B69 - a join whose host has just left waits out its whole connection timeout (2026-12-30, fixed, not compiled in Unity, not played)
+
+**Seen in:** `bidipta-20261229_172122` (`bleeding-edge` `37d8de1ea2`), Bug Ledger `E-1a19b98b0d`.
+
+**Symptom.** Join on a pilot who is closing the game: the cover stays up for about 30 s more, then the menu comes back.
+
+**Timeline (the joiner).** 3160.7 s Join pressed. 3165.0 s the Netcode client starts, 3167.6 s it is connected. 3168.0 s
+`Host left/disconnected`, `HandleHostLoss queued - a transition is running`; 3168.1 s the network has stopped. 3168.3 s the UGS
+join call returns. 3168.4 s the connection wait begins, with nothing running. 3198.4 s `Client connection not confirmed after
+30s`, then the bounce.
+
+**Root cause.** `NetworkTransitionService.WaitForClientConnectionAsync` ends early when it sees the client run and then stop.
+Here both had happened before it began, so it treated the client as not started yet and used its whole limit (30 s in
+`Bootstrap.unity`). The host loss was known all along, but a queued loss was read only when the transition ended
+(`EndTransition`, B42). The ready wait (30 s) and the spectate wait (45 s) did not listen for it either.
+
+**Fix.** `PartyInviteController`, both join paths (Accept; Join, Spectate and Rejoin): the three waits run through
+`WaitUnlessHostLostAsync`, which ends them once a host loss was reported since the join began AND Netcode has stopped
+(`PartyJoinGate.JoinLostItsHost`). The record is cleared after the join's own shutdown, so the disconnect that shutdown raises
+does not count, and a loss from an attempt the join has replaced does not count while the new client runs. One bounce with the
+join-failed line; it takes the queued loss with it, so no second bounce follows. The limit on queued bounces is unchanged.
+
+**Held by:** `PartyJoinHostLossTests`. In a log: a `joinHostLost <flow>: Host disconnected` mark, then `bounce`, within a second
+of the UGS join call returning.
+
+**Hand test.** `Docs/UNITY_VERIFICATION_CHECKLIST.md`, B69.

@@ -49,6 +49,7 @@ One line per bug, with its current state. Full entries (repro, root cause, fix) 
 | P-B64: `Rpc methods can only be invoked after starting the NetworkManager!` from a crystal respawn while the host restarts | Fixed 2026-12-08 (`NetworkCrystalManager` checks `IsSpawned`), not played |
 | P-B66: one-way invite after a long freeze: the frozen pilot was removed from the presence lobby and never noticed (failed invites, invisible to the other pilot) | Fixed 2026-12-28 (the presence read checks it still lists us; if not, `NotInLobby` and a rejoin), not compiled in Unity, not played |
 | P-B67: back in the menu after a flight, a JOIN press on a listed pilot does nothing and leaves nothing in the log (the press never reached the party layer) | Mitigated 2026-12-28, cause not proven (a menu group left drawn but dead is restored; party refusals now show; `joinPress` marks every press), not compiled in Unity, not played |
+| P-B69: a join into a party whose host has just left waits about 30 s before the menu comes back | Fixed 2026-12-30 (a join's waits end on the host loss, `PartyInviteController.WaitUnlessHostLostAsync`), not compiled in Unity, not played |
 | P-B39 to P-B44: recovery after a dropped host (rows advertising a dead host, stale memberships, ignored Rejoin, host ending its own party, roster NRE, online before menu) | Fixed 2026-10-31; held in the 10-31 / 11-01 tests, two-machine retest still listed |
 | P-B18 to P-B25, P-B29 (Count case), P-B31 to P-B35, P-B37, P-B38; Pr-B1, Pr-B4, Pr-B6 | 🟡 fixed, each needs the playtest named in its entry |
 
