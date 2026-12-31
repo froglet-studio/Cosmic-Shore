@@ -232,13 +232,19 @@ const state = { vessel: 'squirrel', intensity: 2, recipes: {}, tab: 'track', col
 VKEYS.forEach((v) => { state.recipes[v] = TF.defaultRecipe(v); });
 let confirmed = {};         // vessel -> { line, at } as read from the shared store
 let dbState = 'local';      // 'local' | 'loading' | 'shared'
-let db = null, downloads = null;
+let db = null, downloads = null, sendError = '';
 
 function applySaved(d) {
   if (!d || typeof d !== 'object') return;
   if (TF.VESSELS[d.vessel]) state.vessel = d.vessel;
   if (d.intensity >= 1 && d.intensity <= 4) state.intensity = Math.round(d.intensity);
-  if (d.recipes) VKEYS.forEach((v) => { if (d.recipes[v]) state.recipes[v] = TF.normalizeRecipe(Object.assign({}, d.recipes[v], { vessel: v })); });
+  if (d.recipes) VKEYS.forEach((v) => {
+    if (!d.recipes[v]) return;
+    const r = TF.normalizeRecipe(Object.assign({}, d.recipes[v], { vessel: v }));
+    // a kept recipe from before straight road and lap length that was only the old default takes the new default
+    if (!('straights' in d.recipes[v]) && TF.toLine(r) === TF.toLine(Object.assign(TF.defaultRecipe(v), { straights: 0, fit: false, intensity: r.intensity }))) return;
+    state.recipes[v] = r;
+  });
   if (d.localConfirmed && typeof d.localConfirmed === 'object') state.localConfirmed = d.localConfirmed;
   if (d.tab) state.tab = d.tab;
 }
@@ -536,7 +542,8 @@ lc.addEventListener('pointermove', (e) => { if (lapDrag) lapPick(e); });
 ['pointerup', 'pointercancel'].forEach((t) => lc.addEventListener(t, () => { lapDrag = false; }));
 
 // ------------------------------------------------------------------ top bar, tiles, ladder
-function confirmedOf(v) { return confirmed[v] || state.localConfirmed[v] || null; }
+function confirmedOf(v) { return state.localConfirmed[v] || confirmed[v] || null; }
+const waiting = (v) => !!state.localConfirmed[v];   // confirmed here, not yet in the shared store
 function lineOf(v) { const r = Object.assign({}, state.recipes[v], { intensity: 2 }); return TF.toLine(r); }
 function renderHead() {
   const vc = $('#vesselChips'); vc.textContent = '';
@@ -767,15 +774,16 @@ function paneExport(p) {
   p.append(el('ul', { class: 'checks' }, checks.map((ch) => el('li', null, el('span', { class: ch[0] ? 'ok' : 'bad', text: ch[0] ? '✓' : '✗' }), el('span', { text: ch[1] })))));
 
   p.append(el('h3', { text: 'Confirm for ' + vesselOf().name }));
-  const msg = el('div', { class: 'heard none', text: c ? (same ? 'This track is the confirmed one.' : 'A different track is confirmed for ' + vesselOf().name + '. Confirming replaces it.') : 'Nothing is confirmed for ' + vesselOf().name + ' yet.' });
+  const msg = el('div', { class: 'heard none', text: waiting(v) ? 'NOT SENT YET: this confirmation is only on this device' + (sendError ? ' (' + sendError + ')' : dbState === 'loading' ? '; it goes out when the shared store answers' : '') + '. If it stays like this, copy the recipe line and paste it to Claude.' : c ? (same ? 'This track is the confirmed one, and it is saved.' : 'A different track is confirmed for ' + vesselOf().name + '. Confirming replaces it.') : 'Nothing is confirmed for ' + vesselOf().name + ' yet.' });
   p.append(el('p', { text: 'Confirming saves this recipe as the track to build in the game for ' + gameOf().name + ', all four intensities. The next session reads it from here.' }),
     el('div', { class: 'row' },
-      el('button', { class: 'btn go', disabled: !!same, onclick: () => confirmTrack(msg) }, same ? 'Confirmed' : 'Confirm this track'),
+      el('button', { class: 'btn go', disabled: !!same && !waiting(v), onclick: () => confirmTrack(msg) }, same ? (waiting(v) ? 'Send it again' : 'Confirmed') : 'Confirm this track'),
+      waiting(v) ? el('button', { class: 'btn', onclick: () => copyText(confirmedOf(v).line, msg) }, 'Copy the recipe line') : null,
       c && !same ? el('button', { class: 'btn', onclick: () => { state.recipes[v] = TF.fromLine(c.line, TF.defaultRecipe(v)); regen(); } }, 'Load the confirmed one') : null),
     msg,
     el('div', { class: 'note', text: dbState === 'shared' ? 'Saved where the team can read it. The time of each save is visible to whoever can open this page.' : dbState === 'loading' ? 'Looking for the shared store…' : 'No shared store here: a confirmation is kept on this device only.' }));
   const tb = el('table', null, el('tr', null, ['Vessel', 'Game', 'Status'].map((x) => el('th', { text: x }))));
-  VKEYS.forEach((k) => { const cc = confirmedOf(k); tb.append(el('tr', null, el('td', { text: TF.VESSELS[k].name }), el('td', { text: TF.GAMES[TF.VESSELS[k].game].name }), el('td', { text: cc ? (cc.line === lineOf(k) ? 'confirmed' : 'changed since') : 'open' }))); });
+  VKEYS.forEach((k) => { const cc = confirmedOf(k); tb.append(el('tr', null, el('td', { text: TF.VESSELS[k].name }), el('td', { text: TF.GAMES[TF.VESSELS[k].game].name }), el('td', { text: waiting(k) ? 'not sent yet' : cc ? (cc.line === lineOf(k) ? 'confirmed' : 'changed since') : 'open' }))); });
   p.append(tb);
 
   p.append(el('h3', { text: 'Hand it to the game' }));
@@ -824,14 +832,39 @@ function downloadAll(msg) {
   const a = el('a', { href: URL.createObjectURL(new Blob([data], { type: 'application/json' })), download: filename }); document.body.append(a); a.click(); a.remove();
 }
 function summaryOf(t) { const s = t.stats; return { lap: Math.round(s.lap), laps: s.laps, parRace: Math.round(s.parRace * 10) / 10, tightest: Math.round(s.minRadius), corners: s.corners, asymmetry: Math.round(s.asymmetry * 1000) / 1000, depth: Math.round(s.depth * 1000) / 1000, checks: checksOf(t).every((c) => c[0]) }; }
+function confirmDoc(v, line, at) {
+  const r = TF.fromLine(line, TF.defaultRecipe(v)), rungs = [1, 2, 3, 4].map((I) => TF.generate(Object.assign({}, r, { intensity: I })));
+  const failing = rungs.map((t, k) => (TF.faults(t).length ? 'I' + (k + 1) : null)).filter(Boolean);
+  return { schema: 'trackforge/1 confirmed', vessel: v, game: TF.GAMES[TF.VESSELS[v].game].mode, line: line, recipe: Object.assign({}, r, { intensity: 2 }), rungs: rungs.map(summaryOf), failing: failing, confirmedAt: at };
+}
+// A confirmation is kept on this device until the shared store has it, and sent as soon as the store answers.
+const sending = {};
 function confirmTrack(msg) {
-  const v = state.vessel, rungs = allRungs(), failing = rungs.map((t, k) => (checksOf(t).every((c) => c[0]) ? null : 'I' + (k + 1))).filter(Boolean);
-  const doc = { schema: 'trackforge/1 confirmed', vessel: v, game: gameOf().mode, line: lineOf(v), recipe: Object.assign({}, state.recipes[v], { intensity: 2 }), rungs: rungs.map(summaryOf), failing: failing, confirmedAt: new Date().toISOString() };
-  const local = () => { state.localConfirmed[v] = { line: doc.line, at: doc.confirmedAt }; save(); renderHead(); renderDock(); };
-  if (!db) { local(); return; }
-  msg.textContent = 'Saving…';
-  db.doc('tracks/' + v).set(doc).then(() => { confirmed[v] = { line: doc.line, at: doc.confirmedAt }; renderHead(); renderDock(); },
-    () => { local(); const m = $('#pane .heard'); if (m) m.textContent = 'The shared store refused the save. Kept on this device only.'; });
+  const v = state.vessel;
+  state.localConfirmed[v] = { line: lineOf(v), at: new Date().toISOString() };
+  save();
+  if (db && dbState === 'shared') { msg.textContent = 'Saving…'; sendConfirmed(v); } else { renderHead(); renderDock(); }
+}
+function sendConfirmed(v) {
+  const mine = state.localConfirmed[v];
+  if (!db || !mine || sending[v]) return;
+  sending[v] = true; sendError = '';
+  let doc;
+  try { doc = confirmDoc(v, mine.line, mine.at); } catch (e) { sending[v] = false; sendError = 'this recipe line could not be read'; renderDock(); return; }
+  db.doc('tracks/' + v).set(doc).then(() => {
+    sending[v] = false; confirmed[v] = { line: mine.line, at: mine.at };
+    if (state.localConfirmed[v] === mine) { delete state.localConfirmed[v]; save(); } else sendConfirmed(v);
+    renderHead(); renderDock();
+  }, (e) => { sending[v] = false; sendError = String((e && (e.code || e.message)) || 'refused').slice(0, 120); renderHead(); renderDock(); });
+}
+// only on an answer from the store itself, never on a cached one: a newer confirmation there wins over this device's
+function sendWaiting() {
+  Object.keys(state.localConfirmed).forEach((v) => {
+    const mine = state.localConfirmed[v], there = confirmed[v];
+    if (!TF.VESSELS[v] || !mine || typeof mine.line !== 'string') return;
+    if (there && (there.line === mine.line || there.at >= String(mine.at))) { delete state.localConfirmed[v]; save(); return; }
+    sendConfirmed(v);
+  });
 }
 
 // the shared store and downloads light up when the host answers; the page never waits for them
@@ -845,7 +878,9 @@ if (!offline) {
       clearTimeout(giveUp); dbState = 'shared';
       const next = {};
       snap.docs.forEach((doc) => { const x = doc.data(); if (x && TF.VESSELS[x.vessel] && typeof x.line === 'string') next[x.vessel] = { line: x.line.slice(0, 4000), at: String(x.confirmedAt || '') }; });
-      confirmed = next; renderHead(); if (state.tab === 'export') renderDock();
+      confirmed = next;
+      if (!(snap.metadata && snap.metadata.fromCache)) sendWaiting();
+      renderHead(); if (state.tab === 'export') renderDock();
     }, () => { clearTimeout(giveUp); dbState = 'local'; if (state.tab === 'export') renderDock(); });
   }, () => { clearTimeout(giveUp); dbState = 'local'; });
   window.claude.use('downloads').then((d) => { downloads = d; const b = $('#dlBtn'); if (b) b.hidden = !canDownload(); }, () => {});
