@@ -2034,6 +2034,32 @@ Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (aft
 72. **He Only Knows Three of Them**: is the boy's face clear between the strings?
 73. **It Has Been Following Us Since Crewe**: does the moon read as out of breath?
 
+## 🔴 The Scarab's Tumble: RT rolls forward, LT rolls backward (2026-12-31, `Ys-work`)
+
+No Unity editor ran on this. What did: the player and editor compiles against Unity's references, the ship gates, and the
+flight itself against the Vessel Studio page's own numbers (`Tools/Build/scarab_tumble_harness/run.sh --self-test`).
+Full description: `SCARAB.md` §3.12. Test with a gamepad, Scarab, **Arcade ▸ Scarab Rally** at intensity 1, then 3.
+
+1. **Hold RT.** The hull somersaults nose-down again and again and reaches the old top speed in about the old time. The
+   camera does not roll with it. The legs, horn and wing cases stay on the hull.
+2. **Tap RT each time the hull comes level.** The wing cases crack open just before; a tap then kicks them. The top speed
+   climbs (watch the Throttle card). A tap much too early must not feel like nothing: the horn dips.
+3. **LT into a corner, aim, RT.** It brakes, turns hard, then launches where the nose points. Hull glow grows with LT.
+4. **Hold LT from speed.** It stops, then flies backward; the engine plumes turn round; RT brings it forward again.
+5. **LT and RT together.** The hull turns round in about half a second and the camera follows without a whip. If it still
+   feels harsh, lower `Camera Max Follow Turn Rate` on `ScarabTumbleConfig`.
+6. **Juke in the middle of a chain** (right stick): the dash and its roll still work, the plate still fires at the rim, and
+   the chain survives. A **danger prism** must end the chain.
+7. **Time 5**: hold LT from top speed for over a second, then RT: the 500 u/s Snap Dash along the nose.
+8. **Ball** (Scarab Scramble): hit a ball during a forward roll (harder, along the nose) and during a back roll (over your
+   head, behind you). The ball must not land inside the hull.
+9. **AI Scarabs** roll, brake into corners and finish Scarab Rally at I1 to I4 on every level. In the studio an Easy pilot is
+   slower at I4 than before.
+10. **Two players** (Play Mode clone): each sees the other's rolls turn the same way at about the same time.
+11. **`ScarabTumbleConfig ▸ Style` = Unity Today** in play mode: the old flight, exactly, with the double-tap dash.
+12. **Phone**: slider = rolling, a flick up = one tap, Drift button = back roll.
+13. Run the edit-mode tests `ScarabTumbleTests`, `ScarabTumbleConfigTests`, `ScarabKitTests`, `ScarabTouchThrottleTests`.
+
 ## 🔴 Launch card: tapping a colour no longer leaves you beside the AI that Add AI placed (`claude/slingshot-launch-colour`, 2026-12-30, Yash) — EDIT-MODE TESTS RUN OUTSIDE UNITY ONLY, NOT PLAYED
 
 Yash, Slingshot I1 at 5:29 AM (flight `flight_Slingshot_Stoat_20261230_052906`): he and an AI both flew Gold, and he did not
@@ -2099,6 +2125,8 @@ Tested on the no-Unity runner only.
 2. Put an AI on the same team as the card's own AI without moving yourself: the card's own AI stays where it is.
 3. Launch at intensity 4 with Record Insight Mode on: the load report's marks hold "Panel at Start: I4 ..." and
    "Launched: I4 ...". No `[ArcadeLaunch]` error in the console.
+4. Scarab Rally, on its own with AI: launch once at intensity 4, go back to the menu, and when the card re-opens on 4
+   press Start without touching anything. The pause menu's setup line reads "Intensity 4".
 
 ## 🔴 Skim Race at 60 fps on built-in graphics (`Ys-work`, 2026-12-27, Yash) — COMPILED OUTSIDE UNITY ONLY; EDIT-MODE TESTS NOT RUN, NOT PLAYED, GAIN NOT MEASURED
 
@@ -50996,3 +51024,17 @@ the card's preview. Verified outside Unity only: the reference compile, and
 - [ ] One race per intensity with AI Scarabs: they finish, and stay on the road through the corner rings.
 - [ ] Two machines (or MPPM) with the switch on: both peers see the same road under the same rings.
 - [ ] The arcade card's preview shows the new laps' rings (it follows `ScarabRallyTrackForgeData.Confirmed`, true).
+
+## 🔴 The return to the menu: shorter hold, named freezes (2026-12-31, `claude/festive-davinci-s01a56`, NOT RUN IN EDITOR)
+
+The menu's cell no longer waits 0.75 s before building its world on a return from a match, the Arcade and Arena grids are
+measured once less, and load reports and frozen-frame marks name scripts. Compiled outside Unity, run in Amoebius. The
+time saved and the marker names need the editor (`Docs/Reports/MENU_RETURN_FREEZE_2026-12-31.md` section 4).
+
+- [ ] Release code optimization, no other Unity open, online: return to the menu twice from Slingshot and twice from Skim
+      Race. The loading screen dissolves into a finished world: no prisms appearing late, no audio break-up.
+- [ ] In those load reports the lay starts under 0.1 s after "Client ready", and "Unattributed" is under 0.3 s.
+- [ ] The biggest stall's `work` line has a `PlayerLoop` close to the stall's length and a `scripts:` list.
+- [ ] A cold boot still shows the menu as before; a guest returning with the host sees the finished world too.
+- [ ] The Arcade and Arena grids scroll to their last card, and the last card can be pressed.
+- [ ] Test Runner, EditMode: `LoadInsightsAttributionTests`, `FrameStallWatchTests`, `BootRevealBeforeHostTests`.

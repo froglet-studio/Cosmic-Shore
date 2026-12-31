@@ -33,6 +33,13 @@
 //   - Census says how many of each kind are recording, and a script-phase stall no script marker explains says so.
 // Whether Unity lists its "[Invoke]" markers to recorders is not documented: the census in the record answers it.
 //
+// THE NAMES, NOT ONLY THE CONTAINERS (2026-12-31, the return to the menu): a load frame of 4.7 s holds about 1 s of
+// Start() and 1 s of Awake() calls. Even with the names matched, each script is far shorter than the engine's nested
+// containers (PlayerLoop > EarlyUpdate.UpdatePreloading > ... > AwakeFromLoad), which fill the list. So scripts have
+// their own short list after the engine's, Awake and OnEnable are recorded too
+// (last, so the ceiling never costs another marker its place), and the load report reads the same markers for each of its
+// stalls (ReadLastFrame).
+//
 // A build without the profiler compiled in (a release player) gets no valid recorder, and the mark says so.
 // THREAD SAFETY: main-thread only.
 // ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -55,6 +62,8 @@ namespace CosmicShore.Utility
         static readonly string[] PhasePrefixes =
         {
             "Initialization.", "EarlyUpdate.", "FixedUpdate.", "PreUpdate.", "Update.", "PreLateUpdate.", "PostLateUpdate.",
+            // TextMeshPro's own steps: the menu generates about 1,900 texts in its first frame (PERF_CHECKUP_2026-12-02).
+            "TMP",
         };
 
         /// <summary>The engine work the B36 / B45 frames were made of (measured with the same recorders, 2026-11-20).</summary>
@@ -84,16 +93,24 @@ namespace CosmicShore.Utility
         const string InvokeSuffix = " [Invoke]";
 
         /// <summary>What kind of marker a recorder holds, in the order the recorder ceiling is spent.</summary>
-        internal enum Kind { None = 0, Engine = 1, Wait = 2, ScriptCallback = 3, OwnMarker = 4 }
+        internal enum Kind { None = 0, Engine = 1, Wait = 2, ScriptCallback = 3, OwnMarker = 4, LoadCallback = 5 }
 
         /// <summary>A hard ceiling on recorders, so a build with an unexpected marker set cannot start thousands.</summary>
         const int MaxRecorders = 200;
 
-        /// <summary>How many markers a mark names.</summary>
-        const int TopCount = 10;
+        /// <summary>How many engine markers a mark names. The first six or seven of a scene load are containers of each
+        /// other, so a shorter list leaves no room for the layout and text work after them.</summary>
+        const int TopCount = 12;
 
-        /// <summary>A marker shorter than this share of the stall is left out of the mark.</summary>
+        /// <summary>An engine marker shorter than this share of the stall is left out of the mark.</summary>
         const double MinShareOfStall = 0.05;
+
+        /// <summary>How many scripts a mark names, after the engine's markers.</summary>
+        const int TopScriptCount = 6;
+
+        /// <summary>A script shorter than this is left out. Absolute, not a share: a frame of many small Start calls has
+        /// no script near 5% of it, and the largest of them is still the one to look at.</summary>
+        const long MinScriptNs = 10_000_000;
 
         /// <summary>
         /// The markers' last-completed-frame values, in nanoseconds. Tests substitute it; null (the default) reads the
@@ -102,7 +119,7 @@ namespace CosmicShore.Utility
         public static Func<IEnumerable<KeyValuePair<string, long>>> Sample { get; set; }
 
         static readonly List<KeyValuePair<string, ProfilerRecorder>> s_recorders = new();
-        static readonly int[] s_kindCounts = new int[5];
+        static readonly int[] s_kindCounts = new int[6];
         static int s_handlesSeen;
         static bool s_hitCeiling;
         static readonly Dictionary<string, long> s_peak = new();
@@ -129,6 +146,10 @@ namespace CosmicShore.Utility
             ".Update()", ".FixedUpdate()", ".LateUpdate()", ".Start()",
             ".OnTriggerEnter()", ".OnTriggerStay()", ".OnTriggerExit()",
         };
+
+        /// <summary>The callbacks a scene load runs once for each object it wakes (<see cref="Kind.LoadCallback"/>).
+        /// Added after every other kind, so the recorder ceiling never costs a per-frame callback its place.</summary>
+        static readonly string[] LoadScriptSuffixes = { ".Awake()", ".OnEnable()" };
 
         static readonly HashSet<string> s_seen = new();
 
@@ -200,7 +221,7 @@ namespace CosmicShore.Utility
         /// markers 231". A zero there says before the next freeze which kind it cannot name.</summary>
         public static string Census() =>
             $"engine {s_kindCounts[(int)Kind.Engine]}, waits {s_kindCounts[(int)Kind.Wait]}, " +
-            $"script callbacks {s_kindCounts[(int)Kind.ScriptCallback]}, our own markers {s_kindCounts[(int)Kind.OwnMarker]}" +
+            $"script callbacks {s_kindCounts[(int)Kind.ScriptCallback] + s_kindCounts[(int)Kind.LoadCallback]}, our own markers {s_kindCounts[(int)Kind.OwnMarker]}" +
             (s_hitCeiling ? $" (stopped at the ceiling of {MaxRecordersWithScripts})" : "");
 
         /// <summary>Which kind of marker this is, or None when it is not recorded. Pure, so the tests read it.</summary>
@@ -219,9 +240,11 @@ namespace CosmicShore.Utility
             string callback = invoked ? name.Substring(0, name.Length - InvokeSuffix.Length) : name;
             foreach (var suffix in ScriptSuffixes)
                 if (callback.EndsWith(suffix, StringComparison.Ordinal)) return Kind.ScriptCallback;
+            foreach (var suffix in LoadScriptSuffixes)
+                if (callback.EndsWith(suffix, StringComparison.Ordinal)) return Kind.LoadCallback;
 
             // The rest of the Scripts category is markers made with new ProfilerMarker(...): ours and the packages'.
-            // Not the other callbacks (Awake, OnDestroy ...: thousands of calls in a load), nor URP's per-pass "Inl_"s.
+            // Not the other callbacks (OnDestroy, OnDisable ...), nor URP's per-pass "Inl_"s.
             if (category != OwnCategory || invoked || name == "GC.Alloc" ||
                 name.StartsWith("Inl_", StringComparison.Ordinal)) return Kind.None;
             return Kind.OwnMarker;
@@ -246,14 +269,16 @@ namespace CosmicShore.Utility
 
         /// <summary>Add the last completed frame's values to the stall's. A stall spans the end of one frame and the start
         /// of the next, so its work is the two frames' sum (an ordinary frame's few milliseconds ride along).</summary>
-        public static void Fold()
+        public static void Fold() => FoldInto(s_peak);
+
+        static void FoldInto(Dictionary<string, long> totals)
         {
             try
             {
                 foreach (var sample in (Sample ?? ReadRecorders)())
                 {
-                    s_peak.TryGetValue(sample.Key, out long held);
-                    s_peak[sample.Key] = held + sample.Value;
+                    totals.TryGetValue(sample.Key, out long held);
+                    totals[sample.Key] = held + sample.Value;
                 }
             }
             catch (Exception e)
@@ -264,30 +289,55 @@ namespace CosmicShore.Utility
 
         /// <summary>
         /// The "stallFrame" detail: the largest markers of the stall folded so far, longest first, as
-        /// "Loading.UpdatePreloading 7691 ms; UnloadScene 3447 ms; ...". Clears the fold.
+        /// "Loading.UpdatePreloading 7691 ms; UnloadScene 3447 ms; ... | scripts: ArcadeExploreView.Start() 120 ms; ...".
+        /// Clears the fold.
         /// </summary>
         public static string Describe(double stallSeconds)
         {
-            long floorNs = (long)(stallSeconds * MinShareOfStall * 1e9);
-            var top = new List<KeyValuePair<string, long>>();
-            foreach (var entry in s_peak)
-                if (entry.Value > 0 && entry.Value >= floorNs) top.Add(entry);
+            string text = Format(s_peak, stallSeconds);
             s_peak.Clear();
+            return text;
+        }
 
-            if (top.Count == 0)
+        /// <summary>
+        /// The same line for the LAST COMPLETED frame alone, without touching the stall being folded. For a caller whose
+        /// frame time runs from one player loop's start to the next (<c>Time.unscaledDeltaTime</c>): that whole frame is
+        /// the one the recorders hold, so its "PlayerLoop" should be close to the frame time.
+        /// </summary>
+        public static string ReadLastFrame(double frameSeconds)
+        {
+            var totals = new Dictionary<string, long>();
+            FoldInto(totals);
+            return Format(totals, frameSeconds);
+        }
+
+        static string Format(Dictionary<string, long> totals, double stallSeconds)
+        {
+            long floorNs = (long)(stallSeconds * MinShareOfStall * 1e9);
+            var engine = new List<KeyValuePair<string, long>>();
+            var scripts = new List<KeyValuePair<string, long>>();
+            foreach (var entry in totals)
+            {
+                if (Classify(entry.Key, OwnCategory, true) is Kind.ScriptCallback or Kind.LoadCallback or Kind.OwnMarker)
+                {
+                    if (entry.Value >= MinScriptNs) scripts.Add(entry);
+                }
+                else if (entry.Value > 0 && entry.Value >= floorNs) engine.Add(entry);
+            }
+
+            if (engine.Count == 0 && scripts.Count == 0)
                 return s_recorders.Count == 0 && Sample == null
                     ? "no profiler markers on this build"
                     : "no recorded marker held the frame (the time was outside the player loop)";
 
-            top.Sort((a, b) => b.Value.CompareTo(a.Value));
             var text = new StringBuilder();
-            for (int i = 0; i < top.Count && i < TopCount; i++)
+            AppendLongest(text, engine, TopCount);
+            if (scripts.Count > 0)
             {
-                if (i > 0) text.Append("; ");
-                text.Append(top[i].Key).Append(' ')
-                    .Append((top[i].Value / 1e6).ToString("0", CultureInfo.InvariantCulture)).Append(" ms");
+                text.Append(engine.Count > 0 ? " | scripts: " : "scripts: ");
+                AppendLongest(text, scripts, TopScriptCount);
             }
-            AppendUnnamedScript(text, top, stallSeconds);
+            AppendUnnamedScript(text, engine, scripts, stallSeconds);
             return text.ToString();
         }
 
@@ -295,18 +345,27 @@ namespace CosmicShore.Utility
         /// When a script phase held at least half the stall and no script marker accounts for half of that phase, say
         /// so with the census. Without this a gap in the recorders reads like a finding (28 Dec 2026).
         /// </summary>
-        static void AppendUnnamedScript(StringBuilder text, List<KeyValuePair<string, long>> top, double stallSeconds)
+        static void AppendUnnamedScript(StringBuilder text, List<KeyValuePair<string, long>> engine,
+                                        List<KeyValuePair<string, long>> scripts, double stallSeconds)
         {
             long phaseNs = 0, namedNs = 0;
-            foreach (var entry in top)
-            {
+            foreach (var entry in engine)
                 if (entry.Key.IndexOf(".ScriptRunBehaviour", StringComparison.Ordinal) > 0)
                     phaseNs = Math.Max(phaseNs, entry.Value);
-                else if (Classify(entry.Key, OwnCategory, true) is Kind.ScriptCallback or Kind.OwnMarker)
-                    namedNs = Math.Max(namedNs, entry.Value);
-            }
+            foreach (var entry in scripts) namedNs = Math.Max(namedNs, entry.Value);
             if (phaseNs < stallSeconds * 0.5e9 || namedNs * 2 >= phaseNs) return;
             text.Append("; no script marker named most of it (recording ").Append(Census()).Append(')');
+        }
+
+        static void AppendLongest(StringBuilder text, List<KeyValuePair<string, long>> entries, int count)
+        {
+            entries.Sort((a, b) => b.Value.CompareTo(a.Value));
+            for (int i = 0; i < entries.Count && i < count; i++)
+            {
+                if (i > 0) text.Append("; ");
+                text.Append(entries[i].Key).Append(' ')
+                    .Append((entries[i].Value / 1e6).ToString("0", CultureInfo.InvariantCulture)).Append(" ms");
+            }
         }
 
         /// <summary>Stop and forget every recorder and anything folded (a new Play; tests).</summary>
