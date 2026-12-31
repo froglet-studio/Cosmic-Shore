@@ -46428,6 +46428,10 @@ first type `menuworld still` in the Diagnostics overlay (Ctrl+D).
 - [ ] The picture holds the plants, the creatures and the cell's wall, not only the sky and the prisms.
 - [ ] Toy Box, a toy, fly it: the flight is drawn whole from its first frame. Same for a double tap on Home and a match started.
 - [ ] Resize the Game view with the Arcade open. **Pass:** the faint world fits the new shape.
+- [ ] **The menu's picture over the match (Bidipta, 2026-12-31, fixed, not run in Unity).** Restart the editor first: a picture left by
+      an earlier Play can outlive it. Arcade > Scarab Rally, intensity 1, START. **Pass:** the match is drawn whole from its first
+      frame, and the Hierarchy has no `[HiddenWorldStill]`. Quit to the menu and start a second match: the same. Stop Play
+      with the Arcade open: no `[HiddenWorldStill]` is left in the Hierarchy.
 
 ## 🔴 Built-in GPUs: lighter graphics defaults, no live match video, no hidden Toy Box preview (2026-12-23, `claude/lucid-darwin-g7f77w`, NOT RUN IN EDITOR)
 

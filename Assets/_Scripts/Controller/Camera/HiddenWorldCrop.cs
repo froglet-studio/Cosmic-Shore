@@ -59,7 +59,13 @@ namespace CosmicShore.Gameplay
         /// </summary>
         public static void Apply(Camera cam, bool allowed)
         {
-            if (!cam) return;
+            if (!cam)
+            {
+                // The menu's scene is closing and its camera went first: the picture must not outlive it.
+                HiddenWorldStill.Drop();
+                s_cropped = null;
+                return;
+            }
 
             bool veiled = false;
             float veilTop = 0f;
