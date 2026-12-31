@@ -50384,3 +50384,17 @@ now refuses a pause from the launch until the connecting screen is done, in ever
 - [ ] Pause, then Main Menu, then launch another mode: it loads and is not frozen. The menu still pauses off Home.
 - [ ] A two-player match loads on both machines, and a guest can open the pause menu once the race runs.
 - [ ] Test Runner, EditMode: `PauseDuringLoadTests`.
+
+## 🔴 The return to the menu: shorter hold, named freezes (2026-12-31, `claude/festive-davinci-s01a56`, NOT RUN IN EDITOR)
+
+The menu's cell no longer waits 0.75 s before building its world on a return from a match, the Arcade and Arena grids are
+measured once less, and load reports and frozen-frame marks name scripts. Compiled outside Unity, run in Amoebius. The
+time saved and the marker names need the editor (`Docs/Reports/MENU_RETURN_FREEZE_2026-12-31.md` section 4).
+
+- [ ] Release code optimization, no other Unity open, online: return to the menu twice from Slingshot and twice from Skim
+      Race. The loading screen dissolves into a finished world: no prisms appearing late, no audio break-up.
+- [ ] In those load reports the lay starts under 0.1 s after "Client ready", and "Unattributed" is under 0.3 s.
+- [ ] The biggest stall's `work` line has a `PlayerLoop` close to the stall's length and a `scripts:` list.
+- [ ] A cold boot still shows the menu as before; a guest returning with the host sees the finished world too.
+- [ ] The Arcade and Arena grids scroll to their last card, and the last card can be pressed.
+- [ ] Test Runner, EditMode: `LoadInsightsAttributionTests`, `FrameStallWatchTests`, `BootRevealBeforeHostTests`.

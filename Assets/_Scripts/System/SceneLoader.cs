@@ -101,6 +101,16 @@ namespace CosmicShore.Core
         string _lastLoadedSceneName;
         bool _holdVeilForMenuSettle;
 
+        /// <summary>
+        /// True from the moment the menu's scene arrives on a return from a game until the splash over it starts to lift:
+        /// nothing on screen can be seen, and the session that hosts the menu is already running. The menu's world skips
+        /// its boot-only settle beat on this (<c>Cell.WaitsForBootToSettle</c>).
+        /// </summary>
+        public static bool IsCoveredMenuReturn { get; private set; }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics() => IsCoveredMenuReturn = false;
+
         // True from the host's pre-load collect until the splash fades: on a GAME entry that collect already
         // reset the heap, so the after-load one is skipped - it ran inside OnClientReady, in the very frame the
         // connecting panel appeared (Docs/MENU_REDESIGN_B.md section 99.2). Clients never reach the pre-load
@@ -219,6 +229,7 @@ namespace CosmicShore.Core
                 // fade-in for a short settle window so any leftover teardown from the
                 // previous session clears behind the veil instead of on screen.
                 _holdVeilForMenuSettle = IsGameplayScene(_lastLoadedSceneName);
+                IsCoveredMenuReturn = _holdVeilForMenuSettle;
 
                 ArmSplashFadeOnNextClientReady();
                 RevealBootMenuBeforeHostAsync(_holdVeilForMenuSettle).Forget();
@@ -279,6 +290,7 @@ namespace CosmicShore.Core
             // A game launch must never inherit a menu-return settle hold that was armed
             // but not yet consumed - game entries fade in on their own flow.
             _holdVeilForMenuSettle = false;
+            IsCoveredMenuReturn = false;
             _menuReturnPending = false;   // nor a menu return that never arrived
 
             // Clear any saved modal return state so no stale modal reopens after the game.
@@ -355,6 +367,11 @@ namespace CosmicShore.Core
             bool menuReturn = _holdVeilForMenuSettle;
             // The boot menu may already be on screen, its input held, waiting for this vessel (SceneLoader.BootReveal).
             bool shownEarly = TakeEarlyBootReveal();
+            // Time under this hold that no other work claims: the settle window, the gaps in the boot world's build and
+            // the frame its veil lets go in.
+            int holdSpan = LoadInsights.IsRecordingMenuLoad
+                ? LoadInsights.BeginBackground(LoadInsightCategory.GameFlow, "Splash held until the menu world stands", isWait: true)
+                : -1;
             // Game→menu return only: hold the opaque veil for a short settle window so
             // the previous session's cleanup (late despawns, pooled-prism churn, painting
             // regrow snap) finishes out of sight instead of visibly clearing after the
@@ -379,6 +396,7 @@ namespace CosmicShore.Core
             while (SceneRevealHold.IsHeld
                    || CosmicShore.Gameplay.EnvironmentLoadVeil.IsCovering && Time.unscaledTime < holdUntil)
                 await UniTask.Yield(PlayerLoopTiming.Update);
+            LoadInsights.End(holdSpan);
 
             // Runs on EVERY peer (clients never reach LoadSceneAsync's pre-load
             // collect — they defer scene loads to the server) with the splash still
@@ -386,14 +404,18 @@ namespace CosmicShore.Core
             // is unreachable here — the most effective covered moment to take the
             // full GC and reset the mid-gameplay collection clock. After the settle
             // window above so the settle churn is collected too.
-            if (menuReturn || !_collectedBeforeLoad) GC.Collect();
+            if (menuReturn || !_collectedBeforeLoad)
+                using (LoadInsights.Measure(LoadInsightCategory.SceneLoad, "Covered garbage collect after the load (GC.Collect)"))
+                    GC.Collect();
             _collectedBeforeLoad = false;
 
             // Let the frames that carried the collect (and the veil's release work) END while the splash is still
             // opaque. The fade reads each frame's time, so starting it on the frame after a long one let that frame
             // eat the fade, and the menu banged open instead of dissolving in.
-            for (int i = 0; i < revealSettleFrames && !shownEarly; i++)
-                await UniTask.NextFrame(PlayerLoopTiming.Update);
+            using (LoadInsights.Measure(LoadInsightCategory.ScriptedDelay, "Reveal settle frames (the collect's frame ends)", isWait: true))
+                for (int i = 0; i < revealSettleFrames && !shownEarly; i++)
+                    await UniTask.NextFrame(PlayerLoopTiming.Update);
+            IsCoveredMenuReturn = false;
 
             string menuScene = _sceneNames != null ? _sceneNames.MainMenuScene : "Menu_Main";
             bool intoMenu = SceneManager.GetActiveScene().name == menuScene;
@@ -410,7 +432,11 @@ namespace CosmicShore.Core
 
             if (_sceneTransitionManager != null && !shownEarly)
             {
-                if (intoMenu) await _sceneTransitionManager.RevealAsync();
+                if (intoMenu)
+                {
+                    using (LoadInsights.Measure(LoadInsightCategory.UiHud, "Splash dissolve (the menu is already showing)", isWait: true))
+                        await _sceneTransitionManager.RevealAsync();
+                }
                 else await _sceneTransitionManager.FadeFromBlack();
             }
 
