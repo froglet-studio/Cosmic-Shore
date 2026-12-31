@@ -494,6 +494,26 @@ is NOT proven: these changes close the silent exits found by reading, and the ma
 - [ ] A dropped host still shows its notice in the menu after the bounce ("Host disconnected"): it now comes from
       `ToastNotificationAPI`, so check it appears once and reads right.
 
+### 🔴 B69: joining a party whose host has just left (`claude/fix-join-host-loss-wait`, 2026-12-30, Bidipta) — NOT COMPILED IN UNITY, NOT PLAYED
+
+**What landed.** A join (Accept, Join, Spectate, Rejoin) ends as soon as its host is known to be lost, instead of waiting out its
+30 s limit. Cause and log: `Docs/PartySystem/BUGS.md` B69 (`bidipta-20261229_172122`).
+
+**Proven without the editor.** The wait logic, copied from the source into a small .NET program: a loss before the wait, a loss
+during it, our own shutdown, a replaced attempt, an ordinary timeout and a cancel.
+
+**Not run.** A Unity compile, the edit-mode tests, any play run. `unity_refcompile` could not resolve the Sessions SDK in the
+cloud session (its package host is blocked), so it failed on files this change does not touch.
+
+- [ ] The project compiles, and `PartyJoinHostLossTests` passes.
+- [ ] Two players, A and B, both in the menu. B presses JOIN on A; about 5 s later, while B's screen is still covered, A stops
+      Play. Expect: B is back in its own menu a few seconds after A goes, not 30 s later, and only once. B's log has one
+      `joinHostLost` mark and one `bounce`. A must go after B's client has started: too early gives the "party has ended" path.
+- [ ] The same with an invite from A that B accepts.
+- [ ] The same with B pressing SPECTATE while A is in a match.
+- [ ] Healthy joins, five times: B joins A and A stays. Expect: B lands in A's party each time, with no `joinHostLost` mark.
+- [ ] After a bounce, B can join another party or be invited at once.
+
 ### 🔴 B66: a one-way invite after a long freeze (`Ys-work`, 2026-12-28, Yash) — NOT COMPILED IN UNITY, NOT PLAYED
 
 **What landed.** `PresenceLobbyService.RefreshAsync` checks, after each server read of the presence lobby, that the read still
