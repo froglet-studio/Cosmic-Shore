@@ -80,6 +80,26 @@ Never opened in Unity: checked by the reference compile (editor configuration) a
 7. Pull a commit while the editor is open. After the reload one `git fetch` of `bugledger/<user>` runs (the fix sync still follows a pull at once).
 8. FrogletTools, Diagnostics, Compile Timing: press Start, make a one-line edit and save. Without touching the window the new row appears with a seventh value, "Median usable" shows under "Median total", and usable is not smaller than total. An older `compile-timing.csv` is now beside it as `compile-timing.previous-<time>.csv`.
 
+### 🔴 B36: a party outlasts a freeze of up to 20 s (`claude/awesome-edison-92t0hw`, 2026-12-30, Yash) — REF-COMPILED, NOT OPENED IN UNITY, NOT PLAYED
+
+**What landed.** `m_DisconnectTimeoutMS` on `NetworkManager.prefab` 10000 -> 20000. Garrett's host froze 11.8 s on
+28 Dec, kept its Relay link, and both guests bounced at 10 s: the cut was the transport's own timeout, since Relay keeps
+a frozen player bound while the others send to it. `FrameStallWatch`'s warning says which limit applies.
+`TransportTimeoutTests` (3, new) read the prefab. Full write-up: `Docs/PartySystem/BUGS.md`, B36 "Two limits, not one".
+
+**Verify in editor**
+- [ ] `TransportTimeoutTests` and `FrameStallWatchTests` pass (EditMode).
+- [ ] Open `NetworkManager.prefab`: Unity Transport > Disconnect Timeout MS reads 20000, and no scene overrides it.
+- [ ] Two machines or editor + MPPM Player 2, in a match: pause the HOST 15 s and resume. The guest carries on, no
+      `Host disconnected` bounce, no `clientLeft` on the host.
+- [ ] The same with the GUEST paused 15 s: no `clientLeft` / `leaverToAI` on the host.
+- [ ] Stop the guest's Play outright: the host's `clientLeft` and the AI takeover come about 20 s later (10 s before).
+      Stop the host instead: the guest bounces to its menu after about 20 s. Say if 20 s feels too long to wait.
+- [ ] A solo host paused 15 s is still dropped by Relay (`relayDrop`): unchanged, the limit that cannot move.
+
+**First-pass tuning.** 20 s is the smallest round value over the party-breaking freezes on record (11.8-17.9 s),
+not a measured optimum. Whether Netcode's state survives a 10-20 s gap cleanly is unproven.
+
 ### 🔴 B45 in Tollway: a filmed match that runs under 20 fps stops its live video (`claude/awesome-edison-92t0hw`, 2026-12-28, Yash) — REF-COMPILED (player and editor, 0 errors in project code), NOT COMPILED IN UNITY, EDIT-MODE TESTS NOT RUN, NOT PLAYED, CAUSE NOT PROVEN ON A GPU
 
 **What landed.** `LiveVideoFrameFloor` (new) and `ReplayLiveRecorder.StandDown`: while Unity Recorder films a match in
