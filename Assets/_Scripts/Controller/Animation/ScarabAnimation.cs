@@ -171,6 +171,8 @@ namespace CosmicShore.Gameplay
         float _previousShove;
         float _lastJukeFlourishTime = float.NegativeInfinity;
         ScarabVesselTransformer _scarabTransformer;
+        ScarabTumbleVisual _tumble;               // the rolls (SCARAB.md §3.12), found on the root
+        float _requestedFlare = 1f;               // what the Flare* callers last asked for; the wind's glow is a floor under it
         ScarabHullBuilder _hullBuilder;
 
         // ---- procedural element morphs ------------------------------------------------------
@@ -267,8 +269,18 @@ namespace CosmicShore.Gameplay
                 jukeController.OnJukeRollStarted += HandleJukeRollStarted;
             }
 
+            if (!_tumble) _tumble = GetComponent<ScarabTumbleVisual>();
+            BindTumble();
+
             InitializeProceduralMorphs(vesselStatus);
             CollectFlareRenderers();
+        }
+
+        void BindTumble()
+        {
+            if (!_tumble) return;
+            _tumble.Cued -= HandleTumbleCue;   // detach-first, as above
+            _tumble.Cued += HandleTumbleCue;
         }
 
         void InitializeProceduralMorphs(IVesselStatus vesselStatus)
@@ -316,6 +328,7 @@ namespace CosmicShore.Gameplay
 
         void OnDisable()
         {
+            if (_tumble) _tumble.Cued -= HandleTumbleCue;
             if (jukeController)
                 jukeController.OnJukeRollStarted -= HandleJukeRollStarted;
 
@@ -327,6 +340,7 @@ namespace CosmicShore.Gameplay
                 settled.Pitch = settled.Yaw = settled.Roll = default;
                 _springs[part] = settled;
             }
+            _requestedFlare = 1f;
             ApplyFlare(1f);
         }
 
@@ -340,6 +354,7 @@ namespace CosmicShore.Gameplay
                 jukeController.OnJukeRollStarted -= HandleJukeRollStarted;
                 jukeController.OnJukeRollStarted += HandleJukeRollStarted;
             }
+            BindTumble();
         }
 
         protected override void OnDestroy()
@@ -409,6 +424,9 @@ namespace CosmicShore.Gameplay
             float slip = 0f;
             if (status.Course.sqrMagnitude > 1e-4f && status.Speed > 1f)
                 slip = Vector3.SignedAngle(transform.forward, status.Course, transform.up);
+            // A back roll can fly the hull backward: its course is then its tail, which is not a slide. Measured from
+            // the tail, a straight reverse reads as no slip and a sideways one still paddles.
+            if (_tumble && _tumble.Tumbling && Mathf.Abs(slip) > 90f) slip -= Mathf.Sign(slip) * 180f;
             float drift01 = Mathf.Clamp01(Mathf.Abs(slip) / driftSlipFullDegrees);
             float slipSign = Mathf.Sign(slip);
 
@@ -430,6 +448,12 @@ namespace CosmicShore.Gameplay
 
             // -------- targets ---------------------------------------------------------------
             float baseFlare = elytraCruiseFlare * speed01;
+            if (_tumble && _tumble.Tumbling)
+            {
+                // The landing window, read off the hull: the cases crack open when a tap would link.
+                if (_tumble.Config) baseFlare += _tumble.Config.WingCrackDegrees * _tumble.WingCrack01;
+            }
+            if (_tumble) ApplyFlare(Mathf.Max(_requestedFlare, 1f + _tumble.Glow01 * flareGain));   // no glow outside a tumble
             float turn = Mathf.Clamp(easedStick.x, -1f, 1f);
             float sweep = -elytraSweep * throttle01;
             float breathe = Mathf.Sin(_idlePhase) * idleElytraBreathe * idle01;
@@ -503,6 +527,24 @@ namespace CosmicShore.Gameplay
             Kick(Horn, pitch: -jukeAntennaKick * 0.3f * strength01);
             if (!jukeWhooshEvent.IsNull && AudioSystem.Instance)
                 AudioSystem.Instance.PlaySFXEvent(jukeWhooshEvent, transform.position);
+        }
+
+        void HandleTumbleCue(ScarabTumbleCue cue)
+        {
+            switch (cue)
+            {
+                case ScarabTumbleCue.CleanLanding:
+                    Kick(RightElytron, roll: -jukeElytraKick);
+                    Kick(LeftElytron, roll: jukeElytraKick);
+                    KickLimbs(0.5f);
+                    break;
+                case ScarabTumbleCue.Launch:
+                    KickLimbs(1f);
+                    break;
+                case ScarabTumbleCue.TooEarly:
+                    Kick(Horn, pitch: jukeAntennaKick * 0.3f);
+                    break;
+            }
         }
 
         void KickLimbs(float scale)
@@ -600,11 +642,17 @@ namespace CosmicShore.Gameplay
             }
         }
 
-        public override void FlareEngine() => ApplyFlare(1f + flareGain);
-        public override void StopFlareEngine() => ApplyFlare(1f);
-        public override void FlareBody() => ApplyFlare(1f + flareGain);
-        public override void FlareBody(float amount) => ApplyFlare(1f + Mathf.Clamp01(amount) * flareGain);
-        public override void StopFlareBody() => ApplyFlare(1f);
+        public override void FlareEngine() => RequestFlare(1f + flareGain);
+        public override void StopFlareEngine() => RequestFlare(1f);
+        public override void FlareBody() => RequestFlare(1f + flareGain);
+        public override void FlareBody(float amount) => RequestFlare(1f + Mathf.Clamp01(amount) * flareGain);
+        public override void StopFlareBody() => RequestFlare(1f);
+
+        void RequestFlare(float multiplier)
+        {
+            _requestedFlare = multiplier;
+            ApplyFlare(_tumble ? Mathf.Max(multiplier, 1f + _tumble.Glow01 * flareGain) : multiplier);
+        }
 
         protected override void AssignTransforms()
         {
