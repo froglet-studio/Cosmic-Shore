@@ -1,0 +1,60 @@
+{
+    "scene": "Maelstrom",
+    "timestamp": "2027-01-01 03:14:09",
+    "label": "",
+    "secondsSinceSceneLoad": 110.71654510498047,
+    "floraObjectsInScene": 0,
+    "faunaObjectsInScene": 36,
+    "cells": [
+        {
+            "id": 0,
+            "gameObject": "Cell",
+            "config": "Boneyard Cell Config 1",
+            "spawnProfile": "Boneyard Spawn Profile 1",
+            "configChoice": "Random",
+            "isSatellite": false,
+            "satelliteEcologyEnabled": false,
+            "postInitialized": false,
+            "postInitDeferred": false,
+            "activeSpawner": "RandomLifeSpawner",
+            "phase": "Calm",
+            "liveVolume": 133280.109375,
+            "liveEnvironmentVolume": 122126.796875,
+            "livePrismCount": 2410,
+            "floraPlantingEnabled": true,
+            "faunaSpawningEnabled": true,
+            "diagnosticHold": false,
+            "restlessEnterVolume": 579076.0,
+            "frenzyEnterVolume": 625476.0,
+            "frenzyExitVolume": 531654.625,
+            "frenzyEnterCount": 78185,
+            "frenzyExitCount": 66457,
+            "membraneRadius": 1200.0,
+            "expectedNucleusRadius": 0.0,
+            "nucleusIsControlZone": true,
+            "faunaReleaseTier": 2147483647,
+            "controllingDomain": "Jade",
+            "floraPopulationScale": 1.0,
+            "floraPrismScale": 1.0,
+            "faunaPopulationScale": 1.0,
+            "floraLiveTotal": 0,
+            "faunaLiveTotal": 36,
+            "flora": [],
+            "fauna": [
+                {
+                    "config": "Boneyard Scavenger 1",
+                    "prefab": "QuadFish",
+                    "live": 36,
+                    "initialBatch": 60,
+                    "cap": 150,
+                    "atCap": false,
+                    "spawnProbability": 1.0,
+                    "releaseTier": 0
+                }
+            ]
+        }
+    ],
+    "notes": [
+        "Cell 0: bootstrap has not run - no crystal has registered with this cell yet."
+    ]
+}
