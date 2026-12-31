@@ -6,7 +6,7 @@ The tool that makes the tracks of the Time games. One page, six vessels, four in
 - **Source:** `Docs/Studios/TrackForge/` (`index.html` the page, `track.js` the generator, `check.cjs` its checks)
 - **Asked for by:** Yash, 2026-12-30, after his talk with Garrett about the Time-game tracks
 - **Status:** round 1. The tool is built. No track is confirmed yet. Scarab Rally can race Track Forge laps since
-  2026-12-30 (authored from the default Scarab recipe, switch off; `SCARABRALLY.md` "The Track Forge laps"); the
+  2026-12-30 (the recipe Yash confirmed on 2026-12-31, switch on; `SCARABRALLY.md` "The Track Forge laps"); the
   other five games are not built.
 
 ## What was asked

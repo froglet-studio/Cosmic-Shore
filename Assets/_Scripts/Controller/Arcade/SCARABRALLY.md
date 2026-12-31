@@ -7,10 +7,9 @@
 > Unity editor**, and nobody has flown it: `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "Scarab Rally circuits".
 
 > **Track Forge laps, 2026-12-30 (Yash, `claude/scarab-track-forge-laps`).** The mode can race a second set of laps,
-> authored in Track Forge: three-dimensional, never symmetric, one recipe for I1 to I4. **On in the scene since
-> 2026-12-31, for Yash to test on Ys-work.** Yash said the track was confirmed, but no confirmation reached the tool's
-> store, so these are the tool's DEFAULT Scarab laps (seed 1593) and `ScarabRallyTrackForgeData.Confirmed` stays false.
-> See "The Track Forge laps". Not run in the Unity editor.
+> authored in Track Forge: three-dimensional, never symmetric, one recipe for I1 to I4. **Confirmed by Yash and on since
+> 2026-12-31** (seed 1593): the match and the card's preview both race them; the circuits below are what the switch off
+> gives. See "The Track Forge laps". Not run in the Unity editor.
 
 ## Overview
 
@@ -102,10 +101,9 @@ do not need a second copy of the tool's maths in C# that would have to match it 
 
 **The switch.** `ScarabRallyController`, header "Track Forge laps", field **Race Track Forge Laps**
 (`raceTrackForgeLaps`), on the `ScarabRallyController` object in `MinigameScarabRally.unity`. Its default is
-`ScarabRallyTrackForgeData.Confirmed`, which the generator writes: false today. The card preview's course source
+`ScarabRallyTrackForgeData.Confirmed`, which the generator writes: true since Yash confirmed the line, 2026-12-31. The card preview's course source
 (`ScarabRallyCourseSource.DefaultTrackForgeLaps`) reads the same constant, so authoring a confirmed line turns both
-on together. The scene has it ON since 2026-12-31 (a test ahead of the confirmation), so today the match races these laps
-and the card's preview still shows the circuits. Flipping the field in the inspector changes the match in that scene only. `ScarabRallyTrackForge.LapFor`
+on together. Flipping the field in the inspector changes the match in that scene only. `ScarabRallyTrackForge.LapFor`
 is the one place the choice is made, for the rings and for the road under them. An authored lap is a fixed size: when
 its kerbs do not fit the cell's shell, that intensity races its circuit and the console says so.
 
@@ -134,8 +132,11 @@ The tool's lap-length, straight-road and start-straight rules fixed those four; 
 - **Berms.** A berm stands outside every bend under 320 u, which is 41% to 50% of the I2 to I4 laps: two to nearly
   three times the circuits' berm prisms. Many bends go up-and-down more than across (a crest or a dip); the berm still
   stands on the side the small sideways part points away from.
-- **The start.** 288 to 300 u of straight road lies behind ring 0, so the grid (220 u back) is on the centre line.
-  Where the seats stand still has to be looked at in the editor.
+- **The start.** 288 to 300 u of straight road lies behind ring 0, but the shared grid (`RaceStartGrid.ForCourse`) turns
+  its line up to 35 degrees off ring 0's axis toward ring 1. With four pilots the farthest seat is 99 / 46 / 41 / 155 u
+  off the centre line at I1 to I4 (the circuits: 130 / 36 / 36 / 120), so at I1 and I4 seats stand beside the road (half
+  width 84 and 40 u). Every seat still flies straight through ring 0 (`RaceStartGridTests`' own checks, run outside
+  Unity). Keeping the seats on the road would take a no-lean option on the grid for this mode.
 - **The AI** has never flown these laps. Its rings now stand at the corners.
 
 ## The road (`ScarabRallyRoad`)

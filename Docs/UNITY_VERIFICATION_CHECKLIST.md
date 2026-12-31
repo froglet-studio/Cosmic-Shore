@@ -51074,8 +51074,8 @@ passes. No Unity compile, no EditMode test and no flight in Unity was run.
 ## 🔴 Scarab Rally: Track Forge laps behind a switch (2026-12-30, `claude/scarab-track-forge-laps`, NOT RUN IN EDITOR)
 
 Scarab Rally can race laps authored in Track Forge (`Docs/Studios/TRACK_FORGE.md`; `SCARABRALLY.md` "The Track Forge
-laps"). The laps here come from the tool's DEFAULT Scarab recipe (no confirmation reached the tool). The switch is ON in
-the scene since 2026-12-31, so Yash can race them on Ys-work. Verified outside Unity only: the reference compile, and
+laps"). The laps come from the recipe Yash confirmed on 2026-12-31 (seed 1593), so the switch is ON in the scene and in
+the card's preview. Verified outside Unity only: the reference compile, and
 `bash Tools/Build/scarab_rally_road_harness/run.sh --self-test` (the shipped lap, road and scenery code with
 `ScarabRallyRoadTests` and `ScarabRallyTrackForgeTests`, and fifteen negative controls). Nothing was flown.
 - [ ] Test Runner, EditMode: `ScarabRallyTrackForgeTests`, `ScarabRallyRoadTests`, `ScarabRallyCourseTests`,
@@ -51088,9 +51088,10 @@ the scene since 2026-12-31, so Yash can race them on Ys-work. Verified outside U
 - [ ] The road at I3 and I4: it climbs, dives and leans. Kerbs and chevrons follow it without a visible jump; say
       whether the berms (now on about half the lap, 985 and 1,590 prisms) read as a road edge or as clutter, and the frame rate.
 - [ ] Juke walls: 0, 2, 4 and 6 pairs at I1 to I4, each on a straight, none at a ring or the start line.
-- [ ] The start grid at each intensity: all four seats are on the road and face down it.
+- [ ] The start grid at each intensity: every seat flies straight through the first ring. At I1 and I4 seats stand beside
+      the road (99 and 155 u off its centre; the shared grid leans toward ring 2). Say whether that looks wrong.
 - [ ] Fly one race per intensity and note the time (laps are 3, 3, 2, 2; the new laps are within 2% of the
       circuits' length).
 - [ ] One race per intensity with AI Scarabs: they finish, and stay on the road through the corner rings.
 - [ ] Two machines (or MPPM) with the switch on: both peers see the same road under the same rings.
-- [ ] The arcade card's preview still shows the circuits' rings (it follows `ScarabRallyTrackForgeData.Confirmed`, false).
+- [ ] The arcade card's preview shows the new laps' rings (it follows `ScarabRallyTrackForgeData.Confirmed`, true).
