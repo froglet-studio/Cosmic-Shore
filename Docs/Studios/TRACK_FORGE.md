@@ -56,6 +56,21 @@ The floor is held at two scales: over 0.3 of the floor (a corner) and over a 48 
 a Scarab Rally road piece). The short measure carries about a tenth of noise, so its check asks for 0.8 of the floor.
 Before 2026-12-30 only the long scale was held and a default line rippled down to 40% of its floor over 48 u.
 
+**Lap length, straight road, start straight (2026-12-30).** Three rules a recipe can ask for, on by default for the
+Scarab only; the other five default tracks are point for point what they were.
+
+- *Lap length* holds the lap within 15% of today's, so the race takes as long on the same lap counts.
+- *Straight road* asks for runs the game can dress. At 50% the Scarab gets the juke-wall runs its game uses (0, 2, 4,
+  6 for I1 to I4), long enough and far enough from the rings for the game's own wall rule. Rings stay off them.
+- *Start straight*: a game that states one (Scarab Rally: 280 u behind the first ring) always gets it.
+
+A track with any of them is solved as a rope of fixed length that keeps the corner floor, the runs, the shell and the
+gap between strands. The solve can fail: it tries up to eight times, calming the small wriggle, keeps the try with the
+fewest broken rules, and the page shows what is still broken. **For the Scarab about one seed in five passes every
+rule at all four intensities** (4 of 20 scanned, mostly I1, whose 260 u floor is widest), so after New seed read the
+checks. Seeds seen to pass: 1593 (the default), 1630, 2111, 2185. On the other vessels the two settings are a trial:
+most of their tracks then break a corner floor.
+
 **Not symmetric, and measured.** The track is laid over itself turned, flown backward and mirrored, each time at the
 best fit; the miss, as a share of the track's own radius, has to be 15% or more. A circle, an ellipse, a trefoil, a
 mirror-only egg and an 8-fold ring all score 0 (`check.cjs`). A track under 15% is rebuilt more lopsided, up to four
@@ -64,8 +79,8 @@ times. Today's Scarab Rally circuits, Redline's I4 triangle and Skim Race's dumb
 ## What the page does
 
 - **Track:** describe it in plain words ("long and fast like Spa with a loop and a dive, very tall, no ruins"), or
-  Randomize, or the vessel default. Then a base outline, a seed, windings, open or closed, and five dials: size,
-  corners, tightness, height, twist.
+  Randomize, or the vessel default. Then a base outline, a seed, windings, open or closed, lap length (free
+  or today's), and six dials: size, corners, tightness, straight road, height, twist.
 - **Pieces:** signature sections at a point of the lap.
 - **Objects:** every layer the game lays today (gates, ring crystals, hoops, doors and keys, block fields, movers,
   moons, belts, kegs, chalk, walls, berms, scenery, ruins, plants, creatures), each with a switch and an amount,
@@ -84,17 +99,18 @@ Scarab's cruise speed, the plant and creature layers outside Skim Race, the par-
 
 ## Checks run
 
-- `node Docs/Studios/TrackForge/check.cjs`: 361 checks pass. Same recipe gives the same track; all 24 default tracks
+- `node Docs/Studios/TrackForge/check.cjs`: 454 checks pass. Same recipe gives the same track; all 24 default tracks
   (6 vessels x 4 intensities) are unlike themselves, leave their plane, hold the corner floor, stay inside the shell
   and keep strands apart; floors never widen and pace rises with intensity; symmetric control shapes score 0; the
-  recipe line round-trips; the word parser; 120 dialled recipes do not crash; the export's shape.
+  recipe line round-trips; the Scarab's lap length, straight runs, start straight and juke-wall pairs (by the game's own
+  rule, through the lap exporter); the word parser; 120 dialled recipes do not crash; the export's shape.
 - `node .claude/skills/labmaker/verify_lab.cjs Docs/Studios/TrackForge/index.html`: PASS (no console error, fits the
   window, no sideways scroll on a phone, deterministic batch, stage not blank).
 - A browser run of every control (words, Randomize, add a piece, add an object, switch a layer, Confirm, Ride): no
   error.
 - **Not run:** nothing in Unity. No C# changed. No track has been flown.
 
-About 15% of recipes dialled to extremes fail one of the page's checks (too regular, or a corner under the floor).
+About a quarter of recipes dialled to extremes fail one of the page's checks (too regular, or a corner under the floor).
 The page shows the failing check in red; such a recipe is confirmed with its failing intensities listed.
 
 ## What this does not model
@@ -132,8 +148,8 @@ changes a game other people's work sits on (Scarab Rally's circuits are from 202
 
 1. Is "a parametric equation with a time parameter" read right as one closed curve `P(t)`? The tool also gives the
    finished line as a sum of sines.
-2. Laps. The new tracks are longer than today's rings. The tool keeps each game's lap count and shows how many laps
-   would keep today's race length. Which one wins?
+2. Laps. The Scarab's lap is now held to today's length. The other five are still longer than today's rings, with the
+   same lap counts. Hold those too?
 3. Redline ships a wider corner floor at I2 (205 u) than at I1 (178 u). The tool never widens the floor with
    intensity. Is that right for Redline?
 4. Slingshot, Redline, Grizzly Time and Switchback have no ribbon: a gate chain only shows a 3D track through where

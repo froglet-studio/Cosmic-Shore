@@ -50829,11 +50829,11 @@ the mode still races the circuits of 2026-12-29. Verified outside Unity only: th
       new lap; the console has no "the rings raised are not the intensity N lap's" error and no "does not fit this
       cell's shell" warning. If that warning shows, note the shell it prints: the laps were authored for 480 to 1,080 u.
 - [ ] The road at I3 and I4: it climbs, dives and leans. Kerbs and chevrons follow it without a visible jump; say
-      whether the berms (now on half the lap, 1,840 and 1,914 prisms) read as a road edge or as clutter, and the frame rate.
-- [ ] There are NO juke walls on these laps at any intensity (the rule needs a long straight). Say whether that is missed.
+      whether the berms (now on about half the lap, 985 and 1,590 prisms) read as a road edge or as clutter, and the frame rate.
+- [ ] Juke walls: 0, 2, 4 and 6 pairs at I1 to I4, each on a straight, none at a ring or the start line.
 - [ ] The start grid at each intensity: all four seats are on the road and face down it.
-- [ ] Fly one race per intensity and note the time (laps are 3, 3, 2, 2; the new I3 and I4 laps are 8,770 and 9,356 u
-      against 5,047 and 6,191 u).
+- [ ] Fly one race per intensity and note the time (laps are 3, 3, 2, 2; the new laps are within 2% of the
+      circuits' length).
 - [ ] One race per intensity with AI Scarabs: they finish, and stay on the road through the corner rings.
 - [ ] Two machines (or MPPM) with the switch on: both peers see the same road under the same rings.
 - [ ] The arcade card's preview still shows the circuits' rings (it follows `ScarabRallyTrackForgeData.Confirmed`, false).

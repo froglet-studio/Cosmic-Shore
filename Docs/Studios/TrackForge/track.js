@@ -169,6 +169,11 @@
       floor: [260, 170, 95, 64],   // tight corners 170 / 95 / 64 u (ScarabRallyCircuit.cs:69); I1 is one circle of r 820, so 260 is lab
       floorLab: true,
       halfWidth: [84, 64, 50, 40], // the road, each side (ScarabRallyCircuit.cs:65)
+      startStraight: [280, 60],    // u behind and ahead of ring 0: the grid stands 220 u behind it, as on the circuits
+      // straight runs a lap for the juke walls: count, and the u of straight one pair needs (ScarabRallyRoad.LayWalls:
+      // gap 264/144/120 + 2 x 36, and no ring from 90 u before the pair to 90 u after it)
+      // each length has 24 u and the ring keep 24 u more than the rule, which counts in whole 12 u samples and rounds up
+      runs: { count: [0, 2, 4, 6], len: [0, 360, 240, 216], ringKeep: 78, apart: 170, startKeep: [440, 150], gap: [0, 264, 144, 120] },
       leg: 0, race: [15441, 16038, 10094, 12382],   // lap 5147 / 5346 / 5047 / 6191 u x laps (SCARABRALLY.md:57)
       today: 'Four closed circuits on a road of prisms: a flat circle, a tilted five-cornered loop, a three-lobed circuit and a five-lobed knot of hairpins. Every one maps onto itself.',
     },
@@ -227,7 +232,7 @@
     scarabrally: [
       L('gates', 'Gate rings', 'gate', 'gates', [1, 1, 1, 1], [8, 10, 14, 13], { note: '8/10/14/13 rings a lap, mouth 64/46/32/22 u' }),
       L('road', 'Road and kerbs', 'ribbon', 'ribbon', [1, 1, 1, 1], [0, 0, 0, 0], { every: 12, plate: null, halfWidth: [84, 64, 50, 40], note: 'a road of prisms 84/64/50/40 u to each side, sampled every 12 u, a kerb every 3rd sample (ScarabRallyRoad.cs)' }),
-      L('walls', 'Juke walls', 'obstacle', 'legs', [0, 1, 1, 1], [0, 1, 1, 1], { sideBy: [0, 32, 25, 20], cap: [0, 4, 8, 12], note: '0/2/4/6 pairs a lap on the straights, 264/144/120 u apart; one juke (40 u) clears a wall (ScarabRallyRoad.cs:123)' }),
+      L('walls', 'Juke walls', 'obstacle', 'runs', [0, 1, 1, 1], [0, 1, 1, 1], { sideBy: [0, 32, 25, 20], note: '0/2/4/6 pairs a lap on the straights, 264/144/120 u apart; one juke (40 u) clears a wall (ScarabRallyRoad.cs:123)' }),
       L('berms', 'Berms', 'setpiece', 'apexOutside', [0, 1, 1, 1], [0, 0, 0, 0], { minTurn: 30, inset: 70, note: '4/5/6 banked rows outside every bend tighter than 320 u (ScarabRallyRoad.cs:102)' }),
       L('scenery', 'Blue scenery', 'ruin', 'along', [1, 1, 1, 1], [640, 260, 160, 230], { sideBy: [124, 86, 64, 50], note: '7/20/32/22 sculptures a lap, 40/22/14/10 u clear of the road (ScarabRallyScenery.cs)' }),
       L('ruins', 'Garden ruins', 'ruin', 'legs', [0, 0, 0, 1], [0, 0, 0, 1], { side: [110, 110], cap: 7, note: 'I4, at most 7, kept off the road' }),
@@ -301,16 +306,20 @@
       pieces: [{ type: 'switchback', at: 0.22, size: 0.6 }, { type: 'dive', at: 0.47, size: 0.6 }, { type: 'hairpin', at: 0.78, size: 0.55 }] },
     manta: { base: 'spa', seed: 6310, windings: 1, size: 0.8, corners: 0.2, tight: 0.5, height: 0.9, twist: 0.5,
       pieces: [{ type: 'loop', at: 0.35, size: 0.8 }, { type: 'dive', at: 0.7, size: 0.8 }] },
-    scarab: { base: 'monaco', seed: 1593, windings: 1, size: 0.7, corners: 0.6, tight: 0.6, height: 0.7, twist: 0.25,
+    scarab: { base: 'monaco', seed: 1593, windings: 1, size: 0.7, corners: 0.6, tight: 0.6, height: 0.7, twist: 0.25, straights: 0.5, fit: true,
       pieces: [{ type: 'hairpin', at: 0.15, size: 0.5 }, { type: 'chicane', at: 0.4, size: 0.5 }, { type: 'switchback', at: 0.68, size: 0.5 }] },
     grizzly: { base: 'ring', seed: 7702, windings: 1, size: 0.65, corners: 0.15, tight: 0.5, height: 0.75, twist: 0.15,
       pieces: [{ type: 'climb', at: 0.3, size: 0.6 }, { type: 'dive', at: 0.72, size: 0.5 }] },
   };
 
+  // lab: straight runs for a game that does not dress its straights yet
+  const RUNS = { count: [2, 2, 3, 3], len: [320, 300, 280, 260], ringKeep: 40, apart: 170, startKeep: [300, 100], gap: [0, 0, 0, 0] };
+  const LAP_BAND = 0.15;   // a lap held to today's length may miss it by this share
+
   function defaultRecipe(vessel) {
     const d = DEFAULTS[vessel] || DEFAULTS.squirrel;
     return normalizeRecipe({ vessel: vessel, intensity: 2, base: d.base, seed: d.seed, windings: d.windings, size: d.size,
-      corners: d.corners, tight: d.tight, height: d.height, twist: d.twist,
+      corners: d.corners, tight: d.tight, height: d.height, twist: d.twist, straights: d.straights, fit: d.fit,
       pieces: d.pieces.map((p) => Object.assign({}, p)), layers: {}, adds: [] });
   }
 
@@ -330,6 +339,8 @@
       tight: num(r.tight, d.tight, 0, 1),
       height: num(r.height, d.height, 0, 1),
       twist: num(r.twist, d.twist, 0, 1),
+      straights: num(r.straights, d.straights || 0, 0, 1),       // 0.5 = as many runs as the game dresses, 1 = twice that
+      fit: r.fit === true || r.fit === false ? r.fit : !!d.fit,  // hold the lap to today's length
       open: r.open === true || r.open === false ? r.open : null,
       pieces: [], layers: {}, adds: [],
     };
@@ -610,13 +621,19 @@
     const shippedFloor = game.floor[I];
     // lab: a higher intensity never gets a wider corner floor than a lower one (Redline ships 178 / 205 / 175 / 160)
     const ladderFloor = Math.min.apply(null, game.floor.slice(0, I + 1));
+    const open = r.open === null ? game.open : r.open, R = game.runs || RUNS;
+    const edge = Math.max(30, game.halfWidth ? game.halfWidth[I] + 6 : 0);   // a road's kerbs stay inside the shell too
     return {
       r: r, vessel: vessel, game: game, gameId: vessel.game, I: I, lad: lad,
-      open: r.open === null ? game.open : r.open,
+      runs: { count: Math.round(R.count[I] * r.straights * 2), len: R.len[I], ringKeep: R.ringKeep, apart: R.apart, startKeep: R.startKeep, gap: R.gap[I] },
+      startStraight: game.startStraight || null,
+      lapTarget: r.fit ? game.race[I] / (open ? 0.94 : game.laps[I]) : 0,
+      wiggle: 1, shrink: 1, calm: 1,
+      open: open,
       floor: ladderFloor * lerp(1.6, 0.6, r.tight),
       ladderFloor: ladderFloor,
       shippedFloor: shippedFloor,
-      lo: game.shell[0] + 30, hi: game.shell[1] - 30,
+      lo: game.shell[0] + edge, hi: game.shell[1] - edge,
       mouth: game.mouth[I],
       clear: Math.max(100, game.mouth[I] * 2.4),   // strand clearance; the I4 Skim Race track asserts >= 100 u
     };
@@ -627,15 +644,39 @@
 
   // A track has to be unlike itself: if the first try still maps onto itself too well, it is rebuilt more lopsided.
   const MIN_ASYMMETRY = 0.15;
+  const solved = (S) => !!(S.lapTarget || S.runs.count || S.startStraight);
+  // The rules a finished track breaks, by name. The page's checks, check.cjs and the retries all read this one list.
+  function faults(t) {
+    const s = t.stats, S = t.settings, out = [], bad = (is, name) => { if (is) out.push(name); };
+    bad(!(s.asymmetry >= MIN_ASYMMETRY), 'asymmetry');
+    bad(!(s.depth >= 0.12), 'depth');
+    bad(!(s.minRadius >= s.floor * 0.93), 'floor');
+    bad(!(s.minRadiusFine >= s.floor * 0.8), 'ripple');
+    bad(s.shellMin < S.game.shell[0] - 1 || s.shellMax > S.game.shell[1] + 1, 'shell');
+    bad(!(s.clearance >= S.clear * 0.8), 'clearance');
+    bad(s.runs < s.runsAsked, 'runs');
+    bad(s.lapTarget > 0 && Math.abs(s.lap / s.lapTarget - 1) > LAP_BAND, 'lap');
+    bad(!!s.fellBack, 'fellBack');
+    return out;
+  }
   function generate(recipe) {
     const S = settings(recipe);
     let best = null;
-    for (let boost = 0; boost < 4; boost++) {
+    // later tries of a solved line also calm its small wriggle, which is what a wide corner floor cannot fit
+    const tries = solved(S) ? [[0, 1], [1, 1], [1, 0.6], [2, 0.6], [2, 0.3], [3, 0.3], [3, 0.1], [4, 0.1]] : [[0, 1], [1, 1], [2, 1], [3, 1]];
+    for (let k = 0; k < tries.length; k++) {
+      const boost = tries[k][0];
       let t = null;
-      try { t = build(S, boost); } catch (e) { t = null; }
+      try { t = build(Object.assign({}, S, { calm: tries[k][1] }), boost); } catch (e) { t = null; }
       // a build that folded up on itself (shorter than the shell's own girth, or not a number) is not a track
       if (!t || !(t.stats.lap > 5 * S.lo) || !isFinite(t.stats.asymmetry) || !isFinite(t.stats.minRadius)) continue;
-      t.stats.rebuilt = boost;
+      t.stats.rebuilt = k;
+      if (solved(S)) {   // a solved line is tried again for any broken rule, and the try with the fewest is kept
+        t.bad = faults(t).length;
+        if (!best || t.bad < best.bad || (t.bad === best.bad && t.stats.asymmetry > best.stats.asymmetry && t.stats.asymmetry < MIN_ASYMMETRY)) best = t;
+        if (!t.bad) break;
+        continue;
+      }
       if (!best || t.stats.asymmetry > best.stats.asymmetry) best = t;
       if (t.stats.asymmetry >= MIN_ASYMMETRY) break;
     }
@@ -646,7 +687,184 @@
     return best;
   }
 
+  // Straight runs, a start straight and a held lap length pull against the corner floor and the shell, so they are
+  // solved together (rope, below) instead of one after another. A recipe that asks for none of them skips it.
   function build(S, boost) {
+    if (!solved(S)) { const s = shape(S, boost); return finish(s.P, S, s.rolls, []); }
+    // a first line already near the length asked for: q shrinks the plan and its wriggle together
+    let best = null, near = Infinity, lo = 0.1, hi = 1.6;
+    for (let k = 0; k < (S.lapTarget ? 5 : 1); k++) {
+      const q = k === 0 ? 1 : (lo + hi) / 2;
+      const s = shape(Object.assign({}, S, { soft: true, wiggle: q, shrink: Math.min(1.12, 0.55 + 0.45 * q) }), boost);
+      const L = lengthClosed(s.P), d = S.lapTarget ? Math.abs(L / S.lapTarget - 1) : 0;
+      if (d < near) { near = d; best = s; }
+      if (d < 0.06) break;
+      if (L > S.lapTarget) hi = q; else lo = q;
+    }
+    const laid = rope(best.P, S, S.lapTarget || lengthClosed(best.P));
+    return finish(laid.P, S, best.rolls, laid.runs);
+  }
+
+  // Where the straight runs go: the start straight round index 0, then the straightest stretches of the line that leave
+  // room for the rest. In samples of P.
+  function pickRuns(P, S, ds) {
+    const n = P.length, SS = S.startStraight, R = S.runs, runs = [], slack = 30;
+    const w = (i) => ((i % n) + n) % n;
+    if (SS) runs.push({ a: -Math.ceil((SS[0] + slack) / ds), b: Math.ceil((SS[1] + slack) / ds), start: true });
+    const L = Math.ceil((R.len + 2 * slack) / ds), apart = Math.ceil(R.apart / ds), slot = L + apart;
+    const k0 = Math.ceil((SS ? R.startKeep[1] : 100) / ds), k1 = n - Math.ceil(R.startKeep[0] / ds) - (S.open ? Math.round(0.06 * n) : 0);
+    const cost = [];
+    for (let a = k0; a + L <= k1; a++) {
+      const p = P[w(a)], d = norm(sub(P[w(a + L)], p)); let far = 0;
+      for (let k = 1; k < L; k++) { const v = sub(P[w(a + k)], p); far = Math.max(far, len(sub(v, mul(d, dot(v, d))))); }
+      cost.push([far, a]);
+    }
+    cost.sort((x, y) => x[0] - y[0]);
+    const taken = [];
+    cost.forEach((c) => {
+      if (taken.length >= R.count || taken.some((q) => Math.abs(q - c[1]) < slot)) return;
+      const all = taken.concat([c[1]]).sort((x, y) => x - y);
+      let room = 0, from = k0;
+      all.concat([k1 + apart]).forEach((a) => { room += Math.max(0, Math.floor((a - from) / slot)); from = a + slot; });
+      if (room < R.count - all.length) return;             // a pick must not make the rest impossible
+      taken.push(c[1]);
+    });
+    taken.sort((x, y) => x - y).forEach((a) => runs.push({ a: a, b: a + L, start: false }));
+    return runs;
+  }
+
+  // The line as a rope of one fixed length: beads `ds` apart that keep their spacing, bend no tighter than the floor,
+  // lie straight along the runs, stay inside the shell and keep strands apart. Swept a fixed number of times, so a recipe
+  // always gives the same line; the page's checks say what a hard recipe could not meet. Flat arrays: this is the inner loop.
+  const SWEEPS = 1000;
+  function rope(P0, S, length) {
+    const n = Math.round(clamp(length / clamp(S.floor * 0.16, 12, 20), 180, 600)), ds = length / n, B = resampleClosed(P0, n);
+    const runs = pickRuns(B, S, ds), w = (i) => ((i % n) + n) % n;
+    const X = new Float64Array(3 * n), F = new Float64Array(3 * n), free = new Uint8Array(n).fill(1);
+    B.forEach((p, i) => { X[3 * i] = p[0]; X[3 * i + 1] = p[1]; X[3 * i + 2] = p[2]; });
+    const floor = S.floor * 1.1;
+    const spans = [1, 2, 4, 7, 11].filter((m) => m * ds < floor * 1.1).map((m) => [m, floor * (1 - Math.cos(m * ds / floor))]);
+    const skip = Math.max(5, Math.ceil((S.clear * 3.2) / ds)), clear = S.clear;
+    const push = (i, x, y, z, k) => { if (free[i]) { X[3 * i] += x * k; X[3 * i + 1] += y * k; X[3 * i + 2] += z * k; } };
+    const hold = (on) => runs.forEach((q) => { for (let k = q.a; k <= q.b; k++) free[w(k)] = on ? 0 : 1; });
+    // a run on its own best line, evenly: turned and moved as one piece
+    const straighten = (q) => {
+      const m = q.b - q.a; let cx = 0, cy = 0, cz = 0, lx = 0, ly = 0, lz = 0;
+      for (let k = 0; k <= m; k++) {
+        const i = 3 * w(q.a + k), t = k - m / 2;
+        cx += X[i]; cy += X[i + 1]; cz += X[i + 2]; lx += X[i] * t; ly += X[i + 1] * t; lz += X[i + 2] * t;
+      }
+      cx /= m + 1; cy /= m + 1; cz /= m + 1;
+      const l = Math.sqrt(lx * lx + ly * ly + lz * lz) || 1; lx /= l; ly /= l; lz /= l;
+      const along = cx * lx + cy * ly + cz * lz, fx = cx - lx * along, fy = cy - ly * along, fz = cz - lz * along;
+      const f = Math.sqrt(fx * fx + fy * fy + fz * fz);
+      if (f < S.lo && f > 1e-6) { const g = (S.lo - f) / f; cx += fx * g; cy += fy * g; cz += fz * g; }   // clear of the nucleus all along
+      for (let k = 0; k <= m; k++) { const i = 3 * w(q.a + k), t = (k - m / 2) * ds; X[i] = cx + lx * t; X[i + 1] = cy + ly * t; X[i + 2] = cz + lz * t; }
+    };
+    // a bead may stand off the middle of its neighbours by no more than the floor's own sagitta, at every span
+    const bends = (back) => {
+      for (let q = 0; q < spans.length; q++) {
+        const m = spans[q][0], sag = spans[q][1];
+        for (let k = 0; k < n; k++) {
+          const i = back ? n - 1 - k : k, a = i - m < 0 ? i - m + n : i - m, b = i + m >= n ? i + m - n : i + m;
+          const x = X[3 * i] - (X[3 * a] + X[3 * b]) / 2, y = X[3 * i + 1] - (X[3 * a + 1] + X[3 * b + 1]) / 2, z = X[3 * i + 2] - (X[3 * a + 2] + X[3 * b + 2]) / 2;
+          const h2 = x * x + y * y + z * z;
+          if (h2 <= sag * sag) continue;
+          const mass = free[i] + (free[a] + free[b]) / 4;
+          if (!mass) continue;
+          const g = (1 - sag / Math.sqrt(h2)) * 0.8 / mass;
+          push(i, x, y, z, -g); push(a, x, y, z, g / 2); push(b, x, y, z, g / 2);
+        }
+      }
+    };
+    let near = [];
+    for (let it = 0; it < SWEEPS; it++) {
+      const settle = clamp((it / SWEEPS - 0.7) / 0.3, 0, 1);   // at the end the bends have the last word
+      // strands apart: the close pairs are looked up now and then, and pushed every sweep
+      if (it % 25 === 0) {
+        near = []; const lim = clear * clear * 1.7;
+        for (let i = 0; i < n; i++) for (let j = i + skip; j < n && n - j + i >= skip; j++) {
+          const x = X[3 * i] - X[3 * j], y = X[3 * i + 1] - X[3 * j + 1], z = X[3 * i + 2] - X[3 * j + 2];
+          if (x * x + y * y + z * z < lim) near.push(i, j);
+        }
+      }
+      for (let k = 0; k < near.length; k += 2) {
+        const i = near[k], j = near[k + 1], x = X[3 * i] - X[3 * j], y = X[3 * i + 1] - X[3 * j + 1], z = X[3 * i + 2] - X[3 * j + 2], d = Math.sqrt(x * x + y * y + z * z);
+        if (d < clear && d > 1e-6) { const g = (clear - d) / d * 0.15; push(i, x, y, z, g); push(j, x, y, z, -g); }
+      }
+      // ripples: a fourth-order fairing, which takes out a wriggle of a few beads and leaves a real bend alone
+      if (settle < 1) {
+        for (let i = 0; i < n; i++) {
+          const a = 3 * w(i - 2), b = 3 * w(i - 1), c = 3 * w(i + 1), d = 3 * w(i + 2);
+          for (let x = 0; x < 3; x++) F[3 * i + x] = X[a + x] - 4 * X[b + x] + 6 * X[3 * i + x] - 4 * X[c + x] + X[d + x];
+        }
+        for (let i = 0; i < n; i++) push(i, F[3 * i], F[3 * i + 1], F[3 * i + 2], -0.08 * (1 - settle));
+      }
+      // spacing
+      for (let k = 0; k < n; k++) {
+        const i = it % 2 ? n - 1 - k : k, j = i + 1 === n ? 0 : i + 1;
+        const x = X[3 * j] - X[3 * i], y = X[3 * j + 1] - X[3 * i + 1], z = X[3 * j + 2] - X[3 * i + 2], d = Math.sqrt(x * x + y * y + z * z) || 1e-6;
+        const g = (d - ds) / d / Math.max(1, free[i] + free[j]) * (1 - 0.95 * settle);
+        push(i, x, y, z, g); push(j, x, y, z, -g);
+      }
+      // the shell
+      for (let i = 0; i < n; i++) {
+        const x = X[3 * i], y = X[3 * i + 1], z = X[3 * i + 2], r = Math.sqrt(x * x + y * y + z * z) || 1;
+        if (r < S.lo) push(i, x, y, z, (S.lo - r) / r); else if (r > S.hi) push(i, x, y, z, (S.hi - r) / r);
+      }
+      // the runs are put on their lines, then held still while the line beside them takes the correction: a run put back
+      // after the bends would leave a kink at each end
+      const held = it >= SWEEPS * 0.92;
+      if (!held) runs.forEach(straighten);
+      bends(it % 2 === 1);
+      if (it > SWEEPS * 0.3) {
+        if (!held) { runs.forEach(straighten); hold(true); }
+        bends(it % 2 === 0); bends(it % 2 === 1);
+        if (it + 1 < SWEEPS * 0.92) hold(false);
+      }
+    }
+    // back to the generator's own sampling, bead 0 still index 0; the runs keep their place along the lap
+    const P = []; for (let i = 0; i < n; i++) P.push([X[3 * i], X[3 * i + 1], X[3 * i + 2]]);
+    return { P: resampleClosed(catmullClosed(P, 6), N), runs: runs.map((q) => ({ from: q.a / n, to: q.b / n, start: q.start })) };
+  }
+
+  // A plain smoothing over about `width` u of line. It cannot fold a loop up the way rounding off corners one by one can.
+  function soften(P, width, inPlace) {
+    const n = P.length, h = Math.max(1, Math.round(width / (lengthClosed(P) / n) / 2));
+    let Q = P;
+    for (let pass = 0; pass < 3; pass++) {
+      const R = new Array(n); let c = [0, 0, 0];
+      for (let k = -h; k <= h; k++) c = add(c, Q[(k + n) % n]);
+      for (let i = 0; i < n; i++) { R[i] = mul(c, 1 / (2 * h + 1)); c = add(sub(c, Q[(i - h + n) % n]), Q[(i + h + 1) % n]); }
+      Q = R;
+    }
+    return inPlace ? Q : resampleClosed(Q, n);
+  }
+
+  // Smooth only where the line bends harder than the floor, over a wider and wider stretch until it does not: the first
+  // line of the rope. A hairpin too sharp for the vessel opens into a wide one, and the rest of the line keeps its shape.
+  function unbend(P0, floor) {
+    const whole = lengthClosed(P0);
+    let P = P0;
+    for (let step = 0, width = floor * 0.35; step < 26; step++, width *= 1.09) {
+      const n = P.length, ds = lengthClosed(P) / n, m = Math.max(1, Math.round(floor * 0.3 / ds));
+      const K = curvatures(P, m), reach = Math.max(2, Math.round(width * 1.2 / ds)), W = new Float64Array(n);
+      let over = false;
+      for (let i = 0; i < n; i++) if (K[i] * floor > 1.02) {
+        over = true;
+        for (let d = -reach; d <= reach; d++) { const j = (i + d + n) % n, u = 1 - Math.abs(d) / (reach + 1), g = u * u * (3 - 2 * u); if (g > W[j]) W[j] = g; }
+      }
+      if (!over) break;
+      const soft = soften(P, width, true);
+      const next = resampleClosed(P.map((p, i) => mix3(p, soft[i], W[i])), n);
+      if (lengthClosed(next) < whole * 0.65) break;        // a loop can slip off the nucleus and shrink to nothing: stop first
+      P = next;
+    }
+    return P;
+  }
+
+  function shape(S, boost) {
+    const rounded = (P, iters) => (S.soft ? unbend(P, S.floor) : relaxToFloor(P, S.floor, iters));
     const r = S.r, lad = S.lad;
     const rng = mulberry32((r.seed * 2654435761) ^ hashStr(r.base));
     const base = outline2D(r.base, rng, S.game, r.intensity);
@@ -655,18 +873,18 @@
     const w = r.windings;
 
     // seeded harmonics. Frequencies are chosen so no two windings and no two halves of a lap get the same shape.
-    const cornerAmp = (0.2 + 0.05 * boost) * r.corners * lad.corners + 0.03 * boost;
-    const heightAmp = 72 * DEG * r.height * lad.height;   // height is latitude on the cell's shell: at 1 the track swings 72 deg off its plane
+    const cornerAmp = (0.2 + 0.05 * boost) * r.corners * lad.corners * S.wiggle * S.calm + 0.03 * boost * S.calm;
+    const heightAmp = 72 * DEG * r.height * lad.height * lerp(0.75, 1, Math.min(1, S.wiggle));   // height is latitude on the cell's shell: at 1 the track swings 72 deg off its plane
     const H = [], C = [], W = [];
     // the first harmonic only tilts the loop, so the second and third carry the height: they are what takes a track off its plane
     const HW = [0.4, 1.0, 0.85, 0.5, 0.35, 0.25, 0.18];
-    for (let k = 1; k <= 7; k++) H.push([k, (0.45 + 0.55 * rng()) * HW[k - 1], rng() * TAU]);
+    for (let k = 1; k <= 7; k++) H.push([k, (0.45 + 0.55 * rng()) * HW[k - 1] * (k > 3 ? S.calm : 1), rng() * TAU]);
     const hNorm = 1 / (0.62 * H.reduce((x, h) => x + h[1], 0));
     for (let k = 0; k < 6; k++) C.push([w * 2 + 1 + k * 2 + (k % 2), (0.4 + 0.6 * rng()) / (1 + k * 0.35), rng() * TAU]);
     for (let j = 1; j < Math.max(2, w + 1); j++) W.push([j, 0.5 + 0.5 * rng(), rng() * TAU, rng() * TAU]);
     const tiltAx = rng() * TAU, tilt = (0.25 + 0.5 * rng()) * r.height;   // the whole plan leans, so no axis of the cell is "up"
 
-    const planR = lerp(S.lo + 60, S.hi - 40, 0.2 + 0.6 * r.size) / (w > 1 ? 1.08 : 1.0);
+    const planR = lerp(S.lo + 60, S.hi - 40, 0.2 + 0.6 * r.size) / (w > 1 ? 1.08 : 1.0) * S.shrink;
     // the loop is always lopsided: an egg (1), an oval (2) and a three-cornered term (3) at unrelated phases share no symmetry
     const lop = 0.17 + 0.07 * boost, lopPh = rng() * TAU, lopPh2 = rng() * TAU, lopPh3 = rng() * TAU;
     let P = new Array(N);
@@ -684,8 +902,9 @@
       p = rotateAbout(p, [Math.cos(tiltAx), 0, Math.sin(tiltAx)], tilt);
       P[i] = mul(p, planR);
     }
+    if (S.calm < 1) P = soften(resampleClosed(P, N), S.floor * (1 - S.calm));
     P = resampleClosed(clampToShell(P, S.lo, S.hi), N);
-    P = relaxToFloor(P, S.floor, 60);
+    P = rounded(P, 60);
 
     // the start line goes on the straightest stretch of the bare loop
     const ds0 = lengthClosed(P) / N;
@@ -705,7 +924,7 @@
     const D = P.map(() => [0, 0, 0]);
     r.pieces.forEach((pc, pi) => {
       const prng = mulberry32(r.seed * 31 + pi * 977 + hashStr(pc.type));
-      const size = clamp(pc.size * lad.pieces, 0.1, 1.2);
+      const size = clamp(pc.size * lad.pieces * S.wiggle * lerp(0.4, 1, S.calm), 0.05, 1.2);
       const span = clamp(lerp(260, 900, size) * (pc.type === 'switchback' ? 1.5 : pc.type === 'hairpin' ? 0.75 : 1), 200, lap0 * 0.2);
       const half = Math.max(4, Math.round((span / lap0) * N * 0.5));
       const c = Math.round(pc.at * N);
@@ -738,17 +957,17 @@
     for (let round = 0; round < 3; round++) {
       P = clampToShell(P, S.lo, S.hi);
       P = weave(resampleClosed(P, N), S.clear, false);
-      P = relaxToFloor(P, S.floor, round === 2 ? 160 : 60);
+      P = rounded(P, round === 2 ? 160 : 60);
+      if (S.soft) break;                          // the rope settles the rest
       if (S.floor * 0.3 > FINE_SPAN * 1.5) P = relaxToFloor(P, S.floor, round === 2 ? 120 : 40, FINE_SPAN);
     }
     // the pieces moved arc length about, so bring index 0 back to where the start was
     P = resampleClosed(P, N);
-
-    return finish(P, S, rolls);
+    return { P: P, rolls: rolls };
   }
 
   // frames, bank, measures
-  function finish(P, S, rolls) {
+  function finish(P, S, rolls, runs) {
     const r = S.r, lad = S.lad, vessel = S.vessel;
     const T = tangents(P);
     const U0 = frames(P, T);
@@ -845,8 +1064,10 @@
     const track = {
       n: N, pts: P, tan: T, up: U, lap: lap, ds: ds, K: K, turn: turn, climb: climb, bank: bank,
       speed: fast.v, corners: corners, open: S.open, endAt: 1 - openGap,
-      settings: S,
+      settings: S, runs: runs || [],
       stats: {
+        lapTarget: S.lapTarget, runs: (runs || []).filter((q) => !q.start).length, runsAsked: S.runs.count,
+        straightShare: (() => { let c = 0; for (let i = 0; i < N; i++) if (Kf[i] < 1 / 1500) c++; return c / N; })(),
         lap: lap, laps: laps, lapsForShipped: lapsForShipped,
         raceLength: lap * (1 - openGap) * laps, shippedRace: S.game.race[S.I],
         floor: S.floor, shippedFloor: S.shippedFloor, minRadius: minR, minRadiusFine: minRFine,
@@ -991,8 +1212,11 @@
     let stations = [];
     if (S.gameId !== 'skimrace') {
       const minLeg = Math.min(380, lap * end / (want + 1)) / lap;
+      // no station on a straight run or within the game's keep of it: the run is there to be dressed
+      const keep = (S.runs.ringKeep + 14) / lap, dressed = track.runs.filter((q) => !q.start).map((q) => [q.from + 30 / lap - keep, q.to - 30 / lap + keep]);
+      const clearOf = (x) => dressed.every((q) => x <= q[0] || x >= q[1]);
       track.corners.slice().sort((a, b) => b.turn - a.turn).forEach((c) => {
-        if (stations.length >= want || c.at > end - 0.01 || c.at < 0.02) return;
+        if (stations.length >= want || c.at > end - 0.01 || c.at < 0.02 || !clearOf(c.at)) return;
         if (stations.every((s) => Math.min(Math.abs(s - c.at), 1 - Math.abs(s - c.at)) >= minLeg)) stations.push(c.at);
       });
       stations.push(0);
@@ -1000,13 +1224,18 @@
       let guard = 0;
       while (stations.length < want + (track.open ? 1 : 0) && guard++ < 200) {   // fill the longest gap
         stations.sort((a, b) => a - b);
-        let gi = 0, g = 0;
+        // the place farthest from every station, off the runs; with no runs that is the middle of the longest gap
+        let bestAt = -1, g = 0;
         for (let i = 0; i < stations.length; i++) {
-          const nxt = i + 1 < stations.length ? stations[i + 1] : (track.open ? stations[i] : stations[0] + 1);
-          if (nxt - stations[i] > g) { g = nxt - stations[i]; gi = i; }
+          const from = stations[i], nxt = i + 1 < stations.length ? stations[i + 1] : (track.open ? from : stations[0] + 1), mid = (from + nxt) / 2;
+          if (!dressed.length) { if (nxt - from > g) { g = nxt - from; bestAt = from + g / 2; } continue; }
+          [mid].concat(dressed.reduce((x, q) => x.concat(q), [])).forEach((x) => {
+            const d = Math.min(x - from, nxt - x);
+            if (d > g + 1e-9 && clearOf(x)) { g = d; bestAt = x; }
+          });
         }
-        if (g * lap < 2 * 180) break;
-        stations.push(frac(stations[gi] + g / 2));
+        if (g * lap < (dressed.length ? 80 : 2 * 180)) break;
+        stations.push(frac(bestAt));
       }
       stations.sort((a, b) => a - b);
     } else {
@@ -1057,6 +1286,10 @@
           const ins = insideOf(c.at), sgn = def.rule === 'apexInside' ? 1 : -1;
           put(def.id, def.kind, c.at, ins[0] * def.inset * sgn, ins[1] * def.inset * sgn, def.kind === 'moon' ? 11 : 8, { corner: k, turn: round(c.turn, 0) });
         });
+        return;
+      }
+      if (def.rule === 'runs') {   // a pair on each straight run, one slab to each side
+        track.runs.filter((q) => !q.start).forEach((q, k) => [-1, 1].forEach((e) => put(def.id, def.kind, (q.from + q.to) / 2 + e * S.runs.gap / 2 / lap, (k % 2 ? -e : e) * def.sideBy[I], 0, 20, { run: k })));
         return;
       }
       if (def.rule === 'legs') {
@@ -1115,6 +1348,7 @@
       stats: {
         lap: round(st.lap, 0), raceLength: round(st.raceLength, 0), parLap: round(st.parLap, 1), parRace: round(st.parRace, 1),
         cornerFloor: round(st.floor, 0), tightest: round(st.minRadius, 0), corners: st.corners,
+        lapTarget: round(st.lapTarget, 0), runs: st.runs, runsAsked: st.runsAsked, broken: faults(track),
         asymmetry: round(st.asymmetry, 3), repeat: round(st.symRepeat, 3), depth: round(st.depth, 3), clearance: round(st.clearance, 0),
         shell: [round(st.shellMin, 0), round(st.shellMax, 0)],
       },
@@ -1134,6 +1368,8 @@
     const r = normalizeRecipe(recipe), p2 = (x) => String(round(x, 2));
     const parts = [r.vessel, 'I' + r.intensity, r.base, 'seed ' + r.seed, 'windings ' + r.windings, 'size ' + p2(r.size), 'corners ' + p2(r.corners),
       'tight ' + p2(r.tight), 'height ' + p2(r.height), 'twist ' + p2(r.twist)];
+    if (r.straights > 0) parts.push('straights ' + p2(r.straights));
+    if (r.fit) parts.push('lap today');
     if (r.open !== null) parts.push(r.open ? 'open' : 'closed');
     r.pieces.forEach((p) => parts.push(p.type + '@' + p2(p.at) + 'x' + p2(p.size)));
     Object.keys(r.layers).forEach((id) => { const o = r.layers[id]; if (o.on !== undefined) parts.push((o.on ? '+' : '-') + id); if (o.amount !== undefined) parts.push(id + '*' + p2(o.amount)); });
@@ -1148,12 +1384,13 @@
     parts.forEach((part) => {
       const low = part.toLowerCase();
       let m;
-      if (VESSELS[low]) { Object.assign(r, defaultRecipe(low), { intensity: r.intensity }); r.pieces = []; r.layers = {}; r.adds = []; started = true; return; }
+      if (VESSELS[low]) { Object.assign(r, defaultRecipe(low), { intensity: r.intensity }); r.pieces = []; r.layers = {}; r.adds = []; r.straights = 0; r.fit = false; started = true; return; }
       if ((m = /^i([1-4])$/.exec(low))) { r.intensity = +m[1]; return; }
       if (OUTLINES[low]) { r.base = low; return; }
+      if (low === 'lap today') { r.fit = true; return; }
       if (low === 'open') { r.open = true; return; }
       if (low === 'closed') { r.open = false; return; }
-      if ((m = /^(seed|windings|size|corners|tight|height|twist)\s+(-?[\d.]+)$/.exec(low))) { r[m[1]] = parseFloat(m[2]); return; }
+      if ((m = /^(seed|windings|size|corners|tight|height|twist|straights)\s+(-?[\d.]+)$/.exec(low))) { r[m[1]] = parseFloat(m[2]); return; }
       if ((m = /^([a-z]+)@([\d.]+)x([\d.]+)$/.exec(low)) && PIECES[m[1]]) { r.pieces.push({ type: m[1], at: parseFloat(m[2]), size: parseFloat(m[3]) }); return; }
       if ((m = /^([+-])([a-z]+)$/.exec(low))) { r.layers[m[2]] = Object.assign(r.layers[m[2]] || {}, { on: m[1] === '+' }); return; }
       if ((m = /^([a-z]+)\*([\d.]+)$/.exec(low))) { r.layers[m[1]] = Object.assign(r.layers[m[1]] || {}, { amount: parseFloat(m[2]) }); return; }
@@ -1175,6 +1412,9 @@
     [/\b(simple|few corners|clean)\b/, (r) => { r.corners = Math.min(r.corners, 0.15); }, 'fewer corners'],
     [/\b(long|longer|epic|endurance)\b/, (r) => { r.windings = Math.min(4, r.windings + 1); }, 'one more winding'],
     [/\b(short|shorter|sprint|quick lap)\b/, (r) => { r.windings = 1; }, 'one winding'],
+    [/\b(no straights?|never straight)\b/, (r) => { r.straights = 0; }, 'no straight runs'],
+    [/\b((more|long|longer|some) straights?)\b/, (r) => { r.straights = Math.max(r.straights + 0.25, 0.5); }, 'more straight road'],
+    [/\b(same length|today'?s length|same lap)\b/, (r) => { r.fit = true; }, 'lap held to today\'s length'],
     [/\b(big|huge|wide|large)\b/, (r) => { r.size = Math.max(r.size, 0.9); }, 'fills the shell'],
     [/\b(small|compact|close)\b/, (r) => { r.size = Math.min(r.size, 0.25); }, 'hugs the nucleus'],
     [/\b(banked|banking|twist(ed|ing|y)?|rolling ribbon|spiral)\b/, (r) => { r.twist = Math.max(r.twist, 0.85); }, 'more twist'],
@@ -1245,7 +1485,7 @@
     for (let i = 0; i < np; i++) pieces.push({ type: pool[Math.floor(rng() * pool.length)], at: frac((i + 0.3 + rng() * 0.5) / np), size: 0.35 + rng() * 0.5 });
     return normalizeRecipe({ vessel: vessel, intensity: 2, base: BASES[Math.floor(rng() * BASES.length)], seed: Math.floor(rng() * 999999),
       windings: clamp(d.windings + (rng() < 0.25 ? 1 : 0), 1, 4), size: near(d.size, 0.2), corners: near(d.corners, 0.2), tight: near(d.tight, 0.15),
-      height: clamp(near(d.height, 0.25), 0.35, 1), twist: near(d.twist, 0.2), pieces: pieces, layers: {}, adds: [] });
+      height: clamp(near(d.height, 0.25), 0.35, 1), twist: near(d.twist, 0.2), straights: d.straights || 0, fit: !!d.fit, pieces: pieces, layers: {}, adds: [] });
   }
 
   // the closed sum of sines nearest to the finished centreline: the parametric equation with one time parameter t
@@ -1268,7 +1508,7 @@
   }
 
   return {
-    VESSELS: VESSELS, GAMES: GAMES, LAYERS: LAYERS, LADDER: LADDER, OUTLINES: OUTLINES, BASES: BASES, PIECES: PIECES, PIECE_KINDS: PIECE_KINDS, ADD_KINDS: ADD_KINDS, DEFAULTS: DEFAULTS,
+    VESSELS: VESSELS, GAMES: GAMES, LAYERS: LAYERS, LADDER: LADDER, OUTLINES: OUTLINES, BASES: BASES, PIECES: PIECES, PIECE_KINDS: PIECE_KINDS, ADD_KINDS: ADD_KINDS, DEFAULTS: DEFAULTS, LAP_BAND: LAP_BAND, faults: faults,
     defaultRecipe: defaultRecipe, normalizeRecipe: normalizeRecipe, generate: generate, exportSpec: exportSpec, toLine: toLine, fromLine: fromLine, fromText: fromText,
     randomRecipe: randomRecipe, harmonics: harmonics, at: at, layerState: layerState, settings: settings, turnRadius: turnRadius,
     symmetry: symmetry, depth: depth, MIN_ASYMMETRY: MIN_ASYMMETRY, outline2D: outline2D, mulberry32: mulberry32, resampleClosed: resampleClosed, lengthClosed: lengthClosed,
