@@ -7,9 +7,10 @@
 > Unity editor**, and nobody has flown it: `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "Scarab Rally circuits".
 
 > **Track Forge laps, 2026-12-30 (Yash, `claude/scarab-track-forge-laps`).** The mode can race a second set of laps,
-> authored in Track Forge: three-dimensional, never symmetric, one recipe for I1 to I4. They are built and tested but
-> **the mode still races the circuits below**: no track was confirmed in the tool, so the laps come from the tool's
-> default Scarab recipe and the switch is off. See "The Track Forge laps". Not run in the Unity editor.
+> authored in Track Forge: three-dimensional, never symmetric, one recipe for I1 to I4. **On in the scene since
+> 2026-12-31, for Yash to test on Ys-work.** Yash said the track was confirmed, but no confirmation reached the tool's
+> store, so these are the tool's DEFAULT Scarab laps (seed 1593) and `ScarabRallyTrackForgeData.Confirmed` stays false.
+> See "The Track Forge laps". Not run in the Unity editor.
 
 ## Overview
 
@@ -79,7 +80,7 @@ is still compiled, for the ruins tests, `SwitchbackBlastRunTests`, the sight-lin
 Garrett and Yash, 2026-12-30: the Time-game tracks become three-dimensional, never planar and never symmetric, after
 real circuits, one parametric curve that gets harder and faster with intensity (`Docs/Studios/TRACK_FORGE.md`). Each
 circuit above maps onto itself (a circle, a five-fold loop, a three-fold and a five-fold star), which is what that
-goal removes. The circuits are kept in the code and are what the mode races until the switch is on.
+goal removes. The circuits are kept in the code and are what the mode races when the switch is off.
 
 **How a lap gets into the game.**
 
@@ -103,7 +104,8 @@ do not need a second copy of the tool's maths in C# that would have to match it 
 (`raceTrackForgeLaps`), on the `ScarabRallyController` object in `MinigameScarabRally.unity`. Its default is
 `ScarabRallyTrackForgeData.Confirmed`, which the generator writes: false today. The card preview's course source
 (`ScarabRallyCourseSource.DefaultTrackForgeLaps`) reads the same constant, so authoring a confirmed line turns both
-on together. Flipping the field in the inspector changes the match in that scene only. `ScarabRallyTrackForge.LapFor`
+on together. The scene has it ON since 2026-12-31 (a test ahead of the confirmation), so today the match races these laps
+and the card's preview still shows the circuits. Flipping the field in the inspector changes the match in that scene only. `ScarabRallyTrackForge.LapFor`
 is the one place the choice is made, for the rings and for the road under them. An authored lap is a fixed size: when
 its kerbs do not fit the cell's shell, that intensity races its circuit and the console says so.
 

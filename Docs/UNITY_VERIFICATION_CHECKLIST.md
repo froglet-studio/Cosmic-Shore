@@ -51074,15 +51074,15 @@ passes. No Unity compile, no EditMode test and no flight in Unity was run.
 ## 🔴 Scarab Rally: Track Forge laps behind a switch (2026-12-30, `claude/scarab-track-forge-laps`, NOT RUN IN EDITOR)
 
 Scarab Rally can race laps authored in Track Forge (`Docs/Studios/TRACK_FORGE.md`; `SCARABRALLY.md` "The Track Forge
-laps"). The laps here come from the tool's DEFAULT Scarab recipe (no track was confirmed), so the switch ships off and
-the mode still races the circuits of 2026-12-29. Verified outside Unity only: the reference compile, and
+laps"). The laps here come from the tool's DEFAULT Scarab recipe (no confirmation reached the tool). The switch is ON in
+the scene since 2026-12-31, so Yash can race them on Ys-work. Verified outside Unity only: the reference compile, and
 `bash Tools/Build/scarab_rally_road_harness/run.sh --self-test` (the shipped lap, road and scenery code with
 `ScarabRallyRoadTests` and `ScarabRallyTrackForgeTests`, and fifteen negative controls). Nothing was flown.
 - [ ] Test Runner, EditMode: `ScarabRallyTrackForgeTests`, `ScarabRallyRoadTests`, `ScarabRallyCourseTests`,
       `RaceCourseSourceTests`.
-- [ ] Switch OFF (as shipped): Scarab Rally at I1 to I4 is the same race as before (circle, loop, three lobes, five lobes).
-- [ ] Open `MinigameScarabRally.unity`, select the `ScarabRallyController` object, header **Track Forge laps**, tick
-      **Race Track Forge Laps**. Play I1 to I4 from the scene (or the arcade card): rings, road and scenery stand on the
+- [ ] Switch OFF (untick it): Scarab Rally at I1 to I4 is the same race as before (circle, loop, three lobes, five lobes).
+- [ ] Open `MinigameScarabRally.unity`, select the `ScarabRallyController` object, header **Track Forge laps**:
+      **Race Track Forge Laps** is ticked. Play I1 to I4 from the scene (or the arcade card): rings, road and scenery stand on the
       new lap; the console has no "the rings raised are not the intensity N lap's" error and no "does not fit this
       cell's shell" warning. If that warning shows, note the shell it prints: the laps were authored for 480 to 1,080 u.
 - [ ] The road at I3 and I4: it climbs, dives and leans. Kerbs and chevrons follow it without a visible jump; say
