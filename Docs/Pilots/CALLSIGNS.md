@@ -198,7 +198,7 @@ never as 2D text or a ring on the screen.
 |---|---|---|
 | **LB** (hold) | the pilot's sight | **built 2026-10-27** (`PilotSightGesture`, keyboard V) |
 | **RB** | grab and activate the payload | **built 2026-10-27** (`InputEvents.PayloadAction`, keyboard E) |
-| **D-pad down** | look-back camera | **moved here 2026-10-27** (`RearViewGesture`, was LB + RB together) |
+| **D-pad down** (hold) | look-back camera | **moved here 2026-10-27** (`RearViewGesture`, was LB + RB together); held since 2026-12-31, a toggle before |
 | D-pad left / right | swap hulls (`PilotSwap`) | shipped |
 | **Y** | the three abilities that were on RB | **moved here 2026-10-27** |
 

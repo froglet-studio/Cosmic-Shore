@@ -50384,3 +50384,13 @@ now refuses a pause from the launch until the connecting screen is done, in ever
 - [ ] Pause, then Main Menu, then launch another mode: it loads and is not frozen. The menu still pauses off Home.
 - [ ] A two-player match loads on both machines, and a guest can open the pause menu once the race runs.
 - [ ] Test Runner, EditMode: `PauseDuringLoadTests`.
+
+## 🔴 2026-12-31 — Look-back camera is held, not toggled (unverified: not flown in the Unity editor)
+
+**Files:** `RearViewGesture.cs`, `VesselRearView.cs` (`Hold`), `InputController.cs`, `PilotSwapGesture.cs`,
+`RearViewLawTests.cs`. Design: `Docs/REAR_VIEW.md` §5. Replaces step 2 of the 2026-10-27 look-back entry.
+
+1. [x] `RearViewLawTests`: 19 of 19 green in the editor, 2026-12-31. The steps below are still owed.
+2. Hold C, then D-pad down on a pad. **Pass:** the camera looks back while held and faces forward on release.
+3. Pause while holding, let go, resume. **Pass:** facing forward. Same with alt-tab.
+4. Crew or arena seat swap: roll the thumb onto a D-pad diagonal while holding down. **Pass:** no swap; left / right alone still swap.
