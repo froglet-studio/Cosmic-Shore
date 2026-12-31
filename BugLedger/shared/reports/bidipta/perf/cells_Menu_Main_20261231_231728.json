@@ -1,9 +1,9 @@
 {
     "scene": "Menu_Main",
-    "timestamp": "2026-12-30 05:17:20",
+    "timestamp": "2026-12-31 23:17:28",
     "label": "",
-    "secondsSinceSceneLoad": 259.9559326171875,
-    "floraObjectsInScene": 21,
+    "secondsSinceSceneLoad": 78.42015075683594,
+    "floraObjectsInScene": 20,
     "faunaObjectsInScene": 14,
     "cells": [
         {
@@ -18,17 +18,17 @@
             "postInitDeferred": false,
             "activeSpawner": "RandomLifeSpawner",
             "phase": "Calm",
-            "liveVolume": 1776120.875,
-            "liveEnvironmentVolume": 1763102.0,
-            "livePrismCount": 11902,
+            "liveVolume": 2066750.375,
+            "liveEnvironmentVolume": 2058990.75,
+            "livePrismCount": 7146,
             "floraPlantingEnabled": true,
             "faunaSpawningEnabled": true,
             "diagnosticHold": false,
-            "restlessEnterVolume": 2273243.0,
-            "frenzyEnterVolume": 2523515.0,
-            "frenzyExitVolume": 2144987.75,
-            "frenzyEnterCount": 315440,
-            "frenzyExitCount": 268124,
+            "restlessEnterVolume": 2268510.0,
+            "frenzyEnterVolume": 2518782.0,
+            "frenzyExitVolume": 2140964.75,
+            "frenzyEnterCount": 314848,
+            "frenzyExitCount": 267620,
             "membraneRadius": 1200.0,
             "expectedNucleusRadius": 391.9114685058594,
             "nucleusIsControlZone": true,
@@ -37,7 +37,7 @@
             "floraPopulationScale": 1.0,
             "floraPrismScale": 1.0,
             "faunaPopulationScale": 1.0,
-            "floraLiveTotal": 21,
+            "floraLiveTotal": 20,
             "faunaLiveTotal": 14,
             "flora": [
                 {
@@ -73,11 +73,11 @@
                 {
                     "config": "Garland Spire Flora Config Data",
                     "prefab": "SpireFlora",
-                    "live": 3,
+                    "live": 2,
                     "initialBatch": 2,
                     "seedFloor": 2,
                     "cap": 3,
-                    "atCap": true,
+                    "atCap": false,
                     "spawnProbability": 1.0
                 }
             ],
