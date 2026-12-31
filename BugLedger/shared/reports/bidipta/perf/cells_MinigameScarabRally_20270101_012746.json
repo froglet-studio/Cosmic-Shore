@@ -1,10 +1,10 @@
 {
     "scene": "MinigameScarabRally",
-    "timestamp": "2026-12-30 04:29:55",
+    "timestamp": "2027-01-01 01:27:46",
     "label": "",
-    "secondsSinceSceneLoad": 109.97435760498047,
+    "secondsSinceSceneLoad": 105.13410186767578,
     "floraObjectsInScene": 0,
-    "faunaObjectsInScene": 5,
+    "faunaObjectsInScene": 36,
     "cells": [
         {
             "id": 0,
@@ -17,11 +17,11 @@
             "postInitialized": true,
             "postInitDeferred": false,
             "activeSpawner": "RandomLifeSpawner",
-            "phase": "Frenzy",
-            "liveVolume": 6502800.0,
-            "liveEnvironmentVolume": 6502790.0,
-            "livePrismCount": 3731,
-            "floraPlantingEnabled": false,
+            "phase": "Restless",
+            "liveVolume": 155380.078125,
+            "liveEnvironmentVolume": 154949.921875,
+            "livePrismCount": 6335,
+            "floraPlantingEnabled": true,
             "faunaSpawningEnabled": true,
             "diagnosticHold": false,
             "restlessEnterVolume": 128000.0,
@@ -38,13 +38,13 @@
             "floraPrismScale": 1.0,
             "faunaPopulationScale": 1.0,
             "floraLiveTotal": 0,
-            "faunaLiveTotal": 0,
+            "faunaLiveTotal": 36,
             "flora": [],
             "fauna": [
                 {
                     "config": "Skim Race Tadpole Fauna Config Data",
                     "prefab": "TadPoleFauna",
-                    "live": 0,
+                    "live": 24,
                     "initialBatch": 12,
                     "cap": 40,
                     "atCap": false,
@@ -54,7 +54,7 @@
                 {
                     "config": "Skim Race Brittlestar Fauna Config Data",
                     "prefab": "MassBrittlestarFauna",
-                    "live": 0,
+                    "live": 12,
                     "initialBatch": 4,
                     "cap": 16,
                     "atCap": false,
@@ -64,7 +64,5 @@
             ]
         }
     ],
-    "notes": [
-        "Cell 0: planting is OFF because the phase is Frenzy."
-    ]
+    "notes": []
 }

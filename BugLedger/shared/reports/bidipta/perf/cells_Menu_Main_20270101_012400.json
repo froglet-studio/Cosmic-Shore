@@ -1,10 +1,10 @@
 {
     "scene": "Menu_Main",
-    "timestamp": "2027-01-01 00:13:35",
+    "timestamp": "2027-01-01 01:24:00",
     "label": "",
-    "secondsSinceSceneLoad": 408.6597900390625,
-    "floraObjectsInScene": 21,
-    "faunaObjectsInScene": 13,
+    "secondsSinceSceneLoad": 9.088994979858399,
+    "floraObjectsInScene": 0,
+    "faunaObjectsInScene": 0,
     "cells": [
         {
             "id": 0,
@@ -18,9 +18,9 @@
             "postInitDeferred": false,
             "activeSpawner": "RandomLifeSpawner",
             "phase": "Calm",
-            "liveVolume": 921528.125,
-            "liveEnvironmentVolume": 914218.625,
-            "livePrismCount": 14446,
+            "liveVolume": 2167046.5,
+            "liveEnvironmentVolume": 2161172.5,
+            "livePrismCount": 4192,
             "floraPlantingEnabled": true,
             "faunaSpawningEnabled": true,
             "diagnosticHold": false,
@@ -37,47 +37,47 @@
             "floraPopulationScale": 1.0,
             "floraPrismScale": 1.0,
             "faunaPopulationScale": 1.0,
-            "floraLiveTotal": 21,
-            "faunaLiveTotal": 13,
+            "floraLiveTotal": 0,
+            "faunaLiveTotal": 0,
             "flora": [
                 {
                     "config": "Garland Arbor Flora Config Data",
                     "prefab": "ArborFlora",
-                    "live": 5,
+                    "live": 0,
                     "initialBatch": 3,
                     "seedFloor": 3,
                     "cap": 5,
-                    "atCap": true,
+                    "atCap": false,
                     "spawnProbability": 1.0
                 },
                 {
                     "config": "Garland Tendril Flora Config Data",
                     "prefab": "TendrilFlora",
-                    "live": 6,
+                    "live": 0,
                     "initialBatch": 4,
                     "seedFloor": 4,
                     "cap": 6,
-                    "atCap": true,
+                    "atCap": false,
                     "spawnProbability": 1.0
                 },
                 {
                     "config": "Garland Lantern Flora Config Data",
                     "prefab": "LanternFlora",
-                    "live": 7,
+                    "live": 0,
                     "initialBatch": 4,
                     "seedFloor": 4,
                     "cap": 7,
-                    "atCap": true,
+                    "atCap": false,
                     "spawnProbability": 1.0
                 },
                 {
                     "config": "Garland Spire Flora Config Data",
                     "prefab": "SpireFlora",
-                    "live": 3,
+                    "live": 0,
                     "initialBatch": 2,
                     "seedFloor": 2,
                     "cap": 3,
-                    "atCap": true,
+                    "atCap": false,
                     "spawnProbability": 1.0
                 }
             ],
@@ -85,17 +85,17 @@
                 {
                     "config": "Garland Brittlestar Fauna Config Data",
                     "prefab": "MassBrittlestarFauna",
-                    "live": 6,
+                    "live": 0,
                     "initialBatch": 3,
                     "cap": 6,
-                    "atCap": true,
+                    "atCap": false,
                     "spawnProbability": 1.0,
                     "releaseTier": 0
                 },
                 {
                     "config": "Garland QuadFish Fauna Config Data",
                     "prefab": "QuadFish",
-                    "live": 7,
+                    "live": 0,
                     "initialBatch": 4,
                     "cap": 8,
                     "atCap": false,
@@ -115,5 +115,7 @@
             ]
         }
     ],
-    "notes": []
+    "notes": [
+        "Cell 0: the spawner runs and planting is on, yet no plant is alive. Look in the console for an exception from a flora spawn."
+    ]
 }
