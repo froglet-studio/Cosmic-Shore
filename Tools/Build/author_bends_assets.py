@@ -52,6 +52,7 @@ G_SCRIPT = {
     "BendsObjectiveProvider":   guid("script/BendsObjectiveProvider"),
     "BendsPointTurnMonitor":    guid("script/BendsPointTurnMonitor"),
     "BendsScoringRuleSO":       guid("script/BendsScoringRuleSO"),
+    "BendsSettingsSO":          guid("script/BendsSettingsSO"),
     "CombatPointTurnMonitorBase": guid("script/CombatPointTurnMonitorBase"),
 }
 
@@ -59,6 +60,7 @@ G_SCRIPT = {
 G_ASSET = {
     "ArcadeGameBends":            guid("asset/ArcadeGameBends"),
     "BendsScoringRule":           guid("asset/BendsScoringRule"),
+    "BendsSettings":              guid("asset/BendsSettings"),
     "MinigameBends.unity":        guid("asset/MinigameBends.unity"),
     "VesselCombatHitByCrystalBlast": guid("asset/VesselCombatHitByCrystalBlast"),
 }
@@ -185,6 +187,7 @@ SCRIPT_PATHS = {
     "BendsController":        "Assets/_Scripts/Controller/Arcade/BendsController.cs",
     "BendsObjectiveProvider": "Assets/_Scripts/Controller/Arcade/BendsObjectiveProvider.cs",
     "BendsScoringRuleSO":     "Assets/_Scripts/Controller/Arcade/Scoring/BendsScoringRuleSO.cs",
+    "BendsSettingsSO":        "Assets/_Scripts/Controller/Arcade/BendsSettingsSO.cs",
     "BendsPointTurnMonitor":  "Assets/_Scripts/Controller/Arcade/TurnMonitors/BendsPointTurnMonitor.cs",
     "CombatPointTurnMonitorBase":
         "Assets/_Scripts/Controller/Arcade/TurnMonitors/CombatPointTurnMonitorBase.cs",
@@ -301,6 +304,22 @@ emit("Assets/_SO_Assets/Games/ArcadeGameBends.asset.meta",
      asset_meta(G_ASSET["ArcadeGameBends"]))
 
 
+# ── 5b. The AI's numbers (BendsSettingsSO) ───────────────────────────────────
+# In an asset, not on the scene, so a Charge AI search can set them in memory for a match and write the winner here.
+# The `ai` prefix marks what a search may move. blastReach / blastDuration mirror AOEConicExplosion.prefab (checked below).
+BLAST_REACH, BLAST_DURATION = 2400, 2.7
+BLAST_PREFAB = "Assets/_Prefabs/Projectile/AOEConicExplosion.prefab"
+emit("Assets/_SO_Assets/Games/BendsSettings.asset", HEADER_FOR(G_SCRIPT["BendsSettingsSO"], "BendsSettings") + f"""  aiRetargetSeconds: 1.25
+  aiInterceptLeadSeconds: 0.35
+  aiMaxRange: 2400
+  aiSilencedFocus: 2
+  aiHumanFocus: 3
+  blastReach: {BLAST_REACH}
+  blastDuration: {BLAST_DURATION}
+""")
+emit("Assets/_SO_Assets/Games/BendsSettings.asset.meta", asset_meta(G_ASSET["BendsSettings"]))
+
+
 # ── 6. Scene: clone MinigameRampage, swap the mode-specific wiring ───────────
 #
 # Only two things change, and that is the whole argument for cloning rather than authoring: the
@@ -324,13 +343,7 @@ NEW_FIELDS = f"""  rule: {{fileID: 11400000, guid: {G_ASSET['BendsScoringRule']}
   firstMilestoneFraction: 0.25
   secondMilestoneFraction: 0.5
   progressSampleSeconds: 0.5
-  aiAimRetargetSeconds: 1.25
-  aiAimLeadSeconds: 0.35
-  aiAimBlastReach: 2400
-  aiAimBlastDuration: 2.7
-  aiAimHumanFocus: 3
-  aiAimSilencedFocus: 2
-  aiAimMaxRange: 2400
+  settings: {{fileID: 11400000, guid: {G_ASSET['BendsSettings']}, type: 2}}
 """
 
 
@@ -416,6 +429,12 @@ emit(END_PATH, endcond)
 
 # ══ VALIDATE EVERYTHING BEFORE WRITING ANYTHING ═════════════════════════════
 errors = list(_scene_errors) + aml.check_cards(files)
+
+# The AI leads a rival by the real blast's travel time, so the settings' mirror must equal the prefab.
+_blast = read(BLAST_PREFAB)
+for _key, _want in (("height", BLAST_REACH), ("ExplosionDuration", BLAST_DURATION)):
+    if re.search(rf"^  {_key}: {re.escape(str(_want))}\r?$", _blast, re.M) is None:
+        errors.append(f"AOEConicExplosion.prefab's {_key} is no longer {_want}: retune BLAST_REACH / BLAST_DURATION with it")
 
 # The comeback rate is meaningless without the target next to it - see COMEBACK_RATE. A quarter
 # of the way behind must buy at least one whole element level, or the mode ships with a dead
