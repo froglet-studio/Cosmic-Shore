@@ -13,6 +13,17 @@ function check(name, ok, detail) {
 const VESSELS = Object.keys(TF.VESSELS);
 const at = (vessel, I, patch) => Object.assign(TF.defaultRecipe(vessel), { intensity: I }, patch || {});
 
+// how far the line leaves the chord between two lap fractions (from may be below 0)
+function offChord(t, from, to) {
+  const n = t.n, p = (f) => TF.at(t, f).pos, a = p(from), b = p(to), sub = (x, y) => x.map((v, i) => v - y[i]);
+  const d = sub(b, a), l = Math.hypot(d[0], d[1], d[2]); let worst = 0;
+  for (let k = 0; k <= 40; k++) {
+    const v = sub(p(from + (to - from) * k / 40), a), s = (v[0] * d[0] + v[1] * d[1] + v[2] * d[2]) / l;
+    worst = Math.max(worst, Math.sqrt(Math.max(0, v[0] * v[0] + v[1] * v[1] + v[2] * v[2] - s * s)));
+  }
+  return worst;
+}
+
 // 1. the same recipe always gives the same track
 VESSELS.forEach((v) => {
   const a = JSON.stringify(TF.exportSpec(at(v, 2))), b = JSON.stringify(TF.exportSpec(at(v, 2)));
@@ -39,6 +50,16 @@ VESSELS.forEach((v) => {
     check(tag + ': the pace asked for rises with intensity', s.pace > lastPace);
     check(tag + ': has stations and a start grid', t.gates.length >= 3 && t.objects.filter((o) => o.kind === 'start').length === 4);
     check(tag + ': every station carries the game\'s mouth', t.gates.every((g) => g.size === S.mouth));
+    // the straight runs, the start straight and the held lap (on by default for the Scarab only)
+    check(tag + ': no rule on the shared list is broken', TF.faults(t).length === 0, TF.faults(t).join(', '));
+    if (s.lapTarget) check(tag + ': the lap is within 15% of today\'s', Math.abs(s.lap / s.lapTarget - 1) <= TF.LAP_BAND, s.lap.toFixed(0) + ' against ' + s.lapTarget.toFixed(0));
+    check(tag + ': every straight run asked for is laid', s.runs === s.runsAsked, s.runs + ' of ' + s.runsAsked);
+    t.runs.forEach((q, k) => {
+      const inset = 30 / s.lap, miss = offChord(t, q.from + inset, q.to - inset);
+      check(tag + ': run ' + k + ' is straight', miss < 0.5, 'off its chord by ' + miss.toFixed(2) + ' u');
+      if (!q.start) check(tag + ': run ' + k + ' has no station on it', t.stations.every((x) => x <= q.from || x >= q.to));
+    });
+    if (S.startStraight) { const q = t.runs.find((x) => x.start); check(tag + ': the start straight reaches behind the grid', q && -q.from * s.lap >= S.startStraight[0], q ? (-q.from * s.lap).toFixed(0) : 'none'); }
     lastFloor = s.floor; lastPace = s.pace;
   }
   lines.add(TF.toLine(at(v, 2)));
@@ -86,6 +107,14 @@ check('words: "no ruins" switches ruins off', words('no ruins').layers.ruins && 
 check('words: "more crystals" raises the crystals', (words('more crystals').layers.timecrystals || {}).amount > 1);
 check('words: a vessel name changes the vessel', words('make it for the grizzly').vessel === 'grizzly');
 check('words: "intensity 4" changes the rung', words('intensity 4').intensity === 4);
+check('words: "more straights" adds straight road', words('more straights').straights >= 0.5);
+check('words: "no straights" takes it away', words('no straights', 'scarab').straights === 0);
+check('words: "same length" holds the lap', words('same length').fit === true);
+check('an old recipe line without the new settings asks for neither', (() => { const r = TF.fromLine('scarab | I2 | monaco | seed 1593', TF.defaultRecipe('scarab')); return r.straights === 0 && r.fit === false; })());
+{ // the straight check does find a bend: the same stretch length off a run is not straight
+  const t = TF.generate(at('scarab', 2)), q = t.runs.find((x) => !x.start), w = q.to - q.from;
+  check('straight control: a stretch beside a run is not straight', offChord(t, q.to, q.to + w) > 3);
+}
 check('words: nothing recognised changes nothing', TF.toLine(words('qwerty zxcv')) === TF.toLine(at('manta', 2)));
 
 // 6. no recipe a person can dial crashes the generator, and what comes back is a track
@@ -108,6 +137,12 @@ check('export: schema, centre line with ups, stations with axis and radius',
   spec.schema === 'trackforge/1' && spec.centerline.length > 100 && spec.centerline.every((c) => c.p.length === 3 && c.up.length === 3) &&
   spec.stations.length >= 3 && spec.stations.every((s) => s.axis.length === 3 && s.radius > 0) && spec.objects.some((o) => o.kind === 'start'));
 check('export: an open game stops before the lap closes', spec.open === true && spec.centerline[spec.centerline.length - 1].at <= 0.95);
+
+// 8. the game's own wall rule finds room for every juke-wall pair on the Scarab default (run through the lap exporter)
+{
+  const out = require('child_process').execFileSync(process.execPath, [path.join(__dirname, '..', '..', '..', 'Tools', 'Build', 'track_forge', 'export_scarab_laps.cjs'), '', '--stats'], { encoding: 'utf8' });
+  out.trim().split('\n').forEach((row, k) => { const st = JSON.parse(row.slice(row.indexOf('{'))); check('scarab I' + (k + 1) + ': the game lays every juke-wall pair', st.wallPairs === st.wallPairsWanted, st.wallPairs + ' of ' + st.wallPairsWanted); });
+}
 
 console.log(rows.join('\n'));
 console.log('\nfuzz: ' + unfit + ' of ' + total + ' dialled recipes fail a check on the page (the page flags them; they are not defaults)');

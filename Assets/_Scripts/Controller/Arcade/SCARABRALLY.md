@@ -114,29 +114,26 @@ Measured on the default recipe (`bash Tools/Build/scarab_rally_road_harness/run.
 
 | | I1 | I2 | I3 | I4 |
 |---|---|---|---|---|
-| Lap length (circuit) | 4,943 u (5,147) | 5,944 u (5,346) | 8,770 u (5,047) | 9,356 u (6,191) |
-| Tightest bend, the tool's measure / its floor | 255 / 260 u | 168 / 170 u | 93 / 95 u | 66 / 64 u |
-| Unlike itself (the tool asks 0.15; the circuits score under it) | 0.165 | 0.176 | 0.462 | 0.464 |
-| Depth (0 flat, 1 as deep as wide) | 0.21 | 0.28 | 0.38 | 0.42 |
-| Samples the road calls straight (wider than 1,500 u) (circuit) | 0% (0%) | 2% (76%) | 1% (76%) | 1% (74%) |
-| Juke-wall pairs (circuit) | 0 (0) | 0 (2) | 0 (4) | 0 (6) |
-| Road prisms (circuit) | 464 (478) | 1,602 (826) | 2,654 (818) | 2,794 (1,234) |
-| of which berm prisms (circuit) | 0 (0) | 1,048 (360) | 1,840 (360) | 1,914 (660) |
-| Scenery prisms, pieces (circuit) | 102, 5 (198, 7) | 813, 26 (624, 20) | 1,685, 49 (1,155, 32) | 1,490, 43 (803, 22) |
+| Lap length (circuit) | 5,084 u (5,147) | 5,340 u (5,346) | 5,065 u (5,047) | 6,239 u (6,191) |
+| Tightest bend, the tool's measure / its floor | 269 / 260 u | 184 / 170 u | 104 / 95 u | 68 / 64 u |
+| Unlike itself (the tool asks 0.15; the circuits score under it) | 0.172 | 0.173 | 0.222 | 0.317 |
+| Depth (0 flat, 1 as deep as wide) | 0.24 | 0.26 | 0.31 | 0.33 |
+| Samples the road calls straight (wider than 1,500 u) (circuit) | 8% (0%) | 24% (76%) | 28% (76%) | 29% (74%) |
+| Juke-wall pairs (circuit) | 0 (0) | 2 (2) | 4 (4) | 6 (6) |
+| Road prisms (circuit) | 468 (478) | 1,256 (826) | 1,481 (818) | 2,210 (1,234) |
+| of which berm prisms (circuit) | 0 (0) | 740 (360) | 985 (360) | 1,590 (660) |
+| Scenery prisms, pieces (circuit) | 198, 7 (198, 7) | 720, 22 (624, 20) | 877, 25 (1,155, 32) | 844, 22 (803, 22) |
+
+The first laps (same day) were 8,770 and 9,356 u at I3 and I4, had no juke wall, a start on a bend and ripples at I1.
+The tool's lap-length, straight-road and start-straight rules fixed those four; every number above is after them.
 
 **Open, for Yash (nothing below was decided or tuned):**
 
-- **Race length.** With the same laps the I3 and I4 races are 17,540 and 18,712 u against 10,094 and 12,382 u today.
-- **No juke walls.** A pair needs the road wider than 1,500 u for 190 to 340 u in a row. These laps are never that
-  straight, so `ScarabRallyRoad` lays none at any intensity. The juke is then asked for by the mouths only.
-- **Berms.** A berm stands outside every bend under 320 u, which is half of each lap: two to five times the berm
-  prisms. A third to two thirds of the bent samples bend more up-and-down than across (a crest or a dip); the berm
-  still stands on the side the small sideways part points away from.
-- **The start.** The circuits put ring 0 after 280 u of straight road. The tool puts it on the straightest stretch,
-  where the bend is 490 to 960 u, so a point 220 u straight behind it is 30 to 41 u off the centre line (the road is
-  40 to 84 u to each side). Where the seats stand has to be looked at in the editor.
-- **I1 at close range.** The tool measures bends over 78 u each side at I1. Over the road's own 48 u the I1 line reads
-  as tight as 154 u in places: small ripples in the tool's line. I1 lays no berm and no wall, so only chevrons follow it.
+- **Berms.** A berm stands outside every bend under 320 u, which is 41% to 50% of the I2 to I4 laps: two to nearly
+  three times the circuits' berm prisms. Many bends go up-and-down more than across (a crest or a dip); the berm still
+  stands on the side the small sideways part points away from.
+- **The start.** 288 to 300 u of straight road lies behind ring 0, so the grid (220 u back) is on the centre line.
+  Where the seats stand still has to be looked at in the editor.
 - **The AI** has never flown these laps. Its rings now stand at the corners.
 
 ## The road (`ScarabRallyRoad`)

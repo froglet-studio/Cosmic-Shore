@@ -138,7 +138,11 @@ RANDOM and FIXED, not a replacement.
 9. **Going back:** untick the switch (one field, no code). If it is already on by default, set the default constant
    back and re-run the generator's `--check`. The old layout is never deleted in this rollout.
 
-## 4. Proposed changes to the tool first (proposals, not made)
+## 4. Proposed changes to the tool first
+
+**Made 2026-12-30** (Yash: "make the tool changes"): the start straight, the share of straight road, the lap-length
+target and the smoothing, on by default for the Scarab only. The other three rows are still proposals. The Scarab
+findings in section 2 were measured before this; the new numbers are in `SCARABRALLY.md`, "The Track Forge laps".
 
 | Proposal | Fixes |
 |---|---|

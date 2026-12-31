@@ -217,6 +217,7 @@ const DIALS = [
   ['size', 'Size', 'Hugs the nucleus, or fills the cell.'],
   ['corners', 'Corners', 'How much the line wanders off the base outline.'],
   ['tight', 'Tightness', 'How far under today\'s widest corner the tightest may go.'],
+  ['straights', 'Straight road', 'Straight runs to dress, such as the Scarab\'s juke walls. 50% = as many as the game uses, 0 = none asked for.'],
   ['height', 'Height', 'How far the track leaves its plane.'],
   ['twist', 'Twist', 'How much the ribbon banks and rolls.'],
 ];
@@ -253,7 +254,7 @@ const vesselOf = () => TF.VESSELS[state.vessel];
 const gameOf = () => TF.GAMES[vesselOf().game];
 
 // ------------------------------------------------------------------ the track and what is drawn from it
-let track = null, ladder = [null, null, null, null], ladderTimer = 0, pending = false;
+let track = null, ladder = [null, null, null, null], ladderTimer = 0, soonTimer = 0, pending = false;
 let geo = null;             // left and right ribbon edges, colour index per point
 let rideF = 0, cursorAt = 0.25, clock = 0, dirty = true;
 
@@ -271,14 +272,21 @@ function regen(keepDock) {
   dirty = true;
 }
 function regenSoon() {   // a dragged slider regenerates at most once a frame
+  const r = cur();
+  if (r.fit || r.straights > 0 || gameOf().startStraight) {   // a solved line takes a few tenths of a second: wait for the hand to rest
+    clearTimeout(soonTimer); soonTimer = setTimeout(() => regen(true), 160); return;
+  }
   if (pending) return;
   pending = true;
   requestAnimationFrame(() => { pending = false; regen(true); });
 }
 function fillLadder() {
   const r = cur();
-  for (let I = 1; I <= 4; I++) if (!ladder[I - 1]) ladder[I - 1] = TF.generate(Object.assign({}, r, { intensity: I })).stats;
+  const I = ladder.findIndex((x) => !x);      // one rung at a time, so the page keeps moving
+  if (I < 0) return;
+  ladder[I] = TF.generate(Object.assign({}, r, { intensity: I + 1 })).stats;
   renderLadder();
+  ladderTimer = setTimeout(fillLadder, 0);
 }
 function prep() {
   const n = track.n, L = new Array(n), R = new Array(n), ci = new Uint8Array(n), up = track.up;
@@ -645,11 +653,15 @@ function paneTrack(p) {
   const openSel = el('select', { 'aria-label': 'Open or closed', onchange: () => { r.open = openSel.value === 'auto' ? null : openSel.value === 'open'; regen(); } },
     el('option', { value: 'auto' }, 'As the game (' + (gameOf().open ? 'open' : 'closed') + ')'), el('option', { value: 'closed' }, 'Closed lap'), el('option', { value: 'open' }, 'Open ended'));
   openSel.value = r.open === null ? 'auto' : r.open ? 'open' : 'closed';
+  const fitSel = el('select', { 'aria-label': 'Lap length', onchange: () => { r.fit = fitSel.value === 'today'; regen(); } },
+    el('option', { value: 'free' }, 'Lap length: as the shape makes it'), el('option', { value: 'today' }, 'Lap length: today\'s, so the race takes as long'));
+  fitSel.value = r.fit ? 'today' : 'free';
   p.append(el('div', { class: 'row' },
     el('div', { class: 'grow' }, seedIn),
     el('button', { class: 'btn', title: 'Same recipe, another seed', onclick: () => { r.seed = (r.seed * 48271 + 12345) % 999983; regen(); } }, 'New seed'),
     el('div', { class: 'grow' }, windSel)),
     el('div', { class: 'row' }, el('div', { class: 'grow' }, openSel)),
+    el('div', { class: 'row' }, el('div', { class: 'grow' }, fitSel)),
     el('p', { text: 'Windings: how many times the line goes round the cell before it closes. More windings make a longer lap.' }));
   DIALS.forEach((d) => p.append(slider(d[1], r[d[0]], 0, 1, 0.01, pct, (x) => { r[d[0]] = x; regenSoon(); }, d[2])));
 }
@@ -743,7 +755,8 @@ function checksOf(t) {
     [s.shellMin >= S.game.shell[0] - 1 && s.shellMax <= S.game.shell[1] + 1, 'Inside the cell\'s shell (' + fmt(s.shellMin) + ' to ' + fmt(s.shellMax) + ' u of ' + S.game.shell[0] + ' to ' + S.game.shell[1] + ')'],
     [s.clearance >= S.clear * 0.8, 'Strands stay apart (' + fmt(s.clearance) + ' u, needs ' + fmt(S.clear * 0.8) + ')'],
     [!s.fellBack, 'The recipe built without folding up'],
-  ];
+  ].concat(s.lapTarget ? [[Math.abs(s.lap / s.lapTarget - 1) <= TF.LAP_BAND, 'Lap near today\'s (' + fmt(s.lap) + ' u against ' + fmt(s.lapTarget) + ' u, within ' + fmt(TF.LAP_BAND * 100) + '%)']] : [],
+    s.runsAsked ? [[s.runs >= s.runsAsked, 'Straight runs laid (' + s.runs + ' of ' + s.runsAsked + ')']] : []);
 }
 function allRungs() { const r = cur(); return [1, 2, 3, 4].map((I) => TF.generate(Object.assign({}, r, { intensity: I }))); }
 
