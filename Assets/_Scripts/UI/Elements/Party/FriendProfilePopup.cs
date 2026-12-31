@@ -521,7 +521,13 @@ namespace CosmicShore.UI
         {
             var source = _source;
             HideNow();
-            source?.RequestJoin();
+            if (source == null)
+            {
+                // The row the card was opened from is gone (the list was rebuilt under it): say so in the record.
+                NetSessionRecorder.Mark("joinPress", "profile card: dropped, its row is gone");
+                return;
+            }
+            source.RequestJoin();
         }
 
         void PressInvite()

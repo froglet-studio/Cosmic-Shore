@@ -15,12 +15,50 @@ namespace CosmicShore.Gameplay
         public readonly SpawnPoint Point;
         public readonly Domains Domain;
         public readonly PrismKind Kind;
+        /// <summary>The paint it is laid in: its domain's own, or scenery's (a mode's environment).</summary>
+        public readonly PrismLook Look;
 
-        public PrismLay(SpawnPoint point, Domains domain, PrismKind kind = PrismKind.Plain)
+        public PrismLay(SpawnPoint point, Domains domain, PrismKind kind = PrismKind.Plain,
+            PrismLook look = PrismLook.Domain)
         {
             Point = point;
             Domain = domain;
             Kind = kind;
+            Look = look;
+        }
+    }
+
+    /// <summary>
+    /// The paint an environment build lays in, set round the build by whoever knows the cell (<c>Cell</c> wraps its
+    /// environment spawn in it, as it does <c>PrismLayDecimation</c>). An environment's cached or baked lays carry no
+    /// look of their own, so one layout serves a cell with a scenery look and a cell without.
+    /// </summary>
+    public static class PrismLayLook
+    {
+        public static PrismLook Current { get; private set; }
+
+        public static Scope At(PrismLook look)
+        {
+            var scope = new Scope(Current);
+            Current = look;
+            return scope;
+        }
+
+        public readonly struct Scope : System.IDisposable
+        {
+            readonly PrismLook _previous;
+            public Scope(PrismLook previous) => _previous = previous;
+            public void Dispose() => Current = _previous;
+        }
+
+        /// <summary><paramref name="lays"/> in <paramref name="look"/>: the same list when nothing changes.</summary>
+        public static List<PrismLay> In(List<PrismLay> lays, PrismLook look)
+        {
+            if (look == PrismLook.Domain || lays == null) return lays;
+            var painted = new List<PrismLay>(lays.Count);
+            for (int i = 0; i < lays.Count; i++)
+                painted.Add(new PrismLay(lays[i].Point, lays[i].Domain, lays[i].Kind, look));
+            return painted;
         }
     }
 
@@ -79,6 +117,7 @@ namespace CosmicShore.Gameplay
         static void ConfigureLaid(Prism block, in PrismLay e, Trail trail, string ownerId, long t,
             bool admitAuthoredScale, bool watchForReveal = true)
         {
+            block.SetLook(e.Look);   // before the team: the team change binds the look's materials
             block.ChangeTeam(e.Domain);
             block.ownerID = ownerId;
             block.transform.localPosition = e.Point.Position;

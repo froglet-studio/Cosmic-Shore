@@ -96,7 +96,8 @@ python3 Tools/Build/bug_ledger.py mark-fixed <id> --note "<root cause> — <what
 
 This rewrites the issue as VALIDATING **on the sender's `bugledger/<user>` branch** with the fix
 commit (throwaway index; your HEAD, index and working tree are untouched). Their editor adopts it at
-its next sync (editor load, or before a send) **only once that commit is in their HEAD** — tell them
+its next sync (when the editor opens, after a script reload once their HEAD has moved or 15 minutes
+have passed, or before a send) **only once that commit is in their HEAD** — tell them
 to pull. Two clean play tests then close it unseen; if the error returns it reopens and their next
 "Send to Claude" brings it back (`regressions > 0` = your fix did not hold: re-root-cause from
 scratch). **A fix that reached some senders only** (the issue is `validating` on one `bugledger/*` branch and still

@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using CosmicShore.Utility;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -173,6 +174,7 @@ namespace CosmicShore.UI
         public void RequestJoin()
         {
             if (_joinMode == JoinMode.Join || _joinMode == JoinMode.Spectate) HandleJoinClicked();
+            else MarkPressDropped($"the row offers no join ({_joinMode})");
         }
 
         protected Button InviteButton => inviteButton;
@@ -493,7 +495,11 @@ namespace CosmicShore.UI
 
         void HandleJoinClicked()
         {
-            if (!TryBeginAction()) return;
+            if (!TryBeginAction())
+            {
+                MarkPressDropped("inside the row's press cooldown");
+                return;
+            }
             StartCoroutine(PunchScale(transform));
 
             switch (_joinMode)
@@ -532,6 +538,9 @@ namespace CosmicShore.UI
                 if (cancelButton) SetPartShown(cancelButton, false);
             }
         }
+
+        /// <summary>A JOIN / SPECTATE press this row took and did not pass on, in the test's record (B67).</summary>
+        void MarkPressDropped(string why) => NetSessionRecorder.Mark("joinPress", $"{_displayName}: dropped, {why}");
 
         /// <summary>
         /// Anti-spam gate shared by the Invite and Cancel buttons. Returns false (and

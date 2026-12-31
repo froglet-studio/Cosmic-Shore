@@ -149,6 +149,46 @@ namespace CosmicShore.UI
         }
 
         /// <summary>
+        /// Flag as placed by hand every default seat that <see cref="ResolveDefaultSeats"/> would move although no human
+        /// moved: the HOST just changed the roster (added, moved or removed an AI), and a seat that hops teams because of
+        /// that makes a roster impossible to build. The seats this leaves alone keep following the humans.
+        /// </summary>
+        public static void KeepSeatsWhereTheHostSeesThem(IReadOnlyList<Domains> aiDomains, IList<bool> placedByHand,
+                                                         IEnumerable<Domains> humanDomains, int domainCount)
+        {
+            if (aiDomains == null || placedByHand == null || placedByHand.Count != aiDomains.Count) return;
+            var humans = new List<Domains>(humanDomains ?? System.Array.Empty<Domains>());
+            // Never more teams than pilots: a kick is about to drop the third team, and the AI still on it would hop.
+            domainCount = System.Math.Min(domainCount, System.Math.Max(1, humans.Count + aiDomains.Count));
+
+            // One flag changes what the seats after it resolve to, so start again after each.
+            for (bool flagged = true; flagged;)
+            {
+                flagged = false;
+                var resolved = new List<Domains>(aiDomains);
+                ResolveDefaultSeats(resolved, new List<bool>(placedByHand), humans, domainCount, keep: aiDomains);
+                for (int i = 0; i < resolved.Count && !flagged; i++)
+                {
+                    if (placedByHand[i] || resolved[i] == aiDomains[i]) continue;
+                    placedByHand[i] = true;
+                    flagged = true;
+                }
+            }
+        }
+
+        /// <summary>
+        /// True when the roster stands exactly where default seats would for these humans. Such a roster names no seat the
+        /// host put anywhere in particular, so a remembered one comes back as default seats and follows the pilot. An AI
+        /// put beside the pilot on purpose, or two on one team against them, does not match and stays where it was put.
+        /// </summary>
+        public static bool IsDefaultRoster(IReadOnlyList<Domains> aiDomains, IEnumerable<Domains> humanDomains, int domainCount)
+        {
+            if (aiDomains == null || aiDomains.Count == 0) return false;
+            var resolved = new List<Domains>(aiDomains);
+            return !ResolveDefaultSeats(resolved, null, humanDomains, domainCount);
+        }
+
+        /// <summary>
         /// The first AI seat whose shown domain differs from the launched one, or -1 when they agree (same count, same
         /// domain in every seat). The launch's tripwire: a mismatch is a roster the player never saw.
         /// </summary>

@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-30-the-8-319-cells-that-wait-to-be-listed-m-e1f8c5",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-30T21:15:20+00:00",
+  "area": "the cell kit: where a waiting cell's files are kept, and how cells are listed",
+  "summary": "The 8,319 cells that wait to be listed moved out of Assets/ into a new top-level Parked/ folder (126,815 files, renames only, every guid kept), because Unity imports every file under Assets/ on every pull. cell.py write puts a waiting cell in Parked/; cell.py list <key> moves it into Assets/ as it lists it, with the waiting species it names; a bare cell.py list is now refused (list --all is the old meaning); cell.py park moves and stages any cell that is in the wrong place; a kit cell that takes a hand-made cell's NAME is refused. fly.py now takes a waiting cell's handle and files away after the flight, not before it (a waiting cell could not be flown since 2026-12-28).",
+  "why": "After a pull the editor took ten to twenty minutes; waiting cells were 126,860 of the 257,000 files under Assets/ and nothing in the game could load them. Your open cell branches need one step after they take the trunk in: cell.py park (PR 4398, the recast, needs cell.py park --resolve: 20,094 conflicts otherwise, and git add -A would bring back the 8,608 files it deleted). 21 open cell PRs still merge cleanly and would land 367 cells back under Assets/ unless parked first. PR 4393 (waiting list read once) is now the same edit as this change made to arenas.py. PRs 3496 and 3779 define their own cell.layout_path: fold it into the one now on the trunk. The cell-parts stack (4383 to 4408) and PR 3437 spell a layout's Assets/ path: use cell.layout_path(m).",
+  "branch": "claude/intelligent-dijkstra-97cixu",
+  "lane": "ecology",
+  "commit": "1c92e33a2",
+  "paths": [
+    ".claude/skills/cell-maker",
+    "Assets/_Prefabs/Spawnables",
+    "Assets/_SO_Assets/Cell Configs",
+    "Parked",
+    "Tools/Build/cell_kit"
+  ]
+}

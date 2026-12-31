@@ -482,6 +482,8 @@ namespace CosmicShore.UI
             _weeklyChallengeLocked = _pendingWeeklyChallenge;
             _pendingWeeklyChallenge = false;
 
+            _ownDomainPicks.Clear();
+
             // Fresh modal session - re-arm the commit guard so this card's own commit can fire.
             ResetCommitGuard();
             _launching = false;
@@ -744,6 +746,7 @@ namespace CosmicShore.UI
             // The picks go with their seat (hull and difficulty), so the bots after it keep theirs.
             config.RemoveAISeat(aiOrdinal);
             _vesselSeat = SeatAfterKick(_vesselSeat, aiOrdinal);
+            KeepSeatsWhereTheHostSeesThem();
             HandlePlayerCountSelected(BaseSeats + config.AIDomains.Count);
             BroadcastRosterToClients();
         }
@@ -812,12 +815,9 @@ namespace CosmicShore.UI
                 changed = true;
             }
 
-            var humanDomains = new List<Domains>();
-            foreach (var ip in gameData.Players)
-                if (ip is Player p && p && !p.NetIsAI.Value) humanDomains.Add(p.NetDomain.Value);
-
             // An AI added, moved or kicked by hand leaves the default seats where they are; a human who moved deals
             // them again. While a card re-opens, the seats it was launched with are the ones to keep.
+            var humanDomains = EachHumansDomain();
             humanDomains.Sort();
             bool humansMoved = !humanDomains.SequenceEqual(_seatsDealtForHumans);
             _seatsDealtForHumans = humanDomains;
@@ -864,7 +864,9 @@ namespace CosmicShore.UI
         /// clamped by the card; a full house refuses quietly (the roster already shows every seat
         /// taken).
         /// </summary>
-        void AddAiToDomain(Domains domain)
+        /// <param name="teamChosen">The host named the team (a tile's + AI). False for the lineup's Add AI, where the
+        /// panel picked it: that seat follows the humans like the card's own.</param>
+        void AddAiToDomain(Domains domain, bool teamChosen = true)
         {
             if (IsClientMode || config == null || _selectedGame == null) return;
 
@@ -884,7 +886,7 @@ namespace CosmicShore.UI
                 return;
             }
 
-            config.AddAISeat(domain, byHand: true);
+            config.AddAISeat(domain, byHand: teamChosen);
 
             // A placement is the host declaring that domain IS in the match, so the domain count
             // rises to cover it where the DC<=PC clamp allows (HandlePlayerCountSelected re-clamps
@@ -892,6 +894,7 @@ namespace CosmicShore.UI
             // placement even when the prefix cannot stretch that far.
             config.DomainCount = Mathf.Max(config.DomainCount, DomainPrefixCount(config.AIDomains));
 
+            KeepSeatsWhereTheHostSeesThem();
             HandlePlayerCountSelected(BaseSeats + config.AIDomains.Count);
             BroadcastRosterToClients();
         }
@@ -2018,7 +2021,7 @@ namespace CosmicShore.UI
             return null;
         }
 
-        void HandleDomainSelected(Domains domain)
+        void HandleDomainSelected(Domains domain, OwnDomainPick by = OwnDomainPick.Press)
         {
             // The challenge's terms are not negotiable. The tiles are already non-interactable, so
             // this only catches a tap that arrives some other way (a gamepad Submit landing on a
@@ -2039,7 +2042,7 @@ namespace CosmicShore.UI
             // the tile must not highlight - the UI shown to the player always matches the
             // server's truth (chip movement is already NetDomain-event-driven).
             var player = ResolveLocalOwnedPlayer();
-            if (player == null) { ParkDomainPick(domain); return; }   // sent once the Player resolves (E-9befe1d612)
+            if (player == null) { ParkDomainPick(domain, by); return; }   // sent once the Player resolves (E-9befe1d612)
             _hasPendingDomainPick = false;   // this pick supersedes a parked one
 
             if (config != null)
@@ -2050,6 +2053,7 @@ namespace CosmicShore.UI
             // fires on every client (including the host) and triggers the surgical
             // reparent in HandlePlayerDomainChanged. No refresh-everything-each-event.
             player.RequestSetDomain_ServerRpc(domain);
+            NoteOwnDomainPick(by, domain);
 
             SyncGameDataDomain();
             RefreshTileVisibility();

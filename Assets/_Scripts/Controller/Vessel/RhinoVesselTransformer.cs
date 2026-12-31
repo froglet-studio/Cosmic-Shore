@@ -20,7 +20,8 @@ namespace CosmicShore.Gameplay
     /// moves it: on a pad RT raises it and LT lowers it at <see cref="throttleRate"/> per second of full pull; on the
     /// one-mouse scheme each wheel notch moves its target by <see cref="wheelStep"/>; on a phone (and with a cursor on the
     /// HUD bar) the bar sets the target (<c>InputStatus.Throttle</c>, the Scarab's slider channel), and the throttle moves
-    /// to it at the same rate. An AI or the autopilot holds full throttle. The speed target is throttle x
+    /// to it at the same rate. An AI or the autopilot holds full throttle, unless a mode's AI sets one on that same
+    /// channel (<see cref="RhinoThrottleMath.AISet"/>; Bullrush's hunters do, BULLRUSH.md). The speed target is throttle x
     /// <see cref="topSpeed"/>, reached at a constant <see cref="climbRate"/> and left at <see cref="bleedRate"/>: the
     /// freight train still takes its time.</para>
     ///
@@ -145,7 +146,16 @@ namespace CosmicShore.Gameplay
             var player = VesselStatus.Player;
             if (InputStatus == null || VesselStatus.AutoPilotEnabled || player == null || player.IsInitializedAsAI)
             {
-                // An AI or the autopilot: full throttle (an AI flies the freight train flat out).
+                // An AI that has set a throttle on the replicated channel (the one a phone's slider writes) flies it, at
+                // the rate a person's throttle moves. Every peer reads the same channel, so a replica follows its owner.
+                if (InputStatus != null && player is { IsInitializedAsAI: true } &&
+                    RhinoThrottleMath.AIHasSet(InputStatus.Throttle))
+                {
+                    _throttleTarget = Mathf.Clamp01(InputStatus.Throttle);
+                    _throttle = Mathf.MoveTowards(_throttle, _throttleTarget, throttleRate * dt);
+                    return;
+                }
+                // An AI that sets none, or the autopilot: full throttle (the freight train flat out).
                 _throttle = _throttleTarget = 1f;
                 return;
             }
@@ -239,6 +249,20 @@ namespace CosmicShore.Gameplay
     /// <summary>The Rhino's throttle and Rush arithmetic, pure so <c>RhinoThrottleTests</c> can hold it.</summary>
     public static class RhinoThrottleMath
     {
+        /// <summary>The least throttle an AI can set, so a set throttle never reads as "none set".</summary>
+        public const float AIThrottleFloor = 0.01f;
+
+        /// <summary>The value an AI writes on <c>InputStatus.Throttle</c> to hand the throttle back (full throttle).</summary>
+        public const float AIThrottleUnset = 0f;
+
+        /// <summary>True when an AI has set a throttle on the replicated channel. The channel rests at 0 on an AI seat
+        /// (nothing else writes it there), and 0 is "none set": the hull then flies flat out, as it always has.</summary>
+        public static bool AIHasSet(float channel) => channel > 0f;
+
+        /// <summary>What an AI writes on the channel to fly at <paramref name="throttle01"/>: never below
+        /// <see cref="AIThrottleFloor"/>, so it cannot be read as unset.</summary>
+        public static float AISet(float throttle01) => Mathf.Clamp(throttle01, AIThrottleFloor, 1f);
+
         /// <summary>A held pull (-1..1, RT minus LT) moves the throttle at <paramref name="rate"/> per second.</summary>
         public static float Hold(float throttle, float pull, float rate, float dt)
             => Mathf.Clamp01(throttle + Mathf.Clamp(pull, -1f, 1f) * Mathf.Max(0f, rate) * Mathf.Max(0f, dt));

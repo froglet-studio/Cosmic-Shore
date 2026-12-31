@@ -63,6 +63,10 @@ Termite, Falcon, Shrike, Scarab). The cone gives it no reason to roll (section 6
   a fill for the actual speed (so the player sees the freight train catching up). On touch and with a cursor it is
   the input above; on a pad it only shows. Colours from the colour set (LOCKED, `colour_trace.py --check`); its label
   is a serialized field (player-facing text rule).
+- **An AI's throttle (2026-12-28).** A seat that is an AI (`IsInitializedAsAI`) flies full throttle until its mode's AI
+  writes a throttle above 0 on `InputStatus.Throttle`; from then the hull moves its throttle to that value at the same
+  0.8 per second, and writing 0 hands it back. No second speed model: the target is still throttle x top speed through
+  the same climb and bleed. A person's hull on autopilot keeps full throttle. The vessel names no mode.
 - **Code path.** `SingleStickVesselTransformer.ComputeThrottleTarget` is `ThrottleScaler x boost + MinimumSpeed` with no
   throttle axis in it, so the Rhino gets its own transformer override that reads `InputStatus.Throttle` instead. The
   Rhino's `DefaultMinimumSpeed` is already 0, so throttle 0 is a real stop through `MinimumThrottleBrake`.
@@ -163,7 +167,7 @@ Termite, Falcon, Shrike, Scarab). The cone gives it no reason to roll (section 6
 | 3 | Rename where players read it | done: `Rhino.asset` labels and descriptions, the phone profile (slider + Rush button), the Bullrush and Landslide cards |
 | 4 | Redraw the four icons (`/ability-icon`) | open |
 | 5 | Fleet Codex | done in `Docs/FleetCodex/abilities.json`; the published codex page waits for its republish after merge |
-| 6 | Retune the AI genes (Proposed layer) | open: the AI flies full throttle and never rushes until its genes are rewritten |
+| 6 | Retune the AI genes (Proposed layer) | part (2026-12-28, Yash's go-ahead): an AI can set the throttle. It writes the replicated throttle channel (`InputStatus.Throttle`, `RhinoThrottleMath.AISet`) and the hull follows it at the person's throttle rate; an AI that writes none, and the autopilot, still fly full throttle. Bullrush's hunters use it (`BULLRUSH.md`). Still open: the four genes' cues are not rewritten, no AI rushes, and Headlong, Windrow and Landslide AIs still fly flat out (Headlong's shipped AI passed 8 of 40 gates in 300 s at I2 in the headless judge, before and after this change) |
 | 7 | `loop_atlas.py done rw-rhino-ubcxqh --status part` | open, a person's step after flying it |
 
 ## 9. Garrett's answers (2026-12-14, in the live-run thread)

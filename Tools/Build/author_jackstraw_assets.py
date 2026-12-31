@@ -151,7 +151,7 @@ g.emit_asset("Assets/_SO_Assets/Scoring Rules/JackstrawScoringRule.asset", G_ASS
 LADDERS = {
     "aiRetargetSeconds":          ([1.2, 0.9, 0.6, 0.4], "down"),
     "aiHuntRange":                ([600, 800, 1000, 1400], "up"),
-    "aiLeadSeconds":              ([0, 0.15, 0.3, 0.45], "up"),
+    "aiLeadSeconds":              ([0, 0.15, 0.3, 2], "up"),
     "aiMissRadius":               ([45, 30, 15, 5], "down"),
     "aiRefuelWhenSilencedChance": ([0, 0.5, 1, 1], "up"),
     "aiSilencedPreyFocus":        ([1, 1, 1.5, 2], "up"),

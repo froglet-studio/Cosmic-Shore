@@ -43,9 +43,12 @@ namespace CosmicShore.UI
             // (AddAiToDomain). Both the seat ceiling and the seat count are capped at three a team of the domain count
             // they FIND (TeamSeatCap), and a solo card opens on one domain: a remembered four-seat roster on three
             // teams was cut to three seats here and lost its last bot (the fidelity run, 2026-12-13: Skim Race
-            // launched with AI on Ruby, Jade and Gold re-opened with Ruby and Jade). Never past the card's own teams.
+            // launched with AI on Ruby, Jade and Gold re-opened with Ruby and Jade). The count they launched on is declared
+            // too: three AI all on Jade against a pilot on Ruby name one team between them (Rampage, 2026-12-30). Never
+            // past the card's own teams.
             config.DomainCount = Mathf.Max(config.DomainCount,
-                Mathf.Min(LaunchPreferenceRules.DomainPrefixCount(remembered.AIDomains), TeamsOnCard));
+                Mathf.Min(Mathf.Max(remembered.DomainCount, LaunchPreferenceRules.DomainPrefixCount(remembered.AIDomains)),
+                          TeamsOnCard));
 
             // Held to the teams the card seats, as the pilot's own remembered domain is (RestoreRememberedDomain): a
             // record an older build wrote can hold a bot on a team this card no longer offers, and it comes back as a
@@ -53,6 +56,14 @@ namespace CosmicShore.UI
             int ceiling = MatchSeatCeiling;
             var placements = LaunchPreferenceRules.ResolveAiPlacements(
                 remembered.AIDomains, remembered.AIPlacedByHand, ceiling - BaseSeats, TeamsOnCard, out var placedByHand);
+
+            // A solo host's roster that stands exactly where default seats would for the colour they flew names no seat
+            // the host chose, however it was built: it comes back as default seats. (Records written before 2026-12-30
+            // flag every Add AI seat as placed by hand.)
+            if (CurrentPartyHumanCount == 1 && remembered.HasPilotChoice &&
+                ArcadeSeatTerms.IsDefaultRoster(placements, new[] { remembered.Domain },
+                    Mathf.Max(remembered.DomainCount, LaunchPreferenceRules.DomainPrefixCount(placements))))
+                for (int i = 0; i < placedByHand.Count; i++) placedByHand[i] = false;
 
             // Only the bots the host placed BY HAND come back where they stood. A default seat comes back as a
             // default seat and ReconcileAiPlacements (RefreshRoster, after the pilot's own domain is restored)
@@ -103,7 +114,7 @@ namespace CosmicShore.UI
             if (TryGetSquadDomain(out var squadDomain))
             {
                 var squad = LaunchPreferenceRules.ResolvePilotDomain(squadDomain, TeamsOnCard);
-                if (squad != Domains.Jade) HandleDomainSelected(squad);
+                if (squad != Domains.Jade) HandleDomainSelected(squad, OwnDomainPick.Squad);
                 return;
             }
             if (!LaunchPreferenceStore.TryGet(_selectedGame.Mode, out var remembered)) return;
@@ -112,7 +123,7 @@ namespace CosmicShore.UI
             var domain = LaunchPreferenceRules.ResolvePilotDomain(remembered.Domain, TeamsOnCard);
             if (domain == Domains.Jade) return;
 
-            HandleDomainSelected(domain);
+            HandleDomainSelected(domain, OwnDomainPick.Remembered);
         }
 
         bool TryGetSquadDomain(out Domains domain)

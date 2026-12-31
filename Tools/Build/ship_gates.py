@@ -9,6 +9,8 @@ The /ship gates: the ONE list of checks a branch passes before its pull request 
     python3 Tools/Build/ship_gates.py --jobs 1           # one gate at a time (default: one per CPU, at most 8)
     python3 Tools/Build/ship_gates.py --changed          # only the gates whose inputs this branch changed (a fast
                                                          # first pass while working; /ship still runs them all)
+    python3 Tools/Build/ship_gates.py --full             # run the slow cell check even on a branch that changes none of
+                                                         # the files it reads (SKIP_WHEN_UNCHANGED)
     bash .claude/skills/ship/gates.sh                    # the same thing; gates.sh only calls this file
 
 Each gate prints `ok    <label>`, `FAIL  <label> :: <the last lines of its output>` or `SKIP  <label>: <why>`;
@@ -24,6 +26,7 @@ directory, as before).
 """
 import concurrent.futures
 import glob
+import importlib.util
 import os
 import subprocess
 import sys
@@ -31,8 +34,16 @@ import threading
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 GATE_TIMEOUT_S = 600
-# The cell kit re-measures every shipped cell: 390 on 2026-12-25, when a busy four-core machine no longer finished in ten minutes.
-SLOW_GATES_S = {'Tools/Build/cell_kit/cell.py': 1800}
+# The cell kit re-measures every shipped cell: 8,872 on 2026-12-30, when a four-core machine needed over two hours and the
+# 30 minutes allowed here could only end in a timeout. The kit was made faster the same day (room.py, arenas.py).
+# check_generated_assets.py: 4m41s by itself on a branch that parks cells (2026-12-30), beside eight other gates.
+SLOW_GATES_S = {'Tools/Build/cell_kit/cell.py': 5400, 'Tools/Build/check_generated_assets.py': 1800}
+# A slow gate beside the file that names what it reads (its is_input(path)). When the tree differs from the trunk commit the
+# branch grew from in none of those files, the gate would re-measure what the trunk holds already, so it is skipped and
+# says so; --full runs it all the same. The gate keeps its own list honest: cell.py fails on a read the list does not name
+# (Yash, 2026-12-30: half an hour a run, on branches that touched no cell).
+SKIP_WHEN_UNCHANGED = {'Tools/Build/cell_kit/cell.py': 'Tools/Build/cell_kit/inputs.py'}
+TRUNK = 'origin/bleeding-edge'
 
 # (label, script, arguments). Run with this interpreter from the repo root.
 STATIC = [
@@ -58,6 +69,10 @@ STATIC = [
     ('sky_shader', 'Tools/Build/check_sky_shader.py', []),
     ('sky_shader_self_test', 'Tools/Build/check_sky_shader.py', ['--self-test']),
     ('cell_catalog', 'Tools/Build/author_cell_catalog.py', ['--check']),
+    # A cell that waits to be listed is kept in Parked/, outside what Unity imports; a listed one is under Assets/.
+    # Fails when a cell is in the wrong place: a waiting cell under Assets/ is fifteen files every editor imports.
+    ('parked_cells', 'Tools/Build/cell_kit/parked.py', ['--check']),
+    ('parked_cells_self_test', 'Tools/Build/cell_kit/parked.py', ['--self-test']),
     ('cell_catalog_self_test', 'Tools/Build/author_cell_catalog.py', ['--self-test']),
     ('on_demand_handles', 'Tools/Build/on_demand.py', ['--check']),
     ('on_demand_handles_self_test', 'Tools/Build/on_demand.py', ['--self-test']),
@@ -123,6 +138,8 @@ STATIC = [
     # mass_petal.png sat flipped and shrunk for four weeks).
     ('element_petals', 'Tools/Build/check_element_petals.py', []),
     ('element_petals_self_test', 'Tools/Build/check_element_petals.py', ['--self-test']),
+    # the list of what the cell check reads, which lets a branch that changes none of it skip that check (SKIP_WHEN_UNCHANGED)
+    ('cell_inputs_self_test', 'Tools/Build/cell_kit/inputs.py', ['--self-test']),
 ]
 # Every asset generator's drift gate, plus the two generators whose names do not end in _assets.
 GENERATOR_GLOB = 'Tools/Build/author_*_assets.py'
@@ -228,10 +245,44 @@ def gate_touched(script, changed):
     Tools/Build/ at all (most gates read those trees). A branch that only changed .claude/ or Port/ runs the self-tests."""
     if script in changed:
         return True
-    return any(p.startswith(('Assets/', 'Docs/', 'Tools/Build/', 'Tools/CI/', 'ProjectSettings/', 'Packages/')) for p in changed)
+    return any(p.startswith(('Assets/', 'Parked/', 'Docs/', 'Tools/Build/', 'Tools/CI/', 'ProjectSettings/', 'Packages/')) for p in changed)
 
 
-def run_all(with_refcompile=True, jobs=None, only_changed=False):
+def tree_changes(root=ROOT):
+    """(the trunk commit this branch grew from, every path that differs from it: committed, uncommitted or untracked),
+    or (None, why) when that cannot be known, and then nothing is skipped."""
+    def git(*a):
+        r = subprocess.run(['git', '-c', 'core.quotepath=off'] + list(a), cwd=root, capture_output=True, text=True,
+                           encoding='utf-8', errors='replace')
+        return r.stdout if r.returncode == 0 else None
+    base = (git('merge-base', 'HEAD', TRUNK) or '').strip()
+    if not base:
+        return None, f'no {TRUNK} to compare with'
+    differs, new = git('diff', '--name-only', '--no-renames', '-z', base), git('ls-files', '--others', '--exclude-standard', '-z')
+    if differs is None or new is None:
+        return None, 'git could not list the changes'
+    return base, {p for p in (differs + new).split('\0') if p}
+
+
+def is_input_of(script, root=ROOT):
+    """The is_input(path) of a SKIP_WHEN_UNCHANGED gate, loaded from the file beside it."""
+    spec = importlib.util.spec_from_file_location('gate_inputs', os.path.join(root, SKIP_WHEN_UNCHANGED[script]))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m.is_input
+
+
+def unchanged(script, base, changed, is_input=None):
+    """Why the gate need not run ('' when it must): the tree changes none of the files it reads."""
+    if script not in SKIP_WHEN_UNCHANGED or not base:
+        return ''
+    is_input = is_input or is_input_of(script)
+    if any(is_input(p) for p in changed):
+        return ''
+    return f'this branch changes none of the files it reads, so it holds as it does on bleeding-edge ({base[:9]}); --full runs it'
+
+
+def run_all(with_refcompile=True, jobs=None, only_changed=False, full=False):
     """Every gate, `jobs` at a time (they are independent READERS), printed in list order; the reference compile runs
     beside them on its own thread. The output is the same lines, in the same order, as one at a time."""
     jobs = jobs or default_jobs()
@@ -241,6 +292,8 @@ def run_all(with_refcompile=True, jobs=None, only_changed=False):
         gates = [g for g in gates if gate_touched(g[1], changed) or g[0].endswith('self_test')]
     fails = 0
     ref_lines, ref_fails = [], [0]
+    base, changes = (None, set()) if full or not any(g[1] in SKIP_WHEN_UNCHANGED for g in gates) else tree_changes()
+    skipped = {script: why for _, script, _ in gates if (why := unchanged(script, base, changes))}
 
     def ref_job():
         root, exe = dotnet_exe()
@@ -254,8 +307,11 @@ def run_all(with_refcompile=True, jobs=None, only_changed=False):
         ref_thread = threading.Thread(target=ref_job, daemon=True)
         ref_thread.start()
     with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
-        futs = [pool.submit(run_one, script, args) for _, script, args in gates]
-        for (label, _, _), fut in zip(gates, futs):
+        futs = [None if script in skipped else pool.submit(run_one, script, args) for _, script, args in gates]
+        for (label, script, _), fut in zip(gates, futs):
+            if fut is None:
+                emit(f'SKIP  {label}: {skipped[script]}')
+                continue
             rc, out = fut.result()
             if rc == 0:
                 emit(f'ok    {label}')
@@ -302,6 +358,20 @@ def self_test():
         errs.append(f'the parallel pool lost order or a failure: {[r[0] for r in res]}')
     if not gate_touched('Tools/Build/x.py', {'Assets/a.cs'}) or gate_touched('Tools/Build/x.py', {'.claude/skills/a.md'}):
         errs.append('--changed picks the wrong gates')
+    # A slow gate is skipped only when nothing it reads changed, and never when the trunk is unknown.
+    reads = lambda p: p.startswith('Assets/_Prefabs/')
+    cell = 'Tools/Build/cell_kit/cell.py'
+    if not unchanged(cell, 'abc', {'Assets/_Scripts/a.cs', 'Docs/a.md'}, reads):
+        errs.append('a slow gate ran though nothing it reads changed')
+    if unchanged(cell, 'abc', {'Assets/_Scripts/a.cs', 'Assets/_Prefabs/a.prefab'}, reads):
+        errs.append('a slow gate was skipped though a file it reads changed')
+    if unchanged(cell, None, set(), reads) or unchanged('Tools/Build/x.py', 'abc', set(), reads):
+        errs.append('a gate was skipped with no trunk to compare with, or with no list of what it reads')
+    for script, beside in SKIP_WHEN_UNCHANGED.items():
+        if not os.path.isfile(os.path.join(ROOT, beside)):
+            errs.append(f'{script}: {beside} does not exist')
+        elif is_input_of(script)('Docs/TEAM.md') or not is_input_of(script)(script):
+            errs.append(f'{beside}: is_input() does not name the gate itself, or names a doc')
     # gates.sh must stay a wrapper: a second list is how the two would drift.
     sh = open(os.path.join(ROOT, '.claude/skills/ship/gates.sh'), encoding='utf-8').read()
     if 'ship_gates.py' not in sh or 'author_' in sh:
@@ -322,7 +392,8 @@ def main(argv):
     jobs = None
     if '--jobs' in argv:
         jobs = int(argv[argv.index('--jobs') + 1])
-    return run_all(with_refcompile='--no-refcompile' not in argv, jobs=jobs, only_changed='--changed' in argv)
+    return run_all(with_refcompile='--no-refcompile' not in argv, jobs=jobs, only_changed='--changed' in argv,
+                   full='--full' in argv)
 
 
 if __name__ == '__main__':

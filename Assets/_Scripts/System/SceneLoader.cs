@@ -194,7 +194,12 @@ namespace CosmicShore.Core
             // testing the scene it was armed for. A fail-OPEN, and the kind that looks fine
             // because nothing happens.
             if (mode == LoadSceneMode.Single)
+            {
                 _sceneFollowGeneration++;
+                // The launch's hold ends with the scene it was for. A match's MiniGameHUD takes its own in Start, which
+                // runs after this, and keeps it until the connecting screen is done.
+                PauseSystem.EndMatchLoad();
+            }
 
             if (!gameData) return;
             gameData.InvokeSceneTransition(true);
@@ -268,7 +273,8 @@ namespace CosmicShore.Core
         /// </summary>
         void LaunchGame()
         {
-            PauseSystem.TogglePauseGame(false);
+            // The menu stays alive behind the splash until the scene swaps, and must not pause the match that is loading.
+            PauseSystem.BeginMatchLoad();
 
             // A game launch must never inherit a menu-return settle hold that was armed
             // but not yet consumed - game entries fade in on their own flow.

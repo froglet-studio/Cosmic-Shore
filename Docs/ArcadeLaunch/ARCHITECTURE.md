@@ -585,8 +585,9 @@ signal colour** (`GetDomainSignalColor`, resolved per draw — never snapshotted
 
 **Default seats follow the humans; seats set by hand stay put** (Yash, 2026-12-12; this supersedes the auto seat
 above, which since 2026-12-03 is itself a placement with a ✕). Every AI seat is in `AIDomains`, and
-`ArcadeGameConfigSO.AIPlacedByHand` says which kind it is. A seat placed **by hand** (Add AI, a seat moved with
-`MoveAiToDomain`) plays where it was put. Every other seat is a **default seat**, the card's minimum or a stepper seat
+`ArcadeGameConfigSO.AIPlacedByHand` says which kind it is. A seat placed **by hand** (a tile's + AI, a seat moved
+with `MoveAiToDomain`) plays where it was put. Add AI on the lineup makes a default seat: the panel picked its team (since
+2026-12-30). Every other seat is a **default seat**, the card's minimum or a stepper seat
 filling itself. `ReconcileAiPlacements` re-derives default seats on every roster redraw, which includes every human
 domain change (`HandlePlayerDomainChanged`), using `ArcadeSeatTerms.ResolveDefaultSeats`: the spawner's balanced pick,
 against the humans on the active domains and the default seats before them. Hand seats only settle a tie (since

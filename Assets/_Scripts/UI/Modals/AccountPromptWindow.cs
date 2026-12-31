@@ -126,9 +126,10 @@ namespace CosmicShore.UI
         {
             Set(card.caption, caption);
             Set(card.name, s.Name);
-            Set(card.crystals, s.Crystals.ToString("N0", CultureInfo.InvariantCulture));
-            Set(card.vessels, s.Vessels.ToString(CultureInfo.InvariantCulture));
-            Set(card.questsDone, s.QuestsDone.ToString(CultureInfo.InvariantCulture));
+            // A pilot known by name only shows no counts: a zero would read as a fact about it.
+            Set(card.crystals, s.StatsKnown ? s.Crystals.ToString("N0", CultureInfo.InvariantCulture) : string.Empty);
+            Set(card.vessels, s.StatsKnown ? s.Vessels.ToString(CultureInfo.InvariantCulture) : string.Empty);
+            Set(card.questsDone, s.StatsKnown ? s.QuestsDone.ToString(CultureInfo.InvariantCulture) : string.Empty);
         }
 
         static void SetButton(Button b, TMP_Text label, string caption, bool shown)
