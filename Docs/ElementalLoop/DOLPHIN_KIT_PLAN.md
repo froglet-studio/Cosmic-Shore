@@ -146,28 +146,29 @@ pilots means one blast in the whole arena at a time.
 
 The card's description now says what a bend does to the rival's blast. Text only, on the card asset.
 
-### 2.2 The AI for The Bends: what it takes to train it, in order (2026-12-28)
+### 2.2 The AI for The Bends: what it takes to train it, in order (2026-12-31)
 
 The board says step 3 is to do. No AI match of this game has been recorded in the real game, and none has been flown by
 the judge. **The 2026-12-27 version of this list said the headless game does not boot. That no longer holds**: it boots on
-a 16 GB cloud machine (row 3), and Undertow, the same shape of game, is being searched that way. Worked out by reading;
-nothing here was run.
+a 16 GB cloud machine (row 3), and Undertow, the same shape of game, was trained that way. On 2026-12-31 rows 2, 3 and
+4 reached `Ys-work`. Worked out by reading; no match of The Bends was run.
 
 | # | Step | State | Whose |
 |---|---|---|---|
 | 1 | A person flies I2, then I1, I3 and I4, and answers the Fun Cards (steps 1 and 2 come before 3) | open | Yash |
-| 2 | The AI's numbers in an asset a search can set (`BendsSettings.asset`, BENDS.md) | written, NOT compiled; the checks need Yash's OK | this branch |
-| 3 | The headless game boots: three .NET memory settings (`PLAYER_HEAP_ENV`, `Tools/Compute/evaluators/regatta_judge.py`) | works in the cloud on `claude/funny-mayer-bv1bl5`; about 10 GB and 150 s to the menu, so one match at a time on 16 GB | Yash's AI session |
-| 4 | A judge for any combat-point game (`charge_judge.py`, `charge_ai_search.py`; `"combat": true` in `RaceJudge.cs`, Shombith's engine) | on the same branch, has flown Undertow; not on `Ys-work` | Yash's AI session |
-| 5 | One line in `charge_judge.py` once 2 and 4 are on one branch: `"Bends": ("Dolphin", G + "BendsSettings.asset")` (today `None`, so its AI has nothing to search) | waits for 2 and 4 | a session |
-| 6 | Baseline on I1-I4, then `charge_ai_search.py run`, `confirm` on fresh seeds, `write`, all with `--game Bends` | waits for 5 | a session on its own 16 GB cloud machine with .NET 10 |
+| 2 | The AI's numbers in an asset a search can set (`BendsSettings.asset`, BENDS.md) | on `Ys-work` since 2026-12-31 (`3f9a4c2894`); reference compile and `BendsSettingsTests` 7 of 7 outside Unity in the session that merged it; NOT opened or played in Unity | done |
+| 3 | The headless game boots: three .NET memory settings (`PLAYER_HEAP_ENV`, `Tools/Compute/evaluators/regatta_judge.py`) | on `Ys-work`; about 10 GB and 150 s to the menu, so one match at a time on 16 GB (Bullrush also needed a 12 GB swap file for 300 s matches) | done |
+| 4 | A judge for any combat-point game (`charge_judge.py`, `charge_ai_search.py`; `"combat": true` in `RaceJudge.cs`, Shombith's engine) | on `Ys-work`; has flown Undertow, Bullrush and others | done |
+| 5 | One line in `charge_judge.py`: `"Bends": ("Dolphin", G + "BendsSettings.asset")`, so the search finds the four genes | written on `claude/project-thread-gui37w`, no match flown on it; not on `Ys-work` | Yash's yes to merge |
+| 6 | Baseline on I1-I4, then `charge_ai_search.py run`, `confirm` on fresh seeds, `write`, all with `--game Bends` | waits for Yash's yes to start, best after row 1 | a session on its own 16 GB cloud machine with .NET 10 |
 | 7 | One hand comparison the search cannot make: the drift boost is off for the AI here (`DolphinAIBoostPolicy.disabledInModes` holds 42). Taking Rampage off that list, with more throttle, made its AI faster and raised its volume score 6-15 % | waits for 5 | a session |
 
 Four genes: how often the AI picks a rival, its extra lead, its range, and how much it prefers a silenced rival. **Try
-the extra lead first** (`aiInterceptLeadSeconds`, 0.35 s here): in Undertow's search so far, more lead alone took the
-composite from 7.4 to 12.5 (1.2 s) and 18.3 (1.8 s), three seeds, not yet confirmed on fresh ones
-(`claude/ai-train-undertow-1227`, UNDERTOW.md). That is a different hull and weapon, so it says where to look, not what
-to write. A match is a race to 3 bends, so each one says little: use more seeds than the other Charge games.
+the extra lead first** (`aiInterceptLeadSeconds`, 0.35 s here): Undertow's confirmed winner is a longer lead (0.6 to
+1.8 s) with a longer dash range, 17.20 against 6.77 on fresh seeds. That is a different hull and weapon, so it says where
+to look, not what to write. The settings may also not be the lever, as in Bullrush, Shockfront and Corona: fly the
+baseline first and stop there if the AI barely bends anyone. A match is a race to 3 bends, so each one says little: use
+more seeds than the other Charge games.
 
 ## 3. Mass-Space: one game
 

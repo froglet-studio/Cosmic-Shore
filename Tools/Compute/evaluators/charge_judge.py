@@ -40,7 +40,7 @@ GAMES = {
     "Shockfront": ("Stoat", G + "ShockfrontSettings.asset"),
     "Undertow": ("Scarab", G + "UndertowSettings.asset"),
     "Corona": ("Manta", G + "CoronaSettings.asset"),
-    "Bends": ("Dolphin", None),
+    "Bends": ("Dolphin", G + "BendsSettings.asset"),
     "Kelpwood": ("Angler", G + "KelpwoodSettings.asset"),
     "Flatline": ("BrittleStar", G + "FlatlineSettings.asset"),
     "Standoff": ("Grizzly", G + "StandoffSettings.asset"),
