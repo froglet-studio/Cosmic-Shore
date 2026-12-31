@@ -43,6 +43,7 @@ build() {   # $1 = Scarab Rally ruins source, $2 = output name
     "$A/Breakwater/BreakwaterStationBuilder.cs" "$A/Breakwater/BreakwaterCourse.cs" \
     "$A/Spearline/SpearlineSeals.cs" "$A/Spearline/SpearlineRuins.cs" \
     "$HERE/Shim.cs" "$A/ScarabRally/ScarabRallyCircuit.cs" "$A/ScarabRally/ScarabRallyCourseSource.cs" \
+    "$A/ScarabRally/ScarabRallyTrackForge.cs" "$A/ScarabRally/ScarabRallyTrackForgeData.cs" \
     "$A/ScarabRally/ScarabRallyCourse.cs" "$OBSTACLES" "$1" \
     "$ROOT/Assets/_Scripts/Tests/Editor/ScarabRallyRuinsTests.cs" \
     "$ROOT/Assets/_Scripts/Tests/Editor/ScarabRallyObstaclesTests.cs" \
