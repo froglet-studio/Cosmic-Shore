@@ -104,9 +104,50 @@ g.emit_asset(f"{CELL_DIR}/Hotseat Cell Config.asset", G_ASSET["HotseatCellConfig
     FrenzyExitVolume: 290000000
 """)
 
+G_MAT = guid("asset/HotseatCactus.mat")
+G_SHADER = guid("shader/HotseatCactus")   # the shader is hand written; only its guid is minted here
+CACTUS_MAT = "Assets/_Graphics/Materials/HotseatCactus.mat"
+g.emit(CACTUS_MAT, """%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: HotseatCactus
+  m_Shader: {fileID: 4800000, guid: 756019310c1fccc47cacf6bb2766a696, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap:
+    RenderType: Opaque
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _Lit: 0.6
+    - _Shade: 0.08
+    m_Colors: []
+  m_BuildTextureStacks: []
+""")
+g.emit(CACTUS_MAT + ".meta", lib.asset_meta_text(G_MAT).replace("mainObjectFileID: 11400000", "mainObjectFileID: 2100000"))
+
 g.emit_asset("Assets/_SO_Assets/Games/HotseatSettings.asset", G_ASSET["HotseatSettings"],
              lib.header_for(G_SCRIPT["HotseatSettingsSO"], "HotseatSettings") + f"""  nucleusRadius: {RADIUS}
-  coreShare: 0.08
+  cactusMesh: {{fileID: 4300000, guid: f2ca30fcd7a2af45823e76ad4adcf047, type: 2}}
+  cactusMaterial: {{fileID: 2100000, guid: {G_MAT}, type: 2}}
+  cactusHeight: 90
+  cactusTurnSpeed: 40
   startSpeed: 50
   topSpeed: 200
   secondsToTopSpeed: 180
@@ -119,7 +160,7 @@ g.emit_asset("Assets/_SO_Assets/Games/HotseatSettings.asset", G_ASSET["HotseatSe
   startClearRadius: {START_CLEAR}
   secondsPerPoint: 1
   lookSeconds: 0.5
-  freeGlow: 6
+  freeGlow: 12
   heldGlow: 12
   colourEaseSeconds: 0.25
   flareGain: 1.5
@@ -264,5 +305,5 @@ for name in ("HotseatController", "HotseatTurnMonitor"):
         errors.append(f"the scene is missing {name}")
 
 g.finish(errors, referenced=EXISTING,
-         minted=list(G_SCRIPT.values()) + list(G_ASSET.values())
+         minted=list(G_SCRIPT.values()) + list(G_ASSET.values()) + [G_MAT, G_SHADER]
                 + [guid(f"folder/{CELL_DIR}"), guid(f"folder/{ARCADE}/Hotseat"), guid(f"text/{ARCADE}/HOTSEAT.md")])

@@ -84,7 +84,7 @@ namespace CosmicShore.Gameplay
 
         /// <summary>
         /// For a mode whose nucleus is the goal itself (Hotseat), beside <see cref="ShowControl"/>: while nobody holds it, it
-        /// wears the colour set's free-to-take colour at <paramref name="freeGlow"/> times the cage's brightness, and its
+        /// glows white at <paramref name="freeGlow"/> times the cage's brightness, and its
         /// holder's colour at <paramref name="heldGlow"/> times. 0 and 1 are the plain cage.
         /// </summary>
         public void ShowControlAsGoal(float freeGlow, float heldGlow)
@@ -93,7 +93,7 @@ namespace CosmicShore.Gameplay
             ControlHeldGlow = Mathf.Max(0f, heldGlow);
         }
 
-        /// <summary>The glow of an unheld nucleus in the free-to-take colour (0: it keeps its authored colours).</summary>
+        /// <summary>The glow of an unheld nucleus, in white (0: it keeps its authored colours).</summary>
         public float ControlFreeGlow { get; private set; }
 
         /// <summary>The glow of a nucleus anybody holds (1: as authored).</summary>

@@ -23,8 +23,12 @@ namespace CosmicShore.Gameplay
         [Tooltip("Its radius. It never changes during a match.")]
         [Min(10f)] public float nucleusRadius = 440f;
 
-        [Tooltip("The small cage that marks its centre, as a share of that radius. 0: none.")]
-        [Range(0f, 0.5f)] public float coreShare = 0.08f;
+        [Tooltip("The cactus that marks its centre. Look only: ships fly through it.")]
+        public Mesh cactusMesh;
+        public Material cactusMaterial;
+        [Min(1f)] public float cactusHeight = 110f;
+        [Tooltip("How fast the cactus turns, degrees a second.")]
+        public float cactusTurnSpeed = 40f;
 
         [Header("The path (a new closed, irregular loop every match)")]
         [Tooltip("How fast the nucleus sets off, units a second. Most ships cruise at about 60.")]
@@ -58,7 +62,7 @@ namespace CosmicShore.Gameplay
         [Min(0.35f)] public float lookSeconds = 0.5f;
 
         [Header("Feedback")]
-        [Tooltip("How brightly the nucleus glows while nobody has it, in the colour set's free-to-take colour (1: the plain cage).")]
+        [Tooltip("How brightly the nucleus glows while nobody has it, in white (1: the plain cage).")]
         [Min(0f)] public float freeGlow = 6f;
         [Tooltip("How brightly it glows in its holder's colour.")]
         [Min(0f)] public float heldGlow = 12f;

@@ -35,9 +35,9 @@ loop, with obstacles that slow whoever hits them, so nobody can sit still and ho
   the arena's centre, so the three start at an equal distance, and it waits there until the countdown ends. It sets off at 50
   and gains speed steadily to 200 over three minutes (`HotseatRules.SpeedAfter`), so late on ships have to cut across the
   loop to meet it, which is what the AI does.
-- The look (`Cell.ShowControlAsGoal`): the nucleus glows in the colour set's free-to-take colour while it is empty, and
-  brighter in the colour of whoever is scoring. It can change twice a second at most, so it never strobes. A small copy of
-  the cage (`coreShare`) marks the centre.
+- The look (`Cell.ShowControlAsGoal`): the nucleus glows white while it is empty, and
+  brighter in the colour of whoever is scoring. It can change twice a second at most, so it never strobes. A turning
+  white cactus marks the centre (Meshak2002); it has no collider, so ships fly through it.
 - `HotseatScoringRuleSO`, `HotseatTurnMonitor`: most points when the clock runs out. The length is in the End Game
   Conditions window (`hotseatRoundSeconds`). The tiebreak is a fraction of a point on `Score`, under half, so a rounded
   score never shows it.

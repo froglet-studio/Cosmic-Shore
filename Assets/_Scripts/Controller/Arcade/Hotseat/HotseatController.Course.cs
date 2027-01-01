@@ -25,8 +25,7 @@ namespace CosmicShore.Gameplay
         HotseatCourse _course;
         float _travelled;
         bool _travelling;
-        Renderer _nucleusLook, _core;          // the small cage that marks the centre
-        MaterialPropertyBlock _coreBlock;
+        Transform _cactus;                     // marks the centre; look only, ships fly through it
 
         void OpenCourse()
         {
@@ -69,28 +68,27 @@ namespace CosmicShore.Gameplay
             }
         }
 
-        /// <summary>A small copy of the nucleus at its centre, in the same colour: the spot everyone is fighting for.</summary>
-        void ShowCore()
+        /// <summary>The white cactus at the nucleus's centre: the spot everyone is fighting for. It turns, so it reads from
+        /// every side.</summary>
+        void ShowCactus()
         {
-            if (!_core)
+            if (!_cactus)
             {
-                var nucleus = arenaCell.NucleusVisual;
-                if (!nucleus || settings.coreShare <= 0f) return;
-                _nucleusLook = nucleus.GetComponentInChildren<Renderer>();
-                var core = Instantiate(nucleus, nucleus.transform);
-                core.name = "HotseatCore";
-                core.transform.localPosition = Vector3.zero;
-                core.transform.localScale = Vector3.one * settings.coreShare;
-                _core = core.GetComponentInChildren<Renderer>();
-                _coreBlock = new MaterialPropertyBlock();
+                if (!settings.cactusMesh || !settings.cactusMaterial) return;
+                var cactus = new GameObject("HotseatCactus", typeof(MeshFilter), typeof(MeshRenderer));
+                cactus.GetComponent<MeshFilter>().sharedMesh = settings.cactusMesh;
+                cactus.GetComponent<MeshRenderer>().sharedMaterial = settings.cactusMaterial;
+                _cactus = cactus.transform;
+                // The model is a thin shard: 2.5 times as deep gives it a round body.
+                _cactus.localScale = new Vector3(1f, 1f, 2.5f) * (settings.cactusHeight / settings.cactusMesh.bounds.size.y);
             }
-            _nucleusLook.GetPropertyBlock(_coreBlock);
-            _core.SetPropertyBlock(_coreBlock);
+            _cactus.SetPositionAndRotation(arenaCell.NucleusCentre,
+                Quaternion.Euler(0f, Time.time * settings.cactusTurnSpeed, 0f));
         }
 
         void TickCourse(float dt)
         {
-            ShowCore();
+            ShowCactus();
             if (_course == null || !_travelling) return;
             _travelled += NucleusSpeed * dt;
             arenaCell.MoveNucleus(NucleusCentreIn(0f));
@@ -115,7 +113,7 @@ namespace CosmicShore.Gameplay
             n_Travelled.OnValueChanged -= HandleTravelled;
             _travelling = false;
             _course = null;
-            if (_core) Destroy(_core.gameObject);
+            if (_cactus) Destroy(_cactus.gameObject);
             foreach (var prism in _obstacles)
                 if (prism && prism.ownerID == ObstacleOwnerId && !EnvironmentPrismPool.TryRelease(prism)) Destroy(prism.gameObject);
             _obstacles.Clear();

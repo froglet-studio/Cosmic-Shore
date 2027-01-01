@@ -10,7 +10,7 @@ namespace CosmicShore.Gameplay
     /// <list type="bullet">
     /// <item>held: the claimant's domain colour (<see cref="Cell.TryGetNucleusClaim"/>), from the worn colour set;</item>
     /// <item>Frenzy: the colour set's danger colour (Fire), pulsing so it reads in every colour set;</item>
-    /// <item>unclaimed, or no rule set: the nucleus's authored colours (the free-to-take colour where the nucleus is the
+    /// <item>unclaimed, or no rule set: the nucleus's authored colours (white where the nucleus is the
     /// goal, <see cref="Cell.ShowControlAsGoal"/>).</item>
     /// </list>
     /// Every colour is a hue from the worn <see cref="SO_ColorSet"/> at the authored cage's own brightness and alpha, so the
@@ -164,7 +164,7 @@ namespace CosmicShore.Gameplay
                 }
                 else if (_cell.ShowsControl && _cell.ControlFreeGlow > 0f)
                 {
-                    target = colors.GetCtaSignalColor();   // free to take (Cell.ShowControlAsGoal)
+                    target = Color.white;   // free to take, the same in every colour set (Cell.ShowControlAsGoal)
                     heldGain = _cell.ControlFreeGlow;
                 }
             }

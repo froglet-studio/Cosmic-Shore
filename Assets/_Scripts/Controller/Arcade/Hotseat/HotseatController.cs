@@ -16,7 +16,7 @@ namespace CosmicShore.Gameplay
     /// points, whoever is nearest the centre then.
     ///
     /// <para>The server decides who is inside and the score; every peer shows the holder on the cell's own nucleus,
-    /// which glows in the free-to-take colour while nobody has it (<see cref="Cell.ShowControlAsGoal"/>). Mass laid inside claims nothing here, which is
+    /// which glows white while nobody has it (<see cref="Cell.ShowControlAsGoal"/>). Mass laid inside claims nothing here, which is
     /// the party rule. Ships are untouched, and the AI (HotseatController.AI.cs) only works the stick and the throttle.</para>
     /// </summary>
     public partial class HotseatController : MultiplayerDomainGamesController, IAIPilotArming
