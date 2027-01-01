@@ -202,6 +202,35 @@
       "docs": ".claude/skills/duo-vessel/references/designs/goby-and-pistol.md"
     },
     {
+      "id": "scarab",
+      "name": "Scarab",
+      "file": "scarab.html",
+      "kind": "shipped vessel - studio round 2",
+      "chip": "shipped vessel",
+      "summary": "The Scarab as Unity ships it: RT is the throttle, LT the drift, and the right stick dashes left, right, up and down. Push it to the rim and the hull rolls and throws the Shove. Race the game's own Scarab Rally courses against AI rivals, or practise on balls and walls in the Ball yard.",
+      "spec": [
+        {
+          "k": "Flight",
+          "v": "120 u/s² · 216 u/s · drift on LT"
+        },
+        {
+          "k": "Abilities",
+          "v": "Shove · Switch · Nucleus Seeding · Throttle"
+        },
+        {
+          "k": "Games",
+          "v": "Scarab Rally I1-I4 · Ball yard (lab-only)"
+        },
+        {
+          "k": "AI",
+          "v": "Hard · Medium · Easy"
+        }
+      ],
+      "preview": "previews/scarab.png",
+      "accent": "#ffc14d",
+      "docs": "Assets/_Scripts/Controller/Arcade/SCARABRALLY.md"
+    },
+    {
       "id": "serpent",
       "name": "Serpent",
       "file": "serpent.html",
@@ -721,7 +750,6 @@
     "Sparrow",
     "Urchin",
     "Grizzly",
-    "Scarab",
     "Butterfly",
     "Termite"
   ],

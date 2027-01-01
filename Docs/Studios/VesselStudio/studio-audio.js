@@ -306,6 +306,32 @@
     how: 'a long low crumble into the reverb',
     fn: function (t, out, P) { air(t, P.len, out, 0.3, 500 * P.pitch, 70 * P.pitch, 0.6, 0.05, 'lowpass'); sub(50 * P.pitch, 30 * P.pitch, t, P.len, out, 0.2, 0.1); } });
 
+  // The Scarab (scarab.html): its shipped kit.
+  def('scLaunch', { label: 'Snap Dash', group: 'Scarab: kit', len: 0.8, wet: 0.5,
+    what: 'RT twice at Time 5: the burst. Softer, a dais rising.',
+    how: 'a deep sub impact under a wide rising rush of air',
+    fn: function (t, out, P) { sub(95 * P.pitch, 34 * P.pitch, t, P.len, out, 0.6); air(t, P.len, out, 0.4, 500 * P.pitch, 3000 * P.pitch, 0.6, 0.05); } });
+  def('scLost', { label: 'Elements down', group: 'Scarab: kit', len: 0.4, wet: 0.35, rate: 0.2,
+    what: 'A danger prism or a rival Shove takes element levels.',
+    how: 'a dull falling sub with a little dust',
+    fn: function (t, out, P) { sub(120 * P.pitch, 46 * P.pitch, t, P.len, out, 0.28); air(t, P.len * 0.6, out, 0.08, 500, 180, 0.7, 0.01, 'lowpass'); } });
+  def('scJuke', { label: 'Juke and Shove', group: 'Scarab: kit', len: 0.35, wet: 0.35,
+    what: 'The right stick to the rim: a dash, and the plate it throws.',
+    how: 'a flat slap of air and a sub knock',
+    fn: function (t, out, P) { air(t, P.len, out, 0.35, 1800 * P.pitch, 400 * P.pitch, 0.7, 0.008); sub(80 * P.pitch, 50 * P.pitch, t, P.len * 0.6, out, 0.35); } });
+  def('scBreak', { label: 'Prism breaks', group: 'Scarab: kit', len: 0.28, wet: 0.35, rate: 0.05,
+    what: 'The hull breaks a prism.',
+    how: 'a short glassy crumble',
+    fn: function (t, out, P) { air(t, P.len, out, 0.2, 2600 * P.pitch, 700 * P.pitch, 1.4, 0.003); bell(1150 * P.pitch, t, P.len, out, 0.05, 0.8); } });
+  def('scRing', { label: 'Through a ring', group: 'Scarab: kit', len: 0.9, wet: 0.6,
+    what: 'A Rally ring is threaded.',
+    how: 'two soft bells a fifth apart',
+    fn: function (t, out, P) { bell(523 * P.pitch, t, P.len, out, 0.12, 0.5); bell(784 * P.pitch, t + 0.07, P.len, out, 0.1, 0.5); } });
+  def('scKick', { label: 'Ball struck', group: 'Scarab: kit', len: 0.5, wet: 0.4,
+    what: 'The hull strikes a ball.',
+    how: 'a heavy round thump with a ring to it',
+    fn: function (t, out, P) { sub(150 * P.pitch, 52 * P.pitch, t, P.len, out, 0.6); bell(262 * P.pitch, t, P.len, out, 0.06, 0.6); } });
+
   // ---- playing ---------------------------------------------------------------------------------------------------
   function cfg(name) {
     var r = R[name], s = settings[name] || (settings[name] = {});
@@ -393,14 +419,14 @@
 
   /**
    * Mount the sound panel. opts:
-   *   names: the sounds this studio uses, in order (default: all)
+   *   names: the sounds this studio uses, in order (default: all but the Scarab's own, which only its page names)
    *   state: { master, sounds: { name: {on, vol, pitch, len, tone, verdict} } } to restore
    *   onChange(state): save it
    *   onVerdict(name, verdict, params): record 'confirmed' or 'redo' in the studio's decision log
    */
   function mountPanel(host, opts) {
     opts = opts || {};
-    var names = (opts.names || Object.keys(R)).filter(function (n) { return R[n]; });
+    var names = (opts.names || Object.keys(R).filter(function (n) { return R[n] && !/^Scarab/.test(R[n].group); })).filter(function (n) { return R[n]; });
     var st = opts.state || {};
     if (st.master != null) masterVol = st.master;
     if (st.sounds) Object.keys(st.sounds).forEach(function (n) { settings[n] = Object.assign({}, st.sounds[n]); });
