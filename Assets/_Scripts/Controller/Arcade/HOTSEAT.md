@@ -36,8 +36,9 @@ loop, with obstacles that slow whoever hits them, so nobody can sit still and ho
   and gains speed steadily to 200 over three minutes (`HotseatRules.SpeedAfter`), so late on ships have to cut across the
   loop to meet it, which is what the AI does.
 - The look (`Cell.ShowControlAsGoal`): the nucleus glows white while it is empty, and
-  brighter in the colour of whoever is scoring. It can change twice a second at most, so it never strobes. A turning
-  white Cacti, the game's own plant grown from one seed, marks the centre (Meshak2002); it is one mesh that breathes and pops on a takeover, with no blocks, so ships fly through it.
+  brighter in the colour of whoever is scoring. It can change twice a second at most, so it never strobes. A
+  white Cacti, the game's own plant marks the centre (Meshak2002): its shape was recorded from
+  a Breach match (`HotseatCacti.asset`), and it has nothing to hit, so ships fly through it.
 - `HotseatScoringRuleSO`, `HotseatTurnMonitor`: most points when the clock runs out. The length is in the End Game
   Conditions window (`hotseatRoundSeconds`). The tiebreak is a fraction of a point on `Score`, under half, so a rounded
   score never shows it.

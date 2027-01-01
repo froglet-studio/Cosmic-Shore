@@ -26,6 +26,7 @@ SCRIPT_PATHS = {
     "HotseatController":    f"{ARCADE}/Hotseat/HotseatController.cs",
     "HotseatRules":         f"{ARCADE}/Hotseat/HotseatRules.cs",
     "HotseatScoringRuleSO": f"{ARCADE}/Hotseat/HotseatScoringRuleSO.cs",
+    "HotseatCactusSO":      f"{ARCADE}/Hotseat/HotseatCactusSO.cs",
     "HotseatSettingsSO":    f"{ARCADE}/Hotseat/HotseatSettingsSO.cs",
     "HotseatTurnMonitor":   f"{ARCADE}/TurnMonitors/HotseatTurnMonitor.cs",
     "HotseatRulesTests":    "Assets/_Scripts/Tests/Editor/HotseatRulesTests.cs",
@@ -106,20 +107,13 @@ g.emit_asset(f"{CELL_DIR}/Hotseat Cell Config.asset", G_ASSET["HotseatCellConfig
 
 g.emit_asset("Assets/_SO_Assets/Games/HotseatSettings.asset", G_ASSET["HotseatSettings"],
              lib.header_for(G_SCRIPT["HotseatSettingsSO"], "HotseatSettings") + f"""  nucleusRadius: {RADIUS}
-  cactusPlant: {{fileID: 7514956980722975813, guid: 82e04cfd7f5b93f478b5fbfe40c2a2d7, type: 3}}
+  cactusShape: {{fileID: 11400000, guid: 90646d1cf73f3765166ef5ecaf859aaa, type: 2}}
   cactusBlock: {{fileID: 4300000, guid: 8f4a329b97818584886f68265bb01988, type: 2}}
   cactusBlockMaterial: {{fileID: 2100000, guid: 5140ec1c42866e849927f442d5965f7f, type: 2}}
   cactusStalk: {{fileID: 4001295183539655222, guid: f7ec1bbfe690a184b935434a6e0dcb7a, type: 3}}
-  cactusSeed: 8
-  cactusParts: 260
-  cactusSize: 90
-  cactusGlow: 1.5
-  cactusFace: 0.25
-  cactusTurnSpeed: 40
-  cactusBreath: 0.08
-  cactusBreathSeconds: 3
-  cactusPop: 0.5
-  cactusPopSeconds: 0.4
+  cactusScale: 1
+  cactusRim: 0.8
+  cactusFace: 0.2
   startSpeed: 50
   topSpeed: 200
   secondsToTopSpeed: 180
@@ -132,8 +126,8 @@ g.emit_asset("Assets/_SO_Assets/Games/HotseatSettings.asset", G_ASSET["HotseatSe
   startClearRadius: {START_CLEAR}
   secondsPerPoint: 1
   lookSeconds: 0.5
-  freeGlow: 12
-  heldGlow: 12
+  freeGlow: 1.2
+  heldGlow: 2
   colourEaseSeconds: 0.25
   flareGain: 1.5
   flareSeconds: 0.6

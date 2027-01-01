@@ -24,30 +24,15 @@ namespace CosmicShore.Gameplay
         [Min(10f)] public float nucleusRadius = 440f;
 
         [Header("The white Cacti that marks the centre (look only: ships fly through it)")]
-        [Tooltip("The game's Cacti plant. It is grown the same way every match, from the seed.")]
-        public Flora cactusPlant;
+        public HotseatCactusSO cactusShape;
         public Mesh cactusBlock;
         public Material cactusBlockMaterial;
         public MeshFilter cactusStalk;
-        [Tooltip("Another number is another shape.")]
-        public int cactusSeed = 8;
-        [Tooltip("Blocks and stalks in it.")]
-        [Range(50, 600)] public int cactusParts = 260;
-        [Tooltip("How wide it is, world units.")]
-        [Min(1f)] public float cactusSize = 90f;
+        [Tooltip("1 is the size the plant grows to in the game, about 60 units across.")]
+        [Min(0.1f)] public float cactusScale = 1f;
         [Tooltip("How bright its edges are, and its faces.")]
-        [Min(0f)] public float cactusGlow = 1.5f;
-        [Range(0f, 1f)] public float cactusFace = 0.25f;
-        [Tooltip("How fast it turns, degrees a second.")]
-        public float cactusTurnSpeed = 40f;
-        [Tooltip("It slowly grows and shrinks by this share of its size. 0: it keeps still.")]
-        [Range(0f, 0.5f)] public float cactusBreath = 0.08f;
-        [Tooltip("Seconds for one breath, in and out.")]
-        [Min(0.5f)] public float cactusBreathSeconds = 3f;
-        [Tooltip("When a different team takes the nucleus it jumps up by this share of its size. 0: no pop.")]
-        [Range(0f, 2f)] public float cactusPop = 0.5f;
-        [Tooltip("Seconds the pop lasts.")]
-        [Min(0.05f)] public float cactusPopSeconds = 0.4f;
+        [Min(0f)] public float cactusRim = 0.8f;
+        [Range(0f, 1f)] public float cactusFace = 0.2f;
 
         [Header("The path (a new closed, irregular loop every match)")]
         [Tooltip("How fast the nucleus sets off, units a second. Most ships cruise at about 60.")]
@@ -82,9 +67,9 @@ namespace CosmicShore.Gameplay
 
         [Header("Feedback")]
         [Tooltip("How brightly the nucleus glows while nobody has it, in white (1: the plain cage).")]
-        [Min(0f)] public float freeGlow = 6f;
+        [Min(0f)] public float freeGlow = 1.2f;
         [Tooltip("How brightly it glows in its holder's colour.")]
-        [Min(0f)] public float heldGlow = 12f;
+        [Min(0f)] public float heldGlow = 2f;
         [Tooltip("Seconds the nucleus takes to turn to its new holder's colour.")]
         [Min(0.01f)] public float colourEaseSeconds = 0.25f;
         [Tooltip("The flare when the seat changes hands: how much brighter, and for how long.")]

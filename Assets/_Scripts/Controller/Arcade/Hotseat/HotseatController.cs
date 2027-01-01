@@ -86,7 +86,6 @@ namespace CosmicShore.Gameplay
         void HandleHolderChanged(Domains previous, Domains holder)
         {
             arenaCell.SetModeControlOverride(holder);
-            PopCactus(holder);
             if (holder != Domains.Blue) arenaCell.FlareNucleus(settings.flareSeconds, settings.flareGain, holder);
         }
 

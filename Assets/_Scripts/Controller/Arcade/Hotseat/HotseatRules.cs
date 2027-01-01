@@ -36,18 +36,6 @@ namespace CosmicShore.Gameplay
             return speed * gaining + 0.5f * gain * gaining * gaining + top * (seconds - gaining);
         }
 
-        /// <summary>
-        /// The centre plant's size, 1 at rest: it breathes by <paramref name="breath"/> either way, and for
-        /// <paramref name="popSeconds"/> after a takeover it jumps up by <paramref name="pop"/> and settles back.
-        /// </summary>
-        public static float CactusSize(float time, float sincePop, float breath, float breathSeconds, float pop, float popSeconds)
-        {
-            float size = 1f + breath * Mathf.Sin(time * 2f * Mathf.PI / breathSeconds);
-            if (sincePop >= 0f && sincePop < popSeconds)
-                size += pop * Mathf.Sin(Mathf.PI * Mathf.Sqrt(sincePop / popSeconds));   // up fast, down slower
-            return size;
-        }
-
         /// <summary>Banks <paramref name="dt"/> seconds of holding and returns the whole points it completes.</summary>
         public static int Bank(ref float heldSeconds, float dt, float secondsPerPoint)
         {
