@@ -24,6 +24,7 @@ class Milestones(unittest.TestCase):
         self.store = S.Store(self.dir, A.schema_events(A.REPO_SCHEMA), ["client_exception"])
         self.t = T0
         self.n = 0
+        self.game = "cosmic-shore"
 
     def tearDown(self):
         self.store.db.close()
@@ -49,7 +50,7 @@ class Milestones(unittest.TestCase):
     def ask(self, **q):
         reader = self.store._read()
         try:
-            return M.milestone(self.dir, reader, {k: str(v) for k, v in q.items()})
+            return M.milestone(self.dir, reader, {k: str(v) for k, v in q.items()}, self.game)
         finally:
             reader.close()
 
@@ -127,8 +128,67 @@ class Milestones(unittest.TestCase):
         self.store.erase("ana", "test")
         self.assertEqual(self.ask()["value"], 0)
 
+    def test_one_mode_under_the_name_it_has_now(self):
+        self.match(game_mode="HexRace")
+        self.match(game_mode="Joust")
+        self.assertEqual(self.ask(mode="SkimRace")["value"], 1)
+        self.assertEqual(self.ask(mode="HexRace")["value"], 1)
+        self.assertEqual(self.ask()["value"], 2)
+        self.assertEqual(self.ask(mode="Bloomrush")["value"], 0)
+        listed = self.ask(modes=1)["modes"]
+        self.assertTrue({"SkimRace", "Joust", "Bloomrush"} <= set(listed) and "HexRace" not in listed)
+        self.assertNotIn("modes", self.ask())
+
+    def on(self, *devices, mine=1, other=1):
+        """One match, each person on their own device."""
+        self.n += 1
+        m, people = f"d{self.n}", FOUR[:len(devices)]
+        self.t += 10 * MIN
+        self.store.ingest([e for p, d in zip(people, devices) for e in (
+            started(p, m, self.t, humans=len(people), ai=0, player_ids=list(people), humans_on_my_domain=mine,
+                    humans_on_other_domains=other, build_kind="release", device=d),
+            completed(p, m, self.t + MIN, build_kind="release", device=d))])
+
+    def test_everyone_on_the_device_but_people_one_by_one(self):
+        self.on("iphone", "ipad")
+        self.on("iphone", "windows")
+        together = lambda d: self.ask(shape="1v1", device=d)["value"]  # noqa: E731
+        self.assertEqual([together(d) for d in ("all", "ios", "iphone", "windows")], [2, 1, 0, 0])
+        self.assertEqual(self.ask(what="matches", device="ios")["value"], 1)
+        self.assertEqual(self.ask(what="players", device="windows")["value"], 1)
+        self.assertEqual(self.ask(what="players", device="ios")["value"], 2)
+
+    def test_a_player_whose_device_nobody_told_is_not_guessed(self):
+        self.match(sent_by=("ana",), device="windows")
+        self.assertEqual(self.ask()["value"], 1)
+        self.assertEqual(self.ask(device="windows")["value"], 0)
+
+    def test_people_on_a_release_build_count_beside_someone_in_the_editor(self):
+        self.t += 10 * MIN
+        self.store.ingest([started("ana", "mix", self.t, humans=2, build_kind="release"),
+                           completed("ana", "mix", self.t + 9),
+                           started("ben", "mix", self.t, humans=2, build_kind="editor")])
+        self.assertEqual(self.ask(what="players")["value"], 1)
+        self.assertEqual(self.ask(what="matches")["value"], 0)
+
+    def test_windrift_counts_missions_and_people_but_not_who_with_whom(self):
+        self.game = "tumult"
+        store, self.store = self.store, S.Store(self.dir + "/t", {"mission_started", "mission_ended", "mission_left"}, [])
+        store.db.close()
+        on = dict(build_kind="release", platform="web", device="web_mobile")
+        self.store.ingest([ev("mission_started", "t_a", T0, match_id="7:1", players=1, **on),
+                           ev("mission_left", "t_a", T0 + 9, match_id="7:1", **on),       # back to the title, then on
+                           ev("mission_ended", "t_a", T0 + MIN, match_id="7:1", outcome="won", **on),
+                           ev("mission_started", "t_b", T0, match_id="8:1", players=1, **on)])
+        self.assertEqual(self.ask(what="matches")["value"], 1)
+        self.assertEqual(self.ask(what="players", finished=0, device="web_mobile")["value"], 2)
+        self.assertEqual(self.ask(what="matches", device="web_desktop")["value"], 0)
+        with self.assertRaises(S.Invalid):
+            self.ask(what="together")
+
     def test_a_question_that_makes_no_sense_is_refused(self):
-        for q in ({"what": "x"}, {"shape": "9v9"}, {"times": 0}, {"times": "²"}, {"build": "x"}, {"since": "-1"}):
+        for q in ({"what": "x"}, {"shape": "9v9"}, {"times": 0}, {"times": "²"}, {"build": "x"}, {"since": "-1"},
+                  {"mode": "a b"}, {"device": "toaster"}):
             with self.assertRaises(S.Invalid):
                 self.ask(**q)
 

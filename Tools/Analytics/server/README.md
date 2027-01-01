@@ -71,7 +71,7 @@ up before it gets it at its first update on the new code.
 | `analytics_geo.py` | Country from an IP address (DB-IP country table), the address not kept |
 | `analytics_claude.py` | The overnight read and Ask (official `anthropic` SDK, `claude-opus-5-5`) |
 | `analytics_notebook.py` | The Notebook page's routes and rules: notebooks in `events.db` (no player ids), one cell run, Claude's turn over the notebook's re-run totals; `test_analytics_notebook.py` (19 tests) runs with `--self-test` |
-| `analytics_milestones.py` | `GET /v1/milestone`: how far a milestone of the Froglet Atlas has come ("the same four people play 5 two-versus-two matches on release builds") and when it was reached. Counts and times only; the milestones themselves are kept in the Atlas. Tests: `test_analytics_milestones.py` |
+| `analytics_milestones.py` | `GET /v1/milestone`: how far a milestone of the Froglet Atlas has come ("the same four people play 5 two-versus-two matches on release builds") and when it was reached, in one game or mode, on one kind of build and device. Counts and times only; the milestones themselves are kept in the Atlas. Tests: `test_analytics_milestones.py` |
 | `mode_elements.py` | Writes `mode_elements.json` (each mode's genre element) from the game's `ModeGenre.cs`, `GameModes.cs` and `ModePreviewLibrary.asset`; `--check` fails when it is stale, `--self-test` checks known answers and a negative control |
 | `mode_elements.json` | GENERATED: `game_mode` -> `[primary, secondary or null]`, the modes with no element, each mode's metric. The server reads only this file (the VM has no `Assets/`) |
 | `test_analytics_server.py` | The server's tests: `python3 analytics_server.py --self-test` (it runs the Notebook's too; 120 together on 2026-11-07) |

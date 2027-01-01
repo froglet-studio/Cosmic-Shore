@@ -85,8 +85,8 @@ HTTP:
                                            campaigns, landing pages, pages, countries, devices, clicks; scripted set aside
 
   2027-01-01 (Shombith): milestones, kept in the Froglet Atlas (analytics_milestones.py).
-    GET  /v1/milestone?what=together&shape=2v2&times=5&build=release&finished=1&since=<ms>   how far it has come and
-                                           when it was reached: counts and times only
+    GET  /v1/milestone?game&what=together&shape=2v2&times=5&mode&build=release&device&finished=1&since=<ms>   how far
+                                           it has come and when it was reached: counts and times only
 
 Data lives in data_dir (events.db raw, aggregates.db for reading). Standard library only, except the two Claude
 features, which need `pip install anthropic` and ANTHROPIC_API_KEY. Run behind Caddy for HTTPS
@@ -910,7 +910,7 @@ def _live(h):
 def _milestone(h):
     """Froglet Atlas (Shombith, 2027-01-01): how far a milestone has come. Counts and times only, never an id."""
     app, q = _app(h), h._params()
-    return 200, _with_events(h, lambda db: MS.milestone(app.agg, db, q))
+    return 200, _with_events(h, lambda db: MS.milestone(app.agg, db, q, app.game))
 
 
 R67_GET = {"/v1/sessions": _r67_page(V.sessions), "/v1/balance": _r67_page(V.balance), "/v1/quits": _r67_page(V.quits),
