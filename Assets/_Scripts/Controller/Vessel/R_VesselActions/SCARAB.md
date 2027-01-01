@@ -384,7 +384,7 @@ spring; `StepPart` is the single `localRotation` writer.
 | part `localRotation` | `ScarabAnimation.StepPart` (springs) | flight pose + drift + flourish + idle, summed |
 | part `localPosition` | `ScarabHullBuilder.ApplyElementMorphWeights` | blended morph pivot (§3.0.2) |
 | part mesh verts/normals | `ScarabHullBuilder.ApplyElementMorphWeights` | blended morph deltas (§3.0.2) |
-| root roll (juke) | `ScarabJukeController.RollRoutine` | `BankIntoTurnSuppressed` held for the roll, smoothstep-delta applied |
+| root roll (juke) | `ScarabJukeController.RollRoutine` | `BankIntoTurnSuppressed` held for the roll, smoothstep-delta applied, scaled by the dash's sideways share (§3.4.1) |
 | hull `_ColorMultiplier` | `ScarabAnimation.ApplyFlare` (PER-MATERIAL-INDEX MPB get-modify-set — Unity gives a per-index block precedence over the renderer-wide one, and the vision band stamps every submesh per-index, so a renderer-wide write never reaches the screen) | `Flare*` overrides — quantized to 1/64 steps (the velocity-modifier envelope feeds a continuously-decaying value per frame), material counts cached at collect (the `sharedMaterials` getter allocates), re-asserted every 30 frames while a caller is live (EchoSight restores this same float to the MATERIAL's rest and cannot know about a flare in progress — a pure cache early-out left the boost flare dead after a mid-flare sight release). Accepted limitation: while a flare VARIES and a local Echo Sight marks this hull in the same frames, the two writers alternate — two live writers of one scalar cannot both win. Restore is writing 1, never `SetPropertyBlock(null)` |
 
 **Signals are the vessel's real ones, not the dispatch args.** The base passes one-thumb hulls
@@ -421,6 +421,8 @@ roll, with a one-shot echo flag so a host-simulated AI's own loopback doesn't do
 | Elytra | (20, 0.95) | 40° flare at full stick (outside of the turn opens further) + 14° cruise + 16° throttle sweep + 24° outside-case air-brake in a full drift + juke kick 320°/s |
 | Legs | (12, 0.6) | signed 42° hang ↔ −30° tuck through rest, 26° row with pitch, 22° paddle into the slide, juke kick 260°/s |
 | Antennae | (22, 0.4) | ±16° stick + idle scan 18° — the under-damped showcase; juke kick 520°/s |
+| Nozzles | (30, 0.8) | still, except in a dash (`jet.L` / `jet.R`; the procedural hull has none) |
+| Dash (§3.4.1) | legs 32, elytra 34 rad/s while it holds them | `ScarabDashPose.Parts` ADDED to every target above, × `dashPartsAmount` |
 | Idle life | 0.25 Hz | legs ±10° travelling ripple, antenna scan, elytra 7° breathe — each channel on its own phase so the set never moves as one rack; fades in as `speed01` falls |
 | Drift | full at 25° slip | drift pose ∝ `|slip| / driftSlipFullDegrees`, signed by slip |
 
@@ -772,6 +774,31 @@ and passes a **null transformer** into `RollRoutine` so a replica writes only th
 local rotation — never the root bank, never `BlockRotationOverride`, both of which belong to the
 owner. The general rule: **a replicated INPUT value makes every peer a simulator unless something
 says otherwise; grep for who READS a networked input before assuming an `Update` is owner-local.**
+
+### 3.4.1 The hull turns the way the thumb went, and every part plays its move (2027-01-01)
+
+Garrett and Caleb's idea, decided by Yash in the Vessel Studio's Scarab page (rounds 3 to 5) and cloned from it. **The
+picture only:** the dash's path, speed, blast, steal window and cooldown are untouched. It applies to every dash the juke
+fires, an AI's included; the Time-5 Snap Dash (§3.6) is not a juke and turns nothing.
+
+- **The turn** (`ScarabDashPose.TurnAxis` / `TurnDegrees`, the page's `dashTurn`). One dash is one 360° turn about ONE axis of
+  the hull: `(-y, 0, -x)` of the thumb's direction. Left and right roll, up lifts the nose over, down dives it under, and any
+  angle between tilts the axis by exactly that angle, with no snap to eight ways. `upDownDash` keeps the page's other two
+  choices (flat spin, and the old side roll).
+- **⚠ The roll's direction changed.** A right dash now rolls the right side DOWN (clockwise from behind), which is what the
+  page shows. It used to roll the right side UP, although the code called it "CW". The real root bank follows the roll,
+  as it always has. `invertRollDirection` gives the old direction back.
+- **The real bank is the sideways share.** `rootRollDegrees` is multiplied by the axis's z, so a dash straight up or down never
+  tilts the pilot's horizon and a 45° one tilts it 71%.
+- **The parts** (`ScarabDashPose.Parts`, the page's `dash`), in three beats: GATHER (to 15%), TURN (to 60%), THROW OPEN (from
+  55%). In a flip the wing cases lift and split, the legs curl into a ball and throw open to land, the horn leads and the
+  antennae whip. In a roll one case drives the turn and the other stops it, and the legs drag behind. The nozzles push it
+  round and then back. The offsets are ADDED to the flight pose in `ScarabAnimation.StepPart`, still the one writer, and the
+  legs' and cases' springs stiffen while the dash holds them: the legs' own 12 rad/s cannot follow half a second.
+- **Every peer plays the same dash.** Both RPCs carry the direction (a `Vector2`) where they carried a roll sign: protocol 62.
+- **Lab-only, not ported:** the page's slow motion while dashing (a viewing aid) and its extra 15° of visual bank (its picture
+  of the real root bank).
+- Held to the page's own numbers by `ScarabDashPoseTests`. To change the move, change the page first, then clone it again.
 
 ### 3.5 Pitch/yaw on the left stick
 
@@ -2654,6 +2681,8 @@ the prefab becomes authoritative for them; until then, edit the C#.
 | Drift single / sharp (`Mult`, damping) | drift SOs | 1.4, 0.5 / 1.8, 0.25 |
 | `jukeSpeed` / `jukeDurationSeconds` / `jukeCooldownSeconds` | juke controller | 80 / 0.5 / 1.2 |
 | `engageThreshold` / `perimeterThreshold` / `partialLeanDegrees` (§3.7) | juke controller | 0.35 / 1 / 60 |
+| `upDownDash` (§3.4.1, the page's "Up / down dash") | juke controller (C# initializer, not on the prefab yet) | Flip |
+| `dashPartsAmount` ("Moving parts in a dash") / `dashParts` / `jetSpring` (§3.4.1) | `ScarabAnimation` (C# initializers, not on the prefab yet) | 1 / the page's `DASH` / (30, 0.8) |
 | `mirrorAboutStartPlane` (§3.9 — the plate claims its reflection through its start plane; uniform velocity across both halves) | `AOEScarabCavitation.prefab` | on |
 | `doubleTapWindowSeconds` / dash impulse | transformer (C# initializer — see above) | 0.3 / 100 for 0.4s |
 | Ball energy cost (Charge-scaled ×0.5 at L10) | crystal effect SO | 1.0 meter → 0.5 |
@@ -2765,8 +2794,8 @@ Vessel Elemental Morphs**, **Audit Corridor Vessel Radii**, **Validate Speed Tun
     Throttle up from a stand: legs swing DOWN-to-TUCKED through the whole signed arc, wing cases
     sweep back. Hold a full drift: the OUTSIDE case opens as an air brake and the legs paddle into
     the slide — and confirm the same pose on a REMOTE peer's screen (slip is derived, so MPPM must
-    agree). Juke: the whole silhouette throws open symmetrically on every machine that sees the
-    roll, and the owner's flourish plays ONCE (the shove suppression window). Chain two jukes
+    agree). Juke: every part plays its move (§3.4.1) on every machine that sees the
+    turn, and the owner's flourish plays ONCE (the shove suppression window). Chain two jukes
     back-to-back and watch a PEER's screen: two dashes must show two full spins (a spin-less
     second dash means the cosmetic-roll restart regressed to the old drop). On the host, an AI
     Scarab's dash must spin exactly once (the loopback echo flag). And at cruise on a client, a

@@ -51123,3 +51123,21 @@ time saved and the marker names need the editor (`Docs/Reports/MENU_RETURN_FREEZ
 - [ ] A cold boot still shows the menu as before; a guest returning with the host sees the finished world too.
 - [ ] The Arcade and Arena grids scroll to their last card, and the last card can be pressed.
 - [ ] Test Runner, EditMode: `LoadInsightsAttributionTests`, `FrameStallWatchTests`, `BootRevealBeforeHostTests`.
+
+## 🔴 The Scarab's dash flips, blends and moves its parts (2027-01-01, `Ys-work`, NOT RUN IN EDITOR)
+
+Cloned from the Vessel Studio's Scarab page, round 5 (`R_VesselActions/SCARAB.md` §3.4.1). The arithmetic is held to the
+page's own numbers outside Unity; how it looks on the real hull needs the editor. Put the page beside the Game view.
+
+- [ ] Freestyle, Toybox Vessel Changer, Scarab. Push the right stick to the rim: right rolls the right side DOWN, left the
+      left side down, up lifts the nose over, down dives it under. Each is one full turn and ends level.
+- [ ] Diagonals, and angles that are not 45 degrees: one clean turn that leans between the roll and the flip, no wobble.
+- [ ] In a flip the legs curl into a ball and throw open, the wing cases lift without passing through the legs, the horn
+      leads, the antennae whip, the two nozzles swivel. In a roll one wing case opens, then the other.
+- [ ] A half push leans and comes back; a slow push that reaches the rim becomes the full turn with no jump left over.
+- [ ] Nothing is left bent after many dashes in a row, after a vessel swap mid-dash, or after a match restart.
+- [ ] A dash straight up or down does not tilt the camera's horizon; a sideways one tilts it by 15 degrees, toward the dash.
+- [ ] The console has no "[ScarabAnimation] ... could not resolve animated part(s)" line (the nozzles are `jet.L` / `jet.R`).
+- [ ] Scarab Rally with AI Scarabs: they turn the way they dash, once per dash, on the host.
+- [ ] Two machines (or MPPM), both on this build (protocol 62): a friend's dash turns the same way on both screens.
+- [ ] Test Runner, EditMode: `ScarabDashPoseTests`, `ScarabJukeGestureTests`, `AngularSpringTests`, `OwnerOnlyRpcTests`.

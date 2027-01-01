@@ -209,8 +209,8 @@
     if (mag >= J.commit) { G.m.t = G.m.dur; go(1); commit(W, P); }
     else if (mag > G.s) { G.s = G.m.scale = mag; if (P.juke) P.juke.s = mag; }
   }
-  // How the hull turns while it dashes: the animation only, never the path. how: 'roll' is what Unity ships (ScarabJukeController:
-  // every dash rolls sideways); 'flip' and 'flat' are the design under test. One dash is one turn about ONE axis of the hull (x right,
+  // How the hull turns while it dashes: the animation only, never the path. how: 'flip' is what Unity has (ScarabDashPose.cs,
+  // cloned from this function 2027-01-01); 'roll' is every dash rolling sideways, as before; 'flat' is the plate spin nobody picked. One dash is one turn about ONE axis of the hull (x right,
   // y up, z back): sideways rolls about z, up / down flips about x (or flat-spins about y), and any angle between tilts the axis
   // by exactly the thumb's own angle, so the blend is as much roll as the push is sideways and as much flip as it is up / down.
   // Returns { x, y, z, deg }: a unit axis and the angle about it, counter-clockwise.
