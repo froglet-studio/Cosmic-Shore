@@ -37,10 +37,15 @@ namespace CosmicShore.Gameplay
     ///    purpose rather than left to fall out of duplicated simulation.
     ///
     /// Kinematics are the Sparrow's exactly: ModifyVelocity displacement orthogonal to travel,
-    /// visual-child 360° smoothstep spin (the camera reads the root), a small REAL root bank via
+    /// visual-child 360° smoothstep turn (the camera reads the root), a small REAL root bank via
     /// ApplyRotation, and BlockRotationOverride so bridging trail prisms lay travel-aligned.
     /// Owner-driven; autopilot vessels produce no stick input, so the juke is inert for AI
     /// (trigger synthesis is the standing Phase 2.5 backlog item).
+    ///
+    /// THE HULL TURNS THE WAY THE THUMB WENT (SCARAB.md §3.4.1, cloned from the Vessel Studio's
+    /// Scarab page, 2027-01-01). A sideways dash rolls, a dash up or down flips nose over tail, and
+    /// any angle between is ONE turn about an axis tilted by the thumb's own angle
+    /// (<see cref="ScarabDashPose.TurnAxis"/>), so the dash's direction is what every peer is sent.
     ///
     /// THE JUKE IS ANALOG (SCARAB.md §3.7). Deflection past <see cref="engageThreshold"/> fires,
     /// and the stick's radial magnitude IS the dash's strength: displacement, root bank and the
@@ -71,7 +76,8 @@ namespace CosmicShore.Gameplay
                  "quarter-push is a quarter-strength nudge with a lean instead of a spin. Sits " +
                  "above the input strategies' own stick deadzone so resting drift cannot fire it.")]
         [SerializeField, Range(0.05f, 0.95f)] float engageThreshold = 0.35f;
-        [Tooltip("Flip the CW/CCW visual-roll mapping if it reads backwards in playtest.")]
+        [Tooltip("Off: a dash to the right rolls the right side DOWN (clockwise seen from behind), as in the Vessel " +
+                 "Studio. On: the other way round. Only the roll is turned over, never the flip.")]
         [SerializeField] bool invertRollDirection;
         [Tooltip("Seconds between jukes. ZERO by design: the dash itself is free and always " +
                  "available — only the cavitation blast that rides it is cooldown-gated (that " +
@@ -79,11 +85,17 @@ namespace CosmicShore.Gameplay
                  "deleted so a mode could pace the dash if it ever needed to.")]
         [SerializeField, Min(0f)] float jukeCooldownSeconds = 0f;
 
+        [Header("The hull's turn (Vessel Studio, Scarab page)")]
+        [Tooltip("Up / down dash: what the hull does while it dashes up or down. Only the animation changes: the distance, " +
+                 "the speed and the blast stay the same. Left and right always roll sideways. Any angle between blends " +
+                 "the two by how far the thumb leans each way.")]
+        [SerializeField] ScarabUpDownDash upDownDash = ScarabUpDownDash.Flip;
+
         [Header("Juke")]
         [SerializeField, Min(0.1f)] float jukeDurationSeconds = 0.5f;
         [Tooltip("Very small REAL roll applied to the vessel root over a COMMITTED juke, same " +
-                 "handedness as the visual spin; a partial juke banks a proportional fraction. " +
-                 "0 = visual-only.")]
+                 "handedness as the visual roll; a partial juke banks a proportional fraction, and so " +
+                 "does a diagonal one (a dash straight up or down banks nothing). 0 = visual-only.")]
         [SerializeField, Range(0f, 30f)] float rootRollDegrees = 15f;
         [Tooltip("Peak sideways displacement speed of a COMMITTED (perimeter) juke, injected " +
                  "through ModifyVelocity (world units/second; the transformer clamps its channel " +
@@ -115,7 +127,7 @@ namespace CosmicShore.Gameplay
         bool _gestureCommitted;
         float _gestureStrength01;
         Vector3 _gestureShove;
-        float _gestureRollSign;
+        Vector2 _gestureDash;
         Coroutine _ownerRoll;
 
         /// <summary>Raised when the juke arms (true, cooldown elapsed) or is spent (false, the
@@ -165,17 +177,17 @@ namespace CosmicShore.Gameplay
         /// dashed vessel's NetworkTransform pose arrives with — the two travel together.
         /// </summary>
         [ServerRpc(RequireOwnership = false)] // the owner's check is ours, silent (B59): OwnerOnlyRpc
-        void NotifyJukeFired_ServerRpc(float rollSign, float strength01, bool committed, ServerRpcParams rpc = default)
+        void NotifyJukeFired_ServerRpc(Vector2 dash, float strength01, bool committed, ServerRpcParams rpc = default)
         {
             if (!OwnerOnlyRpc.Accept(this, rpc)) return;
             _lastJukeTime = Time.time;
             _lastJukeCommitted = committed;
             _lastJukeStrength01 = strength01;
-            BroadcastJukeRoll_ClientRpc(rollSign, strength01, committed);
+            BroadcastJukeRoll_ClientRpc(dash, strength01, committed);
         }
 
         /// <summary>
-        /// SERVER -> EVERYONE: play the dash's 360° visual roll on the peers that did not fire it.
+        /// SERVER -> EVERYONE: play the dash's 360° visual turn on the peers that did not fire it.
         /// Purely cosmetic — no displacement, no blast, no state the ball or the scoreboard reads;
         /// the transformer is deliberately not passed, so a replica cannot write velocity, root
         /// rotation, or BlockRotationOverride for a vessel it does not own.
@@ -187,7 +199,7 @@ namespace CosmicShore.Gameplay
         /// the stick hit the perimeter, with no round-trip.
         /// </summary>
         [ClientRpc]
-        void BroadcastJukeRoll_ClientRpc(float rollSign, float strength01, bool committed)
+        void BroadcastJukeRoll_ClientRpc(Vector2 dash, float strength01, bool committed)
         {
             if (_status == null) return;
             // The local pilot already rolled on the frame the stick hit the perimeter. Clearing
@@ -212,7 +224,7 @@ namespace CosmicShore.Gameplay
                 if (rollVisualTarget) rollVisualTarget.localRotation = _visualRestRotation;
                 _rolling = false;
             }
-            _cosmeticRoll = StartCoroutine(RollRoutine(rollSign, strength01, committed, null));
+            _cosmeticRoll = StartCoroutine(RollRoutine(dash, strength01, committed, null));
         }
 
         Coroutine _cosmeticRoll;
@@ -229,15 +241,16 @@ namespace CosmicShore.Gameplay
         /// <summary>
         /// Raised at the start of the dash's visual roll, on EVERY machine that plays it —
         /// the owner directly, remote peers via <see cref="BroadcastJukeRoll_ClientRpc"/> —
-        /// carrying the roll sign (+1 CW / −1 CCW), the roll's duration and the juke's STRENGTH
-        /// (0..1; 1 for a committed dash), so a flourish can scale with the nudge. This is the
+        /// carrying the dash's direction across the hull (unit, x right, y up), its duration, the
+        /// juke's STRENGTH (0..1; 1 for a committed dash) and whether it is committed, so a
+        /// flourish can take the dash's shape and scale with the nudge. This is the
         /// animation layer's hook (<see cref="ScarabAnimation"/> snaps the hull's parts with the
         /// spin), which is why it keys off the VISUAL start rather than the owner-only fire:
         /// a flourish that played on one machine and not another would make the same dash read
         /// differently per spectator. Carries no authority — nothing gameplay-bearing may bind
         /// to it (the strike window and the blast ride the owner/server paths above).
         /// </summary>
-        public event Action<float, float, float> OnJukeRollStarted;
+        public event Action<Vector2, float, float, bool> OnJukeRollStarted;
 
         void Awake()
         {
@@ -300,8 +313,6 @@ namespace CosmicShore.Gameplay
 
             bool atLimit = ScarabJukeGesture.AtLimit(deflection, perimeterThreshold);
 
-            float rollSign = (stick.x >= 0f ? 1f : -1f) * (invertRollDirection ? -1f : 1f);
-
             var transformer = _status.VesselTransformer;
             if (!transformer) return;
 
@@ -314,7 +325,7 @@ namespace CosmicShore.Gameplay
             Vector3 shove = ship.right * stick.x + ship.up * stick.y;
             shove = Vector3.ProjectOnPlane(shove, restricted ? transform.forward : _status.Course);
             if (shove.sqrMagnitude < 1e-4f)
-                shove = ship.right * rollSign;
+                shove = ship.right * (stick.x >= 0f ? 1f : -1f);
             shove = shove.normalized;
 
             if (action == ScarabJukeGestureAction.Begin)
@@ -326,9 +337,9 @@ namespace CosmicShore.Gameplay
                 _gestureCommitted = atLimit;
                 _gestureStrength01 = atLimit ? 1f : deflection;
                 _gestureShove = shove;
-                _gestureRollSign = rollSign;
+                _gestureDash = ScarabDashPose.Direction(stick);
                 SetJukeArmed(false);
-                Fire(shove, rollSign, _gestureStrength01, atLimit, transformer, upgrade: false);
+                Fire(shove, _gestureDash, _gestureStrength01, atLimit, transformer, upgrade: false);
             }
             else   // Commit
             {
@@ -339,7 +350,7 @@ namespace CosmicShore.Gameplay
                 _gestureCommitted = true;
                 float remaining = Mathf.Max(0f, 1f - _gestureStrength01);
                 _gestureStrength01 = 1f;
-                Fire(_gestureShove, _gestureRollSign, remaining, true, transformer, upgrade: true);
+                Fire(_gestureShove, _gestureDash, remaining, true, transformer, upgrade: true);
             }
         }
 
@@ -350,13 +361,13 @@ namespace CosmicShore.Gameplay
         /// dash), while <paramref name="committed"/> is what the steal window, the blast and the
         /// spin all read.
         /// </summary>
-        void Fire(Vector3 shove, float rollSign, float impulse01, bool committed,
+        void Fire(Vector3 shove, Vector2 dash, float impulse01, bool committed,
                   VesselTransformer transformer, bool upgrade)
         {
             if (CSDebug.IsVerbose(CSLogChannel.ScarabDash))
                 CSDebug.LogVerbose(CSLogChannel.ScarabDash,
                     $"[ScarabJuke] {(upgrade ? "Upgraded to committed" : "Fired")}: " +
-                    $"{(rollSign > 0f ? "CW" : "CCW")}, impulse {impulse01:F2}, " +
+                    $"dash {dash}, impulse {impulse01:F2}, " +
                     $"{(committed ? "committed" : "partial")}, dir {shove}");
 
             _lastJukeTime = Time.time;
@@ -376,9 +387,9 @@ namespace CosmicShore.Gameplay
                     // pilot, so the IsLocalPilot gate does not cover it) that loopback would
                     // restart the armed roll this very method starts below. Flag it as an echo.
                     _suppressNextBroadcastEcho = true;
-                    BroadcastJukeRoll_ClientRpc(rollSign, _gestureStrength01, committed);
+                    BroadcastJukeRoll_ClientRpc(dash, _gestureStrength01, committed);
                 }
-                else NotifyJukeFired_ServerRpc(rollSign, _gestureStrength01, committed);
+                else NotifyJukeFired_ServerRpc(dash, _gestureStrength01, committed);
             }
 
             if (impulse01 > 0f)
@@ -398,7 +409,7 @@ namespace CosmicShore.Gameplay
                 if (rollVisualTarget) rollVisualTarget.localRotation = _visualRestRotation;
                 _rolling = false;
             }
-            _ownerRoll = StartCoroutine(RollRoutine(rollSign, _gestureStrength01, committed, transformer));
+            _ownerRoll = StartCoroutine(RollRoutine(dash, _gestureStrength01, committed, transformer));
         }
 
         /// <summary>
@@ -432,17 +443,16 @@ namespace CosmicShore.Gameplay
             if (shove.sqrMagnitude < 1e-4f) shove = ship.right;
             shove = shove.normalized;
 
-            // Spin the way the dash goes, as a pilot's stick would have it.
-            float rollSign = Vector3.Dot(shove, ship.right) >= 0f ? 1f : -1f;
-            if (invertRollDirection) rollSign = -rollSign;
+            // Turn the way the dash goes, as a pilot's stick would have it.
+            Vector2 dash = ScarabDashPose.Direction(new Vector2(Vector3.Dot(shove, ship.right), Vector3.Dot(shove, ship.up)));
 
             _gestureActive = false;
             _gestureCommitted = true;
             _gestureStrength01 = 1f;
             _gestureShove = shove;
-            _gestureRollSign = rollSign;
+            _gestureDash = dash;
             SetJukeArmed(false);
-            Fire(shove, rollSign, 1f, committed: true, transformer, upgrade: false);
+            Fire(shove, dash, 1f, committed: true, transformer, upgrade: false);
             return true;
         }
 
@@ -464,7 +474,7 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>
-        /// The dash's 360° spin. <paramref name="transformer"/> is NULL on the cosmetic path
+        /// The dash's 360° turn. <paramref name="transformer"/> is NULL on the cosmetic path
         /// (<see cref="BroadcastJukeRoll_ClientRpc"/>, a peer that does not own this vessel):
         /// everything that WRITES vessel state — the real root bank and the bridging-prism
         /// rotation override — is skipped there, leaving only the visual child's local rotation.
@@ -475,22 +485,21 @@ namespace CosmicShore.Gameplay
         /// <see cref="partialLeanDegrees"/> × strength at mid-dash and eases back, so the two
         /// read as different acts rather than as the same act at different sizes.</para>
         /// </summary>
-        IEnumerator RollRoutine(float rollSign, float strength01, bool committed, VesselTransformer transformer)
+        IEnumerator RollRoutine(Vector2 dash, float strength01, bool committed, VesselTransformer transformer)
         {
             _rolling = true;
-            OnJukeRollStarted?.Invoke(rollSign, jukeDurationSeconds, strength01);
+            OnJukeRollStarted?.Invoke(ScarabDashPose.Direction(dash), jukeDurationSeconds, strength01, committed);
 
             var visual = ResolveVisualTarget();
             var visualStart = visual ? visual.localRotation : Quaternion.identity;
             _visualRestRotation = visualStart;
 
-            // Roll about the VESSEL's flight forward as seen from the visual target's local
-            // frame — the model's authored axes needn't align with flight forward.
-            Vector3 localRollAxis = visual
-                ? visual.InverseTransformDirection(transform.forward)
-                : Vector3.forward;
-            if (localRollAxis.sqrMagnitude < 1e-6f)
-                localRollAxis = Vector3.forward;
+            // Turn about an axis of the VESSEL as seen from the visual target's local frame — the
+            // model's authored axes needn't align with flight forward.
+            Vector3 turnAxis = ScarabDashPose.TurnAxis(dash, upDownDash, invertRollDirection);
+            Vector3 localTurnAxis = visual
+                ? visual.InverseTransformDirection(transform.TransformDirection(turnAxis))
+                : turnAxis;
 
             float elapsed = 0f;
             float rootRollProgress = 0f;
@@ -511,23 +520,22 @@ namespace CosmicShore.Gameplay
                 elapsed += Time.deltaTime;
                 float t = Mathf.Clamp01(elapsed / jukeDurationSeconds);
                 float eased = t * t * (3f - 2f * t);                     // smoothstep 0→1
-                float angle = committed
-                    ? rollSign * 360f * eased
-                    : rollSign * partialLeanDegrees * strength01 * Mathf.Sin(t * Mathf.PI);
+                float angle = ScarabDashPose.TurnDegrees(t, committed, strength01, partialLeanDegrees);
 
                 if (visual)
-                    visual.localRotation = visualStart * Quaternion.AngleAxis(angle, localRollAxis);
+                    visual.localRotation = visualStart * Quaternion.AngleAxis(angle, localTurnAxis);
 
                 if (transformer)
                 {
                     // Advanced by the DELTA of the same smoothstep the spin uses, so the real
                     // bank accelerates and settles WITH the animation and the authored degrees
                     // land exactly — summing dt/duration drifted at a constant rate and
-                    // overshot on the frame that ends the loop.
+                    // overshot on the frame that ends the loop. The turn axis's z is the dash's
+                    // signed sideways share: a flip straight up or down tilts nobody's horizon.
                     if (rootRollDegrees > 0f)
                     {
                         transformer.ApplyRotation(
-                            rollSign * rootRollDegrees * strength01 * (eased - rootRollProgress),
+                            turnAxis.z * rootRollDegrees * strength01 * (eased - rootRollProgress),
                             transform.forward);
                         rootRollProgress = eased;
                     }

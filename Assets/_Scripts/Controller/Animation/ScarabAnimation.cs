@@ -45,9 +45,10 @@ namespace CosmicShore.Gameplay
     /// - <b>Horn</b> leads the turn on a fast critically-damped spring — the pilot's aim line.
     /// - <b>Antennae</b> are the secondary-motion showcase: heavy under-damped springs that lag,
     ///   whip on the juke, and scan at idle.
-    /// - <b>The juke</b> snaps the whole silhouette — symmetric splay (elytra thrown open, legs
-    ///   flung, antennae whipped), deliberately direction-agnostic: it stays legible inside the
-    ///   dash's own 360° spin and reads identically on every peer from the rollSign-only event.
+    /// - <b>The juke</b> kicks the whole silhouette open (the impulses), and for its half second every
+    ///   part plays its own move in the turn (<see cref="ScarabDashPose"/>, cloned from the Vessel
+    ///   Studio): cases lift, legs curl and throw open, the horn leads, antennae whip, nozzles push.
+    ///   It is shaped by the dash's direction, which every peer is sent.
     /// </summary>
     class ScarabAnimation : VesselAnimation
     {
@@ -58,6 +59,8 @@ namespace CosmicShore.Gameplay
         [SerializeField] Transform[] RightLegs = new Transform[3];
         [SerializeField] Transform LeftAntenna;
         [SerializeField] Transform RightAntenna;
+        [SerializeField] Transform LeftJet;
+        [SerializeField] Transform RightJet;
 
         [Header("Flight pose (degrees — see the class note on fleet scale)")]
         [Tooltip("Degrees the wing cases crack open at full stick.")]
@@ -105,6 +108,8 @@ namespace CosmicShore.Gameplay
                  "the 0.8 the first draft used measures 1.5% and reads as nothing at 50 u.")]
         [SerializeField] Vector2 legSpring = new(12f, 0.6f);
         [SerializeField] Vector2 antennaSpring = new(22f, 0.4f);
+        [Tooltip("The engine nozzles, which move only in a dash.")]
+        [SerializeField] Vector2 jetSpring = new(30f, 0.8f);
 
         [Header("Juke flourish (velocity impulses, degrees/second)")]
         [Tooltip("Kick thrown into both wing cases (outward) when a dash's roll starts — on " +
@@ -115,6 +120,13 @@ namespace CosmicShore.Gameplay
         [Tooltip("Owner-local extra: a velocity-shift jump (snap dash, knockback) above this " +
                  "many u/s kicks the legs and antennae — flight feel the stick never sees.")]
         [SerializeField, Min(1f)] float shoveKickThreshold = 25f;
+
+        [Header("Moving parts in a dash (Vessel Studio, Scarab page)")]
+        [Tooltip("Moving parts in a dash: how much the wing cases, legs, horn, antennae and nozzles move on their own during " +
+                 "a dash. 0 = they only twitch as it starts (the Scarab before 2027-01-01), 1 = as decided in the Vessel " +
+                 "Studio. Flight is never affected.")]
+        [SerializeField, Range(0f, 1.5f)] float dashPartsAmount = 1f;
+        [SerializeField] ScarabDashParts dashParts = new();
 
         [Header("Idle life (slow periodic motion, chase-camera scale)")]
         [Tooltip("Degrees of slow leg ripple when slow or idle. Sub-5° is sub-5px at 50 u.")]
@@ -170,6 +182,12 @@ namespace CosmicShore.Gameplay
         float _idlePhase;
         float _previousShove;
         float _lastJukeFlourishTime = float.NegativeInfinity;
+
+        // The dash being played: its own clock, started by the juke's roll on every machine that plays it.
+        readonly Vector3[] _dashPose = new Vector3[ScarabDashPose.PartCount];
+        Vector2 _dash;
+        float _dashElapsed, _dashDuration, _dashStrength01, _dashFirmness;
+        bool _dashCommitted;
         ScarabVesselTransformer _scarabTransformer;
         ScarabHullBuilder _hullBuilder;
 
@@ -197,13 +215,15 @@ namespace CosmicShore.Gameplay
             Horn = ResolvePart(Horn, "horn");
             LeftAntenna = ResolvePart(LeftAntenna, "antenna.L");
             RightAntenna = ResolvePart(RightAntenna, "antenna.R");
+            LeftJet = ResolvePart(LeftJet, "jet.L");   // the model only: the procedural hull has no nozzles
+            RightJet = ResolvePart(RightJet, "jet.R");
 
             for (int i = 0; i < LeftLegs.Length; i++)
                 LeftLegs[i] = ResolvePart(LeftLegs[i], LegBoneNames[i, 0], LegPartNames[i, 0]);
             for (int i = 0; i < RightLegs.Length; i++)
                 RightLegs[i] = ResolvePart(RightLegs[i], LegBoneNames[i, 1], LegPartNames[i, 1]);
 
-            CaptureRestRotations(LeftElytron, RightElytron, Horn, LeftAntenna, RightAntenna);
+            CaptureRestRotations(LeftElytron, RightElytron, Horn, LeftAntenna, RightAntenna, LeftJet, RightJet);
             CaptureRestRotations(LeftLegs);
             CaptureRestRotations(RightLegs);
 
@@ -212,6 +232,8 @@ namespace CosmicShore.Gameplay
             RegisterSpring(RightElytron, elytraSpring);
             RegisterSpring(LeftAntenna, antennaSpring);
             RegisterSpring(RightAntenna, antennaSpring);
+            RegisterSpring(LeftJet, jetSpring);
+            RegisterSpring(RightJet, jetSpring);
             foreach (var leg in LeftLegs) RegisterSpring(leg, legSpring);
             foreach (var leg in RightLegs) RegisterSpring(leg, legSpring);
 
@@ -327,6 +349,7 @@ namespace CosmicShore.Gameplay
                 settled.Pitch = settled.Yaw = settled.Roll = default;
                 _springs[part] = settled;
             }
+            _dashDuration = 0f;
             ApplyFlare(1f);
         }
 
@@ -428,6 +451,8 @@ namespace CosmicShore.Gameplay
             _idlePhase += dt * idleRateHz * Mathf.PI * 2f;
             float idle01 = Mathf.Clamp01(1f - speed01 * 2f) * (idle ? 1f : 0.6f);
 
+            AdvanceDash(dt);
+
             // -------- targets ---------------------------------------------------------------
             float baseFlare = elytraCruiseFlare * speed01;
             float turn = Mathf.Clamp(easedStick.x, -1f, 1f);
@@ -438,18 +463,21 @@ namespace CosmicShore.Gameplay
                                + driftElytraBrake * drift01 * Mathf.Max(0f, -slipSign) + breathe;
             float flareLeft = baseFlare + elytraFlare * Mathf.Max(0f, -turn)
                               + driftElytraBrake * drift01 * Mathf.Max(0f, slipSign) + breathe;
-            StepPart(RightElytron, 0f, sweep, -flareRight, dt);
-            StepPart(LeftElytron, 0f, -sweep, flareLeft, dt);
+            StepPart(RightElytron, 0f, sweep, -flareRight, dt, ScarabDashPose.RightWing, dashParts.wingStiffness);
+            StepPart(LeftElytron, 0f, -sweep, flareLeft, dt, ScarabDashPose.LeftWing, dashParts.wingStiffness);
 
             // Horn: raw stick on a fast critical spring — the aim line must not lag or wobble.
-            StepPart(Horn, -rawStick.y * hornScaler, rawStick.x * hornScaler * 0.5f, 0f, dt);
+            StepPart(Horn, -rawStick.y * hornScaler, rawStick.x * hornScaler * 0.5f, 0f, dt, ScarabDashPose.Horn);
 
             // Antennae: gentle stick response + idle scan; the ζ 0.4 spring is the show.
             float scan = Mathf.Sin(_idlePhase * 0.7f + 1.3f) * idleAntennaScan * idle01;
             StepPart(LeftAntenna, -easedStick.y * antennaScaler + scan,
-                     -easedStick.x * antennaScaler * 0.5f, 0f, dt);
+                     -easedStick.x * antennaScaler * 0.5f, 0f, dt, ScarabDashPose.LeftAntenna);
             StepPart(RightAntenna, -easedStick.y * antennaScaler + scan,
-                     -easedStick.x * antennaScaler * 0.5f, 0f, dt);
+                     -easedStick.x * antennaScaler * 0.5f, 0f, dt, ScarabDashPose.RightAntenna);
+
+            StepPart(LeftJet, 0f, 0f, 0f, dt, ScarabDashPose.LeftJet);
+            StepPart(RightJet, 0f, 0f, 0f, dt, ScarabDashPose.RightJet);
 
             // Legs: signed hang↔tuck arc off measured speed, fore/aft row with pitch, a paddle
             // into the slide while drifting, and a travelling ripple at idle.
@@ -461,18 +489,35 @@ namespace CosmicShore.Gameplay
                 float stagger = i == 1 ? 0.65f : 1f;
                 float phase = i == 1 ? -1f : 1f;
                 float ripple = Mathf.Sin(_idlePhase * 2f + i * 1.05f) * idleLegRipple * idle01;
-                StepPart(LeftLegs[i], row * phase + paddle, 0f, leg * stagger + ripple, dt);
-                StepPart(RightLegs[i], row * phase - paddle, 0f, -(leg * stagger + ripple), dt);
+                StepPart(LeftLegs[i], row * phase + paddle, 0f, leg * stagger + ripple, dt,
+                         ScarabDashPose.LeftLeg + i, dashParts.legStiffness);
+                StepPart(RightLegs[i], row * phase - paddle, 0f, -(leg * stagger + ripple), dt,
+                         ScarabDashPose.RightLeg + i, dashParts.legStiffness);
             }
         }
 
-        void StepPart(Transform part, float pitch, float yaw, float roll, float dt)
+        /// <summary>The dash's share of this frame: what each part adds to its flight pose, and how firmly its spring follows.
+        /// Both are zero outside a dash, so the parts settle back on their own springs.</summary>
+        void AdvanceDash(float dt)
+        {
+            bool playing = _dashElapsed < _dashDuration;
+            float q = playing ? _dashElapsed / _dashDuration : 1f;
+            _dashFirmness = playing ? ScarabDashPose.Firmness(q, _dashCommitted, _dashStrength01, dashPartsAmount) : 0f;
+            ScarabDashPose.Parts(_dash, q, _dashCommitted, _dashStrength01, playing ? dashPartsAmount : 0f, dashParts, _dashPose);
+            if (playing) _dashElapsed += dt;
+        }
+
+        /// <param name="dashSlot">The part's slot in <see cref="ScarabDashPose"/>, whose offset is added to the pose.</param>
+        /// <param name="dashStiffness">Spring speed while a dash holds the part; 0 keeps the part's own.</param>
+        void StepPart(Transform part, float pitch, float yaw, float roll, float dt, int dashSlot, float dashStiffness = 0f)
         {
             if (!part || !_springs.TryGetValue(part, out var springs)) return;
             var p = _springParams[part];
-            springs.Pitch = AngularSpring.Step(springs.Pitch, pitch, p.x, p.y, dt);
-            springs.Yaw = AngularSpring.Step(springs.Yaw, yaw, p.x, p.y, dt);
-            springs.Roll = AngularSpring.Step(springs.Roll, roll, p.x, p.y, dt);
+            if (dashStiffness > 0f) p.x = Mathf.Lerp(p.x, dashStiffness, _dashFirmness);
+            Vector3 dash = _dashPose[dashSlot];
+            springs.Pitch = AngularSpring.Step(springs.Pitch, pitch + dash.x, p.x, p.y, dt);
+            springs.Yaw = AngularSpring.Step(springs.Yaw, yaw + dash.y, p.x, p.y, dt);
+            springs.Roll = AngularSpring.Step(springs.Roll, roll + dash.z, p.x, p.y, dt);
             _springs[part] = springs;
 
             // Composed in the HULL frame onto the rest captured there, then carried into the part's
@@ -486,17 +531,22 @@ namespace CosmicShore.Gameplay
         // ---- event flourishes -------------------------------------------------------------
 
         /// <summary>
-        /// The dash flourish, on EVERY machine that plays the juke's visual roll (the owner
-        /// directly, remote peers via the ClientRpc). Deliberately SYMMETRIC — a pose coded in
-        /// hull-local direction scrambles inside the dash's own 360° spin, and the event
-        /// carries no dash direction on remote peers by design — so the read is: the whole
-        /// beetle throws itself open. Photons only (the cosmetic-path law).
+        /// The dash's start, on EVERY machine that plays the juke's visual turn (the owner
+        /// directly, remote peers via the ClientRpc): the whole beetle kicks itself open
+        /// (symmetric impulses), and <see cref="AdvanceDash"/> then plays each part's own move
+        /// for the dash's duration. Photons only (the cosmetic-path law).
         /// </summary>
+        /// <param name="dash">The dash's direction across the hull (x right, y up).</param>
         /// <param name="strength01">The juke's analog strength (1 for a committed dash): the
         /// whole flourish scales with it, so a fine-adjust nudge twitches where a dash splays.</param>
-        void HandleJukeRollStarted(float rollSign, float duration, float strength01)
+        void HandleJukeRollStarted(Vector2 dash, float duration, float strength01, bool committed)
         {
             _lastJukeFlourishTime = Time.time;
+            _dash = dash;
+            _dashElapsed = 0f;
+            _dashDuration = duration;
+            _dashStrength01 = strength01;
+            _dashCommitted = committed;
             Kick(RightElytron, roll: -jukeElytraKick * strength01);
             Kick(LeftElytron, roll: jukeElytraKick * strength01);
             KickLimbs(strength01);
@@ -613,6 +663,8 @@ namespace CosmicShore.Gameplay
             Transforms.Add(Horn);
             Transforms.Add(LeftAntenna);
             Transforms.Add(RightAntenna);
+            Transforms.Add(LeftJet);
+            Transforms.Add(RightJet);
             for (int i = 0; i < LeftLegs.Length; i++) Transforms.Add(LeftLegs[i]);
             for (int i = 0; i < RightLegs.Length; i++) Transforms.Add(RightLegs[i]);
         }

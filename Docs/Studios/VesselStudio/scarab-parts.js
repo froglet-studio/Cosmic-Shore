@@ -1,14 +1,14 @@
 // The Scarab's moving parts: two wing cases, six legs, the horn, two antennae and two nozzles, each on its own springs.
 //   SHIP  what Unity ships: ScarabAnimation (Scarab.prefab's numbers) on AngularSpring, ported line for line.
-//   DASH  lab-only, the design under test (Garrett's ask, through Yash, 2027-01-01): what every part does during a dash, so the flip
-//         and the roll are a creature's move and not one rigid turn. `amount` 0 is exactly what ships.
+//   DASH  what every part does during a dash, so the flip and the roll are a creature's move and not one rigid turn (Garrett's ask,
+//         through Yash, 2027-01-01). Decided here, in Unity since that day (ScarabDashPose.cs). `amount` 0 is the Scarab before it.
 // Pure: no three.js, no randomness. Angles are degrees in UNITY's hull frame (x right, y up, z to the nose; pitch + = nose down,
 // yaw + = nose right, roll + = right side up), so the numbers carry over to C# unchanged. The page mirrors them when it draws.
 (function (root) {
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t, smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
   const SHIP = { elytraFlare: 40, cruiseFlare: 14, sweep: 16, horn: 34, legHang: 42, legTuck: 30, legRow: 26, tuckAt: 0.8, antenna: 16, slipFull: 25, brake: 24, paddle: 22,
     ripple: 10, scan: 18, breathe: 7, idleHz: 0.25, kick: { elytra: 320, leg: 260, antenna: 520 },
-    spring: { horn: [30, 1], wing: [20, 0.95], leg: [12, 0.6], antenna: [22, 0.4], jet: [30, 0.8] } };   // the nozzles are still in Unity: their spring is lab-only
+    spring: { horn: [30, 1], wing: [20, 0.95], leg: [12, 0.6], antenna: [22, 0.4], jet: [30, 0.8] } };   // jet: ScarabAnimation.jetSpring, for the dash only
   const PARTS = ['wing.L', 'wing.R', 'horn', 'antenna.L', 'antenna.R', 'leg.1.L', 'leg.2.L', 'leg.3.L', 'leg.1.R', 'leg.2.R', 'leg.3.R', 'jet.L', 'jet.R'], kindOf = (n) => n.split('.')[0];
 
   // AngularSpring.Step: the closed-form damped spring (zeta <= 1 here), exact at any dt

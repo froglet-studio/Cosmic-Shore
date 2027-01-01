@@ -4,8 +4,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Scarab Studio</title>
 <!-- Scarab Studio, round 5 (Yash, 2027-01-01; asked for by Garrett and Caleb): the Scarab flies exactly as Unity ships it, and a dash UP or
-     DOWN can flip the hull nose over tail instead of rolling it sideways; a diagonal dash blends the two (round 4); every part has its own move in a dash (round 5, scarab-parts.js). Animation only (dashTurn in scarab-sim.js), a design until Yash
-     confirms it here. Round 2 took the page back to the shipped flight. Round 1 (2026-12-31) also flew
+     DOWN flips the hull nose over tail instead of rolling it sideways; a diagonal dash blends the two (round 4); every part has its own move in a dash (round 5, scarab-parts.js). Animation only (dashTurn in scarab-sim.js). Yash
+     confirmed it and it was built in Unity the same day (ScarabDashPose.cs; on Ys-work). Round 2 took the page back to the shipped flight. Round 1 (2026-12-31) also flew
      the Tumble, RT / LT somersaults; the team played it and did not like it, so it was reverted on Ys-work and removed from this page (git:
      8f1f11a71a, 0c06e65ca3). Its simulation is scarab-sim.js: SHIP = what ships, every number naming its asset. -->
 <style>
@@ -154,7 +154,7 @@
     <a class="back" href="index.html">&larr; Vessel Studio</a>
     <h1>Scarab Studio</h1>
     <span class="round">Round 5 · the parts move</span>
-    <p class="sub">The Scarab as Unity ships it: RT is the throttle, LT the drift, the right stick dashes. <b>New to try:</b> a dash left or right rolls sideways, a dash up or down flips nose over tail, and any angle between blends the two, and the wing cases, legs, horn, antennae and nozzles each play their part. Race it on the game's own Scarab Rally courses against AI rivals, or practise in the Ball yard.</p>
+    <p class="sub">The Scarab as Unity ships it: RT is the throttle, LT the drift, the right stick dashes. A dash left or right rolls sideways, a dash up or down flips nose over tail, and any angle between blends the two, and the wing cases, legs, horn, antennae and nozzles each play their part. Race it on the game's own Scarab Rally courses against AI rivals, or practise in the Ball yard.</p>
   </header>
 
   <div class="layout">
@@ -219,8 +219,8 @@
 
       <div class="panel" id="grp-mode">
         <h3>How it flies</h3>
-        <label class="field" title="What the hull does while it dashes up or down. Only the animation changes: the distance, the speed and the Shove stay the same. Left and right always roll sideways. Any angle between blends the two by how far the thumb leans each way: half and half at 45 degrees, mostly flip near the top, mostly roll near the side."><span>Up / down dash</span><select id="vertSel" class="arp-seg"><option value="flip">Flip, nose over tail</option><option value="flat">Flat spin, like a disc</option><option value="roll">Side roll (Unity today)</option></select></label>
-        <div class="rule"><label for="partsAmt" title="How much the wing cases, legs, horn, antennae and nozzles move on their own during a dash (lab-only). 0% is what Unity ships: the parts only twitch as a dash starts. Flight is never affected.">Moving parts in a dash</label><output id="partsO"></output><input type="range" id="partsAmt" min="0" max="1.5" step="0.05"></div>
+        <label class="field" title="What the hull does while it dashes up or down. Only the animation changes: the distance, the speed and the Shove stay the same. Left and right always roll sideways. Any angle between blends the two by how far the thumb leans each way: half and half at 45 degrees, mostly flip near the top, mostly roll near the side."><span>Up / down dash</span><select id="vertSel" class="arp-seg"><option value="flip">Flip, nose over tail</option><option value="flat">Flat spin, like a disc</option><option value="roll">Side roll (before 2027)</option></select></label>
+        <div class="rule"><label for="partsAmt" title="How much the wing cases, legs, horn, antennae and nozzles move on their own during a dash. 100% is what Unity has (ScarabAnimation, Moving parts in a dash); at 0% they only twitch as a dash starts, as they did before 2027. Flight is never affected.">Moving parts in a dash</label><output id="partsO"></output><input type="range" id="partsAmt" min="0" max="1.5" step="0.05"></div>
         <label class="check" title="A viewing aid: time runs at one fifth speed while the hull you are watching dashes, so you can see each part."><input type="checkbox" id="slowDash"> Slow motion while dashing (to look closely)</label>
         <ul class="how" id="modeHow"></ul>
       </div>
@@ -280,7 +280,7 @@
           <ul>
             <li>Flight: <code>ScarabVesselTransformer.cs</code> and <code>Scarab.prefab</code>. RT is an analog throttle: 120 u/s² along the nose, up to 216 u/s (205 at Time 0), and 120 u/s² of drag when you let go. Turn 120°/s plus 0.1 per u/s. Time doubles the acceleration at 10 and gives Snap Dash at 5 (double-tap RT: 500 u/s for 0.4 s, every 5 s).</li>
             <li>LT is the analog drift: turn ×1.4 to ×1.8 while the grip falls from 1 to 0.25.</li>
-            <li>The Juke (right stick): 80 u/s for 0.5 s across your course, no cooldown. In Unity every dash rolls the hull sideways (<code>ScarabJukeController</code>); the flip, the flat spin and the diagonal blend are this page's, to decide. The parts run on Unity's own springs (<code>ScarabAnimation</code>, <code>AngularSpring</code>); what each does during a dash, and the swivelling nozzles, are this page's too. To the rim it also throws the Shove, a plate 45 u in radius every 4.25 s that breaks prisms, kicks balls and takes five element levels off a rival for 4 s.</li>
+            <li>The Juke (right stick): 80 u/s for 0.5 s across your course, no cooldown. The flip, the blend at any angle and what each part does during a dash were decided here and built in Unity from this page (<code>ScarabDashPose</code>, on Ys-work), on Unity's own springs (<code>ScarabAnimation</code>, <code>AngularSpring</code>); the flat spin and the plain side roll stay as choices. To the rim it also throws the Shove, a plate 45 u in radius every 4.25 s that breaks prisms, kicks balls and takes five element levels off a rival for 4 s.</li>
             <li>Switch (A): a 24 u ring 150 u ahead; flown through, it raises a dais of prisms. The dais here is a simple disc, not the game's rosette. One charge, back in 60 s or when threaded.</li>
             <li>Balls: <code>AstroLeagueSettings.asset</code> (300 u/s at most, drag 0.35, a hit adds 2.5×). Nucleus Seeding studs a ball on the nucleus every 14 s, three at most. An omni crystal is forged into a ball.</li>
             <li>Courses: the game's own Track Forge laps (<code>ScarabRallyTrackForge</code>, confirmed on Ys-work 2026-12-31) with the road, the juke walls, the scenery and the ruins the mode lays, compiled and exported by <code>Tools/Build/scarab_rally_lab_export</code>. Broken prisms stay broken for the race here. The AI jukes at a wall by the game's own rule (<code>ScarabRallyRoad.DodgeShove</code>).</li>
