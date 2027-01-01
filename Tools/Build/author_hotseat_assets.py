@@ -47,8 +47,8 @@ EXISTING["NucleusRushCell"] = lib.existing_guid(
 POINT_TARGET = 30        # EndConditionOverridesSO.DefaultHotseatPointTarget
 COMEBACK_RATE = 0.2
 SEATS = 3                # one per colour: every pilot for themselves
-FULL_RADIUS, SMALLEST_RADIUS = 220, 70
-SPAWN_FLOOR = 620        # the ring everyone starts on: the same dash to the seat for all three
+FULL_RADIUS, SMALLEST_RADIUS = 440, 140   # doubled 2027-01-01 (Meshak2002)
+SPAWN_FLOOR = 840        # the ring everyone starts on: the same dash to the seat for all three
 
 for k, p in SCRIPT_PATHS.items():
     g.script_meta(p, G_SCRIPT[k])
@@ -68,8 +68,8 @@ g.emit_asset("Assets/_SO_Assets/Scoring Rules/HotseatScoringRule.asset", G_ASSET
 g.emit_asset("Assets/_SO_Assets/Games/HotseatSettings.asset", G_ASSET["HotseatSettings"],
              lib.header_for(G_SCRIPT["HotseatSettingsSO"], "HotseatSettings") + f"""  fullRadius: {FULL_RADIUS}
   smallestRadius: {SMALLEST_RADIUS}
-  shrinkPerSecond: 22
-  growPerSecond: 12
+  shrinkPerSecond: 44
+  growPerSecond: 24
   secondsPerPoint: 1
   colourEaseSeconds: 0.25
   flareGain: 1.5
