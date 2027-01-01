@@ -46,9 +46,9 @@ namespace CosmicShore.ScriptableObjects
         /// <summary>Nucleus Rush (Brood Rush) wave target used when <see cref="nucleusRushWaveTarget"/> is 0 (auto/default).</summary>
         public const int DefaultBroodRushWaveTarget = 3;
 
-        /// <summary>Hotseat point target used when <see cref="hotseatPointTarget"/> is 0: seconds alone in the nucleus.
-        /// An estimate for a match of about 90 seconds; no timed playtest yet.</summary>
-        public const int DefaultHotseatPointTarget = 30;
+        /// <summary>Hotseat match length in seconds, used when <see cref="hotseatRoundSeconds"/> is 0. Hotseat is TIMED: most
+        /// points at the end wins (Meshak2002, 2027-01-01).</summary>
+        public const int DefaultHotseatRoundSeconds = 180;
 
         /// <summary>Rampage hostile-prism target used when <see cref="rampagePrismTarget"/> is 0 (auto/default),
         /// and when a rung of <see cref="rampagePrismTargetByIntensity"/> authors nothing.</summary>
@@ -524,8 +524,8 @@ namespace CosmicShore.ScriptableObjects
                  "wave every 30s spawn cycle, so 3 ≈ a 1.5–2.5 minute match). 0 = default (3).")]
         [Min(0)] public int nucleusRushWaveTarget = 3;
 
-        [Tooltip("Hotseat: POINTS a pilot needs to win. One point is one second alone in the nucleus. 0 = default 30.")]
-        [Min(0)] public int hotseatPointTarget = 30;
+        [Tooltip("Hotseat: match length in SECONDS. The pilot with the most points at the end wins. 0 = default 180.")]
+        [Min(0)] public int hotseatRoundSeconds = 180;
 
         [Tooltip("Rampage: hostile prisms (another domain's mass) a domain must destroy to win " +
                  "(race to N). 0 = default (2000). The per-intensity list below overrides it.")]
@@ -961,7 +961,7 @@ namespace CosmicShore.ScriptableObjects
         [Min(0)] public int joustCountBuild = 2;
         [Min(0)] public int maelstromWinTargetBuild = 6;
         [Min(0)] public int nucleusRushWaveTargetBuild = 3;
-        [Min(0)] public int hotseatPointTargetBuild = 30;
+        [Min(0)] public int hotseatRoundSecondsBuild = 180;
         [Min(0)] public int rampagePrismTargetBuild = 2000;
         [HideInInspector] public List<int> rampagePrismTargetByIntensityBuild = new() { 2000, 1700, 1300, 1000 };
         [Min(0)] public int cleavePrismTargetBuild = 1000;
@@ -1111,10 +1111,10 @@ namespace CosmicShore.ScriptableObjects
         public int GetBroodRushWaveTarget() =>
             nucleusRushWaveTarget > 0 ? nucleusRushWaveTarget : DefaultBroodRushWaveTarget;
 
-        /// <summary>Hotseat's point target ("first pilot to N"): the configured value, or
-        /// <see cref="DefaultHotseatPointTarget"/>.</summary>
-        public int GetHotseatPointTarget() =>
-            hotseatPointTarget > 0 ? hotseatPointTarget : DefaultHotseatPointTarget;
+        /// <summary>Hotseat's match length in seconds: the configured value, or
+        /// <see cref="DefaultHotseatRoundSeconds"/>.</summary>
+        public int GetHotseatRoundSeconds() =>
+            hotseatRoundSeconds > 0 ? hotseatRoundSeconds : DefaultHotseatRoundSeconds;
 
         /// <summary>
         /// Rampage prism target ("race to N" hostile prisms destroyed): the configured value
@@ -1853,7 +1853,7 @@ namespace CosmicShore.ScriptableObjects
                 GameModes.Scurry => crystalCaptureCrystalCount,
                 GameModes.Joust          => joustCount > 0 ? joustCount : DefaultJoustCount,
                 GameModes.BroodRush               => nucleusRushWaveTarget > 0 ? nucleusRushWaveTarget : DefaultBroodRushWaveTarget,
-                GameModes.Hotseat                 => GetHotseatPointTarget(),
+                // Hotseat is TIMED (hotseatRoundSeconds): no race target, so it is absent here.
                 // Scalar only, as for Cleave below: the real answer is per-intensity
                 // (GetRampagePrismTarget(int)).
                 GameModes.Rampage                   => rampagePrismTarget > 0 ? rampagePrismTarget : DefaultRampagePrismTarget,
@@ -1981,7 +1981,7 @@ namespace CosmicShore.ScriptableObjects
             joustCount == joustCountBuild &&
             maelstromWinTarget == maelstromWinTargetBuild &&
             nucleusRushWaveTarget == nucleusRushWaveTargetBuild &&
-            hotseatPointTarget == hotseatPointTargetBuild &&
+            hotseatRoundSeconds == hotseatRoundSecondsBuild &&
             rampagePrismTarget == rampagePrismTargetBuild &&
             SameInts(rampagePrismTargetByIntensity, rampagePrismTargetByIntensityBuild) &&
             cleavePrismTarget == cleavePrismTargetBuild &&
@@ -2085,7 +2085,7 @@ namespace CosmicShore.ScriptableObjects
             joustCount = joustCountBuild;
             maelstromWinTarget = maelstromWinTargetBuild;
             nucleusRushWaveTarget = nucleusRushWaveTargetBuild;
-            hotseatPointTarget = hotseatPointTargetBuild;
+            hotseatRoundSeconds = hotseatRoundSecondsBuild;
             rampagePrismTarget = rampagePrismTargetBuild;
             rampagePrismTargetByIntensity = CopyInts(rampagePrismTargetByIntensityBuild);
             cleavePrismTarget = cleavePrismTargetBuild;
@@ -2190,7 +2190,7 @@ namespace CosmicShore.ScriptableObjects
             joustCountBuild = joustCount;
             maelstromWinTargetBuild = maelstromWinTarget;
             nucleusRushWaveTargetBuild = nucleusRushWaveTarget;
-            hotseatPointTargetBuild = hotseatPointTarget;
+            hotseatRoundSecondsBuild = hotseatRoundSeconds;
             rampagePrismTargetBuild = rampagePrismTarget;
             rampagePrismTargetByIntensityBuild = CopyInts(rampagePrismTargetByIntensity);
             cleavePrismTargetBuild = cleavePrismTarget;

@@ -25,7 +25,7 @@ MonoBehaviour:
     idleSeconds: 60
     repeatWhileIdle: 1
   - situation: 213
-    messageTemplate: 'Two inside: nobody scores'
+    messageTemplate: 'Rival inside: the closest to the center scores'
     tintWithDomainColor: 0
     useDomainColoredNames: 0
     alpha: 1
@@ -35,7 +35,7 @@ MonoBehaviour:
     idleSeconds: 60
     repeatWhileIdle: 1
   - situation: 214
-    messageTemplate: 'Chase the nucleus and be the only one in it'
+    messageTemplate: 'Get in the nucleus and stay closest to its center'
     tintWithDomainColor: 0
     useDomainColoredNames: 0
     alpha: 1

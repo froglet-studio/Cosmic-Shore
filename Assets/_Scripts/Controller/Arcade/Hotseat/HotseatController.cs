@@ -10,10 +10,10 @@ using UnityEngine;
 namespace CosmicShore.Gameplay
 {
     /// <summary>
-    /// Hotseat (HOTSEAT.md), a PARTY game: one nucleus, three pilots, each on a colour of their own. Alone inside the
-    /// nucleus you score a point a second; with a rival inside nobody does. The nucleus travels an irregular loop through
-    /// obstacles (HotseatController.Course.cs)
-    /// (<see cref="HotseatRules"/>). First to the target wins.
+    /// Hotseat (HOTSEAT.md), a PARTY game: one nucleus, three pilots, each on a colour of their own. Whoever is
+    /// inside the nucleus and nearest its centre scores a point a second (<see cref="HotseatRules"/>). The nucleus travels an
+    /// irregular loop through obstacles (HotseatController.Course.cs). Most points when the clock runs out wins; level on
+    /// points, whoever is nearest the centre then.
     ///
     /// <para>The server decides who is inside and the score; every peer shows the holder on the cell's own nucleus,
     /// which glows in the free-to-take colour while nobody has it (<see cref="Cell.ShowControlAsGoal"/>). Mass laid inside claims nothing here, which is
@@ -31,10 +31,9 @@ namespace CosmicShore.Gameplay
         readonly NetworkVariable<Domains> n_Holder = new(Domains.Blue);
 
         readonly Dictionary<string, float> _heldSeconds = new();
-        readonly Dictionary<string, int> _entries = new();
-        int _entryCount;
         bool _finalResultsSent;
         bool _seatOpen;              // server: the turn is live and the seat is scoring
+        float _untilLook;            // server: seconds to the next look at who is nearest
         bool _contestTold;
         Domains _lastHolderTold = Domains.Blue;
         float _nextTakenToastAt;
@@ -105,8 +104,7 @@ namespace CosmicShore.Gameplay
             if (!IsServer) return;
 
             _heldSeconds.Clear();
-            _entries.Clear();
-            _entryCount = 0;
+            _untilLook = 0f;
             _contestTold = false;
             _lastHolderTold = Domains.Blue;
             _nextTakenToastAt = 0f;
@@ -117,40 +115,48 @@ namespace CosmicShore.Gameplay
 
         void TickSeat(float dt)
         {
-            int inside = 0, newest = 0;
-            IPlayer last = null;
+            _untilLook -= dt;
+            if (_untilLook > 0f) return;
+            _untilLook += settings.lookSeconds;
+
+            Vector3 centre = arenaCell.NucleusCentre;
+            int inside = 0;
+            float nearest = float.MaxValue;
+            IPlayer first = null;
             var players = gameData.Players;
             for (int i = 0; i < players.Count; i++)
             {
                 var hull = players[i]?.Vessel?.Transform;
-                if (!hull) continue;
-                int entry = EntryOf(players[i], hull.position);
-                if (!arenaCell.IsInsideNucleus(hull.position)) continue;
+                if (!hull || !arenaCell.IsInsideNucleus(hull.position)) continue;
                 inside++;
-                if (entry < newest) continue;
-                newest = entry;
-                last = players[i];
+                float distance = Vector3.Distance(hull.position, centre);
+                if (distance >= nearest) continue;
+                nearest = distance;
+                first = players[i];
             }
 
-            var holder = HotseatRules.Holder(inside, last?.Domain ?? Domains.Blue, settings.contest);
+            var holder = first?.Domain ?? Domains.Blue;
             if (n_Holder.Value != holder) n_Holder.Value = holder;
-            if (holder != Domains.Blue) PayHolder(last, dt);
+            if (first != null) PayHolder(first, settings.lookSeconds);
 
-            if (HotseatRules.IsContested(inside) && !_contestTold)
+            if (inside > 1 && !_contestTold)
             {
                 _contestTold = true;
                 AnnounceContested_ClientRpc();
             }
         }
 
-        /// <summary>When this pilot last flew in, as a running number; 0 once it has got clear of the nucleus.</summary>
-        int EntryOf(IPlayer pilot, Vector3 position)
+        /// <summary>Level on points, whoever is nearest the centre now wins, inside the nucleus or not.</summary>
+        void AddTiebreak()
         {
-            _entries.TryGetValue(pilot.Name, out int entry);
-            if (entry == 0 && arenaCell.IsInsideNucleus(position)) _entries[pilot.Name] = entry = ++_entryCount;
-            else if (entry != 0 && Vector3.Distance(position, arenaCell.NucleusCentre) > settings.nucleusRadius + settings.leaveDistance)
-                _entries[pilot.Name] = entry = 0;
-            return entry;
+            Vector3 centre = arenaCell.NucleusCentre;
+            var order = gameData.Players.Where(p => p?.Vessel?.Transform)
+                .OrderBy(p => Vector3.Distance(p.Vessel.Transform.position, centre)).ToList();
+            for (int i = 0; i < order.Count; i++)
+            {
+                var stats = gameData.RoundStatsList.FirstOrDefault(s => s != null && s.Name == order[i].Name);
+                if (stats != null) stats.Score += HotseatRules.Tiebreak(i);
+            }
         }
 
         void PayHolder(IPlayer holder, float dt)
@@ -186,6 +192,9 @@ namespace CosmicShore.Gameplay
             if (!IsServer || _finalResultsSent) return;
             if (gameData.RoundStatsList == null || gameData.RoundStatsList.Count == 0) return;
 
+            // Scores first: they carry the tiebreak the winner is read from.
+            rule.AssignScores(gameData, Domains.Blue, 0f);
+            AddTiebreak();
             var winner = rule.ResolveWinner(gameData);
             var winnerStats = gameData.RoundStatsList.FirstOrDefault(s => s != null && s.Domain == winner);
             if (winner == Domains.Blue || winnerStats == null) return;
@@ -193,12 +202,12 @@ namespace CosmicShore.Gameplay
             _finalResultsSent = true;
             _seatOpen = false;
             ReleaseAI();
-            rule.AssignScores(gameData, winner, 0f);
 
             var stats = gameData.RoundStatsList.Where(s => s != null).ToList();
             SyncFinalScores_ClientRpc(
                 stats.Select(s => new FixedString64Bytes(s.Name)).ToArray(),
                 stats.Select(s => s.GoalsScored).ToArray(),
+                stats.Select(s => s.Score).ToArray(),
                 stats.Select(s => (int)s.Domain).ToArray(),
                 new FixedString64Bytes(winnerStats.Name), (int)winner);
         }
@@ -211,7 +220,7 @@ namespace CosmicShore.Gameplay
         }
 
         [ClientRpc]
-        void SyncFinalScores_ClientRpc(FixedString64Bytes[] names, int[] points, int[] domains,
+        void SyncFinalScores_ClientRpc(FixedString64Bytes[] names, int[] points, float[] scores, int[] domains,
             FixedString64Bytes winnerName, int winnerDomain)
         {
             for (int i = 0; i < names.Length; i++)
@@ -225,7 +234,7 @@ namespace CosmicShore.Gameplay
                 }
                 stat.Domain = (Domains)domains[i];
                 stat.GoalsScored = points[i];
-                stat.Score = points[i];
+                stat.Score = scores[i];
             }
 
             gameData.WinnerName = winnerName.ToString();

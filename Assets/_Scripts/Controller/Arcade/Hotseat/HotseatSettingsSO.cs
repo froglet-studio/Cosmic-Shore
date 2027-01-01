@@ -3,20 +3,28 @@ using UnityEngine;
 
 namespace CosmicShore.Gameplay
 {
-    /// <summary>Who scores while two or more pilots are inside the nucleus.</summary>
-    public enum HotseatContest
+    /// <summary>How well an AI of one difficulty reads the nucleus. It changes what the AI believes, never its stick or hull.</summary>
+    [System.Serializable]
+    public struct HotseatSkill
     {
-        NobodyScores = 0,
-        NewestTakesIt = 1,
+        [Tooltip("Seconds late it sees where the nucleus is. The faster the nucleus flies, the farther off this puts it.")]
+        [Range(0f, 3f)] public float seesLate;
+        [Tooltip("How far off it can misjudge the centre, as a share of the nucleus's radius. It misjudges afresh every few seconds.")]
+        [Range(0f, 1.5f)] public float misjudges;
+        [Tooltip("Seconds of flight ahead it looks for obstacles.")]
+        [Range(0f, 4f)] public float looksAhead;
     }
 
-    /// <summary>Hotseat's tunable numbers. The point target is the End Game Conditions window's, never here.</summary>
+    /// <summary>Hotseat's tunable numbers. The match length is the End Game Conditions window's, never here.</summary>
     [CreateAssetMenu(menuName = "ScriptableObjects/Games/Hotseat Settings", fileName = "HotseatSettings")]
     public class HotseatSettingsSO : ScriptableObject
     {
         [Header("The seat (the nucleus, world units)")]
         [Tooltip("Its radius. It never changes during a match.")]
         [Min(10f)] public float nucleusRadius = 440f;
+
+        [Tooltip("The small cage that marks its centre, as a share of that radius. 0: none.")]
+        [Range(0f, 0.5f)] public float coreShare = 0.08f;
 
         [Header("The path (a new closed, irregular loop every match)")]
         [Tooltip("How fast the nucleus sets off, units a second. Most ships cruise at about 60.")]
@@ -43,13 +51,11 @@ namespace CosmicShore.Gameplay
         [Min(0f)] public float startClearRadius = 900f;
 
         [Header("Scoring")]
-        [Tooltip("Seconds alone in the seat for one point.")]
+        [Tooltip("Seconds nearest the centre, inside the nucleus, for one point.")]
         [Min(0.1f)] public float secondsPerPoint = 1f;
 
-        [Tooltip("With two or more inside. Nobody Scores: they block each other. Newest Takes It: the last to fly in has it, and a robbed pilot has to fly out and come back in.")]
-        public HotseatContest contest = HotseatContest.NewestTakesIt;
-        [Tooltip("Newest Takes It: how far past the edge a pilot has to get before flying in counts again.")]
-        [Min(0f)] public float leaveDistance = 120f;
+        [Tooltip("How often the game looks at who is nearest. The nucleus can change colour this often, so keep it slow enough not to flash.")]
+        [Min(0.35f)] public float lookSeconds = 0.5f;
 
         [Header("Feedback")]
         [Tooltip("How brightly the nucleus glows while nobody has it, in the colour set's free-to-take colour (1: the plain cage).")]
@@ -62,25 +68,32 @@ namespace CosmicShore.Gameplay
         [Min(0f)] public float flareGain = 1.5f;
         [Min(0f)] public float flareSeconds = 0.6f;
         [Tooltip("The least seconds between two 'took the seat' toasts.")]
-        [Min(0f)] public float takenToastSeconds = 4f;
+        [Min(0f)] public float takenToastSeconds = 10f;
 
         [Header("AI")]
         [Tooltip("Outside the nucleus, an AI aims where the nucleus will be when it can get there, at most this many seconds ahead. Long enough lets a slow ship cut across the loop and wait.")]
         [Min(0f)] public float aiLeadSeconds = 90f;
-        [Tooltip("Inside, each AI keeps its own spot this share of the radius off the centre, so they do not stack up.")]
-        [Range(0f, 0.8f)] public float aiStationShare = 0.35f;
-        [Tooltip("Inside, how hard an AI flies back to its spot: units a second for each unit it is off.")]
-        [Range(0.1f, 3f)] public float aiPullPerSecond = 0.6f;
+        [Tooltip("Inside, an AI flies to be on the centre in this many seconds. Shorter is sharper; too short and a heavy ship swings past.")]
+        [Range(0.3f, 5f)] public float aiCatchUpSeconds = 1.3f;
         [Tooltip("The slowest an AI flies inside: under this a hull cannot turn.")]
         [Min(0f)] public float aiSlowest = 30f;
-        [Tooltip("Robbed, an AI too slow to get ahead of the nucleus waits this long before it flies out to come in again.")]
-        [Min(0f)] public float aiPatienceSeconds = 3f;
-        [Tooltip("Robbed, an AI flies out this much faster than the nucleus, units a second.")]
-        [Min(0f)] public float aiLeaveSpeed = 120f;
         [Tooltip("How gently an AI works its throttle: speed it is off by, units a second, from half to full.")]
         [Min(1f)] public float aiThrottleBand = 40f;
-        [Tooltip("Seconds of flight ahead an AI looks for obstacles.")]
-        [Range(0.2f, 4f)] public float aiLookSeconds = 1.5f;
+        [Tooltip("An AI misjudges the centre afresh this often, seconds.")]
+        [Min(0.5f)] public float aiMisjudgeSeconds = 3f;
+        [Tooltip("The launch screen's AI difficulty.")]
+        public HotseatSkill easy = new() { seesLate = 1f, misjudges = 0.8f, looksAhead = 0.5f };
+        public HotseatSkill medium = new() { seesLate = 0.5f, misjudges = 0.45f, looksAhead = 0.9f };
+        public HotseatSkill hard = new() { seesLate = 0.2f, misjudges = 0.2f, looksAhead = 1.2f };
+        public HotseatSkill legendary = new() { looksAhead = 1.5f };
+
+        public HotseatSkill SkillFor(AIDifficulty level) => AIDifficultyRules.Resolve(level) switch
+        {
+            AIDifficulty.Easy => easy,
+            AIDifficulty.Hard => hard,
+            AIDifficulty.Legendary => legendary,
+            _ => medium,
+        };
 
         [Header("Testing")]
         [Tooltip("Editor and development builds only: the AI flies your ship too, and the left and right arrows move the camera from ship to ship.")]

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Authors every serialized asset Hotseat needs (GameModes.Hotseat = 130), the one-nucleus PARTY game: three pilots, each
-on a colour of their own, and only a pilot alone inside the nucleus scores. See
+on a colour of their own, and whoever is inside the nucleus and nearest its centre scores. See
 Assets/_Scripts/Controller/Arcade/HOTSEAT.md.
 
 The arena is a wide cell of its own (the nucleus travels), in a scene cloned from MinigameBroodRush
@@ -51,8 +51,8 @@ EXISTING["Event_OnFaunaWaveSpawned"] = lib.existing_guid("Assets/_SO_Assets/Cell
 EXISTING["NucleusRushCell"] = lib.existing_guid(
     "Assets/_SO_Assets/Cell Configs/Nucleus Rush Cell/Nucleus Rush Cell Config.asset")
 
-POINT_TARGET = 30        # EndConditionOverridesSO.DefaultHotseatPointTarget
-COMEBACK_RATE = 0.2
+ROUND_SECONDS = 180      # EndConditionOverridesSO.DefaultHotseatRoundSeconds
+COMEBACK_RATE = 0.1
 SEATS = 3                # one per colour: every pilot for themselves
 RADIUS = 440             # it never changes during a match (Meshak2002, 2027-01-01)
 SPAWN_FLOOR = 840        # the ring everyone starts on: the same dash to the seat for all three
@@ -71,6 +71,8 @@ g.emit_asset("Assets/_SO_Assets/Scoring Rules/HotseatScoringRule.asset", G_ASSET
   defeatHeader: DEFEAT
   revealWonLine: WON BY {diff}
   revealLostLine: LOST BY {diff}
+  revealWonTieLine: TIED - YOU WERE CLOSER
+  revealLostTieLine: TIED - THEY WERE CLOSER
   pilotScoreText: '{score}'
 """)
 
@@ -104,6 +106,7 @@ g.emit_asset(f"{CELL_DIR}/Hotseat Cell Config.asset", G_ASSET["HotseatCellConfig
 
 g.emit_asset("Assets/_SO_Assets/Games/HotseatSettings.asset", G_ASSET["HotseatSettings"],
              lib.header_for(G_SCRIPT["HotseatSettingsSO"], "HotseatSettings") + f"""  nucleusRadius: {RADIUS}
+  coreShare: 0.08
   startSpeed: 50
   topSpeed: 200
   secondsToTopSpeed: 180
@@ -115,22 +118,34 @@ g.emit_asset("Assets/_SO_Assets/Games/HotseatSettings.asset", G_ASSET["HotseatSe
   obstacleScatter: 1000
   startClearRadius: {START_CLEAR}
   secondsPerPoint: 1
-  contest: 0
-  leaveDistance: 120
+  lookSeconds: 0.5
   freeGlow: 6
   heldGlow: 12
   colourEaseSeconds: 0.25
   flareGain: 1.5
   flareSeconds: 0.6
-  takenToastSeconds: 4
+  takenToastSeconds: 10
   aiLeadSeconds: 90
-  aiStationShare: 0.35
-  aiPullPerSecond: 0.6
+  aiCatchUpSeconds: 1.3
   aiSlowest: 30
-  aiPatienceSeconds: 3
-  aiLeaveSpeed: 120
   aiThrottleBand: 40
-  aiLookSeconds: 1.5
+  aiMisjudgeSeconds: 3
+  easy:
+    seesLate: 1
+    misjudges: 0.8
+    looksAhead: 0.5
+  medium:
+    seesLate: 0.5
+    misjudges: 0.45
+    looksAhead: 0.9
+  hard:
+    seesLate: 0.2
+    misjudges: 0.2
+    looksAhead: 1.2
+  legendary:
+    seesLate: 0
+    misjudges: 0
+    looksAhead: 1.5
   watchAI: 0
 """)
 
@@ -146,15 +161,16 @@ TOO_SMALL = {lib.existing_guid(f"Assets/_SO_Assets/Classes/SO_Class_{n}.asset") 
 # Slower than the nucleus even as it sets off (18 to 43 units a second in AI hands, 2027-01-01).
 TOO_SLOW = {lib.existing_guid(f"Assets/_SO_Assets/Classes/SO_Class_{n}.asset") for n in ("Wrasse", "Shrike", "Honeyguide", "Jacks")}
 # The hulls an AI can fight for a nucleus that outruns most of the fleet with (measured over 20 AI matches, 2027-01-01).
+# Not the Rhino: in AI hands it holds the centre so well that it won 147-19-12.
 ai_hulls = "".join(f"  - {{fileID: 11400000, guid: {lib.existing_guid(f'Assets/_SO_Assets/Classes/SO_Class_{n}.asset')}, type: 2}}\n"
-                   for n in ("Rhino", "Serpent", "Scarab", "Sparrow", "BrittleStar", "Swordfish"))
+                   for n in ("Serpent", "Scarab", "Sparrow", "BrittleStar", "Swordfish"))
 hulls = "".join(f"  - {{fileID: 11400000, guid: {c}, type: 2}}\n" for c in classes if c in flown - TOO_SMALL - TOO_SLOW)
 g.emit_asset("Assets/_SO_Assets/Games/ArcadeGameHotseat.asset", G_ASSET["ArcadeGameHotseat"],
              lib.header_for(EXISTING["SO_ArcadeGame"], "ArcadeGameHotseat") + f"""  Mode: {MODE_ID}
   IsMultiplayer: 1
   DisplayName: Hotseat
-  Description: 'One moving nucleus, three pilots, no teams. It flies a winding loop through walls and rocks that slow you down. Chase it and be the ONLY one inside to score a point every second. If a rival gets in, nobody scores until one of you leaves. First to {POINT_TARGET} wins. PARTY RULES: the nucleus moves, being inside it is what counts where the HyperSea counts the mass you lay, and no two pilots fly the same ship.'
-  ShortDescription: Chase the nucleus and be the only one in it. First to {POINT_TARGET}.
+  Description: 'One moving nucleus, three pilots, no teams. It flies a winding loop through walls and rocks that slow you down. Get inside and stay closest to its center. Every second, whoever is closest scores a point. Most points after 3 minutes wins, and a tie goes to whoever is closest at the end. PARTY RULES: the nucleus moves, being inside it is what counts where the HyperSea counts the mass you lay, and no two pilots fly the same ship.'
+  ShortDescription: Chase the nucleus and stay closest to its center. 3 minutes.
   IconActive: {{fileID: 21300000, guid: {EXISTING['IconActive']}, type: 3}}
   IconInactive: {{fileID: 21300000, guid: {EXISTING['IconInactive']}, type: 3}}
   CardBackground: {{fileID: 21300000, guid: {lib.card_background('Hotseat')}, type: 3}}
@@ -177,8 +193,8 @@ g.emit_asset("Assets/_SO_Assets/Games/ArcadeGameHotseat.asset", G_ASSET["ArcadeG
 g.emit_asset("Assets/_SO_Assets/Game Toasts/GameToastConfig_Hotseat.asset", G_ASSET["GameToastConfigHotseat"],
              lib.header_for(EXISTING["GameToastConfigSO"], "GameToastConfig_Hotseat") + f"  gameMode: {MODE_ID}\n  toasts:\n" +
              lib.toast(212, "<b>{0}</b> has the nucleus", tint_domain=1, domain_names=0) +
-             lib.toast(213, "Two inside: nobody scores", domain_names=0) +
-             lib.toast(214, "Chase the nucleus and be the only one in it", domain_names=0) +
+             lib.toast(213, "Rival inside: the closest to the center scores", domain_names=0) +
+             lib.toast(214, "Get in the nucleus and stay closest to its center", domain_names=0) +
              lib.toast(30, "Comeback system is on", domain_names=0, alpha=0.9))
 g.register_toast_config(G_ASSET["GameToastConfigHotseat"])
 
@@ -190,7 +206,7 @@ g.emit_asset("Assets/_SO_Assets/Mode Previews/ModePreview_Hotseat.asset", G_ASSE
   StructurePrefab: {{fileID: 0}}
   TrackSpawnablesByIntensity: []
   Vessel: -1
-  ObjectiveText: Hold the nucleus alone.
+  ObjectiveText: Stay closest to the center of the nucleus.
   ObjectiveMetric: 15
   ObjectiveTarget: 0
   DurationSeconds: 60
@@ -228,10 +244,10 @@ g.emit_scene("MinigameHotseat", G_ASSET["MinigameHotseat.unity"], scene)
 g.register_arcade_card(G_ASSET["ArcadeGameHotseat"])
 g.register_always_unlocked()
 g.register_build_scene("MinigameBroodRush", "MinigameHotseat", G_ASSET["MinigameHotseat.unity"])
-g.set_end_condition("hotseatPointTarget", after="nucleusRushWaveTarget", value=POINT_TARGET)
+g.set_end_condition("hotseatRoundSeconds", after="nucleusRushWaveTarget", value=ROUND_SECONDS)
 
-if 0.25 * POINT_TARGET * COMEBACK_RATE < 1:
-    errors.append(f"comeback rate {COMEBACK_RATE}: a quarter-of-target deficit buys under one element level")
+if 0.25 * ROUND_SECONDS / SEATS * COMEBACK_RATE < 1:
+    errors.append(f"comeback rate {COMEBACK_RATE}: a deficit of a quarter of an even share buys under one element level")
 if hulls.count("guid:") < SEATS:
     errors.append("fewer hulls than seats: no-repeat ships could not fill the match")
 if START_CLEAR <= SPAWN_FLOOR:

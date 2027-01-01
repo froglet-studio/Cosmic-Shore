@@ -408,9 +408,9 @@ namespace CosmicShore.Data
         // 130 (the controller samples it: a timed mode has no target). Posted to the LOCAL pilot only.
         UndermineHint = 211,            // once, at the start: build with trail and portals, tunnel to raid
         // Hotseat (_Scripts/Controller/Arcade/HOTSEAT.md).
-        HotseatTaken = 212,             // {0} = the pilot who is alone in the nucleus now; tinted with their colour
+        HotseatTaken = 212,             // {0} = the pilot nearest the centre of the nucleus now; tinted with their colour
         HotseatContested = 213,         // once a match, the first time two pilots are inside
-        HotseatHint = 214,              // once, at the start: be the only one in the nucleus
+        HotseatHint = 214,              // once, at the start: stay nearest the nucleus's centre
 
         // THE MENTOR'S IN-GAME TIPS. Shared (authored in the shared config), said ONCE PER ACCOUNT
         // (remembered in the Mentor's seen tips, DrillProgressStore), posted to the LOCAL pilot only.

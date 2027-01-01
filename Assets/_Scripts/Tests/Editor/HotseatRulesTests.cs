@@ -4,21 +4,16 @@ using NUnit.Framework;
 
 namespace CosmicShore.Tests
 {
-    /// <summary>Hotseat's rules (HOTSEAT.md): only a pilot alone scores.</summary>
+    /// <summary>Hotseat's rules (HOTSEAT.md): the clock ends it, and a tie goes to the nearest.</summary>
     public class HotseatRulesTests
     {
-        [TestCase(0, Domains.Blue)]
-        [TestCase(1, Domains.Ruby)]
-        [TestCase(2, Domains.Blue)]
-        [TestCase(3, Domains.Blue)]
-        public void OnlyAPilotAloneHoldsTheSeat(int inside, Domains expected) =>
-            Assert.AreEqual(expected, HotseatRules.Holder(inside, Domains.Ruby, HotseatContest.NobodyScores));
-
-        [TestCase(0, Domains.Blue)]
-        [TestCase(1, Domains.Ruby)]
-        [TestCase(3, Domains.Ruby)]
-        public void TheNewestInsideTakesTheSeat(int inside, Domains expected) =>
-            Assert.AreEqual(expected, HotseatRules.Holder(inside, Domains.Ruby, HotseatContest.NewestTakesIt));
+        [Test]
+        public void TheTiebreakRanksByNearness_AndNeverShowsInTheScore()
+        {
+            Assert.Greater(HotseatRules.Tiebreak(0), HotseatRules.Tiebreak(1));
+            Assert.Greater(HotseatRules.Tiebreak(1), HotseatRules.Tiebreak(2));
+            Assert.AreEqual(61, UnityEngine.Mathf.RoundToInt(61f + HotseatRules.Tiebreak(0)));
+        }
 
         [Test]
         public void TheNucleusGainsSpeedSteadily_AndStopsAtItsTop()

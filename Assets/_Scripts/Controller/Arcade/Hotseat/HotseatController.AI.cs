@@ -5,8 +5,9 @@ using UnityEngine;
 namespace CosmicShore.Gameplay
 {
     /// <summary>
-    /// Hotseat's AI (HOTSEAT.md), server only: meet the nucleus on its path, brake in time, and ride along inside it,
-    /// flying round the obstacles. It writes what a pilot can press, the stick and the throttle, through
+    /// Hotseat's AI (HOTSEAT.md), server only: meet the nucleus on its path, brake in time, and ride along as near its
+    /// centre as it can, flying round the obstacles. A weaker AI flies the same way to a centre it has read late or wrong
+    /// (<see cref="HotseatSkill"/>). It writes what a pilot can press, the stick and the throttle, through
     /// <see cref="AIPilot"/>'s hooks; every hull's own autopilot keeps its abilities. The platform's break-off is off here:
     /// it turned a hull that had just arrived round and sent it thousands of units out again.
     /// </summary>
@@ -18,20 +19,20 @@ namespace CosmicShore.Gameplay
         static readonly RaycastHit[] s_hits = new RaycastHit[16];
         static int s_prismMask = -1;
 
-        /// <summary>One AI's memory: how well its hull brakes, learned as it flies, and its spot inside the nucleus.</summary>
+        /// <summary>One AI's memory: how well its hull brakes, learned as it flies, and where it thinks the centre is.</summary>
         sealed class SeatPilot
         {
             public float Brake = FirstBrakeGuess;
             public float LastSpeed = -1f;
             public float Wanted;
             public float Throttle = 1f;
-            public float Fastest;               // the most speed it has shown
             public float Pace = 60f;            // the speed it has been making lately, outside the nucleus
             public float MeetIn;                // seconds until it can get to the nucleus, worked out a few times a second
             public float NextLookAt;
-            public bool Leaving;                // robbed: on its way out, to fly in again
-            public float RobbedFor;
-            public Vector3 Station;             // off the centre, as a share of the radius
+            public HotseatSkill Skill;
+            public System.Random Dice;
+            public Vector3 Error, NextError;    // how far off it has the centre, as a share of the radius, and where that is heading
+            public float NextErrorAt;
         }
 
         readonly Dictionary<AIPilot, SeatPilot> _seatPilots = new();
@@ -50,11 +51,17 @@ namespace CosmicShore.Gameplay
         {
             var pilot = player?.Vessel?.VesselStatus?.AIPilot;
             if (!IsServer || !pilot) return false;
-            var mind = new SeatPilot { Station = Quaternion.Euler(0f, 137f * _seatPilots.Count, 0f) * Vector3.right * settings.aiStationShare };
+            var mind = new SeatPilot
+            {
+                Skill = settings.SkillFor(gameData.AIDifficultyFor(player)),
+                Dice = new System.Random(unchecked(System.Environment.TickCount * 31 + pilot.GetInstanceID())),
+            };
             _seatPilots[pilot] = mind;
             pilot.SetExternalTargetProvider(() => AimFor(player, pilot, mind));
             pilot.SetThrottleProvider(() => mind.Throttle);
-            pilot.SetEmergencySteerProvider(DodgeObstacle);
+            pilot.SetEmergencySteerProvider((Vector3 position, Vector3 velocity, Vector3 forward, out Vector3 steerTo) =>
+                DodgeObstacle(mind, position, velocity, forward, out steerTo));
+            pilot.SetTargetBelief(null);        // the mistakes are this mode's own, sized to the nucleus
             return true;
         }
 
@@ -72,43 +79,27 @@ namespace CosmicShore.Gameplay
         Vector3 AimFor(IPlayer player, AIPilot pilot, SeatPilot mind)
         {
             pilot.MarkAimAsPathLead();          // no break-off: the nucleus is somewhere to stay, not to fly through
-            Vector3 centre = arenaCell.NucleusCentre;
+            Misjudge(mind);
+            Vector3 centre = BelievedCentre(mind, 0f);
             var hull = player.Vessel?.Transform;
             if (!hull) return centre;
 
             float speed = player.Vessel.VesselStatus.Speed;
             FeelBrakes(mind, speed, Time.deltaTime);
-            mind.Fastest = Mathf.Max(mind.Fastest, speed);
             Vector3 drift = NucleusVelocity;
-            Vector3 station = centre + mind.Station * settings.nucleusRadius;
-            float distance = Vector3.Distance(hull.position, centre);
-
-            bool robbed = settings.contest == HotseatContest.NewestTakesIt && n_Holder.Value != Domains.Blue &&
-                          n_Holder.Value != player.Domain && arenaCell.IsInsideNucleus(hull.position);
-            mind.RobbedFor = robbed ? mind.RobbedFor + Time.deltaTime : 0f;
-            // Fast enough to get ahead of it: go at once. Too slow: give the holder a moment to leave first.
-            bool canLead = mind.Fastest > drift.magnitude * 1.3f;
-            if (robbed && (canLead || mind.RobbedFor > settings.aiPatienceSeconds)) mind.Leaving = true;
-            if (distance > settings.nucleusRadius + settings.leaveDistance || n_Holder.Value == player.Domain) mind.Leaving = false;
 
             Vector3 aim;
-            if (mind.Leaving)
+            if (arenaCell.IsInsideNucleus(hull.position))
             {
-                // Out by the front, where the nucleus comes to meet it again; a hull it outruns takes the nearest way out.
-                Vector3 outward = (hull.position - centre).normalized + hull.forward * 0.3f;
-                if (canLead) outward += drift.normalized * 0.7f;
-                aim = hull.position + (outward.sqrMagnitude > 0.01f ? outward.normalized : hull.forward) * 200f;
-                mind.Wanted = drift.magnitude + settings.aiLeaveSpeed;
-            }
-            else if (arenaCell.IsInsideNucleus(hull.position))
-            {
-                Vector3 wanted = HotseatFlight.HoldVelocity(hull.position, station, drift, settings.aiPullPerSecond);
+                Vector3 wanted = HotseatFlight.HoldVelocity(hull.position,
+                    BelievedCentre(mind, settings.aiCatchUpSeconds), settings.aiCatchUpSeconds);
                 mind.Wanted = Mathf.Max(wanted.magnitude, settings.aiSlowest);
                 aim = hull.position + (wanted.sqrMagnitude > 1f ? wanted.normalized : hull.forward) * 200f;
             }
             else
             {
-                mind.Wanted = HotseatFlight.ApproachSpeed(distance, settings.nucleusRadius * 0.6f, drift.magnitude, mind.Brake);
+                mind.Wanted = HotseatFlight.ApproachSpeed(Vector3.Distance(hull.position, centre),
+                    settings.nucleusRadius * 0.6f, drift.magnitude, mind.Brake);
                 mind.Pace = Mathf.Lerp(mind.Pace, speed, 0.5f * Time.deltaTime);
                 if (Time.time >= mind.NextLookAt)
                 {
@@ -116,11 +107,28 @@ namespace CosmicShore.Gameplay
                     mind.MeetIn = HotseatFlight.MeetIn(hull.position, _nucleusIn ??= NucleusCentreIn,
                         Mathf.Max(15f, mind.Pace), settings.nucleusRadius * 0.85f, settings.aiLeadSeconds);
                 }
-                aim = NucleusCentreIn(mind.MeetIn);
+                aim = BelievedCentre(mind, mind.MeetIn);
             }
             mind.Throttle = HotseatFlight.Throttle(speed, mind.Wanted, settings.aiThrottleBand);
             return aim;
         }
+
+        /// <summary>Where this pilot thinks the centre will be in <paramref name="seconds"/>: seen late, and off to one side.</summary>
+        Vector3 BelievedCentre(SeatPilot mind, float seconds) =>
+            NucleusCentreIn(seconds - mind.Skill.seesLate) + mind.Error * settings.nucleusRadius;
+
+        void Misjudge(SeatPilot mind)
+        {
+            if (Time.time >= mind.NextErrorAt)
+            {
+                mind.NextErrorAt = Time.time + settings.aiMisjudgeSeconds * (0.5f + (float)mind.Dice.NextDouble());
+                mind.NextError = new Vector3(Roll(mind), Roll(mind), Roll(mind)).normalized
+                                 * (mind.Skill.misjudges * (float)mind.Dice.NextDouble());
+            }
+            mind.Error = Vector3.Lerp(mind.Error, mind.NextError, 1.5f * Time.deltaTime);
+        }
+
+        static float Roll(SeatPilot mind) => (float)mind.Dice.NextDouble() * 2f - 1f;
 
         /// <summary>Learn how fast this hull slows with its throttle shut: they differ twentyfold across the fleet.</summary>
         static void FeelBrakes(SeatPilot mind, float speed, float dt)
@@ -134,15 +142,15 @@ namespace CosmicShore.Gameplay
         }
 
         /// <summary>An obstacle dead ahead: round it, on the side that is nearer clear.</summary>
-        bool DodgeObstacle(Vector3 position, Vector3 velocity, Vector3 forward, out Vector3 steerTo)
+        bool DodgeObstacle(SeatPilot mind, Vector3 position, Vector3 velocity, Vector3 forward, out Vector3 steerTo)
         {
             steerTo = default;
             float speed = velocity.magnitude;
-            if (speed < 5f || _obstacleCentres.Count == 0) return false;
+            if (speed < 5f || mind.Skill.looksAhead <= 0f || _obstacleCentres.Count == 0) return false;
             if (s_prismMask < 0) s_prismMask = LayerMask.GetMask("TrailBlocks");
 
             Vector3 course = velocity / speed;
-            float reach = Mathf.Clamp(speed * settings.aiLookSeconds, 120f, 900f);
+            float reach = Mathf.Clamp(speed * mind.Skill.looksAhead, 80f * mind.Skill.looksAhead, 900f);
             int count = Physics.SphereCastNonAlloc(position, ObstacleSweepRadius, course, s_hits, reach, s_prismMask);
             float nearest = float.MaxValue;
             Vector3 middle = default;

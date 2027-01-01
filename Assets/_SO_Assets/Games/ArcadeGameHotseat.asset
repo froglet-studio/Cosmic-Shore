@@ -15,8 +15,8 @@ MonoBehaviour:
   Mode: 130
   IsMultiplayer: 1
   DisplayName: Hotseat
-  Description: 'One moving nucleus, three pilots, no teams. It flies a winding loop through walls and rocks that slow you down. Chase it and be the ONLY one inside to score a point every second. If a rival gets in, nobody scores until one of you leaves. First to 30 wins. PARTY RULES: the nucleus moves, being inside it is what counts where the HyperSea counts the mass you lay, and no two pilots fly the same ship.'
-  ShortDescription: Chase the nucleus and be the only one in it. First to 30.
+  Description: 'One moving nucleus, three pilots, no teams. It flies a winding loop through walls and rocks that slow you down. Get inside and stay closest to its center. Every second, whoever is closest scores a point. Most points after 3 minutes wins, and a tie goes to whoever is closest at the end. PARTY RULES: the nucleus moves, being inside it is what counts where the HyperSea counts the mass you lay, and no two pilots fly the same ship.'
+  ShortDescription: Chase the nucleus and stay closest to its center. 3 minutes.
   IconActive: {fileID: 21300000, guid: 1dc25875d7cbd3e478fc5a133e65eedb, type: 3}
   IconInactive: {fileID: 21300000, guid: fa9b62abd1b217b4ba3d7c5a4a2c0916, type: 3}
   CardBackground: {fileID: 21300000, guid: e280d03dbcf84426bd48f7a71e1407bc, type: 3}
@@ -43,10 +43,9 @@ MonoBehaviour:
   ViewUserAction: 0
   PlayUserAction: 0
   AIVessels:
-  - {fileID: 11400000, guid: ec97e344adb08f847a8f7649ab79088e, type: 2}
   - {fileID: 11400000, guid: 8a288448ab55edc46ac841a5f2e53d83, type: 2}
   - {fileID: 11400000, guid: b136d82d275e0f8ea1feef29f0d416a4, type: 2}
   - {fileID: 11400000, guid: 7b7053dd065edb54baa3b831b90f4985, type: 2}
   - {fileID: 11400000, guid: d8ebb29f2d63ad7eb488fdcb97145cfe, type: 2}
   - {fileID: 11400000, guid: a7e14c2b9d3f4a6c8b5e0d1f2c3a4b96, type: 2}
-  ComebackRatePerScoreDeficit: 0.2
+  ComebackRatePerScoreDeficit: 0.1

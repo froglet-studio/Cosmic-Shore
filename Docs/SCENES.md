@@ -304,7 +304,7 @@ MiniGameControllerBase (abstract, NetworkBehaviour)
         ├── ScurryController — minimal subclass (1 round, 1 turn)
         ├── AstroLeagueController             — hypersea soccer, server-simulated ball, golden goal
         ├── BroodRushController             — nucleus-control fauna-wave race, brood scoring
-        ├── HotseatController               — party game: alone in the one nucleus scores (HOTSEAT.md)
+        ├── HotseatController               — party game: nearest the one nucleus's centre scores (HOTSEAT.md)
         └── RampageController                 — destruction race (Scurry's destructive analog), prisms-destroyed scoring
 ```
 

@@ -8,8 +8,9 @@ using UnityEngine;
 namespace CosmicShore.Gameplay
 {
     /// <summary>
-    /// Hotseat: points, not golf. One point for every second a pilot is alone in the nucleus (the <c>NucleusHeld</c> metric),
-    /// first to <see cref="GameDataSO.GoalTargetCount"/> wins. Every pilot has a colour of their own, so the platform's
+    /// Hotseat: points, not golf. One point for every second a pilot is the nearest to the centre of the nucleus
+    /// (the <c>NucleusHeld</c> metric), and most when the clock runs out wins. A tie goes to the higher <c>Score</c>, which
+    /// carries <see cref="HotseatRules.Tiebreak"/>. Every pilot has a colour of their own, so the platform's
     /// domain race is a race between pilots.
     /// </summary>
     [CreateAssetMenu(menuName = "ScriptableObjects/Scoring Rules/Hotseat", fileName = "HotseatScoringRule")]
@@ -24,25 +25,31 @@ namespace CosmicShore.Gameplay
         [SerializeField] string revealWonLine = "WON BY {diff}";
         [Tooltip("The reveal's label on a loss: {diff} the points behind the winner.")]
         [SerializeField] string revealLostLine = "LOST BY {diff}";
+        [Tooltip("The reveal's label on a win with the points level.")]
+        [SerializeField] string revealWonTieLine = "TIED - YOU WERE CLOSER";
+        [Tooltip("The reveal's label on a loss with the points level.")]
+        [SerializeField] string revealLostTieLine = "TIED - THEY WERE CLOSER";
         [Tooltip("A pilot's score on their row: {score} their points.")]
         [SerializeField] string pilotScoreText = "{score}";
 
-        protected override int TargetCount(GameDataSO gameData) => gameData.GoalTargetCount;
-
+        /// <summary>Only the clock ends it.</summary>
         public override bool IsObjectiveReached(GameDataSO gameData, out Domains winner)
         {
             winner = Domains.Blue;
-            int target = TargetCount(gameData);
-            if (target <= 0) return false;
-
-            foreach (var domain in GameDataSO.ActiveDomains)
-            {
-                if (DomainValue(gameData, domain) < target) continue;
-                winner = domain;
-                return true;
-            }
             return false;
         }
+
+        public override Domains ResolveWinner(GameDataSO gameData)
+        {
+            var order = ResolvePlacementOrder(gameData);
+            return order.Count > 0 ? order[0] : Domains.Blue;
+        }
+
+        public override List<Domains> ResolvePlacementOrder(GameDataSO gameData) =>
+            base.ResolvePlacementOrder(gameData)
+                .OrderByDescending(d => DomainValue(gameData, d))
+                .ThenByDescending(d => gameData.RoundStatsList.Where(s => s != null && s.Domain == d).Sum(s => s.Score))
+                .ToList();
 
         public override void AssignScores(GameDataSO gameData, Domains winner, float finishTime)
         {
@@ -58,9 +65,12 @@ namespace CosmicShore.Gameplay
                     TemplateText.Fill(pilotScoreText, "score", Mathf.RoundToInt(s.Score).ToString()), null))
                 .ToList();
 
-        public override ScoreReveal BuildReveal(GameDataSO gameData, IRoundStats localStats, bool didWin) =>
-            new(didWin ? victoryHeader : defeatHeader,
-                TemplateText.Fill(didWin ? revealWonLine : revealLostLine, "diff", DomainDelta(gameData).ToString()),
-                Mathf.RoundToInt(localStats.Score), false);
+        public override ScoreReveal BuildReveal(GameDataSO gameData, IRoundStats localStats, bool didWin)
+        {
+            int diff = DomainDelta(gameData);
+            string line = diff == 0 ? (didWin ? revealWonTieLine : revealLostTieLine)
+                : TemplateText.Fill(didWin ? revealWonLine : revealLostLine, "diff", diff.ToString());
+            return new ScoreReveal(didWin ? victoryHeader : defeatHeader, line, LiveMetric(localStats), false);
+        }
     }
 }

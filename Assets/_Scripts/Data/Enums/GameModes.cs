@@ -644,8 +644,8 @@ namespace CosmicShore.Data
         // prism target wins. Rampage's living forest, read-only, with mostly Space crystals; I1-I4 are Rampage's rungs.
         Blastline = 113,
 
-        // Hotseat (130): a PARTY game. One nucleus and three pilots, each on a colour of their own: alone inside it you
-        // score a point a second; contested it pays nobody and shrinks. See _Scripts/Controller/Arcade/HOTSEAT.md.
+        // Hotseat (130): a PARTY game. One nucleus and three pilots, each on a colour of their own: nearest its centre you
+        // score a point a second; most after three minutes wins. See _Scripts/Controller/Arcade/HOTSEAT.md.
         Hotseat = 130,
 
         // ADDING A MODE? Bump EnumIntegrityTests.GameModes_HasExpectedMemberCount (currently

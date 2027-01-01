@@ -1,52 +1,58 @@
 # Hotseat (`GameModes.Hotseat = 130`), a party game
 
-One nucleus that travels a winding loop through obstacles, three pilots, no teams. Alone inside the nucleus you score a point a second. With a
-rival inside nobody scores. First to 30 wins.
+One nucleus that travels a winding loop through obstacles, three pilots, no teams. Every second, whoever is inside the
+nucleus and nearest its centre scores a point. Most points after 3 minutes wins; level on points, whoever is nearest the
+centre when the clock runs out.
 
 ## Design brief: Hotseat, 2027-01-01, claude/party-one-nucleus
 
 | | |
 |---|---|
 | The fundamental it serves | The nucleus is what a cell is fought over |
-| The principles it obeys | P-modes-02 (about 90 seconds; 30 points is an estimate), P-modes-08 (no ship is changed), P-modes-13/16 (the standard Cell), P-modes-17 |
+| The principles it obeys | P-modes-02 (3 minutes, Meshak2002's number), P-modes-08 (no ship is changed), P-modes-13/16 (the standard Cell), P-modes-17 |
 | The one it comes closest to | "Only a party game breaks the rules of the HyperSea" (Garrett, 2026-12-19). It breaks three, so it is Party and its card says so: presence holds the nucleus instead of mass, the nucleus moves, and there are no teams |
 | What it changes for a player | They fight for one spot with their ship, not by building |
 | The cheapest prototype | None: built straight in Unity on Brood Rush's scene, one clone and five small scripts |
 | Who judges it, and where | Meshak2002 asked for it and flies it first; Garrett owns the party rules |
-| The retire condition | Matches stall with everyone inside, or one ship wins most of them |
+| The retire condition | One ship wins most of the matches |
 
 The rules Meshak2002 chose on 2027-01-01: hold it in the middle, everyone for themselves, any ship with no repeats.
-`HotseatSettings.contest` has both contest rules. `NobodyScores` was the first: once the AI could stay inside, 100 seconds
-went by 0-0-0 with two or more in it 96% of the time. `NewestTakesIt` (the last one in steals it) was
-tried for that; Meshak2002 chose `NobodyScores` the same day, knowing good AIs may stall. The other stays as a setting.
+The scoring rule changed twice that day, all Meshak2002's calls. First nobody scored with two inside: once the AI could stay
+inside, 100 seconds went by 0-0-0. Then the last one in stole it, which they turned down. Now the nearest to the centre
+scores and a 3-minute clock ends it, so a match cannot stall. The old rules are gone from the code.
 The nucleus stays one size (440): it shrank while contested at first, and Meshak2002 cut that the same day because the
 goal became hard to see. It travels instead (Meshak2002, the same day): an irregular closed
 loop, with obstacles that slow whoever hits them, so nobody can sit still and hold it.
 
 ## How it works
 
-- `HotseatRules` (pure, `HotseatRulesTests`): who holds the seat, and the points a hold banks.
-- `HotseatController`: the server counts who is inside the cell's nucleus each frame, pays the lone pilot
-  (the `NucleusHeld` metric, kept on `GoalsScored`). One NetworkVariable carries the holder to every peer.
+- `HotseatRules` (pure, `HotseatRulesTests`): the nucleus's speed, the points a hold banks, and the tiebreak.
+- `HotseatController`: every half second the server finds who is inside the cell's nucleus and nearest its centre, and
+  pays them for it (the `NucleusHeld` metric, kept on `GoalsScored`). One NetworkVariable carries the holder to every peer.
 - The course (`HotseatCourse`, pure, `HotseatCourseTests`): one seed a match, picked by the server. Every peer builds the
   same loop and obstacles (walls, pillars, triangles, rocks) from it and carries the nucleus along it with
   `Cell.MoveNucleus` (`HotseatController.Course.cs`); the server's distance corrects a peer that drifts. The loop starts at
   the arena's centre, so the three start at an equal distance, and it waits there until the countdown ends. It sets off at 50
   and gains speed steadily to 200 over three minutes (`HotseatRules.SpeedAfter`), so late on ships have to cut across the
   loop to meet it, which is what the AI does.
-- The look (`Cell.ShowControlAsGoal`): the nucleus glows in the colour set's free-to-take colour while nobody has it or
-  two are fighting over it, and brighter in its holder's colour while one pilot is alone inside.
-- `HotseatScoringRuleSO`, `HotseatTurnMonitor`: first pilot to the target. The target is in the End Game Conditions
-  window (`hotseatPointTarget`).
+- The look (`Cell.ShowControlAsGoal`): the nucleus glows in the colour set's free-to-take colour while it is empty, and
+  brighter in the colour of whoever is scoring. It can change twice a second at most, so it never strobes. A small copy of
+  the cage (`coreShare`) marks the centre.
+- `HotseatScoringRuleSO`, `HotseatTurnMonitor`: most points when the clock runs out. The length is in the End Game
+  Conditions window (`hotseatRoundSeconds`). The tiebreak is a fraction of a point on `Score`, under half, so a rounded
+  score never shows it.
 - AI (`HotseatController.AI.cs`, `HotseatFlight` pure, `HotseatFlightTests`): it finds the earliest point of the loop it
   can reach before the nucleus passes, brakes in time (it learns each hull's own brakes as it flies), and rides along
-  inside at the nucleus's speed, round the obstacles. Robbed, it leaves by the front and comes back in. It writes the stick
+  on the centre, aiming where it will be in `aiCatchUpSeconds`, round the obstacles. It writes the stick
   and the throttle only (`AIPilot.SetThrottleProvider`, new; the Rhino's AI flew flat out whatever it was told). The
   platform's break-off is off here: it turned a hull that had just arrived round and sent it 4,000 units out.
-- The AI draws from `SO_ArcadeGame.AIVessels` when nobody picked its ship: the six that can keep up.
+- The AI draws from `SO_ArcadeGame.AIVessels` when nobody picked its ship: the five that can keep up. Not the Rhino: in AI
+  hands it won 147-19-12.
+- Difficulty (`HotseatSkill`, per seat): every level flies the same way, but a weaker one sees the nucleus late, misjudges
+  the centre and notices obstacles later. Legendary makes no mistakes.
 - Watching (temporary, editor and development builds): tick `watchAI` on `HotseatSettings`; the AI flies your ship too and
   the left and right arrows move the camera from ship to ship.
-- The arrow is Brood Rush's: it points at the nucleus and hides while you are inside.
+- The arrow is Brood Rush's: it points at the centre and hides within 60 units of it.
 
 Its own cell: Cleave's 3,600 membrane, and no creatures, because they would graze the obstacles away. The scene is cloned
 from Brood Rush's.
@@ -65,15 +71,21 @@ pilots share a colour (`ArcadeGameConfigureModal.IsEveryPilotForThemselves`).
 `HotseatSettings.asset`: the radius, the path's speed and reach, the obstacles, seconds per point, how brightly it glows free and held, the colour
 change, and how the AI circles. Everything serialized is written by `Tools/Build/author_hotseat_assets.py`.
 
-## How the AI does (2027-01-01, AI in all three seats, Unity editor, the After column under `NewestTakesIt`)
+## How the AI does (2027-01-01, AI in all three seats, Unity editor at 2 to 2.5 times speed, one 3-minute match a row)
 
-| | Before | After |
+| Ships (level) | Score | Times the lead spot changed hands |
 |---|---|---|
-| Two Rhinos and a Brittle Star | 30-0-0; each Rhino inside about 10% of the time | 5 minutes: 122-111-53, the nucleus held 285 of 300 s |
-| Rhino, Serpent, Brittle Star | - | 30-28-22 in 84 s |
-| Sparrow, Brittle Star, Serpent | - | 30-29-21 in 84 s |
+| Swordfish, Serpent, Brittle Star (all Legendary) | 99-55-24 | 48 |
+| Sparrow, Swordfish, Scarab (all Legendary) | 90-48-40 | 57 |
+| Rhino, Scarab, Brittle Star (all Easy) | 79-66-32 | 62 |
+| Serpent (Legendary), Swordfish (Medium), Sparrow (Easy) | 134-28-15 | 32 |
+| Sparrow (Hard), Serpent (Medium), Swordfish (Easy) | 109-54-12 | 24 |
+| Sparrow (Medium), Swordfish (Hard), Serpent (Easy) | 71-55-50 | 31 |
+| Rhino, Serpent, Sparrow (all Hard) | 147-19-12 | 39 |
 
-Few matches each. The slower hulls a player may still pick (Tiger Moth, Jewel Wasp, Grizzly, Orca) win early or not at all.
+Two or more were inside 83 to 98% of the time. Median distance from the centre while inside, over the non-Rhino hulls:
+about 235 units on Easy, 165 on Medium, 110 on Hard, 90 on Legendary. Swordfish, Serpent and Brittle Star cannot hold the
+nucleus's top speed (200) and fall out of it more in the last minute. Never measured against a person.
 
 ## Verification
 

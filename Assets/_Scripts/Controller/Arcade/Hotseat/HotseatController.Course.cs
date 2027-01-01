@@ -25,6 +25,8 @@ namespace CosmicShore.Gameplay
         HotseatCourse _course;
         float _travelled;
         bool _travelling;
+        Renderer _nucleusLook, _core;          // the small cage that marks the centre
+        MaterialPropertyBlock _coreBlock;
 
         void OpenCourse()
         {
@@ -67,19 +69,39 @@ namespace CosmicShore.Gameplay
             }
         }
 
+        /// <summary>A small copy of the nucleus at its centre, in the same colour: the spot everyone is fighting for.</summary>
+        void ShowCore()
+        {
+            if (!_core)
+            {
+                var nucleus = arenaCell.NucleusVisual;
+                if (!nucleus || settings.coreShare <= 0f) return;
+                _nucleusLook = nucleus.GetComponentInChildren<Renderer>();
+                var core = Instantiate(nucleus, nucleus.transform);
+                core.name = "HotseatCore";
+                core.transform.localPosition = Vector3.zero;
+                core.transform.localScale = Vector3.one * settings.coreShare;
+                _core = core.GetComponentInChildren<Renderer>();
+                _coreBlock = new MaterialPropertyBlock();
+            }
+            _nucleusLook.GetPropertyBlock(_coreBlock);
+            _core.SetPropertyBlock(_coreBlock);
+        }
+
         void TickCourse(float dt)
         {
+            ShowCore();
             if (_course == null || !_travelling) return;
             _travelled += NucleusSpeed * dt;
             arenaCell.MoveNucleus(NucleusCentreIn(0f));
             if (IsServer && Mathf.Abs(_travelled - n_Travelled.Value) >= TravelSendStep) n_Travelled.Value = _travelled;
         }
 
-        /// <summary>Where the nucleus will be in <paramref name="seconds"/>.</summary>
+        /// <summary>Where the nucleus will be in <paramref name="seconds"/>, or was when that is negative.</summary>
         Vector3 NucleusCentreIn(float seconds) => _course == null
             ? arenaCell.NucleusCentre
-            : arenaCell.transform.position + _course.PointAt(_travelled + HotseatRules.DistanceIn(seconds, NucleusSpeed,
-                settings.startSpeed, settings.topSpeed, settings.secondsToTopSpeed));
+            : arenaCell.transform.position + _course.PointAt(Mathf.Max(0f, _travelled + HotseatRules.DistanceIn(seconds, NucleusSpeed,
+                settings.startSpeed, settings.topSpeed, settings.secondsToTopSpeed)));
 
         /// <summary>How the nucleus is moving right now, units a second.</summary>
         Vector3 NucleusVelocity => _travelling ? (NucleusCentreIn(0.25f) - NucleusCentreIn(0f)) * 4f : Vector3.zero;
@@ -93,6 +115,7 @@ namespace CosmicShore.Gameplay
             n_Travelled.OnValueChanged -= HandleTravelled;
             _travelling = false;
             _course = null;
+            if (_core) Destroy(_core.gameObject);
             foreach (var prism in _obstacles)
                 if (prism && prism.ownerID == ObstacleOwnerId && !EnvironmentPrismPool.TryRelease(prism)) Destroy(prism.gameObject);
             _obstacles.Clear();

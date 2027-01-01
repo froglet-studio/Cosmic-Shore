@@ -4,16 +4,16 @@ using UnityEngine;
 namespace CosmicShore.Gameplay
 {
     /// <summary>
-    /// Hotseat's rules, pure (HOTSEAT.md): one nucleus for everyone, and only one pilot has it. With
-    /// two or more inside, the last to fly in does, or nobody (<see cref="HotseatContest"/>).
+    /// Hotseat's rules, pure (HOTSEAT.md): one nucleus for everyone, and of the pilots inside only the one nearest its
+    /// centre scores.
     /// </summary>
     public static class HotseatRules
     {
-        /// <summary>Who has the seat, given how many pilots are inside and the one who flew in last.</summary>
-        public static Domains Holder(int pilotsInside, Domains newest, HotseatContest contest) =>
-            pilotsInside == 1 || (pilotsInside > 1 && contest == HotseatContest.NewestTakesIt) ? newest : Domains.Blue;
-
-        public static bool IsContested(int pilotsInside) => pilotsInside > 1;
+        /// <summary>
+        /// The part of a point a pilot gets for being <paramref name="place"/>th nearest the centre (0 the nearest) when the
+        /// clock runs out. Under half a point, so it settles a tie and never shows in a rounded score.
+        /// </summary>
+        public static float Tiebreak(int place) => 0.4f / (1 + place);
 
         /// <summary>
         /// The nucleus's speed after travelling <paramref name="travelled"/>: a steady gain from start to top. A rule of the

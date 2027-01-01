@@ -16,10 +16,11 @@ namespace CosmicShore.Gameplay
             nucleusSpeed + Mathf.Sqrt(2f * brake * Mathf.Max(0f, distance - middle));
 
         /// <summary>
-        /// Inside: the nucleus's own velocity, plus a pull toward <paramref name="station"/>, the pilot's spot in it.
+        /// Inside: the velocity that puts the pilot on the centre in <paramref name="seconds"/>, given where the centre will
+        /// be by then. On the centre already, that is the nucleus's own, bends included.
         /// </summary>
-        public static Vector3 HoldVelocity(Vector3 position, Vector3 station, Vector3 nucleusVelocity, float pullPerSecond) =>
-            nucleusVelocity + (station - position) * pullPerSecond;
+        public static Vector3 HoldVelocity(Vector3 position, Vector3 centreThen, float seconds) =>
+            (centreThen - position) / seconds;
 
         /// <summary>The throttle that takes <paramref name="speed"/> to <paramref name="wanted"/>: full or shut when far
         /// off, and eased across <paramref name="band"/> units a second.</summary>

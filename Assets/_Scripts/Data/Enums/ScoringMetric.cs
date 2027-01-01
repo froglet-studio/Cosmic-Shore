@@ -118,7 +118,7 @@ namespace CosmicShore.Data
         // read of the same books (into Score).
         VolumeBooks = 14,
 
-        /// <summary>Points for being alone in the nucleus (Hotseat: one a second). Presence, not mass: nothing else on
+        /// <summary>Points for being nearest the nucleus's centre (Hotseat: one a second). Presence, not mass: nothing else on
         /// the platform scores where a pilot IS. Kept on <c>GoalsScored</c>, which already replicates.</summary>
         NucleusHeld = 15,
     }

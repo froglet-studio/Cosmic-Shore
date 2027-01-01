@@ -328,7 +328,7 @@ namespace CosmicShore.Editor
             int jo  = Mathf.Max(0, EditorGUILayout.IntField("Joust - Joust Count", _config.joustCount));
             int mw  = Mathf.Max(0, EditorGUILayout.IntField("Maelstrom - Win Target (points)", _config.maelstromWinTarget));
             int nr  = Mathf.Max(0, EditorGUILayout.IntField("Brood Rush - Wave Target", _config.nucleusRushWaveTarget));
-            int hs  = Mathf.Max(0, EditorGUILayout.IntField("Hotseat - Point Target", _config.hotseatPointTarget));
+            int hs  = Mathf.Max(0, EditorGUILayout.IntField("Hotseat - Round Seconds", _config.hotseatRoundSeconds));
             int ra  = Mathf.Max(0, EditorGUILayout.IntField("Rampage - Prism Target", _config.rampagePrismTarget));
             // Per-intensity, like Cleave's below: the forest shrinks about five-fold up the ladder.
             // A 0 here falls back to the scalar above.
@@ -488,7 +488,7 @@ namespace CosmicShore.Editor
                     _config.joustCount = jo;
                     _config.maelstromWinTarget = mw;
                     _config.nucleusRushWaveTarget = nr;
-                    _config.hotseatPointTarget = hs;
+                    _config.hotseatRoundSeconds = hs;
                     _config.rampagePrismTarget = ra;
                     _config.rampagePrismTargetByIntensity = raByIntensity;
                     _config.cleavePrismTarget = rc;
@@ -593,7 +593,7 @@ namespace CosmicShore.Editor
             EditorGUILayout.LabelField("Joust", jo > 0 ? jo.ToString() : EndConditionOverridesSO.DefaultJoustCount + " (default)");
             EditorGUILayout.LabelField("Maelstrom", mw > 0 ? mw.ToString() : EndConditionOverridesSO.DefaultMaelstromWinTarget + " (default)");
             EditorGUILayout.LabelField("Brood Rush", nr > 0 ? nr.ToString() : EndConditionOverridesSO.DefaultBroodRushWaveTarget + " (default)");
-            EditorGUILayout.LabelField("Hotseat", hs > 0 ? hs.ToString() : EndConditionOverridesSO.DefaultHotseatPointTarget + " (default)");
+            EditorGUILayout.LabelField("Hotseat (seconds)", hs > 0 ? hs.ToString() : EndConditionOverridesSO.DefaultHotseatRoundSeconds + " (default)");
             string rampageEffective = ra > 0 ? ra.ToString()
                 : EndConditionOverridesSO.DefaultRampagePrismTarget + " (default)";
             EditorGUILayout.LabelField("Rampage", string.Join(" / ", raByIntensity.ConvertAll(
@@ -730,7 +730,7 @@ namespace CosmicShore.Editor
                    "Joust: " + Fmt(_config.joustCountBuild, "default " + EndConditionOverridesSO.DefaultJoustCount) + "\n" +
                    "Maelstrom: " + Fmt(_config.maelstromWinTargetBuild, "default " + EndConditionOverridesSO.DefaultMaelstromWinTarget) + "\n" +
                    "Brood Rush: " + Fmt(_config.nucleusRushWaveTargetBuild, "default " + EndConditionOverridesSO.DefaultBroodRushWaveTarget) + "\n" +
-                   "Hotseat: " + Fmt(_config.hotseatPointTargetBuild, "default " + EndConditionOverridesSO.DefaultHotseatPointTarget) + "\n" +
+                   "Hotseat (seconds): " + Fmt(_config.hotseatRoundSecondsBuild, "default " + EndConditionOverridesSO.DefaultHotseatRoundSeconds) + "\n" +
                    "Rampage: " + Fmt(_config.rampagePrismTargetBuild, "default " + EndConditionOverridesSO.DefaultRampagePrismTarget) +
                    " (per intensity " + string.Join(" / ", _config.rampagePrismTargetByIntensityBuild ?? new List<int>()) + ")\n" +
                    "Cleave: " + Fmt(_config.cleavePrismTargetBuild, "default " + EndConditionOverridesSO.DefaultCleavePrismTarget) + "\n" +

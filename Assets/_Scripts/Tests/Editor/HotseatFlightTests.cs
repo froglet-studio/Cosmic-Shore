@@ -35,11 +35,11 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void InsideItRidesAlong_AndPullsBackToItsSpot()
+        public void InsideItRidesAlong_AndPullsBackToTheCentre()
         {
             var drift = new Vector3(80f, 0f, 0f);
-            Assert.AreEqual(drift, HotseatFlight.HoldVelocity(Vector3.zero, Vector3.zero, drift, 0.6f));
-            Assert.Greater(HotseatFlight.HoldVelocity(Vector3.zero, Vector3.up * 100f, drift, 0.6f).y, 0f);
+            Assert.AreEqual(drift, HotseatFlight.HoldVelocity(Vector3.zero, drift * 1.3f, 1.3f));
+            Assert.Greater(HotseatFlight.HoldVelocity(Vector3.down * 100f, drift * 1.3f, 1.3f).y, 0f);
         }
     }
 }
