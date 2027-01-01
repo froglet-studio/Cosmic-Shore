@@ -25,12 +25,16 @@ namespace CosmicShore.Gameplay
         HotseatCourse _course;
         float _travelled;
         bool _travelling;
+        float _cactusScale;
+        float _poppedAt = float.NegativeInfinity;
+        Domains _lastTeam = Domains.Blue;      // the last team to have the nucleus; it stays while the nucleus is empty
         Transform _cactus;                     // marks the centre; look only, ships fly through it
 
         void OpenCourse()
         {
             _travelled = 0f;
             _travelling = false;
+            _lastTeam = Domains.Blue;
             n_CourseSeed.OnValueChanged += HandleCourseSeed;
             n_Travelled.OnValueChanged += HandleTravelled;
             if (IsServer)
@@ -88,10 +92,20 @@ namespace CosmicShore.Gameplay
                 stalk.SetColor("_DullColor", Color.white * settings.cactusFace);
                 look.sharedMaterials = new[] { block, stalk };
                 var size = mesh.bounds.size;
-                _cactus.localScale = Vector3.one * (settings.cactusSize / Mathf.Max(size.x, Mathf.Max(size.y, size.z)));
+                _cactusScale = settings.cactusSize / Mathf.Max(size.x, Mathf.Max(size.y, size.z));
             }
+            _cactus.localScale = Vector3.one * (_cactusScale * HotseatRules.CactusSize(Time.time, Time.time - _poppedAt,
+                settings.cactusBreath, settings.cactusBreathSeconds, settings.cactusPop, settings.cactusPopSeconds));
             _cactus.SetPositionAndRotation(arenaCell.NucleusCentre,
                 Quaternion.Euler(0f, Time.time * settings.cactusTurnSpeed, 0f));
+        }
+
+        /// <summary>A different team has the nucleus: the plant pops.</summary>
+        void PopCactus(Domains holder)
+        {
+            if (holder == Domains.Blue || holder == _lastTeam) return;
+            _lastTeam = holder;
+            _poppedAt = Time.time;
         }
 
         /// <summary>The plant as one mesh about its own middle: blocks, then stalks.</summary>

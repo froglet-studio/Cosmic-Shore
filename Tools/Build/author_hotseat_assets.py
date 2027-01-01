@@ -116,6 +116,10 @@ g.emit_asset("Assets/_SO_Assets/Games/HotseatSettings.asset", G_ASSET["HotseatSe
   cactusGlow: 1.5
   cactusFace: 0.25
   cactusTurnSpeed: 40
+  cactusBreath: 0.08
+  cactusBreathSeconds: 3
+  cactusPop: 0.5
+  cactusPopSeconds: 0.4
   startSpeed: 50
   topSpeed: 200
   secondsToTopSpeed: 180

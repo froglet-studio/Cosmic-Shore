@@ -40,6 +40,14 @@ namespace CosmicShore.Gameplay
         [Range(0f, 1f)] public float cactusFace = 0.25f;
         [Tooltip("How fast it turns, degrees a second.")]
         public float cactusTurnSpeed = 40f;
+        [Tooltip("It slowly grows and shrinks by this share of its size. 0: it keeps still.")]
+        [Range(0f, 0.5f)] public float cactusBreath = 0.08f;
+        [Tooltip("Seconds for one breath, in and out.")]
+        [Min(0.5f)] public float cactusBreathSeconds = 3f;
+        [Tooltip("When a different team takes the nucleus it jumps up by this share of its size. 0: no pop.")]
+        [Range(0f, 2f)] public float cactusPop = 0.5f;
+        [Tooltip("Seconds the pop lasts.")]
+        [Min(0.05f)] public float cactusPopSeconds = 0.4f;
 
         [Header("The path (a new closed, irregular loop every match)")]
         [Tooltip("How fast the nucleus sets off, units a second. Most ships cruise at about 60.")]

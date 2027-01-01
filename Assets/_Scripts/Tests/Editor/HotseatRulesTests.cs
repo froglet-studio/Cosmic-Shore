@@ -16,6 +16,14 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void TheCactusPopsOnATakeover_AndSettlesBack()
+        {
+            Assert.AreEqual(1f, HotseatRules.CactusSize(0f, float.PositiveInfinity, 0.08f, 3f, 0.5f, 0.4f), 0.001f);
+            Assert.AreEqual(1.5f, HotseatRules.CactusSize(0f, 0.1f, 0.08f, 3f, 0.5f, 0.4f), 0.001f);
+            Assert.AreEqual(1f, HotseatRules.CactusSize(0f, 0.4f, 0.08f, 3f, 0.5f, 0.4f), 0.001f);
+        }
+
+        [Test]
         public void TheNucleusGainsSpeedSteadily_AndStopsAtItsTop()
         {
             float travelled = 0f, at90 = 0f;
