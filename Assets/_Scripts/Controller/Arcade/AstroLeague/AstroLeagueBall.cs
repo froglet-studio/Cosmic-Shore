@@ -1987,25 +1987,7 @@ namespace CosmicShore.Gameplay
             Vector3 reflectedRel = rel - (1f + e) * Mathf.Min(0f, approach) * n;
             Vector3 desiredVelocity = reflectedRel + strikerVelocity;
 
-            // A Scarab in a roll plays the ball (SCARAB.md §3.12): a back roll kicks it over its head and behind, a
-            // forward roll is a power shot along its nose. The roll is read off its replicated triggers, on the server.
-            var rolling = deliberate && !bladeHit ? RollingScarab(vessel) : null;
-            if (rolling && rolling.RollDirection < 0)
-            {
-                var hull = vessel.Transform;
-                desiredVelocity = ScarabTumble.OverheadKick(hull.forward, hull.up, strikerSpeed,
-                                                            settings.HitBoostMultiplier, rolling.Config.BallPower);
-                Vector3 over = hull.position + hull.up * (BallWorldRadius() + settings.VesselClearRadius + 2f);
-                rb.position = over;             // clear of the hull it is thrown across, as EjectBallFromPoint does
-                transform.position = over;
-                if (IsSpawned) n_Position.Value = over;
-            }
-            else if (rolling)
-            {
-                desiredVelocity = ScarabTumble.PowerShot(desiredVelocity, n, strikerVelocity, vessel.Transform.forward,
-                                                         settings.HitBoostMultiplier, rolling.Config.BallPower);
-            }
-            else if (deliberate)
+            if (deliberate)
             {
                 // Arcade pop: extra launch biased from the contact normal toward the pilot's heading
                 // (aim), scaled by strike strength. directionalBias 0 = pure normal, 1 = pure heading.
@@ -2058,13 +2040,6 @@ namespace CosmicShore.Gameplay
                 OnStruckServer?.Invoke(vessel, intensity); // controller recoils the vessel (it bounces off too)
             }
         }
-
-        /// <summary>The striker's roll, when it is a Scarab in the middle of one; null otherwise.</summary>
-        static ScarabTumbleVisual RollingScarab(IVessel vessel) =>
-            vessel.Transform && vessel.Transform.TryGetComponent(out ScarabTumbleVisual tumble)
-            && tumble.Config && tumble.RollDirection != 0
-                ? tumble
-                : null;
 
         /// <summary>
         /// Route a blast to the ball from whichever peer owns the explosion. Blasts are LOCAL —

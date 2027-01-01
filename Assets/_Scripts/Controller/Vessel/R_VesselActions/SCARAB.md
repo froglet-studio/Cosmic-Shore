@@ -522,8 +522,6 @@ in 9718a382, `AbilityCardPress`.)*
 
 ### 3.2 Throttle — continuous analog acceleration (a different model from the fleet)
 
-> **Since 2026-12-31 this is the "Unity Today" style only. RT rolls the hull: §3.12.**
-
 Every shipped vessel computes a **target speed** and eases toward it
 (`ComputeThrottleTarget()` → `AdvanceSpeed()`, exponential `Mathf.Lerp(speed, target, 1.5f·dt)`).
 The notes ask for something else: *continuous analog acceleration with no hard speed cap
@@ -798,8 +796,6 @@ self-tests. Not flown in Unity yet; if it still feels slow, 140 is the next step
 model).
 
 ### 3.6 Time 5 — the double-tap dash
-
-> **Under the Tumble (§3.12) the dash comes from a full wind, not a double tap.**
 
 The Time level-5 upgrade (§7) is a **double-tap of the throttle** producing a burst/dash gap
 closer. The *signal* is already in the pipeline: RT crossing `TriggerDeadzone 0.05` raises
@@ -1117,62 +1113,6 @@ thumb) steers, and the rest is on screen.
 - **Not reachable on a phone**: the single (half-pull) drift.
 - **If the HUD builds no slider** (a mode without the phone HUD), `Throttle` stays 0 and a touch
   Scarab does not move — as before this change, when touch wrote no trigger depth at all.
-
-### 3.12 The Tumble: RT rolls forward, LT rolls backward (2026-12-31, FOR PLAY TEST on `Ys-work`)
-
-Yash, 2026-12-31: *"we can use the RT to pitch roll in forward direction, and LT for pitch roll in backward direction ...
-modify this idea ... for the best fun experience for player, so that they enjoy this mechanics even after playing for a
-1000 hours"*. Designed and played in the Vessel Studio's Scarab page first, then cloned (`/artifact-to-unity`).
-**It replaces §3.2's engine, §3.3's stand-alone drift and §3.6's double-tap while the config's style is a tumble**, and
-those sections are what flies when `ScarabTumbleConfig.asset ▸ Style` is **Unity Today**. The style can be changed in
-play mode.
-
-| Input | What it does |
-|---|---|
-| **Hold RT** | Somersault after somersault. Each pushes 60 u/s along the nose over 0.5 s, which is exactly the old 120 u/s² engine, so nobody has to learn anything to fly as fast as before |
-| **Tap RT as the hull lands** | A clean landing: a link. Each link is +6 % top speed, five at most (216 → 281 u/s at Time 10), and a clean roll pushes ×1.25. The window (0.14 s before, 0.10 s after) shrinks to half as the chain fills. Too early costs a link; four held rolls cost a link; 0.6 s of coasting costs the chain; a danger prism costs the chain |
-| **LT** | A back roll: it sheds 90 u/s and stores 80 % of that as WIND (150 at most, gone 1.4 s after you let go). The nose follows the stick faster while it runs, and the old LT drift (its turn and its loose grip) rides inside it |
-| **RT after LT** | Launch: the wind goes along the NEW nose in 0.15 s. This is the corner: brake, aim, go |
-| **LT past a standstill** | The hull flies backward, up to 108 u/s |
-| **LT and RT together** | A half roll: the hull turns round and keeps 70 % of its speed |
-| **Snap Dash (Time 5)** | A launch from a full wind (over 85 %) is also the 500 u/s dash, along the nose, on its own 5 s cooldown. The double-tap is off: a double tap is what linking is |
-| **A committed juke** | Counts as a landing for 0.3 s, so a juke in the middle of a chain keeps it |
-| **A ball met in a roll** | Forward: ×1.3 and leaning to the nose. Backward: over the hull's head and behind it |
-
-**Where it lives**
-- `ScarabTumble` (pure): the page's `edge / windowOf / startRoll / press / stepPilot`, line for line.
-- `ScarabTumbleConfigSO` + `ScarabTumbleConfig.asset`: every number under the studio's own names.
-  `python3 Tools/Build/studio_to_unity.py --vessel scarab --check` holds the two together; change a number in the page
-  (`scarab-sim.js` `SHIPPED`), never in the asset by hand, once it is settled.
-- `VesselTransformer.StepOwnVelocity`: the one shared-model hook, false for every other hull. `ScarabVesselTransformer`
-  overrides it, `NoseFollowFraction` (the back roll's quicker nose), `RotateShip` (a half roll owns the heading) and
-  `CanReverse` (the jets turn round).
-- `ScarabTumbleVisual` (prefab root): the somersault, on every machine. It turns the MODEL under `ScarabHull`: the juke
-  writes `ScarabHull` and the camera reads the root, so neither is touched. Only the half roll turns the root, and the
-  pilot's own camera is capped at 300°/s through it (`CustomCameraController.MaxFollowTurnRate`).
-- `ScarabTumblePilot`: the AI's two triggers, input only. It taps in the window as well as its level can time it, holds LT
-  through a corner sharper than 60°, and slows down when it finds itself circling.
-
-**Networking: no wire change.** The trigger depths already replicate (`InputStatus`), so every other machine replays the
-rolls from them (`ScarabTumble.Replay`), and an AI's triggers are written into the same channel by the server. A replay
-can be a roll out of step after a lost packet; it decides nothing but the look and, on the server, which way a ball struck
-in mid-roll is thrown.
-
-**What the pilot reads**: the wing cases crack open while the landing window is; the hull glows with the wind and, more
-softly, with the chain; the Throttle card's fill is speed over the chain's live top speed. There is no chain counter or
-wind gauge on the HUD yet: the studio page has both, and whether the hull alone says enough is a play-test question.
-
-**On a phone**: the slider is RT, held (below a third it does not roll, so the hull coasts); a flick up on it is one tap;
-the Drift button is LT. A half roll needs both triggers and has no phone gesture.
-
-**Sound**: six exposed FMOD slots on `ScarabTumbleVisual`, all empty: forward roll, back roll, clean landing, too early,
-launch, half roll.
-
-**Checks**: `bash Tools/Build/scarab_tumble_harness/run.sh --self-test` runs `ScarabTumbleTests` without Unity against
-goldens written by the page's own step (`goldens.cjs --check` fails when the page has moved on).
-
-**Not re-tuned**: Regatta's balance and the drive models (`Tools/Build/scarab_drive_sim.py`, `regatta_balance.py`) still
-describe the engine flight. A chained Scarab is up to 30 % faster than they assume.
 
 ## 4. The ball
 
@@ -2710,7 +2650,6 @@ the prefab becomes authoritative for them; until then, edit the C#.
 | `accelerationPerSecond` / `coastDragPerSecond` | transformer (C# initializer — see above) | 120 / 120 (was 90 / 120 until 2026-12-29) |
 | `baseTopSpeed` × `ThrottleScalerMultiplier` (Time-scaled ×0.95 → ×1 on the prefab since 2026-11-18; was ×1 → ×1.5) | transformer (C# initializer — see above) × prefab | **205 → 216** (was 216 → 324) |
 | `DefaultMinimumSpeed` | prefab | 0 (throttle-off is a real stop) |
-| The Tumble: every roll, chain, wind and half-roll number (§3.12) | `ScarabTumbleConfig.asset` (from the studio page) | see the asset |
 | Pitch/Yaw/Roll · `RotationThrottleScaler` | prefab | 120/120/30 · 0.1 (was 100/100/30 until 2026-12-29) |
 | Drift single / sharp (`Mult`, damping) | drift SOs | 1.4, 0.5 / 1.8, 0.25 |
 | `jukeSpeed` / `jukeDurationSeconds` / `jukeCooldownSeconds` | juke controller | 80 / 0.5 / 1.2 |
@@ -2740,8 +2679,6 @@ Vessel Elemental Morphs**, **Audit Corridor Vessel Radii**, **Validate Speed Tun
 1. **Throttle**: hold RT → speed climbs continuously to the ceiling and holds; release → long
    coast, never a dead stop; Time L10 seeded → higher ceiling. Confirm the speed tunnel tracks it
    and does not saturate at cruise.
-1a. **The Tumble** (§3.12): the list is in `Docs/UNITY_VERIFICATION_CHECKLIST.md`, "The Scarab's Tumble". Items 1, 2 and 3
-   here describe the "Unity Today" style.
 2. **Double-tap dash** (Time 5 seeded): two RT taps inside the window → burst along course; below
    Time 5 → nothing. Confirm a single tap and a slow double-tap never trigger it.
 3. **Drift**: half LT ≈ single tier, full LT = sharp; course visibly decouples from nose; speed

@@ -2149,32 +2149,6 @@ Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (aft
 72. **He Only Knows Three of Them**: is the boy's face clear between the strings?
 73. **It Has Been Following Us Since Crewe**: does the moon read as out of breath?
 
-## 🔴 The Scarab's Tumble: RT rolls forward, LT rolls backward (2026-12-31, `Ys-work`)
-
-No Unity editor ran on this. What did: the player and editor compiles against Unity's references, the ship gates, and the
-flight itself against the Vessel Studio page's own numbers (`Tools/Build/scarab_tumble_harness/run.sh --self-test`).
-Full description: `SCARAB.md` §3.12. Test with a gamepad, Scarab, **Arcade ▸ Scarab Rally** at intensity 1, then 3.
-
-1. **Hold RT.** The hull somersaults nose-down again and again and reaches the old top speed in about the old time. The
-   camera does not roll with it. The legs, horn and wing cases stay on the hull.
-2. **Tap RT each time the hull comes level.** The wing cases crack open just before; a tap then kicks them. The top speed
-   climbs (watch the Throttle card). A tap much too early must not feel like nothing: the horn dips.
-3. **LT into a corner, aim, RT.** It brakes, turns hard, then launches where the nose points. Hull glow grows with LT.
-4. **Hold LT from speed.** It stops, then flies backward; the engine plumes turn round; RT brings it forward again.
-5. **LT and RT together.** The hull turns round in about half a second and the camera follows without a whip. If it still
-   feels harsh, lower `Camera Max Follow Turn Rate` on `ScarabTumbleConfig`.
-6. **Juke in the middle of a chain** (right stick): the dash and its roll still work, the plate still fires at the rim, and
-   the chain survives. A **danger prism** must end the chain.
-7. **Time 5**: hold LT from top speed for over a second, then RT: the 500 u/s Snap Dash along the nose.
-8. **Ball** (Scarab Scramble): hit a ball during a forward roll (harder, along the nose) and during a back roll (over your
-   head, behind you). The ball must not land inside the hull.
-9. **AI Scarabs** roll, brake into corners and finish Scarab Rally at I1 to I4 on every level. In the studio an Easy pilot is
-   slower at I4 than before.
-10. **Two players** (Play Mode clone): each sees the other's rolls turn the same way at about the same time.
-11. **`ScarabTumbleConfig ▸ Style` = Unity Today** in play mode: the old flight, exactly, with the double-tap dash.
-12. **Phone**: slider = rolling, a flick up = one tap, Drift button = back roll.
-13. Run the edit-mode tests `ScarabTumbleTests`, `ScarabTumbleConfigTests`, `ScarabKitTests`, `ScarabTouchThrottleTests`.
-
 ## 🔴 Launch card: tapping a colour no longer leaves you beside the AI that Add AI placed (`claude/slingshot-launch-colour`, 2026-12-30, Yash) — EDIT-MODE TESTS RUN OUTSIDE UNITY ONLY, NOT PLAYED
 
 Yash, Slingshot I1 at 5:29 AM (flight `flight_Slingshot_Stoat_20261230_052906`): he and an AI both flew Gold, and he did not

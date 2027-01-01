@@ -127,7 +127,6 @@ namespace CosmicShore.Gameplay
             if (_lastEffectTime.TryGetValue(rs, out var lastTime) && now - lastTime < cooldown)
                 return false;
             _lastEffectTime[rs] = now;
-            if (victim.VesselTransformer) victim.VesselTransformer.OnDangerContact();
 
             // NOT A GATE. Both branches run for every vessel that touches the prism - the locked
             // friendly-fire rule is intact - and the prism's domain only chooses HOW the loss
