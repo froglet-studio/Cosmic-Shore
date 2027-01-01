@@ -46,7 +46,8 @@ namespace CosmicShore.UI
             public List<AIDifficulty> AIDifficulties = new();
 
             [System.NonSerialized]
-            [Tooltip("Whether each AI seat was placed BY HAND (Add AI, a moved seat), parallel to AIDomains. A seat " +
+            [Tooltip("Whether each AI seat was placed BY HAND (+ AI on a team, a moved seat; not Add AI on the lineup, " +
+                     "where the panel picks the team), parallel to AIDomains. A seat " +
                      "that was not is a DEFAULT seat: the card's minimum filling itself. A default seat follows the " +
                      "humans - ArcadeSeatTerms.ResolveDefaultSeats re-derives it whenever a human changes domain - so " +
                      "a pilot who moves never ends up sharing a domain with a bot nobody chose to put there.")]

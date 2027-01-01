@@ -108,6 +108,7 @@ namespace CosmicShore.UI
                 if (ip is Player p && p && p.IsSpawned && p.NetworkObject.IsPlayerObject && !p.IsInitializedAsAI &&
                     !p.NetIsAI.Value)
                     gameData.LaunchDomains.Hold(p.OwnerClientId, p.NetDomain.Value);
+            gameData.LaunchDomains.LocalPicks = OwnDomainPickTrail();
         }
 
         void SyncGameDataShip(SO_Vessel ship)

@@ -10,12 +10,17 @@ namespace CosmicShore.Gameplay
     /// Tuning for the Grizzly's TRIGGER BOMBS - LT and RT each own one bomb. See
     /// GRIZZLY_TRIGGER_BOMBS.md.
     ///
-    /// Per trigger, the gesture is the charged cannon's (GRIZZLY_CHARGED_CANNON.md), with
-    /// PRESSURE in place of hold time:
+    /// Per trigger there are two gestures (plant and pop, Yash, 2026-12-30; Docs/Studios/GRIZZLY_BOMB_LAB.md):
+    ///   TAP (a pull let go inside <c>plantTapSeconds</c>) -> PLANT: the bomb appears already frozen, just ahead of
+    ///        the muzzle; the trigger's next PULL pops it - and a Grizzly inside its own blast is LAUNCHED AWAY FROM IT
+    ///   HOLD, then release -> THROW, the gesture before 2026-12-30, the charged cannon's (GRIZZLY_CHARGED_CANNON.md)
+    ///        with PRESSURE in place of hold time:
     ///   pull    -> arm (the peak analog pressure of this pull is the bomb's size)
     ///   release -> fire: spend ammo for that size, launch a visible bomb
     ///   pull    -> freeze the bomb where it is
-    ///   release -> detonate it - and a Grizzly inside its own blast is LAUNCHED AWAY FROM IT
+    ///   release -> detonate it
+    /// A pop that throws the pilot forward with the bomb close behind is a CLEAN POP and gives powder back; a blast
+    /// taken while RUSHING throws along the nose instead of away from the bomb (the design owner's ask, 2026-11-25).
     ///
     /// <b>Only the trigger detonates a bomb.</b> It never goes off on a clock or on contact. It
     /// CRUISES - constant velocity, no drag, no range limit (<see cref="Projectile.Cruises"/>) -
@@ -60,6 +65,30 @@ namespace CosmicShore.Gameplay
         [SerializeField, Tooltip("Degrees each trigger's bomb is yawed off the muzzle (LT left, RT right) so the two bombs read as two.")]
         float sideYawDegrees = 3f;
 
+        [Header("Plant and pop (a tap plants the bomb at your nose)")]
+        [SerializeField, Tooltip("A pull let go inside this many seconds is a TAP: it PLANTS the bomb, already frozen, just ahead of the muzzle, and the trigger's next PULL pops it. A longer pull throws the bomb down range (pull again to freeze it, let go to blow it). 0 = no planting: every pull throws, the gesture before 2026-12-30.")]
+        float plantTapSeconds = 0.2f;
+        [SerializeField, Tooltip("How far ahead of the muzzle a planted bomb sits, world units. Close, so at cruise the hull is over it and past it in a moment.")]
+        float plantAheadDistance = 6f;
+        [SerializeField, Tooltip("A planted bomb is at least this size (0-1) whatever pressure the tap reached: a quick tap on an analog trigger rarely reads a full squeeze. 1 = every planted bomb is a full bomb; 0 = the tap's peak pressure sizes it, as it sizes a thrown bomb.")]
+        [Range(0f, 1f)] float plantSizeFloor = 1f;
+
+        [Header("Clean pop (powder back for a well-timed pop)")]
+        [SerializeField, Tooltip("A pilot's own blast that throws them FORWARD with the bomb within this many world units is a CLEAN POP: it gives powder back. 0 = no clean pops.")]
+        float cleanPopRadius = 15f;
+        [SerializeField, Tooltip("Ammo a clean pop of a FULL bomb gives back (fraction of a full pool). A smaller bomb gives back the same share of what it cost, so a pop always costs something. 0 = no clean pops.")]
+        float cleanPopRefund = 0.2f;
+        [SerializeField, Tooltip("How squarely forward a clean pop's throw must point: the least dot product of the throw's direction and the nose. 0.5 = within 60 degrees of the nose.")]
+        [Range(-1f, 1f)] float cleanPopMinForward = 0.5f;
+        [SerializeField, Min(0f), Tooltip("SPACE level 5, Wide Pop: the clean pop's radius while the pilot's Space upgrade is live (world units). It never narrows the clean pop, and a pop still has to be inside the blast.")]
+        float widePopRadius = 25f;
+
+        [Header("Rush launch (B: along the nose through the blast)")]
+        [SerializeField, Tooltip("While a Grizzly Rush burst (B) is live, a blast that catches the pilot throws them ALONG THE NOSE instead of away from the bomb, whatever side the bomb is on (the design owner's ask, 2026-11-25; first built on the branch grizzly-v4). Same strength and falloff as the away launch. Off = Rush changes nothing.")]
+        bool rushLaunchesForward = true;
+        [SerializeField, Tooltip("Seconds after a Rush burst ends that still count as rushing, so a blast that lands a frame late still throws along the nose.")]
+        float rushLaunchGraceSeconds = 0.15f;
+
         [Header("Elements")]
         [SerializeField, Tooltip("SPACE (the Trigger Bombs card): the throw's reach. Multiplies the muzzle speed, so a bomb gets " +
                                  "further out in the same pull-release-pull: x1 at rest (180 u/s) to x1.35 at Space 10 (243 u/s, " +
@@ -97,9 +126,9 @@ namespace CosmicShore.Gameplay
         [Range(0f, 0.2f)] float sideHueShift = 0.045f;
 
         [Header("Autopilot")]
-        [SerializeField, Tooltip("An AUTOPILOT presses no triggers (AIPilot writes stick and throttle only), so without this an AI Grizzly never bombs. While AIPilot.AutoPilotEnabled the executor fires full-size bombs while the stick is inside this band, freezes each one Ai Freeze Distance ahead, flies past it and detonates it behind - a launch. 0 disables the drive.")]
+        [SerializeField, Tooltip("An AUTOPILOT presses no triggers (AIPilot writes stick and throttle only), so without this an AI Grizzly never bombs. While AIPilot.AutoPilotEnabled the executor taps a trigger while the stick is inside this band - PLANTING a full bomb at its nose - flies over it and pops it behind: a launch. (With planting off, Plant Tap Seconds 0, it fires the bomb, freezes it Ai Freeze Distance ahead and detonates it behind.) 0 disables the drive.")]
         [Range(0f, 1f)] float aiFireStickBand = 0.35f;
-        [SerializeField, Tooltip("How far ahead of the hull an autopilot freezes its bomb, world units. Must sit well inside the blast radius (maxBlastScale / 2) or the launch misses the hull.")]
+        [SerializeField, Tooltip("With planting off only: how far ahead of the hull an autopilot freezes a THROWN bomb, world units. Must sit well inside the blast radius (maxBlastScale / 2) or the launch misses the hull.")]
         float aiFreezeDistance = 4.6f;
         [FormerlySerializedAs("aiDetonateDistance")]
         [SerializeField, Tooltip("An autopilot flies PAST its frozen bomb and detonates it once it is this far behind the hull, world units - the launch is away from the bomb, so behind you is forward.")]
@@ -107,11 +136,11 @@ namespace CosmicShore.Gameplay
         [SerializeField, Tooltip("Seconds between autopilot bombs, so the two triggers alternate rather than fire together.")]
         float aiFireIntervalSeconds = 0.6f;
         [SerializeField, Tooltip("An autopilot AIMS its launch: it detonates a frozen bomb once the line from the bomb through the hull points within this many degrees of what it is after (AIPilot.ObjectivePosition, the next ring in a race) - the launch is a straight throw away from the bomb that the hull cannot steer, so an unaimed one throws it off line. If the hull is about to leave the blast first, it detonates anyway. 180 = the old drive (fly Ai Detonate Behind Distance past the bomb, then blow it).")]
-        [Range(0f, 180f)] float aiLaunchAimDegrees = 180f;
+        [Range(0f, 180f)] float aiLaunchAimDegrees = 25f;
         [SerializeField, Tooltip("An aimed launch waits until the hull is at least this far from its bomb, world units, so 'away from the bomb' is a real direction.")]
         float aiLaunchMinSeparation = 6f;
         [SerializeField, Tooltip("An autopilot fires a bomb only while what it is after (AIPilot.ObjectivePosition) is at least this far away, world units, so a throw that cannot be steered does not carry it far past a near ring. 0 = no limit.")]
-        float aiLaunchMinRange = 0f;
+        float aiLaunchMinRange = 100f;
 
         [Header("Audio")]
         [SerializeField, Tooltip("FMOD event played when a bomb is fired. Leave empty for silence.")]
@@ -138,6 +167,19 @@ namespace CosmicShore.Gameplay
         public float DugInBlastFor(IVesselStatus status) =>
             status != null && status.IsTranslationRestricted ? Mathf.Max(1f, dugInBlast.EvaluateAsOwner(status)) : 1f;
         public float SideYawDegrees => sideYawDegrees;
+        public float PlantTapSeconds => plantTapSeconds;
+        public float PlantAheadDistance => plantAheadDistance;
+        public float PlantSizeFloor => plantSizeFloor;
+        public float CleanPopRadius => cleanPopRadius;
+        public float CleanPopRefund => cleanPopRefund;
+        public float WidePopRadius => widePopRadius;
+
+        /// <summary>How far behind the hull a bomb may be for its pop to be clean: <see cref="CleanPopRadius"/>, or the
+        /// wider <see cref="WidePopRadius"/> while the pilot's Space level-5 upgrade (Wide Pop) is live.</summary>
+        public float CleanPopRadiusFor(bool widePop) =>
+            widePop && cleanPopRadius > 0f ? Mathf.Max(cleanPopRadius, widePopRadius) : cleanPopRadius;
+        public bool RushLaunchesForward => rushLaunchesForward;
+        public float RushLaunchGraceSeconds => rushLaunchGraceSeconds;
         public AOEExplosion[] AoePrefabs => aoePrefabs;
         public float MinBlastScale => minBlastScale;
         public float MaxBlastScale => maxBlastScale;
@@ -156,6 +198,48 @@ namespace CosmicShore.Gameplay
         public float AiLaunchMinRange => aiLaunchMinRange;
         public EventReference FireEvent => fireEvent;
         public EventReference DetonateEvent => detonateEvent;
+
+        /// <summary>
+        /// Is a pull held for <paramref name="heldSeconds"/> a TAP, which plants the bomb, and not a hold, which
+        /// throws it? Never while planting is off (<see cref="PlantTapSeconds"/> 0). Pure; edit-mode tested.
+        /// </summary>
+        public bool IsPlantTap(float heldSeconds) => plantTapSeconds > 0f && heldSeconds <= plantTapSeconds;
+
+        /// <summary>The size of a PLANTED bomb whose tap read <paramref name="pressureSize01"/>: never under
+        /// <see cref="PlantSizeFloor"/>, because a quick tap rarely reads a full squeeze. Pure; edit-mode tested.</summary>
+        public float PlantedSize(float pressureSize01) => Mathf.Max(Mathf.Clamp01(pressureSize01), plantSizeFloor);
+
+        /// <summary>
+        /// Which way a pilot's own blast throws them: away from the bomb (<paramref name="bombToHull"/>; sitting on
+        /// it, the nose stands in) - unless <paramref name="rushing"/> and <see cref="RushLaunchesForward"/>: then
+        /// along the nose, whatever side the bomb is on. Unit length. Pure; edit-mode tested.
+        /// </summary>
+        public Vector3 LaunchDirection(Vector3 bombToHull, Vector3 hullForward, bool rushing)
+        {
+            if (rushing && rushLaunchesForward) return hullForward.normalized;
+            float d = bombToHull.magnitude;
+            return d > 0.01f ? bombToHull / d : hullForward.normalized;
+        }
+
+        /// <summary>
+        /// Is this a CLEAN POP: the hull inside the blast (<paramref name="blastRadius"/>), the bomb within
+        /// <see cref="CleanPopRadius"/> of it, and the throw (<see cref="LaunchDirection"/>) pointing forward by at
+        /// least <c>cleanPopMinForward</c>? A bomb still ahead of the nose throws the pilot back, so it is never
+        /// clean; neither is one popped from the blast's far edge. <paramref name="widePop"/> is the pilot's Space
+        /// level-5 upgrade: the same rule from further away (<see cref="CleanPopRadiusFor"/>). Pure; edit-mode tested.
+        /// </summary>
+        public bool IsCleanPop(Vector3 bombToHull, Vector3 hullForward, bool rushing, float blastRadius, bool widePop = false)
+        {
+            if (cleanPopRadius <= 0f || cleanPopRefund <= 0f) return false;
+            float d = bombToHull.magnitude;
+            if (d > blastRadius || d > CleanPopRadiusFor(widePop)) return false;
+            return Vector3.Dot(LaunchDirection(bombToHull, hullForward, rushing), hullForward.normalized) > cleanPopMinForward;
+        }
+
+        /// <summary>The ammo a clean pop of a bomb of <paramref name="size01"/> gives back: <see cref="CleanPopRefund"/>
+        /// for a full bomb, the same share of its cost for a smaller one. Pure; edit-mode tested.</summary>
+        public float CleanPopRefundForSize(float size01) =>
+            maxAmmoCost > 1e-5f ? Mathf.Max(0f, cleanPopRefund) * AmmoCostForSize(size01) / maxAmmoCost : 0f;
 
         /// <summary>Peak trigger pressure (0-1) -> bomb size (0-1). Pure; edit-mode tested.</summary>
         public float SizeForPressure(float pressure)

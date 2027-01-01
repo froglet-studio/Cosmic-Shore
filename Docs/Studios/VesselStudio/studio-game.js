@@ -14,8 +14,8 @@
      "studio": null,
      "games": [
       "Bloomrush",
-      "Broadside",
       "Brood Rush",
+      "Corona",
       "Maelstrom",
       "Redline",
       "Regatta",
@@ -29,7 +29,6 @@
      "studio": null,
      "games": [
       "The Bends",
-      "Broadside",
       "Brood Rush",
       "Rampage",
       "Regatta",
@@ -42,12 +41,12 @@
      "hasClass": true,
      "studio": null,
      "games": [
-      "Astro League",
-      "Broadside",
       "Brood Rush",
-      "Cleave",
+      "Bullrush",
       "Headlong",
-      "Regatta"
+      "Landslide",
+      "Regatta",
+      "Windrow"
      ]
     },
     {
@@ -56,8 +55,9 @@
      "hasClass": true,
      "studio": null,
      "games": [
-      "Broadside",
+      "Brood Rush",
       "Hijack",
+      "Railrush",
       "Regatta",
       "Skein"
      ]
@@ -68,8 +68,10 @@
      "hasClass": true,
      "studio": null,
      "games": [
+      "Brood Rush",
       "Grizzly Charge",
-      "Grizzly Time"
+      "Grizzly Time",
+      "Standoff"
      ]
     },
     {
@@ -79,13 +81,13 @@
      "studio": "squirrel",
      "games": [
       "Astro League",
-      "Broadside",
       "Brood Rush",
       "Joust",
       "Maelstrom",
       "Regatta",
       "Scurry",
-      "Skim Race"
+      "Skim Race",
+      "Treeline"
      ]
     },
     {
@@ -94,8 +96,11 @@
      "hasClass": true,
      "studio": "serpent",
      "games": [
-      "Brood Rush",
-      "Regatta"
+      "Hedgerow",
+      "Longshot",
+      "Regatta",
+      "Hood",
+      "Serpentine"
      ]
     },
     {
@@ -117,7 +122,14 @@
      "value": 10,
      "hasClass": true,
      "studio": "shrike",
-     "games": []
+     "games": [
+      "Brood Rush",
+      "Lancefall",
+      "Larder",
+      "Regatta",
+      "Thornbush",
+      "Thornline"
+     ]
     },
     {
      "name": "Sparrow",
@@ -126,7 +138,6 @@
      "studio": null,
      "games": [
       "Breakwater",
-      "Broadside",
       "Brood Rush",
       "Dog Fight",
       "Maelstrom",
@@ -140,11 +151,13 @@
      "name": "Scarab",
      "value": 12,
      "hasClass": true,
-     "studio": null,
+     "studio": "scarab",
      "games": [
       "Astro League",
       "Broadside",
+      "Brood Rush",
       "Regatta",
+      "Scarab Rally",
       "Scarab Scramble",
       "Tollway",
       "Undertow",
@@ -154,14 +167,9 @@
     {
      "name": "Butterfly",
      "value": 13,
-     "hasClass": true,
+     "hasClass": false,
      "studio": null,
-     "games": [
-      "Dustup",
-      "Sirocco",
-      "Tapestry",
-      "Waystation"
-     ]
+     "games": []
     },
     {
      "name": "Thresher",
@@ -169,6 +177,11 @@
      "hasClass": true,
      "studio": null,
      "games": [
+      "Brood Rush",
+      "Harvest",
+      "Haul",
+      "Jackstraw",
+      "Regatta",
       "Thresher Time"
      ]
     },
@@ -178,7 +191,10 @@
      "hasClass": true,
      "studio": "stoat",
      "games": [
-      "Regatta",
+      "Broadside",
+      "Brood Rush",
+      "Fulmen",
+      "Shockfront",
       "Slingshot"
      ]
     },
@@ -187,21 +203,40 @@
      "value": 16,
      "hasClass": true,
      "studio": "brittlestar",
-     "games": []
+     "games": [
+      "Brittle Star Time",
+      "Broadside",
+      "Flatline",
+      "Regatta",
+      "Shatterplane",
+      "Starweave"
+     ]
     },
     {
      "name": "Angler",
      "value": 17,
      "hasClass": true,
      "studio": null,
-     "games": []
+     "games": [
+      "Broadside",
+      "Chum",
+      "Glasshouse",
+      "Kelpwood",
+      "Lantern Run"
+     ]
     },
     {
      "name": "Goby",
      "value": 18,
      "hasClass": true,
      "studio": null,
-     "games": []
+     "games": [
+      "Den Builder",
+      "Perch Run",
+      "Regatta",
+      "Riptide",
+      "Snap"
+     ]
     },
     {
      "name": "Wrasse",
@@ -209,6 +244,10 @@
      "hasClass": true,
      "studio": null,
      "games": [
+      "Blastline",
+      "Brood Rush",
+      "Cleaner Ram",
+      "Reefbuild",
       "Wrasse Run"
      ]
     },
@@ -217,7 +256,13 @@
      "value": 20,
      "hasClass": true,
      "studio": "orca",
-     "games": []
+     "games": [
+      "Breach",
+      "Brood Rush",
+      "Depth Charge",
+      "Ice Shelf",
+      "Pod Hunt"
+     ]
     },
     {
      "name": "Starling",
@@ -231,14 +276,25 @@
      "value": 22,
      "hasClass": true,
      "studio": null,
-     "games": []
+     "games": [
+      "Broadside",
+      "Decoy Run",
+      "Stingherd",
+      "Trawl"
+     ]
     },
     {
      "name": "Honeyguide",
      "value": 23,
      "hasClass": true,
      "studio": null,
-     "games": []
+     "games": [
+      "Brood Rush",
+      "Flitstrike",
+      "Honeycomb",
+      "Slip Line",
+      "Woodpecker"
+     ]
     },
     {
      "name": "Meerkat",
@@ -246,8 +302,53 @@
      "hasClass": true,
      "studio": "meerkat",
      "games": [
+      "Broadside",
+      "Brood Rush",
+      "Cave-in",
+      "Sentry",
+      "Undermine",
+      "Warpline",
+      "Warren"
+     ]
+    },
+    {
+     "name": "TigerMoth",
+     "value": 29,
+     "hasClass": true,
+     "studio": null,
+     "games": [
+      "Brood Rush",
+      "Dustup",
+      "Regatta",
+      "Sirocco",
+      "Tapestry",
+      "Waystation"
+     ]
+    },
+    {
+     "name": "Swordfish",
+     "value": 30,
+     "hasClass": true,
+     "studio": null,
+     "games": [
+      "Astro League",
+      "Brood Rush",
+      "Cleave",
+      "Palisade",
+      "Regatta",
+      "Riposte",
+      "Spearline"
+     ]
+    },
+    {
+     "name": "JewelWasp",
+     "value": 31,
+     "hasClass": true,
+     "studio": null,
+     "games": [
       "Burrow Run",
-      "Warpline"
+      "Gorge",
+      "Marionette"
      ]
     }
    ],
@@ -259,11 +360,22 @@
      "card": "ArcadeGameAstroLeague.asset",
      "scene": "MinigameAstroLeague",
      "vessels": [
-      "Rhino",
+      "Swordfish",
       "Scarab",
       "Squirrel"
      ],
      "menu": "arena"
+    },
+    {
+     "name": "Blastline",
+     "mode": "Blastline",
+     "modeValue": 113,
+     "card": "ArcadeGameBlastline.asset",
+     "scene": "MinigameBlastline",
+     "vessels": [
+      "Wrasse"
+     ],
+     "menu": "arcade"
     },
     {
      "name": "Bloomrush",
@@ -273,6 +385,17 @@
      "scene": "MinigameBloomrush",
      "vessels": [
       "Manta"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Breach",
+     "mode": "Breach",
+     "modeValue": 83,
+     "card": "ArcadeGameBreach.asset",
+     "scene": "MinigameBreach",
+     "vessels": [
+      "Orca"
      ],
      "menu": "arcade"
     },
@@ -288,19 +411,29 @@
      "menu": "arcade"
     },
     {
+     "name": "Brittle Star Time",
+     "mode": "BrittleStarTime",
+     "modeValue": 74,
+     "card": "ArcadeGameBrittleStarTime.asset",
+     "scene": "MinigameBrittleStarTime",
+     "vessels": [
+      "BrittleStar"
+     ],
+     "menu": "arcade"
+    },
+    {
      "name": "Broadside",
      "mode": "Broadside",
      "modeValue": 57,
      "card": "ArcadeGameBroadside.asset",
      "scene": "MinigameBroadside",
      "vessels": [
-      "Manta",
-      "Dolphin",
-      "Rhino",
-      "Urchin",
-      "Squirrel",
-      "Sparrow",
-      "Scarab"
+      "Scarab",
+      "Stoat",
+      "BrittleStar",
+      "Meerkat",
+      "Angler",
+      "Jacks"
      ],
      "menu": "arena"
     },
@@ -311,14 +444,36 @@
      "card": "ArcadeGameBroodRush.asset",
      "scene": "MinigameBroodRush",
      "vessels": [
+      "Meerkat",
+      "Wrasse",
+      "Urchin",
+      "Honeyguide",
+      "Stoat",
+      "Sparrow",
+      "Scarab",
       "Squirrel",
-      "Manta",
       "Dolphin",
+      "Orca",
+      "TigerMoth",
+      "Thresher",
+      "Shrike",
+      "Grizzly",
       "Rhino",
-      "Serpent",
-      "Sparrow"
+      "Swordfish",
+      "Manta"
      ],
      "menu": "arena"
+    },
+    {
+     "name": "Bullrush",
+     "mode": "Bullrush",
+     "modeValue": 121,
+     "card": "ArcadeGameBullrush.asset",
+     "scene": "MinigameBullrush",
+     "vessels": [
+      "Rhino"
+     ],
+     "menu": "arcade"
     },
     {
      "name": "Burrow Run",
@@ -327,7 +482,40 @@
      "card": "ArcadeGameBurrowRun.asset",
      "scene": "MinigameBurrowRun",
      "vessels": [
+      "JewelWasp"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Cave-in",
+     "mode": "CaveIn",
+     "modeValue": 107,
+     "card": "ArcadeGameCaveIn.asset",
+     "scene": "MinigameCaveIn",
+     "vessels": [
       "Meerkat"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Chum",
+     "mode": "Chum",
+     "modeValue": 91,
+     "card": "ArcadeGameChum.asset",
+     "scene": "MinigameChum",
+     "vessels": [
+      "Angler"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Cleaner Ram",
+     "mode": "CleanerRam",
+     "modeValue": 111,
+     "card": "ArcadeGameCleanerRam.asset",
+     "scene": "MinigameCleanerRam",
+     "vessels": [
+      "Wrasse"
      ],
      "menu": "arcade"
     },
@@ -338,7 +526,51 @@
      "card": "ArcadeGameCleave.asset",
      "scene": "MinigameCleave",
      "vessels": [
-      "Rhino"
+      "Swordfish"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Corona",
+     "mode": "Corona",
+     "modeValue": 87,
+     "card": "ArcadeGameCorona.asset",
+     "scene": "MinigameCorona",
+     "vessels": [
+      "Manta"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Decoy Run",
+     "mode": "DecoyRun",
+     "modeValue": 80,
+     "card": "ArcadeGameDecoyRun.asset",
+     "scene": "MinigameDecoyRun",
+     "vessels": [
+      "Jacks"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Den Builder",
+     "mode": "DenBuilder",
+     "modeValue": 115,
+     "card": "ArcadeGameDenBuilder.asset",
+     "scene": "MinigameDenBuilder",
+     "vessels": [
+      "Goby"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Depth Charge",
+     "mode": "DepthCharge",
+     "modeValue": 101,
+     "card": "ArcadeGameDepthCharge.asset",
+     "scene": "MinigameDepthCharge",
+     "vessels": [
+      "Orca"
      ],
      "menu": "arcade"
     },
@@ -360,7 +592,62 @@
      "card": "ArcadeGameDustup.asset",
      "scene": "MinigameDustup",
      "vessels": [
-      "Butterfly"
+      "TigerMoth"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Flatline",
+     "mode": "Flatline",
+     "modeValue": 84,
+     "card": "ArcadeGameFlatline.asset",
+     "scene": "MinigameFlatline",
+     "vessels": [
+      "BrittleStar"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Flitstrike",
+     "mode": "Flitstrike",
+     "modeValue": 108,
+     "card": "ArcadeGameFlitstrike.asset",
+     "scene": "MinigameFlitstrike",
+     "vessels": [
+      "Honeyguide"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Fulmen",
+     "mode": "Fulmen",
+     "modeValue": 120,
+     "card": "ArcadeGameFulmen.asset",
+     "scene": "MinigameFulmen",
+     "vessels": [
+      "Stoat"
+     ],
+     "menu": ""
+    },
+    {
+     "name": "Glasshouse",
+     "mode": "Glasshouse",
+     "modeValue": 89,
+     "card": "ArcadeGameGlasshouse.asset",
+     "scene": "MinigameGlasshouse",
+     "vessels": [
+      "Angler"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Gorge",
+     "mode": "Gorge",
+     "modeValue": 127,
+     "card": "ArcadeGameGorge.asset",
+     "scene": "MinigameGorge",
+     "vessels": [
+      "JewelWasp"
      ],
      "menu": "arcade"
     },
@@ -387,6 +674,28 @@
      "menu": "arcade"
     },
     {
+     "name": "Harvest",
+     "mode": "Harvest",
+     "modeValue": 88,
+     "card": "ArcadeGameHarvest.asset",
+     "scene": "MinigameHarvest",
+     "vessels": [
+      "Thresher"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Haul",
+     "mode": "Haul",
+     "modeValue": 93,
+     "card": "ArcadeGameHaul.asset",
+     "scene": "MinigameHaul",
+     "vessels": [
+      "Thresher"
+     ],
+     "menu": "arcade"
+    },
+    {
      "name": "Headlong",
      "mode": "Headlong",
      "modeValue": 49,
@@ -394,6 +703,17 @@
      "scene": "MinigameHeadlong",
      "vessels": [
       "Rhino"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Hedgerow",
+     "mode": "Hedgerow",
+     "modeValue": 94,
+     "card": "ArcadeGameHedgerow.asset",
+     "scene": "MinigameHedgerow",
+     "vessels": [
+      "Serpent"
      ],
      "menu": "arcade"
     },
@@ -409,6 +729,50 @@
      "menu": "arcade"
     },
     {
+     "name": "Honeycomb",
+     "mode": "Honeycomb",
+     "modeValue": 109,
+     "card": "ArcadeGameHoneycomb.asset",
+     "scene": "MinigameHoneycomb",
+     "vessels": [
+      "Honeyguide"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Hood",
+     "mode": "SerpentHood",
+     "modeValue": 77,
+     "card": "ArcadeGameSerpentHood.asset",
+     "scene": "MinigameSerpentHood",
+     "vessels": [
+      "Serpent"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Ice Shelf",
+     "mode": "IceShelf",
+     "modeValue": 100,
+     "card": "ArcadeGameIceShelf.asset",
+     "scene": "MinigameIceShelf",
+     "vessels": [
+      "Orca"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Jackstraw",
+     "mode": "Jackstraw",
+     "modeValue": 85,
+     "card": "ArcadeGameJackstraw.asset",
+     "scene": "MinigameJackstraw",
+     "vessels": [
+      "Thresher"
+     ],
+     "menu": "arcade"
+    },
+    {
      "name": "Joust",
      "mode": "Joust",
      "modeValue": 34,
@@ -416,6 +780,72 @@
      "scene": "MinigameJoust_Gameplay",
      "vessels": [
       "Squirrel"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Kelpwood",
+     "mode": "Kelpwood",
+     "modeValue": 86,
+     "card": "ArcadeGameKelpwood.asset",
+     "scene": "MinigameKelpwood",
+     "vessels": [
+      "Angler"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Lancefall",
+     "mode": "Lancefall",
+     "modeValue": 104,
+     "card": "ArcadeGameLancefall.asset",
+     "scene": "MinigameLancefall",
+     "vessels": [
+      "Shrike"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Landslide",
+     "mode": "Landslide",
+     "modeValue": 123,
+     "card": "ArcadeGameLandslide.asset",
+     "scene": "MinigameLandslide",
+     "vessels": [
+      "Rhino"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Lantern Run",
+     "mode": "LanternRun",
+     "modeValue": 75,
+     "card": "ArcadeGameLanternRun.asset",
+     "scene": "MinigameLanternRun",
+     "vessels": [
+      "Angler"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Larder",
+     "mode": "Larder",
+     "modeValue": 102,
+     "card": "ArcadeGameLarder.asset",
+     "scene": "MinigameLarder",
+     "vessels": [
+      "Shrike"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Longshot",
+     "mode": "Longshot",
+     "modeValue": 95,
+     "card": "ArcadeGameLongshot.asset",
+     "scene": "MinigameLongshot",
+     "vessels": [
+      "Serpent"
      ],
      "menu": "arcade"
     },
@@ -429,6 +859,61 @@
       "Sparrow",
       "Manta",
       "Squirrel"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Marionette",
+     "mode": "Marionette",
+     "modeValue": 126,
+     "card": "ArcadeGameMarionette.asset",
+     "scene": "MinigameMarionette",
+     "vessels": [
+      "JewelWasp"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Palisade",
+     "mode": "Palisade",
+     "modeValue": 98,
+     "card": "ArcadeGamePalisade.asset",
+     "scene": "MinigamePalisade",
+     "vessels": [
+      "Swordfish"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Perch Run",
+     "mode": "PerchRun",
+     "modeValue": 81,
+     "card": "ArcadeGamePerchRun.asset",
+     "scene": "MinigamePerchRun",
+     "vessels": [
+      "Goby"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Pod Hunt",
+     "mode": "PodHunt",
+     "modeValue": 99,
+     "card": "ArcadeGamePodHunt.asset",
+     "scene": "MinigamePodHunt",
+     "vessels": [
+      "Orca"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Railrush",
+     "mode": "Railrush",
+     "modeValue": 124,
+     "card": "ArcadeGameRailrush.asset",
+     "scene": "MinigameRailrush",
+     "vessels": [
+      "Urchin"
      ],
      "menu": "arcade"
     },
@@ -455,6 +940,17 @@
      "menu": "arcade"
     },
     {
+     "name": "Reefbuild",
+     "mode": "Reefbuild",
+     "modeValue": 112,
+     "card": "ArcadeGameReefbuild.asset",
+     "scene": "MinigameReefbuild",
+     "vessels": [
+      "Wrasse"
+     ],
+     "menu": "arcade"
+    },
+    {
      "name": "Regatta",
      "mode": "Regatta",
      "modeValue": 56,
@@ -469,9 +965,36 @@
       "Serpent",
       "Sparrow",
       "Scarab",
-      "Stoat"
+      "Thresher",
+      "BrittleStar",
+      "Swordfish",
+      "TigerMoth",
+      "Goby",
+      "Shrike"
      ],
      "menu": "arena"
+    },
+    {
+     "name": "Riposte",
+     "mode": "Riposte",
+     "modeValue": 97,
+     "card": "ArcadeGameRiposte.asset",
+     "scene": "MinigameRiposte",
+     "vessels": [
+      "Swordfish"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Riptide",
+     "mode": "Riptide",
+     "modeValue": 116,
+     "card": "ArcadeGameRiptide.asset",
+     "scene": "MinigameRiptide",
+     "vessels": [
+      "Goby"
+     ],
+     "menu": "arcade"
     },
     {
      "name": "Salvo",
@@ -481,6 +1004,17 @@
      "scene": "MinigameSalvo",
      "vessels": [
       "Sparrow"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Scarab Rally",
+     "mode": "ScarabRally",
+     "modeValue": 72,
+     "card": "ArcadeGameScarabRally.asset",
+     "scene": "MinigameScarabRally",
+     "vessels": [
+      "Scarab"
      ],
      "menu": "arcade"
     },
@@ -509,13 +1043,57 @@
      "menu": "arcade"
     },
     {
+     "name": "Sentry",
+     "mode": "Sentry",
+     "modeValue": 105,
+     "card": "ArcadeGameSentry.asset",
+     "scene": "MinigameSentry",
+     "vessels": [
+      "Meerkat"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Serpentine",
+     "mode": "SerpentTime",
+     "modeValue": 73,
+     "card": "ArcadeGameSerpentTime.asset",
+     "scene": "MinigameSerpentTime",
+     "vessels": [
+      "Serpent"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Shatterplane",
+     "mode": "Shatterplane",
+     "modeValue": 90,
+     "card": "ArcadeGameShatterplane.asset",
+     "scene": "MinigameShatterplane",
+     "vessels": [
+      "BrittleStar"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Shockfront",
+     "mode": "Shockfront",
+     "modeValue": 119,
+     "card": "ArcadeGameShockfront.asset",
+     "scene": "MinigameShockfront",
+     "vessels": [
+      "Stoat"
+     ],
+     "menu": "arcade"
+    },
+    {
      "name": "Sirocco",
      "mode": "Sirocco",
      "modeValue": 61,
      "card": "ArcadeGameSirocco.asset",
      "scene": "MinigameSirocco",
      "vessels": [
-      "Butterfly"
+      "TigerMoth"
      ],
      "menu": "arcade"
     },
@@ -553,6 +1131,72 @@
      "menu": "arcade"
     },
     {
+     "name": "Slip Line",
+     "mode": "SlipLine",
+     "modeValue": 82,
+     "card": "ArcadeGameSlipLine.asset",
+     "scene": "MinigameSlipLine",
+     "vessels": [
+      "Honeyguide"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Snap",
+     "mode": "Snap",
+     "modeValue": 114,
+     "card": "ArcadeGameSnap.asset",
+     "scene": "MinigameSnap",
+     "vessels": [
+      "Goby"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Spearline",
+     "mode": "Spearline",
+     "modeValue": 96,
+     "card": "ArcadeGameSpearline.asset",
+     "scene": "MinigameSpearline",
+     "vessels": [
+      "Swordfish"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Standoff",
+     "mode": "Standoff",
+     "modeValue": 125,
+     "card": "ArcadeGameStandoff.asset",
+     "scene": "MinigameStandoff",
+     "vessels": [
+      "Grizzly"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Starweave",
+     "mode": "Starweave",
+     "modeValue": 92,
+     "card": "ArcadeGameStarweave.asset",
+     "scene": "MinigameStarweave",
+     "vessels": [
+      "BrittleStar"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Stingherd",
+     "mode": "Stingherd",
+     "modeValue": 117,
+     "card": "ArcadeGameStingherd.asset",
+     "scene": "MinigameStingherd",
+     "vessels": [
+      "Jacks"
+     ],
+     "menu": "arcade"
+    },
+    {
      "name": "Switchback",
      "mode": "Switchback",
      "modeValue": 45,
@@ -570,7 +1214,7 @@
      "card": "ArcadeGameTapestry.asset",
      "scene": "MinigameTapestry",
      "vessels": [
-      "Butterfly"
+      "TigerMoth"
      ],
      "menu": "arcade"
     },
@@ -582,6 +1226,28 @@
      "scene": "MinigameBends",
      "vessels": [
       "Dolphin"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Thornbush",
+     "mode": "Thornbush",
+     "modeValue": 103,
+     "card": "ArcadeGameThornbush.asset",
+     "scene": "MinigameThornbush",
+     "vessels": [
+      "Shrike"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Thornline",
+     "mode": "Thornline",
+     "modeValue": 79,
+     "card": "ArcadeGameThornline.asset",
+     "scene": "MinigameThornline",
+     "vessels": [
+      "Shrike"
      ],
      "menu": "arcade"
     },
@@ -608,6 +1274,39 @@
      "menu": "arcade"
     },
     {
+     "name": "Trawl",
+     "mode": "Trawl",
+     "modeValue": 118,
+     "card": "ArcadeGameTrawl.asset",
+     "scene": "MinigameTrawl",
+     "vessels": [
+      "Jacks"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Treeline",
+     "mode": "Treeline",
+     "modeValue": 128,
+     "card": "ArcadeGameTreeline.asset",
+     "scene": "MinigameTreeline",
+     "vessels": [
+      "Squirrel"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Undermine",
+     "mode": "Undermine",
+     "modeValue": 129,
+     "card": "ArcadeGameUndermine.asset",
+     "scene": "MinigameUndermine",
+     "vessels": [
+      "Meerkat"
+     ],
+     "menu": "arcade"
+    },
+    {
      "name": "Undertow",
      "mode": "Undertow",
      "modeValue": 55,
@@ -630,13 +1329,24 @@
      "menu": "arcade"
     },
     {
+     "name": "Warren",
+     "mode": "Warren",
+     "modeValue": 106,
+     "card": "ArcadeGameWarren.asset",
+     "scene": "MinigameWarren",
+     "vessels": [
+      "Meerkat"
+     ],
+     "menu": "arcade"
+    },
+    {
      "name": "Waystation",
      "mode": "Waystation",
      "modeValue": 58,
      "card": "ArcadeGameWaystation.asset",
      "scene": "MinigameWaystation",
      "vessels": [
-      "Butterfly"
+      "TigerMoth"
      ],
      "menu": "arcade"
     },
@@ -648,6 +1358,28 @@
      "scene": "MinigameWildlifeLiberation",
      "vessels": [
       "Sparrow"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Windrow",
+     "mode": "Windrow",
+     "modeValue": 122,
+     "card": "ArcadeGameWindrow.asset",
+     "scene": "MinigameWindrow",
+     "vessels": [
+      "Rhino"
+     ],
+     "menu": "arcade"
+    },
+    {
+     "name": "Woodpecker",
+     "mode": "Woodpecker",
+     "modeValue": 110,
+     "card": "ArcadeGameWoodpecker.asset",
+     "scene": "MinigameWoodpecker",
+     "vessels": [
+      "Honeyguide"
      ],
      "menu": "arcade"
     },

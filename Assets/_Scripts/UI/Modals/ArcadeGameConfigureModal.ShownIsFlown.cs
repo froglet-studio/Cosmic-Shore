@@ -42,7 +42,11 @@ namespace CosmicShore.UI
             if (!_weeklyChallengeLocked || _weeklyChallengeDomain == Domains.Jade) return;
 
             var player = ResolveLocalOwnedPlayer();
-            if (player != null) player.RequestSetDomain_ServerRpc(_weeklyChallengeDomain);
+            if (player != null)
+            {
+                player.RequestSetDomain_ServerRpc(_weeklyChallengeDomain);
+                NoteOwnDomainPick(OwnDomainPick.Challenge, _weeklyChallengeDomain);
+            }
             else
                 CSDebug.LogError($"[ArcadeConfigModal] Weekly challenge domain '{_weeklyChallengeDomain}' DROPPED " +
                                  "- no owned local Player resolved. The run would be flown on " +

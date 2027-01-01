@@ -75,6 +75,9 @@ printf '%s\n' "$HERE/UnityMath.cs" "$HERE/Platform.cs" "$HERE/Driver.cs" "$OUT/G
   "$A/Controller/Arcade/GrizzlyTime/GrizzlyTimeCourse.cs" \
   "$A/Controller/Arcade/GrizzlyTime/GrizzlyTimeCourseSource.cs" \
   "$A/Controller/Arcade/ScarabRally/ScarabRallyCourse.cs" \
+  "$A/Controller/Arcade/ScarabRally/ScarabRallyCircuit.cs" \
+  "$A/Controller/Arcade/ScarabRally/ScarabRallyTrackForge.cs" \
+  "$A/Controller/Arcade/ScarabRally/ScarabRallyTrackForgeData.cs" \
   "$A/Controller/Arcade/ScarabRally/ScarabRallyCourseSource.cs" \
   "$A/Controller/Arcade/DecoyRun/DecoyRunCourse.cs" \
   "$A/Controller/Arcade/DecoyRun/DecoyRunCourseSource.cs" \

@@ -58,8 +58,9 @@ namespace CosmicShore.Tests
             return SwitchbackCourse.Generate(seed, s);
         }
 
-        /// <summary>The lay the race makes: the course, the field ScarabRallyController lays on it (Blast Run where the
-        /// rung has it, no gauntlet), and the ruins round both.</summary>
+        /// <summary>A ruin lay on the open walk with a Blast Run field on it (no gauntlet). The race itself has laid
+        /// no field since 2026-12-29 (its circuit has a road instead, ScarabRallyRoadTests); this keeps the field
+        /// cut-out of <see cref="ScarabRallyRuins.Lay"/> proven for the caller that passes one.</summary>
         static Lay Ruins(int intensity, int seed, bool withField = true)
         {
             var key = (intensity, seed, withField);
@@ -75,7 +76,7 @@ namespace CosmicShore.Tests
         {
             var lay = new Lay { Course = Course(intensity, seed) };
             Assert.IsNotNull(lay.Course, $"I{intensity} seed {seed}: no course");
-            lay.Field = withField && ScarabRallyCourse.LaysBlastRun(intensity)
+            lay.Field = withField && intensity >= 4
                 ? SwitchbackBlastRun.Layout(lay.Course, intensity, Vector3.zero,
                                             Inner / 1.22f + ScarabRallyRuins.FieldNucleusMargin, false).Prisms
                 : null;

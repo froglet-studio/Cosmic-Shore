@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using CosmicShore.Core;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,7 +14,9 @@ namespace CosmicShore.Gameplay
     /// The camera is narrowed to the strip with <see cref="WormholeGeometry.Crop"/>: every point it still draws lands on
     /// the pixel it had, and culling follows the crop. It stays enabled, so <c>Camera.main</c> holds.</para>
     ///
-    /// <para>Only a SOLID cover counts. A veil at 95% still shows the world, so those windows change nothing.</para>
+    /// <para>A veil at 95% (Arcade, Hangar, Toy Box...) still shows the world faintly. On a GPU built into the CPU one
+    /// picture of the world stands behind it (<see cref="HiddenWorldStill"/>) and the camera is narrowed the same way;
+    /// on any other GPU the live world stays. A thinner veil (Settings) always keeps the live world.</para>
     /// </summary>
     public static class HiddenWorldCrop
     {
@@ -22,6 +25,9 @@ namespace CosmicShore.Gameplay
 
         /// <summary>The least the camera draws when nothing of the world shows.</summary>
         public const float MinHeight = 0.02f;
+
+        /// <summary>The thinnest veil that counts as a menu window's backing: they are authored at 0.95.</summary>
+        public const float VeilAlpha = 0.94f;
 
         const float SolidAlpha = 0.999f;
         const float PixelSlack = 0.5f;
@@ -39,7 +45,7 @@ namespace CosmicShore.Gameplay
             s_cropped = null;
         }
 
-        /// <summary>A window's solid backing is on screen. Its size and alpha are read again every frame.</summary>
+        /// <summary>A window's backing (solid, or a veil) is on screen. Its size and alpha are read again every frame.</summary>
         public static void AddCover(Graphic cover)
         {
             if (cover && !s_covers.Contains(cover)) s_covers.Add(cover);
@@ -53,9 +59,21 @@ namespace CosmicShore.Gameplay
         /// </summary>
         public static void Apply(Camera cam, bool allowed)
         {
-            if (!cam) return;
+            if (!cam)
+            {
+                // The menu's scene is closing and its camera went first: the picture must not outlive it.
+                HiddenWorldStill.Drop();
+                s_cropped = null;
+                return;
+            }
 
-            Rect visible = allowed ? VisibleNow() : Full;
+            bool veiled = false;
+            float veilTop = 0f;
+            Rect visible = allowed ? VisibleNow(out veiled, out veilTop) : Full;
+            if (visible.height >= 1f) HiddenWorldStill.Drop();
+            // The frame a veil arrives the world is still drawn whole: that is the frame the picture is taken from.
+            else if (veiled && !HiddenWorldStill.Show(cam, veilTop)) visible = Full;
+
             if (visible.height >= 1f)
             {
                 if (s_cropped) Restore(s_cropped);
@@ -86,23 +104,38 @@ namespace CosmicShore.Gameplay
             cam.ResetProjectionMatrix();
         }
 
-        static Rect VisibleNow()
+        // A solid cover wins over a veil, whichever opened last: behind it nothing shows, so no picture is needed.
+        static Rect VisibleNow(out bool veiled, out float veilTop)
         {
+            veiled = false;
+            veilTop = 0f;
+            Rect behindVeil = Full;
             for (int i = s_covers.Count - 1; i >= 0; i--)
             {
-                if (!s_covers[i]) { s_covers.RemoveAt(i); continue; }
-                if (TryGetScreenRect(s_covers[i], out var cover))
-                {
-                    Rect visible = VisibleStrip(cover, Screen.width, Screen.height);
-                    if (visible.height < 1f) return visible;
-                }
+                var graphic = s_covers[i];
+                if (!graphic) { s_covers.RemoveAt(i); continue; }
+                if (!TryGetScreenRect(graphic, VeilAlpha, out var cover)) continue;
+
+                Rect visible = VisibleStrip(cover, Screen.width, Screen.height);
+                if (visible.height >= 1f) continue;
+                if (IsSolid(graphic)) { veiled = false; return visible; }
+                if (veiled || !GraphicsCuts.StillsWorldBehindMenus) continue;
+                veiled = true;
+                veilTop = Mathf.Min(1f, cover.yMax / Screen.height);
+                behindVeil = visible;
             }
-            return Full;
+            return behindVeil;
         }
 
-        /// <summary>True when <paramref name="graphic"/> hides the world behind most of the screen this frame.</summary>
-        public static bool Hides(Graphic graphic) =>
-            TryGetScreenRect(graphic, out var rect) && VisibleStrip(rect, Screen.width, Screen.height).height < 1f;
+        /// <summary>
+        /// True when <paramref name="graphic"/> covers most of the screen this frame as a window's backing: solid, or a
+        /// veil of at least <see cref="VeilAlpha"/>.
+        /// </summary>
+        public static bool Covers(Graphic graphic) =>
+            TryGetScreenRect(graphic, VeilAlpha, out var rect) && VisibleStrip(rect, Screen.width, Screen.height).height < 1f;
+
+        /// <summary>True when nothing at all shows through <paramref name="graphic"/>'s own colour.</summary>
+        public static bool IsSolid(Graphic graphic) => graphic.color.a >= SolidAlpha;
 
         /// <summary>
         /// True when an open window's solid backing is drawn over all of <paramref name="screenRect"/> (screen pixels), the
@@ -114,7 +147,7 @@ namespace CosmicShore.Gameplay
             for (int i = 0; i < s_covers.Count; i++)
             {
                 var cover = s_covers[i];
-                if (TryGetScreenRect(cover, out var solid) && Contains(solid, screenRect)
+                if (TryGetScreenRect(cover, SolidAlpha, out var solid) && Contains(solid, screenRect)
                     && !cover.canvas.overrideSorting && IsDrawnAfter(cover.transform, element))
                     return true;
             }
@@ -145,10 +178,10 @@ namespace CosmicShore.Gameplay
             return laterBranch.GetSiblingIndex() > earlierBranch.GetSiblingIndex();
         }
 
-        static bool TryGetScreenRect(Graphic graphic, out Rect rect)
+        static bool TryGetScreenRect(Graphic graphic, float leastAlpha, out Rect rect)
         {
             rect = default;
-            if (!graphic || !graphic.isActiveAndEnabled || graphic.color.a < SolidAlpha) return false;
+            if (!graphic || !graphic.isActiveAndEnabled || graphic.color.a < leastAlpha) return false;
 
             // Overlay canvases only: there a world corner IS a screen pixel, and the canvas is over every camera.
             var canvas = graphic.canvas;

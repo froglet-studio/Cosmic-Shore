@@ -23,6 +23,9 @@ last built it; the last three are the request policy's and the party tests' SDK 
 Gaps found 2026-12-19 (MemoryCensus.cs, the editor memory capture of #2980, reads two members the port lacks; with
 them missing the live build of Assets/_Scripts fails, so no edit-mode test file builds at all):
   Resources.FindObjectsOfTypeAll(Type), Cubemap.
+
+Gaps found 2026-12-30 (GooglePlatformSignIn.cs, Sign in with Google; the same whole-build failure):
+  IAuthenticationService.SignInWithGoogleAsync / LinkWithGoogleAsync, PlayerInfo.GetGoogleId.
 """
 import pathlib
 import sys
@@ -123,6 +126,18 @@ edit("Compat/EngineCompat.cs", "public static Object[] FindObjectsOfTypeAll(Type
      "            return results.ToArray();\n        }\n")
 
 extra = ROOT / "GapFillForEditModeTests.cs"
+GOOGLE_REFUSED = ("System.Threading.Tasks.Task.FromException(new AuthenticationException("
+                  "AuthenticationErrorCodes.InvalidParameters, \"no Google accounts in the local engine\"))")
+edit("Services/AuthenticationService.cs", "SignInWithGoogleAsync",
+     "        System.Threading.Tasks.Task LinkWithGooglePlayGamesAsync(string authCode, LinkOptions options = null);\n",
+     f"        System.Threading.Tasks.Task SignInWithGoogleAsync(string idToken, SignInOptions options = null) => {GOOGLE_REFUSED};\n"
+     f"        System.Threading.Tasks.Task LinkWithGoogleAsync(string idToken, LinkOptions options = null) => {GOOGLE_REFUSED};\n")
+edit("Services/AuthenticationService.cs", "GetGoogleId()",
+     "        public string GetSteamId() => SteamId;\n",
+     "        public string GetGoogleId()\n        {\n"
+     "            foreach (var i in Identities) if (i?.TypeId == \"google.com\") return i.UserId;\n"
+     "            return null;\n        }\n")
+
 blocks = []
 if "OverlapBoxNonAlloc" not in "".join(f.read_text(encoding="utf-8-sig") for f in ROOT.rglob("*.cs") if "/obj/" not in str(f) and f != extra):
     blocks.append("""namespace CosmicShore.Engine

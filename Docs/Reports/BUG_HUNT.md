@@ -689,10 +689,18 @@ Earlier fixes are in each issue's ledger note and in `git log --grep "bugledger"
   - Yash, a test only a real expiry gives: the game now signs in again after the UGS sign-in expires (decided and
     built on 2026-12-27, section 3). Its edit-mode tests pass in Unity; it has not been played. A real expiry takes a long freeze or about an hour
     without network; the checklist has the steps.
-  - Multiplayer: `GameDataSO.IsMultiplayerMode` stays set after a plain return to the menu from a multiplayer match
-    (only `ResetAllData` or the next launch clears it). Any `OnSignedIn` raised in the menu in that state makes
-    `MultiplayerSetup.OnAuthenticationSignedIn` run the game-scene setup from the menu. The new sign-in holds back
-    in that state; the Reconnect path does not check it. Not changed.
+  - Multiplayer: **fixed in code 2026-12-30** (`claude/fix-stale-multiplayer-flag`; not compiled in Unity, not played).
+    `GameDataSO.IsMultiplayerMode` stayed set after a plain return to the menu from a multiplayer match, so any
+    `OnSignedIn` raised in the menu made `MultiplayerSetup.OnAuthenticationSignedIn` run the match setup there. Now
+    `MainMenuController.ConfigureMenuGameData` clears it when Menu_Main has loaded: every peer loads that scene, while
+    a guest never runs `SceneLoader.ReturnToMainMenu` (so a guard on the app state would have missed guests). The
+    Reconnect path did not check the flag either, and the disconnect notice offers it inside a match, where the sign-in
+    comes before the menu: `ReconnectService` clears it before it loads the Authentication scene. Held by
+    `MenuEndsMultiplayerModeTests` (3, run headless on Amoebius; all 3 fail without the fix). Hand test: the checklist.
+    Left as it was: `ExpiredSessionSignIn` still holds back while the flag is set. The app state turns MainMenu when the
+    return STARTS, before the flag is cleared, so an expiry during a multiplayer match is still not retried on arrival
+    in the menu, only at the next change to that state (the app resuming, the network coming back). Its header comment
+    still says a plain return does not clear the flag.
   - Multiplayer: `HostConnectionService.HandleSignedOutEvent` has no caller; the vessel pick dropped twice within a
     millisecond at Start in Yash's hub run of 2026-12-26 ("[ArcadeConfigModal] Vessel selection DROPPED - no owned
     local Player resolved", `ArcadeGameConfigureModal.cs`, t=9731 s); the Relay drop group stays open on purpose

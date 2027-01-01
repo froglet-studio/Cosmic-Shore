@@ -162,7 +162,8 @@ python3 Tools/Build/net_logs.py --self-test
 (`net_scenarios.py --marks` is the written set): `party <from>-><to>` (`Disconnected`, `HostingParty`, `InParty`,
 `Inviting`, `Reconnecting`, ...), `clientApproved <id> [rejoin]`, `clientLeft <id>`, `refused <why>`, `bounce <toast>`,
 `readyGate <controller: why>`, `leaverToAI <name>`, `seatReclaimed <name>`, `rejoinRefused <id>`, `stall <s>s in
-<scene>` + `stallContext` (focus, memory against RAM, clones in flight), `relayDrop after a N s freeze`,
+<scene>` + `stallContext` (focus, memory against RAM, clones in flight) + `stallFrame` (what held the frame),
+`stallMarkers` (how many markers can name one), `relayDrop after a N s freeze`,
 `netConfig hash=...`, `offlineChosen`, `offlineFallback`, `manual`, `mpAuto <step>` (in flight). No runtime call writes
 `start`, `signedIn` or `presenceJoined` (only `NetSessionRecorderTests` and net_logs.py's fixtures). Amoebius writes the
 same verbs.

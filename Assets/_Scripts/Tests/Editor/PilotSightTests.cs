@@ -88,6 +88,18 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void NeedleMarksTheGates_AndNothingWhereNoneStands()
+        {
+            Assert.IsInstanceOf<NeedleSight>(PilotSightProviders.For(PilotVision.Needle), "NEEDLE marks the gate rings");
+            if (RaceGateRing.Live.Count > 0) Assert.Ignore("a gate ring is live in this editor session");
+            var state = new PilotSightPrismState();
+            var marks = new PilotSightMarks();
+            PilotSightProviders.For(PilotVision.Needle).Gather(default, ref state, marks);
+            Assert.AreEqual(0, marks.Count);
+            Assert.AreEqual(0f, state.Sight, "NEEDLE writes no prism state");
+        }
+
+        [Test]
         public void FlumeWithNoSolitonMarksNothing()
         {
             var marks = new PilotSightMarks();

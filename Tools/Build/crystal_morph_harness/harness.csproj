@@ -22,6 +22,11 @@
     <Compile Include="../../../Assets/_Scripts/Utility/Foundation/IcosphereMeshGenerator.cs" />
     <Compile Include="../../../Assets/_Scripts/Tests/Editor/CrystalMorphMeshBuilderTests.cs" />
     <Compile Include="../../../Assets/_Scripts/Tests/Editor/CrystalMorphPanelCensusTests.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Enums/Domains.cs" />
+    <Compile Include="../../../Assets/_Scripts/Data/Enums/PrismKind.cs" />
+    <Compile Include="../../../Assets/_Scripts/Controller/ImpactEffects/Impactors/CrystalPickupDispatch.cs" />
+    <Compile Include="../../../Assets/_Scripts/Controller/Vessel/R_VesselActions/PickupRingMatch.cs" />
+    <Compile Include="../../../Assets/_Scripts/Tests/Editor/PickupRingMatchTests.cs" />
     <Compile Include="../../../Assets/_Scripts/Tests/Editor/DolphinCrystalMorphGeometryTests.cs" />
     <Compile Include="../../../Assets/_Scripts/Utility/CrystalHullFusionGeometry.cs" />
     <Compile Include="../../../Assets/_Scripts/Tests/Editor/CrystalHullFusionGeometryTests.cs" />

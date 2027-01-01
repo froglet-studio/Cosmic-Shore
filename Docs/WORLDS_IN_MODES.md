@@ -11,13 +11,13 @@ scenery, old worlds included. That gap is the engine's (`EngineCompat.CloneHiera
 
 ## What a new cell has to do
 
-Nothing. `python3 Tools/Build/cell_kit/cell.py write <key>` makes the cell and `cell.py list` offers it in every place below, and `cell.py --check`
-fails if one of them lost it.
+Nothing. `python3 Tools/Build/cell_kit/cell.py write <key>` makes the cell, which then waits in `Parked/` (outside what Unity imports),
+and `cell.py list <key>` moves it into `Assets/` and offers it in every place below; `cell.py --check` fails if one of them lost it.
 
 | Place | Where it is listed | Who chooses it |
 |---|---|---|
-| Toy Box Cell Selector, Arkway | `Menu_Main`'s `Cell.CellConfigs` | the pilot |
-| Voyages, open sea | `Voyage`'s `Cell.CellConfigs`, appended at the end | the day and the lane, by `VoyageRules.Corridor` |
+| Toy Box Cell Selector, Arkway | `Assets/_SO_Assets/Cell Catalogs/Menu Cell Catalog.asset`, which `Menu_Main`'s Cell reads | the pilot |
+| Voyages, open sea | `Assets/_SO_Assets/Cell Catalogs/Voyage Cell Catalog.asset`, appended at the end | the day and the lane, by `VoyageRules.Corridor` |
 | Voyages, a location's own world | `"world": "<CellName>"` on the location in `Docs/Voyages/voyage_slice.json` (optional) | the author |
 | Arena and arcade | `Assets/Resources/WorldLibrary.asset` (`WorldLibrarySO`) | the host, on the launch panel |
 

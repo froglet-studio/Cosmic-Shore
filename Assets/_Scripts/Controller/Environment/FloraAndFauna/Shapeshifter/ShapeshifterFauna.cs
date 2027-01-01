@@ -335,12 +335,16 @@ namespace CosmicShore.Gameplay
         /// <summary>How near its state is to <paramref name="form"/> (1 at the form): the lab's match.</summary>
         public float Match(int form) => _body != null ? _body.Match(form) : 0f;
 
-        /// <summary>The species it could be converted to right now (null unless it rests at a form that is a fauna of
-        /// the game, its match is at least the library's bar and that species' config is authored for its element).</summary>
-        public FaunaConfigurationSO ConvertibleTo =>
-            _body == null || _leaving || _body.Changing || _body.Match(_body.Form) < _lib.MatchMin
-                ? null
-                : shapes.SpeciesFor(_body.Form, Element);
+        /// <summary>True while it could be converted to a species: it rests at a form that is a fauna of the game, its
+        /// match is at least the library's bar and that species' config is authored for its element. Loads nothing, so
+        /// this is what to ask every frame.</summary>
+        public bool IsConvertible =>
+            _body != null && !_leaving && !_body.Changing && _body.Match(_body.Form) >= _lib.MatchMin
+            && shapes.HasSpecies(_body.Form, Element);
+
+        /// <summary>The species it could be converted to right now, or null (<see cref="IsConvertible"/>). LOADS that
+        /// species the first time it is asked for: ask when it is about to be used, never every frame.</summary>
+        public FaunaConfigurationSO ConvertibleTo => IsConvertible ? shapes.SpeciesFor(_body.Form, Element) : null;
 
         public override void Initialize(Cell cell)
         {
