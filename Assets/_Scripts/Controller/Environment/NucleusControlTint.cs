@@ -10,7 +10,8 @@ namespace CosmicShore.Gameplay
     /// <list type="bullet">
     /// <item>held: the claimant's domain colour (<see cref="Cell.TryGetNucleusClaim"/>), from the worn colour set;</item>
     /// <item>Frenzy: the colour set's danger colour (Fire), pulsing so it reads in every colour set;</item>
-    /// <item>unclaimed, or no rule set: the nucleus's authored colours.</item>
+    /// <item>unclaimed, or no rule set: the nucleus's authored colours (the free-to-take colour where the nucleus is the
+    /// goal, <see cref="Cell.ShowControlAsGoal"/>).</item>
     /// </list>
     /// Every colour is a hue from the worn <see cref="SO_ColorSet"/> at the authored cage's own brightness and alpha, so the
     /// nucleus glows as it was authored to and only its hue says who holds it. It recolours DRAWS through property blocks
@@ -66,7 +67,8 @@ namespace CosmicShore.Gameplay
         /// <summary>The steady glow for a nucleus <paramref name="holder"/> holds: brighter for the domain a mode
         /// highlights (the escort's squad), so a taken core does not vanish into trails of its own colour.</summary>
         float HeldGainFor(Domains holder) =>
-            _cell && _cell.ShowsControl && holder == _cell.ControlHighlightDomain ? _cell.ControlHighlightGain : 1f;
+            !_cell || !_cell.ShowsControl ? 1f
+            : _cell.ControlHeldGlow * (holder == _cell.ControlHighlightDomain ? _cell.ControlHighlightGain : 1f);
 
         /// <summary>1 with no flare; up to 1 + gain at its start, easing out.</summary>
         float FlareGain()
@@ -159,6 +161,11 @@ namespace CosmicShore.Gameplay
                 {
                     target = colors.GetDomainSignalColor(claimant);
                     heldGain = HeldGainFor(claimant);
+                }
+                else if (_cell.ShowsControl && _cell.ControlFreeGlow > 0f)
+                {
+                    target = colors.GetCtaSignalColor();   // free to take (Cell.ShowControlAsGoal)
+                    heldGain = _cell.ControlFreeGlow;
                 }
             }
 

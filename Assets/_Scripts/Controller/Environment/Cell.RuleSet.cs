@@ -82,6 +82,23 @@ namespace CosmicShore.Gameplay
             if (show) EnsureNucleusControlTint();
         }
 
+        /// <summary>
+        /// For a mode whose nucleus is the goal itself (Hotseat), beside <see cref="ShowControl"/>: while nobody holds it, it
+        /// wears the colour set's free-to-take colour at <paramref name="freeGlow"/> times the cage's brightness, and its
+        /// holder's colour at <paramref name="heldGlow"/> times. 0 and 1 are the plain cage.
+        /// </summary>
+        public void ShowControlAsGoal(float freeGlow, float heldGlow)
+        {
+            ControlFreeGlow = Mathf.Max(0f, freeGlow);
+            ControlHeldGlow = Mathf.Max(0f, heldGlow);
+        }
+
+        /// <summary>The glow of an unheld nucleus in the free-to-take colour (0: it keeps its authored colours).</summary>
+        public float ControlFreeGlow { get; private set; }
+
+        /// <summary>The glow of a nucleus anybody holds (1: as authored).</summary>
+        public float ControlHeldGlow { get; private set; } = 1f;
+
         /// <summary>The domain whose hold glows brighter while <see cref="ShowsControl"/> (the escort's squad; Blue: none).</summary>
         public Domains ControlHighlightDomain { get; private set; } = Domains.Blue;
 

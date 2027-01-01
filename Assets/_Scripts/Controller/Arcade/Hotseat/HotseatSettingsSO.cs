@@ -7,20 +7,18 @@ namespace CosmicShore.Gameplay
     public class HotseatSettingsSO : ScriptableObject
     {
         [Header("The seat (the nucleus, world units)")]
-        [Tooltip("Its radius at the start, and what it grows back to while one pilot or nobody is inside.")]
-        [Min(10f)] public float fullRadius = 220f;
-        [Tooltip("The smallest it shrinks to while contested. Keep it wide enough for one hull to circle in.")]
-        [Min(10f)] public float smallestRadius = 70f;
-        [Tooltip("How fast it shrinks while two or more pilots are inside.")]
-        [Min(0f)] public float shrinkPerSecond = 22f;
-        [Tooltip("How fast it grows back.")]
-        [Min(0f)] public float growPerSecond = 12f;
+        [Tooltip("Its radius. It never changes during a match.")]
+        [Min(10f)] public float nucleusRadius = 440f;
 
         [Header("Scoring")]
         [Tooltip("Seconds alone in the seat for one point.")]
         [Min(0.1f)] public float secondsPerPoint = 1f;
 
         [Header("Feedback")]
+        [Tooltip("How brightly the nucleus glows while nobody has it, in the colour set's free-to-take colour (1: the plain cage).")]
+        [Min(0f)] public float freeGlow = 6f;
+        [Tooltip("How brightly it glows in its holder's colour.")]
+        [Min(0f)] public float heldGlow = 12f;
         [Tooltip("Seconds the nucleus takes to turn to its new holder's colour.")]
         [Min(0.01f)] public float colourEaseSeconds = 0.25f;
         [Tooltip("The flare when the seat changes hands: how much brighter, and for how long.")]

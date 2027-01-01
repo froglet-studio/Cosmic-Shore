@@ -47,7 +47,7 @@ EXISTING["NucleusRushCell"] = lib.existing_guid(
 POINT_TARGET = 30        # EndConditionOverridesSO.DefaultHotseatPointTarget
 COMEBACK_RATE = 0.2
 SEATS = 3                # one per colour: every pilot for themselves
-FULL_RADIUS, SMALLEST_RADIUS = 440, 140   # doubled 2027-01-01 (Meshak2002)
+RADIUS = 440             # it never changes during a match (Meshak2002, 2027-01-01)
 SPAWN_FLOOR = 840        # the ring everyone starts on: the same dash to the seat for all three
 
 for k, p in SCRIPT_PATHS.items():
@@ -66,11 +66,10 @@ g.emit_asset("Assets/_SO_Assets/Scoring Rules/HotseatScoringRule.asset", G_ASSET
 """)
 
 g.emit_asset("Assets/_SO_Assets/Games/HotseatSettings.asset", G_ASSET["HotseatSettings"],
-             lib.header_for(G_SCRIPT["HotseatSettingsSO"], "HotseatSettings") + f"""  fullRadius: {FULL_RADIUS}
-  smallestRadius: {SMALLEST_RADIUS}
-  shrinkPerSecond: 44
-  growPerSecond: 24
+             lib.header_for(G_SCRIPT["HotseatSettingsSO"], "HotseatSettings") + f"""  nucleusRadius: {RADIUS}
   secondsPerPoint: 1
+  freeGlow: 6
+  heldGlow: 12
   colourEaseSeconds: 0.25
   flareGain: 1.5
   flareSeconds: 0.6
@@ -90,7 +89,7 @@ g.emit_asset("Assets/_SO_Assets/Games/ArcadeGameHotseat.asset", G_ASSET["ArcadeG
              lib.header_for(EXISTING["SO_ArcadeGame"], "ArcadeGameHotseat") + f"""  Mode: {MODE_ID}
   IsMultiplayer: 1
   DisplayName: Hotseat
-  Description: 'One nucleus, three pilots, no teams. Be the ONLY one inside it to score a point every second. If a rival gets in, nobody scores and the nucleus shrinks until only one of you fits. First to {POINT_TARGET} wins. PARTY RULES: being inside is what counts, where the HyperSea counts the mass you lay, and no two pilots fly the same ship.'
+  Description: 'One nucleus, three pilots, no teams. Be the ONLY one inside it to score a point every second. If a rival gets in, nobody scores until one of you leaves. First to {POINT_TARGET} wins. PARTY RULES: being inside is what counts, where the HyperSea counts the mass you lay, and no two pilots fly the same ship.'
   ShortDescription: Be the only one in the nucleus. First to {POINT_TARGET}.
   IconActive: {{fileID: 21300000, guid: {EXISTING['IconActive']}, type: 3}}
   IconInactive: {{fileID: 21300000, guid: {EXISTING['IconInactive']}, type: 3}}
@@ -113,7 +112,7 @@ g.emit_asset("Assets/_SO_Assets/Games/ArcadeGameHotseat.asset", G_ASSET["ArcadeG
 g.emit_asset("Assets/_SO_Assets/Game Toasts/GameToastConfig_Hotseat.asset", G_ASSET["GameToastConfigHotseat"],
              lib.header_for(EXISTING["GameToastConfigSO"], "GameToastConfig_Hotseat") + f"  gameMode: {MODE_ID}\n  toasts:\n" +
              lib.toast(212, "<b>{0}</b> has the nucleus", tint_domain=1, domain_names=0) +
-             lib.toast(213, "Two inside: nobody scores, and it's shrinking", domain_names=0) +
+             lib.toast(213, "Two inside: nobody scores", domain_names=0) +
              lib.toast(214, "Be the only one in the nucleus", domain_names=0) +
              lib.toast(30, "Comeback system is on", domain_names=0, alpha=0.9))
 g.register_toast_config(G_ASSET["GameToastConfigHotseat"])
@@ -168,7 +167,7 @@ if 0.25 * POINT_TARGET * COMEBACK_RATE < 1:
     errors.append(f"comeback rate {COMEBACK_RATE}: a quarter-of-target deficit buys under one element level")
 if hulls.count("guid:") < SEATS:
     errors.append("fewer hulls than seats: no-repeat ships could not fill the match")
-if SPAWN_FLOOR <= FULL_RADIUS:
+if SPAWN_FLOOR <= RADIUS:
     errors.append("pilots would start inside the seat")
 for name in ("BroodRushController", "BroodRushWaveTurnMonitor", "BroodRushScoringRule"):
     if EXISTING[name] in scene:

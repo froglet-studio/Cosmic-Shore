@@ -11,11 +11,11 @@ namespace CosmicShore.Gameplay
 {
     /// <summary>
     /// Hotseat (HOTSEAT.md), a PARTY game: one nucleus, three pilots, each on a colour of their own. Alone inside the
-    /// nucleus you score a point a second; with a rival inside nobody does and it shrinks until only one fits
+    /// nucleus you score a point a second; with a rival inside nobody does
     /// (<see cref="HotseatRules"/>). First to the target wins.
     ///
-    /// <para>The server decides who is inside, the score and the radius; every peer shows them on the cell's own nucleus:
-    /// its size, and its holder's colour (<see cref="Cell.ShowControl"/>). Mass laid inside claims nothing here, which is
+    /// <para>The server decides who is inside and the score; every peer shows the holder on the cell's own nucleus,
+    /// which glows in the free-to-take colour while nobody has it (<see cref="Cell.ShowControlAsGoal"/>). Mass laid inside claims nothing here, which is
     /// the party rule. Ships are untouched, and the AI only steers.</para>
     /// </summary>
     public class HotseatController : MultiplayerDomainGamesController, IAIPilotArming
@@ -28,9 +28,6 @@ namespace CosmicShore.Gameplay
         [SerializeField] Cell arenaCell;
 
         readonly NetworkVariable<Domains> n_Holder = new(Domains.Blue);
-        readonly NetworkVariable<float> n_Radius = new(0f);
-
-        const float RadiusSendStep = 2f;   // world units; clients glide between the values they are sent
 
         readonly Dictionary<string, float> _heldSeconds = new();
         bool _finalResultsSent;
@@ -38,7 +35,6 @@ namespace CosmicShore.Gameplay
         bool _contestTold;
         Domains _lastHolderTold = Domains.Blue;
         float _nextTakenToastAt;
-        float _radius;               // the server's exact radius; a client's shown one
 
         protected override bool UseGolfRules => false;
         protected override bool UseSceneReloadForReplay => true;
@@ -52,14 +48,10 @@ namespace CosmicShore.Gameplay
             numberOfTurnsPerRound = 1;
             _finalResultsSent = false;
 
-            _radius = settings.fullRadius;
-            if (IsServer)
-            {
-                n_Radius.Value = _radius;
-                n_Holder.Value = Domains.Blue;
-            }
-            arenaCell.SetNucleusWorldRadius(_radius);
+            if (IsServer) n_Holder.Value = Domains.Blue;
+            arenaCell.SetNucleusWorldRadius(settings.nucleusRadius);
             arenaCell.ShowControl(true, settings.colourEaseSeconds);
+            arenaCell.ShowControlAsGoal(settings.freeGlow, settings.heldGlow);
             arenaCell.SetModeControlOverride(n_Holder.Value);
 
             n_Holder.OnValueChanged += HandleHolderChanged;
@@ -91,18 +83,7 @@ namespace CosmicShore.Gameplay
 
         void Update()
         {
-            if (!IsSpawned) return;
-            if (IsServer)
-            {
-                if (_seatOpen) TickSeat(Time.deltaTime);
-                return;
-            }
-
-            float target = n_Radius.Value;
-            if (target <= 0f || Mathf.Approximately(_radius, target)) return;
-            float glide = 2f * Mathf.Max(settings.shrinkPerSecond, settings.growPerSecond) * Time.deltaTime;
-            _radius = Mathf.MoveTowards(_radius, target, glide);
-            arenaCell.SetNucleusWorldRadius(_radius);
+            if (IsSpawned && IsServer && _seatOpen) TickSeat(Time.deltaTime);
         }
 
         // ── Server: who has the seat ──────────────────────────────────────
@@ -142,14 +123,6 @@ namespace CosmicShore.Gameplay
                 _contestTold = true;
                 AnnounceContested_ClientRpc();
             }
-
-            float next = HotseatRules.StepRadius(_radius, inside, settings.smallestRadius, settings.fullRadius,
-                settings.shrinkPerSecond, settings.growPerSecond, dt);
-            if (Mathf.Approximately(next, _radius)) return;
-            _radius = next;
-            arenaCell.SetNucleusWorldRadius(_radius);
-            bool settled = _radius <= settings.smallestRadius || _radius >= settings.fullRadius;
-            if (settled || Mathf.Abs(n_Radius.Value - _radius) >= RadiusSendStep) n_Radius.Value = _radius;
         }
 
         void PayHolder(IPlayer holder, float dt)
@@ -209,12 +182,12 @@ namespace CosmicShore.Gameplay
             var hull = pilot.Vessel?.Transform;
             if (!hull || !arenaCell.IsInsideNucleus(hull.position)) return centre;
 
-            // Round its own up axis, a lead ahead of where it is: a circle that stays inside as the seat shrinks.
+            // Round its own up axis, a lead ahead of where it is: a circle that stays inside.
             Vector3 flat = Vector3.ProjectOnPlane(hull.position - centre, hull.up);
             if (flat.sqrMagnitude < 1f) flat = hull.forward;
             float side = Vector3.Dot(Vector3.Cross(hull.up, flat), hull.forward) >= 0f ? 1f : -1f;
             return centre + Quaternion.AngleAxis(side * settings.aiCircleLeadDegrees, hull.up) * flat.normalized
-                * (_radius * settings.aiCircleShare);
+                * (settings.nucleusRadius * settings.aiCircleShare);
         }
 
         // ── End of the match (Brood Rush's snapshot pattern) ──────────────
