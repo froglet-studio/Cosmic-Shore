@@ -178,7 +178,7 @@ g.emit_asset("Assets/_SO_Assets/Games/ArcadeGameHotseat.asset", G_ASSET["ArcadeG
   IsMultiplayer: 1
   DisplayName: Hotseat
   Description: 'One moving nucleus, three pilots, no teams. It flies a winding loop through walls and rocks that slow you down. Get inside and stay closest to its center. Every second, whoever is closest scores a point. Most points after 3 minutes wins, and a tie goes to whoever is closest at the end. PARTY RULES: the nucleus moves, being inside it is what counts where the HyperSea counts the mass you lay, and no two pilots fly the same ship.'
-  ShortDescription: Chase the nucleus and stay closest to its center. 3 minutes.
+  ShortDescription: Chase the nucleus, stay closest to its center.
   IconActive: {{fileID: 21300000, guid: {EXISTING['IconActive']}, type: 3}}
   IconInactive: {{fileID: 21300000, guid: {EXISTING['IconInactive']}, type: 3}}
   CardBackground: {{fileID: 21300000, guid: {lib.card_background('Hotseat')}, type: 3}}
