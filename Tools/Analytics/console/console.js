@@ -85,11 +85,11 @@
   const OTHER_GAME_BUILDS = ["all", "release", "development"];
   const otherGame = () => state.game !== PRIMARY_GAME;
   // The website (Shombith, 2026-12-15) is kept like a game so its visits have a store of their own: it shows its Traffic
-  // page and the pages that read any store (Data health, Query Studio, Dashboards, Erasure); Traffic is its alone.
+  // and Sales pages and the pages that read any store (Data health, Query Studio, Dashboards, Erasure); those two are its alone.
   const WEBSITE = "website";
-  const WEBSITE_PAGES = ["traffic", "health", "query", "dashboards", "erasure"];
+  const WEBSITE_PAGES = ["traffic", "sales", "health", "query", "dashboards", "erasure"];
   const pageHidden = (page) => state.game === WEBSITE ? !WEBSITE_PAGES.includes(page)
-    : page === "traffic" || (otherGame() && COSMIC_SHORE_ONLY.includes(page));
+    : page === "traffic" || page === "sales" || (otherGame() && COSMIC_SHORE_ONLY.includes(page));
   const homePage = () => (state.game === WEBSITE ? "traffic" : "overview");
   const gameName = (id) => ((state.games || []).find((g) => g.id === id) || { name: id }).name;
 

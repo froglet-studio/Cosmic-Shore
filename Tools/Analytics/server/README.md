@@ -532,6 +532,23 @@ channels and sources as **Website traffic** (`fetch_analytics.py` writes `websit
 **On the VM.** If `config.json` sets `games`, add `"website"` to it. The website's files must be on
 the landing page's `main` before the server can open it (it says "waiting" until then).
 
+## The website store's sales (Shombith, 2026-12-22)
+
+froglet.games sells Episode Tokens and lifetime access (froglet-studio/Cosmic-Shore-landing-page: `store/`, and
+`tools/store/` for the checkout). The console's **Sales** page (`console/sales.js`, `GET /v1/sales?game=website&build&days`,
+`analytics_sales.py`) shows the steps from a visit to a payment, money per day, items, what brought the buyers, campaigns,
+countries, refunds, withdrawals still waiting for a refund, and buyers who never downloaded the game.
+
+- **Only signed sales count.** The website's ingest key is public, so the store's Worker signs each sale. Put the same
+  secret in this server's `config.json` as `sales_secret` (the Worker calls it `ANALYTICS_SIGNING_SECRET`) and restart
+  the service. Until then no sale is counted and the page says so; the events are kept, so they count from the next
+  rebuild after the secret is set.
+- **No buyer is named here.** A sale carries a scrambled order reference, the item, the price and the country. Names,
+  emails and order numbers stay in the store's own database.
+- **A sale and its source** meet through the visit's id. A buyer whose visit may not be counted (rejected cookies, Do Not
+  Track, Global Privacy Control) is still a sale, under "Not counted".
+- Stripe test payments are `development` builds, real ones `release`.
+
 ## Backups and restore
 
 Shombith, 2026-11-07: off-VM copies come from the **Oracle boot-volume backup policy** (daily at 05:00 UTC, 5 kept),

@@ -825,6 +825,7 @@ class Store:
         self.raw_path = os.path.join(data_dir, "events.db")
         self.agg_path = os.path.join(data_dir, "aggregates.db")
         self.allowed_events = set(schema_events) | {"$identify"} | set(extra_events)
+        self.sales_secret = ""      # the website's store signs its sales with this (analytics_sales.py); set from config
         self.lock = threading.Lock()
         self.db = sqlite3.connect(self.raw_path, check_same_thread=False)
         self.db.execute("PRAGMA journal_mode=WAL")
@@ -1828,6 +1829,8 @@ class Store:
         P.summarise(reader, out)
         import analytics_traffic as TR            # the website's visits (game `website`); empty for a game
         TR.rebuild(reader, out)
+        import analytics_sales as SL              # the website store's sales; empty for a game
+        SL.rebuild(reader, out, self.sales_secret)
         out.execute("INSERT INTO meta VALUES('new_events', ?)", (json.dumps(new_event_health(reader)),))
         out.executemany("INSERT INTO rejects VALUES(?,?,?,?)",
                         reader.execute("SELECT day, reason, event, count FROM rejects").fetchall())
