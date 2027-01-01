@@ -23,11 +23,22 @@ namespace CosmicShore.Gameplay
         [Tooltip("Its radius. It never changes during a match.")]
         [Min(10f)] public float nucleusRadius = 440f;
 
-        [Tooltip("The cactus that marks its centre. Look only: ships fly through it.")]
-        public Mesh cactusMesh;
-        public Material cactusMaterial;
-        [Min(1f)] public float cactusHeight = 110f;
-        [Tooltip("How fast the cactus turns, degrees a second.")]
+        [Header("The white Cacti that marks the centre (look only: ships fly through it)")]
+        [Tooltip("The game's Cacti plant. It is grown the same way every match, from the seed.")]
+        public Flora cactusPlant;
+        public Mesh cactusBlock;
+        public Material cactusBlockMaterial;
+        public MeshFilter cactusStalk;
+        [Tooltip("Another number is another shape.")]
+        public int cactusSeed = 8;
+        [Tooltip("Blocks and stalks in it.")]
+        [Range(50, 600)] public int cactusParts = 260;
+        [Tooltip("How wide it is, world units.")]
+        [Min(1f)] public float cactusSize = 90f;
+        [Tooltip("How bright its edges are, and its faces.")]
+        [Min(0f)] public float cactusGlow = 1.5f;
+        [Range(0f, 1f)] public float cactusFace = 0.25f;
+        [Tooltip("How fast it turns, degrees a second.")]
         public float cactusTurnSpeed = 40f;
 
         [Header("The path (a new closed, irregular loop every match)")]

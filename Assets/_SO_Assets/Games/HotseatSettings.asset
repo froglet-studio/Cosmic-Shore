@@ -13,9 +13,15 @@ MonoBehaviour:
   m_Name: HotseatSettings
   m_EditorClassIdentifier:
   nucleusRadius: 440
-  cactusMesh: {fileID: 4300000, guid: f2ca30fcd7a2af45823e76ad4adcf047, type: 2}
-  cactusMaterial: {fileID: 2100000, guid: fc54c1f63246a989a833c548580570a7, type: 2}
-  cactusHeight: 90
+  cactusPlant: {fileID: 7514956980722975813, guid: 82e04cfd7f5b93f478b5fbfe40c2a2d7, type: 3}
+  cactusBlock: {fileID: 4300000, guid: 8f4a329b97818584886f68265bb01988, type: 2}
+  cactusBlockMaterial: {fileID: 2100000, guid: 5140ec1c42866e849927f442d5965f7f, type: 2}
+  cactusStalk: {fileID: 4001295183539655222, guid: f7ec1bbfe690a184b935434a6e0dcb7a, type: 3}
+  cactusSeed: 8
+  cactusParts: 260
+  cactusSize: 90
+  cactusGlow: 1.5
+  cactusFace: 0.25
   cactusTurnSpeed: 40
   startSpeed: 50
   topSpeed: 200

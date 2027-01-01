@@ -68,22 +68,75 @@ namespace CosmicShore.Gameplay
             }
         }
 
-        /// <summary>The white cactus at the nucleus's centre: the spot everyone is fighting for. It turns, so it reads from
-        /// every side.</summary>
+        /// <summary>A white Cacti at the nucleus's centre: the spot everyone is fighting for. The game's own plant, grown from
+        /// one seed into a single mesh: it has no blocks to hit, so ships fly through it.</summary>
         void ShowCactus()
         {
             if (!_cactus)
             {
-                if (!settings.cactusMesh || !settings.cactusMaterial) return;
-                var cactus = new GameObject("HotseatCactus", typeof(MeshFilter), typeof(MeshRenderer));
-                cactus.GetComponent<MeshFilter>().sharedMesh = settings.cactusMesh;
-                cactus.GetComponent<MeshRenderer>().sharedMaterial = settings.cactusMaterial;
-                _cactus = cactus.transform;
-                // The model is a thin shard: 2.5 times as deep gives it a round body.
-                _cactus.localScale = new Vector3(1f, 1f, 2.5f) * (settings.cactusHeight / settings.cactusMesh.bounds.size.y);
+                if (!settings.cactusPlant || !settings.cactusBlock || !settings.cactusStalk) return;
+                var mesh = GrowCactus();
+                _cactus = new GameObject("HotseatCactus", typeof(MeshFilter), typeof(MeshRenderer)).transform;
+                _cactus.GetComponent<MeshFilter>().sharedMesh = mesh;
+                var look = _cactus.GetComponent<MeshRenderer>();
+                look.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                var block = new Material(settings.cactusBlockMaterial);
+                block.SetColor("_BrightColor", Color.white * settings.cactusGlow);
+                block.SetColor("_DarkColor", Color.white * settings.cactusFace);
+                var stalk = new Material(settings.cactusStalk.GetComponent<Renderer>().sharedMaterial);
+                stalk.SetColor("_BrightColor", Color.white * settings.cactusGlow);
+                stalk.SetColor("_DullColor", Color.white * settings.cactusFace);
+                look.sharedMaterials = new[] { block, stalk };
+                var size = mesh.bounds.size;
+                _cactus.localScale = Vector3.one * (settings.cactusSize / Mathf.Max(size.x, Mathf.Max(size.y, size.z)));
             }
             _cactus.SetPositionAndRotation(arenaCell.NucleusCentre,
                 Quaternion.Euler(0f, Time.time * settings.cactusTurnSpeed, 0f));
+        }
+
+        /// <summary>The plant as one mesh about its own middle: blocks, then stalks.</summary>
+        Mesh GrowCactus()
+        {
+            var parts = new List<SpawnPoint>();
+            settings.cactusPlant.TryPreviewGrowth(settings.cactusParts, settings.cactusSeed, parts);
+            var stalk = settings.cactusStalk.transform;
+            var stalkInBranch = Matrix4x4.TRS(stalk.localPosition, stalk.localRotation, stalk.localScale);
+            var blocks = new List<CombineInstance>();
+            var stalks = new List<CombineInstance>();
+            foreach (var part in parts)
+            {
+                var at = Matrix4x4.TRS(part.Position, part.Rotation, part.Scale);
+                // A leaf is a flat block; a branch is scaled evenly.
+                if (!Mathf.Approximately(part.Scale.x, part.Scale.z)) blocks.Add(new CombineInstance { mesh = settings.cactusBlock, transform = at });
+                else stalks.Add(new CombineInstance { mesh = settings.cactusStalk.sharedMesh, transform = at * stalkInBranch });
+            }
+
+            var blockMesh = Combined(blocks, true);
+            var stalkMesh = Combined(stalks, true);
+            var middle = Matrix4x4.Translate(-blockMesh.bounds.center);
+            var plant = Combined(new List<CombineInstance>
+            {
+                new() { mesh = blockMesh, transform = middle },
+                new() { mesh = stalkMesh, transform = middle },
+            }, false);
+            Destroy(blockMesh);
+            Destroy(stalkMesh);
+            return plant;
+        }
+
+        static Mesh Combined(List<CombineInstance> parts, bool asOne)
+        {
+            var mesh = new Mesh { indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
+            mesh.CombineMeshes(parts.ToArray(), asOne, true);
+            return mesh;
+        }
+
+        void FellCactus()
+        {
+            if (!_cactus) return;
+            Destroy(_cactus.GetComponent<MeshFilter>().sharedMesh);
+            foreach (var material in _cactus.GetComponent<MeshRenderer>().sharedMaterials) Destroy(material);
+            Destroy(_cactus.gameObject);
         }
 
         void TickCourse(float dt)
@@ -113,7 +166,7 @@ namespace CosmicShore.Gameplay
             n_Travelled.OnValueChanged -= HandleTravelled;
             _travelling = false;
             _course = null;
-            if (_cactus) Destroy(_cactus.gameObject);
+            FellCactus();
             foreach (var prism in _obstacles)
                 if (prism && prism.ownerID == ObstacleOwnerId && !EnvironmentPrismPool.TryRelease(prism)) Destroy(prism.gameObject);
             _obstacles.Clear();
