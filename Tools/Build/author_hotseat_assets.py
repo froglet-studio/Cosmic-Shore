@@ -6,7 +6,7 @@ Assets/_Scripts/Controller/Arcade/HOTSEAT.md.
 
 The arena is a wide cell of its own (the nucleus travels), in a scene cloned from MinigameBroodRush
 with the controller, the turn monitor and the spawn ring swapped. The card lists every hull some other card already
-flies, in the class list's order, so a hull that is not playable yet (the Termite, the Starling) is not offered.
+flies, in the class list's order, bar the tiny ones (TOO_SMALL), so a hull that is not playable yet (the Termite, the Starling) is not offered.
 
 Run from the repo root:  python3 Tools/Build/author_hotseat_assets.py [--check]
 """
@@ -100,7 +100,9 @@ g.emit_asset(f"{CELL_DIR}/Hotseat Cell Config.asset", G_ASSET["HotseatCellConfig
 
 g.emit_asset("Assets/_SO_Assets/Games/HotseatSettings.asset", G_ASSET["HotseatSettings"],
              lib.header_for(G_SCRIPT["HotseatSettingsSO"], "HotseatSettings") + f"""  nucleusRadius: {RADIUS}
-  nucleusSpeed: 35
+  startSpeed: 50
+  topSpeed: 200
+  secondsToTopSpeed: 180
   pathReach: 1800
   obstaclePrefab: {{fileID: 4563009547826722997, guid: ed9defc56162b4b4588e61c20984b6d9, type: 3}}
   obstacleKind: 1
@@ -115,7 +117,7 @@ g.emit_asset("Assets/_SO_Assets/Games/HotseatSettings.asset", G_ASSET["HotseatSe
   flareGain: 1.5
   flareSeconds: 0.6
   takenToastSeconds: 4
-  aiLeadSeconds: 2
+  aiLeadSeconds: 15
   aiCircleShare: 0.45
   aiCircleLeadDegrees: 70
 """)
@@ -126,7 +128,10 @@ for name in sorted(os.listdir(os.path.join(lib.ROOT, lib.CARDS_DIR))):
         m = re.search(r"^  Vessels:\n((?:  - \{fileID[^\n]*\n)+)", g.read(f"{lib.CARDS_DIR}/{name}"), re.M)
         flown |= set(re.findall(r"guid: ([0-9a-f]{32})", m.group(1))) if m else set()
 classes = re.findall(r"guid: ([0-9a-f]{32}), type: 2", g.read("Assets/_SO_Assets/Classes/SO_Classlist_All.asset"))
-hulls = "".join(f"  - {{fileID: 11400000, guid: {c}, type: 2}}\n" for c in classes if c in flown)
+# Hulls under 10 units long are too hard to see from across this arena (Meshak2002, 2027-01-01); the next one up is 13.
+TOO_SMALL = {lib.existing_guid(f"Assets/_SO_Assets/Classes/SO_Class_{n}.asset") for n in (
+    "Urchin", "Manta", "Stoat", "Meerkat", "Squirrel", "Goby", "Dolphin", "Angler", "Thresher")}
+hulls = "".join(f"  - {{fileID: 11400000, guid: {c}, type: 2}}\n" for c in classes if c in flown - TOO_SMALL)
 g.emit_asset("Assets/_SO_Assets/Games/ArcadeGameHotseat.asset", G_ASSET["ArcadeGameHotseat"],
              lib.header_for(EXISTING["SO_ArcadeGame"], "ArcadeGameHotseat") + f"""  Mode: {MODE_ID}
   IsMultiplayer: 1

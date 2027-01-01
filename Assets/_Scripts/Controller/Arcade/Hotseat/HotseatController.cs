@@ -189,7 +189,13 @@ namespace CosmicShore.Gameplay
         {
             Vector3 centre = arenaCell.NucleusCentre;
             var hull = pilot.Vessel?.Transform;
-            if (!hull || !arenaCell.IsInsideNucleus(hull.position)) return NucleusCentreIn(settings.aiLeadSeconds);
+            if (!hull) return centre;
+            if (!arenaCell.IsInsideNucleus(hull.position))
+            {
+                // Aim where it will be, not where it is: it outruns every ship before long, so they have to meet it.
+                float flight = Vector3.Distance(hull.position, centre) / Mathf.Max(20f, pilot.Vessel.VesselStatus.Speed);
+                return NucleusCentreIn(Mathf.Min(flight, settings.aiLeadSeconds));
+            }
 
             // Round its own up axis, a lead ahead of where it is: a circle that stays inside.
             Vector3 flat = Vector3.ProjectOnPlane(hull.position - centre, hull.up);

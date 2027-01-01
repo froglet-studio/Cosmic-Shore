@@ -28,7 +28,9 @@ loop, with obstacles that slow whoever hits them, so nobody can sit still and ho
 - The course (`HotseatCourse`, pure, `HotseatCourseTests`): one seed a match, picked by the server. Every peer builds the
   same loop and obstacles (walls, pillars, triangles, rocks) from it and carries the nucleus along it with
   `Cell.MoveNucleus` (`HotseatController.Course.cs`); the server's distance corrects a peer that drifts. The loop starts at
-  the arena's centre, so the three start at an equal distance, and it waits there until the countdown ends.
+  the arena's centre, so the three start at an equal distance, and it waits there until the countdown ends. It sets off at 50
+  and gains speed steadily to 200 over three minutes (`HotseatRules.SpeedAfter`), so late on ships have to cut across the
+  loop to meet it, which is what the AI does.
 - The look (`Cell.ShowControlAsGoal`): the nucleus glows in the colour set's free-to-take colour while nobody has it or
   two are fighting over it, and brighter in its holder's colour while one pilot is alone inside.
 - `HotseatScoringRuleSO`, `HotseatTurnMonitor`: first pilot to the target. The target is in the End Game Conditions
@@ -38,7 +40,8 @@ loop, with obstacles that slow whoever hits them, so nobody can sit still and ho
 
 Its own cell: Cleave's 3,600 membrane, and no creatures, because they would graze the obstacles away. The scene is cloned
 from Brood Rush's.
-- Ships: every ship that is on some other arcade or arena card, each flown once.
+- Ships: every ship that is on some other arcade or arena card, each flown once, except the nine under 10 units long
+  (Urchin, Manta, Stoat, Meerkat, Squirrel, Goby, Dolphin, Angler, Thresher), which are too hard to see here.
 
 ## Seats
 

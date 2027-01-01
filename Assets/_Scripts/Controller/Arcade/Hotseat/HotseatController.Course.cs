@@ -65,7 +65,7 @@ namespace CosmicShore.Gameplay
         void TickCourse(float dt)
         {
             if (_course == null || !_travelling) return;
-            _travelled += settings.nucleusSpeed * dt;
+            _travelled += NucleusSpeed * dt;
             arenaCell.MoveNucleus(NucleusCentreIn(0f));
             if (IsServer && Mathf.Abs(_travelled - n_Travelled.Value) >= TravelSendStep) n_Travelled.Value = _travelled;
         }
@@ -73,7 +73,10 @@ namespace CosmicShore.Gameplay
         /// <summary>Where the nucleus will be in <paramref name="seconds"/>.</summary>
         Vector3 NucleusCentreIn(float seconds) => _course == null
             ? arenaCell.NucleusCentre
-            : arenaCell.transform.position + _course.PointAt(_travelled + settings.nucleusSpeed * seconds);
+            : arenaCell.transform.position + _course.PointAt(_travelled + NucleusSpeed * seconds);
+
+        float NucleusSpeed =>
+            HotseatRules.SpeedAfter(_travelled, settings.startSpeed, settings.topSpeed, settings.secondsToTopSpeed);
 
         void CloseCourse()
         {

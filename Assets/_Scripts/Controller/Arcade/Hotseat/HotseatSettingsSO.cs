@@ -12,8 +12,12 @@ namespace CosmicShore.Gameplay
         [Min(10f)] public float nucleusRadius = 440f;
 
         [Header("The path (a new closed, irregular loop every match)")]
-        [Tooltip("How fast the nucleus travels, units a second. Keep it under the slowest ship's cruise, or that ship never catches it.")]
-        [Min(0f)] public float nucleusSpeed = 35f;
+        [Tooltip("How fast the nucleus sets off, units a second. Most ships cruise at about 60.")]
+        [Min(0f)] public float startSpeed = 50f;
+        [Tooltip("The fastest it gets. Past a ship's own speed, that ship can only cut across the loop and meet it.")]
+        [Min(0f)] public float topSpeed = 200f;
+        [Tooltip("Seconds it takes to get from the first to the second.")]
+        [Min(1f)] public float secondsToTopSpeed = 180f;
         [Tooltip("How far from the start the loop's farthest point is.")]
         [Min(100f)] public float pathReach = 1800f;
 
@@ -49,8 +53,8 @@ namespace CosmicShore.Gameplay
         [Min(0f)] public float takenToastSeconds = 4f;
 
         [Header("AI")]
-        [Tooltip("Outside the nucleus, an AI aims where the nucleus will be in this many seconds.")]
-        [Min(0f)] public float aiLeadSeconds = 2f;
+        [Tooltip("Outside the nucleus, an AI aims where the nucleus will be when it can get there, at most this many seconds ahead.")]
+        [Min(0f)] public float aiLeadSeconds = 15f;
         [Tooltip("Inside the seat an AI circles at this share of its radius.")]
         [Range(0.1f, 0.9f)] public float aiCircleShare = 0.45f;
         [Tooltip("Degrees ahead of itself an AI aims while it circles.")]
