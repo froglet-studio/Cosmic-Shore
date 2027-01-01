@@ -129,4 +129,4 @@ Each example scored by the model alone (its verdict and any blocker set aside):
 | Gorge | JewelWasp | 0.00 | 0 | 0 | - | 0 (0) | model | floor: maturity 0.00, no human flight with recorded input long enough to judge it |
 | Treeline | Squirrel | 0.00 | 0 | 0 | - | 0 (0) | model | floor: maturity 0.00, no human flight with recorded input long enough to judge it |
 | Undermine | Meerkat | 0.00 | 0 | 0 | - | 0 (0) | model | floor: maturity 0.00, no human flight with recorded input long enough to judge it |
-| Hotseat | Meerkat, Wrasse, Urchin, Honeyguide, Stoat, Sparrow, Scarab, Squirrel, Dolphin, Orca, TigerMoth, Thresher, Shrike, Grizzly, Rhino, Swordfish, Manta | 0.00 | 0 | 0 | - | 0 (0) | model | floor: maturity 0.00, no human flight with recorded input long enough to judge it |
+| Hotseat | Grizzly, Scarab, Sparrow, Orca, JewelWasp | 0.00 | 0 | 0 | - | 0 (0) | model | floor: maturity 0.00, no human flight with recorded input long enough to judge it |
