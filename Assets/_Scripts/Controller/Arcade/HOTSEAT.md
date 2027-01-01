@@ -45,14 +45,13 @@ loop, with obstacles that slow whoever hits them, so nobody can sit still and ho
 - AI (`HotseatController.AI.cs`, `HotseatFlight` pure, `HotseatFlightTests`): it finds the earliest point of the loop it
   can reach before the nucleus passes, brakes in time (it learns each hull's own brakes as it flies), and rides along
   on the centre, aiming where it will be in `aiCatchUpSeconds`, round the obstacles. It writes the stick
-  and the throttle only (`AIPilot.SetThrottleProvider`, new; the Rhino's AI flew flat out whatever it was told). The
+  and the throttle only (`AIPilot.SetThrottleProvider`, new; the Rhino's AI ignores it and flies flat out, so give its transformer the same hook before putting it back on the card). The
   platform's break-off is off here: it turned a hull that had just arrived round and sent it 4,000 units out.
 - The AI draws from `SO_ArcadeGame.AIVessels` when nobody picked its ship: the Scarab, the Sparrow and the
   Jewel Wasp (the Jewel Wasp is not measured yet). Never fewer than three, or a person flying one leaves both AIs the same ship.
 - Difficulty (`HotseatSkill`, per seat): every level flies the same way, but a weaker one sees the nucleus late, misjudges
   the centre and notices obstacles later. Legendary makes no mistakes.
-- Watching (temporary, editor and development builds): tick `watchAI` on `HotseatSettings`; the AI flies your ship too and
-  the left and right arrows move the camera from ship to ship.
+- To watch the AI, use AI Diagnose (F2).
 - The arrow is Brood Rush's: it points at the centre and hides within 60 units of it.
 
 Its own cell: Cleave's 3,600 membrane, and no creatures, because they would graze the obstacles away. The scene is cloned

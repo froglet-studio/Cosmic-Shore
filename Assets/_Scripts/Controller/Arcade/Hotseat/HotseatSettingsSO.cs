@@ -102,9 +102,5 @@ namespace CosmicShore.Gameplay
             AIDifficulty.Legendary => legendary,
             _ => medium,
         };
-
-        [Header("Testing")]
-        [Tooltip("Editor and development builds only: the AI flies your ship too, and the left and right arrows move the camera from ship to ship.")]
-        public bool watchAI;
     }
 }

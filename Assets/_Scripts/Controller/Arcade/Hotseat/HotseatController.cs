@@ -110,7 +110,6 @@ namespace CosmicShore.Gameplay
             _nextTakenToastAt = 0f;
             _seatOpen = true;
             SteerAI();
-            StartWatching();
         }
 
         void TickSeat(float dt)

@@ -34,7 +34,6 @@ SCRIPT_PATHS = {
     "HotseatControllerCourse": f"{ARCADE}/Hotseat/HotseatController.Course.cs",
     "HotseatFlight":        f"{ARCADE}/Hotseat/HotseatFlight.cs",
     "HotseatControllerAI":  f"{ARCADE}/Hotseat/HotseatController.AI.cs",
-    "HotseatControllerWatch": f"{ARCADE}/Hotseat/HotseatController.Watch.cs",
     "HotseatFlightTests":   "Assets/_Scripts/Tests/Editor/HotseatFlightTests.cs",
     "HotseatCourseTests":   "Assets/_Scripts/Tests/Editor/HotseatCourseTests.cs",
 }
@@ -153,7 +152,6 @@ g.emit_asset("Assets/_SO_Assets/Games/HotseatSettings.asset", G_ASSET["HotseatSe
     seesLate: 0
     misjudges: 0
     looksAhead: 1.5
-  watchAI: 0
 """)
 
 flown = set()

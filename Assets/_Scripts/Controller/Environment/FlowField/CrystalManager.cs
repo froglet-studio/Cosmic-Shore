@@ -750,9 +750,7 @@ namespace CosmicShore.Gameplay
         /// </summary>
         protected Vector3 GetAnchorlessSpawnPoint()
         {
-            var cell = Cell.FindByRuntimeData(cellData);
-            var centerPos = cell ? cell.NucleusCentre
-                : cellData.CellTransform != null ? cellData.CellTransform.position : transform.position;
+            var centerPos = cellData.Cell ? cellData.Cell.NucleusCentre : transform.position;
             return centerPos + Random.insideUnitSphere * GetAnchorlessSpawnRadius();
         }
 

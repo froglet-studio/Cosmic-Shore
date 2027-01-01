@@ -554,10 +554,7 @@ namespace CosmicShore.Gameplay
         public void SetThrottleFloor(float floor) => _throttleFloor = Mathf.Clamp01(floor);
 
         Func<float> _throttleProvider;
-        float _modeThrottle = -1f;
-
-        /// <summary>The throttle the mode asks for this frame, or -1 when it leaves it to the pilot.</summary>
-        public float ModeThrottle => AutoPilotEnabled ? _modeThrottle : -1f;
+        float _modeThrottle = -1f;   // what the mode asks for this frame; under 0, nothing
 
         /// <summary>
         /// The mode's own throttle, 0..1, asked every frame and written last, over the skill's and the boost driver's (a
