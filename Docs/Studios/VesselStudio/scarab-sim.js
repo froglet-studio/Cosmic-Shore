@@ -210,12 +210,14 @@
     else if (mag > G.s) { G.s = G.m.scale = mag; if (P.juke) P.juke.s = mag; }
   }
   // How the hull turns while it dashes: the animation only, never the path. how: 'roll' is what Unity ships (ScarabJukeController:
-  // every dash rolls sideways); 'flip' and 'flat' are the design under test for a dash that is more up / down than sideways. One
-  // dash, one clean axis of the hull (x right, y up, z back). Returns { axis, deg }, positive = counter-clockwise about that axis.
+  // every dash rolls sideways); 'flip' and 'flat' are the design under test. One dash is one turn about ONE axis of the hull (x right,
+  // y up, z back): sideways rolls about z, up / down flips about x (or flat-spins about y), and any angle between tilts the axis
+  // by exactly the thumb's own angle, so the blend is as much roll as the push is sideways and as much flip as it is up / down.
+  // Returns { x, y, z, deg }: a unit axis and the angle about it, counter-clockwise.
   function dashTurn(j, how) {
     const q = clamp(j.t / SHIP.juke.seconds, 0, 1), arc = Math.sin(Math.PI * q), a = j.commit ? 360 * q * q * (3 - 2 * q) : SHIP.juke.lean * j.s * arc;
-    if (how !== 'roll' && Math.abs(j.y) > Math.abs(j.x)) return { axis: how === 'flat' ? 'y' : 'x', deg: Math.sign(j.y) * a };   // up: the nose goes up and over; down: it dives under
-    return { axis: 'z', deg: (j.x >= 0 ? -1 : 1) * (a + (j.commit ? SHIP.juke.bank * arc : 0)) };
+    const l = Math.hypot(j.x, j.y) || 1, side = how === 'roll' ? (j.x >= 0 ? -1 : 1) : -j.x / l, over = how === 'roll' ? 0 : j.y / l;   // up: the nose goes up and over; down: it dives under
+    return { x: how === 'flat' ? 0 : over, y: how === 'flat' ? over : 0, z: side, deg: a + (j.commit ? SHIP.juke.bank * arc * Math.abs(side) : 0) };
   }
   function commit(W, P) {
     P.jukes++; tell(W, P, 'juke', '');
