@@ -47,8 +47,8 @@ loop, with obstacles that slow whoever hits them, so nobody can sit still and ho
   on the centre, aiming where it will be in `aiCatchUpSeconds`, round the obstacles. It writes the stick
   and the throttle only (`AIPilot.SetThrottleProvider`, new; the Rhino's AI flew flat out whatever it was told). The
   platform's break-off is off here: it turned a hull that had just arrived round and sent it 4,000 units out.
-- The AI draws from `SO_ArcadeGame.AIVessels` when nobody picked its ship: the five that can keep up. Not the Rhino: in AI
-  hands it won 147-19-12.
+- The AI draws from `SO_ArcadeGame.AIVessels` when nobody picked its ship: the Scarab, the Sparrow and the
+  Jewel Wasp (the Jewel Wasp is not measured yet). Never fewer than three, or a person flying one leaves both AIs the same ship.
 - Difficulty (`HotseatSkill`, per seat): every level flies the same way, but a weaker one sees the nucleus late, misjudges
   the centre and notices obstacles later. Legendary makes no mistakes.
 - Watching (temporary, editor and development builds): tick `watchAI` on `HotseatSettings`; the AI flies your ship too and
@@ -59,7 +59,8 @@ Its own cell: Cleave's 3,600 membrane, and no creatures, because they would graz
 from Brood Rush's.
 - Ships: every ship that is on some other arcade or arena card, each flown once, except the nine under 10 units long
   (Urchin, Manta, Stoat, Meerkat, Squirrel, Goby, Dolphin, Angler, Thresher), which are too hard to see here, and four the nucleus outruns
-  from the start (Wrasse, Shrike, Honeyguide, Jacks).
+  from the start (Wrasse, Shrike, Honeyguide, Jacks). Meshak2002 also took off the Swordfish, Serpent, Brittle Star,
+  Rhino and Tiger Moth, which leaves five: Grizzly, Sparrow, Scarab, Orca, Jewel Wasp.
 
 ## Seats
 
@@ -73,6 +74,8 @@ pilots share a colour (`ArcadeGameConfigureModal.IsEveryPilotForThemselves`).
 change, and how the AI circles. Everything serialized is written by `Tools/Build/author_hotseat_assets.py`.
 
 ## How the AI does (2027-01-01, AI in all three seats, Unity editor at 2 to 2.5 times speed, one 3-minute match a row)
+
+Measured before the Swordfish, Serpent, Brittle Star, Rhino and Tiger Moth came off the card.
 
 | Ships (level) | Score | Times the lead spot changed hands |
 |---|---|---|
