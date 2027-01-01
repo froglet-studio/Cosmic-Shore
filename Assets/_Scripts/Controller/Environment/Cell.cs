@@ -703,21 +703,6 @@ namespace CosmicShore.Gameplay
             _nucleusControlRadiusSqr > 0f &&
             (position - NucleusCentre).sqrMagnitude <= _nucleusControlRadiusSqr;
 
-        Vector3? _movedNucleusCentre;
-
-        /// <summary>The nucleus's world centre: the cell's own, unless a mode moved it (<see cref="MoveNucleus"/>).</summary>
-        public Vector3 NucleusCentre => _movedNucleusCentre ?? transform.position;
-
-        /// <summary>
-        /// Carry the nucleus, its look and its control zone, to <paramref name="worldCentre"/>. For a mode whose nucleus
-        /// travels (Hotseat); call it on every peer. The cell, its membrane and its mass stay where they are.
-        /// </summary>
-        public void MoveNucleus(Vector3 worldCentre)
-        {
-            _movedNucleusCentre = worldCentre;
-            if (nucleus) nucleus.transform.position = worldCentre;
-        }
-
         /// <summary>
         /// The domain holding the nucleus claim right now. False when the cell has no
         /// nucleus control zone OR nobody has laid environment mass inside it yet -
