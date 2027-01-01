@@ -169,9 +169,10 @@ TOO_SLOW = {lib.existing_guid(f"Assets/_SO_Assets/Classes/SO_Class_{n}.asset") f
 REMOVED = {lib.existing_guid(f"Assets/_SO_Assets/Classes/SO_Class_{n}.asset") for n in (
     "Swordfish", "Serpent", "BrittleStar", "Rhino", "TigerMoth")}
 # The hulls an AI can fight for a nucleus that outruns most of the fleet with (measured over 20 AI matches, 2027-01-01).
-# The Jewel Wasp is the unmeasured third: with two, a person flying one would leave both AIs the same ship.
+# Three, because with two a person flying one would leave both AIs the same ship. Not the Jewel Wasp (1 to 14 points a
+# match in AI hands) or the Orca (4).
 ai_hulls = "".join(f"  - {{fileID: 11400000, guid: {lib.existing_guid(f'Assets/_SO_Assets/Classes/SO_Class_{n}.asset')}, type: 2}}\n"
-                   for n in ("Scarab", "Sparrow", "JewelWasp"))
+                   for n in ("Scarab", "Sparrow", "Grizzly"))
 hulls = "".join(f"  - {{fileID: 11400000, guid: {c}, type: 2}}\n" for c in classes if c in flown - TOO_SMALL - TOO_SLOW - REMOVED)
 g.emit_asset("Assets/_SO_Assets/Games/ArcadeGameHotseat.asset", G_ASSET["ArcadeGameHotseat"],
              lib.header_for(EXISTING["SO_ArcadeGame"], "ArcadeGameHotseat") + f"""  Mode: {MODE_ID}

@@ -48,7 +48,7 @@ loop, with obstacles that slow whoever hits them, so nobody can sit still and ho
   and the throttle only (`AIPilot.SetThrottleProvider`, new; the Rhino's AI ignores it and flies flat out, so give its transformer the same hook before putting it back on the card). The
   platform's break-off is off here: it turned a hull that had just arrived round and sent it 4,000 units out.
 - The AI draws from `SO_ArcadeGame.AIVessels` when nobody picked its ship: the Scarab, the Sparrow and the
-  Jewel Wasp (the Jewel Wasp is not measured yet). Never fewer than three, or a person flying one leaves both AIs the same ship.
+  Grizzly. Not the Jewel Wasp or the Orca: the nucleus outruns them in AI hands. Never fewer than three, or a person flying one leaves both AIs the same ship.
 - Difficulty (`HotseatSkill`, per seat): every level flies the same way, but a weaker one sees the nucleus late, misjudges
   the centre and notices obstacles later. Legendary makes no mistakes.
 - To watch the AI, use AI Diagnose (F2).
@@ -89,7 +89,15 @@ Measured before the Swordfish, Serpent, Brittle Star, Rhino and Tiger Moth came 
 | Sparrow (Medium), Swordfish (Hard), Serpent (Easy) | 71-55-50 | 31 |
 | Rhino, Serpent, Sparrow (all Hard) | 147-19-12 | 39 |
 
-Two or more were inside 83 to 98% of the time. Median distance from the centre while inside, over the non-Rhino hulls:
+The five ships on the card now (2027-01-02, same setup):
+
+| Ships (level) | Score | Times the lead spot changed hands |
+|---|---|---|
+| Sparrow, Scarab, Jewel Wasp (all Legendary) | 100-79-2 | 37 |
+| Sparrow, Grizzly, Jewel Wasp (all Medium) | 103-77-1 | 30 |
+| Sparrow, Jewel Wasp, Orca (all Easy) | 123-14-4 | 14 |
+
+In the first table two or more were inside 83 to 98% of the time. Median distance from the centre while inside, over the non-Rhino hulls:
 about 235 units on Easy, 165 on Medium, 110 on Hard, 90 on Legendary. Swordfish, Serpent and Brittle Star cannot hold the
 nucleus's top speed (200) and fall out of it more in the last minute. Never measured against a person.
 
