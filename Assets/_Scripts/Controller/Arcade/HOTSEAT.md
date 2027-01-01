@@ -67,6 +67,9 @@ Three, one per colour. `ArenaRules` gives every ship to one pilot only; before t
 `ArenaSeatingTests` now allows it on a Party card with a ship for every seat. The launch screen holds Start while two
 pilots share a colour (`ArcadeGameConfigureModal.IsEveryPilotForThemselves`).
 
+In the Maelstrom it is only drawn for three pilots or fewer (`MaelstromDataSO.GamesForThisField`): a fourth would share a
+colour and pool points.
+
 ## Tuning
 
 `HotseatSettings.asset`: the radius, the path's speed and reach, the obstacles, seconds per point, how brightly it glows free and held, the colour

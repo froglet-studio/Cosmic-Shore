@@ -497,6 +497,17 @@ namespace CosmicShore.Utility
             return new List<SO_ArcadeGame>(DealtGames);
         }
 
+        /// <summary>
+        /// <see cref="GamesForIntensity"/> without the games too small for this tournament's field (Hotseat seats three
+        /// pilots, each on their own colour). When none is big enough, all of them, so a round can always be drawn.
+        /// </summary>
+        public List<SO_ArcadeGame> GamesForThisField(int intensity)
+        {
+            var dealt = GamesForIntensity(intensity);
+            var fitting = dealt.FindAll(g => g != null && g.MaxPlayersAllowed >= EffectiveSeatCount);
+            return fitting.Count > 0 ? fitting : dealt;
+        }
+
         /// <summary>The arcade category of <paramref name="game"/> (<see cref="CategoryResolver"/>).</summary>
         public ArcadeCategory CategoryOf(SO_ArcadeGame game)
         {
