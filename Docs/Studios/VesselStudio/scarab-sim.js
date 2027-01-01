@@ -19,7 +19,7 @@
     noseFollowPad: 1.5, noseFollowKeys: 12, noseFollowTouch: 9,                                                                    // GamepadFlightConfig and TouchControlProfiles noseFollowPerSecond; the keyboard has next to no lag
     drift: { mul: [1, 1.4, 1.8], grip: [1, 0.5, 0.25] },                                                       // Scarab.prefab drift (LT x 2 = the trigger sum 0..2)
     shiftCap: 100,                                                                                             // VesselTransformer velocity-shift ceiling
-    juke: { speed: 80, seconds: 0.5, engage: 0.35, release: 0.175, commit: 0.97 },                             // ScarabJukeController (Scarab.prefab)
+    juke: { speed: 80, seconds: 0.5, engage: 0.35, release: 0.175, commit: 0.97, lean: 60, bank: 15 },                             // ScarabJukeController (Scarab.prefab)
     plate: { radius: 45, atCharge10: 1.5, length: 1.2, cooldown: 4.25, atTime10: 0.5, kick: 257, debuff: 5, debuffSeconds: 4 }, // ScarabCavitationBlast (10 x the 4.5 hull; -0.5 = five levels)
     dash: { tap: 0.3, speed: 500, seconds: 0.4, cooldown: 5 },                                                 // Snap Dash, Time 5 (ScarabVesselTransformer.cs)
     sw: { ahead: 150, radius: 24, recharge: 60, daisAtMass10: 2.5 },                                           // PlaceSwitchAction.asset
@@ -209,6 +209,14 @@
     if (mag >= J.commit) { G.m.t = G.m.dur; go(1); commit(W, P); }
     else if (mag > G.s) { G.s = G.m.scale = mag; if (P.juke) P.juke.s = mag; }
   }
+  // How the hull turns while it dashes: the animation only, never the path. how: 'roll' is what Unity ships (ScarabJukeController:
+  // every dash rolls sideways); 'flip' and 'flat' are the design under test for a dash that is more up / down than sideways. One
+  // dash, one clean axis of the hull (x right, y up, z back). Returns { axis, deg }, positive = counter-clockwise about that axis.
+  function dashTurn(j, how) {
+    const q = clamp(j.t / SHIP.juke.seconds, 0, 1), arc = Math.sin(Math.PI * q), a = j.commit ? 360 * q * q * (3 - 2 * q) : SHIP.juke.lean * j.s * arc;
+    if (how !== 'roll' && Math.abs(j.y) > Math.abs(j.x)) return { axis: how === 'flat' ? 'y' : 'x', deg: Math.sign(j.y) * a };   // up: the nose goes up and over; down: it dives under
+    return { axis: 'z', deg: (j.x >= 0 ? -1 : 1) * (a + (j.commit ? SHIP.juke.bank * arc : 0)) };
+  }
   function commit(W, P) {
     P.jukes++; tell(W, P, 'juke', '');
     if (W.t < P.plateAt) return;
@@ -342,5 +350,5 @@
     while (!W.over) { stepWorld(W, W.pilots.map((P) => aiInput(W, P))); W.events.length = 0; W.killed.length = 0; }
     return W.pilots.map((P) => ({ level: P.spec.ai, style: P.style, t: P.finishT, gate: P.gate, avg: P.dist / (P.finishT || W.t), top: P.top, hits: P.hits, danger: P.danger, jukes: P.jukes }));
   }
-  root.ScarabSim = { SHIP, LAB, LEVELS, ELEMENTS, STEP, mults, makeWorld, stepWorld, aiInput, raceHeadless, fwdOf, upOf, rightOf, lookQuat, rng, hold };
+  root.ScarabSim = { SHIP, LAB, LEVELS, ELEMENTS, STEP, mults, makeWorld, stepWorld, aiInput, raceHeadless, fwdOf, upOf, rightOf, lookQuat, rng, hold, dashTurn };
 })(typeof window !== 'undefined' ? window : globalThis);
