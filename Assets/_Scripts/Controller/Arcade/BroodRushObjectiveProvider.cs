@@ -51,7 +51,7 @@ namespace CosmicShore.Gameplay
             // On the objective already: nothing to point at.
             if (_cell.IsInsideNucleus(vesselTf.position)) return false;
 
-            target = _cell.transform;
+            target = _cell.NucleusVisual ? _cell.NucleusVisual.transform : _cell.transform;   // it travels in Hotseat
             return true;
         }
     }

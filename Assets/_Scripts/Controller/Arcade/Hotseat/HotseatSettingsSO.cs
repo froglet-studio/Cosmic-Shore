@@ -1,3 +1,4 @@
+using CosmicShore.Data;
 using UnityEngine;
 
 namespace CosmicShore.Gameplay
@@ -9,6 +10,26 @@ namespace CosmicShore.Gameplay
         [Header("The seat (the nucleus, world units)")]
         [Tooltip("Its radius. It never changes during a match.")]
         [Min(10f)] public float nucleusRadius = 440f;
+
+        [Header("The path (a new closed, irregular loop every match)")]
+        [Tooltip("How fast the nucleus travels, units a second. Keep it under the slowest ship's cruise, or that ship never catches it.")]
+        [Min(0f)] public float nucleusSpeed = 35f;
+        [Tooltip("How far from the start the loop's farthest point is.")]
+        [Min(100f)] public float pathReach = 1800f;
+
+        [Header("Obstacles")]
+        [Tooltip("The block every obstacle is made of.")]
+        public Prism obstaclePrefab;
+        [Tooltip("Danger: red, and a hit brakes a ship hard. Plain: a hit costs a little speed.")]
+        public PrismKind obstacleKind = PrismKind.Danger;
+        [Tooltip("How many obstacles: walls, pillars, triangles and rocks in turn. Fewer land if there is no room.")]
+        [Range(0, 150)] public int obstacleCount = 60;
+        [Tooltip("About half of them stand within this distance of the path.")]
+        [Min(0f)] public float obstacleNearPath = 450f;
+        [Tooltip("The rest stand within this distance of it, which fills the middle of the loop.")]
+        [Min(0f)] public float obstacleScatter = 1000f;
+        [Tooltip("No obstacle this close to the start. Keep it past the ring the ships start on (840).")]
+        [Min(0f)] public float startClearRadius = 900f;
 
         [Header("Scoring")]
         [Tooltip("Seconds alone in the seat for one point.")]
@@ -28,6 +49,8 @@ namespace CosmicShore.Gameplay
         [Min(0f)] public float takenToastSeconds = 4f;
 
         [Header("AI")]
+        [Tooltip("Outside the nucleus, an AI aims where the nucleus will be in this many seconds.")]
+        [Min(0f)] public float aiLeadSeconds = 2f;
         [Tooltip("Inside the seat an AI circles at this share of its radius.")]
         [Range(0.1f, 0.9f)] public float aiCircleShare = 0.45f;
         [Tooltip("Degrees ahead of itself an AI aims while it circles.")]

@@ -13,6 +13,14 @@ MonoBehaviour:
   m_Name: HotseatSettings
   m_EditorClassIdentifier:
   nucleusRadius: 440
+  nucleusSpeed: 35
+  pathReach: 1800
+  obstaclePrefab: {fileID: 4563009547826722997, guid: ed9defc56162b4b4588e61c20984b6d9, type: 3}
+  obstacleKind: 1
+  obstacleCount: 60
+  obstacleNearPath: 450
+  obstacleScatter: 1000
+  startClearRadius: 900
   secondsPerPoint: 1
   freeGlow: 6
   heldGlow: 12
@@ -20,5 +28,6 @@ MonoBehaviour:
   flareGain: 1.5
   flareSeconds: 0.6
   takenToastSeconds: 4
+  aiLeadSeconds: 2
   aiCircleShare: 0.45
   aiCircleLeadDegrees: 70

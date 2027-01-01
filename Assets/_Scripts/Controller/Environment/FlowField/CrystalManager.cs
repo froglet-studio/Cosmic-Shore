@@ -744,13 +744,15 @@ namespace CosmicShore.Gameplay
 
         /// <summary>
         /// The spawn point used when NO anchors are authored (Scurry / Crystal Capture):
-        /// a random point in a ball of <see cref="GetAnchorlessSpawnRadius"/> around the cell centre.
+        /// a random point in a ball of <see cref="GetAnchorlessSpawnRadius"/> around the nucleus (the cell centre, unless a mode moved it).
         /// This is the SINGLE definition of that volume - the initial batch and every respawn
         /// both draw from it, so the placement radius does not change over a match.
         /// </summary>
         protected Vector3 GetAnchorlessSpawnPoint()
         {
-            var centerPos = cellData.CellTransform != null ? cellData.CellTransform.position : transform.position;
+            var cell = Cell.FindByRuntimeData(cellData);
+            var centerPos = cell ? cell.NucleusCentre
+                : cellData.CellTransform != null ? cellData.CellTransform.position : transform.position;
             return centerPos + Random.insideUnitSphere * GetAnchorlessSpawnRadius();
         }
 

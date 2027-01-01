@@ -4,7 +4,7 @@ Authors every serialized asset Hotseat needs (GameModes.Hotseat = 130), the one-
 on a colour of their own, and only a pilot alone inside the nucleus scores. See
 Assets/_Scripts/Controller/Arcade/HOTSEAT.md.
 
-The arena is Brood Rush's, referenced and never forked: the same cell config, and a scene cloned from MinigameBroodRush
+The arena is a wide cell of its own (the nucleus travels), in a scene cloned from MinigameBroodRush
 with the controller, the turn monitor and the spawn ring swapped. The card lists every hull some other card already
 flies, in the class list's order, so a hull that is not playable yet (the Termite, the Starling) is not offered.
 
@@ -29,11 +29,14 @@ SCRIPT_PATHS = {
     "HotseatSettingsSO":    f"{ARCADE}/Hotseat/HotseatSettingsSO.cs",
     "HotseatTurnMonitor":   f"{ARCADE}/TurnMonitors/HotseatTurnMonitor.cs",
     "HotseatRulesTests":    "Assets/_Scripts/Tests/Editor/HotseatRulesTests.cs",
+    "HotseatCourse":        f"{ARCADE}/Hotseat/HotseatCourse.cs",
+    "HotseatControllerCourse": f"{ARCADE}/Hotseat/HotseatController.Course.cs",
+    "HotseatCourseTests":   "Assets/_Scripts/Tests/Editor/HotseatCourseTests.cs",
 }
 G_SCRIPT = {k: guid(f"script/{k}") for k in SCRIPT_PATHS}
 G_ASSET = {k: guid(f"asset/{k}") for k in (
     "ArcadeGameHotseat", "HotseatScoringRule", "HotseatSettings", "GameToastConfigHotseat", "ModePreviewHotseat",
-    "MinigameHotseat.unity")}
+    "MinigameHotseat.unity", "HotseatCellConfig")}
 
 EXISTING = dict(lib.SCRIPT_GUIDS)
 EXISTING.update(lib.CARD_ART)
@@ -50,6 +53,8 @@ SEATS = 3                # one per colour: every pilot for themselves
 RADIUS = 440             # it never changes during a match (Meshak2002, 2027-01-01)
 SPAWN_FLOOR = 840        # the ring everyone starts on: the same dash to the seat for all three
 
+START_CLEAR = 900        # no obstacle nearer the start than this
+
 for k, p in SCRIPT_PATHS.items():
     g.script_meta(p, G_SCRIPT[k])
 g.folder_meta(f"{ARCADE}/Hotseat")
@@ -65,8 +70,44 @@ g.emit_asset("Assets/_SO_Assets/Scoring Rules/HotseatScoringRule.asset", G_ASSET
   pilotScoreText: '{score}'
 """)
 
+CELL_DIR = "Assets/_SO_Assets/Cell Configs/Hotseat Cell"
+g.folder_meta(CELL_DIR)
+g.emit_asset(f"{CELL_DIR}/Hotseat Cell Config.asset", G_ASSET["HotseatCellConfig"],
+             lib.header_for("01f934d50526431a9392a6ceca1dc33d", "Hotseat Cell Config") + """  CellName: Hotseat
+  Description: Hotseat arena cell. The nucleus travels a loop, and the controller
+    lays the obstacles. Membrane radius 3600. No flora and no fauna, which would graze
+    the obstacles away.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 2
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 346633111830028674, guid: 6eb45784f9024cbb879f94c23ae46bd9, type: 3}
+  NucleusPrefab: {fileID: 7555898194514117247, guid: b9cf1833fa2493d4b8724ccb6740fb3a, type: 3}
+  CytoplasmPrefab: {fileID: 639495419069806261, guid: 9cacd903fcf4643459f5f14ac811bb20, type: 3}
+  CytoplasmShardDistance: 360
+  CellModifiers: []
+  SpawnProfile: {fileID: 11400000, guid: 024051436d39c1790b13abcbe0d4d445, type: 2}
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 8000
+    FrenzyExit: 7400
+    RestlessEnterVolume: 200000000
+    RestlessExitVolume: 190000000
+    FrenzyEnterVolume: 300000000
+    FrenzyExitVolume: 290000000
+""")
+
 g.emit_asset("Assets/_SO_Assets/Games/HotseatSettings.asset", G_ASSET["HotseatSettings"],
              lib.header_for(G_SCRIPT["HotseatSettingsSO"], "HotseatSettings") + f"""  nucleusRadius: {RADIUS}
+  nucleusSpeed: 35
+  pathReach: 1800
+  obstaclePrefab: {{fileID: 4563009547826722997, guid: ed9defc56162b4b4588e61c20984b6d9, type: 3}}
+  obstacleKind: 1
+  obstacleCount: 60
+  obstacleNearPath: 450
+  obstacleScatter: 1000
+  startClearRadius: {START_CLEAR}
   secondsPerPoint: 1
   freeGlow: 6
   heldGlow: 12
@@ -74,6 +115,7 @@ g.emit_asset("Assets/_SO_Assets/Games/HotseatSettings.asset", G_ASSET["HotseatSe
   flareGain: 1.5
   flareSeconds: 0.6
   takenToastSeconds: 4
+  aiLeadSeconds: 2
   aiCircleShare: 0.45
   aiCircleLeadDegrees: 70
 """)
@@ -89,8 +131,8 @@ g.emit_asset("Assets/_SO_Assets/Games/ArcadeGameHotseat.asset", G_ASSET["ArcadeG
              lib.header_for(EXISTING["SO_ArcadeGame"], "ArcadeGameHotseat") + f"""  Mode: {MODE_ID}
   IsMultiplayer: 1
   DisplayName: Hotseat
-  Description: 'One nucleus, three pilots, no teams. Be the ONLY one inside it to score a point every second. If a rival gets in, nobody scores until one of you leaves. First to {POINT_TARGET} wins. PARTY RULES: being inside is what counts, where the HyperSea counts the mass you lay, and no two pilots fly the same ship.'
-  ShortDescription: Be the only one in the nucleus. First to {POINT_TARGET}.
+  Description: 'One moving nucleus, three pilots, no teams. It flies a winding loop through walls and rocks that slow you down. Chase it and be the ONLY one inside to score a point every second. If a rival gets in, nobody scores until one of you leaves. First to {POINT_TARGET} wins. PARTY RULES: the nucleus moves, being inside it is what counts where the HyperSea counts the mass you lay, and no two pilots fly the same ship.'
+  ShortDescription: Chase the nucleus and be the only one in it. First to {POINT_TARGET}.
   IconActive: {{fileID: 21300000, guid: {EXISTING['IconActive']}, type: 3}}
   IconInactive: {{fileID: 21300000, guid: {EXISTING['IconInactive']}, type: 3}}
   CardBackground: {{fileID: 21300000, guid: {lib.card_background('Hotseat')}, type: 3}}
@@ -113,14 +155,14 @@ g.emit_asset("Assets/_SO_Assets/Game Toasts/GameToastConfig_Hotseat.asset", G_AS
              lib.header_for(EXISTING["GameToastConfigSO"], "GameToastConfig_Hotseat") + f"  gameMode: {MODE_ID}\n  toasts:\n" +
              lib.toast(212, "<b>{0}</b> has the nucleus", tint_domain=1, domain_names=0) +
              lib.toast(213, "Two inside: nobody scores", domain_names=0) +
-             lib.toast(214, "Be the only one in the nucleus", domain_names=0) +
+             lib.toast(214, "Chase the nucleus and be the only one in it", domain_names=0) +
              lib.toast(30, "Comeback system is on", domain_names=0, alpha=0.9))
 g.register_toast_config(G_ASSET["GameToastConfigHotseat"])
 
 g.emit_asset("Assets/_SO_Assets/Mode Previews/ModePreview_Hotseat.asset", G_ASSET["ModePreviewHotseat"],
              lib.header_for(EXISTING["ModePreviewDefinitionSO"], "ModePreview_Hotseat") + f"""  Mode: {MODE_ID}
   Notes: 'OPEN-ENDED: a solo preview has no rival to push out, so it shows the arena and the nucleus.'
-  PreviewCell: {{fileID: 11400000, guid: {EXISTING['NucleusRushCell']}, type: 2}}
+  PreviewCell: {{fileID: 11400000, guid: {G_ASSET['HotseatCellConfig']}, type: 2}}
   PreviewCellsByIntensity: []
   StructurePrefab: {{fileID: 0}}
   TrackSpawnablesByIntensity: []
@@ -151,6 +193,7 @@ def clone():
     s = g.read(f"{lib.SCENES_DIR}/MinigameBroodRush.unity")
     s = lib.swap_guid(s, EXISTING["BroodRushWaveTurnMonitor"], G_SCRIPT["HotseatTurnMonitor"], "turn monitor")
     s = lib.swap_guid(s, EXISTING["BroodRushController"], G_SCRIPT["HotseatController"], "controller")
+    s = lib.swap_guid(s, EXISTING["NucleusRushCell"], G_ASSET["HotseatCellConfig"], "cell")
     s = lib.replace_block(s, OLD_FIELDS, NEW_FIELDS, "controller fields")
     return lib.replace_block(s, OLD_RING, NEW_RING, "spawn ring")
 
@@ -167,6 +210,8 @@ if 0.25 * POINT_TARGET * COMEBACK_RATE < 1:
     errors.append(f"comeback rate {COMEBACK_RATE}: a quarter-of-target deficit buys under one element level")
 if hulls.count("guid:") < SEATS:
     errors.append("fewer hulls than seats: no-repeat ships could not fill the match")
+if START_CLEAR <= SPAWN_FLOOR:
+    errors.append("an obstacle could stand on the start ring")
 if SPAWN_FLOOR <= RADIUS:
     errors.append("pilots would start inside the seat")
 for name in ("BroodRushController", "BroodRushWaveTurnMonitor", "BroodRushScoringRule"):
@@ -178,4 +223,4 @@ for name in ("HotseatController", "HotseatTurnMonitor"):
 
 g.finish(errors, referenced=EXISTING,
          minted=list(G_SCRIPT.values()) + list(G_ASSET.values())
-                + [guid(f"folder/{ARCADE}/Hotseat"), guid(f"text/{ARCADE}/HOTSEAT.md")])
+                + [guid(f"folder/{CELL_DIR}"), guid(f"folder/{ARCADE}/Hotseat"), guid(f"text/{ARCADE}/HOTSEAT.md")])

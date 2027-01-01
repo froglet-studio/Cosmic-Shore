@@ -11,14 +11,15 @@ namespace CosmicShore.Gameplay
 {
     /// <summary>
     /// Hotseat (HOTSEAT.md), a PARTY game: one nucleus, three pilots, each on a colour of their own. Alone inside the
-    /// nucleus you score a point a second; with a rival inside nobody does
+    /// nucleus you score a point a second; with a rival inside nobody does. The nucleus travels an irregular loop through
+    /// obstacles (HotseatController.Course.cs)
     /// (<see cref="HotseatRules"/>). First to the target wins.
     ///
     /// <para>The server decides who is inside and the score; every peer shows the holder on the cell's own nucleus,
     /// which glows in the free-to-take colour while nobody has it (<see cref="Cell.ShowControlAsGoal"/>). Mass laid inside claims nothing here, which is
     /// the party rule. Ships are untouched, and the AI only steers.</para>
     /// </summary>
-    public class HotseatController : MultiplayerDomainGamesController, IAIPilotArming
+    public partial class HotseatController : MultiplayerDomainGamesController, IAIPilotArming
     {
         [Header("Hotseat")]
         [SerializeField] HotseatSettingsSO settings;
@@ -50,6 +51,7 @@ namespace CosmicShore.Gameplay
 
             if (IsServer) n_Holder.Value = Domains.Blue;
             arenaCell.SetNucleusWorldRadius(settings.nucleusRadius);
+            OpenCourse();
             arenaCell.ShowControl(true, settings.colourEaseSeconds);
             arenaCell.ShowControlAsGoal(settings.freeGlow, settings.heldGlow);
             arenaCell.SetModeControlOverride(n_Holder.Value);
@@ -66,14 +68,19 @@ namespace CosmicShore.Gameplay
             gameData.OnMiniGameTurnEnd.OnRaised -= HandleTurnEnded;
             _seatOpen = false;
             ReleaseAI();
+            CloseCourse();
             base.OnNetworkDespawn();
         }
 
         // ── Every peer: the seat's look ───────────────────────────────────
 
-        void HandleTurnStarted() => GameToastAPI.Post(GameToastSituation.HotseatHint);
+        void HandleTurnStarted()
+        {
+            _travelling = true;
+            GameToastAPI.Post(GameToastSituation.HotseatHint);
+        }
 
-        void HandleTurnEnded() => _seatOpen = false;
+        void HandleTurnEnded() => _seatOpen = _travelling = false;
 
         void HandleHolderChanged(Domains previous, Domains holder)
         {
@@ -83,7 +90,9 @@ namespace CosmicShore.Gameplay
 
         void Update()
         {
-            if (IsSpawned && IsServer && _seatOpen) TickSeat(Time.deltaTime);
+            if (!IsSpawned) return;
+            TickCourse(Time.deltaTime);
+            if (IsServer && _seatOpen) TickSeat(Time.deltaTime);
         }
 
         // ── Server: who has the seat ──────────────────────────────────────
@@ -178,9 +187,9 @@ namespace CosmicShore.Gameplay
 
         Vector3 SeatPointFor(IPlayer pilot)
         {
-            Vector3 centre = arenaCell.transform.position;
+            Vector3 centre = arenaCell.NucleusCentre;
             var hull = pilot.Vessel?.Transform;
-            if (!hull || !arenaCell.IsInsideNucleus(hull.position)) return centre;
+            if (!hull || !arenaCell.IsInsideNucleus(hull.position)) return NucleusCentreIn(settings.aiLeadSeconds);
 
             // Round its own up axis, a lead ahead of where it is: a circle that stays inside.
             Vector3 flat = Vector3.ProjectOnPlane(hull.position - centre, hull.up);
