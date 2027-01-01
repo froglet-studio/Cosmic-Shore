@@ -527,6 +527,7 @@ namespace CosmicShore.Gameplay
             _nextLegProvider = null;
             _objective = default;
             _throttleFloor = 0f;
+            _throttleProvider = null;
         }
 
         // Where the mode sends the pilot AFTER its current steering target, or null when it does not know.
@@ -551,6 +552,19 @@ namespace CosmicShore.Gameplay
         /// Cleared with <see cref="ClearExternalTargetProvider"/> and carried by <see cref="TakeModeHooksFrom"/>.
         /// </summary>
         public void SetThrottleFloor(float floor) => _throttleFloor = Mathf.Clamp01(floor);
+
+        Func<float> _throttleProvider;
+        float _modeThrottle = -1f;
+
+        /// <summary>The throttle the mode asks for this frame, or -1 when it leaves it to the pilot.</summary>
+        public float ModeThrottle => AutoPilotEnabled ? _modeThrottle : -1f;
+
+        /// <summary>
+        /// The mode's own throttle, 0..1, asked every frame and written last, over the skill's and the boost driver's (a
+        /// mode whose objective is to STAY somewhere: Hotseat's moving nucleus). Under 1 it also keeps the boost driver from
+        /// spending. An answer under 0 leaves the pilot's own throttle. Cleared with the target provider.
+        /// </summary>
+        public void SetThrottleProvider(Func<float> provider) => _throttleProvider = provider;
 
         Func<ShipActionSO, bool> _cycledAbilityFilter;
 
@@ -680,12 +694,14 @@ namespace CosmicShore.Gameplay
             _driftLookTargetProvider = source._driftLookTargetProvider;
             _belief = source._belief;
             _throttleFloor = source._throttleFloor;
+            _throttleProvider = source._throttleProvider;
             _nextLegProvider = source._nextLegProvider;
             source._nextLegProvider = null;
             source._externalTargetProvider = null;
             source._driftLookTargetProvider = null;
             source._belief = null;
             source._throttleFloor = 0f;
+            source._throttleProvider = null;
         }
 
         /// <summary>
@@ -1343,6 +1359,7 @@ namespace CosmicShore.Gameplay
 
             // Boost policy (AI_BOOST.md). Ticked BEFORE the commit branches: the drift-charge
             // driver may release the commit drift here and then hold the next one off.
+            _modeThrottle = _throttleProvider?.Invoke() ?? -1f;
             TickBoostPolicy(toObjective);
             bool commitHeldOff = _boostActive && _boostDriver.HoldsOffCommit;
 
@@ -1481,6 +1498,12 @@ namespace CosmicShore.Gameplay
                 if (driverThrottle >= 0f) _inputStatus.XDiff = Mathf.Clamp01(driverThrottle);
                 float rotationLimit = _boostDriver.RotationLimit;
                 if (rotationLimit >= 0f) LimitRotation(rotationLimit);
+            }
+
+            if (_modeThrottle >= 0f)
+            {
+                if (VesselStatus.IsSingleStickControls) WriteTriggerThrottle(Mathf.Clamp01(_modeThrottle));
+                else _inputStatus.XDiff = Mathf.Clamp01(_modeThrottle);
             }
 
             //aggressiveness += aggressivenessIncrease * Time.deltaTime;
@@ -1867,7 +1890,8 @@ namespace CosmicShore.Gameplay
             Vector3 toPath = _aimIsPathLead && !_extending ? toObjective : default;
             _boostDriver.Tick(new AIBoostContext(
                 toJudged, HeadingDirection(), transform.forward, VesselStatus.Speed, LastStickDeflection(),
-                _extending, _commitDriftHeld, VesselStatus.IsTranslationRestricted, nextLeg, toPath));
+                _extending, _commitDriftHeld,
+                VesselStatus.IsTranslationRestricted || _modeThrottle is >= 0f and < 1f, nextLeg, toPath));
 
             // The drift-charge driver spends the bank by ending the commit drift on a straight -
             // the same release the off-course branch performs, just earlier.

@@ -24,12 +24,20 @@ MonoBehaviour:
   obstacleScatter: 1000
   startClearRadius: 900
   secondsPerPoint: 1
+  contest: 1
+  leaveDistance: 120
   freeGlow: 6
   heldGlow: 12
   colourEaseSeconds: 0.25
   flareGain: 1.5
   flareSeconds: 0.6
   takenToastSeconds: 4
-  aiLeadSeconds: 15
-  aiCircleShare: 0.45
-  aiCircleLeadDegrees: 70
+  aiLeadSeconds: 90
+  aiStationShare: 0.35
+  aiPullPerSecond: 0.6
+  aiSlowest: 30
+  aiPatienceSeconds: 3
+  aiLeaveSpeed: 120
+  aiThrottleBand: 40
+  aiLookSeconds: 1.5
+  watchAI: 0

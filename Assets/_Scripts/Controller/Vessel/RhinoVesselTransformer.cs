@@ -155,8 +155,11 @@ namespace CosmicShore.Gameplay
                     _throttle = Mathf.MoveTowards(_throttle, _throttleTarget, throttleRate * dt);
                     return;
                 }
-                // An AI that sets none, or the autopilot: full throttle (the freight train flat out).
-                _throttle = _throttleTarget = 1f;
+                // An AI that sets none, or the autopilot: full throttle (the freight train flat out), unless the mode works
+                // its throttle for it (AIPilot.SetThrottleProvider): then at a pilot's own rate.
+                float asked = TryGetComponent(out AIPilot pilot) ? pilot.ModeThrottle : -1f;
+                _throttleTarget = asked >= 0f ? Mathf.Clamp01(asked) : 1f;
+                _throttle = asked >= 0f ? Mathf.MoveTowards(_throttle, _throttleTarget, throttleRate * dt) : 1f;
                 return;
             }
             if (!player.IsLocalPilot)

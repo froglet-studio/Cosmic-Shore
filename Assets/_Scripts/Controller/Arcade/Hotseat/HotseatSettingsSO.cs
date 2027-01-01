@@ -3,6 +3,13 @@ using UnityEngine;
 
 namespace CosmicShore.Gameplay
 {
+    /// <summary>Who scores while two or more pilots are inside the nucleus.</summary>
+    public enum HotseatContest
+    {
+        NobodyScores = 0,
+        NewestTakesIt = 1,
+    }
+
     /// <summary>Hotseat's tunable numbers. The point target is the End Game Conditions window's, never here.</summary>
     [CreateAssetMenu(menuName = "ScriptableObjects/Games/Hotseat Settings", fileName = "HotseatSettings")]
     public class HotseatSettingsSO : ScriptableObject
@@ -39,6 +46,11 @@ namespace CosmicShore.Gameplay
         [Tooltip("Seconds alone in the seat for one point.")]
         [Min(0.1f)] public float secondsPerPoint = 1f;
 
+        [Tooltip("With two or more inside. Nobody Scores: they block each other. Newest Takes It: the last to fly in has it, and a robbed pilot has to fly out and come back in.")]
+        public HotseatContest contest = HotseatContest.NewestTakesIt;
+        [Tooltip("Newest Takes It: how far past the edge a pilot has to get before flying in counts again.")]
+        [Min(0f)] public float leaveDistance = 120f;
+
         [Header("Feedback")]
         [Tooltip("How brightly the nucleus glows while nobody has it, in the colour set's free-to-take colour (1: the plain cage).")]
         [Min(0f)] public float freeGlow = 6f;
@@ -53,11 +65,25 @@ namespace CosmicShore.Gameplay
         [Min(0f)] public float takenToastSeconds = 4f;
 
         [Header("AI")]
-        [Tooltip("Outside the nucleus, an AI aims where the nucleus will be when it can get there, at most this many seconds ahead.")]
-        [Min(0f)] public float aiLeadSeconds = 15f;
-        [Tooltip("Inside the seat an AI circles at this share of its radius.")]
-        [Range(0.1f, 0.9f)] public float aiCircleShare = 0.45f;
-        [Tooltip("Degrees ahead of itself an AI aims while it circles.")]
-        [Range(20f, 120f)] public float aiCircleLeadDegrees = 70f;
+        [Tooltip("Outside the nucleus, an AI aims where the nucleus will be when it can get there, at most this many seconds ahead. Long enough lets a slow ship cut across the loop and wait.")]
+        [Min(0f)] public float aiLeadSeconds = 90f;
+        [Tooltip("Inside, each AI keeps its own spot this share of the radius off the centre, so they do not stack up.")]
+        [Range(0f, 0.8f)] public float aiStationShare = 0.35f;
+        [Tooltip("Inside, how hard an AI flies back to its spot: units a second for each unit it is off.")]
+        [Range(0.1f, 3f)] public float aiPullPerSecond = 0.6f;
+        [Tooltip("The slowest an AI flies inside: under this a hull cannot turn.")]
+        [Min(0f)] public float aiSlowest = 30f;
+        [Tooltip("Robbed, an AI too slow to get ahead of the nucleus waits this long before it flies out to come in again.")]
+        [Min(0f)] public float aiPatienceSeconds = 3f;
+        [Tooltip("Robbed, an AI flies out this much faster than the nucleus, units a second.")]
+        [Min(0f)] public float aiLeaveSpeed = 120f;
+        [Tooltip("How gently an AI works its throttle: speed it is off by, units a second, from half to full.")]
+        [Min(1f)] public float aiThrottleBand = 40f;
+        [Tooltip("Seconds of flight ahead an AI looks for obstacles.")]
+        [Range(0.2f, 4f)] public float aiLookSeconds = 1.5f;
+
+        [Header("Testing")]
+        [Tooltip("Editor and development builds only: the AI flies your ship too, and the left and right arrows move the camera from ship to ship.")]
+        public bool watchAI;
     }
 }

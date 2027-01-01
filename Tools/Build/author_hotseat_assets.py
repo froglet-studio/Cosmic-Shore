@@ -6,7 +6,7 @@ Assets/_Scripts/Controller/Arcade/HOTSEAT.md.
 
 The arena is a wide cell of its own (the nucleus travels), in a scene cloned from MinigameBroodRush
 with the controller, the turn monitor and the spawn ring swapped. The card lists every hull some other card already
-flies, in the class list's order, bar the tiny ones (TOO_SMALL), so a hull that is not playable yet (the Termite, the Starling) is not offered.
+flies, in the class list's order, bar the tiny ones (TOO_SMALL) and the slow ones (TOO_SLOW), so a hull that is not playable yet (the Termite, the Starling) is not offered.
 
 Run from the repo root:  python3 Tools/Build/author_hotseat_assets.py [--check]
 """
@@ -31,6 +31,10 @@ SCRIPT_PATHS = {
     "HotseatRulesTests":    "Assets/_Scripts/Tests/Editor/HotseatRulesTests.cs",
     "HotseatCourse":        f"{ARCADE}/Hotseat/HotseatCourse.cs",
     "HotseatControllerCourse": f"{ARCADE}/Hotseat/HotseatController.Course.cs",
+    "HotseatFlight":        f"{ARCADE}/Hotseat/HotseatFlight.cs",
+    "HotseatControllerAI":  f"{ARCADE}/Hotseat/HotseatController.AI.cs",
+    "HotseatControllerWatch": f"{ARCADE}/Hotseat/HotseatController.Watch.cs",
+    "HotseatFlightTests":   "Assets/_Scripts/Tests/Editor/HotseatFlightTests.cs",
     "HotseatCourseTests":   "Assets/_Scripts/Tests/Editor/HotseatCourseTests.cs",
 }
 G_SCRIPT = {k: guid(f"script/{k}") for k in SCRIPT_PATHS}
@@ -111,15 +115,23 @@ g.emit_asset("Assets/_SO_Assets/Games/HotseatSettings.asset", G_ASSET["HotseatSe
   obstacleScatter: 1000
   startClearRadius: {START_CLEAR}
   secondsPerPoint: 1
+  contest: 1
+  leaveDistance: 120
   freeGlow: 6
   heldGlow: 12
   colourEaseSeconds: 0.25
   flareGain: 1.5
   flareSeconds: 0.6
   takenToastSeconds: 4
-  aiLeadSeconds: 15
-  aiCircleShare: 0.45
-  aiCircleLeadDegrees: 70
+  aiLeadSeconds: 90
+  aiStationShare: 0.35
+  aiPullPerSecond: 0.6
+  aiSlowest: 30
+  aiPatienceSeconds: 3
+  aiLeaveSpeed: 120
+  aiThrottleBand: 40
+  aiLookSeconds: 1.5
+  watchAI: 0
 """)
 
 flown = set()
@@ -131,13 +143,18 @@ classes = re.findall(r"guid: ([0-9a-f]{32}), type: 2", g.read("Assets/_SO_Assets
 # Hulls under 10 units long are too hard to see from across this arena (Meshak2002, 2027-01-01); the next one up is 13.
 TOO_SMALL = {lib.existing_guid(f"Assets/_SO_Assets/Classes/SO_Class_{n}.asset") for n in (
     "Urchin", "Manta", "Stoat", "Meerkat", "Squirrel", "Goby", "Dolphin", "Angler", "Thresher")}
-hulls = "".join(f"  - {{fileID: 11400000, guid: {c}, type: 2}}\n" for c in classes if c in flown - TOO_SMALL)
+# Slower than the nucleus even as it sets off (18 to 43 units a second in AI hands, 2027-01-01).
+TOO_SLOW = {lib.existing_guid(f"Assets/_SO_Assets/Classes/SO_Class_{n}.asset") for n in ("Wrasse", "Shrike", "Honeyguide", "Jacks")}
+# The hulls an AI can fight for a nucleus that outruns most of the fleet with (measured over 20 AI matches, 2027-01-01).
+ai_hulls = "".join(f"  - {{fileID: 11400000, guid: {lib.existing_guid(f'Assets/_SO_Assets/Classes/SO_Class_{n}.asset')}, type: 2}}\n"
+                   for n in ("Rhino", "Serpent", "Scarab", "Sparrow", "BrittleStar", "Swordfish"))
+hulls = "".join(f"  - {{fileID: 11400000, guid: {c}, type: 2}}\n" for c in classes if c in flown - TOO_SMALL - TOO_SLOW)
 g.emit_asset("Assets/_SO_Assets/Games/ArcadeGameHotseat.asset", G_ASSET["ArcadeGameHotseat"],
              lib.header_for(EXISTING["SO_ArcadeGame"], "ArcadeGameHotseat") + f"""  Mode: {MODE_ID}
   IsMultiplayer: 1
   DisplayName: Hotseat
-  Description: 'One moving nucleus, three pilots, no teams. It flies a winding loop through walls and rocks that slow you down. Chase it and be the ONLY one inside to score a point every second. If a rival gets in, nobody scores until one of you leaves. First to {POINT_TARGET} wins. PARTY RULES: the nucleus moves, being inside it is what counts where the HyperSea counts the mass you lay, and no two pilots fly the same ship.'
-  ShortDescription: Chase the nucleus and be the only one in it. First to {POINT_TARGET}.
+  Description: 'One moving nucleus, three pilots, no teams. It flies a winding loop through walls and rocks that slow you down. Fly into it to take it, and score a point every second you have it. The last one in steals it, so if you are robbed, fly out and come back in. First to {POINT_TARGET} wins. PARTY RULES: the nucleus moves, being inside it is what counts where the HyperSea counts the mass you lay, and no two pilots fly the same ship.'
+  ShortDescription: Fly into the nucleus to steal it. Hold it to score. First to {POINT_TARGET}.
   IconActive: {{fileID: 21300000, guid: {EXISTING['IconActive']}, type: 3}}
   IconInactive: {{fileID: 21300000, guid: {EXISTING['IconInactive']}, type: 3}}
   CardBackground: {{fileID: 21300000, guid: {lib.card_background('Hotseat')}, type: 3}}
@@ -153,14 +170,15 @@ g.emit_asset("Assets/_SO_Assets/Games/ArcadeGameHotseat.asset", G_ASSET["ArcadeG
   ArenaRules: 1
   ViewUserAction: 0
   PlayUserAction: 0
-  ComebackRatePerScoreDeficit: {lib.num(COMEBACK_RATE)}
+  AIVessels:
+{ai_hulls}  ComebackRatePerScoreDeficit: {lib.num(COMEBACK_RATE)}
 """)
 
 g.emit_asset("Assets/_SO_Assets/Game Toasts/GameToastConfig_Hotseat.asset", G_ASSET["GameToastConfigHotseat"],
              lib.header_for(EXISTING["GameToastConfigSO"], "GameToastConfig_Hotseat") + f"  gameMode: {MODE_ID}\n  toasts:\n" +
              lib.toast(212, "<b>{0}</b> has the nucleus", tint_domain=1, domain_names=0) +
-             lib.toast(213, "Two inside: nobody scores", domain_names=0) +
-             lib.toast(214, "Chase the nucleus and be the only one in it", domain_names=0) +
+             lib.toast(213, "Robbed? Fly out and come back in to steal it", domain_names=0) +
+             lib.toast(214, "Fly into the nucleus to take it", domain_names=0) +
              lib.toast(30, "Comeback system is on", domain_names=0, alpha=0.9))
 g.register_toast_config(G_ASSET["GameToastConfigHotseat"])
 
@@ -172,7 +190,7 @@ g.emit_asset("Assets/_SO_Assets/Mode Previews/ModePreview_Hotseat.asset", G_ASSE
   StructurePrefab: {{fileID: 0}}
   TrackSpawnablesByIntensity: []
   Vessel: -1
-  ObjectiveText: Hold the nucleus alone.
+  ObjectiveText: Fly into the nucleus and hold it.
   ObjectiveMetric: 15
   ObjectiveTarget: 0
   DurationSeconds: 60
@@ -199,6 +217,7 @@ def clone():
     s = lib.swap_guid(s, EXISTING["BroodRushWaveTurnMonitor"], G_SCRIPT["HotseatTurnMonitor"], "turn monitor")
     s = lib.swap_guid(s, EXISTING["BroodRushController"], G_SCRIPT["HotseatController"], "controller")
     s = lib.swap_guid(s, EXISTING["NucleusRushCell"], G_ASSET["HotseatCellConfig"], "cell")
+    s = s.replace("  - vesselClass: 6", "  - vesselClass: 0")   # AI seats draw a hull; Brood Rush names the Squirrel
     s = lib.replace_block(s, OLD_FIELDS, NEW_FIELDS, "controller fields")
     return lib.replace_block(s, OLD_RING, NEW_RING, "spawn ring")
 
@@ -219,6 +238,8 @@ if START_CLEAR <= SPAWN_FLOOR:
     errors.append("an obstacle could stand on the start ring")
 if SPAWN_FLOOR <= RADIUS:
     errors.append("pilots would start inside the seat")
+if "  - vesselClass: 6" in scene:
+    errors.append("an AI seat names a hull this card does not have: every AI would fly the card's first one")
 for name in ("BroodRushController", "BroodRushWaveTurnMonitor", "BroodRushScoringRule"):
     if EXISTING[name] in scene:
         errors.append(f"the scene still references {name}")

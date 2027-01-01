@@ -12,7 +12,13 @@ namespace CosmicShore.Tests
         [TestCase(2, Domains.Blue)]
         [TestCase(3, Domains.Blue)]
         public void OnlyAPilotAloneHoldsTheSeat(int inside, Domains expected) =>
-            Assert.AreEqual(expected, HotseatRules.Holder(inside, Domains.Ruby));
+            Assert.AreEqual(expected, HotseatRules.Holder(inside, Domains.Ruby, HotseatContest.NobodyScores));
+
+        [TestCase(0, Domains.Blue)]
+        [TestCase(1, Domains.Ruby)]
+        [TestCase(3, Domains.Ruby)]
+        public void TheNewestInsideTakesTheSeat(int inside, Domains expected) =>
+            Assert.AreEqual(expected, HotseatRules.Holder(inside, Domains.Ruby, HotseatContest.NewestTakesIt));
 
         [Test]
         public void TheNucleusGainsSpeedSteadily_AndStopsAtItsTop()

@@ -20,6 +20,7 @@ namespace CosmicShore.Gameplay
         readonly NetworkVariable<float> n_Travelled = new(0f);
 
         readonly List<Prism> _obstacles = new();
+        readonly Dictionary<Prism, Vector3> _obstacleCentres = new();   // world, for the AI to fly round
         Transform _obstacleRoot;
         HotseatCourse _course;
         float _travelled;
@@ -57,9 +58,13 @@ namespace CosmicShore.Gameplay
             _obstacleRoot.position = arenaCell.transform.position;
             var trail = new Trail();
             foreach (var block in _course.Blocks)
-                _obstacles.Add(PrismTrailBuilder.LayOne(settings.obstaclePrefab,
+            {
+                var prism = PrismTrailBuilder.LayOne(settings.obstaclePrefab,
                     new PrismLay(new SpawnPoint(block.Position, block.Rotation, block.Scale), Domains.Blue, settings.obstacleKind),
-                    _obstacleRoot, trail, ObstacleOwnerId, admitAuthoredScale: true));
+                    _obstacleRoot, trail, ObstacleOwnerId, admitAuthoredScale: true);
+                _obstacles.Add(prism);
+                _obstacleCentres[prism] = _obstacleRoot.position + block.Centre;
+            }
         }
 
         void TickCourse(float dt)
@@ -73,7 +78,11 @@ namespace CosmicShore.Gameplay
         /// <summary>Where the nucleus will be in <paramref name="seconds"/>.</summary>
         Vector3 NucleusCentreIn(float seconds) => _course == null
             ? arenaCell.NucleusCentre
-            : arenaCell.transform.position + _course.PointAt(_travelled + NucleusSpeed * seconds);
+            : arenaCell.transform.position + _course.PointAt(_travelled + HotseatRules.DistanceIn(seconds, NucleusSpeed,
+                settings.startSpeed, settings.topSpeed, settings.secondsToTopSpeed));
+
+        /// <summary>How the nucleus is moving right now, units a second.</summary>
+        Vector3 NucleusVelocity => _travelling ? (NucleusCentreIn(0.25f) - NucleusCentreIn(0f)) * 4f : Vector3.zero;
 
         float NucleusSpeed =>
             HotseatRules.SpeedAfter(_travelled, settings.startSpeed, settings.topSpeed, settings.secondsToTopSpeed);
@@ -87,6 +96,7 @@ namespace CosmicShore.Gameplay
             foreach (var prism in _obstacles)
                 if (prism && prism.ownerID == ObstacleOwnerId && !EnvironmentPrismPool.TryRelease(prism)) Destroy(prism.gameObject);
             _obstacles.Clear();
+            _obstacleCentres.Clear();
             if (_obstacleRoot) Destroy(_obstacleRoot.gameObject);
             _obstacleRoot = null;
         }

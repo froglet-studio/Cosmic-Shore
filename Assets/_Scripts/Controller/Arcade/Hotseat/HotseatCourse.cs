@@ -16,8 +16,10 @@ namespace CosmicShore.Gameplay
         {
             public readonly Vector3 Position, Scale;
             public readonly Quaternion Rotation;
-            public Block(Vector3 position, Quaternion rotation, Vector3 scale) =>
-                (Position, Rotation, Scale) = (position, rotation, scale);
+            /// <summary>The middle of the whole obstacle: what to fly round.</summary>
+            public readonly Vector3 Centre;
+            public Block(Vector3 position, Quaternion rotation, Vector3 scale, Vector3 centre) =>
+                (Position, Rotation, Scale, Centre) = (position, rotation, scale, centre);
         }
 
         const int Samples = 256;
@@ -110,7 +112,7 @@ namespace CosmicShore.Gameplay
         void AddShape(int shape, Vector3 centre, Quaternion turn)
         {
             void Add(Vector3 at, Quaternion local, Vector3 scale) =>
-                Blocks.Add(new Block(centre + turn * at, turn * local, scale));
+                Blocks.Add(new Block(centre + turn * at, turn * local, scale, centre));
 
             switch (shape)
             {

@@ -17,7 +17,7 @@ namespace CosmicShore.Gameplay
     ///
     /// <para>The server decides who is inside and the score; every peer shows the holder on the cell's own nucleus,
     /// which glows in the free-to-take colour while nobody has it (<see cref="Cell.ShowControlAsGoal"/>). Mass laid inside claims nothing here, which is
-    /// the party rule. Ships are untouched, and the AI only steers.</para>
+    /// the party rule. Ships are untouched, and the AI (HotseatController.AI.cs) only works the stick and the throttle.</para>
     /// </summary>
     public partial class HotseatController : MultiplayerDomainGamesController, IAIPilotArming
     {
@@ -31,6 +31,8 @@ namespace CosmicShore.Gameplay
         readonly NetworkVariable<Domains> n_Holder = new(Domains.Blue);
 
         readonly Dictionary<string, float> _heldSeconds = new();
+        readonly Dictionary<string, int> _entries = new();
+        int _entryCount;
         bool _finalResultsSent;
         bool _seatOpen;              // server: the turn is live and the seat is scoring
         bool _contestTold;
@@ -103,27 +105,34 @@ namespace CosmicShore.Gameplay
             if (!IsServer) return;
 
             _heldSeconds.Clear();
+            _entries.Clear();
+            _entryCount = 0;
             _contestTold = false;
             _lastHolderTold = Domains.Blue;
             _nextTakenToastAt = 0f;
             _seatOpen = true;
             SteerAI();
+            StartWatching();
         }
 
         void TickSeat(float dt)
         {
-            int inside = 0;
+            int inside = 0, newest = 0;
             IPlayer last = null;
             var players = gameData.Players;
             for (int i = 0; i < players.Count; i++)
             {
                 var hull = players[i]?.Vessel?.Transform;
-                if (!hull || !arenaCell.IsInsideNucleus(hull.position)) continue;
+                if (!hull) continue;
+                int entry = EntryOf(players[i], hull.position);
+                if (!arenaCell.IsInsideNucleus(hull.position)) continue;
                 inside++;
+                if (entry < newest) continue;
+                newest = entry;
                 last = players[i];
             }
 
-            var holder = HotseatRules.Holder(inside, last?.Domain ?? Domains.Blue);
+            var holder = HotseatRules.Holder(inside, last?.Domain ?? Domains.Blue, settings.contest);
             if (n_Holder.Value != holder) n_Holder.Value = holder;
             if (holder != Domains.Blue) PayHolder(last, dt);
 
@@ -132,6 +141,16 @@ namespace CosmicShore.Gameplay
                 _contestTold = true;
                 AnnounceContested_ClientRpc();
             }
+        }
+
+        /// <summary>When this pilot last flew in, as a running number; 0 once it has got clear of the nucleus.</summary>
+        int EntryOf(IPlayer pilot, Vector3 position)
+        {
+            _entries.TryGetValue(pilot.Name, out int entry);
+            if (entry == 0 && arenaCell.IsInsideNucleus(position)) _entries[pilot.Name] = entry = ++_entryCount;
+            else if (entry != 0 && Vector3.Distance(position, arenaCell.NucleusCentre) > settings.nucleusRadius + settings.leaveDistance)
+                _entries[pilot.Name] = entry = 0;
+            return entry;
         }
 
         void PayHolder(IPlayer holder, float dt)
@@ -158,52 +177,6 @@ namespace CosmicShore.Gameplay
 
         [ClientRpc]
         void AnnounceContested_ClientRpc() => GameToastAPI.Post(GameToastSituation.HotseatContested);
-
-        // ── Server: the AI fly to the seat and circle in it ───────────────
-
-        void SteerAI()
-        {
-            foreach (var player in gameData.Players)
-            {
-                if (player != null && player.IsInitializedAsAI) ArmAIPilot(player);
-            }
-        }
-
-        /// <summary>Also a human's hull handed to the AI mid-match (<see cref="PilotControl"/>).</summary>
-        public bool ArmAIPilot(IPlayer player)
-        {
-            var pilot = player?.Vessel?.VesselStatus?.AIPilot;
-            if (!IsServer || !pilot) return false;
-            pilot.SetExternalTargetProvider(() => SeatPointFor(player));
-            return true;
-        }
-
-        void ReleaseAI()
-        {
-            if (gameData.Players == null) return;
-            foreach (var player in gameData.Players)
-                player?.Vessel?.VesselStatus?.AIPilot?.ClearExternalTargetProvider();
-        }
-
-        Vector3 SeatPointFor(IPlayer pilot)
-        {
-            Vector3 centre = arenaCell.NucleusCentre;
-            var hull = pilot.Vessel?.Transform;
-            if (!hull) return centre;
-            if (!arenaCell.IsInsideNucleus(hull.position))
-            {
-                // Aim where it will be, not where it is: it outruns every ship before long, so they have to meet it.
-                float flight = Vector3.Distance(hull.position, centre) / Mathf.Max(20f, pilot.Vessel.VesselStatus.Speed);
-                return NucleusCentreIn(Mathf.Min(flight, settings.aiLeadSeconds));
-            }
-
-            // Round its own up axis, a lead ahead of where it is: a circle that stays inside.
-            Vector3 flat = Vector3.ProjectOnPlane(hull.position - centre, hull.up);
-            if (flat.sqrMagnitude < 1f) flat = hull.forward;
-            float side = Vector3.Dot(Vector3.Cross(hull.up, flat), hull.forward) >= 0f ? 1f : -1f;
-            return centre + Quaternion.AngleAxis(side * settings.aiCircleLeadDegrees, hull.up) * flat.normalized
-                * (settings.nucleusRadius * settings.aiCircleShare);
-        }
 
         // ── End of the match (Brood Rush's snapshot pattern) ──────────────
 
