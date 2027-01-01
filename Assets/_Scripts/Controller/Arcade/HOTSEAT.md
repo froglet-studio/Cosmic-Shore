@@ -1,0 +1,47 @@
+# Hotseat (`GameModes.Hotseat = 130`), a party game
+
+One nucleus, three pilots, no teams. Alone inside the nucleus you score a point a second. With a rival inside nobody
+scores and the nucleus shrinks until only one of you fits. First to 30 wins.
+
+## Design brief: Hotseat, 2027-01-01, claude/party-one-nucleus
+
+| | |
+|---|---|
+| The fundamental it serves | The nucleus is what a cell is fought over |
+| The principles it obeys | P-modes-02 (about 90 seconds; 30 points is an estimate), P-modes-08 (no ship is changed), P-modes-13/16 (the standard Cell), P-modes-17 |
+| The one it comes closest to | "Only a party game breaks the rules of the HyperSea" (Garrett, 2026-12-19). It breaks three, so it is Party and its card says so: presence holds the nucleus instead of mass, the nucleus changes size, and there are no teams |
+| What it changes for a player | They fight for one spot with their ship, not by building |
+| The cheapest prototype | None: built straight in Unity on Brood Rush's scene, one clone and five small scripts |
+| Who judges it, and where | Meshak2002 asked for it and flies it first; Garrett owns the party rules |
+| The retire condition | Matches stall with everyone inside, or one ship wins most of them |
+
+The rules Meshak2002 chose on 2027-01-01: hold it in the middle, everyone for themselves, any ship with no repeats.
+The shrink was added while building, so that three campers cannot stall a match.
+
+## How it works
+
+- `HotseatRules` (pure, `HotseatRulesTests`): who holds the seat, its radius, and the points a hold banks.
+- `HotseatController`: the server counts who is inside the cell's nucleus each frame, pays the lone pilot
+  (`GoalsScored`, the `Goals` metric) and sizes the nucleus. Two NetworkVariables (holder, radius) carry it to every
+  peer, which shows both on the cell's own nucleus (`Cell.SetNucleusWorldRadius`, `Cell.ShowControl`).
+- `HotseatScoringRuleSO`, `HotseatTurnMonitor`: first pilot to the target. The target is in the End Game Conditions
+  window (`hotseatPointTarget`).
+- AI: steering only. It flies to the nucleus and circles inside it. Each hull's own autopilot keeps its abilities.
+- The arrow is Brood Rush's: it points at the nucleus and hides while you are inside.
+
+Reused, not forked: Brood Rush's cell (with its creatures, born in the holder's colour), scene and ship list.
+
+## Seats
+
+Three, one per colour. `ArenaRules` gives every ship to one pilot only; before this it was for arena cards, and
+`ArenaSeatingTests` now allows it on a Party card with a ship for every seat. The launch screen holds Start while two
+pilots share a colour (`ArcadeGameConfigureModal.IsEveryPilotForThemselves`).
+
+## Tuning
+
+`HotseatSettings.asset`: the full and smallest radius, how fast it shrinks and grows, seconds per point, the colour
+change, and how the AI circles. Everything serialized is written by `Tools/Build/author_hotseat_assets.py`.
+
+## Verification
+
+See the PR. Not tried online with a second person.

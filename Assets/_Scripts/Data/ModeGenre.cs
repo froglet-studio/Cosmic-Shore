@@ -102,6 +102,8 @@ namespace CosmicShore.Data
                 case GameModes.ScarabScramble:
                 // A shuffle of other modes; it has no element of its own.
                 case GameModes.Maelstrom:
+                // The nucleus is held by being alone in it, not by the mass laid there.
+                case GameModes.Hotseat:
                     return true;
                 default:
                     return false;

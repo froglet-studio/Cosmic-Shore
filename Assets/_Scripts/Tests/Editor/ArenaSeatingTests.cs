@@ -230,7 +230,8 @@ namespace CosmicShore.Tests
         public void NoArcadeCard_PlaysByArenaRules()
         {
             // ArenaRules caps seats at the hull count, so on a one-hull arcade card it would cap
-            // the match at ONE pilot. It belongs to the arena roster and nowhere else.
+            // the match at ONE pilot. It belongs to the arena roster, and to a PARTY card with a hull for
+            // every seat (Hotseat: every hull flown once).
             var arena = AssetDatabase.LoadAssetAtPath<SO_GameList>(ArenaGamesPath);
             var arenaCards = new HashSet<SO_ArcadeGame>(arena.Games);
 
@@ -240,6 +241,7 @@ namespace CosmicShore.Tests
                 if (!Regex.IsMatch(text, @"^\s*ArenaRules: 1\s*$", RegexOptions.Multiline)) continue;
 
                 var card = AssetDatabase.LoadAssetAtPath<SO_ArcadeGame>(path.Replace('\\', '/'));
+                if (card != null && ModeGenre.IsParty(card.Mode) && card.DistinctHullCount >= card.MaxPlayersAllowed) continue;
                 Assert.IsTrue(card != null && arenaCards.Contains(card),
                     $"{path} sets ArenaRules but is not on the Arena roster.");
             }

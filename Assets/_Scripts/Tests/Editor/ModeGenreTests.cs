@@ -231,6 +231,7 @@ namespace CosmicShore.Tests
         // category, the party rows win over their genre, and a mode with no genre is Party.
         [Test]
         [TestCase(GameModes.Scurry,         ScoringMetric.Crystals,        ArcadeCategory.Party)]
+        [TestCase(GameModes.Hotseat,        ScoringMetric.Goals,           ArcadeCategory.Party)]
         [TestCase(GameModes.ScarabScramble, ScoringMetric.Goals,           ArcadeCategory.Party)]
         [TestCase(GameModes.Tollway,        ScoringMetric.Goals,           ArcadeCategory.MassSpace)]
         [TestCase(GameModes.BroodRush,      ScoringMetric.Goals,           ArcadeCategory.MassSpace)]
