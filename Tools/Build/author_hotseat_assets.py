@@ -5,7 +5,8 @@ on a colour of their own, and only a pilot alone inside the nucleus scores. See
 Assets/_Scripts/Controller/Arcade/HOTSEAT.md.
 
 The arena is Brood Rush's, referenced and never forked: the same cell config, and a scene cloned from MinigameBroodRush
-with the controller, the turn monitor and the spawn ring swapped. The card lists Brood Rush's hulls, read off its card.
+with the controller, the turn monitor and the spawn ring swapped. The card lists every hull some other card already
+flies, in the class list's order, so a hull that is not playable yet (the Termite, the Starling) is not offered.
 
 Run from the repo root:  python3 Tools/Build/author_hotseat_assets.py [--check]
 """
@@ -55,7 +56,7 @@ g.folder_meta(f"{ARCADE}/Hotseat")
 g.text_meta(f"{ARCADE}/HOTSEAT.md")
 
 g.emit_asset("Assets/_SO_Assets/Scoring Rules/HotseatScoringRule.asset", G_ASSET["HotseatScoringRule"],
-             lib.header_for(G_SCRIPT["HotseatScoringRuleSO"], "HotseatScoringRule") + """  metric: 4
+             lib.header_for(G_SCRIPT["HotseatScoringRuleSO"], "HotseatScoringRule") + """  metric: 15
   golfRules: 0
   victoryHeader: VICTORY
   defeatHeader: DEFEAT
@@ -78,10 +79,13 @@ g.emit_asset("Assets/_SO_Assets/Games/HotseatSettings.asset", G_ASSET["HotseatSe
   aiCircleLeadDegrees: 70
 """)
 
-brood_card = g.read("Assets/_SO_Assets/Games/ArcadeGameBroodRush.asset")
-m = re.search(r"^  Vessels:\n((?:  - \{fileID[^\n]*\n)+)", brood_card, re.M)
-assert m, "Brood Rush's card lists no hulls"
-hulls = m.group(1)
+flown = set()
+for name in sorted(os.listdir(os.path.join(lib.ROOT, lib.CARDS_DIR))):
+    if name.startswith("ArcadeGame") and name.endswith(".asset") and name != "ArcadeGameHotseat.asset":
+        m = re.search(r"^  Vessels:\n((?:  - \{fileID[^\n]*\n)+)", g.read(f"{lib.CARDS_DIR}/{name}"), re.M)
+        flown |= set(re.findall(r"guid: ([0-9a-f]{32})", m.group(1))) if m else set()
+classes = re.findall(r"guid: ([0-9a-f]{32}), type: 2", g.read("Assets/_SO_Assets/Classes/SO_Classlist_All.asset"))
+hulls = "".join(f"  - {{fileID: 11400000, guid: {c}, type: 2}}\n" for c in classes if c in flown)
 g.emit_asset("Assets/_SO_Assets/Games/ArcadeGameHotseat.asset", G_ASSET["ArcadeGameHotseat"],
              lib.header_for(EXISTING["SO_ArcadeGame"], "ArcadeGameHotseat") + f"""  Mode: {MODE_ID}
   IsMultiplayer: 1
@@ -123,7 +127,7 @@ g.emit_asset("Assets/_SO_Assets/Mode Previews/ModePreview_Hotseat.asset", G_ASSE
   TrackSpawnablesByIntensity: []
   Vessel: -1
   ObjectiveText: Hold the nucleus alone.
-  ObjectiveMetric: 4
+  ObjectiveMetric: 15
   ObjectiveTarget: 0
   DurationSeconds: 60
   SpawnFromCellRing: 1

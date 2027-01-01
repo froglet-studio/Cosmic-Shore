@@ -87,6 +87,7 @@ namespace CosmicShore.Tests
         [TestCase(ScoringMetric.PrismsRemaining,   Element.Mass)]
         [TestCase(ScoringMetric.PrismsStolen,      Element.Mass)]   // Hijack - nothing is destroyed to score it
         [TestCase(ScoringMetric.VolumeRemaining,   Element.Mass)]   // Glasshouse, Ice Shelf - the mass you hold standing
+        [TestCase(ScoringMetric.NucleusHeld,       Element.Time)]   // Hotseat
         [TestCase(ScoringMetric.VolumeBooks,       Element.Mass)]   // Tapestry, Haul, Palisade... - VC + VD on the volume books
         [TestCase(ScoringMetric.PrismsDestroyed,   Element.Space)]  // Rampage, Cleave, Salvo, Wrecking Ball, Harvest
         [TestCase(ScoringMetric.VolumeDestroyed,   Element.Space)]  // Bloomrush
@@ -108,7 +109,7 @@ namespace CosmicShore.Tests
         {
             // The TestCase list above must not silently fall behind the enum: if it does, a new
             // metric could be classified in ModeGenre and still never have its genre pinned.
-            Assert.AreEqual(15, Enum.GetValues(typeof(ScoringMetric)).Length,
+            Assert.AreEqual(16, Enum.GetValues(typeof(ScoringMetric)).Length,
                 "ScoringMetric member count changed - add the new metric to ModeGenre and to " +
                 "Metric_ResolvesToItsShippedGenre's TestCase list.");
         }
@@ -231,7 +232,7 @@ namespace CosmicShore.Tests
         // category, the party rows win over their genre, and a mode with no genre is Party.
         [Test]
         [TestCase(GameModes.Scurry,         ScoringMetric.Crystals,        ArcadeCategory.Party)]
-        [TestCase(GameModes.Hotseat,        ScoringMetric.Goals,           ArcadeCategory.Party)]
+        [TestCase(GameModes.Hotseat,        ScoringMetric.NucleusHeld,     ArcadeCategory.Party)]
         [TestCase(GameModes.ScarabScramble, ScoringMetric.Goals,           ArcadeCategory.Party)]
         [TestCase(GameModes.Tollway,        ScoringMetric.Goals,           ArcadeCategory.MassSpace)]
         [TestCase(GameModes.BroodRush,      ScoringMetric.Goals,           ArcadeCategory.MassSpace)]

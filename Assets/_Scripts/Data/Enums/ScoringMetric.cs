@@ -117,5 +117,9 @@ namespace CosmicShore.Data
         // thief, a shell broken by an opponent is their VD. Treeline, Undermine and Brood Rush keep their own
         // read of the same books (into Score).
         VolumeBooks = 14,
+
+        /// <summary>Points for being alone in the nucleus (Hotseat: one a second). Presence, not mass: nothing else on
+        /// the platform scores where a pilot IS. Kept on <c>GoalsScored</c>, which already replicates.</summary>
+        NucleusHeld = 15,
     }
 }

@@ -18,7 +18,7 @@ namespace CosmicShore.Gameplay
     /// its size, and its holder's colour (<see cref="Cell.ShowControl"/>). Mass laid inside claims nothing here, which is
     /// the party rule. Ships are untouched, and the AI only steers.</para>
     /// </summary>
-    public class HotseatController : MultiplayerDomainGamesController
+    public class HotseatController : MultiplayerDomainGamesController, IAIPilotArming
     {
         [Header("Hotseat")]
         [SerializeField] HotseatSettingsSO settings;
@@ -183,18 +183,24 @@ namespace CosmicShore.Gameplay
         {
             foreach (var player in gameData.Players)
             {
-                if (player == null || !player.IsInitializedAsAI) continue;
-                var captured = player;
-                player.Vessel?.VesselStatus?.AIPilot?.SetExternalTargetProvider(() => SeatPointFor(captured));
+                if (player != null && player.IsInitializedAsAI) ArmAIPilot(player);
             }
+        }
+
+        /// <summary>Also a human's hull handed to the AI mid-match (<see cref="PilotControl"/>).</summary>
+        public bool ArmAIPilot(IPlayer player)
+        {
+            var pilot = player?.Vessel?.VesselStatus?.AIPilot;
+            if (!IsServer || !pilot) return false;
+            pilot.SetExternalTargetProvider(() => SeatPointFor(player));
+            return true;
         }
 
         void ReleaseAI()
         {
             if (gameData.Players == null) return;
             foreach (var player in gameData.Players)
-                if (player != null && player.IsInitializedAsAI)
-                    player.Vessel?.VesselStatus?.AIPilot?.ClearExternalTargetProvider();
+                player?.Vessel?.VesselStatus?.AIPilot?.ClearExternalTargetProvider();
         }
 
         Vector3 SeatPointFor(IPlayer pilot)

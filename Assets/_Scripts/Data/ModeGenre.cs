@@ -142,6 +142,8 @@ namespace CosmicShore.Data
                 case ScoringMetric.ElementalCrystals:
                 case ScoringMetric.Goals:
                 case ScoringMetric.SwitchesThreaded:
+                // Get to the nucleus first and keep the line that stays in it.
+                case ScoringMetric.NucleusHeld:
                     element = Element.Time;
                     return true;
 

@@ -22,14 +22,15 @@ The shrink was added while building, so that three campers cannot stall a match.
 
 - `HotseatRules` (pure, `HotseatRulesTests`): who holds the seat, its radius, and the points a hold banks.
 - `HotseatController`: the server counts who is inside the cell's nucleus each frame, pays the lone pilot
-  (`GoalsScored`, the `Goals` metric) and sizes the nucleus. Two NetworkVariables (holder, radius) carry it to every
+  (the `NucleusHeld` metric, kept on `GoalsScored`) and sizes the nucleus. Two NetworkVariables (holder, radius) carry it to every
   peer, which shows both on the cell's own nucleus (`Cell.SetNucleusWorldRadius`, `Cell.ShowControl`).
 - `HotseatScoringRuleSO`, `HotseatTurnMonitor`: first pilot to the target. The target is in the End Game Conditions
   window (`hotseatPointTarget`).
 - AI: steering only. It flies to the nucleus and circles inside it. Each hull's own autopilot keeps its abilities.
 - The arrow is Brood Rush's: it points at the nucleus and hides while you are inside.
 
-Reused, not forked: Brood Rush's cell (with its creatures, born in the holder's colour), scene and ship list.
+Reused, not forked: Brood Rush's cell (with its creatures, born in the holder's colour), and scene.
+- Ships: every ship that is on some other arcade or arena card, each flown once.
 
 ## Seats
 

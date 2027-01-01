@@ -8,7 +8,7 @@ using UnityEngine;
 namespace CosmicShore.Gameplay
 {
     /// <summary>
-    /// Hotseat: points, not golf. One point for every second a pilot is alone in the nucleus (the <c>Goals</c> metric),
+    /// Hotseat: points, not golf. One point for every second a pilot is alone in the nucleus (the <c>NucleusHeld</c> metric),
     /// first to <see cref="GameDataSO.GoalTargetCount"/> wins. Every pilot has a colour of their own, so the platform's
     /// domain race is a race between pilots.
     /// </summary>
