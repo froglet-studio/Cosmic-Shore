@@ -3,7 +3,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Scarab Studio</title>
-<!-- Scarab Studio, round 2 (Yash, 2027-01-01): the Scarab as Unity ships it, and nothing else. Round 1 (2026-12-31) also flew
+<!-- Scarab Studio, round 3 (Yash, 2027-01-01; asked for by Garrett and Caleb): the Scarab flies exactly as Unity ships it, and a dash UP or
+     DOWN can flip the hull nose over tail instead of rolling it sideways. Animation only (dashTurn in scarab-sim.js), a design until Yash
+     confirms it here. Round 2 took the page back to the shipped flight. Round 1 (2026-12-31) also flew
      the Tumble, RT / LT somersaults; the team played it and did not like it, so it was reverted on Ys-work and removed from this page (git:
      8f1f11a71a, 0c06e65ca3). Its simulation is scarab-sim.js: SHIP = what ships, every number naming its asset. -->
 <style>
@@ -151,8 +153,8 @@
   <header class="top">
     <a class="back" href="index.html">&larr; Vessel Studio</a>
     <h1>Scarab Studio</h1>
-    <span class="round">Round 2 · the Scarab as it ships</span>
-    <p class="sub">The Scarab as Unity ships it: RT is the throttle, LT the drift, the right stick dashes left, right, up and down. Race it on the game's own Scarab Rally courses against AI rivals, or practise in the Ball yard.</p>
+    <span class="round">Round 3 · up and down dashes flip</span>
+    <p class="sub">The Scarab as Unity ships it: RT is the throttle, LT the drift, the right stick dashes. <b>New to try:</b> a dash left or right rolls sideways, a dash up or down flips nose over tail. Race it on the game's own Scarab Rally courses against AI rivals, or practise in the Ball yard.</p>
   </header>
 
   <div class="layout">
@@ -217,6 +219,7 @@
 
       <div class="panel" id="grp-mode">
         <h3>How it flies</h3>
+        <label class="field" title="What the hull does while it dashes up or down. Only the animation changes: the distance, the speed and the Shove stay the same. Left and right always roll sideways. A diagonal push takes whichever way you push harder."><span>Up / down dash</span><select id="vertSel" class="arp-seg"><option value="flip">Flip, nose over tail</option><option value="flat">Flat spin, like a disc</option><option value="roll">Side roll (Unity today)</option></select></label>
         <ul class="how" id="modeHow"></ul>
       </div>
       <div class="panel" id="grp-style">
@@ -262,7 +265,7 @@
       </div>
       <div class="panel" id="grp-decisions">
         <h3>Decisions</h3>
-        <label class="field"><span>Topic</span><select id="logTopic" class="arp-seg"><option>RT and LT</option><option>Dash and Shove</option><option>Ball kick</option><option>Turn and nose follow</option><option>Look and camera</option><option>AI</option><option>Other</option></select></label>
+        <label class="field"><span>Topic</span><select id="logTopic" class="arp-seg"><option>Up / down dash</option><option>RT and LT</option><option>Dash and Shove</option><option>Ball kick</option><option>Turn and nose follow</option><option>Look and camera</option><option>AI</option><option>Other</option></select></label>
         <label class="field"><span>Choice</span><input type="text" id="logChoice" placeholder="what you decided"></label>
         <textarea id="logNote" placeholder="why (optional)" aria-label="Why"></textarea>
         <div class="btns"><button class="btn small" id="logRecord" type="button">Record with these settings</button><button class="btn small" id="logCopy" type="button">Copy log</button></div>
@@ -275,7 +278,7 @@
           <ul>
             <li>Flight: <code>ScarabVesselTransformer.cs</code> and <code>Scarab.prefab</code>. RT is an analog throttle: 120 u/s² along the nose, up to 216 u/s (205 at Time 0), and 120 u/s² of drag when you let go. Turn 120°/s plus 0.1 per u/s. Time doubles the acceleration at 10 and gives Snap Dash at 5 (double-tap RT: 500 u/s for 0.4 s, every 5 s).</li>
             <li>LT is the analog drift: turn ×1.4 to ×1.8 while the grip falls from 1 to 0.25.</li>
-            <li>The Juke (right stick): 80 u/s for 0.5 s across your course, no cooldown. To the rim it also throws the Shove, a plate 45 u in radius every 4.25 s that breaks prisms, kicks balls and takes five element levels off a rival for 4 s.</li>
+            <li>The Juke (right stick): 80 u/s for 0.5 s across your course, no cooldown. In Unity every dash rolls the hull sideways (<code>ScarabJukeController</code>); the flip and the flat spin for up / down are this page's, to decide. To the rim it also throws the Shove, a plate 45 u in radius every 4.25 s that breaks prisms, kicks balls and takes five element levels off a rival for 4 s.</li>
             <li>Switch (A): a 24 u ring 150 u ahead; flown through, it raises a dais of prisms. The dais here is a simple disc, not the game's rosette. One charge, back in 60 s or when threaded.</li>
             <li>Balls: <code>AstroLeagueSettings.asset</code> (300 u/s at most, drag 0.35, a hit adds 2.5×). Nucleus Seeding studs a ball on the nucleus every 14 s, three at most. An omni crystal is forged into a ball.</li>
             <li>Courses: the game's own Track Forge laps (<code>ScarabRallyTrackForge</code>, confirmed on Ys-work 2026-12-31) with the road, the juke walls, the scenery and the ruins the mode lays, compiled and exported by <code>Tools/Build/scarab_rally_lab_export</code>. Broken prisms stay broken for the race here. The AI jukes at a wall by the game's own rule (<code>ScarabRallyRoad.DodgeShove</code>).</li>
@@ -309,7 +312,7 @@
   const DOM = VesselStudioDomains.list, domOf = (k) => VesselStudioDomains.get(k);
   const elx = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 
-  const HOW = [['RT', 'throttle: hold it to speed up, let go and it brakes.'], ['LT', 'drift: turns harder and slides.'], ['Right stick', 'dashes left, right, up or down. To the rim it rolls the hull and throws the Shove.'], ['A', 'places a switch ring ahead; fly through it to raise a wall of prisms.'], ['RT twice', 'Snap Dash, once Time is 5 or more.']];
+  const HOW = [['RT', 'throttle: hold it to speed up, let go and it brakes.'], ['LT', 'drift: turns harder and slides.'], ['Right stick', 'dashes left, right, up or down. Left / right rolls the hull sideways, up / down flips it. To the rim it goes all the way round and throws the Shove.'], ['A', 'places a switch ring ahead; fly through it to raise a wall of prisms.'], ['RT twice', 'Snap Dash, once Time is 5 or more.']];
   const E_INFO = {
     charge: { name: 'Charge', color: '--charge', ability: 'Shove', l5: 'Backdraft', val: (m) => Math.round(m.plateR) + ' u plate' },
     mass: { name: 'Mass', color: '--mass', ability: 'Switch', l5: 'Sun Cores', val: (m) => 'dais ×' + m.dais.toFixed(1) },
@@ -330,7 +333,7 @@
 
   // ================= settings =================
   const S = { scene: 'rally', course: 1, players: [{ ai: false, domain: 'jade', level: 'Hard', style: 'Fresh' }], view: 0, cam: 'Chase', speed: 1, thinking: true, autoRestart: false,
-    idleHold: true, type: 'Fresh', lv: Object.assign({}, TYPES[0].lv), invertY: false, rumble: true, padNose: SHIP.noseFollowPad, sound: {} };
+    idleHold: true, type: 'Fresh', lv: Object.assign({}, TYPES[0].lv), invertY: false, rumble: true, padNose: SHIP.noseFollowPad, vert: 'flip', sound: {} };
   const LS = 'cs.studio.scarab.v2';
   try { const s = JSON.parse(localStorage.getItem(LS) || 'null'); if (s) Object.assign(S, s, { lv: Object.assign({}, S.lv, s.lv) }); } catch (e) { /* storage blocked */ }
   function save() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) { /* storage blocked */ } }
@@ -401,17 +404,16 @@
   // ScarabAnimation's pose, simplified: wing cases flare with speed and on the outside of a turn, legs hang when slow and tuck at speed
   function pose(P, h, dt) {
     const u = h.userData, B = u.bones, p = u.pose, sp = clamp(P.speed / SHIP.topSpeed, 0, 1), k = (r) => 1 - Math.exp(-r * dt);
-    const j = P.juke; let leanZ = 0; if (j) { const q = clamp(j.t / SHIP.juke.seconds, 0, 1), s = q * q * (3 - 2 * q), sd = Math.abs(j.x) > 0.2 ? Math.sign(j.x) : 1; leanZ = j.commit ? -sd * (TAU * s + 15 * DEG * Math.sin(Math.PI * q)) : -j.x * 60 * DEG * Math.sin(Math.PI * q); }
-    u.lean.rotation.z = leanZ;
+    const j = P.juke, D = j ? X.dashTurn(j, S.vert) : null, open = j ? j.s * Math.sin(Math.PI * clamp(j.t / SHIP.juke.seconds, 0, 1)) : 0; u.lean.rotation.set(0, 0, 0); if (D) u.lean.rotation[D.axis] = D.deg * DEG;
     p.hx += (P.stick.x - p.hx) * k(18); p.hy += (P.stick.y - p.hy) * k(18);
     p.flare += (7 + 14 * sp - p.flare) * k(16);
     p.tuck += (lerp(42, -30, sp) - p.tuck) * k(14);
     if (B.hull) {
-      const turn = 40 * p.hx, fl = (s) => (p.flare + Math.max(0, turn * s)) * DEG;
+      const turn = 40 * p.hx, fl = (s) => (p.flare + 26 * open + Math.max(0, turn * s)) * DEG;
       B['wing.R'].rotation.set(0, 0, 0); B['wing.L'].rotation.set(0, 0, 0);
       B['wing.R'].rotation.set(0, -(p.flare * 0.5) * DEG, fl(-1) * 0.9); B['wing.L'].rotation.set(0, (p.flare * 0.5) * DEG, -fl(1) * 0.9);
       B.horn.rotation.set(p.hy * 34 * DEG, -p.hx * 34 * DEG, 0);
-      for (const s of ['L', 'R']) { const q = s === 'L' ? 1 : -1; for (let i = 1; i <= 3; i++) B['leg.' + i + '.' + s].rotation.z = q * p.tuck * DEG * (0.8 + 0.1 * i); B['antenna.' + s].rotation.x = (-sp * 26 + p.hy * 14) * DEG; }
+      for (const s of ['L', 'R']) { const q = s === 'L' ? 1 : -1; for (let i = 1; i <= 3; i++) B['leg.' + i + '.' + s].rotation.z = q * (p.tuck + 24 * open) * DEG * (0.8 + 0.1 * i); B['antenna.' + s].rotation.x = (-sp * 26 + p.hy * 14) * DEG; }
     }
     const jet = P.thrustSeen || 0; for (const q of u.jets) { q.visible = jet > 0.05; q.scale.set(1, 0.3 + jet, 1); q.position.z = 5 + 2.5 * (0.3 + jet); }
   }
@@ -618,6 +620,7 @@
   });
   $('sceneSel').addEventListener('change', (e) => { S.scene = e.target.value; save(); newRace(); });
   $('idleHold').addEventListener('change', (e) => { S.idleHold = e.target.checked; save(); }); $('invertY').addEventListener('change', (e) => { S.invertY = e.target.checked; save(); }); $('rumble').addEventListener('change', (e) => { S.rumble = e.target.checked; save(); });
+  $('vertSel').addEventListener('change', (e) => { S.vert = e.target.value; save(); });
   $('padNose').addEventListener('input', (e) => { S.padNose = +e.target.value; $('padNoseO').textContent = S.padNose.toFixed(1) + ' /s'; save(); });
   for (const [a, b] of HOW) { const li = elx('li'); li.append(elx('b', null, a + ': '), document.createTextNode(b)); $('modeHow').appendChild(li); }
   for (const t of TYPES.concat({ name: 'Custom' })) { const o = elx('option', null, t.name); o.value = t.name; o.disabled = t.name === 'Custom'; $('typeSel').appendChild(o); }
@@ -632,7 +635,7 @@
   function applyLevels() { save(); syncRail(); const P = W && W.pilots[0]; if (P) { P.lv = Object.assign({}, S.lv); P.m = X.mults(P.lv); P.style = S.type; } }
   function syncRail() {
     $('sceneSel').value = S.scene;
-    $('idleHold').checked = S.idleHold; $('invertY').checked = S.invertY; $('rumble').checked = S.rumble; $('padNose').value = S.padNose; $('padNoseO').textContent = S.padNose.toFixed(1) + ' /s';
+    $('vertSel').value = S.vert; $('idleHold').checked = S.idleHold; $('invertY').checked = S.invertY; $('rumble').checked = S.rumble; $('padNose').value = S.padNose; $('padNoseO').textContent = S.padNose.toFixed(1) + ' /s';
     $('typeSel').value = S.type; $('typeInfo').textContent = S.type === 'Custom' ? 'Your own levels.' : typeOf(S.type).info; const m = X.mults(S.lv);
     for (const e of ELEMS) { const r = elRows[e], I = E_INFO[e]; r.inp.value = S.lv[e]; r.out.textContent = S.lv[e]; r.badge.classList.toggle('on', S.lv[e] >= 5); r.wl.textContent = ''; r.wl.append(document.createTextNode(I.ability + ' '), elx('b', null, I.val(m))); }
   }
@@ -659,7 +662,7 @@
   let db = null, meId = '', remote = [], localLog = []; const LOCAL_LOG = LS + '.log';
   try { localLog = JSON.parse(localStorage.getItem(LOCAL_LOG) || '[]') || []; } catch (e) { localLog = []; }
   const lsLog = () => { try { localStorage.setItem(LOCAL_LOG, JSON.stringify(localLog)); } catch (e) { /* storage blocked */ } };
-  function settingsDiff() { return { changed: {}, padNose: S.padNose, levels: Object.assign({}, S.lv), scene: S.scene, intensity: S.course }; }
+  function settingsDiff() { return { changed: S.vert === 'roll' ? {} : { upDownDash: S.vert }, upDownDash: S.vert, padNose: S.padNose, levels: Object.assign({}, S.lv), scene: S.scene, intensity: S.course }; }
   function renderLog() {
     const box = $('logList'), all = remote.filter((d) => d.studio === 'scarab').concat(localLog.map((d) => Object.assign({ local: true }, d))); box.textContent = ''; if (!all.length) { box.appendChild(elx('div', 'note', 'No decisions yet.')); return; }
     for (const d of all.slice(0, 40)) { const row = elx('div'); row.append(elx('b', null, d.topic + ': '), document.createTextNode(d.choice + (d.note ? ' (' + d.note + ')' : '') + (d.local ? ' · this browser' : '') + ' · ' + new Date(d.createdAt).toLocaleString())); box.appendChild(row); }
@@ -730,7 +733,7 @@
   // test hook for scripted checks (no effect on play)
   window.__scarabStudio = {
     get state() { const P = W.pilots[0]; return { race, paused, t: +W.t.toFixed(2), scene: W.scene, course: S.course, speed: +P.speed.toFixed(1), idleHeld, camera: S.cam, pilots: W.pilots.map((p) => ({ domain: p.domain, ai: p.spec.ai, gate: p.gate, finishT: p.finishT, jukes: p.jukes, hits: p.hits })) }; },
-    set: (k, v) => { S[k] = v; if (['players', 'camera', 'view', 'speed', 'course'].includes(k)) racePanel.set(k, v, true); if (k === 'camera') S.cam = v; else if (!['view', 'speed', 'thinking'].includes(k)) newRace(); }, settings: S,
+    set: (k, v) => { S[k] = v; if (['players', 'camera', 'view', 'speed', 'course'].includes(k)) racePanel.set(k, v, true); if (k === 'camera') S.cam = v; else if (!['view', 'speed', 'thinking', 'vert'].includes(k)) newRace(); }, settings: S,
     startRace, newRace, scoreCell, COLS, runScorecard, sim: X, ide: IDE, get world() { return W; }, free,
     drawn: () => ({ prisms: prismMesh.count, trail: trailMesh.count, balls: view.balls.size, bones: HULL ? HULL.bones.length : 0 }),
   };
