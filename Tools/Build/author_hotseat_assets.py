@@ -115,7 +115,7 @@ g.emit_asset("Assets/_SO_Assets/Games/HotseatSettings.asset", G_ASSET["HotseatSe
   obstacleScatter: 1000
   startClearRadius: {START_CLEAR}
   secondsPerPoint: 1
-  contest: 1
+  contest: 0
   leaveDistance: 120
   freeGlow: 6
   heldGlow: 12
@@ -153,8 +153,8 @@ g.emit_asset("Assets/_SO_Assets/Games/ArcadeGameHotseat.asset", G_ASSET["ArcadeG
              lib.header_for(EXISTING["SO_ArcadeGame"], "ArcadeGameHotseat") + f"""  Mode: {MODE_ID}
   IsMultiplayer: 1
   DisplayName: Hotseat
-  Description: 'One moving nucleus, three pilots, no teams. It flies a winding loop through walls and rocks that slow you down. Fly into it to take it, and score a point every second you have it. The last one in steals it, so if you are robbed, fly out and come back in. First to {POINT_TARGET} wins. PARTY RULES: the nucleus moves, being inside it is what counts where the HyperSea counts the mass you lay, and no two pilots fly the same ship.'
-  ShortDescription: Fly into the nucleus to steal it. Hold it to score. First to {POINT_TARGET}.
+  Description: 'One moving nucleus, three pilots, no teams. It flies a winding loop through walls and rocks that slow you down. Chase it and be the ONLY one inside to score a point every second. If a rival gets in, nobody scores until one of you leaves. First to {POINT_TARGET} wins. PARTY RULES: the nucleus moves, being inside it is what counts where the HyperSea counts the mass you lay, and no two pilots fly the same ship.'
+  ShortDescription: Chase the nucleus and be the only one in it. First to {POINT_TARGET}.
   IconActive: {{fileID: 21300000, guid: {EXISTING['IconActive']}, type: 3}}
   IconInactive: {{fileID: 21300000, guid: {EXISTING['IconInactive']}, type: 3}}
   CardBackground: {{fileID: 21300000, guid: {lib.card_background('Hotseat')}, type: 3}}
@@ -177,8 +177,8 @@ g.emit_asset("Assets/_SO_Assets/Games/ArcadeGameHotseat.asset", G_ASSET["ArcadeG
 g.emit_asset("Assets/_SO_Assets/Game Toasts/GameToastConfig_Hotseat.asset", G_ASSET["GameToastConfigHotseat"],
              lib.header_for(EXISTING["GameToastConfigSO"], "GameToastConfig_Hotseat") + f"  gameMode: {MODE_ID}\n  toasts:\n" +
              lib.toast(212, "<b>{0}</b> has the nucleus", tint_domain=1, domain_names=0) +
-             lib.toast(213, "Robbed? Fly out and come back in to steal it", domain_names=0) +
-             lib.toast(214, "Fly into the nucleus to take it", domain_names=0) +
+             lib.toast(213, "Two inside: nobody scores", domain_names=0) +
+             lib.toast(214, "Chase the nucleus and be the only one in it", domain_names=0) +
              lib.toast(30, "Comeback system is on", domain_names=0, alpha=0.9))
 g.register_toast_config(G_ASSET["GameToastConfigHotseat"])
 
@@ -190,7 +190,7 @@ g.emit_asset("Assets/_SO_Assets/Mode Previews/ModePreview_Hotseat.asset", G_ASSE
   StructurePrefab: {{fileID: 0}}
   TrackSpawnablesByIntensity: []
   Vessel: -1
-  ObjectiveText: Fly into the nucleus and hold it.
+  ObjectiveText: Hold the nucleus alone.
   ObjectiveMetric: 15
   ObjectiveTarget: 0
   DurationSeconds: 60

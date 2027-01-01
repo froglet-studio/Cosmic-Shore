@@ -1,7 +1,7 @@
 # Hotseat (`GameModes.Hotseat = 130`), a party game
 
-One nucleus that travels a winding loop through obstacles, three pilots, no teams. Fly into the nucleus to take it and score a point a second; the
-last one in steals it, and a robbed pilot has to fly out and come back in. First to 30 wins.
+One nucleus that travels a winding loop through obstacles, three pilots, no teams. Alone inside the nucleus you score a point a second. With a
+rival inside nobody scores. First to 30 wins.
 
 ## Design brief: Hotseat, 2027-01-01, claude/party-one-nucleus
 
@@ -17,8 +17,8 @@ last one in steals it, and a robbed pilot has to fly out and come back in. First
 
 The rules Meshak2002 chose on 2027-01-01: hold it in the middle, everyone for themselves, any ship with no repeats.
 `HotseatSettings.contest` has both contest rules. `NobodyScores` was the first: once the AI could stay inside, 100 seconds
-went by 0-0-0 with two or more in it 96% of the time. `NewestTakesIt` was added for that while the AI was being built, and
-waits on Meshak2002's word.
+went by 0-0-0 with two or more in it 96% of the time. `NewestTakesIt` (the last one in steals it) was
+tried for that; Meshak2002 chose `NobodyScores` the same day, knowing good AIs may stall. The other stays as a setting.
 The nucleus stays one size (440): it shrank while contested at first, and Meshak2002 cut that the same day because the
 goal became hard to see. It travels instead (Meshak2002, the same day): an irregular closed
 loop, with obstacles that slow whoever hits them, so nobody can sit still and hold it.
@@ -65,7 +65,7 @@ pilots share a colour (`ArcadeGameConfigureModal.IsEveryPilotForThemselves`).
 `HotseatSettings.asset`: the radius, the path's speed and reach, the obstacles, seconds per point, how brightly it glows free and held, the colour
 change, and how the AI circles. Everything serialized is written by `Tools/Build/author_hotseat_assets.py`.
 
-## How the AI does (2027-01-01, AI in all three seats, Unity editor)
+## How the AI does (2027-01-01, AI in all three seats, Unity editor, the After column under `NewestTakesIt`)
 
 | | Before | After |
 |---|---|---|
