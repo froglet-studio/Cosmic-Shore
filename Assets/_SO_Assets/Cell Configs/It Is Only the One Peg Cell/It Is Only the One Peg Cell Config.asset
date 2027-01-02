@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only the One Peg Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only the One Peg
+  Description: The sky is a tent. There is a pole in the middle and there are ropes. Somebody has gone round and done all of the pegs, but one of them has come out, and that corner is flapping, and you can see right out under it. There is a lot out there. She has put a stone on it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 309b428a34f51c34a28ce71786daab3a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 4348f823b02aa4aac0bcb7afc319c330, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 966e5d00ad6715ae5187b24698cb9a90, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 22c4a4bec13be1bf49a0ac34a7e41c92, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 20800
+    FrenzyExit: 20200
+    RestlessEnterVolume: 56620200
+    RestlessExitVolume: 56617000
+    FrenzyEnterVolume: 56688600
+    FrenzyExitVolume: 56679000

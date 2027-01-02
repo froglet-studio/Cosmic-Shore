@@ -14195,6 +14195,33 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Has Got a Loop at the Back, Do Not Take One from the Bottom, Ring the Bell, We're Going Under, What Is That One Standing On, You've Got It, No, I've Got It, It Is Only the One Peg** (2026-12-25), six cells:
+
+- **It Has Got a Loop at the Back**: A wet mountain hung up by its loop on a hook, swinging a bit and dripping, with a river scarf and an umbrella on the pegs beside it.
+- **Do Not Take One from the Bottom**: Five seas in a pile like plates, each one going over its edge into the next, yachts on all of them and everybody's hats in the last.
+- **Ring the Bell, We're Going Under**: A water wheel as big as the sky with a village in each of its twelve buckets, a river for them to go through, and a bell to say when.
+- **What Is That One Standing On**: Three bridges one inside the next, each stood on the piers of the smaller one, and two brothers underneath holding up the last.
+- **You've Got It, No, I've Got It**: A river on the shoulders of sixty-eight people, bends and banks and all, with a boat on it that has not noticed and a road going by underneath.
+- **It Is Only the One Peg**: The sky as a striped tent on one pole, with ropes and pegs all the way round, and the one corner that has blown up and shows what is out there.
+
+**You Can Hear the Boats Going Over, Do You Want the End Piece, It Is Uphill Both Ways, The Fluffy Ones Are on Two, This Is Half, Yours Is the Next One Up, Mind Your Heads** (2026-12-25), six cells:
+
+- **You Can Hear the Boats Going Over**: A lake up on thirty thin stilts with grass round it and boats out, and a dry street underneath with the washing on the line.
+- **Do You Want the End Piece**: A country cut into seven slices like a loaf, with a crust, planks over the gaps, and one house that has been shared between two of them.
+- **It Is Uphill Both Ways**: The sea going three times round the core and up, one lane for the ships that are going up and one for those that are coming down, with a cafe half way.
+- **The Fluffy Ones Are on Two**: Three floors of clouds for sale round the inside of the sky, with balconies, moving stairs, rain in the basement, and him on a bench with the bags.
+- **This Is Half, Yours Is the Next One Up**: One staircase three times round the inside of the night, with a landing for every moon from the thinnest to the full one.
+- **Mind Your Heads**: A valley that opens and shuts like a book: a town on each page, a church each side that will just miss the other, and the river in the fold.
+
+**They Are Very Quiet Up There, It Is Gone Eight, Mind the Edge, It Is Only a Table, I Know It Is in Here Somewhere, It Has Got a Little One in It, Did We Not Just Pass Us** (2026-12-25), six cells:
+
+- **They Are Very Quiet Up There**: A second country hangs over this one the other way up, with its houses pointing down and a river across it. They let down baskets, and somebody puts eggs in.
+- **It Is Gone Eight**: A range of mountains on a rail, drawn back like curtains to let the morning in. One end is all bunched up, and everybody in bed has a hand over their eyes.
+- **Mind the Edge, It Is Only a Table**: All of the land laid flat on a round table that stands over the core: hills, a lake and a church, a rope round the edge and a stair up every leg.
+- **I Know It Is in Here Somewhere**: A cliff in eight layers that pull out like drawers, all the way round, with sheep in one and shells in another. She is up a ladder with her head in the chalk.
+- **It Has Got a Little One in It**: A hill cut open with a hill in it, and that one cut open too. Every hill has its own fields and a road, and he is stood on the smallest, looking up.
+- **Did We Not Just Pass Us**: One road tied in a great knot round the core, over and under, with kerbs, cars and houses that nobody would move.
+
 **He Was Waving at His Wife, Are You Still On, It Will All Come Out at Once, And That Is the Hotel From the Back, He Did Ask When He Moved In, It Is Doing the Limit** (2026-12-25), six cells:
 
 - **He Was Waving at His Wife**: A wave has come in and a man on the beach has put his hand up. So it waved back. He was waving at his wife. It has turned round and it is pretending that it was only stretching.
