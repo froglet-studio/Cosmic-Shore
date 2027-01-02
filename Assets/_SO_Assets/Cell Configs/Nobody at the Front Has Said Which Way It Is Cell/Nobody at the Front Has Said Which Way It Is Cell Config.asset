@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody at the Front Has Said Which Way It Is Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody at the Front Has Said Which Way It Is
+  Description: A great big slice of melon with the core in the red of it, and it's walking. There's eleven ants under it. It was on somebody's plate, and they'd only turned round to see to a wasp. It weighs the same as a church, to them. And they've got it up, and they've got it off the rug, and they've been going since ten past two. And the one on the end's said, is it left. And nobody's said anything. Because every one of them thought it was one of the others that knew. They've been round the same daisy four times. It's a lovely afternoon. And they've started singing, and there's one doing the low bit. And it's gone six, and the people have packed up, and they've lifted the rug. And that's where the nest was. They'd been having their picnic on it the whole time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: 7989283c7acc96e7d9981d2717a813dc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9ae2810e093bf15f420fac411309d7eb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bc5985d62cdb35479d453a7aa076ef44, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 14800
+    FrenzyExit: 14200
+    RestlessEnterVolume: 17737200
+    RestlessExitVolume: 17734000
+    FrenzyEnterVolume: 17785600
+    FrenzyExitVolume: 17776000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Making Itself Look Big in Case Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Making Itself Look Big in Case
+  Description: An elephant, straight on, with its ears out as wide as they go and the core in the middle of its forehead. It's eleven foot high. It weighs six tons. There's nothing on this earth that it needs to worry about, and it was going along there quite happily thinking about melons. And there's been something. It went across. It was only about that big, it was brown, it had a little coat on. And it's stopped. It's put its ears out. It's gone up on its toes, it's got its trunk up out of the way in case it goes up it. That's what its aunt said, they go up. And the mouse has stopped and all, and it's looked. All that it can see is a sort of a cloud with feet. And it's put its own ears out. They've been like that since ten past two. One of them's going to have to say something.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3d9407d9c23faf2f90c74d74437dfe3b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e644fe472cefdec77111dc94d07b7916, type: 3}
+  Sky: {fileID: 2100000, guid: 348427b1b5ab801b0dff0ba273288d5c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d1ae555880710116222742ab1785c93f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 426de2c66a6c24776159f53231540e74, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 21100
+    FrenzyExit: 20500
+    RestlessEnterVolume: 64931200
+    RestlessExitVolume: 64928000
+    FrenzyEnterVolume: 64982600
+    FrenzyExitVolume: 64973000

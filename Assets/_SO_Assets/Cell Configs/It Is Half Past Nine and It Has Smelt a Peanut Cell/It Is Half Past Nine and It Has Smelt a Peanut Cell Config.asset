@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Half Past Nine and It Has Smelt a Peanut Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Half Past Nine and It Has Smelt a Peanut
+  Description: A badger's face, coming up out of the ground with the core for its nose. There's somebody's garden, and there's somebody in it. She's been sat on that step every night since April with a blanket on, and she's not said a word. She's got a flask. She's put eleven peanuts on the path in a row. And it's come up and it's looked at her. It knows very well that she's there. It's got a nose. It had her on the first night, it had what she'd had for her tea. And it's thought, well, she wants it to be a surprise. So it's come up all careful every night with its one foot, like that, and it's gone oh. And it's eaten the eleven. And she's gone in and she's wrote it in a book. It's down there now, telling the others. It says that she's ever so good. It says she nearly didn't breathe.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fa145af121f03a229f952f23940b1f9d, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6ac81e9f6ad622a7de13cfb68baa9bcd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 83e9463d711ab0a3c8b39ef5a97c0f9b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 13100
+    FrenzyExit: 12500
+    RestlessEnterVolume: 58410200
+    RestlessExitVolume: 58407000
+    FrenzyEnterVolume: 58458600
+    FrenzyExitVolume: 58449000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is a Hole in All of Them and It Is the Same Hole Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is a Hole in All of Them and It Is the Same Hole
+  Description: A loaf with the end cut off, and there's a hole in it with the core in, and it goes right the way through. And there's a mouse looking over the top with its hands on the crust. It got in on Monday, at the baker's. It was only going to do the one slice. And it was warm. And it's eaten its way along, and it's been driven about, and it's been put on a shelf, and somebody's paid for it. And you've cut the first one, and there's a hole. And you've cut another one, and it's the same hole. You've got as far as the middle, and there's been a cough. It's had a wash. It's as fat as butter. You looked at it and it looked at the jam. You've still got the slices, you've got them on a string over the window. You can see right through them all to next door. It wants brown next, it's had a word with itself.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: c89e16ceb59d277d50e4e943205c615e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 09e26c4c85aba4040a8978c38a3fcabd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a96ff0095d5d56c45cd152a6ec039a3b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 19200
+    FrenzyExit: 18600
+    RestlessEnterVolume: 47424200
+    RestlessExitVolume: 47421000
+    FrenzyEnterVolume: 47473600
+    FrenzyExitVolume: 47464000

@@ -20216,6 +20216,72 @@ And seven more, from a bear with a newspaper to a fox with a loaf:
 
 They ask for a park with bins in it, a road under a hill, a playground at the bottom of a hill, a beauty parlour, a house with one bathroom, a school hall on a Thursday, and a square with a baker's on the corner.
 
+And six more, from a kangaroo in a boxing ring to a moose on skis:
+
+- **Nobody Has Told It There Is Going to Be Another One**: a kangaroo in the corner of a boxing ring with its gloves on, and the core's the bell.
+- **He Has Asked It Not to Laugh Till He Has Done the Top**: a walrus in the barber's chair with foam on its chin, and the core's the bowl.
+- **Do You Have This One in a Thirty Four**: a snake hung up among the belts in a shop, and the core's the light in there.
+- **They Have Not Said Anything and It Is Doing Quite Well**: a bear on the river bank with a rod, and three men along from it, and the core's the float.
+- **It Has Got You Down as a Common One**: an owl over the core with a pair of binoculars, looking at you.
+- **It Was Told to Bend Its Knees and It Has Got Eight**: a moose going down a ski slope with the core between its legs, past a class of little ones.
+
+They ask for a hall with a light on, a barber's by a harbour, a gentlemen's outfitters, a river bank at five in the morning, a wood with a hedge round it, and a hill with a café at the top.
+
+And five more, from a tiger in a paper hoop to an elephant at a window:
+
+- **It Has Stopped Half Way to See Who Is Clapping**: the whole face of a tiger coming through a paper hoop, and the core's its nose.
+- **It Has Got a Flap and It Has Got a Key**: a cat's arm come in through the letter box as far as it goes, and the core's what it's after.
+- **You Were Four Minutes and He Has Told Everybody**: the whole face of a bulldog pressed flat on a glass door, and the core's his nose.
+- **There Is a Gate and It Is Open and It Knows**: the whole face of a horse come through a hedge, and the core's the star on its forehead.
+- **It Wants to Know If You Have Finished with That Apple**: an elephant's eye as big as the bedroom window, and the core's the middle of it.
+
+They ask for a big tent, a hall with a mat in it, a house with a glass door, a hedge with a gate in it, and a bedroom at the front.
+
+And five more, five whole faces, from a badger to a mouse:
+
+- **It Is Half Past Nine and It Has Smelt a Peanut**: the whole face of a badger come up out of its hole, and the core's its nose.
+- **It Has Been in There Three Weeks and It Has Got a List**: the whole face of a chick with half the egg still on, and the core's what it's shouting.
+- **It Has Never Seen You and It Is Very Pleased You Came**: the whole face of an old sheepdog with its hair in its eyes, and the core's its nose.
+- **He Has Said Good Afternoon and It Has Started at the End**: the whole face of a goat with somebody's tie going in at its mouth, and he's still got it on.
+- **It Has Lived Here Longer Than You and It Is Not Cross**: the whole face of a mouse looking out of the skirting board, and the core's its nose.
+
+They ask for a garden with a hole at the bottom, a shed with the sun coming in, a farm with eleven years of sheep, a wall with a drain by it, and a front room with a carpet down.
+
+And six more, six more seen face on or from underneath, from an elephant to a hedgehog:
+
+- **It Is Making Itself Look Big in Case**: an elephant from right in front with both its ears out, and the core's in the middle of its forehead.
+- **It Has Been Told It Is a Lion and It Is Thinking about It**: the whole face of a cat in a lion's mane made out of a cardboard box, and the core's its nose.
+- **It Is Not Looking at You There Is a Moth**: the whole of the underneath of a tree frog on the outside of the kitchen window, and the core's its tummy.
+- **It Heard You the First Time and It Is Finishing This Bit**: the whole face of a camel, chewing, and the core's the end of its nose.
+- **You Were Only Looking for a Pound**: a cat sat on a glass table, seen from the floor, and the core's its tummy.
+- **There Is a Soft Side and Hardly Anybody Gets Shown**: a hedgehog on its back in somebody's two hands, and the core's its tummy.
+
+They ask for a track with somewhere to back up, a front room on a wet afternoon, a kitchen with the light on, a yard with a wall to lean on, a glass table with a fruit bowl on it, and a road with long grass on the far side.
+
+And five more, five callers, from a grub in an apple to a moth at the window:
+
+- **It Would Have Liked You to Knock**: half an apple, with the core for the core, and a grub looking out of the side of it.
+- **She Has Counted You and Got a Different Number**: the whole face of a vixen looking down into her den, seen from down in it, and the core's her nose.
+- **It Can Undo That and It Is Just Being Polite**: the whole face of a pig with its nose through a gate, and the core's the nose.
+- **It Says Next Day and It Did Not Say Next to What**: a tortoise with a parcel tied on its back, and the core's the parcel.
+- **It Has Missed Two and It Would Like to Know What Happened**: the whole face of a moth looking in at somebody's window, and the core's the lamp they've left on.
+
+They ask for a kitchen with cheese in it, a bank with bins behind it, a village with its televisions on, a garden path with a front door at the end of it, and a front room with one lamp on.
+
+And nine more, nine found in the kitchen, from ants with a melon to a bat with a mango:
+
+- **Nobody at the Front Has Said Which Way It Is**: a slice of watermelon with the core in the red of it, being carried home by eleven ants.
+- **It Can Get Out, It Just Likes to Have the Choice**: an octopus in a bottle with the cork in its hand, and the core's its head.
+- **It Has Asked If You Could Do the Beans With a Jug**: the whole face of a toad looking up out of a watering can, and the core's in its mouth.
+- **There Is a Hole in All of Them and It Is the Same Hole**: a loaf with a hole right through it, the core in the hole, and a mouse looking over the top.
+- **She Thinks It Is Somebody She Knows**: a fried egg from above with the core for the yolk, and a hen looking in over the side of the pan.
+- **It Wants a Bit More of Something and It Is Not Telling**: the whole face of a pig in a chef's hat with a spoon, and the core's the nose.
+- **It Is Not Stuck, It Is Doing the Middle**: a hamster in the hole of a doughnut, and the core's its tummy.
+- **It Was Meant to Be a Lady but She Had Got the Bus Wrong**: a wedding cake with the core for the middle layer, and a rat come out of the top with its arms up.
+- **It Runs Down Into Its Ears but It Is Worth It**: a fruit bat upside down with both its wings round a mango, and the core's the mango.
+
+They ask for a field with a rug down, a sandy bottom with bottles on it, a row of beans with slugs in it, a kitchen with jam in it and one with a shelf of painted eggs, a kitchen garden with a yard, a kitchen with a cat in it, a room with a dance floor, and a hot hill with mango trees all in a line.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
