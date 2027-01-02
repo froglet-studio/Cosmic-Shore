@@ -28,8 +28,13 @@ namespace CosmicShore.Utility
         [Serializable]
         public class World
         {
-            [Tooltip("The cell, as the Cell Selector and the voyages stand it.")]
-            public CellConfigDataSO Config;
+            [Tooltip("The cell, as the Cell Selector and the voyages stand it, named by KEY (its config's guid) so the " +
+                     "library loads no world until a match is played in it (Docs/ON_DEMAND_ASSETS.md).")]
+            public string ConfigKey;
+            [Tooltip("The config asset's file name: the name a pick, a draw and a replay carry.")]
+            public string ConfigName;
+            [Tooltip("The config's authored CellName: the word the launch panel shows for this world.")]
+            public string CellName;
             [Tooltip("Prisms the environment lays. Added to a mode's own phase ladder when the mode keeps its own life.")]
             [Min(0)] public int Prisms;
             [Tooltip("Their volume, for the same reason.")]
@@ -37,6 +42,25 @@ namespace CosmicShore.Utility
             [Tooltip("Where pilots start, by how many there are (first entry = 1 pilot): x is the spawn ring's radius, y " +
                      "turns the ring about the vertical, in degrees. Chosen so that no pilot starts in or facing a prism.")]
             public List<Vector2> Starts = new();
+
+            [NonSerialized] CellConfigDataSO _config;
+            [NonSerialized] int _generation = -1;
+
+            /// <summary>True when the entry names a cell. Loads nothing.</summary>
+            public bool HasConfig => !string.IsNullOrEmpty(ConfigKey);
+
+            /// <summary>The cell's config, loaded (with its environment and its life) the first time it is asked
+            /// for: when a match, a preview or a replay is about to be built in this world.</summary>
+            public CellConfigDataSO Config
+            {
+                get
+                {
+                    if (_config && _generation == OnDemandAssets.Generation) return _config;
+                    _config = HasConfig ? OnDemandAssets.Load<CellConfigDataSO>(ConfigKey) : null;
+                    _generation = OnDemandAssets.Generation;
+                    return _config;
+                }
+            }
         }
 
         /// <summary>One mode that can be played in any world.</summary>
@@ -106,8 +130,8 @@ namespace CosmicShore.Utility
         {
             if (string.IsNullOrEmpty(configName)) return null;
             foreach (var world in worlds)
-                if (world.Config && (world.Config.name == configName ||
-                                     configName.StartsWith(world.Config.name + ComposedJoin, StringComparison.Ordinal)))
+                if (world.HasConfig && (world.ConfigName == configName ||
+                                        configName.StartsWith(world.ConfigName + ComposedJoin, StringComparison.Ordinal)))
                     return world;
             return null;
         }
@@ -127,9 +151,9 @@ namespace CosmicShore.Utility
         public string Draw(GameModes game, string pick, double roll)
         {
             if (string.IsNullOrEmpty(pick) || ModeFor(game) == null || worlds.Count == 0) return string.Empty;
-            if (pick != Surprise) return Find(pick)?.Config.name ?? string.Empty;
+            if (pick != Surprise) return Find(pick)?.ConfigName ?? string.Empty;
             int at = Math.Min(worlds.Count - 1, (int)(Math.Max(0d, roll) * worlds.Count));
-            return worlds[at].Config ? worlds[at].Config.name : string.Empty;
+            return worlds[at].HasConfig ? worlds[at].ConfigName : string.Empty;
         }
 
         /// <summary>The pick <paramref name="step"/> places from <paramref name="pick"/> in the order the panel shows: the
@@ -140,9 +164,9 @@ namespace CosmicShore.Utility
             int at = string.IsNullOrEmpty(pick) ? 0 : pick == Surprise ? 1 : 0;
             if (at == 0 && !string.IsNullOrEmpty(pick))
                 for (int i = 0; i < worlds.Count; i++)
-                    if (worlds[i].Config && worlds[i].Config.name == pick) at = i + 2;
+                    if (worlds[i].HasConfig && worlds[i].ConfigName == pick) at = i + 2;
             at = ((at + step) % count + count) % count;
-            return at == 0 ? string.Empty : at == 1 ? Surprise : worlds[at - 2].Config ? worlds[at - 2].Config.name : string.Empty;
+            return at == 0 ? string.Empty : at == 1 ? Surprise : worlds[at - 2].HasConfig ? worlds[at - 2].ConfigName : string.Empty;
         }
 
         /// <summary>The word the panel shows for a pick.</summary>
@@ -150,7 +174,7 @@ namespace CosmicShore.Utility
         {
             if (pick == Surprise) return surpriseLabel;
             var world = Find(pick);
-            return world != null ? world.Config.CellName : ownArenaLabel;
+            return world != null ? world.CellName : ownArenaLabel;
         }
 
         /// <summary>Where <paramref name="count"/> pilots start in this world: the ring's radius and its turn in degrees.
@@ -176,9 +200,10 @@ namespace CosmicShore.Utility
         /// </summary>
         public CellConfigDataSO ConfigFor(Mode mode, World world, CellConfigDataSO own)
         {
-            if (world == null || !world.Config) return own;
-            if (mode is not { KeepsOwnLife: true } || !own) return world.Config;
-            var key = (own, world.Config);
+            var theirs = world?.Config;   // the one place a world is loaded: a match is about to be built in it
+            if (!theirs) return own;
+            if (mode is not { KeepsOwnLife: true } || !own) return theirs;
+            var key = (own, theirs);
             if (_composed.TryGetValue(key, out var made) && made) return made;
             return _composed[key] = Compose(own, world);
         }
@@ -189,13 +214,14 @@ namespace CosmicShore.Utility
         /// </summary>
         public static CellConfigDataSO Compose(CellConfigDataSO own, World world)
         {
+            var theirs = world.Config;
             var copy = Instantiate(own);
-            copy.name = world.Config.name + ComposedJoin + own.name;
+            copy.name = theirs.name + ComposedJoin + own.name;
             copy.hideFlags = HideFlags.DontSave;
-            copy.CellName = world.Config.CellName;
-            copy.Description = world.Config.Description;
-            copy.EnvironmentPrefab = world.Config.EnvironmentPrefab;
-            copy.EnvironmentIntensity = world.Config.EnvironmentIntensity;
+            copy.CellName = theirs.CellName;
+            copy.Description = theirs.Description;
+            copy.EnvironmentPrefab = theirs.EnvironmentPrefab;
+            copy.EnvironmentIntensity = theirs.EnvironmentIntensity;
             var ladder = own.PhaseThresholds;
             copy.PhaseThresholds = (ladder.IsAllZero ? CellPhaseThresholds.Default : ladder).Raised(world.Volume, world.Prisms);
             return copy;

@@ -421,9 +421,11 @@ namespace CosmicShore.Editor
             {
                 GUILayout.Space(4f);
                 EditorGUILayout.HelpBox(
-                    "Records compile seconds + domain-reload seconds for every edit, and which " +
-                    "assemblies Unity rebuilt. Enable it, make the same one-line edit five times, " +
-                    "read the median, then disable it. Protocol: Docs/ASSEMBLY_SPLIT.md § Measuring.",
+                    "Records compile seconds + domain-reload seconds for every edit, which assemblies " +
+                    "Unity rebuilt, and when the editor was usable again (total stops at the end of " +
+                    "the reload; usable also covers the callbacks that run after it). Enable it, make " +
+                    "the same one-line edit five times, read the medians, then disable it. " +
+                    "Protocol: Docs/ASSEMBLY_SPLIT.md § Measuring.",
                     MessageType.Info);
 
                 GUILayout.Space(6f);
@@ -522,23 +524,32 @@ namespace CosmicShore.Editor
         // background import, are outliers big enough to swamp an average over a handful of samples.
         static void DrawTimingMedian(IReadOnlyCollection<string> rows)
         {
-            var totals = rows
+            DrawColumnMedian(rows, CompileTimingMonitor.TotalColumn, "Median total");
+
+            // Total stops when the reload ends; usable also covers the callbacks and window repaints
+            // that run after it (CompileTimingMonitor). Rows recorded before that column have none.
+            DrawColumnMedian(rows, CompileTimingMonitor.UsableColumn, "Median usable");
+        }
+
+        static void DrawColumnMedian(IReadOnlyCollection<string> rows, int column, string label)
+        {
+            var values = rows
                 .Select(r => r.Split(','))
-                .Where(c => c.Length >= 4)
+                .Where(c => c.Length > column)
                 .Select(c => double.TryParse(
-                    c[3], NumberStyles.Float, CultureInfo.InvariantCulture, out var v) ? v : double.NaN)
+                    c[column], NumberStyles.Float, CultureInfo.InvariantCulture, out var v) ? v : double.NaN)
                 .Where(v => !double.IsNaN(v))
                 .OrderBy(v => v)
                 .ToArray();
 
-            if (totals.Length == 0) return;
+            if (values.Length == 0) return;
 
-            var median = totals.Length % 2 == 1
-                ? totals[totals.Length / 2]
-                : (totals[totals.Length / 2 - 1] + totals[totals.Length / 2]) / 2.0;
+            var median = values.Length % 2 == 1
+                ? values[values.Length / 2]
+                : (values[values.Length / 2 - 1] + values[values.Length / 2]) / 2.0;
 
             EditorGUILayout.LabelField(
-                $"Median total: {median:F2}s   (min {totals[0]:F2}s, max {totals[^1]:F2}s)",
+                $"{label}: {median:F2}s   (min {values[0]:F2}s, max {values[^1]:F2}s)",
                 EditorStyles.miniLabel);
         }
     }

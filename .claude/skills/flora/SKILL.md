@@ -508,6 +508,10 @@ author_<cell>_cell.py           # a cell built FROM a species; grows it to size 
   READS the canonical heart back. Run the heart sizer first, then the species generator, then
   the cell's — and re-run all three `--check`s, because a cell that copies a stale heart makes
   the disagreement visible for the first time rather than causing it.
+  Since 2026-12-30 "every copy under `Cell Configs`" means every LISTED cell's: a cell that waits
+  to be listed is kept in `Parked/`, outside `Assets/` (`Parked/README.md`), and no tool that
+  sweeps `Assets/_SO_Assets/Cell Configs` reaches it. After a canonical species changes,
+  `cell.py --check <key>` names the waiting cells that grow it and `cell.py write <key>` rewrites them.
 
 * **`--check` must read the DISK.** A `--check` that re-runs the in-memory validation and
   prints "no files written" passes whatever the assets actually say.

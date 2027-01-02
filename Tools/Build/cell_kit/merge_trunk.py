@@ -25,21 +25,30 @@ import subprocess
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import parked  # noqa: E402
 BUILD = "Tools/Build/"
 TRUNK = "origin/bleeding-edge"
 
 # taken whole from the trunk, then written again by STEPS
 GENERATED = ("Assets/_SO_Assets/Lifeforms/EcologySpeciesCatalog.asset", "Assets/_SO_Assets/Toys/Toy_SpawnMatrix.asset",
-             "Assets/Resources/WorldLibrary.asset")
+             "Assets/Resources/WorldLibrary.asset", "Assets/_SO_Assets/Cell Catalogs/Menu Cell Catalog.asset",
+             "Assets/_SO_Assets/Cell Catalogs/Voyage Cell Catalog.asset")
 SCENES = ("Assets/_Scenes/Menu_Main.unity", "Assets/_Scenes/Voyage.unity")
-# a conflict in a scene is the cell list's when each of its lines is one of these
+# A conflict in a scene is the cell list's when each of its lines is one of these. Since 2026-12-28 a scene's Cell names a
+# catalog (cellCatalog) and lists nothing itself; a trunk from before that still lists by reference. Taking the trunk's
+# scene brings that list back, and author_cell_catalog.py (first of STEPS) moves it out again, the trunk's order winning.
 LIST_LINE = re.compile(r"\s*(value: ?\d*|objectReference: \{fileID: (11400000|0)(, guid: \w{32},)?\}?|type: [23]\}|"
                        r"- target: \{fileID: \d+, guid: \w{32},|propertyPath: '?CellConfigs\.Array\.(data\[\d+\]|size)'?|"
-                       r"- \{fileID: 11400000, guid: \w{32}, type: 2\})\s*$")
-STEPS = ("author_figure_flora_assets.py", "author_drawn_flora_assets.py", "cell_kit/cell.py write", "author_flora_sync_assets.py",
-         "author_ecology_species_catalog.py", "author_spawn_matrix_roster.py")
-CHECKS = ("author_figure_flora_assets.py --check", "cell_kit/cell.py --check", "author_flora_sync_assets.py --check",
-          "author_ecology_species_catalog.py --check", "author_spawn_matrix_roster.py --check")
+                       r"propertyPath: cellCatalog|- \{fileID: 11400000, guid: \w{32}, type: 2\})\s*$")
+# The handles (Assets/Resources/OnDemand) are written by whichever step changes a list, and swept by the last.
+STEPS = ("cell_kit/parked.py --listed",   # first: the catalog retires the slot of a cell whose config it cannot find under Assets/
+         "author_cell_catalog.py", "author_figure_flora_assets.py", "author_drawn_flora_assets.py", "cell_kit/cell.py write",
+         "author_flora_sync_assets.py", "author_ecology_species_catalog.py", "author_spawn_matrix_roster.py", "on_demand.py",
+         "cell_kit/parked.py")       # last: a cell lives where the lists, as just written, say (Parked/ while it waits)
+CHECKS = ("author_cell_catalog.py --check", "author_figure_flora_assets.py --check", "cell_kit/cell.py --check",
+          "author_flora_sync_assets.py --check", "author_ecology_species_catalog.py --check",
+          "author_spawn_matrix_roster.py --check", "on_demand.py --check", "cell_kit/parked.py --check")
 
 
 def git(*args, check=True):
@@ -106,6 +115,8 @@ def main(argv):
                 git("checkout", "--theirs", "--", path)
                 git("add", "--", path)
                 print(f"  took bleeding-edge's {path}")
+    if parked.unmerged():                           # a branch from before the cells were parked: see parked.resolve
+        parked.resolve()
     left = conflicted()
     if left:
         print("yours to resolve, then `git add` them and run this again with --rebuild:\n  " + "\n  ".join(left))

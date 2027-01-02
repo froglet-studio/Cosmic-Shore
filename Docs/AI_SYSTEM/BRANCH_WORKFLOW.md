@@ -1,5 +1,10 @@
 # AI System — Branch Workflow (AI work lives on `Ys-bleeding-edge`)
 
+**2026-12-26: Yash's working branch is `Ys-work`.** Yash asked for all their work, the AI learning sweep's included, on
+one new branch made from the latest `bleeding-edge`: tested there, then merged to `bleeding-edge` by Yash. For Yash's
+sessions and the sweep, read `Ys-work` where the rules below say `Ys-bleeding-edge`. Never push to
+`Ys-bleeding-edge` again: Yash is retiring it (2026-12-26), and its last commit, `6931a6f8`, is in `Ys-work`.
+
 **2026-10-28: `ai`, the AI's own branch.** `origin/ai` is `bleeding-edge` plus AI work, owned by no person
 (Shombith, who leads Froglet Compute). Froglet Compute's AI jobs read it, and `Tools/Compute/ai_branch.py sync --push`
 keeps it current: it merges `bleeding-edge` in and replays only the AI paths that changed here on

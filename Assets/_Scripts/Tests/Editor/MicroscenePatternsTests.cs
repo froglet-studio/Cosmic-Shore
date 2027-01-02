@@ -164,6 +164,37 @@ namespace CosmicShore.Tests
         }
 
         [Test]
+        public void ShieldedPrisms_NeverExceedTheSizeCap_AndNothingElseChanges()
+        {
+            // A shield's shell is drawn at 3x its prism, so the scale moods made humongous shells.
+            // The cap must hold for both tiers, keep proportions, and leave every other prism (and the
+            // seed's rolls) exactly as an uncapped palette lays them.
+            var capped = new MicroscenePalette { MaxShielded = 12, MaxSuperShielded = 4 };
+            var uncapped = new MicroscenePalette { MaxShielded = 12, MaxSuperShielded = 4, MaxShieldedSize = 0f };
+            int shrunk = 0;
+
+            for (int recipe = 0; recipe < MicroscenePatterns.RecipeCount; recipe++)
+                for (int seed = 0; seed < 20; seed++)
+                {
+                    var a = MicroscenePatterns.Plan(recipe, new System.Random(seed), 100, Radius, MaxCrystals, capped);
+                    var b = MicroscenePatterns.Plan(recipe, new System.Random(seed), 100, Radius, MaxCrystals, uncapped);
+                    for (int i = 0; i < a.Prisms.Count; i++)
+                    {
+                        Vector3 size = a.Prisms[i].Point.Scale, raw = b.Prisms[i].Point.Scale;
+                        string where = $"recipe {recipe} seed {seed} prism {i}";
+                        float rawLongest = Mathf.Max(raw.x, Mathf.Max(raw.y, raw.z));
+                        Assert.AreEqual(b.Prisms[i].Kind, a.Prisms[i].Kind, where);
+
+                        bool armoured = a.Prisms[i].Kind is PrismKind.Shielded or PrismKind.SuperShielded;
+                        float expected = armoured ? Mathf.Min(1f, capped.MaxShieldedSize / rawLongest) : 1f;
+                        if (expected < 1f) shrunk++;
+                        Assert.That((size - raw * expected).magnitude, Is.LessThan(0.001f), where);
+                    }
+                }
+            Assert.Greater(shrunk, 0, "no armoured prism was over the cap, so this test proved nothing");
+        }
+
+        [Test]
         public void StructureMetadata_StaysInLockstepWithPrismPoints()
         {
             // The painter keys every structural scheme (per-structure domains, danger tips, armoured

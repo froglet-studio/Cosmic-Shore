@@ -47,37 +47,60 @@ namespace CosmicShore.Gameplay
             var cell = HostCell;
             if (!cell) return;
 
-            var authored = _def ? _def.Cells : null;
-            var source = authored is { Count: > 0 } ? authored : cell.AvailableConfigs;
-            if (source == null) return;
-
             var seen = new HashSet<CellConfigDataSO>();
-            foreach (var config in source)
+            var authored = _def ? _def.Cells : null;
+            if (authored is { Count: > 0 })
             {
-                if (!config || !seen.Add(config)) continue;
-
-                var capturedConfig = config;
-                var capturedCell = cell;
-                bool isCurrent = config == cell.Config;
-
-                into.Add(new ToyShellOption
+                foreach (var config in authored)
                 {
-                    Label = DisplayNameOf(config),
-                    Detail = isCurrent
-                        ? "you are here - choose it again to reset"
-                        : config.EnvironmentPrefab ? ""
-                        : Cell.IsBareCanvas(config) ? "no environment"
-                        // Environment-free is how a world is BUILT, not what it CONTAINS: this
-                        // one has no lay to picture because its whole world is GROWN from its
-                        // spawn profile (Docs/ECOSYSTEM.md §36.10, met by a third reader).
-                        : "grown, not laid",
-                    Accent = Definition ? Definition.AccentColor : Color.white,
-                    IsCurrent = isCurrent,
-                    Payload = capturedConfig,
-                    Apply = () => SelectCell(capturedCell, capturedConfig),
-                    BuildPreview = parent => BuildShellPreview(capturedConfig, parent),
-                });
+                    if (!config || !seen.Add(config)) continue;
+                    var captured = config;
+                    AddOption(into, cell, Cell.ListingOf(config), config == cell.Config, captured, () => captured);
+                }
+                return;
             }
+
+            // The cell's own list, row by row from its LISTING: a world in a catalog is not loaded to be offered,
+            // only when it is chosen or its preview is asked for (Cell.ConfigList.cs, Docs/ON_DEMAND_ASSETS.md).
+            int current = cell.ConfigIndexOf(cell.Config);
+            int count = cell.ConfigCount;
+            for (int i = 0; i < count; i++)
+            {
+                var listing = cell.ListingAt(i);
+                if (string.IsNullOrEmpty(listing.AssetName)) continue;
+
+                // A list of references can name a config twice; a catalog cannot (and asking would load the world).
+                var held = cell.ListsByCatalog ? null : cell.ConfigAt(i);
+                if (held && !seen.Add(held)) continue;
+
+                int index = i;
+                var capturedCell = cell;
+                AddOption(into, cell, listing, i == current, held ? (object)held : listing.AssetName,
+                    () => capturedCell ? capturedCell.ConfigAt(index) : null);
+            }
+        }
+
+        void AddOption(List<ToyShellOption> into, Cell cell, CellListing listing, bool isCurrent, object payload,
+            System.Func<CellConfigDataSO> config)
+        {
+            var capturedCell = cell;
+            into.Add(new ToyShellOption
+            {
+                Label = listing.DisplayName,
+                Detail = isCurrent
+                    ? "you are here - choose it again to reset"
+                    : listing.HasEnvironment ? ""
+                    : listing.IsBareCanvas ? "no environment"
+                    // Environment-free is how a world is BUILT, not what it CONTAINS: this
+                    // one has no lay to picture because its whole world is GROWN from its
+                    // spawn profile (Docs/ECOSYSTEM.md §36.10, met by a third reader).
+                    : "grown, not laid",
+                Accent = Definition ? Definition.AccentColor : Color.white,
+                IsCurrent = isCurrent,
+                Payload = payload,
+                Apply = () => SelectCell(capturedCell, config()),
+                BuildPreview = parent => BuildShellPreview(config(), parent),
+            });
         }
 
         /// <summary>

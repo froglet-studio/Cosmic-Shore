@@ -109,14 +109,49 @@ namespace CosmicShore.Gameplay
             mainCamera.backgroundColor = ColorSet.EnvironmentColors.SkyColor;
         }
 
-        public Material GetTeamBlockMaterial(Domains domain)
+        /// <summary>
+        /// The four domains' prism materials in the scenery paint (<see cref="PrismLook.Scenery"/>): the block tiers
+        /// only, painted by ThemeManager from the worn colour set and <see cref="SceneryLook"/>. Null until the
+        /// manager wakes; a domain missing from it falls back to the domain's own materials.
+        /// </summary>
+        public Dictionary<Domains, SO_MaterialSet> SceneryMaterialSets { get; set; }
+
+        /// <summary>The scenery look the scenery materials are painted with right now (a cell's
+        /// <c>CellConfigDataSO.SceneryLook</c>); null = none worn, scenery materials equal the domains' own.</summary>
+        public SceneryLookSO SceneryLook { get; private set; }
+
+        /// <summary>Raised when <see cref="SceneryLook"/> changes, so ThemeManager repaints the scenery materials.</summary>
+        public event System.Action SceneryLookChanged;
+
+        /// <summary>
+        /// A cell asks for its scenery look (its config's). One look is worn at a time, the last cell's to ask: the
+        /// scenery materials are shared, as the domain materials are. A cell with no look asks for nothing and
+        /// changes nothing, because none of its prisms wear the scenery paint.
+        /// </summary>
+        public void WearSceneryLook(SceneryLookSO look)
         {
-            return TeamMaterialSets[domain].BlockMaterial;
+            if (!look || look == SceneryLook) return;
+            SceneryLook = look;
+            SceneryLookChanged?.Invoke();
         }
 
-        public Material GetTeamTransparentBlockMaterial(Domains domain)
+        /// <summary>The manager is going (play ended): the next session starts with no look worn.</summary>
+        public void ForgetSceneryLook() => SceneryLook = null;
+
+        SO_MaterialSet BlockSet(Domains domain, PrismLook look) =>
+            look == PrismLook.Scenery && SceneryMaterialSets != null &&
+            SceneryMaterialSets.TryGetValue(domain, out var scenery) && scenery
+                ? scenery
+                : TeamMaterialSets[domain];
+
+        public Material GetTeamBlockMaterial(Domains domain, PrismLook look = PrismLook.Domain)
         {
-            return TeamMaterialSets[domain].TransparentBlockMaterial;
+            return BlockSet(domain, look).BlockMaterial;
+        }
+
+        public Material GetTeamTransparentBlockMaterial(Domains domain, PrismLook look = PrismLook.Domain)
+        {
+            return BlockSet(domain, look).TransparentBlockMaterial;
         }
 
         /// <summary>
@@ -168,34 +203,34 @@ namespace CosmicShore.Gameplay
             return TeamMaterialSets[domain].SpikeMaterial;
         }
 
-        public Material GetTeamShieldedBlockMaterial(Domains domain)
+        public Material GetTeamShieldedBlockMaterial(Domains domain, PrismLook look = PrismLook.Domain)
         {
-            return TeamMaterialSets[domain].ShieldedBlockMaterial;
+            return BlockSet(domain, look).ShieldedBlockMaterial;
         }
 
-        public Material GetTeamTransparentShieldedBlockMaterial(Domains domain)
+        public Material GetTeamTransparentShieldedBlockMaterial(Domains domain, PrismLook look = PrismLook.Domain)
         {
-            return TeamMaterialSets[domain].TransparentShieldedBlockMaterial;
+            return BlockSet(domain, look).TransparentShieldedBlockMaterial;
         }
 
-        public Material GetTeamDangerousBlockMaterial(Domains domain)
+        public Material GetTeamDangerousBlockMaterial(Domains domain, PrismLook look = PrismLook.Domain)
         {
-            return TeamMaterialSets[domain].DangerousBlockMaterial;
+            return BlockSet(domain, look).DangerousBlockMaterial;
         }
 
-        public Material GetTeamTransparentDangerousBlockMaterial(Domains domain)
+        public Material GetTeamTransparentDangerousBlockMaterial(Domains domain, PrismLook look = PrismLook.Domain)
         {
-            return TeamMaterialSets[domain].TransparentDangerousBlockMaterial;
+            return BlockSet(domain, look).TransparentDangerousBlockMaterial;
         }
 
-        public Material GetTeamSuperShieldedBlockMaterial(Domains domain)
+        public Material GetTeamSuperShieldedBlockMaterial(Domains domain, PrismLook look = PrismLook.Domain)
         {
-            return TeamMaterialSets[domain].SuperShieldedBlockMaterial;
+            return BlockSet(domain, look).SuperShieldedBlockMaterial;
         }
 
-        public Material GetTeamTransparentSuperShieldedBlockMaterial(Domains domain)
+        public Material GetTeamTransparentSuperShieldedBlockMaterial(Domains domain, PrismLook look = PrismLook.Domain)
         {
-            return TeamMaterialSets[domain].TransparentSuperShieldedBlockMaterial;
+            return BlockSet(domain, look).TransparentSuperShieldedBlockMaterial;
         }
     }
 }

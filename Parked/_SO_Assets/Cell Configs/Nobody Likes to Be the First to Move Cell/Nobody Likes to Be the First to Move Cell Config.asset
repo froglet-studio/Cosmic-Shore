@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Likes to Be the First to Move Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Likes to Be the First to Move
+  Description: The core is the cat. They were playing statues. You all dance about, and somebody lifts up the needle, and you have to stop just as you are, and if you wobble then you are out. And it went quiet. They were ever so good. It was a very long one. Lewis is on one leg. There is a girl who was half way through a twirl, and an uncle who only came in to see if anybody wanted the last sausage, and he has got it on a fork. Nobody looked round, because of the rules. That was on Saturday. The cat likes it on there. It is warm, from the works, and it goes round a bit if you lean. It has got its tail over its nose. The mothers came at six and they stood on the step, and they could see through the window how nicely everybody was playing, so they went home again. Somebody has got to sneeze in the end. The uncle has got his money on Lewis.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 309b428a34f51c34a28ce71786daab3a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 644126f3e525f503003deee35ad4f32b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7013a05bbf07184f5bb34e79000351f5, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 99d52f928f6ced14c72c24eafee9b50e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 70fe066678b93d15191339c839f63a2e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10700
+    RestlessExit: 10500
+    FrenzyEnter: 21700
+    FrenzyExit: 21100
+    RestlessEnterVolume: 315044200
+    RestlessExitVolume: 315041000
+    FrenzyEnterVolume: 315100600
+    FrenzyExitVolume: 315091000

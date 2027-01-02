@@ -71,10 +71,21 @@ already warm:
 2. Press **Start** on that tab.
 3. Make **the same one-line edit** — a whitespace line in a file inside the assembly under
    test — save, and wait for the reload to finish. Repeat **5 times**.
-4. Read the **median** total (the tab prints it). The first compile of a session and any
-   compile that races a background import are outliers large enough to swamp a mean over five
-   samples, which is why the tool reports a median.
+4. Read the **median** total and the **median usable** (the tab prints both). The first compile
+   of a session and any compile that races a background import are outliers large enough to
+   swamp a mean over five samples, which is why the tool reports medians.
 5. Press **Stop**.
+
+**Total and usable are two different clocks** (added 2026-12-28). `total_seconds` runs from the
+start of the compile to the end of the domain reload. `usable_seconds` runs from the same start
+to the third editor update after the reload, so it also covers the `EditorApplication.delayCall`
+work that `[InitializeOnLoad]` classes queue and the first repaint of every open window. Usable
+is the wait a person feels; usable minus total is what the project's own post-reload callbacks
+cost, and an assembly split does not move it. A row has no usable time when the next reload
+started, or the editor closed, before the editor settled. For a per-initializer breakdown of
+the reload itself, read the `Domain Reload Profiling` block in `Editor.log`. A CSV recorded
+before this column existed is kept: it is renamed `compile-timing.previous-<utc time>.csv` the
+first time a new row is written.
 
 Record the *rebuild set* as well as the seconds. The tool logs which assemblies Unity actually
 rebuilt, because that is the quantity extraction moves: an edit inside `Assembly-CSharp`

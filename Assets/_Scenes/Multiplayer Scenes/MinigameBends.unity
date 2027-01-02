@@ -822,12 +822,7 @@ MonoBehaviour:
   firstMilestoneFraction: 0.25
   secondMilestoneFraction: 0.5
   progressSampleSeconds: 0.5
-  aiAimRetargetSeconds: 1.25
-  aiAimLeadSeconds: 0.35
-  aiAimBlastReach: 2400
-  aiAimBlastDuration: 2.7
-  aiAimHumanFocus: 3
-  aiAimMaxRange: 2400
+  settings: {fileID: 11400000, guid: 0f6e84344d518fc8108fc4434fe78b5f, type: 2}
 --- !u!114 &1628508347
 MonoBehaviour:
   m_ObjectHideFlags: 0

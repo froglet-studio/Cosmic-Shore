@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Put a Rope across His Chair Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Put a Rope across His Chair
+  Description: The core is his armchair. He has had a long day and he only wants to sit down. There is a rope across it. There is a lady with an umbrella up, so that they can see her, and she is telling them that this is where he sat. She says it very quietly. There are forty of them, and they have come on a coach. There is a card on the clock, and one on the biscuits, and one on the slippers, that says what they were for. He did not like to say anything. He thought that there might have been a letter. So he has gone round to the front, and he has queued up, and he has paid, it was four pounds, and he is at the back with his shopping. He has learned a good deal. It seems that he was very fond of soup. She says that nobody knows why he had two umbrellas. He knows, he has put his hand up, and she says that there will be time for questions at the end.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 25e5938288ef0c1fbcd3c0d2a57cc246, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 149dc01b4df0ebf1b3764de07ea2a47c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 51324ad9fb12365ef67c96a266e7d6f8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 21300
+    FrenzyExit: 20700
+    RestlessEnterVolume: 340927200
+    RestlessExitVolume: 340924000
+    FrenzyEnterVolume: 340982600
+    FrenzyExitVolume: 340973000

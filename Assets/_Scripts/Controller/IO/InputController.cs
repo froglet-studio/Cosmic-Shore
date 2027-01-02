@@ -79,8 +79,11 @@ namespace CosmicShore.Gameplay
             multiMouseService = null;
         }
 
+        static readonly Unity.Profiling.ProfilerMarker s_updateMarker = new("InputController.Update");
+
         private void Update()
         {
+            using var stallScope = s_updateMarker.Auto();
             if (!isInitialized)
                 return;
             
@@ -115,9 +118,10 @@ namespace CosmicShore.Gameplay
             // below both pause gates, so the camera cannot be flipped from the overview or a
             // modal. It drives a camera, not the vessel, so it sits ahead of the strategy - it
             // is not something a hull could fail to author, and no InputEvents member is spent
-            // on it. See Docs/REAR_VIEW.md.
-            if (RearViewGesture.RequestedThisFrame())
-                VesselRearView.Toggle();
+            // on it. Held, not toggled: Hold lasts one frame, so every early return above also
+            // lets the view go. See Docs/REAR_VIEW.md.
+            if (RearViewGesture.Held())
+                VesselRearView.Hold();
 
             // The swap gesture (D-pad left/right, the left / right arrow keys, a two-finger swipe) is not read here: it must work while
             // this controller is paused - a person at a crew seat or riding another hull has their flight input paused -

@@ -154,6 +154,35 @@ namespace CosmicShore.Tests
             Assert.IsFalse(UnityEditor.ShaderUtil.ShaderHasError(shared.shader));
         }
 
+        /// <summary>What only the next world's sky has is not in this one's compiled variant, so it must wait for the
+        /// dark half way instead of being mixed in from the start.</summary>
+        [Test]
+        public void SceneryOnlyOneSkyHasComesUpInItsOwnHalfOfAPassage()
+        {
+            var from = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Graphics/Skyboxes/HyperSeaSkybox.mat");
+            var to = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Graphics/Skyboxes/CellParts/Sky Savanna.mat");
+            Assert.IsTrue(to.IsKeywordEnabled("_SKY_STAND_0"));
+            // Laid exactly as the next world's, only not lit: the case a plain mix would start too early.
+            var bare = new Material(to);
+            bare.SetFloat("_StandStrength", 0f);
+            bare.shaderKeywords = from.shaderKeywords;
+            var drawn = new Material(from);
+            try
+            {
+                SkyPassage.Blend(drawn, bare, to, 0.4f);
+                Assert.AreEqual(0f, drawn.GetFloat("_StandStrength"), 1e-4f);
+                Assert.IsFalse(drawn.IsKeywordEnabled("_SKY_STAND_0"));
+                SkyPassage.Blend(drawn, bare, to, 0.75f);
+                Assert.AreEqual(to.GetFloat("_StandStrength") * 0.5f, drawn.GetFloat("_StandStrength"), 1e-4f);
+                Assert.IsTrue(drawn.IsKeywordEnabled("_SKY_STAND_0"));
+            }
+            finally
+            {
+                Object.DestroyImmediate(drawn);
+                Object.DestroyImmediate(bare);
+            }
+        }
+
         /// <summary>Two kinds of shard: each kind's are numbered without gaps at every count, so each fills its own array
         /// and a field that grows never moves one. An <c>every</c> below 2 is a field of one kind.</summary>
         [Test]

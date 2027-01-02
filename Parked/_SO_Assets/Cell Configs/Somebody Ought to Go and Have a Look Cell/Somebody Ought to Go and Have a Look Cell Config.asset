@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Ought to Go and Have a Look Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Ought to Go and Have a Look
+  Description: The core is the firework. Mr Hobbs did light it. They all saw him. He lit it at seven, and he ran all the way back and he got down behind the wall, and they all put their fingers in their ears. And it is ten now. They have done all of the others. They have had the sausages. Somebody ought to go and have a look, and everybody has said so. They drew straws for it, and nobody will say who had the short one, and there is a dog who has been eating straw. So in the end Mr Hobbs has gone back up there, with a torch and the lid off the dustbin. He was ever such a long time. And he has come out and he has given them a wave. He says that it is quite all right, it had only gone out. He has lit it again. He is telling them about it now. He is standing with his back to it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2ed144117e1ecb507453683141f2fca8, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 182b0e13cf5d1d8b6593939ead2fb310, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 34608d9fcbaf304c6f24121a93f62ca1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11300
+    RestlessExit: 11100
+    FrenzyEnter: 22800
+    FrenzyExit: 22200
+    RestlessEnterVolume: 328875200
+    RestlessExitVolume: 328872000
+    FrenzyEnterVolume: 328936600
+    FrenzyExitVolume: 328927000

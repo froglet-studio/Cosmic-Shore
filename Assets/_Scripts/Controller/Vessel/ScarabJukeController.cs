@@ -362,6 +362,7 @@ namespace CosmicShore.Gameplay
             _lastJukeTime = Time.time;
             _lastJukeCommitted = committed;
             _lastJukeStrength01 = _gestureStrength01;
+            if (committed && transformer is ScarabVesselTransformer scarab) scarab.NoteCommittedJuke();
 
             // Mirror the fire onto the server's replica so the juke-steal window exists where
             // the ball strike is resolved, and fan the VISUAL roll out to the other peers. Both

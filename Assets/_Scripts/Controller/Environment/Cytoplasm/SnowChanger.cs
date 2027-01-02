@@ -261,7 +261,7 @@ namespace CosmicShore.Gameplay
                 if (_instanced)
                 {
                     _shardPos[i] = place;
-                    _shardRot[i] = snow.transform.rotation;
+                    _shardRot[i] = Quaternion.Normalize(snow.transform.rotation);
                     _shardScale[i] = Vector3.one * nodeScaler;
                     WriteMatrix(i);
                     _count++;
@@ -529,7 +529,7 @@ namespace CosmicShore.Gameplay
                 {
                     if (i >= _count)
                     {
-                        _shardRot[i] = snow ? snow.transform.rotation : Quaternion.identity;
+                        _shardRot[i] = snow ? Quaternion.Normalize(snow.transform.rotation) : Quaternion.identity;
                         _shardScale[i] = Vector3.one * nodeScaler;
                     }
                     _shardPos[i] = positions[i];
@@ -572,6 +572,12 @@ namespace CosmicShore.Gameplay
 
         void AddMorphedShardUngated(Vector3 position, Quaternion limbRotation, float startTime, float duration)
         {
+            // A limb's world rotation, read through scaled parents, comes back a hair off unit length
+            // (1.000011 measured). Matrix4x4.TRS refuses such a quaternion ("Quaternion To Matrix conversion
+            // failed", 13 in one run, E-2ac492440f and its twelve siblings) and the instanced shard gets no
+            // matrix. Same orientation, unit length.
+            limbRotation = Quaternion.Normalize(limbRotation);
+
             int index;
             if (_spentSlots.Count > 0)
             {

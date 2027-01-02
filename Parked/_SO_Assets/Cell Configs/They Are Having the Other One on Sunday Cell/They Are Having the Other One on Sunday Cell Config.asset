@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Having the Other One on Sunday Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Having the Other One on Sunday
+  Description: The core is his foot. It is the left one. He lives next door, at number five, and the bed was his mother's, and he has gone on growing. So when he stretches out in the night it comes in through here. They did go round and have a word. He was very nice about it. He said that he was so sorry, and he pulled it in, and then there was a draught, and you could not hear yourself think. So they went round again, and asked if he would mind putting it back. That was three years ago. They dry the socks on it. Grandad has his chair against the heel, because it is warm, and it goes up and down a bit. They cut the nails at Easter, and they have made a very good canoe. And the baby has learnt to count on him. She goes along the top with her finger, and she shouts them out, and she can get as far as five. They have been round to see him about it. They have moved the piano, and they have measured the other wall.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 55185312d35cd46aad23347ff2bb96e7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f8e033c53c49c1e862c66729d7ac5f23, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c8ce9bc72c7ec2feaee1a8c87821b1d0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8673fadbad0db8182067f9f0a2985550, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 23100
+    FrenzyExit: 22500
+    RestlessEnterVolume: 366999200
+    RestlessExitVolume: 366996000
+    FrenzyEnterVolume: 367051600
+    FrenzyExitVolume: 367042000

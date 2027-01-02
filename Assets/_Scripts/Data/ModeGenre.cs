@@ -102,6 +102,8 @@ namespace CosmicShore.Data
                 case GameModes.ScarabScramble:
                 // A shuffle of other modes; it has no element of its own.
                 case GameModes.Maelstrom:
+                // The nucleus is held by being alone in it, not by the mass laid there.
+                case GameModes.Hotseat:
                     return true;
                 default:
                     return false;
@@ -140,6 +142,8 @@ namespace CosmicShore.Data
                 case ScoringMetric.ElementalCrystals:
                 case ScoringMetric.Goals:
                 case ScoringMetric.SwitchesThreaded:
+                // Get to the nucleus first and keep the line that stays in it.
+                case ScoringMetric.NucleusHeld:
                     element = Element.Time;
                     return true;
 

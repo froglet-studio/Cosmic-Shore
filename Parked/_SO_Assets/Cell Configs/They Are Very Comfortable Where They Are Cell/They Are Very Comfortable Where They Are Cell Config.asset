@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Very Comfortable Where They Are Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Very Comfortable Where They Are
+  Description: The core is the number nine bus. The bridge is wool. It was going to be iron, and there was a lot of talk about it, and by the time they had finished talking the ladies had done it. They started from both ends, and they only had the one argument, and that was about the purple. It is very warm. It has got a nice edge on it. The goats like it and the postman likes it, and it did not mind the snow. And nobody had thought about a bus. It went on at ten past eight with fourteen people in, and it did not go through, wool does not, it only went down. It went down very slowly, and it stopped. They can see the river. It has come up a bit round the sides, like a hammock, and it is out of the wind, and somebody has got a flask. The man from the bus company has been to the edge and called down to ask if they are all right. They have asked him to go away for an hour.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 284652f49943df4532c191c968d0f55a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 299d5817dd1ebc54edffd222ea63a745, type: 3}
+  Sky: {fileID: 2100000, guid: 8712e35a6bb95adc2b61cc53a8949341, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bfa17dc47ed47763dd2a46a84d55396e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4f234ae8b2dfeb5e15e0f763812c24e5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 24100
+    FrenzyExit: 23500
+    RestlessEnterVolume: 312580200
+    RestlessExitVolume: 312577000
+    FrenzyEnterVolume: 312633600
+    FrenzyExitVolume: 312624000
