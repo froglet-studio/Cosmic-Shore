@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-27-539-flat-creature-bodies-are-now-rounded-178a98",
+  "to": "Yash",
+  "by": "Garrett",
+  "date": "2026-12-27T08:38:10+00:00",
+  "area": "the ecology lane",
+  "summary": "539 flat creature bodies are now rounded, so they have depth from the edge, and thirteen new creatures join the species lists (Athene, Saguinus, Corvus, Elephas, Macaca, Pongo, Thalarctos, Galago, Chrysolophus, Mesocricetus, Mustela, Pagophilus, Setonix); 280 creatures also got eyes that can be seen, a hole through the head with a light in it; no prism, limb, spawn rule or tuning of an existing species changed",
+  "why": "seen edge-on in the engine most creatures were a sheet of paper",
+  "branch": "claude/solid-creatures-110",
+  "commit": "2e157ff6c",
+  "paths": [
+    "Tools/Build/fauna_kit/body.py",
+    "Tools/Build/fauna_kit/rounding.py",
+    "Tools/Build/fauna_kit/sockets.py"
+  ]
+}

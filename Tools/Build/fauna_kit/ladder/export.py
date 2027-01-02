@@ -130,7 +130,7 @@ def body_of(key):
                 s = by[w["limb"]]
                 out["meshes"].append(dict(pack_mesh(w["verts"], w["tris"], 1.0), name=w["name"], limb=w["limb"], parent=w.get("parent"),
                                           pivot=w.get("pivot"), beat=w.get("beat"), axis=axis_of(w["verts"], 1.0, (s["from"], s["to"]))))
-        out["membranes"] = [{"name": m["name"], "a": m["a"], "b": m["b"], "across": m.get("across", 9)} for m in spec.get("membranes", [])]
+        out["membranes"] = [{"name": m["name"], "a": m["a"], "b": m["b"], "across": m.get("across", 9), **({"every": m["every"]} if "every" in m else {})} for m in spec.get("membranes", [])]
     if not shipped and EL is not None:
         out["forms"] = forms_of(spec, out)
     rank = prism_rank(made["prisms"])
@@ -164,7 +164,7 @@ def forms_of(spec, base):
         if [l["name"] for l in limbs[:len(names)]] != names:
             print(f"  {base['key']} {el}: the form reorders the body's limbs; left out")
             continue
-        mem = [{"name": m["name"], "a": m["a"], "b": m["b"], "across": m.get("across", 9)} for m in f.get("membranes", [])]
+        mem = [{"name": m["name"], "a": m["a"], "b": m["b"], "across": m.get("across", 9), **({"every": m["every"]} if "every" in m else {})} for m in f.get("membranes", [])]
         one = {"limbs": limbs, "membranes": mem, "sway_hz": f.get("sway_hz") or base["sway_hz"], "feeling": f.get("feeling", "")}
         if el == "Space":
             one["sizes"] = [[round(float(v), 4) for v in p["size"]] for p in f["prisms"]]

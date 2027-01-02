@@ -109,6 +109,7 @@ def mote():
     return {"feeling": "the mote: solitude. A speck in the vast, threads drifting from its pole.", "add": add}
 
 
+K.stout_all(["Feeler#", "Furca#"], limbs, membranes, N, (1.0, 0.7), every=6.0)          # wide enough to see in the game
 SPEC = {
     "species": "Copepod",
     "premise": "A teardrop drifter grown round its Etherion, balanced between two enormous feathered feelers held out "

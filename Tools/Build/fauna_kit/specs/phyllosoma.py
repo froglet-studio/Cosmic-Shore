@@ -69,6 +69,7 @@ for k, a in enumerate(K.angles(N)):
     prisms += K.plates(leaf, (0.40, 0.64), (0.5, 1.8, 3.8))
 membranes += [K.web("Leaf0", "Leaf1", 3), K.web("Disc0", "Disc1", 3)]
 prisms.append(K.sting(tail, -LONG - 12.6, 5.0))
+K.stout_all(["Stilt#_#"], limbs, membranes, N, (1.7, 1.2), every=6.0)          # wide enough to see in the game
 SKIN = ["Lamp{k}", "Fan{k}"] + [f"Twig{{k}}_{j}" for j in range(3)] + [f"Feather{{k}}_{j}" for j in range(5)]
 FORMS = {
     "Time": K.form(limbs, N, "ten feathers, one after another.", grow=[("stream", "Stilt{k}_1", 0.8, (0.5, 0.0, -1.0), 14.0)]),

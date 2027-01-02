@@ -53,6 +53,9 @@ for k, a in enumerate(K.angles(N)):
     prisms += K.plates(flank, (0.34, 0.56, 0.76), (0.6, 2.2, 4.2)) + K.plates(thigh, (0.4, 0.75), (0.6, 2.0, 4.0)) + K.plates(shin, (0.5,), (0.6, 1.6, 4.0)) + K.plates(arm, (0.38,), (0.5, 1.4, 3.6))
 membranes += [K.web("Brow0", "Brow1", 6), K.web("Keel0", "Flank0", 4), K.web("Flank0", "Keel1", 4), K.web("Keel1", "Flank1", 4), K.web("Flank1", "Keel0", 4)]
 prisms.append(K.sting(tail, -51.6, 5.0))
+
+K.stout_all(["Thigh#", "Shin#", "Arm#", "Toe#", "Finger#"], limbs, membranes, N, (2.0, 1.2))          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "the leap: ribbons off the hind feet.", grow=[("stream", "Sole{k}", 0.95, (0.8, 0.1, -1.0), 36.0)]),
     "Charge": K.form(limbs, N, "do not touch: a poison spur on each knee.", grow=[("blade", "Thigh{k}", 0.92, (0.9, 0.4, 0.9), 30.0, -4.0)], thorns=["Flank{k}"]),

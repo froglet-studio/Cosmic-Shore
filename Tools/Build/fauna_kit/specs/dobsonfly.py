@@ -60,6 +60,9 @@ for k, a in enumerate(K.angles(N)):
     limbs.append(body)
     prisms += K.plates(neck, (0.46,), (0.5, 1.4, 3.0)) + K.plates(vane, (0.18, 0.29, 0.40), (0.5, 1.6, 3.6)) + K.plates(under, (0.40,), (0.5, 1.4, 3.0))
 membranes += [K.web("Block0", "Block1", 2), K.web("Collar0", "Collar1", 2), K.web("Case0", "Case1", 3)]
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    for outline in (f"Tusk{k}", f"Vane{k}",):
+        K.fill(outline, limbs, membranes, prisms)
 prisms.append(K.sting(tail, -LONG - 11.6, 5.0))
 SKIN = ["Lamp{k}", "Under{k}", "Case{k}", "Fore{k}Hook", "Mid{k}Hook"] + [f"Vein{{k}}_{j}" for j in range(3)] + [f"Net{{k}}_{j}" for j in range(5)]
 FORMS = {

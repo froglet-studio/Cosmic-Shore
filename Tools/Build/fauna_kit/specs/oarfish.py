@@ -77,6 +77,7 @@ for k, a in enumerate(K.angles(N)):
     prisms += K.plates(side, (0.24, 0.42, 0.60, 0.78), (0.5, 1.7, 4.0)) + K.plates(oar, (0.52,), (0.5, 1.6, 3.6))
 membranes += [K.web("Side0", "Side1", 2), K.web("Cap0", "Cap1", 2)]
 prisms.append(K.sting(tail, -LONG - 8.6, 5.0))
+K.stout_all(["Oar#"], limbs, membranes, N, (1.6, 1.2), every=6.0)          # wide enough to see in the game
 SKIN = ["Lamp{k}"] + [f"Dash{{k}}_{j}" for j in range(5)] + ["Paddle{k}_0"]
 FORMS = {
     "Time": K.form(limbs, N, "a ribbon somebody let go of.", grow=[("stream", "Oar{k}", 0.8, (0.5, 0.0, -1.0), 14.0)]),

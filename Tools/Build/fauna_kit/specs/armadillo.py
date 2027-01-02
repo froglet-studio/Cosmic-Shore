@@ -49,6 +49,9 @@ for k, a in enumerate(K.angles(N)):
 membranes += [K.web("Snout0", "Snout1", 5), K.web("Yoke0", "Keel0", 3), K.web("Keel0", "Yoke1", 3), K.web("Yoke1", "Keel1", 3), K.web("Keel1", "Yoke0", 3), K.web("Hips0", "HipKeel0", 3), K.web("HipKeel0", "Hips1", 3), K.web("Hips1", "HipKeel1", 3), K.web("HipKeel1", "Hips0", 3), K.web("Sheath0", "Sheath1", 3)]
 prisms += K.plates(core, (0.26,), (1.0, 9.6, 5.0)) + K.plates(core, (0.44, 0.50, 0.56, 0.62, 0.68), (1.0, 10.0, 1.9)) + K.plates(core, (0.86,), (1.0, 10.0, 5.0)) + K.plates(tail, (0.14, 0.30, 0.46), (0.8, 3.4, 4.0))
 prisms.append(K.sting(tail, -103.6, 5.0))
+
+K.stout_all(["Hind#", "Fore#", "HindClaw#"], limbs, membranes, N, (1.8, 1.2), every=8.0, light=True)          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "a trundle at full tilt: ribbons off its hind limbs.", grow=[("stream", "Hind{k}", 0.95, (1.0, 0.1, -0.9), 34.0)]),
     "Charge": K.form(limbs, N, "one plate has an edge.", grow=[("blade", "Fore{k}", 0.6, (0.8, 0.7, 0.5), 28.0)], bare=["Band{k}0", "Band{k}1", "Band{k}2", "Band{k}3", "Band{k}4", "Ear{k}a", "Ear{k}b"]),

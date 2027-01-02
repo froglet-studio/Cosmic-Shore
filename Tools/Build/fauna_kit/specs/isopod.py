@@ -55,6 +55,9 @@ membranes += [K.web("Face0", "Face1", 3), K.web("Tab0", "Tab1", 3)]
 prisms += K.plates(core, tuple(0.17 + 0.112 * j for j in range(PLATES)), (0.7, 6.0, 5.2))
 prisms.append(K.sting(pith, -LONG - 27.6, 6.0))
 HEMS = [f"Hem{{k}}_{j}" for j in range(PLATES)]
+
+K.stout_all(["Stride#_#"], limbs, membranes, N, (1.6, 1.0), every=8.0, light=True)          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "unrolling: a ribbon off each oar.", grow=[("stream", "Oar{k}", 0.96, (0.8, 0.0, -0.8), 38.0)]),
     "Charge": K.form(limbs, N, "every plate raised.", grow=[("blade", "Oar{k}", 0.3, (1.0, 0.2, 0.2), 20.0)], thorns=["Plate{k}_2"], bare=["Dome{k}", "Tab{k}", "Stride{k}_1", "Stride{k}_3", "Stride{k}_5"] + HEMS),

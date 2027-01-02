@@ -70,6 +70,10 @@ for k, a in enumerate(K.angles(N)):
             s = 0.22 + 0.125 * j
             limbs.append(rib(f"Pane{k}_{n}_{j}", f"Span{k}_{n}", [K.along(fore, s)[0], [(u + v) / 2 for u, v in zip(K.along(fore, s + 0.03)[0], K.along(back, s + 0.05)[0])], K.along(back, s + 0.05)[0]], (0.7, 0.7), 3.2, sway=BEAT))
         prisms += K.plates(fore, (0.34, 0.56, 0.78) if n == 0 else (0.42, 0.68), (0.5, 1.6, 4.0))
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Span{k}_0", f"Trail{k}_0", 3, every=2.6))
+    membranes.append(K.web(f"Span{k}_1", f"Trail{k}_1", 3, every=2.6))
+membranes.append(K.web(f"Side0", f"Side1", 4, every=2.6))
 prisms.append(K.sting(tail, -LONG - 35.6, 5.0))
 SKIN = ["Ridge{k}", "Lamp{k}", "Horn{k}"] + [f"Hoop{{k}}_{j}" for j in range(6)] + [f"Spur{{k}}_{j}" for j in range(4)] + [f"Pane{{k}}_{n}_{j}" for n in range(2) for j in range(6)]
 FORMS = {

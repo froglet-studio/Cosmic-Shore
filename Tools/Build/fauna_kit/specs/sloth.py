@@ -52,6 +52,10 @@ for k, a in enumerate(K.angles(N)):
         r = math.hypot(at[0], at[1])
         limbs.append(K.grown(f"Strand{k}_{j}", f"Side{k}", [at, P(r + 0.7 * dr, at[2] + 0.45 * dz), P(r + dr, at[2] + dz)], girth=(0.7, 0.1), design="spar", section=2, step=2.4))
     prisms += K.plates(arm[0], (0.14, 0.32), (0.5, 1.6, 3.6)) + K.plates(side, (0.40, 0.56), (0.5, 1.8, 3.6)) + K.plates(leg[0], (0.14, 0.32), (0.5, 1.6, 3.6))
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    for outline in (f"Fore{k}", f"Hind{k}",):
+        K.fill(outline, limbs, membranes, prisms)
+membranes += [K.web("Side0", "Side1", 4, every=2.6)]
 prisms.append(K.sting(tail, -LONG - 8.4, 5.0))
 FORMS = {
     "Time": K.form(limbs, N, "one arm, then a wait: ribbons off the elbows.", grow=[("stream", "Side{k}", 0.46, (0.6, 0.0, -1.0), 24.0)]),

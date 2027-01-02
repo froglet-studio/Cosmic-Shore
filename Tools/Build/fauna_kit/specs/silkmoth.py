@@ -98,6 +98,7 @@ def dust():
 
 
 SPEC = {
+    "thin": True,
     "species": "Silkmoth",
     "premise": "A dusty night-flyer grown round its crystal: two broad woven wings a side and two feathered plumes held "
                "out ahead toward the light it carries. It is for the hush of a flock spiralling round a lamp.",

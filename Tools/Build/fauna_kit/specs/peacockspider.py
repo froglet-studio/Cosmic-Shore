@@ -59,6 +59,9 @@ for k, a in enumerate(K.angles(N)):
     prisms += [p for j in (1, 2, 3, 4) for p in K.plates(rays[j], (0.74,), (0.5, 2.4, 4.2))]
 membranes += [K.web("Face0", "Face1", 4), K.web("Keel0", "Shield0", 3), K.web("Shield0", "Keel1", 3), K.web("Keel1", "Shield1", 3), K.web("Shield1", "Keel0", 3)]
 prisms.append(K.sting(tail, -67.6, 5.0))
+
+K.stout_all(["Stride#"], limbs, membranes, N, (1.6, 1.0), every=8.0, light=True)          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "the leap: ribbons off its hind feet.", grow=[("stream", "Stride{k}2", 0.95, (0.8, 0.2, -1.0), 36.0)]),
     "Charge": K.form(limbs, N, "the pounce: a fang raised at each side.", grow=[("blade", "Raised{k}", 0.55, (0.9, 0.3, 0.8), 28.0)], thorns=["Stride{k}1"], bare=["Ray{k}1", "Ray{k}3", "Glint{k}"]),

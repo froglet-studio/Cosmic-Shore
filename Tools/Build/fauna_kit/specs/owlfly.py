@@ -69,6 +69,9 @@ for k, a in enumerate(K.angles(N)):
         limbs.append(rib(f"{n}Patch{k}", f"{n}{k}", [c, [c[i] * 0.72 + h[i] * 0.28 for i in range(3)], [K.along(lead, 0.86)[0][i] * 0.72 + K.along(hem, 0.86)[0][i] * 0.28 for i in range(3)], K.along(lead, 0.88)[0]], (1.0, 1.6), 1.6, sway=dict(sway, amp=0.8)))          # a dark patch near the end
         prisms += K.plates(lead, plates, (0.5, 1.5, 3.6))
 membranes += [K.web("Side0", "Side1", 2), K.web("Cap0", "Cap1", 2)]
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Hind{k}", f"HindHem{k}", 2, every=9.0))
+    membranes.append(K.web(f"Fore{k}", f"ForeHem{k}", 2, every=9.0))
 prisms.append(K.sting(tail, -LONG - 33.6, 5.0))
 SKIN = ["Lamp{k}", "LampLow{k}", "ForePatch{k}", "HindPatch{k}"] + [f"Hoop{{k}}_{j}" for j in range(5)]
 FORMS = {

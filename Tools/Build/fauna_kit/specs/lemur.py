@@ -43,8 +43,8 @@ for k, a in enumerate(K.angles(N)):
     side = rib(f"Side{k}", "Core", [P(0.6, -7.4), P(4.6, -9.4), P(5.0, -14.0), P(6.4, -20.0), P(5.4, -24.0), P(0.5, -LONG - 0.4)], (1.1, 0.8), 2.0)
     limbs += [face, lamp, goggle, nib, lobe, side]
     membranes.append(K.web(goggle, lamp, 2))
-    fore = K.pawed(f"Fore{k}", side, (0.20, 0.30), [(11.0, -9.4), (17.0, -3.0), (20.0, 4.0)], a, widths=(1.4, 0.9, 1.4), claws=4, step=2.6, reach=3.4, sway=FORE)
-    hind = K.pawed(f"Hind{k}", side, (0.62, 0.76), [(14.0, -19.0), (20.0, -27.0), (19.0, -36.0), (24.0, -42.0)], a, widths=(2.6, 1.0, 1.5), claws=4, step=2.6, reach=3.4, sway=HIND)
+    fore = K.pawed(f"Fore{k}", side, (0.20, 0.30), [(11.0, -9.4), (17.0, -3.0), (20.0, 4.0)], a, widths=(1.4, 0.9, 1.4), claws=4, step=3.8, reach=3.4, sway=FORE)
+    hind = K.pawed(f"Hind{k}", side, (0.62, 0.76), [(14.0, -19.0), (20.0, -27.0), (19.0, -36.0), (24.0, -42.0)], a, widths=(2.6, 1.0, 1.5), claws=4, step=3.8, reach=3.4, sway=HIND)
     limbs += fore + hind
     for j in range(7):          # the rings, every other one filled
         z0, w0, w1 = 8.0 * j, (1.0, 1.6, 2.0, 2.2, 2.3, 2.3, 2.1)[j], (1.6, 2.0, 2.2, 2.3, 2.3, 2.1, 0.7)[j]
@@ -52,11 +52,14 @@ for k, a in enumerate(K.angles(N)):
     prisms += K.plates(side, (0.34, 0.54), (0.5, 1.5, 3.2)) + K.plates(fore[0], (0.22,), (0.5, 1.3, 2.8)) + K.plates(hind[0], (0.20,), (0.5, 1.5, 3.2)) + K.plates(K.find(limbs, f"Ring{k}_2"), (0.50,), (0.5, 1.4, 3.0)) + K.plates(K.find(limbs, f"Ring{k}_4"), (0.50,), (0.5, 1.4, 3.0))
 limbs.append(tip)
 membranes += [K.web(f"Ring0_{j}", f"Ring1_{j}", 5) for j in (0, 2, 4, 6)] + [K.web("Side0", "Side1", 4)]
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    for outline in (f"Fore{k}", f"Hind{k}",):
+        K.fill(outline, limbs, membranes, prisms)
 prisms.append(K.sting(tip, -LONG - 61.0, 5.0))
 SKIN = ["Side{k}", "Hind{k}", "Mask{k}", "Lobe{k}", "Lamp{k}", "Goggle{k}", "Nib{k}"]
 FORMS = {
     "Time": K.form(limbs, N, "the leap between two trunks: ribbons off its feet.", grow=[("stream", "Hind{k}", 0.50, (0.6, 0.0, -1.0), 24.0)]),
-    "Charge": K.form(limbs, N, "a stink fight, tail over its head.", grow=[("blade", "Ring{k}_4", 0.5, (1.0, 0.0, -0.6), 9.0)], thorns=["Fore{k}"], bare=SKIN),
+    "Charge": K.form(limbs, N, "a stink fight, tail over its head.", grow=[("blade", "Ring{k}_4", 0.5, (1.0, 0.0, -0.6), 9.0)], thorns=["Fore{k}"], bare=SKIN + [f"Ring{{k}}_{j}" for j in (0, 1, 2, 3, 4, 5, 6)]),
     "Mass": K.form(limbs, N, "arms out to the morning sun, and not moving.", grow=[("prop", "Side{k}", 0.50, (1.0, 0.0, -0.3), 7.0)]),
     "Space": K.form(limbs, N, "the flag above the grass: come this way.", grow=[("thread", "Ring{k}_5", 0.5, (0.5, 0.0, -1.0), 26.0)]),
 }

@@ -131,6 +131,8 @@ def from_spec(spec):
             inherit[s["name"]] = organic.sway_at(par, s["from"], base_of(par)) if par and par.get("mesh") == "grown" else None
         return inherit[s["name"]]
     import organic
+    import rounding
+    import sockets
     import spindle as SP
     spec = dict(spec, spindles=[SP.resolve(s) for s in spec["spindles"]])      # a limb names a spindle DESIGN; its own keys win
     by_name = {s["name"]: s for s in spec["spindles"]}
@@ -153,12 +155,28 @@ def from_spec(spec):
             verts.append([round(w[i] + pos[i], 5) for i in range(3)])
         wires.append({"name": s["name"], "source": BRAID_SOURCE, "limb": s["name"], "verts": verts, "tris": btris,
                       "parent": s.get("parent"), "pivot": [float(v) for v in s["from"]], "beat": _beat(s)})
-    for m in spec.get("membranes", []):
+    def woven(m, across, every, puff=0.0, most=0.0):
         la, lb = by_name[m["a"]], by_name[m["b"]]
-        verts, edges, sway, glow, tris = organic.sheet(la, lb, m.get("across", 9), base_of(la), base_of(lb))
+        return organic.sheet(la, lb, across, base_of(la), base_of(lb), every, puff, most)
+    webs = spec.get("membranes", [])
+    flat = [woven(m, m.get("across", 9), m.get("every", 1.3)) for m in webs]
+    seen = sockets.eyes(spec["spindles"], webs) if webs and spec.get("sockets", True) else []
+    for m, sheet, bulge in zip(webs, flat, rounding.plan(webs, [(s[0], s[4]) for s in flat], spec.get("thin"))):
+        holes = [] if sockets.OF_THE_EYE.match(m["a"]) else [(e, r) for e, r in ((e, sockets.hole(e, sheet)) for e in seen) if r]
+        across, sides = m.get("across", 9), 1
+        if bulge:         # both sides of a rounded web are one mesh: the second side's faces are wound the other way
+            across, sides, every = min(max(3, across), 3 if spec.get("lightened", 1.0) > 2.5 else 5), 2, max(rounding.EVERY, m.get("every", 1.3))
+            if "every" not in m:      # a form lightened to fit the bar states no spacing for this web: thin it as the others were
+                every *= spec.get("lightened", 1.0) ** 0.5
+            one, two = woven(m, across, every, *bulge), woven(m, across, every, -bulge[0], bulge[1])
+            n = len(one[0])
+            sheet = (one[0] + two[0], one[1] + [(i + n, j + n) for i, j in two[1]], one[2] + two[2], one[3] + two[3],
+                     one[4] + [(i + n, k + n, j + n) for i, j, k in two[4]])
+        sheet, mixes = sockets.cut(sheet, holes, spec.get("lightened", 1.0) > 2.5) if holes else (sheet, [])
+        verts, edges, sway, glow, tris = sheet
         wires.append({"name": m["name"], "source": "grown", "limb": m["a"], "verts": [[round(c, 4) for c in v] for v in verts],
                       "edges": edges, "sway": sway, "glow": glow, "tris": tris, "parent": None, "pivot": [0, 0, 0], "beat": None, "membrane": True,
-                      "across": m.get("across", 9)})
+                      "across": across, "sides": sides, "mixes": mixes})
     for p in spec["prisms"]:
         at, rot = B.prism_world(p)
         prisms.append({"name": p["name"], "kind": p["kind"], "shielded": bool(p.get("shielded")),

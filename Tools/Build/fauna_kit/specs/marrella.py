@@ -52,6 +52,9 @@ for k, a in enumerate(K.angles(N)):
         limbs.append(rib(f"Fringe{k}_{j}", f"Side{k}", [K.along(side, s)[0], P(q[0] + w * 0.5, q[1] + 0.4), P(q[0] + w, q[1] - 3.4), P(q[0] + w * 0.5, q[1] - 1.4), K.along(side, min(1.0, s + 0.03))[0]], (0.9, 0.5), 2.4, sway=dict(BEAT, phase=0.6 * j)))
     prisms += K.plates(outer, (0.22, 0.32, 0.41), (0.5, 1.6, 3.4)) + K.plates(inner, (0.20, 0.34), (0.5, 1.4, 3.2))
 membranes += [K.web("Cap0", "Cap1", 2), K.web("Side0", "Side1", 2)]
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    for outline in (f"Bow{k}", f"Quill{k}",):
+        K.fill(outline, limbs, membranes, prisms)
 prisms.append(K.sting(tail, -LONG - 23.6, 5.0))
 SKIN = ["Oar{k}"] + [f"Fringe{{k}}_{j}" for j in range(12)]
 FORMS = {

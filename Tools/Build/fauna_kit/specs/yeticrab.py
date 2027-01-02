@@ -81,7 +81,11 @@ for k, a in enumerate(K.angles(N)):
         limbs.append(rib(f"Seam{k}_{j}", "Core", [P(0.2, z), P(4.4, z - 1.4), P((7.6, 8.6, 8.2)[j], z + 0.6)], (1.1, 0.9), 1.9))
     prisms += K.plates(shell, (0.46, 0.64), (0.5, 1.8, 3.8)) + K.plates(K.find(limbs, f"Stilt{k}_1"), (0.20,), (0.5, 1.5, 3.4)) + K.plates(K.find(limbs, f"Stilt{k}_2"), (0.20,), (0.5, 1.5, 3.4))
 membranes += [K.web("Shell0", "Shell1", 3), K.web("Tuck0", "Tuck1", 2)]
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    for outline in (f"Palm{k}", f"Thumb{k}",):
+        K.fill(outline, limbs, membranes, prisms, across=2, every=9.0)
 prisms.append(K.sting(tail, -LONG - 29.6, 5.0))
+K.stout_all(["Reach#"], limbs, membranes, N, (2.0, 1.4), every=6.0)          # wide enough to see in the game
 SKIN = [f"FurA{{k}}_{i}" for i in range(11)] + [f"FurB{{k}}_{i}" for i in range(10)] + [f"Seam{{k}}_{j}" for j in range(3)] + [f"Stilt{{k}}_{j}Hook" for j in range(3)]
 FORMS = {
     "Time": K.form(limbs, N, "a slow wave. It is not to you.", grow=[("stream", "Reach{k}", 0.7, (0.5, 0.0, -1.0), 14.0)]),

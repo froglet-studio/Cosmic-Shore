@@ -71,6 +71,7 @@ for k, a in enumerate(K.angles(N)):
         limbs += [rib(f"Barb{k}_{i}", f"Fork{k}", [e, K.polar(r0 + 8.0, a, z0 - 7.0)], (0.8, 0.5), 7.0), rib(f"Hair{k}_{i}", f"Fork{k}", [e, K.polar(max(1.0, r0 - 5.0), a, z0 - 9.0)], (0.8, 0.5), 7.0)]
 membranes.append(K.web("Side0", "Side1", 2))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
+K.stout_all(["Leaf#_#"], limbs, membranes, N, (1.8, 1.4), every=6.0)          # wide enough to see in the game
 SKIN = ["Lamp{k}_0", "Lamp{k}_1", "Pod{k}", "Horn{k}"] + [f"Band{{k}}_{i}" for i in range(3)] + [f"{w}{{k}}_{i}" for w in ("Barb", "Hair") for i in range(3)] + [f"Leaf{{k}}_{i}" for i in range(11) if i % 3]
 FORMS = {
     "Time": K.form(limbs, N, "eleven pairs of leaves, and never out of step.", grow=[("stream", "Leaf{k}_3", 0.95, (0.5, 0.0, -1.0), 8.0)]),

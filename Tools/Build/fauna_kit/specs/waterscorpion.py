@@ -59,6 +59,7 @@ for k, a in enumerate(K.angles(N)):
     prisms += K.plates(yoke, (0.50,), (0.5, 1.6, 3.4)) + K.plates(leaf, (0.34, 0.60), (0.5, 1.7, 3.8))
 membranes += [K.web("Plate0", "Plate1", 2), K.web("Leaf0", "Leaf1", 4)]
 prisms.append(K.sting(tail, -LONG - 31.6, 5.0))
+K.stout_all(["Stride#_#"], limbs, membranes, N, (1.8, 1.3), every=6.0)          # wide enough to see in the game
 SKIN = ["Lamp{k}", "Fold{k}"] + [f"Vein{{k}}_{j}" for j in range(3)]
 FORMS = {
     "Time": K.form(limbs, N, "a leaf going upstream.", grow=[("stream", "Stride{k}_1", 0.95, (0.5, 0.0, -1.0), 26.0)]),

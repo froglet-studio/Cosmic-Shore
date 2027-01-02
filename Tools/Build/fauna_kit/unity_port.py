@@ -11,7 +11,7 @@ mesh, HealthPrism children, a LightFauna root), so every system that already run
 prefab is the QuadFish's, taken apart and re-fitted (a donor: its components, network identity and heart wiring are
 kept; its mesh, material, scale, prisms and swim driver are replaced), never typed from memory.
 
-  Assets/_Models/Fauna/<Species>Body.asset                       the body mesh, a native Mesh (spindle.mesh, double-sided)
+  Assets/_Models/Fauna/<Species>Body.asset                       the body mesh and every limb's, native Meshes in ONE file (spindle.mesh, double-sided)
   Assets/_Prefabs/FloraAndFauna/<Species>.prefab                 the creature
   Assets/_SO_Assets/Light Fauna Data/<Species>FaunaDataSO.asset  the numbers LightFauna reads (speed, mouth)
   Assets/_SO_Assets/Lifeforms/<Species> Fauna <Element>.asset    the four element configs (body scale from the spec)
@@ -339,6 +339,23 @@ def mesh_asset(name, mesh, turn=None, field=None):
     return t
 
 
+def mesh_ids(joints):
+    """{joint name: fileID of its skin in the form's one model file}; the body itself is 4300000, the file's main object."""
+    return {j["name"]: 4300000 + 2 * (i + 1) for i, j in enumerate(j for j in joints if j["T"])}
+
+
+def pack(parts):
+    """One asset from [(fileID, a Mesh asset's text)], the main object first. A form is ONE file, however many limbs it
+    is cut into: Unity imports an .asset file by file, and a file a limb was 23 files a form."""
+    head, _ = parts[0][1].split("--- !u!43 &", 1)
+    return head + "".join("--- !u!43 &%d\n%s" % (fid, text.split("--- !u!43 &", 1)[1].split("\n", 1)[1]) for fid, text in parts)
+
+
+def unpack(text):
+    """{fileID: that Mesh's own text} of a model file, one mesh or many."""
+    return {int(d.split("\n", 1)[0]): d for d in text.split("--- !u!43 &")[1:]}
+
+
 def mesh_counts(text):
     """(vertices, triangles as drawn, bytes a vertex) read back from a Mesh asset's text."""
     nv = int(re.search(r"m_VertexCount: (\d+)", text).group(1))
@@ -464,7 +481,7 @@ def prefab(key, spec, made):
     layer = re.search(r"--- !u!1 &6730920616416142416\n(?:.*\n)*?  m_Layer: (\d+)", t).group(1)
     mf = re.search(r"--- !u!33 &\d+\n(?:.*\n)*?(?=--- )", t).group(0)
     mr = re.search(r"--- !u!23 &\d+\n(?:.*\n)*?(?=--- )", t).group(0)
-    docs, skins = "", []
+    docs, skins, mesh_id = "", [], mesh_ids(joints)
     for j in joints:
         go, tr = jid[j["name"]]
         nxt = [jid[c["name"]][1] for c in joints if c["parent"] == j["name"]]
@@ -484,7 +501,7 @@ def prefab(key, spec, made):
             docs += GO_DOC.format(go=sgo, layer=layer, name=j["name"] + "Skin",
                                   comps="".join(f"  - component: {{fileID: {c}}}\n" for c in (stri, smf, smr)))
             docs += TR_DOC.format(tr=stri, go=sgo, x=num(-j["origin"][0]), y=num(-j["origin"][1]), z=num(-j["origin"][2]), kids=" []", father=tr)
-            docs += re.sub(r"guid: \w+, type: 2", f"guid: {guid('mesh:' + key + ':' + j['name'])}, type: 2",
+            docs += re.sub(r"fileID: 4300000, guid", f"fileID: {mesh_id[j['name']]}, guid",
                            re.sub(r"m_GameObject: \{fileID: \d+\}", f"m_GameObject: {{fileID: {sgo}}}", re.sub(r"&\d+", f"&{smf}", mf, count=1)), count=1)
             docs += re.sub(r"m_GameObject: \{fileID: \d+\}", f"m_GameObject: {{fileID: {sgo}}}", re.sub(r"&\d+", f"&{smr}", mr, count=1))
         mine += under[j["name"]]
@@ -648,11 +665,9 @@ def emit(key):
         turn = dict(spec.get("turn") or EL_turn(spec), reach=BODY.reach(made)) if sway_mode(spec) == "gpu" else None
         field = turn_field_of(spec, made)
         out = {}
-        for j in joints:
-            if j["T"]:
-                out[f"Assets/_Models/Fauna/{sp}{j['name']}.asset"] = mesh_asset(sp + j["name"], j, turn, field)
-                out[f"Assets/_Models/Fauna/{sp}{j['name']}.asset.meta"] = mesh_meta(guid("mesh:" + fk + ":" + j["name"]))
-        out[f"Assets/_Models/Fauna/{sp}Body.asset"] = mesh_asset(sp + "Body", core, turn, field)
+        ids = mesh_ids(joints)
+        out[f"Assets/_Models/Fauna/{sp}Body.asset"] = pack([(4300000, mesh_asset(sp + "Body", core, turn, field))] + [
+            (ids[j["name"]], mesh_asset(sp + j["name"], j, turn, field)) for j in joints if j["T"]])
         out[f"Assets/_Models/Fauna/{sp}Body.asset.meta"] = mesh_meta(guid("mesh:" + fk))
         if sway_mode(spec) == "gpu":
             out[GROWN_MATERIAL.format(sp=sp)] = material(spec, field)
@@ -676,10 +691,12 @@ def verify(key, spec, made, mesh, out):
     problems = []
     sp = spec["species"]
     V, T = mesh
-    counts = [mesh_counts(text) for path, text in out.items() if path.startswith("Assets/_Models/Fauna/") and path.endswith(".asset")]
+    meshes = unpack(out[f"Assets/_Models/Fauna/{sp}Body.asset"])
+    counts = [mesh_counts(text) for text in meshes.values()]
     nv, nt = sum(c[0] for c in counts), sum(c[1] for c in counts)
-    if nt != len(T) * 2 or nv < len(V) or any(c[2] != (FIELD_STRIDE if turn_field_of(spec, made) else STRIDE) for c in counts):
-        problems.append(f"the mesh assets read back {nv} vertices and {nt} triangles; the spec makes {len(V)} (or more, at the cuts) and {len(T) * 2}")
+    drawn = len({i for tri in T for i in tri})          # a point inside an eye's socket belongs to no face, and is not written
+    if nt != len(T) * 2 or nv < drawn or any(c[2] != (FIELD_STRIDE if turn_field_of(spec, made) else STRIDE) for c in counts):
+        problems.append(f"the mesh assets read back {nv} vertices and {nt} triangles; the spec draws {drawn} (or more, at the cuts) and {len(T) * 2}")
     pf = out[f"Assets/_Prefabs/FloraAndFauna/{sp}.prefab"]
     # every guid the prefab names has exactly one owner: a .meta in the repo, or one this run writes
     owners = dict(PR.guid_index())
@@ -690,6 +707,9 @@ def verify(key, spec, made, mesh, out):
     for g in sorted(set(re.findall(r"guid: ([0-9a-f]{32})", pf))):
         if g not in owners and g not in donor_names:
             problems.append(f"the prefab names guid {g}, which no asset owns")
+    named = {int(f) for f in re.findall(r"m_Mesh: \{fileID: (\d+), guid: %s, type: 2\}" % guid("mesh:" + key), pf)}
+    if named != set(meshes):
+        problems.append(f"the prefab draws {len(named)} mesh(es) of its model file, which holds {len(meshes)}: {sorted(named ^ set(meshes))[:4]}")
     # the body it reads back as is the body the spec states
     tmp = os.path.join(REPO, f"Assets/_Prefabs/FloraAndFauna/{sp}.prefab")
     on_disk = open(tmp).read() if os.path.exists(tmp) else None
@@ -730,8 +750,9 @@ def verify(key, spec, made, mesh, out):
     # the grown sway on at the form's tempo and the shear sway off, and the shader the material draws with has it wired
     core, cut, _home = joints_of(key, spec, made)
     worst, short = 0.0, []
+    ids = mesh_ids(cut)
     for name, part in [("Body", core)] + [(j["name"], j) for j in cut if j["T"]]:
-        got = mesh_waves(out[f"Assets/_Models/Fauna/{sp}{name}.asset"])
+        got = mesh_waves(meshes[ids.get(name, 4300000)])
         if len(got) != len(part["V"]):
             short.append(name)
             continue
@@ -804,10 +825,11 @@ def self_test():
     if not any("grown sway" in p for p in verify(key, spec, made, mesh, bad)):
         fails.append("a material with the grown sway off verified")
     bad = dict(out)
-    tip = "Assets/_Models/Fauna/RayVaneA2.asset"
-    blob = bytearray(bytes.fromhex(re.search(r"_typelessdata: ([0-9a-f]*)", bad[tip]).group(1)))
+    at = bad[body].index("m_Name: RayVaneA2\n")
+    was = re.search(r"_typelessdata: ([0-9a-f]*)", bad[body][at:]).group(1)
+    blob = bytearray(bytes.fromhex(was))
     blob[48:72] = bytes(24)      # the first vertex's wave, flattened
-    bad[tip] = re.sub(r"_typelessdata: [0-9a-f]*", "_typelessdata: " + blob.hex(), bad[tip], count=1)
+    bad[body] = bad[body][:at] + bad[body][at:].replace(was, blob.hex(), 1)
     if not any("waves" in p for p in verify(key, spec, made, mesh, bad)):
         fails.append("a mesh whose vertex lost its wave verified")
     bad = dict(out)
@@ -816,10 +838,24 @@ def self_test():
     if not any("no asset owns" in p for p in verify(key, spec, made, mesh, bad)):
         fails.append("a prefab naming a mesh guid nobody owns verified")
     bad = dict(out)
+    bad[pf] = bad[pf].replace("fileID: 4300002, guid: " + guid("mesh:ray"), "fileID: 4300999, guid: " + guid("mesh:ray"), 1)
+    if not any("of its model file" in p for p in verify(key, spec, made, mesh, bad)):
+        fails.append("a prefab naming a mesh its model file does not hold verified")
+    bad = dict(out)
     bad[pf] = bad[pf].replace("  parentSpindle: {fileID: 0}\n", "  additionalRenderedObjects: []\n  parentSpindle: {fileID: 0}\n", 1)
     if not any("additionalRenderedObjects" in p for p in verify(key, spec, made, mesh, bad)):
         fails.append("a prefab stating one field twice verified")
     return fails
+
+
+def longer_names(own):
+    """The species whose names begin with one of these (GiraffeWeevil, for Giraffe): files that start with them are theirs."""
+    names = set()
+    for f in os.listdir(os.path.join(HERE, "specs")):
+        if f.endswith(".py") and not f.startswith("_"):
+            m = re.search(r'(?m)^    "species": "([^"]+)"', open(os.path.join(HERE, "specs", f)).read())
+            names |= {m.group(1)} if m else set()
+    return {n for n in names if n not in own and any(n.startswith(o) for o in own)}
 
 
 def main(argv):
@@ -855,9 +891,11 @@ def main(argv):
                     open(full, "w").write(text)
                     n += 1
             # what an earlier run of this tool wrote for this species and this run no longer makes (a limb that left a form)
-            mine = re.compile(r"^(%s)[A-Z][A-Za-z]*\d\.asset(\.meta)?$" % "|".join(re.escape(f[1]["species"]) for f in forms))
+            mine = re.compile(r"^(%s)[A-Z][A-Za-z0-9_]*\d\.asset(\.meta)?$" % "|".join(re.escape(f[1]["species"]) for f in forms))
             folder = os.path.join(REPO, "Assets/_Models/Fauna")
-            gone = [f for f in sorted(os.listdir(folder)) if mine.match(f) and f"Assets/_Models/Fauna/{f}" not in files]
+            longer = longer_names({f[1]["species"] for f in forms})
+            gone = [f for f in sorted(os.listdir(folder)) if mine.match(f) and f"Assets/_Models/Fauna/{f}" not in files
+                    and not any(f.startswith(n) for n in longer)]
             for f in gone:
                 os.remove(os.path.join(folder, f))
             print(f"wrote {n} file(s)" + (f", removed {len(gone)} this species no longer makes" if gone else ""))

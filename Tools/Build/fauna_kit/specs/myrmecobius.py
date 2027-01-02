@@ -73,6 +73,7 @@ for k, a in enumerate(K.angles(N)):
         limbs.append(rib(f"Hair{k}_{j}", f"Quill{k}", [q, P(r0 + 0.55 * L, z0 - 0.45 * L), P(r0 + 0.80 * L, z0 - 1.15 * L)], (1.5, 0.5), 5.0, sway=BRUSH))
     prisms += K.plates(side, (0.30, 0.48, 0.82), (0.5, 1.9, 4.2)) + K.plates(quill, (0.20, 0.45, 0.70), (0.5, 1.7, 4.2))
 membranes += [K.web("Face0", "Face1", 2)]
+membranes.append(K.web(f"Side0", f"Side1", 2, every=9.0))
 prisms.append(K.sting(tail, -LONG - 17.6, 5.0))
 SKIN = ["Lamp{k}", "Mark{k}", "Ear{k}"] + [f"Hair{{k}}_{j}" for j in range(9)] + [f"Hoop{{k}}_{j}" for j in range(2)] + [f"Bar{{k}}_{j}" for j in range(5)] + [f"Edge{{k}}_{j}" for j in range(5)] + [f"Toe{{k}}_{j}_{i}" for j in range(2) for i in range(3)]
 FORMS = {

@@ -1306,7 +1306,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1070177063360748941}
-  m_Mesh: {fileID: 4300000, guid: e8ee1c43d359b594f4bad8a161a6739a, type: 2}
+  m_Mesh: {fileID: 4300002, guid: a90ae6343adda431dfe8fdb9540da10c, type: 2}
 --- !u!23 &808125873494984240
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1460,7 +1460,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 796376003188049253}
-  m_Mesh: {fileID: 4300000, guid: c79ec93b8c708397a7609d258dac8dac, type: 2}
+  m_Mesh: {fileID: 4300004, guid: a90ae6343adda431dfe8fdb9540da10c, type: 2}
 --- !u!23 &1005528942595729517
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1614,7 +1614,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 725205809377577777}
-  m_Mesh: {fileID: 4300000, guid: 63c7febe6d7f40519bf7532f6f323602, type: 2}
+  m_Mesh: {fileID: 4300006, guid: a90ae6343adda431dfe8fdb9540da10c, type: 2}
 --- !u!23 &730580422587252946
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1768,7 +1768,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1124786994073937885}
-  m_Mesh: {fileID: 4300000, guid: 814f0c17d40384aa4dbdc0bef3451cd9, type: 2}
+  m_Mesh: {fileID: 4300008, guid: a90ae6343adda431dfe8fdb9540da10c, type: 2}
 --- !u!23 &115708961098244939
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1922,7 +1922,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 313979956500667038}
-  m_Mesh: {fileID: 4300000, guid: 716007c21b40fb651218409e3eb31dd0, type: 2}
+  m_Mesh: {fileID: 4300010, guid: a90ae6343adda431dfe8fdb9540da10c, type: 2}
 --- !u!23 &872104602802106183
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2076,7 +2076,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 395829300899702165}
-  m_Mesh: {fileID: 4300000, guid: 59fbf6eb17682b4efee5fdccdd68b7f6, type: 2}
+  m_Mesh: {fileID: 4300012, guid: a90ae6343adda431dfe8fdb9540da10c, type: 2}
 --- !u!23 &1006184455997470634
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2231,7 +2231,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 956488673687126216}
-  m_Mesh: {fileID: 4300000, guid: b38edd9a678466c8aebf763647ded408, type: 2}
+  m_Mesh: {fileID: 4300014, guid: a90ae6343adda431dfe8fdb9540da10c, type: 2}
 --- !u!23 &1151076995771432022
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2385,7 +2385,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 909337529325031704}
-  m_Mesh: {fileID: 4300000, guid: 258383bb3d4cb10bea5883e28891ebf0, type: 2}
+  m_Mesh: {fileID: 4300016, guid: a90ae6343adda431dfe8fdb9540da10c, type: 2}
 --- !u!23 &757144740533983328
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2539,7 +2539,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 261332800849414409}
-  m_Mesh: {fileID: 4300000, guid: 115295a4ff318a75d1f6723dcf6097ea, type: 2}
+  m_Mesh: {fileID: 4300018, guid: a90ae6343adda431dfe8fdb9540da10c, type: 2}
 --- !u!23 &67516731695922833
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2693,7 +2693,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 512390565975007415}
-  m_Mesh: {fileID: 4300000, guid: f3ae75554db36c181257c92e261da58c, type: 2}
+  m_Mesh: {fileID: 4300020, guid: a90ae6343adda431dfe8fdb9540da10c, type: 2}
 --- !u!23 &262192158940019225
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2858,7 +2858,7 @@ MonoBehaviour:
   - {fileID: 67516731695922833}
   - {fileID: 262192158940019225}
   bankRoot: {fileID: 9092437090346515695}
-  reach: 88.872
+  reach: 86.493
   lagSeconds: 0.182
   maxLag: 0.32
   springHz: 0.975
@@ -2872,94 +2872,94 @@ MonoBehaviour:
   turnFields: {fileID: 4900000, guid: 49cd3bc9b6c8f2641993deeb4d044723, type: 3}
   turnField: 0
   turnLength: 224.282052
-  turnCentre: {x: 0.383957, y: -0.001193, z: -59.584414}
+  turnCentre: {x: 0, y: -0.001193, z: -59.584414}
   turnSmoothing: 0.1
   riderTurnBasis:
-  - 0.038002
-  - -0.184708
-  - -0.344943
-  - -0.231895
-  - 0.182506
-  - 0.007769
-  - 0.044825
-  - -0.117629
-  - 0.017048
-  - -0.191276
-  - -0.364716
-  - -0.257688
-  - 0.187247
-  - -0.002944
-  - 0.072088
-  - -0.123574
-  - 0.018255
-  - -0.187799
-  - -0.356881
-  - -0.263004
-  - 0.195895
-  - -0.018327
-  - 0.089128
-  - -0.130215
-  - 0.04206
-  - -0.166464
-  - -0.361188
-  - -0.241051
-  - 0.183995
-  - -0.058875
-  - 0.117994
-  - -0.123172
-  - -0.023744
-  - -0.225074
-  - -0.384275
-  - -0.227179
-  - 0.112118
-  - -0.034708
-  - 0.099996
-  - -0.087466
-  - 0.010997
-  - -0.159892
-  - -0.378798
-  - -0.125843
-  - 0.136505
-  - 0.068939
-  - -0.062013
-  - -0.055423
-  - -0.021832
-  - -0.152804
-  - -0.41542
-  - -0.112231
-  - 0.125029
-  - 0.072495
-  - -0.077468
-  - -0.04477
-  - -0.026153
-  - -0.142518
-  - -0.448285
-  - -0.082552
-  - 0.098959
-  - 0.067051
-  - -0.085592
-  - -0.034945
-  - -0.007503
-  - -0.123846
-  - -0.44002
-  - -0.036813
-  - 0.085097
-  - 0.068396
-  - -0.098224
-  - -0.01813
-  - -0.079914
-  - -0.155043
-  - -0.479697
-  - -0.058277
-  - 0.084789
-  - 0.044263
-  - -0.072417
-  - -0.033953
-  - -0.496255
-  - -0.272458
-  - -0.397178
-  - -0.115879
-  - 0.036506
-  - -0.10099
-  - 0.055567
-  - 0.110403
+  - 0.037616
+  - -0.184208
+  - -0.345272
+  - -0.231577
+  - 0.183251
+  - 0.007846
+  - 0.045291
+  - -0.11749
+  - 0.01667
+  - -0.190778
+  - -0.365023
+  - -0.257372
+  - 0.187976
+  - -0.002809
+  - 0.072555
+  - -0.12343
+  - 0.017892
+  - -0.187323
+  - -0.357161
+  - -0.262714
+  - 0.196601
+  - -0.018169
+  - 0.089602
+  - -0.130064
+  - 0.041664
+  - -0.166008
+  - -0.361379
+  - -0.240804
+  - 0.184665
+  - -0.058663
+  - 0.118365
+  - -0.123072
+  - -0.024153
+  - -0.224533
+  - -0.384508
+  - -0.226847
+  - 0.112895
+  - -0.034504
+  - 0.100348
+  - -0.087434
+  - 0.010533
+  - -0.159278
+  - -0.379389
+  - -0.125296
+  - 0.137315
+  - 0.068828
+  - -0.061695
+  - -0.055397
+  - -0.022314
+  - -0.152168
+  - -0.416075
+  - -0.111642
+  - 0.125838
+  - 0.072381
+  - -0.077182
+  - -0.044781
+  - -0.026662
+  - -0.141875
+  - -0.448981
+  - -0.081971
+  - 0.099767
+  - 0.066918
+  - -0.085388
+  - -0.035053
+  - -0.008021
+  - -0.123213
+  - -0.440744
+  - -0.036245
+  - 0.085884
+  - 0.068216
+  - -0.098078
+  - -0.01831
+  - -0.080474
+  - -0.154338
+  - -0.480347
+  - -0.057633
+  - 0.085633
+  - 0.044183
+  - -0.07222
+  - -0.034059
+  - -0.496627
+  - -0.271852
+  - -0.397587
+  - -0.115483
+  - 0.037399
+  - -0.100606
+  - 0.056016
+  - 0.110497

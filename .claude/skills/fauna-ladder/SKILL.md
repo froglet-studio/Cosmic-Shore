@@ -72,6 +72,7 @@ As read (in `ladder/ladder.py`; if a reading is wrong, change it THERE and say s
 python3 Tools/Build/fauna_kit/ladder/ladder.py check          # the 20 rungs: which body leads each, its alternates
 python3 Tools/Build/fauna_kit/ladder/view.py <name> out.png   # a body as the wire it is: side, above, ahead, 3/4
 python3 Tools/Build/fauna_kit/ladder/view.py <name> out.png --form Charge
+python3 Tools/Build/fauna_kit/ladder/view.py <name> out.png --in-game   # strands as thin as the game shows them from 200 u
 python3 Tools/Build/fauna_kit/ladder/morph.py                 # plan every step of the flagship chain; prints its bars
 python3 Tools/Build/fauna_kit/ladder/colony.py --all          # every member part and colony species against its bars
 python3 Tools/Build/fauna_kit/ladder/colony.py sheet <species> <c> out.png [t]

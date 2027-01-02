@@ -44,6 +44,9 @@ for k, a in enumerate(K.angles(N)):
             limbs.append(K.grown(f"Net{k}_{s}_{j}", names[j], pts, girth=(0.4, 0.3), design="rib", section=2, step=2.6, sway=dict(beat, amp=0.5)))
         prisms += K.plates(K.find(limbs, names[0]), (0.66,), (0.5, 1.8, 4.0))
 membranes += [K.web("Face0", "Face1", 3), K.web("Side0", "Side1", 2)]
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    membranes.append(K.web(f"Vane{k}_0_0", f"Vane{k}_0_2", 3, every=2.6))
+    membranes.append(K.web(f"Vane{k}_1_0", f"Vane{k}_1_2", 3, every=2.6))
 prisms.append(K.sting(tail, -LONG - 9.6, 5.0))
 VEINS = [f"Vane{{k}}_{s}_{j}" for s in (0, 1) for j in (1, 2)] + ["Cap{k}_0", "Cap{k}_1"] + [f"Net{{k}}_{s}_{j}" for s in (0, 1) for j in (0, 1)]
 FORMS = {

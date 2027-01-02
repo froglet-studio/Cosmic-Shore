@@ -142,6 +142,7 @@ def marionette():
     return {"feeling": "the marionette: lonely. It hangs in six long strings; nobody holds them.", "add": add}
 
 
+K.stout_all(["Fibre#"], limbs, membranes, N, (1.6, 1.1), every=6.0)          # wide enough to see in the game
 SPEC = {
     "species": "Phage",
     "premise": "A celestial bacteriophage grown round its Etherion: a faceted cage of a head, a ringed sheath, six "

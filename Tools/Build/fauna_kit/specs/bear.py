@@ -45,7 +45,10 @@ for k, a in enumerate(K.angles(N)):
     prisms += K.plates(side, (0.18, 0.40, 0.54, 0.70), (0.6, 2.0, 4.0)) + K.plates(fore[0], (0.20,), (0.6, 1.8, 3.6)) + K.plates(hind[0], (0.20,), (0.6, 1.8, 3.6))
     scut = K.grown(f"Tuft{k}", "Core", [P(0.4, -LONG + 0.4), P(2.4, -LONG - 1.6), P(2.0, -LONG - 5.0), P(0.3, -LONG - 6.4)], girth=(0.6, 0.4), design="rib", section=2, step=1.5)
     limbs.append(scut)
-membranes += [K.web("Hump0", "Hump1", 4)]
+for k in range(N):
+    for outline in (f"Fore{k}", f"Hind{k}", f"Lobe{k}"):
+        K.fill(outline, limbs, membranes, prisms)
+membranes += [K.web("Side0", "Side1", 5, every=2.6), K.web("Mask0", "Mask1", 4, every=2.6)]
 prisms.append(K.sting(tail, -LONG - 8.4, 5.0))
 FORMS = {
     "Time": K.form(limbs, N, "the long amble before winter: ribbons off its shoulders.", grow=[("stream", "Side{k}", 0.24, (0.8, 0.0, -1.0), 24.0)]),

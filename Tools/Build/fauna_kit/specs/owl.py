@@ -49,6 +49,7 @@ for k, a in enumerate(K.angles(N)):
     limbs.append(fan)
     prisms += K.plates(fold, (0.42, 0.60, 0.80), (0.5, 1.8, 3.8)) + K.plates(side, (0.62,), (0.5, 1.6, 3.4))
 membranes += [K.web("Fan0", "Fan1", 3)]
+membranes.append(K.web(f"Side0", f"Side1", 4, every=2.6))
 prisms.append(K.sting(tail, -LONG - 12.4, 5.0))
 FORMS = {
     "Time": K.form(limbs, N, "the slow turn: ribbons off its folded wings.", grow=[("stream", "Pinion{k}", 0.97, (0.4, 0.0, -1.0), 24.0)]),

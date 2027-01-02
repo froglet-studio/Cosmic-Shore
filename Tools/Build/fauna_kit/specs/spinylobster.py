@@ -73,6 +73,9 @@ for k, a in enumerate(K.angles(N)):
         limbs += K.leg(f"Stilt{k}_{j}", shell, s, [(r, z - S) for r, z in pts], a, wide=0.8, hook=1.4, lift=0.10, sway=dict(STEP, phase=0.8 * j))
     prisms += K.plates(whip, (0.22,), (0.5, 1.5, 4.0)) + K.plates(shell, (0.42, 0.62), (0.5, 1.7, 3.8)) + K.plates(drum, (0.55,), (0.5, 1.6, 3.6))
 membranes += [K.web("Shell0", "Shell1", 3), K.web("Drum0", "Drum1", 2)]
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    for outline in (f"Butt{k}", f"Fan{k}_0", f"Fan{k}_1",):
+        K.fill(outline, limbs, membranes, prisms, across=2, every=9.0)
 prisms.append(K.sting(tail, -LONG - 29.6, 5.0))
 SKIN = ["Lamp{k}"] + [f"Thorn{{k}}_{j}" for j in range(9)] + [f"Hoop{{k}}_{j}" for j in range(5)] + [f"Ray{{k}}_{j}" for j in range(2)] + [f"Stilt{{k}}_{j}Hook" for j in range(4)]
 FORMS = {

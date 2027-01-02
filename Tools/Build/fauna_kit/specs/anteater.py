@@ -52,6 +52,9 @@ for k, a in enumerate(K.angles(N)):
     limbs.append(broom)
     prisms += K.plates(side, (0.30, 0.52), (0.5, 1.8, 3.8)) + K.plates(fore[0], (0.20,), (0.5, 1.6, 3.6)) + K.plates(hind[0], (0.20,), (0.5, 1.6, 3.6)) + K.plates(broom, (0.36, 0.62), (0.5, 1.6, 3.4))
 membranes += [K.web("Side0", "Wedge0", 3), K.web("Side1", "Wedge1", 3), K.web("Broom0", "Broom1", 5), K.web("Mask0", "Mask1", 2)]
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    for outline in (f"Fore{k}", f"Hind{k}", f"Lobe{k}",):
+        K.fill(outline, limbs, membranes, prisms)
 prisms.append(K.sting(tail, -LONG - 41.6, 5.0))
 FORMS = {
     "Time": K.form(limbs, N, "the slow evening: ribbons off the broom.", grow=[("stream", "Broom{k}", 0.40, (0.6, 0.0, -1.0), 24.0)]),

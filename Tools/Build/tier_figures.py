@@ -21,39 +21,50 @@ import world as W
 
 
 def cedar():
-    """A cedar of the mountains: two thick trunks from one foot, and wide level shelves of needles at different heights with clear air between them."""
+    """A cedar of the mountains: one thick trunk that forks low into two, and wide level shelves of needles at different heights with clear air between them, broadest low down and flat right to the top."""
     f = Figure()
 
-    def shelf(at, out, reach, wide):
-        """A level bough that forks into a fan, carrying one flat broken table of needles."""
-        bough = walk(at, lambda t: out + UP * (0.55 - 0.75 * t), 5, reach / 5)
-        stalk(f, bough, lambda t: 3.2 - 1.6 * t, "bough", False)
-        side = W.unit(W.np.cross(UP, out))
-        c0 = at + out * reach * 0.62 + UP * (bough[-1][0] - at)[1]
-        step = 5.4
-        n = int(wide // step)
-        for i in range(-n, n + 1):
-            for j in range(-n, n + 1):
-                x, y = i * step, j * step
-                a = math.atan2(y, x)
-                edge = wide * (0.84 + 0.16 * math.sin(5 * a + reach))
-                if math.hypot(x * 0.86, y) > edge:
+    def shelf(at, a, reach, wide):
+        """Level boughs that fan out of one point and carry a flat table of needles, ragged at its rim and dipping there."""
+        reach, wide = reach * 1.30, wide * 1.30
+        out, side = polar(1, a), polar(1, a + math.pi / 2)
+        for b, far in ((0.0, 1.0), (-0.62, 0.8), (0.62, 0.8)):
+            d = out * math.cos(b) + side * math.sin(b)
+            bough = walk(at, lambda t, d=d: d + UP * (0.42 - 0.62 * t), 4, reach * far / 4)
+            stalk(f, bough, lambda t: 2.8 - 1.6 * t, "bough", False)
+        c0 = at + out * reach * 0.60 + UP * reach * 0.10
+        rings = max(2, round(wide / 4.0))
+        for r in range(rings + 1):
+            m = 1 if r == 0 else round(TAU * r * 1.02)
+            for k in range(m):
+                b = TAU * (k + 0.5 * (r % 2)) / m
+                far = r * 4.0
+                if far > wide * (0.86 + 0.20 * math.sin(3 * b + reach) * math.sin(5 * b + a)):
                     continue
-                lift = 1.5 - 0.9 * (math.hypot(x, y) / wide) ** 2 * 2 + 0.7 * ((i + j) % 2)
-                f.plate(c0 + out * x + side * y + UP * (lift + 1.2), UP, out, (4.7, 1.5, 4.7), "needles")
+                e = out * math.cos(b) * 1.16 + side * math.sin(b)
+                lift = 2.8 - 2.6 * (far / wide) ** 3
+                g = W.unit(e - UP * 0.5 * (far / wide) ** 2) if r else out
+                n = square(UP, g)
+                f.plate(c0 + e * far + UP * lift, n, g, (3.7, 1.5, 3.8), "needles")
 
-    for k, (a, lean, n) in enumerate(((0.7, 0.16, 13), (3.9, 0.34, 9))):
-        o = polar(1, a)
-        trunk = walk(o * 11.0 - UP * 8.0, lambda t, o=o, lean=lean: UP + o * lean * (1.3 - 1.4 * t), n, 6.6)
-        for j, (c, g, L, t) in enumerate(trunk):
-            w = (7.4 if k == 0 else 5.8) * (1 - 0.55 * t)
-            f.plate(c, square(o, g), g, (w, w, L * 0.93), "trunk", j == 0)
-        shelves = ((4, 1.5, 21.0, 13.5), (6, 4.4, 22.0, 13.5), (8, 0.2, 19.0, 12.5), (10, 3.0, 16.0, 11.5)) if k == 0 else ((3, 3.4, 18.0, 12.0), (5, 5.3, 17.0, 11.5))
-        for j, b, reach, wide in shelves:
-            shelf(trunk[j][0], polar(1, b), reach, wide)
-        e, g = tip(trunk)
-        shelf(e - UP * 1.5, polar(1, a + 0.8), 3.0, 11.0 if k == 0 else 9.0)
-    return f.finish(12.0, heart=ROOM)
+    trunk = walk(polar(9.5, 0.7) - UP * 8.0, lambda t: UP + polar(0.16 * math.sin(4.0 * t), 0.7), 13, 6.6)
+    fork = walk(trunk[2][0] + polar(8.0, 3.9), lambda t: UP + polar(0.80 - 1.0 * t, 3.9), 9, 6.2)
+    for k, path in enumerate((trunk, fork)):
+        for j, (c, g, L, t) in enumerate(path):
+            r = (5.0 if k == 0 else 3.6) * (1 - 0.66 * t) + (2.4 * (1 - t) ** 8 if k == 0 else 0.0)
+            x, z = W.unit(square(polar(1, 0.3), g)), None
+            z = W.np.cross(g, x)
+            m = 6 if r > 2.6 else 4
+            for i in range(m):
+                b = TAU * i / m
+                d = x * math.cos(b) + z * math.sin(b)
+                f.plate(c + d * r * 0.86, d, g, (r * (0.82 if m == 6 else 1.05), r * 0.36, L * 0.95), "trunk", k == 0 and j == 0 and i == 0)
+        plan = ((3, 1.4, 25.0, 13.0), (4, 5.1, 20.0, 11.0), (6, 2.7, 21.0, 12.0), (7, 0.1, 19.0, 11.0), (9, 4.3, 16.0, 10.0), (10, 1.9, 14.0, 9.0)) if k == 0 else ((3, 3.6, 17.0, 11.0), (5, 5.0, 14.0, 9.5), (7, 2.8, 11.0, 8.5))
+        for j, b, reach, wide in plan:
+            shelf(path[j][0], b, reach, wide)
+        e, g = tip(path)
+        shelf(e - UP * 1.0, 0.7 + k * 2.2, 3.0, 9.0 if k == 0 else 7.0)
+    return f.finish(9.0, heart=ROOM)
 
 
 def sausage_tree():

@@ -61,6 +61,8 @@ for k, a in enumerate(K.angles(N)):
         limbs.append(rib(f"Claw{k}_{i}", hind["name"], [e, V(28.0 + 3.0 * up, 6.0 * up, -141.0)], (2.4, 1.4), 3.6))
         if i == 0:
             prisms += K.plates(hind, (0.55,), (0.5, 1.6, 4.4))
+for k, a in enumerate(K.angles(N)):          # legs with some width, or they are under a pixel in the game (view.py --in-game)
+    K.stout([f"Stride{k}_0", f"Stride{k}_1", f"Prop{k}_0", f"Prop{k}_1"], limbs, membranes, a, (5.5, 3.7))
 prisms.append(K.sting(tail, -LONG - 7.6, 5.0))
 SKIN = ["Lamp{k}", "Wake{k}"] + [f"{w}{{k}}_{i}" for w in ("Mask", "Flank", "Claw") for i in range(2)]
 FORMS = {

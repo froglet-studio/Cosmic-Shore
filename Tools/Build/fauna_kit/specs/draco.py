@@ -48,6 +48,9 @@ membranes += [K.web("Face0", "Face1", 3), K.web("Side0", "Side1", 3)]
 prisms += K.plates(core, (0.20, 0.42, 0.64, 0.86), (0.7, 4.0, 5.4)) + K.plates(pith, (0.22, 0.46), (0.6, 2.4, 6.0))
 prisms.append(K.sting(pith, -LONG - TAIL + 0.4, 7.0))
 TOES = [f"Toe{{k}}_{s}_{q}" for s in (0, 1) for q in (0, 1, 2)]
+
+K.stout_all(["Stride#_#"], limbs, membranes, N, (1.6, 1.0), every=8.0, light=True)          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "the long glide.", grow=[("stream", "Rib{k}_2", 0.97, (0.8, 0.0, -0.8), 42.0)]),
     "Charge": K.form(limbs, N, "a sail full of sparks.", grow=[("blade", "Face{k}", 0.4, (1.0, 0.2, -0.2), 13.0)], thorns=["Stride{k}_1"], bare=["Side{k}", "Flag{k}"] + TOES),

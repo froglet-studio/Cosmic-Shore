@@ -74,6 +74,7 @@ FORMS = {
 
 
 SPEC = {
+    "thin": True,
     "species": "Flounder",
     "premise": "A broad flat oval edged all round by one frill of fine rays, two lamps close together by the mouth, and a short round fan of a tail.",
     "role": "predator",

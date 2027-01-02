@@ -69,8 +69,14 @@ for k, a in enumerate(K.angles(N)):
     limbs.append(foot)
     prisms += K.plates(arm, (0.34, 0.83, 0.95), (0.5, 1.6, 3.4)) + K.plates(fronds[3], (0.42,), (0.5, 1.3, 2.8)) + K.plates(fronds[7], (0.42,), (0.5, 1.2, 2.6))
 membranes += [K.web("Side0", "Side1", 3), K.web("Crown0", "Crown1", 2)]
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    for outline in (f"Quill{k}_0", f"Quill{k}_1", f"Quill{k}_2", f"Quill{k}_3", f"Quill{k}_4", f"Quill{k}_5", f"Quill{k}_6",):
+        K.fill(outline, limbs, membranes, prisms)
 prisms.append(K.sting(tail, -LONG - 42.8, 4.8))
 SKIN = ["Lamp{k}", "Perch{k}"] + [f"Quill{{k}}_{j}" for j in range(7)] + [f"Hook{{k}}_{j}" for j in range(3)] + [f"Frond{{k}}_{j}" for j in range(9)]
+
+K.stout_all(["Arm#"], limbs, membranes, N, (1.6, 1.0), every=8.0, light=True)          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "a hundred and fifty million years, one beat.", grow=[("stream", "Quill{k}_3", 0.5, (0.5, 0.0, -1.0), 22.0)]),
     "Charge": K.form(limbs, N, "it kept the claws.", grow=[("blade", "Arm{k}", 0.55, (1.0, 0.0, -0.3), 4.0)], thorns=["Side{k}"], bare=SKIN),

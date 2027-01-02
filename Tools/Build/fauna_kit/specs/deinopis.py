@@ -75,6 +75,7 @@ for k, a in enumerate(K.angles(N)):
     prisms += K.plates(near, (0.36,), (0.5, 1.6, 3.8)) + K.plates(arms[2], (0.36, 0.72), (0.5, 1.6, 3.8)) + K.plates(arms[3], (0.60,), (0.5, 1.6, 3.8))
 membranes += [K.web("Twig0", "Twig1", 2), K.web("Cap0", "Cap1", 2)]
 prisms.append(K.sting(tail, -LONG - 29.6, 5.0))
+K.stout_all(["Stilt#_#"], limbs, membranes, N, (1.8, 1.2), every=5.0)          # wide enough to see in the game
 SKIN = ["Lamp{k}"] + [f"Line{{k}}_{j}" for j in range(5)] + ["Warp{k}_0", "Warp{k}_1"] + [f"Hoop{{k}}_{j}" for j in range(4)]
 FORMS = {
     "Time": K.form(limbs, N, "the net opens before you have finished arriving.", grow=[("stream", "Stilt{k}_0", 0.8, (0.5, 0.0, -1.0), 12.0)]),

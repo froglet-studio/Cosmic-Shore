@@ -54,6 +54,9 @@ membranes += [K.web("Face0", "Face1", 3), K.web("Side0", "Side1", 4)]
 prisms += K.plates(core, tuple(0.17 + 0.13 * j for j in range(7)), (0.7, 4.2, 5.2))
 prisms.append(K.sting(pith, -LONG - 43.6, 6.0))
 SMALL = [f"Spike{{k}}_{j}" for j in range(3)] + ["Spur{k}_0", "Spur{k}_1"]
+
+K.stout_all(["Stride#_#", "Horn#", "Spike#_#"], limbs, membranes, N, (1.8, 1.2), every=8.0, light=True)          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "as fast as it goes: ribbons off its heels.", grow=[("stream", "Stride{k}_1", 0.97, (0.8, 0.0, -0.8), 38.0)]),
     "Charge": K.form(limbs, N, "what the thorns were for.", grow=[("blade", "Face{k}", 0.3, (1.0, 0.2, -0.3), 13.0)], thorns=["Horn{k}"], bare=["Keel{k}"] + SMALL),

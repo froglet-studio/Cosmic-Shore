@@ -52,6 +52,9 @@ for k, a in enumerate(K.angles(N)):
         limbs += K.leg(f"Step{k}_{j}", shield, share, line, a, wide=1.7, hook=1.8, sway=FORE if j % 2 else HIND)
     prisms += K.plates(shield, (0.54,), (0.5, 1.6, 3.4)) + K.plates(pod, (0.36, 0.60), (0.5, 1.7, 3.6))
 membranes += [K.web("Fang0", "Fang1", 2), K.web("Shield0", "Shield1", 4), K.web("Pod0", "Pod1", 4)]
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    for outline in (f"Step{k}_0", f"Step{k}_1", f"Step{k}_2", f"Step{k}_3",):
+        K.fill(outline, limbs, membranes, prisms)
 prisms.append(K.sting(tail, -LONG - 7.4, 4.6))
 SKIN = ["Fang{k}", "Hook{k}", "Lamp{k}", "Groove{k}", "Palp{k}"] + [f"Fold{{k}}_{j}" for j in range(3)] + [f"Step{{k}}_{j}" for j in range(4)]
 FORMS = {

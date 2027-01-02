@@ -46,6 +46,7 @@ for k, a in enumerate(K.angles(N)):
 membranes += [K.web("Muzzle0", "Muzzle1", 5), K.web("Keel0", "Flank0", 4), K.web("Flank0", "Keel1", 4), K.web("Keel1", "Flank1", 4), K.web("Flank1", "Keel0", 4)]
 prisms.append(K.sting(tail, -68.6, 4.5))
 
+K.stout_all(["Beam#", "Tine#", "Fore#"], limbs, membranes, N, (2.2, 1.4), every=8.0, light=True)          # wide enough to see in the game
 
 FORMS = {
     "Time": K.form(limbs, N, "the leap: ribbons fly from his hind legs.",

@@ -979,7 +979,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 983724624510110055}
-  m_Mesh: {fileID: 4300000, guid: b86846a80092cbc768315b5c6ffd151d, type: 2}
+  m_Mesh: {fileID: 4300002, guid: 1f2fb68f0c188e3a27c0154245f99e36, type: 2}
 --- !u!23 &266683058752318267
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1133,7 +1133,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 715055419423244931}
-  m_Mesh: {fileID: 4300000, guid: e0a100855bc77b87b9a1aabc88caf3ad, type: 2}
+  m_Mesh: {fileID: 4300004, guid: 1f2fb68f0c188e3a27c0154245f99e36, type: 2}
 --- !u!23 &603920260444435672
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1287,7 +1287,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 798229322930765914}
-  m_Mesh: {fileID: 4300000, guid: 626162744ee6d8bee382b9851c46b3fc, type: 2}
+  m_Mesh: {fileID: 4300006, guid: 1f2fb68f0c188e3a27c0154245f99e36, type: 2}
 --- !u!23 &56801060047486725
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1441,7 +1441,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1080785737644269532}
-  m_Mesh: {fileID: 4300000, guid: e38d3b2eae10d38aed05b2180d0dcfd7, type: 2}
+  m_Mesh: {fileID: 4300008, guid: 1f2fb68f0c188e3a27c0154245f99e36, type: 2}
 --- !u!23 &684904709582371322
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1595,7 +1595,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1038046599066594909}
-  m_Mesh: {fileID: 4300000, guid: 9a418b6bb1399e40f8399acddf5cacd3, type: 2}
+  m_Mesh: {fileID: 4300010, guid: 1f2fb68f0c188e3a27c0154245f99e36, type: 2}
 --- !u!23 &553480954199198491
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1749,7 +1749,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1058782442803291885}
-  m_Mesh: {fileID: 4300000, guid: 6ebd1b178375df32035adecade259077, type: 2}
+  m_Mesh: {fileID: 4300012, guid: 1f2fb68f0c188e3a27c0154245f99e36, type: 2}
 --- !u!23 &700667753781896981
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1863,18 +1863,18 @@ MonoBehaviour:
   riderSin:
   - {x: 0, y: 0, z: 0}
   - {x: 0, y: 0, z: 0}
-  - {x: 0, y: 0, z: -0.1973}
+  - {x: 0, y: 0, z: -0.5985}
   - {x: 0, y: 0, z: 0}
   - {x: 0, y: 0, z: 0}
-  - {x: 0, y: 0, z: -0.1973}
+  - {x: 0, y: 0, z: -0.5985}
   - {x: 0, y: -2.1, z: 0}
   riderCos:
   - {x: 0, y: 0, z: 0}
   - {x: 0, y: 0, z: 0}
-  - {x: 0, y: 0, z: -0.0589}
+  - {x: 0, y: 0, z: -0.0018}
   - {x: 0, y: 0, z: 0}
   - {x: 0, y: 0, z: 0}
-  - {x: 0, y: 0, z: -0.0589}
+  - {x: 0, y: 0, z: -0.0018}
   - {x: 0, y: 0, z: 0}
   waveHz: 0.936
   riderHome:
@@ -1894,7 +1894,7 @@ MonoBehaviour:
   - {fileID: 553480954199198491}
   - {fileID: 700667753781896981}
   bankRoot: {fileID: 9092437090346515695}
-  reach: 24.446
+  reach: 23.068
   lagSeconds: 0.182
   maxLag: 0.32
   springHz: 0.975
@@ -1908,62 +1908,62 @@ MonoBehaviour:
   turnFields: {fileID: 4900000, guid: 49cd3bc9b6c8f2641993deeb4d044723, type: 3}
   turnField: 0
   turnLength: 64.379828
-  turnCentre: {x: 0.110054, y: 0, z: -20.816142}
+  turnCentre: {x: 0, y: 0, z: -20.816142}
   turnSmoothing: 0.1
   riderTurnBasis:
-  - 0.015006
-  - -0.195075
-  - -0.370228
-  - -0.219475
-  - 0.157114
-  - 0.018548
-  - 0.035312
-  - -0.101292
-  - -0.035114
-  - -0.212819
-  - -0.416469
-  - -0.247488
-  - 0.150393
-  - 0.023408
-  - 0.04987
-  - -0.097229
-  - -0.029438
-  - -0.176593
-  - -0.326577
-  - -0.180406
-  - 0.099365
-  - -0.065411
-  - 0.10021
-  - -0.065366
-  - -0.013862
-  - -0.17687
-  - -0.361151
-  - -0.152336
-  - 0.149679
-  - 0.072558
-  - -0.058468
-  - -0.069363
-  - -0.059496
-  - -0.191931
-  - -0.48133
-  - -0.157755
-  - 0.090328
-  - 0.046052
-  - -0.029824
-  - -0.065308
-  - -0.049665
-  - -0.133158
-  - -0.394785
-  - -0.008312
-  - 0.057861
-  - -0.009509
-  - -0.069168
-  - -0.004734
-  - -0.656985
-  - -0.327152
-  - -0.343929
-  - -0.174105
-  - 0.097861
-  - -0.111141
-  - 0.131862
-  - 0.176706
+  - 0.014706
+  - -0.19718
+  - -0.349272
+  - -0.188328
+  - 0.140105
+  - 0.00884
+  - 0.034086
+  - -0.091511
+  - -0.035543
+  - -0.212228
+  - -0.416858
+  - -0.247045
+  - 0.151189
+  - 0.023521
+  - 0.050279
+  - -0.097127
+  - -0.037153
+  - -0.22661
+  - -0.375143
+  - -0.23184
+  - 0.13073
+  - -0.015504
+  - 0.085653
+  - -0.092218
+  - -0.003733
+  - -0.179773
+  - -0.367569
+  - -0.119497
+  - 0.118815
+  - 0.054497
+  - -0.051174
+  - -0.05566
+  - -0.060015
+  - -0.191262
+  - -0.481881
+  - -0.157168
+  - 0.091177
+  - 0.04604
+  - -0.029605
+  - -0.065373
+  - -0.07995
+  - -0.167666
+  - -0.445619
+  - -0.068959
+  - 0.088806
+  - 0.045785
+  - -0.076048
+  - -0.027157
+  - -0.65721
+  - -0.326699
+  - -0.344228
+  - -0.173781
+  - 0.098577
+  - -0.110662
+  - 0.132173
+  - 0.176757

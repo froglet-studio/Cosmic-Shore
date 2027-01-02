@@ -80,9 +80,9 @@
     return { verts, edges, sway, glow, ring, P, n, strands };
   }
 
-  function sheet(a, b, across, baseA, baseB) {   /* a membrane woven between limb a and limb b */
+  function sheet(a, b, across, baseA, baseB, every) {   /* a membrane woven between limb a and limb b */
     across = across === undefined ? 9 : across;
-    const n = Math.max(8, Math.floor(Math.max(length(a.path), length(b.path)) / 1.3) + 1), A = smooth(a.path, n), B = smooth(b.path, n);
+    const n = Math.max((every || 1.3) <= 1.3 ? 8 : 5, Math.floor(Math.max(length(a.path), length(b.path)) / (every || 1.3)) + 1), A = smooth(a.path, n), B = smooth(b.path, n);
     const na = unit(a.normal || [0, 1, 0]), nb = unit(b.normal || [0, 1, 0]), verts = [], edges = [], sway = [], glow = [], tris = [], ring = [], frac = [];
     for (let i = 0; i < n; i++) { const s = i / (n - 1), sa = sway6(a.sway, A[i], s, na, baseA), sb = sway6(b.sway, B[i], s, nb, baseB), ga = glow2(a.glow, s), gb = glow2(b.glow, s);
       for (let j = 0; j < across; j++) { const u = j / (across - 1);
@@ -101,7 +101,7 @@
     const inherit = {};
     const baseOf = (l) => { if (!(l.name in inherit)) { const par = by[l.parent]; inherit[l.name] = par ? swayAt(par, l.path[0], baseOf(par)) : null; } return inherit[l.name]; };
     const limbs = body.limbs.map((l) => { const end = by[l.to_limb]; const t = tube(l, baseOf(l), end ? swayAt(end, l.path[l.path.length - 1], baseOf(end)) : null); t.name = l.name; t.limb = l; return t; });
-    const membranes = (body.membranes || []).map((m) => { const s = sheet(by[m.a], by[m.b], m.across, baseOf(by[m.a]), baseOf(by[m.b])); s.name = m.name; s.a = m.a; s.b = m.b; return s; });
+    const membranes = (body.membranes || []).map((m) => { const s = sheet(by[m.a], by[m.b], m.across, baseOf(by[m.a]), baseOf(by[m.b]), m.every); s.name = m.name; s.a = m.a; s.b = m.b; return s; });
     return { limbs, membranes };
   }
   const api = { smooth, centre, ringsOf, length, sway6, glow2, swayAt, tube, sheet, build, unit, cross, dot, sub, norm };

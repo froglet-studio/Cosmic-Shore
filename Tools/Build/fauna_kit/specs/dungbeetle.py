@@ -66,6 +66,7 @@ for k, a in enumerate(K.angles(N)):
         limbs.append(rib(f"Hoop{k}_{j}", f"Ball{k}", [P(r, z), P(r * 0.7, z - 1.6), P(r * 0.35, z - 2.4), P(0.2, z - 2.7)], (0.8, 0.8), 2.4))
     prisms += K.plates(case, (0.42,), (0.5, 1.8, 3.8)) + K.plates(mid, (0.62,), (0.5, 1.5, 3.4)) + K.plates(ball, (0.28, 0.50, 0.72), (0.6, 1.9, 4.2))
 membranes += [K.web("Plate0", "Plate1", 2), K.web("Case0", "Seam0", 2), K.web("Case1", "Seam1", 2)]
+membranes.append(K.web(f"Ball0", f"Ball1", 4, every=2.6))
 prisms.append(K.sting(tail, -LONG - 47.6, 5.0))
 SKIN = ["Lamp{k}", "Furrow{k}_0", "Furrow{k}_1", "Hoop{k}_0", "Hoop{k}_1", "Hoop{k}_2", "Seam{k}"]
 FORMS = {

@@ -68,6 +68,7 @@ FORMS = {
 
 
 SPEC = {
+    "thin": True,
     "species": "LeafInsect",
     "premise": "A leaf that walks: a midrib, paired veins, a nibbled edge, and smaller leaves on its limbs. It rocks as it goes, in case you were watching.",
     "role": "herbivore",

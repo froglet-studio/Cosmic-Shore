@@ -2034,6 +2034,16 @@ Never opened in Unity; flown in Amoebius. Menu_Main, Toy Box, Cell Selector (aft
 72. **He Only Knows Three of Them**: is the boy's face clear between the strings?
 73. **It Has Been Following Us Since Crewe**: does the moon read as out of breath?
 
+## 🔴 Every grown creature's body and limbs are one model file (`claude/wild-species-112`, 2027-01-02, Garrett) — NOT OPENED IN UNITY
+
+`unity_port.py` used to write one Mesh asset a limb. The 3,548 forms that have moving limbs now keep them inside `<Species>Body.asset` as further Meshes
+(`fileID` 4300002, 4300004, ...), and their prefabs name them there. The mesh data is moved, not remade. 1,973 limb files no prefab named are gone.
+
+1. Let the import finish. The Console shows no import error for `Assets/_Models/Fauna`.
+2. Open `Assets/_Models/Fauna/AbdimiiBody.asset` in the Project window: it unfolds to the body and its limbs.
+3. Open `Assets/_Prefabs/FloraAndFauna/Abdimii.prefab`: no `None (Mesh)` on any `...Skin` child, and the bird is whole.
+4. In the Spawn Matrix, sow Abdimii, Ray and Octopus in all four elements: every limb draws, sways and whips as before.
+
 ## 🔴 The Scarab's Tumble: RT rolls forward, LT rolls backward (2026-12-31, `Ys-work`)
 
 No Unity editor ran on this. What did: the player and editor compiles against Unity's references, the ship gates, and the
@@ -2204,6 +2214,23 @@ Values are unchanged, so the AI should fly as before. Checked on 2026-12-31 whil
 4. Two people, both on this build (protocol 60): the host opens the weekly challenge. The guest's panel says WEEKLY
    CHALLENGE and SET BY CHALLENGE, their other teams are dimmed and do nothing, and both fly the challenge's domain.
 5. The same on a week whose mode needs an opponent (Joust, Dog Fight): one AI rival is seated and Start works.
+
+## 🔴 163 creatures with solid bodies (`claude/solid-creatures-109`, 2026-12-27, Garrett) — SIX SEEN IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY
+
+A creature's limbs are thinner than a pixel from a normal distance, so open outlines came apart in play. These bodies now have a web between their outlines. No prism moved or changed size. Seen in Amoebius: Bear, Vanessa, Lynx, Goliathus, Portunus, Vanellus (Time forms).
+
+1. Toy Box > Spawn Matrix > Fauna: release a Bear, a Vanessa (butterfly), a Goliathus (beetle), a Portunus (crab) and a Lynx. From about 200 units each reads as one solid animal.
+2. Look at the same five in all four elements. The webs move with the limbs and never tear or flip.
+3. Fly close along a wing: the web is see-through, and the markings show as brighter areas.
+4. Release about twenty of one of them. Frame time should be close to twenty of a creature that did not change (the webs cover more of the screen than bare limbs did).
+5. Kill one: the body withers as before and the crystal is free to take.
+6. Six new ones, drawn solid from the start: Gypaetus (a vulture with a bone), Heteroconger (garden eels), Antennarius (frogfish), Bipes, Heterocephalus, Amphioctopus. Each is named at a glance, in all four elements.
+7. `claude/solid-creatures-110`: 47 animals and birds that stand side on (horses, camels, dogs, rhinos, dinosaurs, waders) have legs with some width, and 18 more bodies are solid. Release an Equus, a Dromedary, a Giraffa and a Curlew: the body stands on its legs instead of floating above them, and the legs swing whole, with no gap at the hip or tear at the knee.
+8. Nine new pairs on the same branch: Turdus (two robins, one worm), Sula (boobies, one foot up), Ectophylla (white bats under a leaf), Ciconia (storks on a nest), Pygoscelis (penguins with a pebble), Gymnothorax (morays in a rock), Sapajus (capuchins with a nut), Oryctolagus (rabbits with a daisy), Hyla (frogs calling). Each is named at a glance, in all four elements, and the worm does not come away from the bills when they pull.
+9. Every flat creature is now rounded (same branch). Release a Bear, an Orca, a Beetle, an Equus and a Hyla, and fly round each to its edge: a body with depth from every side, not a sheet of paper. Then a Ray, a Butterfly and a Vanessa: their wings are still thin. Watch one swim for ten seconds: the two sides of a body move together and no gap opens at the rim.
+10. Thirteen new creatures (same branch): Athene (burrowing owls on their mound), Saguinus (emperor tamarin), Corvus (two ravens), Elephas (two elephants), Macaca (snow monkeys in a hot spring), Pongo (orangutan), Thalarctos (polar bears on a floe), Galago (bushbaby), Chrysolophus (golden pheasants), Mesocricetus (hamster), Mustela (stoats), Pagophilus (a seal pup on the ice) and Setonix (a quokka and its young). Release each from the Spawn Matrix in all four elements and look from the broad side: the animal reads at once and its eyes show. The faces are holes on purpose, dark inside a bright ring. The crystal sits on the brow or between the two noses and nothing covers it. Two of two fresh judges named every one from a picture; nobody has seen them in Unity.
+11. Eyes now show on 280 creatures (same branch): each is a dark round hole through the head with a small light in it. Release an Equus, a Mustela, a Thalarctos and an Athene and look at the face from about 200 units, then from close up: no ragged edge round the hole, no hole that shows the far wall wrongly lit, and the eye stays with the head while the creature swims.
+12. Two hundred and ten new creatures drawn from in front (branch `claude/solid-creatures-111`; dogs, cats, farm animals, monkeys, owls and others). From the Spawn Matrix toy release a Beagle, a Samoyed, a Vanner, a Pteronura, a Rupicapra and a Silkie, and one of each in Charge, Mass and Space: can you name the animal from about 200 units, do the dark parts (a Dobermann's coat, a mask) read as dark and not as holes in it, and do ears, mane and paws move without coming away from the body? None of them has been opened in Unity.
 
 ## 🔴 Nuclei with working parts (`claude/cell-parts-5`, 2026-12-25, Garrett) — FILMED IN THE REAL GAME THROUGH AMOEBIUS, NOT OPENED IN UNITY, EDIT-MODE TESTS NOT RUN
 
@@ -8945,6 +8972,99 @@ Made and checked offline only; never run in Unity. Toy Box, Spawn Matrix, all fo
 192. **Deinotherium, Macrauchenia**: ride each in all four elements. Deinotherium in the Fauna Possession Lab: the trunk tips stay together and the tusks stay clear of the forelegs as it walks. Macrauchenia: the trunks stay at the heart and the toes do not cross the sting.
 193. **Corgi, Corythosaurus**: ride each in all four elements. Corgi in the Fauna Possession Lab: the ears stay apart and stiff while the short legs trot. Corythosaurus: the bills stay together, and the arms and hind legs do not cross as it walks.
 194. **Protoceratops, Hydrochoerus**: ride each in all four elements. Protoceratops in the Fauna Possession Lab: the frills keep clear of the shoulders as it walks. Hydrochoerus: a gap stays open between the two muzzles below the noses, seen from the side.
+195. **Crocuta, BullTerrier**: ride each in all four elements. Crocuta in the Fauna Possession Lab: the brush of a tail keeps clear of the hind legs as it lopes. BullTerrier: the level tail swings without crossing the prisms on the rump.
+196. **Dromedary, Pug**: ride each in all four elements. Dromedary in the Fauna Possession Lab: the neck keeps its curve and the long legs do not cross the sting as it paces. Pug: the curled tail stays a curl and clear of the rump.
+197. **Porker**: ride each in all four elements. Porker in the Fauna Possession Lab: the corkscrew tail stays a corkscrew as it wags, and the ears do not cross the face.
+198. **Scottie, Chrysocyon**: ride each in all four elements. Two of two fresh judges named both exactly at the first guess (Scottish terrier; maned wolf).
+199. **AfghanHound, Connochaetes**: ride each in all four elements. Two of two fresh judges named both at the first guess (Afghan hound; blue wildebeest).
+200. **Bulldog, Dilophosaurus**: ride each in all four elements. Two of two fresh judges named both exactly at the first guess (English bulldog; Dilophosaurus). Afterwards the crests were made a fifth lower, because both said they could pass for a frill.
+201. **Hammerkop, Marabou**: ride each in all four elements. Two of two fresh judges named both exactly at the first guess (hamerkop; marabou stork).
+202. **Curlew**: ride each in all four elements. Two of two fresh judges named it at the first guess (curlew), with ibis second. The head was rounded afterwards, because both asked where the bill ends.
+203. **Basset, Numida**: ride each in all four elements. Two of two fresh judges named both at the first guess (basset hound, sure 3; helmeted guineafowl).
+204. **RatKing**: ride each in all four elements. Two of two fresh judges named it at the first guess (a rat king), both sure 3.
+205. **Piranha**: ride each in all four elements. Two of two fresh judges named piranhas at the first guess in the second drawing, both sure it was fish (2 and 3) and only 1 to 2 sure of the species. In the first drawing one judge had said sea bream.
+206. **Himantopus, Allosaurus**: ride each in all four elements. Two of two fresh judges named each at the first guess. The stilt took three drawings (stork, stork, stilt; sure 2). The Allosaurus took a second one (a tall brow horn had made it Carnotaurus and Ceratosaurus); both judges were sure of a big theropod and only 1 of 3 sure of the genus.
+207. **Capra**: ride each in all four elements. Two of two fresh judges named an Alpine ibex at the first guess (sure 3 and 2). It had been drawn as a billy goat, and its text was corrected to the ibex; the shape did not change.
+208. **Pulex**: ride each in all four elements. Two of two fresh judges named a flea at the first guess in the first drawing, both sure 3.
+209. **Argyropelecus, Gammarus**: ride each in all four elements. Two of two fresh judges named both to the genus at the first guess in the first drawing (hatchetfish sure 3 and 3, amphipod sure 2 and 2).
+210. **Coryphaena, Selene**: ride each in all four elements. Two of two fresh judges named each at the first guess. The lookdown passed in its first drawing (sure 2 and 2); the mahi-mahi in its second (sure 2 and 2; in the first, too short and deep, one judge had said sea bream).
+211. **Oncorhynchus, Chitala**: ride each in all four elements. Two of two fresh judges named each at the first guess in the first judging (knifefish to the species, sure 3 and 3; salmon sure 2 and 2). Both said pink salmon where it had been written up as a sockeye, so its text was corrected; the shape did not change.
+212. **Xiphophorus, Macrosiphum**: ride each in all four elements. Two of two fresh judges named each at the first guess in the first judging (swordtail sure 3 and 3, aphid sure 2 and 3). Both found the aphid's pipes too fat; they were slimmed by about 40 percent afterwards and not judged again.
+213. **Umbonia, Osteoglossum**: ride each in all four elements. Two of two fresh judges named each at the first guess in the first judging (treehopper sure 3 and 3, both to the species; arowana sure 2 and 2, both said the Asian one where the silver one was meant). Both found the arowana's tail an empty ring; three rays were added afterwards and not judged again.
+214. **Gasterosteus**: ride each in all four elements. Two of two fresh judges named it at the first guess in the first judging, sure 3 and 3, both to the species.
+215. **Poecilia, Ephemera**: ride each in all four elements. Two of two fresh judges named each at the first guess in the first judging (guppy sure 3 and 3; mayfly nymph sure 3 and 2). Both said the nymph's gills could be taken for swimming legs, because they stand on the back.
+216. **Rhaphidophora, Perca**: ride each in all four elements. Two of two fresh judges named each at the first guess in the first judging (cave cricket sure 3 and 3, perch sure 2 and 2). Both found the perch's rear fins empty loops; a ray was added to each afterwards and not judged again.
+217. **Tettigonia**: ride each in all four elements. Two of two fresh judges named it at the first guess in the first judging, sure 3 and 3.
+218. **Abudefduf**: ride each in all four elements. Two of two fresh judges named it to the species at the first guess in the third judging, sure 1 and 1 of the species and 2 and 2 of a barred reef fish. The first two judgings had it nose to nose and failed: bluegill and kissing gourami.
+219. **Anoplogaster, Cheilinus**: ride each in all four elements. Two of two fresh judges named each at the first guess (sure 2 every time). Both had failed three judgings nose to nose and were dropped; tail to tail they passed in the first.
+220. **Rynchops**: ride each in all four elements. Two of two fresh judges named it at the first guess (sure 3 and 2). It had been dropped after three judgings in flight with the bill at the heart; standing, facing out, it passed in the first.
+221. **Recurvirostra, Phorusrhacos**: ride each in all four elements. Two of two fresh judges named each at the first guess in the first judging of this pose (avocet sure 3 and 3, terror bird sure 2 and 2). Both had been dropped after failing bill to bill. The terror bird's jaw was closed on to its throat and one line taken off the avocet's wing afterwards, not judged again.
+222. **Platybelodon**: ride each in all four elements. Two of two fresh judges named it at the first guess (sure 2 and 2). It had been dropped after three judgings in an older pose.
+223. **Rhynchocyon**: ride each in all four elements. Two of two fresh judges named it at the first guess (sure 2 and 2) on the second drawing; on the first, one of two said aardvark. Both found the ears hard to read.
+224. **Arsinoitherium**: ride each in all four elements. Two of two fresh judges named it at the first guess (sure 3 and 2). It had been dropped in an older pose. Both found the feet or horn plates the vaguest part.
+225. **Ouranosaurus, Oviraptor**: ride each in all four elements. Two of two fresh judges named both at the first guess (all sure 2). Both had been dropped in an older pose. Weak spots they named: the Oviraptor's crest does not show as one, and the Ouranosaurus's four legs look alike.
+226. **Gorilla**: ride each in all four elements. Two of two fresh judges named it at the first guess (sure 2 and 2) on the second drawing in this pose. On the first, both said musk ox, because its small ears looked like drooping horns. It had been dropped in an older pose. Both found the wire hind legs hard to read.
+227. **Okapia, Chalicotherium**: ride each in all four elements. Two of two fresh judges named both at the first guess (okapi sure 3 and 3, Chalicotherium sure 2 and 2). The Chalicotherium took three drawings: the judges first said mandrill, then horse, until its claws stood apart from the arm. Weak spots they named: the okapi's front legs are bare outlines, and the Chalicotherium's hind legs tangle with its claws.
+228. **Chromobotia, Vanellus**: ride each in all four elements. Two of two fresh judges named both at the first guess on the first drawing (clown loach sure 3 and 3, lapwing sure 2 and 2). Weak spots they named: the lapwing's bill is thin and splits when seen from ahead, and the loach's tails merge at the heart.
+229. **Nycticorax, Equetus**: ride each in all four elements. Two of two fresh judges named both at the first guess on the first drawing, down to the species (night heron sure 3 and 3, jackknife fish sure 3 and 2). Weak spots they named: the heron's bill is webbed like its cap and merges with it, and the fish's eye and mouth are small.
+230. **Ephippiorhynchus**: ride each in all four elements. Two of two fresh judges named it to the species at the first guess on the first drawing (sure 2 and 2). Weak spots they named: the saddle could be an eye or a crest, and the head barely parts from the neck. Emperor penguins and shelducks were tried beside it and dropped after three judgings each (hummingbird, hornbill).
+231. **Hyaena, Micrurus**: ride each in all four elements. Two of two fresh judges named the striped hyena to the species at the first guess (sure 2 and 2, aardwolf second both times). The snake was a coral snake to one and a banded krait to the other, each with the other's answer second; both are ringed snakes and both words were accepted before the judging, since one colour cannot tell them apart. Weak spots they named: the hyena's ears sit low on the neck and its hind legs tangle at the join. Sable antelopes were tried first and dropped: both judges said ibex, and the game has ibexes.
+232. **Leptinotarsa**: ride each in all four elements. Two of two fresh judges named it to the species at the first guess on the first drawing (sure 2 and 2). Both said the body was too long and narrow for a potato beetle, so the wing cases were made wider and the legs shorter afterwards; that rounder body passed every body law but was not judged again. Oystercatchers were drawn beside it, judged twice and dropped: snipe and woodcock, then hummingbird and stork.
+233. **Rosalia**: ride each in all four elements. Two of two fresh judges said longhorn beetle at the first guess on the first drawing and both offered Rosalia by name (sure 2 and 2; cockroach second both times). Weak spot they named: the head and collar are a vague narrow outline.
+234. **Nephrops**: ride each in all four elements. Drawn first as a banded coral shrimp: both judges said Norway lobster. The game had none, so it was redrawn as one (four pairs of legs, a real tail fan, a solid shield, narrower claws) with its accepted words written down before a second judging: two of two fresh judges named it to the species at the first guess (sure 3 and 3). Weak spot they named: the tail fans tangle where the two bodies meet. Chipmunks were drawn beside it and dropped: with stripes floating inside an open outline nobody could find the head.
+235. **Goliathus**: ride each in all four elements. First judging: cockchafer and June beetle, sure 1 and 1. The shield was made broader and the head shorter; second judging, two fresh judges: cockchafer or June beetle, and scarab beetle (sure 2 and 1). All of these are the goliath's own family, and scarab, chafer and flower beetle were accepted before either judging; June beetle was written down only after the first. Nobody has said goliath: at one size and in one colour it is a large scarab. Weak spots they named: tiny feelers and middle legs.
+236. **Bombus, Nicrophorus**: ride each in all four elements. Two of two fresh judges named both to the exact species at the first guess on the first drawing: buff-tailed bumblebee, Bombus terrestris (sure 3 and 3) and sexton beetle, Nicrophorus (sure 2 and 2). Weak spots they named: the sexton beetle has no split down its wing cases, and the knobs on its feelers are square like flags.
+237. **Pyrrhocoris, Episyrphus**: ride each in all four elements. Two of two fresh judges named both to the species at the first guess on the first drawing: firebug, Pyrrhocoris apterus (sure 3 and 3, both added 'a mating pair joined tail to tail') and hoverfly (sure 2 and 2, one said Episyrphus balteatus). Weak spots they named: the hoverfly's tail tip is pinched to one side where it meets the heart, and its back is empty.
+238. **Aglais, Vanessa**: ride each in all four elements. Two of two fresh judges named both to the species at the first guess: European peacock (sure 2 and 3, buckeye second) and red admiral (sure 3 and 2, white admiral second). Weak spots they named: the red admiral's wingtip patches are a scribble, and the white prisms sit on one side only and look stray.
+239. **Zygaena, Heliconius**: ride each in all four elements. Two of two fresh judges named both at the first guess: burnet moth (sure 2 and 2; both said six-spot, and it is drawn as the five-spot, because the sixth pair of spots went over the vertex budget) and zebra longwing (sure 2 and 2). Weak spots they named: the burnet's head and collar are one cone and the closed outline could be a beetle's.
+240. **Trichius, Cicindela**: ride each in all four elements. Two of two fresh judges named both at the first guess: bee beetle (sure 2 and 2) and tiger beetle (sure 3 and 3). In the same change Leptinotarsa, Rosalia, Nephrops, Goliathus, Bombus, Nicrophorus, Pyrrhocoris, Episyrphus, Aglais, Vanessa, Zygaena and Heliconius got depth (a domed back, bands over it, a belly, wings in a V), and Leptinotarsa a rounder outline: look at each from the side and from ahead too. Judged again: both named ten of those twelve; Nephrops was once a crayfish (Norway lobster second) and Goliathus once a cockchafer. Weak spots they named: Zygaena is still thin from ahead, and the bee's and the hoverfly's bellies are one open hoop.
+241. **Clytus, Galathea, Melolontha, Anthocharis, Porcellana**: ride each in all four elements. Two of two fresh judges named all five at the first guess: wasp beetle, cockchafer and orange tip at the first drawing (sure 2 and 2), squat lobster (sure 2 and 2) and porcelain crab (sure 1 and 1) at the second. Weak spots they named: the cockchafer's fans can be antlers, and the crab's long feelers cross in front of its claws and can be fingers.
+242. **Ocypus, Polygonia, Corixa**: ride each in all four elements. Two of two fresh judges named all three at the first guess: rove beetle (sure 2 and 2, one said devil's coach horse) and water boatman (sure 2 and 2) at the first drawing, comma butterfly (sure 2 and 2) at the second. Weak spots they named: the coach horse's jaws are hard to see, and the comma's blotches hang on stalks.
+243. **Eretmochelys, Portunus, Misumena**: ride each in all four elements. Two of two fresh judges named all three at the first guess of the first drawing, to the species: hawksbill turtle, blue swimming crab and goldenrod crab spider (sure 2 and 2 each). Weak spots they named: the hawksbill's neck is long and its flippers are thin loops, and the crabs' paddles meet at the mirror line.
+244. **Pristiophorus, Polyphylla**: ride each in all four elements. Two of two fresh judges named both at the first guess of the first drawing, sure 3 and 3 each: sawshark (one said longnose sawshark) and ten-lined June beetle. A red king crab and a flat-backed millipede drawn beside them did not read (spider crab, centipede, ragworm) and are not in the game.
+245. **Bombylius, Platymeris, Laticauda, Alaus**: ride each in all four elements. Two of two fresh judges named each at the first guess of the drawing that is in: the click beetle at the first drawing (sure 3 and 2), the assassin bug and the sea krait at the second (sure 2 and 2, 2 and 2), the bee fly at the third (sure 3 and 2). Before that the bee fly read as a backswimmer and the assassin bug as a weevil. Weak spots: no judge could find the sea krait's head.
+246. **Graphosoma, Leptoglossus**: ride each in all four elements. Two of two fresh judges named both at the first guess: the leaf-footed bug at the first drawing (sure 2 and 3), the striped shield bug at the second (sure 1 and 1; the first drawing, stripes only, read as a Colorado potato beetle to both). Weak spot: the shield bug's head is a blank arch.
+247. **Bitis, Alpheus**: ride each in all four elements. The pistol shrimp was named by two of two fresh judges at the first drawing (sure 2 and 3). The viper at the second drawing: one said Gaboon viper, the other rhinoceros viper, its nearest relative (sure 1 and 1); at the first drawing one of two said Gaboon viper and the other an earwig, because the head was an empty loop. A giant horntail drawn three times read as a wasp, an ichneumon and a mayfly and is not in the game.
+248. **Latrodectus, Argiope, Salamandra, Blaberus**: ride each in all four elements. Two of two fresh judges named all four at the first guess of the first drawing: black widow (sure 3 and 3), wasp spider to the species (3 and 3), fire salamander (2 and 2) and cockroach (2 and 2; German and American, neither said death's-head). Weak spots: the salamander's tail thins to nothing at the join, and the roach's shield can be taken for a head with two eyes.
+249. **Dendrobates, Eupoecila, Automeris**: ride each in all four elements. Two of two fresh judges named all three to the species at the first guess of the first drawing: dyeing poison dart frog (sure 2 and 2), fiddler beetle (3 and 2) and io moth (2 and 2). Weak spots: the moth's feathered feelers look like twigs, and its eyespots hang on stalks.
+250. **Histriophoca, Saturnia**: ride each in all four elements. Two of two fresh judges named both to the species at the first guess: ribbon seal (sure 3 and 3) and emperor moth (2 and 2). Weak spot: the moth's eyes hang on threads and look like leaves on stalks. A man-faced bug drawn beside them read as a firebug and a sexton beetle, both of which are in the game already, and is not in.
+251. **Eresus, Eurytides**: ride each in all four elements. Two of two fresh judges named both to the species at the first guess: ladybird spider (sure 2 and 2) and zebra swallowtail (2 and 2). Weak spots: the spider's spots look like paddles on stalks, and the butterfly's small head is lost at the join.
+252. **Astrochelys, Diaethria**: ride each in all four elements. The butterfly: two of two fresh judges at the first guess, to the species (sure 3 and 3). The tortoise: both said Indian star tortoise first and radiated tortoise second (the two carry the same star), so the animal is certain and the species is not. Its first drawing, from above, was read as a pond turtle by two others. Weak spot: the butterfly's front wing can read as a loose loop.
+253. **Kallima**: ride each in all four elements. Two of two fresh judges named it at the first guess, to the species (sure 2 and 2). Weak spot: the thin body in front of the leaf is a forked line.
+254. **Acromyrmex**: ride each in all four elements. Two of two fresh judges named it at the first guess (leafcutter ant carrying a leaf, sure 3 and 3). Weak spot: the leaf hangs on a thin stalk and could pass for a wing.
+255. **Xiphias**: ride each in all four elements. Two of two fresh judges named it at the first guess (sure 2 and 2), at the second drawing: tail to tail, the tails tangled at the join and two others read a long-snouted ichthyosaur. Weak spot: the sword is as thick as a neck where the two meet.
+256. **Holstein, Dalmatian**: ride each in all four elements. Two of two fresh judges named both at the first guess, to the breed: Holstein (sure 3 and 2) and Dalmatian (2 and 2). Both said the dog's four equal spots in a row hung like leaves on stalks, so there are now seven, of three sizes, from the back and the belly; that last drawing was not judged again.
+257. **Lynx**: ride each in all four elements. Two of two fresh judges named it at the first guess (Iberian lynx, sure 2 and 2), at the third drawing: with long solid ears and looped legs two others saw a double-headed eagle, because two solid ears side by side are an open beak. Weak spots: no short tail can be seen, and the muzzle is a little long.
+258. **Pinto**: ride each in all four elements. Two of two fresh judges named it at the first guess, to the coat: pinto horse (sure 2 and 2). Weak spots: the tail is short, thin and held up, and the muzzle can look like a bent limb.
+259. **Markhor**: ride each in all four elements. Two of two fresh judges named it at the first guess, to the species (sure 3 and 3).
+260. **Nasua**: ride each in all four elements. Two of two fresh judges named it at the first guess (coati, sure 2 and 2). Weak spot: the ear can look like a small horn.
+261. **Cardinalis**: ride each in all four elements. Two of two fresh judges named it at the first guess (northern cardinal, sure 2 and 2). Weak spot: the beak is a few lines beside the solid mask.
+262. **Attacus, Sphyraena**: ride each in all four elements. Two of two fresh judges named each at the first guess (Atlas moth, sure 3 and 3; great barracuda, sure 3 and 2). After the judging the moth's body was carried on to the head, as both judges asked; that version was filmed, not judged again. Weak spot: the barracuda's short bars can read as more fins.
+263. **Pandinus**: ride each in all four elements. Two of two fresh judges named it at the first guess (emperor scorpion, sure 3 and 3). Both missed the eighth leg, so one belly ring was taken off and the fourth pair of legs put on; that version was filmed, not judged again.
+264. **Prionotus**: ride each in all four elements. Two of two fresh judges named it at the first guess (sea robin, sure 2 and 2), at the third drawing. Weak spot: the four tail fans crowd the middle.
+265. **Columba, Carduelis**: ride each in all four elements. Two of two fresh judges named each at the first guess (European goldfinch, sure 1 and 1; rock pigeon, sure 2 and 2, at its second drawing). The goldfinch was given an eye after the judging; that version was checked, not judged again.
+266. **Cyanocitta**: ride each in all four elements. Two of two fresh judges named it at the first guess (blue jay, sure 2 and 2). Weak spot: the lines of the face tangle.
+267. **Troglodytes, Melopsittacus**: ride each in all four elements. Two of two fresh judges named each at the first guess (Eurasian wren, sure 2 and 1; budgerigar, sure 2 and 2, at its second drawing). The wren's eye was moved off its stripe after the judging; that version was filmed, not judged again. Weak spot: the budgerigar's solid beak can read as a crest.
+268. **Charadrius, Taeniopygia**: ride each in all four elements. Two of two fresh judges named each at the first guess (killdeer, sure 3 and 3; zebra finch, sure 1 and 1, at its second drawing).
+269. **Mellivora**: ride each in all four elements. Two of two fresh judges named it at the first guess (honey badger, sure 2 and 2). Weak spot: the ear and the muzzle are small.
+270. **Alectoris, Genetta**: ride each in all four elements. Two of two fresh judges named each at the first guess (chukar partridge, sure 3 and 2; common genet, sure 2 and 2). Weak spot: the genet's spots read as ticks.
+271. **Loxia, Synchiropus**: ride each in all four elements. Two of two fresh judges named each at the first guess (red crossbill, sure 3 and 3; mandarinfish, sure 2 and 2). Weak spots: both tails are pinched thin at the heart, and the crossbill's eye sits on a stalk.
+272. **Macrotis, Ceratosaurus**: ride each in all four elements. Two of two fresh judges named each at the first guess (bilby, sure 2 and 2, at the second drawing; Ceratosaurus, sure 3 and 2). Weak spots: the Ceratosaurus's teeth tangle with the edge of its mouth.
+273. **Cephalopterus**: ride each in all four elements. Two of two fresh judges named it at the first guess (long-wattled umbrellabird, sure 3 and 2). Weak spot: the sleeve joins the breast where a foreleg would.
+274. **Spatula**: ride each in all four elements. Two of two fresh judges named it at the first guess (northern shoveler, sure 2 and 2, at the second drawing). Weak spot: the short line that holds the eye comes from the back of the crown.
+275. **Eublepharis, Alytes**: ride each in all four elements. Two of two fresh judges named each at the first guess (leopard gecko, sure 2 and 2; common midwife toad with its eggs, sure 2 and 2). Weak spots: the gecko's spots read as bow ties, and the eggs are five-sided.
+276. **Tiktaalik**: ride each in all four elements. Two of two fresh judges named it at the first guess, as Tiktaalik roseae (sure 3 and 3, at the first drawing). Weak spot: the tail pinches to nothing at the heart.
+277. **Baryonyx, Psittacosaurus**: ride each in all four elements. Two of two fresh judges named each at the first guess (Baryonyx, sure 2 and 2; Psittacosaurus, sure 2 and 2, both at the first drawing). Weak spots: Baryonyx's teeth tangle in the narrow mouth, and the arms of Psittacosaurus are thin.
+278. **Lambeosaurus, Einiosaurus**: ride each in all four elements. Two of two fresh judges named each at the first guess (Lambeosaurus, sure 2 and 2; Einiosaurus, sure 3 and 2, both at the first drawing). Weak spots: Lambeosaurus's bill looks a little like a crocodile's, and the frill of Einiosaurus is only its edge.
+279. **Uintatherium**: ride each in all four elements. Two of two fresh judges named it at the first guess (Uintatherium, sure 3 and 3, at the first drawing). Weak spot: the thin line of the mouth sits close to the sabre tooth.
+280. **Kelenken**: ride each in all four elements. Two of two fresh judges named it at the first guess, at the second drawing (terror bird, sure 2 and 2, one of them naming Kelenken). Weak spot: the neck is as thick as the body, so the bird is one even tube.
+281. **Pterodaustro**: ride each in all four elements. Two of two fresh judges named it exactly at the first drawing (sure 2 and 2). Weak spot: the small folded wing could be feathers or skin.
+282. **Saddleback**: ride each in all four elements. Two of two fresh judges named the breed at the first guess, sure 3 and 3 (British Saddleback). Weak spot: the curled tail is an odd loose loop.
+283. **Giardia**: ride it in all four elements. Two of two fresh judges named it at the first guess, sure 3, at the first drawing. One judge said Giardia became clear only after seeing the other picture was a microbe.
+284. **Cyclops, Euglena, Nauplius**: ride each in all four elements. Two of two fresh judges named all three at the first guess (Cyclops 3 and 3 at the second drawing, Euglena 3 and 3 at the second, barnacle nauplius 2 and 2 at the first). The three were judged together, so each judge knew it was looking at pond and sea life.
+285. **Trochophore, Zoea**: ride each in all four elements. Two of two fresh judges named both at the first guess and the first drawing (crab zoea 3 and 3, trochophore 3 and 2). Weak spots: the fork of the zoea's tail is lost at the heart, and the trochophore's gut hangs loose.
+286. **Didinium, Noctiluca**: ride each in all four elements. Two of two fresh judges named both at the first guess and the first drawing (Didinium 3 and 3, Noctiluca 2 and 3), and one gave the species of each. They were judged together with a snail larva, so the judges knew the scale of the thing.
+287. **Highland, Asinus**: ride each in all four elements. Two of two fresh judges named the donkey at the first guess (sure 2 and 2). The Highland cow was named by one and called a yak by the other, with Highland cattle second; yak was on the list of accepted words before the judging. Its belly hair was then shortened, because both lost the legs in it. Does the skirt of hair still hide the legs in motion?
 
 ## 🔴 Crocodile, Crayfish, Koi, WeaverBird, FanWorm, Platypus, WaterStrider, Sawfish, StarMole, LeafInsect and Armadillo (2026-12-24)
 
@@ -8977,6 +9097,2613 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 1. **SeaPalm**: about 970 prisms. Do the roots sit on the ground where the stand is sown on a slope?
 2. **Aeonium**: two forking trees, all foliage in flat dishes at the tips. Do the dishes stay on their stems when a stem is cut below them?
 3. **OldManCactus**: about 1,280 prisms, 1,000 of them beard, close together. Does a stand of six hold its frame rate? Does it still look shaggy from 300 units, or like a plain column?
+
+## 🔴 Beetroot, Gladiolus, RedHotPoker, DogRose, Redcurrant, Honeysuckle, BeeOrchid, Cornflower (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Beetroot** is half a beetroot with its rings, **Gladiolus** a spike of flowers and **RedHotPoker** three torches over grass. Do the dark rings of the beetroot stay open when it is full grown?
+2. **DogRose** is one wide open flower, **Redcurrant** three strings of berries on a twig, **Honeysuckle** a wheel of split trumpets, **BeeOrchid** three wings behind a furry ball and **Cornflower** a toothed ruff on a scaled cup. Do the threads of the Honeysuckle show from 200 units?
+
+## 🔴 Rowan, Rice, Larch, GumSprig (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Rowan** hangs a loose bunch of berries under feathered leaves, **Rice** bows three heavy ears, **Larch** carries tufts and upright cones along a bare twig and **GumSprig** hangs sickle leaves round its blossom and nuts. Do the Rice's grains and the Larch's needles show from 200 units?
+
+## 🔴 Yew, Wattle, DatePalm (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Yew** is a twig with comb needles and open cups, **Wattle** a spray of puffs over twice-cut feathers, **DatePalm** a whole palm with five bunches of dates. Do the Wattle's fine leaves show from 200 units, and can you see the seed in the Yew's cups?
+
+## 🔴 Lychee, PeachHalf, Okra (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Lychee** is a tight bunch of knobbly fruit, one opened to its stone, **PeachHalf** a cut half with a hollow stone round the crystal, and **Okra** two pods with one five-sided slice between them. Does the opened lychee read, with sky behind its stone?
+
+## 🔴 Gooseberry, Violet, Vanilla (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Gooseberry** hangs three striped globes under a thorny twig, **Violet** is one flower over heart-shaped leaves and **Vanilla** a zigzag vine with one orchid and a bunch of pods. Do the Gooseberry's open globes read as fruit from 200 units?
+
+## 🔴 Conker, Jackfruit (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Conker** is a nut in its split husk under one seven-fingered leaf and **Jackfruit** a whole tree with fruit on its trunk. Is the Jackfruit's crown full enough from below?
+
+## 🔴 Cucumber, Foxtail, Nasturtium, MotherOfThousands, Tamarind, Bougainvillea, Chrysanthemum, Trillium (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Cucumber** is one cut fruit with its slice hanging under it and **Foxtail** three nodding bristly heads. Does the thread between fruit and slice look deliberate?
+2. **Nasturtium**: do the round leaves read as solid plates with dark veins, not as wheels? **MotherOfThousands** carries a small plant at every notch of every leaf.
+3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
+4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
+
+## 🔴 FloatsOnItsBackbone, CleanThroughTheNotch, ParrotInTheMiddle, PullsShutSpringsOpen, LungsUnderTheTail (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **FloatsOnItsBackbone**: does the part in the frame read as the cuttlefish's bone, not as a building?
+2. **CleanThroughTheNotch**: does the head read as a bee's, and can you follow the feeler through the notch?
+3. **ParrotInTheMiddle**: do the two halves in the frame read as one hooked beak?
+4. **PullsShutSpringsOpen**: does the upper shell read as a shut scallop, not as an eye?
+5. **LungsUnderTheTail**: does the animal read as a woodlouse, not as an armadillo?
+
+## 🔴 ColourByTheRow, TwoThumbsAHand, OneWayDown, MoreEyeThanBrain, HeadWaitsForTheFeet, TearHere (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **ColourByTheRow**: does the top read as a peacock's feather, not as a sun or a flower?
+2. **TwoThumbsAHand**: can you see two thumbs on one side, not an ordinary spread hand?
+3. **OneWayDown**: does the swimmer read as a turtle, and do the spines clearly point down?
+4. **MoreEyeThanBrain**: does the small lump behind the eye read as a brain?
+5. **HeadWaitsForTheFeet**: does it read as one hen in three steps, not three birds on each other's backs?
+6. **TearHere**: do the parts in the frame read as tail bones, with the crack in the middle one?
+
+## 🔴 LunchPackedByItsMother, FoldsOnAFly, SwallowsNothingButDinner, TastesTheSeaWithATooth, GrowsFromTheOtherEnd, HearsWithItsLegHairs (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **LunchPackedByItsMother**: does the cob read as maize, or as a squid?
+2. **FoldsOnAFly**: does the lower part read as the mantis's own arm, not as a crocodile's jaws?
+3. **SwallowsNothingButDinner**: can you follow the air from the nostril round behind the flap?
+4. **TastesTheSeaWithATooth**: does the cut tusk read as a tooth with tubes, not as a wheel?
+5. **GrowsFromTheOtherEnd**: does the head read as a cow's, and the three tufts as one tuft in three ages?
+6. **HearsWithItsLegHairs**: does the bent hair read as the same hair moved by the air?
+
+## 🔴 SkinnySoItLasts, SnapsOffInYou, LightAndUnbent, EatsItTwice, PuffsUpAgainstTheCold, FiveThingsToSay (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **SkinnySoItLasts**: does the half moon read as a cut needle, not as a smile?
+2. **SnapsOffInYou**: does the hair read as a needle on a bulb, not as a flask?
+3. **LightAndUnbent**: is the hedgehog's body missing something under its spines?
+4. **EatsItTwice**: can you follow the food from mouth to tail?
+5. **PuffsUpAgainstTheCold**: does the short muscle read as pulling the hair up?
+6. **FiveThingsToSay**: does the mouth read as a mouth at once?
+
+## 🔴 GlittersWithWater, CombsForItsDinner, SquatsToHoldOn, LeaveItLying, BreathesThroughTheWall, WearsItsOwnSunscreen (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **GlittersWithWater**: do the three bladders read as part of the leaf, not as balls on a wall?
+2. **CombsForItsDinner**: does the saw read as one solid saw, or as a ladder?
+3. **SquatsToHoldOn**: is the bird on the right clearly asleep, with its bill in its back?
+4. **LeaveItLying**: does the spine read as one barbed blade, not as a feather?
+5. **BreathesThroughTheWall**: do the shell's columns read as a cut wall with two pores?
+6. **WearsItsOwnSunscreen**: do the drops read as drops, not as flames?
+
+## 🔴 SnowTyres, KeepsTheDesertOut, OneHairAtATime, SingsWithoutBreathing, OnlyTheRimIsAlive, KnowsWhichWayIsUp (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **SnowTyres**: does the bear read as a polar bear, and the round frame as the sole of its paw?
+2. **KeepsTheDesertOut**: do the two rows of lashes read as long lashes, not as rays?
+3. **OneHairAtATime**: does the claw read as closing round one hair?
+4. **SingsWithoutBreathing**: does the whale read as hanging head down, and the three arcs as sound?
+5. **OnlyTheRimIsAlive**: does the disc read as a cut trunk, not as a cog wheel?
+6. **KnowsWhichWayIsUp**: do the frame's lines hide the jellyfish's arms?
+
+## 🔴 CannotTakeItBack, BuiltOfLittleRooms, SoupThroughAComb, ThreeGenerationsAboard, MakesItsOwnPlaster, HooksForShoes (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **CannotTakeItBack**: does the round frame read as a barbed sting in skin, or as a flower with roots?
+2. **BuiltOfLittleRooms**: do the cells read as bricks with a kernel in each?
+3. **SoupThroughAComb**: do the three rings under the comb read as small water creatures?
+4. **ThreeGenerationsAboard**: does the ring at the top read as a young one being born, not as the mother's head?
+5. **MakesItsOwnPlaster**: do the four bones read as one bone mending from left to right?
+6. **HooksForShoes**: can you tell the stumpy feet from the pointed ones on the caterpillar?
+
+## 🔴 HearsWithItsKnees, LongerInside, WetAndStillHolds, PinchedOut, CombsWithItsMouth, WalksOnItsToes (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **HearsWithItsKnees**: do the three arcs beside the leg read as sound coming in?
+2. **LongerInside**: can you follow the pangolin's tongue from the ants back to its root behind the ribs?
+3. **WetAndStillHolds**: does the round frame read as one toe of the frog, or as a flask?
+4. **PinchedOut**: does the round frame read as an open seed pod, or as a second flower?
+5. **CombsWithItsMouth**: does the tongue read as the cat's tongue, or as a tag on a collar?
+6. **WalksOnItsToes**: does the wedge of small tiles behind the toe bones read as a soft cushion?
+
+## 🔴 WatchesTheSky, WearsItsFlower, CarriedIndoors, RidesItsOwnRing, HangsWhereItLikes, TakesABusUpstream (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **WatchesTheSky**: is the small ring in the middle of the lizard's head easy to find from flying distance?
+2. **WearsItsFlower**: do the open and the filled flower read as a pale and a deep coloured one?
+3. **CarriedIndoors**: does the insect at the upper right read as a young stick insect, or as a fence?
+4. **RidesItsOwnRing**: do the two curls over the seed read as moving air, or as eyes?
+5. **HangsWhereItLikes**: is it clear that the filled shape inside the upper fish is gas?
+6. **TakesABusUpstream**: do the two round things on the gill read as tiny shells?
+
+## 🔴 OpensOnThePull, SmellsLikeSupper, ForkedForNectar, HoldsAgainstTheRiver, FurlsItsSail, GripsBySkin (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **OpensOnThePull**: do the two oars read as spread on the pull and closed on the way back?
+2. **SmellsLikeSupper**: does the tall flower read as a corpse flower, with beetles coming to it?
+3. **ForkedForNectar**: does the round frame read as a tongue tip in two fringed halves?
+4. **HoldsAgainstTheRiver**: does the fish read as seen from below, holding on by a cup on its belly?
+5. **FurlsItsSail**: are the two fish the same one, sail up and sail folded?
+6. **GripsBySkin**: does the round frame read as one of the barnacles on the whale's chin, cut open?
+
+## 🔴 TakesTheDog, BreathesOutAndGoes, FourCoatsDeep, BricksAndMortar, WalksOnItsRibs, PumpsItsLegsStraight (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **TakesTheDog**: do the spiky balls read as stuck in the dog's coat, not as something inside the dog?
+2. **BreathesOutAndGoes**: does the lower picture read as shooting forward on a jet of water?
+3. **FourCoatsDeep**: can you count four layers in the round part: feathers, down, skin and fat?
+4. **BricksAndMortar**: does the shell above read as an open oyster, or as a letter C?
+5. **WalksOnItsRibs**: do the belly scales seem to catch on the stony ground?
+6. **PumpsItsLegsStraight**: is it clear that the second spider is dead, on its back with its legs folded?
+
+## 🔴 PlugsItsOwnLeak, LandsOnItsFeetAnyhow, ZippedTogether, YearsInAScale, CarriesItsOwnOil, EyesOfStone (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **PlugsItsOwnLeak**: does the tree read as a pine, or as a power pylon? Is the round part clearly wood, not a flower?
+2. **LandsOnItsFeetAnyhow**: can you tell that both pictures are one beetle, before and after the click?
+3. **ZippedTogether**: do the two half pipes read as the cut end of the coiled straw above?
+4. **YearsInAScale**: do the narrow and the wide rings show as two different times of the fish's life?
+5. **CarriesItsOwnOil**: does the duck's head read as bent back to its tail?
+6. **EyesOfStone**: does the oval above read as an armoured animal on a rock?
+
+## 🔴 LongThinShortFat, AimsWhereItIsNot, SwallowsWithItsEyes, SmellsWithTheFarEnd, SpineOnABall, OneEarHigher (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **LongThinShortFat**: does it read as one worm at three moments, or as three worms?
+2. **AimsWhereItIsNot**: is the dotted beetle clearly the one that is not there?
+3. **SwallowsWithItsEyes**: does the eye seem to sink into the mouth and push the cricket along?
+4. **SmellsWithTheFarEnd**: can you see the nostril near the very end of the bill, just above the worm?
+5. **SpineOnABall**: does the top read as a sea urchin, or as a sun?
+6. **OneEarHigher**: can you see that the two slits beside the owl's eyes are not level?
+
+## 🔴 ToothForTooth, TenThousandTeeth, CriesSalt, FollowsTheSwirl, LeafTwigOrSkin, FoldsLikeAPenknife (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **ToothForTooth**: do the two round ends in the lower part read as toothed wheels that mesh?
+2. **TenThousandTeeth**: does the long ribbon of small bent teeth read as belonging to the snail?
+3. **CriesSalt**: can you see the gland above the gull's eye, and the drops falling from its bill?
+4. **FollowsTheSwirl**: do the whirls lead from the seal's whiskers to the small fish?
+5. **LeafTwigOrSkin**: is it clear that the three pictures below belong to the three plants above?
+6. **FoldsLikeAPenknife**: does the long curved piece in the lower mouth read as a fang, not a tongue?
+
+## 🔴 KeepsItsBreath, NobodyHeardIt, WroteItAllDown, EyesInAJar, SquareIsBetter, FourWingsOrTwo (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **KeepsItsBreath**: do the scrolls in the round frame read as the inside of the camel's nose, or does the camel seem to stand on a wheel?
+2. **NobodyHeardIt**: can you see the comb along the feather's front edge and the fringe behind?
+3. **WroteItAllDown**: does each of the four signs lead to its own ring (seed to the middle, rain to a wide one, sun to the narrow band, flame to the scar)?
+4. **EyesInAJar**: do the two tubes under the clear dome read as eyes looking up at the jellyfish?
+5. **SquareIsBetter**: is it a seahorse, not a crested bird, and is the square its tail cut across?
+6. **FourWingsOrTwo**: do the four hooks on the hind wing catch over the rolled edge of the fore wing?
+
+## 🔴 LivingBattery, HangsOnByTheHead, NoGlueJustSea, LetsNothingFall, BuiltFromBelow, CrumpledOnPurpose (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **LivingBattery**: does the round body read as a ray seen from above, or as a magnifying glass?
+2. **HangsOnByTheHead**: can you see the small fish under the shark, and that the big head below with the slatted oval is its own?
+3. **NoGlueJustSea**: do the two boxes read as one sucker slack and then pulled up?
+4. **LetsNothingFall**: is it a giraffe with its head down (not an elephant), with three pairs of flaps shut in the vein?
+5. **BuiltFromBelow**: does it read as a great leaf turned over, with the stalk coming toward you?
+6. **CrumpledOnPurpose**: is the zigzag below clearly one wing of the dragonfly cut across, with small whirls in its folds?
+
+## 🔴 NoBlueInIt, QuickerThanABlink, StarchFallsFirst, SecondChanceLight, FeelsYouComing, WalksOverItsDinner (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NoBlueInIt**: do the three stepped ridges in the round frame read as part of the wing, or as fir trees?
+2. **QuickerThanABlink**: is it a water plant with two traps, one shut with a water flea outside and one sprung with the flea inside?
+3. **StarchFallsFirst**: do the small grains lie on the lowest wall in both round frames, and does the second root bend down?
+4. **SecondChanceLight**: does the light go in at the front of the cat's eye and come back out beside itself?
+5. **FeelsYouComing**: does the strip below read as a stretch of the line on the fish's side, with two soft domes in it?
+6. **WalksOverItsDinner**: is it a snake's skull twice, the lower one gaping round an egg?
+
+## 🔴 TenThousandLittleUmbrellas, ItWasYellowAllAlong, SmoothOneWay, FortyThousandMuscles, StrongWhereItCounts, SipsAndKeeps (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **TenThousandLittleUmbrellas**: does the shrunken colour cell belong to the pale cuttlefish and the wide one to the dark cuttlefish?
+2. **ItWasYellowAllAlong**: do both leaves read as maple, and does the second cell look emptied and not just lighter?
+3. **SmoothOneWay**: do the scales point to the tail, or do they look like small fish?
+4. **FortyThousandMuscles**: can you find the two nostrils in the slice, and does the slice read as cut from the trunk?
+5. **StrongWhereItCounts**: do the struts in the head of the bone show as two crossing sets, with the shaft hollow?
+6. **SipsAndKeeps**: is the curtain in the whale's mouth, and are the small curls between the plates shrimps?
+
+## 🔴 NobodyHomeButMe, ClicksLikeATinLid, HotterThanTheSea, DryInTheMiddleOfTheSea, WiredTheRightWayRound, BreathesThroughItsSides (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NobodyHomeButMe**: do you see a grub inside the bean, and the last bean jumping along its dotted path?
+2. **ClicksLikeATinLid**: is it a cicada, with the two drum skins and their muscles inside the open body?
+3. **HotterThanTheSea**: does the round slice read as cut from the tuna above it, with two warm dark patches?
+4. **DryInTheMiddleOfTheSea**: is the big block below the otter its fur, with bubbles of air held in?
+5. **WiredTheRightWayRound**: can you find the hole in our eye's lining, and see that the octopus's has none?
+6. **BreathesThroughItsSides**: do the small rings along the grasshopper's side read as holes with pipes behind them?
+
+## 🔴 CornersGoFirst, YouAreWhatYouEat, WarmsItsOwnReturn, NotWhiteAtAll, TwoVoicesOneThroat, StoneInTheHead (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **CornersGoFirst**: does the stone get rounder and smaller from step to step, and do the steps read as a river?
+2. **YouAreWhatYouEat**: is the empty bird the grey chick and the filled one the pink flamingo, with shrimps in the water?
+3. **WarmsItsOwnReturn**: does the large shape read as the duck's leg on the ice, not as a tree?
+4. **NotWhiteAtAll**: do the tall bars read as hollow hairs on the bear's skin, with light running down one?
+5. **TwoVoicesOneThroat**: do two different songs come out of one forked windpipe?
+6. **StoneInTheHead**: do you see the small stone behind the cod's eye and the same stone large below, with its rings?
+
+## 🔴 SummerFace, NeverMovesHouse, FoldsAreRoom, NoBrainNoMap, OpensAtTheTip, BothEndsHold (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **SummerFace**: is it one puffin twice, with a deep banded bill in summer and a slim one in winter?
+2. **NeverMovesHouse**: do the four read as one snail growing, a turn of shell more each time?
+3. **FoldsAreRoom**: do the four shapes under the small animals read as their brains, and is the last one the most folded?
+4. **NoBrainNoMap**: does the fan read as a creeping slime mould over oat flakes, and not as a hand fan?
+5. **OpensAtTheTip**: does only the tip of the long bill open, and is there a worm in it?
+6. **BothEndsHold**: do the three read as one leech walking, with a sucker at each end?
+
+## 🔴 EatsItsOwnRoad, FourWaysToTheLight, UpForSupper, ReadsTheNews, SkylightInTheSand, FootAndThreads (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **EatsItsOwnRoad**: does the dark band through the leaf read as one winding tunnel that widens, with a grub at its end?
+2. **FourWaysToTheLight**: can you tell the winding stem, the spring tendrils, the clinging roots and the hooks apart?
+3. **UpForSupper**: does it read as the sea's animals rising at night and sinking by day?
+4. **ReadsTheNews**: is it a dog smelling a bone, and does the big hatched shape read as its ear, not as its brain?
+5. **SkylightInTheSand**: do the two leaves read as a plant sunk in the ground with light coming in at the top, not as a cut apple?
+6. **FootAndThreads**: is it a mussel tied to a rock, and not a dish aerial on a stand?
+
+## 🔴 UnpacksItself, OneRingAtATime, OneGoodEvening, PacksItsTrousers, AllOnTheSameNight, LightInTheHead (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **UnpacksItself**: do the four read as one feather growing out of the skin, and not as a seedling in soil?
+2. **OneRingAtATime**: is the snake below a coiled rattlesnake, and do the rings on the right hook into one another?
+3. **OneGoodEvening**: are they mayflies, three tails each, with the young one on the stones under the water?
+4. **PacksItsTrousers**: is it a honeybee with a load on its hind leg, and does the big leg read as that same leg?
+5. **AllOnTheSameNight**: do the small bundles read as eggs floating up from the corals under a full moon?
+6. **LightInTheHead**: can you see the foam and the blood vessel inside the toucan's bill?
+
+## 🔴 SheIsTheBigOne, RubberSoles, LouderThanItLooks, FirstArmAtSeventy, OneBreathManyCalls, LocksItself (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **SheIsTheBigOne**: are these clownfish over an anemone, and is the lower row one fish short, everyone a size bigger?
+2. **RubberSoles**: does the goat stand on its ledge, and can you see the soft pads inside the two toes?
+3. **LouderThanItLooks**: is the claw cocked above and shut below, with the jet, the bubble's flash and the fish knocked over?
+4. **FirstArmAtSeventy**: do the five cactuses read as one saguaro growing old, the first a ball under a bush?
+5. **OneBreathManyCalls**: does the air go from the frog's lung into its throat, blown up to a ball?
+6. **LocksItself**: is it a bat asleep, and can you follow the cord in its foot from the claws down?
+
+## 🔴 CannotDecideWhatItIs, HalfOfItIsAwake, StandYourGround, ChewsItsOwnWalls, DoesNotLieDown, OnceAWeek (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **CannotDecideWhatItIs**: is it a euglena, with its whip, its pocket, its round nucleus and its green discs?
+2. **HalfOfItIsAwake**: does the dolphin's brain below it show one busy half and one empty half?
+3. **StandYourGround**: is the big one a bison and the small one a wolf, and does the falling snow read as snow?
+4. **ChewsItsOwnWalls**: do the scraped wood, the ball of pulp and the open cells read as a wasp making paper?
+5. **DoesNotLieDown**: does the horse look asleep on its feet, not grazing? Look for the shut eye and the hoof on its tip.
+6. **OnceAWeek**: is it the same sloth twice, up in the bough and down at the foot of the tree?
+
+## 🔴 EyesShutEarsShut, RidesItsOwnBubbles, FrontDoorUnderWater, BitesTwice, WearsItsOwnSnowshoes, SipsWithoutStopping (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **EyesShutEarsShut**: is it a platypus under water, and do the rings run from the shrimp to its bill?
+2. **RidesItsOwnBubbles**: do the three penguins read as one jump, from the bubbles up on to the ice?
+3. **FrontDoorUnderWater**: can you see the dry room in the beaver's lodge, and the way in under the water?
+4. **BitesTwice**: can you see the moray's second jaws, far back above and forward below?
+5. **WearsItsOwnSnowshoes**: do the lynx and the hare stand on the snow while the deer sinks into it?
+6. **SipsWithoutStopping**: is it a swallow drinking as it flies, and not a bird after a fish?
+
+## 🔴 NothingRotsInHere, LeavesTheSeaBriefly, VotesByDancing, SomebodyHasToBeFirst, ATeaspoonHoldsACity, BorrowedFromTheAir (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NothingRotsInHere**: do the stump and the antlered skull read as things kept in the bog, not as burrows?
+2. **LeavesTheSeaBriefly**: is it one flying fish caught three times, with a hunter behind it?
+3. **VotesByDancing**: is it a swarm of bees on a bough, and scouts at a hole in a tree?
+4. **SomebodyHasToBeFirst**: are a fern and a small tree growing out of a crack in ropes of lava?
+5. **ATeaspoonHoldsACity**: is it soil very much enlarged, with a root, a mite, a springtail and a water bear?
+6. **BorrowedFromTheAir**: do the paired balls, the knots on the roots and the arrows say how nitrogen goes round?
+
+## 🔴 WhereBeachesComeFrom, SwallowedOneOnce, AboveTheWeather, TooPricklyToCarry, UpTheMiddleDownTheSide, HoldsItsBreathForTheEggs (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **WhereBeachesComeFrom**: is it a fish biting coral and letting sand fall on a heap behind it?
+2. **SwallowedOneOnce**: is it a drop of sea water seen through a lens, five small drifters in it?
+3. **AboveTheWeather**: can you tell the five birds by their heights beside the ruler and the mountain?
+4. **TooPricklyToCarry**: is it an echidna, her bare young one curled in the fold, and a spiny one in its burrow?
+5. **UpTheMiddleDownTheSide**: do the arrows and the drops say water up the middle, sugar down under the bark?
+6. **HoldsItsBreathForTheEggs**: is there air above the water line in the mudskipper's room, with the eggs on its ceiling?
+
+## 🔴 SignsYouCannotRead, SeesYouAreWarm, CarriesItsOwnBalloon, WhoNeedsWindows, DressesForTheGround, HangsUpItsOldSelf (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **SignsYouCannotRead**: do the two eyes explain whose view each flower is?
+2. **SeesYouAreWarm**: does the big head read as a snake's, joined to its coil?
+3. **CarriesItsOwnBalloon**: is it clear that the bag shrinks with depth?
+4. **WhoNeedsWindows**: does the whip spider read as more than a spider?
+5. **DressesForTheGround**: does the hare read as a hare and not as a rabbit?
+6. **HangsUpItsOldSelf**: does the empty skin read as a skin and not as a second spider?
+
+## 🔴 ChangesItsSpacing, OpensAfterDark, WrongPlaceToSit, NoNeedForACup, SheIsUpwind, KeepThemTrimmed (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **ChangesItsSpacing**: do the two round windows read as skin, much enlarged?
+2. **OpensAfterDark**: do the two read as one animal, shut by day and open by night?
+3. **WrongPlaceToSit**: does the lump at the right read as amber and not as an egg?
+4. **NoNeedForACup**: does the elephant read as an elephant?
+5. **SheIsUpwind**: is the zigzag understood as the way he flew?
+6. **KeepThemTrimmed**: does the cat's toe read as a toe and not as a bird's head?
+
+## 🔴 TipOfTheMushroom, HalfAnEyeWillDo, SameBonesNewShoes, LendsYouACopy, FourCoatsOneSwim, FiveFingersOutOfOneBud (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **TipOfTheMushroom**: do the threads under the ground read as belonging to the mushroom?
+2. **HalfAnEyeWillDo**: do the four read as one eye getting better?
+3. **SameBonesNewShoes**: do the rays, the fringe and the toes read as one limb changing?
+4. **LendsYouACopy**: two bacteria joined by a bridge, or one dividing?
+5. **FourCoatsOneSwim**: do the big eels read as eels and not as caterpillars?
+6. **FiveFingersOutOfOneBud**: does the closed bud read as a bud beside the open leaf?
+
+## 🔴 PullsWithoutShrinking, WarmUnderneath, BackToTheStart, SweepingUp, RatherNotBeEaten, DropsTheHeavyOnesFirst (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **PullsWithoutShrinking**: can you see that the rods keep their length and only slide?
+2. **WarmUnderneath**: is it an icy moon with a sea inside, and not a dreamcatcher?
+3. **BackToTheStart**: do the four pictures of the apple read in order?
+4. **SweepingUp**: do the new worlds sit in the lanes they have swept?
+5. **RatherNotBeEaten**: do the holly's spines read as a leaf's and not as an insect's legs?
+6. **DropsTheHeavyOnesFirst**: do the stones get smaller all the way to the sea?
+
+## 🔴 DrinksThroughItsWalls, ThousandLittleWindows, OneNameTwoOwners, GoesNowhereAllDay, OneShotOnly, HotterAllTheWayDown (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **DrinksThroughItsWalls**: is it a sponge pumping water, and not a brick kiln?
+2. **ThousandLittleWindows**: do the tubes behind the windows show in the cut?
+3. **OneNameTwoOwners**: does it read as a lichen in layers?
+4. **GoesNowhereAllDay**: do the circles under the wave shrink with depth?
+5. **OneShotOnly**: can you tell the loaded cell from the fired one at a glance?
+6. **HotterAllTheWayDown**: does it read as the sun cut through, and not as a cell?
+
+## 🔴 RiverWithARoof, NoLeavesOfItsOwn, AlwaysTheSameBreath, LastBreathOfAStar, InNoHurry, OldInArmour (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **RiverWithARoof**: does it read as a lava tube, a tunnel with a river of lava under its own roof?
+2. **NoLeavesOfItsOwn**: can you tell the thin dodder from the plant it winds up?
+3. **AlwaysTheSameBreath**: does it read as carbon going round?
+4. **LastBreathOfAStar**: does it read as a dying star's two bowls of gas, and not as an hourglass or a basket?
+5. **InNoHurry**: does it read as a slow loris, and not as a bear?
+6. **OldInArmour**: do the bony shields and the feelers show, so that it is a sturgeon?
+
+## 🔴 EveryoneTalks, JoinTheDots, AllOfThemWet, GrownSinceSpring, StillGrowingIntoIt, EverybodyOut (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **EveryoneTalks**: do the kakapo and the budgerigars read as parrots?
+2. **JoinTheDots**: is the Lion found without being told?
+3. **AllOfThemWet**: is the horned frog a frog and not a cat?
+4. **GrownSinceSpring**: four different deer?
+5. **StillGrowingIntoIt**: does the nestling's open beak read?
+6. **EverybodyOut**: does the cranesbill read as a seed pod?
+
+## 🔴 NotBeforeApril, OneCurlAtATime, FinishYourPlate, HeadFirst, NeverLockedOut, AsleepMostOfTheYear (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NotBeforeApril**: are the winter sleepers told apart?
+2. **OneCurlAtATime**: a fern unrolling?
+3. **FinishYourPlate**: root, stem, leaf and flower?
+4. **HeadFirst**: does the pelican read beside the gannet?
+5. **NeverLockedOut**: is the nautilus shell a shell or a hook?
+6. **AsleepMostOfTheYear**: does the first corm look asleep?
+
+## 🔴 WearingItToTheOffice, WetFeet, OneCoatOverAnother, NoGardenRequired, MindTheOwl, QuietInThere (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **WearingItToTheOffice**: an armadillo, or an aardvark?
+2. **WetFeet**: does the pondweed read as a plant?
+3. **OneCoatOverAnother**: the Earth, or a cut stem?
+4. **NoGardenRequired**: a bough, or a slab of soil?
+5. **MindTheOwl**: can the lodgers be told apart?
+6. **QuietInThere**: does the hydra stand clear of the paramecium?
+
+## 🔴 BringYourOwnHammer, AlwaysTheSameSide, RollsUpTheShutters, AllTheLeavesAtTheTop, NobodyIsLate, SummerPutBy (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **BringYourOwnHammer**: is the spiny one read as a chestnut?
+2. **AlwaysTheSameSide**: the moon, or a map of the Earth?
+3. **RollsUpTheShutters**: a trilobite, or a woodlouse?
+4. **AllTheLeavesAtTheTop**: does the fan palm read as a palm?
+5. **NobodyIsLate**: is the sea horse whole?
+6. **SummerPutBy**: can the coal seam be told from the rock?
+
+## 🔴 NoStairsAfterThree, WindNotIncluded, AlwaysKnowsWhichWay, LookButDoNot, NeverGoesBack, GoodAsNewNearly (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NoStairsAfterThree**: are the zones of the sea floor told apart?
+2. **WindNotIncluded**: is the basilisk read by its crest?
+3. **AlwaysKnowsWhichWay**: do all three beans send the root down?
+4. **LookButDoNot**: does the toadstool still have its warts?
+5. **NeverGoesBack**: a river seen from above, from snow to sea?
+6. **GoodAsNewNearly**: a cut in the skin, or a wall?
+
+## 🔴 OneOfThemIsDinner, NineThousandSuppers, BorrowsYourKitchen, NoTailsAtThisTable, ChasedByTheHunter, LeansOnPurpose (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **OneOfThemIsDinner**: is the ladybird seen on its leaf?
+2. **NineThousandSuppers**: does the thin ear on the left read as a grass?
+3. **BorrowsYourKitchen**: are the pieces in the middle bacterium read as new phages?
+4. **NoTailsAtThisTable**: is the chimpanzee a bear?
+5. **ChasedByTheHunter**: Scorpius?
+6. **LeansOnPurpose**: a sun and a seedling, or a sunflower?
+
+## 🔴 LeaveTheLightOff, NobodyToldThePanda, NotOneCactus, NotJustABit, FourWaysToFrown, LowRentNiceView (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **LeaveTheLightOff**: is the bat's face seen between its wings?
+2. **NobodyToldThePanda**: is the cub on the trunk a bear, or a koala?
+3. **NotOneCactus**: is the welwitschia a plant, or a pot?
+4. **NotJustABit**: are the three cut teeth read from left to right?
+5. **FourWaysToFrown**: is the crested one an eagle, or a cockatoo?
+6. **LowRentNiceView**: does the striped fish hold together?
+
+## 🔴 StandsOnItsFinger, SameStuffThreeMoods, FourSmallFamilies, OppositesGetOn, WorksInTheBlood, CountTheElectrons (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **StandsOnItsFinger**: is the first one a flying reptile, or a bat?
+2. **SameStuffThreeMoods**: do the speed streaks read as movement?
+3. **FourSmallFamilies**: are all four hydrogens of the methane seen?
+4. **OppositesGetOn**: does the lower pair read as two charges, or two spiders?
+5. **WorksInTheBlood**: is the net read as a clot?
+6. **CountTheElectrons**: can the outer electrons be counted?
+
+## 🔴 NeverGetsQuiet, ShortOfBreath, NobodyPutTheLightOn, FourWaysToBeALizard, FeetOnTheHead, EightLegsFourTrades (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NeverGetsQuiet**: is the jaguar spotted enough?
+2. **ShortOfBreath**: does the marmot read as a marmot, or a bird?
+3. **NobodyPutTheLightOn**: is the gulper eel's tail understood?
+4. **FourWaysToBeALizard**: does the frill read as a frill, or a tail fan?
+5. **FeetOnTheHead**: a nautilus, or an ammonite?
+6. **EightLegsFourTrades**: are the four told apart at a glance?
+
+## 🔴 NeverHeardOfRain, UpBeforeTheSun, EverybodySeesEverybody, RoomInFront, NotComingBack, WhiteMostOfTheYear (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NeverHeardOfRain**: is the scorpion's ring of a tail too big?
+2. **UpBeforeTheSun**: does the cow read as a cow, with its horns and udder?
+3. **EverybodySeesEverybody**: is the lion's mane a mane, or a flower?
+4. **RoomInFront**: is the joey seen in the pouch? Is the last one a numbat?
+5. **NotComingBack**: is it understood that all four are gone?
+6. **WhiteMostOfTheYear**: is the bear a bear, beside its three neighbours?
+
+## 🔴 SidewaysClub, MostlyWater, DownhillFromHere, SomethingToSneezeAt, LongStoryBehind, NobodySweeping (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **SidewaysClub**: does the coconut crab read as a crab, or an insect with big eyes?
+2. **MostlyWater**: is the upside-down jelly understood?
+3. **DownhillFromHere**: does the tumbleweed read as twigs, or a wheel?
+4. **SomethingToSneezeAt**: pollen, or a virus?
+5. **LongStoryBehind**: are the quetzal's streamers a tail, or legs?
+6. **NobodySweeping**: shooting stars, or tools?
+
+## 🔴 PreferToWalk, GlassHouses, TeethThatGotAway, HowManyRooms, HoldsItselfUp, DoNotHug (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **PreferToWalk**: is the cassowary's helmet a helmet, or a second head?
+2. **GlassHouses**: does the round diatom read as a shell of glass, or a wheel?
+3. **TeethThatGotAway**: do the warthog's tusks read as tusks, or arms?
+4. **HowManyRooms**: is the star fruit a fruit, or a starfish?
+5. **HoldsItselfUp**: do the breathing roots read as roots, or a fence?
+6. **DoNotHug**: echidna, or hedgehog?
+
+## 🔴 NobodyHereButSand, SameRoof, DressedForTheCold, FourWaysToSaveUp, WhoWhoWhoWho, SixIsEnough (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NobodyHereButSand**: is the moray an eel in its hole?
+2. **SameRoof**: can the four pond insects be told apart?
+3. **DressedForTheCold**: does the sabre-toothed cat read as a cat, or an elephant?
+4. **FourWaysToSaveUp**: is the rhizome a root, or a caterpillar?
+5. **WhoWhoWhoWho**: four owls?
+6. **SixIsEnough**: are the basalt columns stone, or a block of flats?
+
+## 🔴 OneJobFourWirings, LaidWithCare, DependsWhereDinnerIs, DependsHowFast, ThreeKindsOfPull, DependsOnTheTrip (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **OneJobFourWirings**: four nerve cells?
+2. **LaidWithCare**: is the ladybird seen beside its eggs?
+3. **DependsWhereDinnerIs**: do the cut-off heads read as fish?
+4. **DependsHowFast**: are the two open paths told from the two closed ones?
+5. **ThreeKindsOfPull**: does the left block read as muscle, or bricks?
+6. **DependsOnTheTrip**: is it clear which cloud each thing falls from?
+
+## 🔴 WhoAteThis, FourOnTheirWay, UnderTheLid, FullHouse, OneLooksOneLooksOut, LovesMeLovesMeNot (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **WhoAteThis**: is the miner's track one winding tunnel?
+2. **FourOnTheirWay**: four caterpillars?
+3. **UnderTheLid**: does the stomach look like a face?
+4. **FullHouse**: can the lodgers be told apart?
+5. **OneLooksOneLooksOut**: fans of sight, or wings?
+6. **LovesMeLovesMeNot**: can the petals be counted on each flower?
+
+## 🔴 CarriesLunchForEveryone, TheHillSitsDown, NobodyFliesTheSame, ThreeSunsToday, NotAnElephantNotAShrew, NobodyFlaps (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **CarriesLunchForEveryone**: an ant, or a motorbike?
+2. **TheHillSitsDown**: do the leaning trees read as trees?
+3. **NobodyFliesTheSame**: does the soaring hawk read as a bird?
+4. **ThreeSunsToday**: are the two lumps on the ring understood as mock suns?
+5. **NotAnElephantNotAShrew**: does it look small?
+6. **NobodyFlaps**: are all four gliding?
+
+## 🔴 FourKindsOfFlake, SomethingHadToGive, LiftTheLid, FourWaysToPileSand, FourWaysDownhill, OneOfHer (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **FourKindsOfFlake**: do the needles read as snow?
+2. **SomethingHadToGive**: do the arrows agree with the broken layers?
+3. **LiftTheLid**: does the middle cap float?
+4. **FourWaysToPileSand**: dunes, or a moon, a starfish and a magnet?
+5. **FourWaysDownhill**: is the braided one a river, or DNA?
+6. **OneOfHer**: can the queen, the worker and the drone be told apart?
+
+## 🔴 InThreePieces, CountThemTwice, TooBigForItsBoots, NotReallyWeeds, DifferentSizeOfCrate, ThoughtItWouldCatchOn (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **InThreePieces**: is it an ant in pieces, or three animals?
+2. **CountThemTwice**: can the legs be counted?
+3. **TooBigForItsBoots**: does it grow from step to step?
+4. **NotReallyWeeds**: are they seaweeds, or garden plants?
+5. **DifferentSizeOfCrate**: is the smallest egg seen at all?
+6. **ThoughtItWouldCatchOn**: can the five eyes be counted?
+
+## 🔴 FourBouquets, SomeAssemblyRequired, SteersFromTheBack, WeAllHaveABackbone, SeedsInside, FourWaysToBeACoral (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **FourBouquets**: do the four arrangements keep apart?
+2. **SomeAssemblyRequired**: is it one flower in parts, or a lamp?
+3. **SteersFromTheBack**: is it about tails?
+4. **FourWaysToBeACoral**: does the maze say brain coral?
+5. **WeAllHaveABackbone**: is the frog a frog?
+6. **SeedsInside**: a tomato, or an orange?
+
+## 🔴 LeftByTheTide, NothingLikeTheirMother, TableForOne, KnifeForkStraw, OneLegFourJobs, NotADinosaurAmongThem (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **LeftByTheTide**: does the sand dollar's star still show?
+2. **NothingLikeTheirMother**: is the jellyfish's stalked young seen as an animal?
+3. **TableForOne**: is the bat a bat?
+4. **KnifeForkStraw**: is the butterfly's rolled tongue taken for a snail?
+5. **OneLegFourJobs**: are these legs, with no body beside them?
+6. **NotADinosaurAmongThem**: is the mosasaur a reptile, or a fish?
+
+## 🔴 BadWeather, NothingToSneezeAt, WearingStripes, OverTheHump, RoundItGoes, SameIdea (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **BadWeather**: are the drifts snow, not logs?
+2. **NothingToSneezeAt**: is the second head a tapir?
+3. **WearingStripes**: stripes, or ribs?
+4. **OverTheHump**: is the whale's hump seen at all?
+5. **RoundItGoes**: does the ram's horn stand out from its head?
+6. **SameIdea**: is the river a river, not another tree?
+
+## 🔴 FourWaysToCatchAFly, RatherRude, ThirstyWork, SomebodyLookOut, ColdOutside, AllTheWayUp (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **FourWaysToCatchAFly**: is there a spider in the flower?
+2. **RatherRude**: is the cobra a snake, not an owl?
+3. **ThirstyWork**: drinking, or grazing?
+4. **SomebodyLookOut**: does the beaver have one body and one tail?
+5. **ColdOutside**: is the fox a fox, not a snail?
+6. **AllTheWayUp**: which end of the squirrel is the head?
+
+## 🔴 NobodyHere, OnlyTwoToday, HowFarDown, BusyDay, HandsFull, TopShelf (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NobodyHere**: is the clownfish a fish among the arms?
+2. **OnlyTwoToday**: lizard, or small dinosaur?
+3. **HowFarDown**: is each diver lower than the last?
+4. **BusyDay**: does the cat on the bough hang, not stand?
+5. **HandsFull**: is the squirrel a squirrel?
+6. **TopShelf**: is the goat in its tree?
+
+## 🔴 NotEvenTired, OutgrewIt, GoneFishing, BringsItsOwnLight, BetterInACrowd, LovelyWeather (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NotEvenTired**: yawns, or roars?
+2. **OutgrewIt**: does the old snake skin read as hollow?
+3. **GoneFishing**: heron, kingfisher, osprey, cat?
+4. **BringsItsOwnLight**: are the beams light, or whiskers?
+5. **BetterInACrowd**: bees in a bunch, or grapes?
+6. **LovelyWeather**: clouds, not trees?
+
+## 🔴 StayForDinner, SingsWithoutAVoice, FourWaysThrough, OctopusSays, UpsideDownClub, NobodyUsesAFork (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **StayForDinner**: is the bladderwort plain beside the other three?
+2. **SingsWithoutAVoice**: does the gorilla beat its chest?
+3. **FourWaysThrough**: do the small arrows help or clutter?
+4. **OctopusSays**: is the ink a cloud?
+5. **UpsideDownClub**: sloth, orangutan, spider monkey, bat?
+6. **NobodyUsesAFork**: does the whale read apart from the butterfly?
+
+## 🔴 FourTimesABear, FourWaysUp, SpringLoaded, ForLater, MindTheEarth, NobodyIsWinning (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **FourTimesABear**: can you tell the four seasons apart?
+2. **FourWaysUp**: which of the four has warm air under it?
+3. **SpringLoaded**: is the salmon a salmon and not a dolphin?
+4. **ForLater**: what is stored in each larder?
+5. **MindTheEarth**: is the badger plain by its striped face?
+6. **NobodyIsWinning**: do the two fox cubs read as two?
+
+## 🔴 NoHandsNeeded, HelloInFourWays, LeaveMeAlone, OverNotThrough, AskYourFather, TooHotToday (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NoHandsNeeded**: which bird built which nest?
+2. **HelloInFourWays**: two elephants, two dogs, two swans, two prairie dogs?
+3. **LeaveMeAlone**: is the skunk plain from its tail?
+4. **OverNotThrough**: do all four stand on the water?
+5. **AskYourFather**: where does each father keep the eggs?
+6. **TooHotToday**: does the dog pant?
+
+## 🔴 HeardFromHere, FourWinterPlans, BathNight, FourWaysToCrackIt, FourWaysToDinner, WhatRabbitsSay (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **HeardFromHere**: wolf, cockerel, lion, stag, each with its sound?
+2. **FourWinterPlans**: is the squirrel plain beside the hollow tree?
+3. **BathNight**: does the bird read as a bird in its splashes?
+4. **FourWaysToCrackIt**: what does each animal do with its nut?
+5. **FourWaysToDinner**: do you see the crocodile before the gazelle does?
+6. **WhatRabbitsSay**: which rabbit wants to be left alone?
+
+## 🔴 NoLegsFourWays, NoSeedsNeeded, WatchTheEars, NobodyHasLookedYet, OneNoseFourJobs, ParasolBlanketRudder (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NoLegsFourWays**: does the straight snake read as a snake?
+2. **NoSeedsNeeded**: strawberry, potato, bulb, leaf?
+3. **WatchTheEars**: which horse would you not pat?
+4. **NobodyHasLookedYet**: peacock, frigatebird, lizard, frog?
+5. **OneNoseFourJobs**: what is each trunk doing?
+6. **ParasolBlanketRudder**: is the sleeping squirrel plain?
+
+## 🔴 FourMoodsOneCat, SaysItWithTheTail, GoodNightAllFour, NoPramNeeded, ThreeWeeksToGo, HoldingHands (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **FourMoodsOneCat**: greeting, frightened, at ease, stalking?
+2. **SaysItWithTheTail**: is the tucked tail of the third dog plain?
+3. **GoodNightAllFour**: does the horse sleep or graze?
+4. **NoPramNeeded**: opossum, kangaroo, swan, crocodile?
+5. **ThreeWeeksToGo**: chick in its egg at once?
+6. **HoldingHands**: bees holding on to bees, or a necklace?
+
+## 🔴 TeethInALantern, StandsOnItsHead, OneLungIsEnough, TwoRoomsToFour, OneADay, BarkToCore (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **TeethInALantern**: does the lantern read as jaws?
+2. **StandsOnItsHead**: a barnacle, or a geyser?
+3. **OneLungIsEnough**: is the mouse in its stomach plain?
+4. **TwoRoomsToFour**: hearts, or four masks?
+5. **OneADay**: can you follow the yolk to the egg?
+6. **BarkToCore**: a tree trunk, or a cable?
+
+## 🔴 NosesOnStalks, SevenBonesOrTwentyFive, BornSwimming, HouseWithASnorkel, ChewsItTwice, CarriesItsBallast (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NosesOnStalks**: moth, butterfly, cockchafer, cricket?
+2. **SevenBonesOrTwentyFive**: is the second one a swan?
+3. **BornSwimming**: unborn pups, or fish it has eaten?
+4. **HouseWithASnorkel**: a clam in the sand, or a face?
+5. **ChewsItTwice**: lobster with teeth in its stomach?
+6. **CarriesItsBallast**: stones or eggs in the stomach?
+
+## 🔴 ThreeHeartsNineMinds, RunsOnSeaWater, KitchenWithTheWindowOpen, MostlyBreath, PushesWithItsHat, PackedForTheTrip (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **ThreeHeartsNineMinds**: can you count three hearts?
+2. **RunsOnSeaWater**: starfish at once?
+3. **KitchenWithTheWindowOpen**: is the pore at the bottom open?
+4. **MostlyBreath**: goose, lung and bags, or eggs?
+5. **PushesWithItsHat**: root tip, or a centipede?
+6. **PackedForTheTrip**: is the little plant clear in its half?
+
+## 🔴 NearlyTwoYears, LongWayToTheTop, HoldsItsBreathForLife, OneStomachForTheOthers, MillInTheBack, UpstairsAndBack (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NearlyTwoYears**: is the calf inside a calf?
+2. **LongWayToTheTop**: heart, pipe up, brain?
+3. **HoldsItsBreathForLife**: does the air bag read as separate from the backbone?
+4. **OneStomachForTheOthers**: which is the nectar bag?
+5. **MillInTheBack**: do the silk bags lead to the nozzles?
+6. **UpstairsAndBack**: can you follow the gut up and back?
+
+## 🔴 HatsOn, BuiltForIt, Distinguished, FourUsesForAFeather, PressedAndKept, NineTenthsLostOnTheStairs (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **HatsOn**: cockatoo, hoopoe, cassowary, crowned crane: is the helmet a helmet?
+2. **BuiltForIt**: do the four birds stay apart?
+3. **Distinguished**: does the monkey's moustache read as hair, not arms?
+4. **FourUsesForAFeather**: is the down soft enough?
+5. **PressedAndKept**: do the four edges read as slabs of stone?
+6. **NineTenthsLostOnTheStairs**: grass, rabbits, fox: is the fox a fox?
+
+## 🔴 ThreeFromAbove, SixLegsFourIdeas, AllTheBetter, LivingJars, SaidWithFeeling, SmallWolf (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **ThreeFromAbove**: hammerhead, whale shark, great white: are the heads enough?
+2. **SixLegsFourIdeas**: is the round one a ladybird?
+3. **AllTheBetter**: do all four faces have eyes?
+4. **LivingJars**: ants, or lamps on a ceiling?
+5. **SaidWithFeeling**: four tongues, and is the giraffe clear of the chameleon?
+6. **SmallWolf**: does the mouse read as howling?
+
+## 🔴 OneToothTooLong, MindTheTeeth, MostlyBill, MadeOfLeftovers, HatFirst, AllEngine (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **OneToothTooLong**: does the long tooth read as twisted?
+2. **MindTheTeeth**: sabre-toothed cat, or walrus?
+3. **MostlyBill**: are the struts inside the bill visible?
+4. **MadeOfLeftovers**: platypus, or a beetle with pincers?
+5. **HatFirst**: giant elk, or moose?
+6. **AllEngine**: does the flower read as a flower?
+
+## 🔴 LunchUpstairs, SailFirst, MostlyEyes, NotOneTooth, TwoSpades, DoorAndHammer (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **LunchUpstairs**: a long-necked dinosaur, or a giraffe?
+2. **SailFirst**: does the gap round the crystal hurt the sail?
+3. **MostlyEyes**: do the eye sockets read as dark holes, and is there a beak?
+4. **NotOneTooth**: anteater, or elephant with its trunk down?
+5. **TwoSpades**: are the hands the first thing you see?
+6. **DoorAndHammer**: do the studs, spikes and club read from above?
+
+## 🔴 OnFourNails, SuitOfRings, HoldsOnFiveWays, AlreadyGone, ThatIsNotAKnee, OneFinger (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **OnFourNails**: horse at the gallop, or a dinosaur?
+2. **SuitOfRings**: do the square rings read down to the curl of the tail?
+3. **HoldsOnFiveWays**: do the feet grip the twig and the tail roll?
+4. **AlreadyGone**: hare, not rabbit or kangaroo?
+5. **ThatIsNotAKnee**: does the folded leg read under the body?
+6. **OneFinger**: does the long finger read as the whole wing?
+
+## 🔴 NothingToImprove, NoKeel, HangsByItsBones, ThreeHorns, FourOars, PlatesAndSpikes (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NothingToImprove**: does the long toothed skull read from above?
+2. **NoKeel**: ostrich, or some other tall bird?
+3. **HangsByItsBones**: do the hooked claws read over the branch?
+4. **ThreeHorns**: do the horns, the frill and the beak read?
+5. **FourOars**: do the four paddles read as rows of small bones?
+6. **PlatesAndSpikes**: do the plates read as standing up from the back?
+
+## 🔴 FoldedToGo, OnlySeven, WearsItsRibs, KneesAndAll, TwoFingers, ThirdLeg (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **FoldedToGo**: do the folded back legs read as a frog about to jump?
+2. **OnlySeven**: can you count the seven bones in the neck?
+3. **WearsItsRibs**: does the shell read as ribs grown broad?
+4. **KneesAndAll**: do the long neck and the knee show inside the outline?
+5. **TwoFingers**: do the small arm and the great skull both read?
+6. **ThirdLeg**: does the tail read as a prop?
+
+## 🔴 EqualSlices, TheShorterWay, WhereTheNoseWas, AllTheWayDown, TwoHundredRibs, ItsOwnHand (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **EqualSlices**: do the short fat slice and the long thin one read as one planet at two speeds?
+2. **TheShorterWay**: does the crowd on the short road read as ants?
+3. **WhereTheNoseWas**: does the skull read as an elephant's without its trunk?
+4. **AllTheWayDown**: can you follow the thread from the grain to the egg?
+5. **TwoHundredRibs**: do the bends read as one snake from far off?
+6. **ItsOwnHand**: do the long fingers read as wings without skin?
+
+## 🔴 OnlyOneFits, SmallOrLarge, OldestAtTheBottom, ZipsItselfUp, SmellsLeftAndRight (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **OnlyOneFits**: do the three steps read from left to right?
+2. **SmallOrLarge**: does the tilted ring at the end read as a black hole?
+3. **OldestAtTheBottom**: does the third bed read as a dinosaur's footprint?
+4. **ZipsItselfUp**: do the small hooks in the glass show at all?
+5. **SmellsLeftAndRight**: does the small animal at the end of the trail read as a mouse?
+
+## 🔴 OneIsEnough, HurriesItsOwnWaves, HoldsHands, WashesItself, LungsThenEverywhere, BuiltOfUs (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **OneIsEnough**: do the clusters read as splitting, and the small balls as flying on?
+2. **HurriesItsOwnWaves**: does the duck read as a duck from above?
+3. **HoldsHands**: do the dotted lines read as weaker than the balls that touch?
+4. **WashesItself**: does the ball read as water on a rough leaf?
+5. **LungsThenEverywhere**: do the lungs and the heart read, and do the arrows go round?
+6. **BuiltOfUs**: does the hanging bag read as ants, not as roots?
+
+## 🔴 SaysItWithLight, TwoClawsToAWing, TwoSummersAYear, StayThere, NewGround, TwoWaysToBend (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **SaysItWithLight**: does the tail read as shining, not as spraying?
+2. **TwoClawsToAWing**: do the chick's wing claws read as claws on wings?
+3. **TwoSummersAYear**: does the line round the globe read as the bird's road?
+4. **StayThere**: do the holes in the fawn's back read as spots?
+5. **NewGround**: do the arrows and the ridge read as a sea floor moving apart?
+6. **TwoWaysToBend**: do the hip and the knee read as two kinds of joint?
+
+## 🔴 PaysNoRent, NoShadow, LastOfThePlain, SleepsUpThere, OutOfAllProportion, FollowMe (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **PaysNoRent**: does the louse read as sitting where the fish's tongue should be?
+2. **NoShadow**: do the lamps under the hatchetfish read as light, not as legs?
+3. **LastOfThePlain**: do the three read as rock, not as buildings?
+4. **SleepsUpThere**: does the hole in the moon read as a flying bird?
+5. **OutOfAllProportion**: does it read as a weasel with a vole, not a cat with a kitten?
+6. **FollowMe**: do the bird, the badger and the bees' tree read as one story?
+
+## 🔴 FollowsTheOneInFront, StandsThereAllDay, WillNotLetGo, TeethFirst, ItIsMeantToSmell, LiftHome (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **FollowsTheOneInFront**: do they read as ants, not spiders, walking round after each other?
+2. **StandsThereAllDay**: is the fish over the bill read as a fish?
+3. **WillNotLetGo**: do the lampreys read as fastened to the trout?
+4. **TeethFirst**: do the two in the tunnel read as animals with great front teeth?
+5. **ItIsMeantToSmell**: does the owl read as standing on its burrow, with the eggs below?
+6. **LiftHome**: do the three on the frog's back read as tadpoles?
+
+## 🔴 EachItsOwnDepth, FurOnYesterday, WhereItWentIn, StuckFromAcrossTheRoom, PutsUpItsFlowers, NothingToHide (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **EachItsOwnDepth**: do the long uprights read as bills in the mud, not as front legs?
+2. **FurOnYesterday**: does it read as mould, not as flowers on runners?
+3. **WhereItWentIn**: does the tube in the sand read as glass left by the lightning, not as a root?
+4. **StuckFromAcrossTheRoom**: do the two zigzags read as threads that hold the fly down?
+5. **PutsUpItsFlowers**: are the things in the claws read as sea anemones?
+6. **NothingToHide**: does the crystal read as the frog's heart?
+
+## 🔴 TooQuickForASnake, OnTheHighestTide, SweepsTheShallows, EatsTheBonesToo, TongueInTheDark (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **TooQuickForASnake**: does the coil read as a rattlesnake, with its rattle up?
+2. **OnTheHighestTide**: does the upright fish read as a fish standing in the sand, with eggs below?
+3. **SweepsTheShallows**: does the end of the bill bend upward, on the chicks as well?
+4. **EatsTheBonesToo**: are the holes in the coat read as spots, and is the bone in the jaws?
+5. **TongueInTheDark**: does it read as an aardvark, not an anteater?
+
+## 🔴 HeBuiltItHimself, GrowsItWhenNeeded, EvenIfItIsnt, WrongPairOfEyes, SaysItWithSteps, AllFrontNoShout (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **HeBuiltItHimself**: do the fish read as sticklebacks, with three spines each, over a nest?
+2. **GrowsItWhenNeeded**: does the right-hand water flea read as the same animal in a helmet?
+3. **EvenIfItIsnt**: is the egg under the goose's bill seen apart from her head?
+4. **WrongPairOfEyes**: do the hind wings look back like two eyes, and does the bird read as leaving?
+5. **SaysItWithSteps**: does the track read as a dance, with a zigzag up the middle?
+6. **AllFrontNoShout**: is the small head on top found, or do the two air sacs read as eyes?
+
+## 🔴 ThrowsTheWholeNet, GoesWhereBlown, PullsTheTail, DrillsANursery, RoomForEveryone, KnocksForSupper (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **ThrowsTheWholeNet**: does it read as a net-casting spider holding its net over an insect?
+2. **GoesWhereBlown**: does it read as a man o' war with its sail up and its threads hanging down?
+3. **PullsTheTail**: does it read as a raven pulling the tail of a wolf that is eating?
+4. **DrillsANursery**: does it read as a weevil with its long snout in an acorn?
+5. **RoomForEveryone**: does it read as a sitting capybara with birds on its back?
+6. **KnocksForSupper**: does it read as a gull chick pecking at its parent's bill?
+
+## 🔴 StandUpForIt, BlowsItsOwnBed, TwoAreFish, HardlyFeelsIt, ReadsByTouch, PacksItsOwnAir (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **StandUpForIt**: do the two read as lizards, with tails behind them?
+2. **BlowsItsOwnBed**: does the bag round the fish read as clear, not as a cage?
+3. **TwoAreFish**: is the pipefish among the blades found, and is it harder than the one swimming?
+4. **HardlyFeelsIt**: does the finch on the back read as a bird, not as a wing?
+5. **ReadsByTouch**: is the lower half of the bill seen in the water?
+6. **PacksItsOwnAir**: does the dome read as a bell of air?
+
+## 🔴 CracksTheWhip, SaltyTears, OneEachSide, SoundsLikeRain, HeardAMileOff, LiesDownForIt (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **CracksTheWhip**: does the long arch read as the shark's own tail?
+2. **SaltyTears**: is the turtle's eye seen, with the tongues reaching it?
+3. **OneEachSide**: does the moray's head show inside the crooked hole?
+4. **SoundsLikeRain**: do the worms read as worms, not roots?
+5. **HeardAMileOff**: does the raised arm look joined at the elbow?
+6. **LiesDownForIt**: are the mongooses told apart from the warthog's back?
+
+## 🔴 UnderTheUmbrella, HoldsTheRoofDown, NobodyGetsThrough, NotAMinnow, StandsUpToSleep, CarriesTheLarderHome (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **UnderTheUmbrella**: do the four fish read as living under the jellyfish, and not as passing by?
+2. **HoldsTheRoofDown**: do the rings at the spider's feet read as ripples and not as wheels?
+3. **NobodyGetsThrough**: is the calf found between the middle elephant's legs?
+4. **NotAMinnow**: does the small fish read as part of the mussel?
+5. **StandsUpToSleep**: do the five read as whales hanging upright, and not as fish on strings?
+6. **CarriesTheLarderHome**: does the spider read as lying on its back?
+
+## 🔴 NobodyMindsHim, SingsThroughAHorn, FourOfTheSame, GuardsItsKiller, TakesItInTheAir, ThroughTheSkull (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NobodyMindsHim**: does the fish read as a guest in the sea cucumber, and not as its neck?
+2. **SingsThroughAHorn**: do the two tunnels read as the burrow, and not as the cricket's own arms?
+3. **FourOfTheSame**: are the four pups seen as four of one kind?
+4. **GuardsItsKiller**: do the holes in the dome read as a ladybird's spots?
+5. **TakesItInTheAir**: is it clear that the fish was dropped by the smaller bird?
+6. **ThroughTheSkull**: can the jaguar's face be told from the caiman's open jaws?
+
+## 🔴 TwoWetRopes, WhateverIsLyingAbout, MostlyMouth, OneLongThread, LetHimselfIn, JumpsOnSprings (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **TwoWetRopes**: do the two jets read as coming from the worm, and the loops as holding the cricket?
+2. **WhateverIsLyingAbout**: can the four houses be told apart: sand, twigs, leaves, snail shells?
+3. **MostlyMouth**: does the open mouth read as a pouch and not a net?
+4. **OneLongThread**: does the thread at the bottom read as silk?
+5. **LetHimselfIn**: does the skull on the moth's back show its two dark eyes?
+6. **JumpsOnSprings**: is the flea in the air the same animal as the one among the hairs?
+
+## 🔴 NobodyIsLeading, CarriesWaterHome, ShutsItsOwnDoor, WaitsForTheMoon, RoomForOne (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NobodyIsLeading**: do the small bent wings read as a flock of birds, and the big one as a falcon coming down?
+2. **CarriesWaterHome**: do the chicks reach the wet feathers?
+3. **ShutsItsOwnDoor**: is it clear which end of the wombat the wild dog has met?
+4. **WaitsForTheMoon**: does the first crab show with its claws up in the water?
+5. **RoomForOne**: does the bat's face show against the open lid of the jug?
+
+## 🔴 NeatLittleDiscs, LivesInItsOwnFroth, SharesTheBurrow, WalksOnTheBottom, StandsUpTall, MindTheSting (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NeatLittleDiscs**: do the bites in the rose leaves read as cut out round?
+2. **LivesInItsOwnFroth**: does the bug show inside the bubbles, and the grown one above read as an insect?
+3. **SharesTheBurrow**: does the crested reptile stand clear of the ground it walks on?
+4. **WalksOnTheBottom**: does the lower bird read as the same bird, under water?
+5. **StandsUpTall**: does the ringed tail show, so that it is a red panda and not a cat?
+6. **MindTheSting**: do the two long bills end at the bee, and not run into one garland?
+
+## 🔴 HouseOfTwigs, RoundRoom, DressesUp, OpensItsFans, NeatRoundHole, WinterUnderneath (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **HouseOfTwigs**: does the body arching out of the bag read as a caterpillar?
+2. **RoundRoom**: can the grub be told from the ring of its room?
+3. **DressesUp**: is the lower crab plainly the upper one with things growing on it?
+4. **OpensItsFans**: does the upper fish read as a fish, with its fins open, and not as a moth?
+5. **NeatRoundHole**: are the holes in the three shells seen at once?
+6. **WinterUnderneath**: does the white bank read as snow, with the lemmings under it?
+
+## 🔴 BowlsBackwards, PaidInHoney, LarderUpstairs, TurnsEveryEgg, OneThreadEach, NoEyelids (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **BowlsBackwards**: is the egg in the air between the mongoose and the boulder?
+2. **PaidInHoney**: does the long body read as a caterpillar, with an ant at the drop on its back?
+3. **LarderUpstairs**: does the gazelle read as hanging over the bough, with the hyena below?
+4. **TurnsEveryEgg**: do the pincers show at the tail, and the eggs as a heap?
+5. **OneThreadEach**: do the eggs hang on separate threads, with the ant above?
+6. **NoEyelids**: does the tongue reach the eye without hiding all of it?
+
+## 🔴 RakesThePond, GardenInside, DrinksWithItsFeet, SaltedByAccident, StartsAtTheToes, TheWholeTownKnows (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **RakesThePond**: do the claws close on the fish, with the rings on the water under it?
+2. **GardenInside**: do the flowers inside point to the middle, and is one wasp at the door?
+3. **DrinksWithItsFeet**: does it read as a thorny devil in a pool, not a small dinosaur on a stand?
+4. **SaltedByAccident**: is the sweet potato in the water, and is the young one watching?
+5. **StartsAtTheToes**: does the shrimp hold up one arm of the star?
+6. **TheWholeTownKnows**: is the right-hand one diving into its hole?
+
+## 🔴 TiesItself, OneDigsOneWatches, CannotLookAway, SmellsUnderwater, OneLeafCradle, TreeThatFliesAway (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **TiesItself**: does the body pass over and under itself like a real knot, with a head at one end?
+2. **OneDigsOneWatches**: does the shrimp's feeler touch the goby's tail, and does the great claw read?
+3. **CannotLookAway**: is it a stoat, reared up and leaping, in front of a rabbit?
+4. **SmellsUnderwater**: does the star at the nose read, with bubbles rising to the surface?
+5. **OneLeafCradle**: do the three leaves read left to right, whole, half rolled and rolled right up?
+6. **TreeThatFliesAway**: do the butterflies read as clinging to the trunk?
+
+## 🔴 WrongEndAgain, NeverLetsGo, MapOverhead, TheRoofShines, LivingHat (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **WrongEndAgain**: does the moth's long tail end in the bat's mouth, with the body well out of reach?
+2. **NeverLetsGo**: does the tiny male look joined to the big anglerfish's belly, and not like prey swimming by?
+3. **MapOverhead**: does the slanting band read as the Milky Way over the beetle, or as a branch?
+4. **TheRoofShines**: do the beaded threads hang from the cave roof, with the midge rising from the ripples?
+5. **LivingHat**: does the dome with holes read as a sponge that the crab is holding on?
+
+## 🔴 AllTogetherNow, EveryOneForItself, TheNicestOne, SomethingWrapped, MindTheRiver, EveryoneFacesHer (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **AllTogetherNow**: is the seal seen on the ice, not hidden behind it?
+2. **EveryOneForItself**: do the little ones read as turtles, and the ring as a pit in the sand?
+3. **TheNicestOne**: is the pebble in the beak known for a stone?
+4. **SomethingWrapped**: does the parcel read as wrapped, between the two spiders?
+5. **MindTheRiver**: do the crocodile's jaws read as jaws from the side?
+6. **EveryoneFacesHer**: does it read as a queen and her court up close, not only from afar?
+
+## 🔴 Gravediggers, EyesBehind, WaitingForRain, OneGoodKick, LookAtMe, SupperOnTheBeach (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Gravediggers**: is the mouse known for a mouse, and do the beetles stand on the ground?
+2. **EyesBehind**: is the right-hand owl seen from behind, with false eyes, at the second look?
+3. **WaitingForRain**: is the curled fish seen inside its hole?
+4. **OneGoodKick**: do the feet meet the snake's face from the side?
+5. **LookAtMe**: do the dark arcs on the fan read as a pattern, not a sad face?
+6. **SupperOnTheBeach**: does the bank read as mud, not stairs?
+
+## 🔴 OpenArms, TakesAPlug, NoBoatNeeded, BorrowedBeak, ThreeForOne, FrontDoorBackDoor (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **OpenArms**: is the tick at the grass tip seen as a tick, not a flower, with the deer beyond it?
+2. **TakesAPlug**: do the two bites read as bites, not eyes?
+3. **NoBoatNeeded**: do the queen's feet reach the workers from every side?
+4. **BorrowedBeak**: does the spine read as held in the beak?
+5. **ThreeForOne**: is the old piece seen in each new worm?
+6. **FrontDoorBackDoor**: is the badger known without its stripes, and the tunnel seen as a tunnel?
+
+## 🔴 NotItsIdea, PleaseLookHere, LeadsItToWater, FullOfGuests, SmellsLovely, LedByTheFeeler (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NotItsIdea**: is the ant seen to bite the rib, and does the stalk read as its own thing beside the legs?
+2. **PleaseLookHere**: do the two banded stalks draw the eye before the shell?
+3. **LeadsItToWater**: is it clear that the worm leaves the cricket?
+4. **FullOfGuests**: do the cocoons read as cocoons, not feet, since the caterpillar hangs?
+5. **SmellsLovely**: do the crescents in the window read at a distance?
+6. **LedByTheFeeler**: can the feeler in the wasp's jaws be seen from the side?
+
+## 🔴 HuntsInCompany, WearsItsLunch, FreeSticks, StumpWithAnOwner, EggOpener, CarriesTheFire (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **HuntsInCompany**: do the four read as one team, and are the feet of the lowest seen?
+2. **WearsItsLunch**: does the heap of ants sit on the bug or float over it?
+3. **FreeSticks**: do the sticks read as sticks, not an open jaw, from the side?
+4. **StumpWithAnOwner**: is the day bird found on its stump at the second look?
+5. **EggOpener**: is the stone seen in the bill?
+6. **CarriesTheFire**: do the ground flames read as fire in the game's colours?
+
+## 🔴 OneOfUs, BringsAFriend, SameDress, WrongEnd, ThornsWithLegs, TrustedDoctor (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **OneOfUs**: is the spider found among the ants, by its two big eyes?
+2. **BringsAFriend**: do the raised back legs reach the urchin from every side, or does it float like a sun?
+3. **SameDress**: does the mantis read as a second flower at the first look?
+4. **WrongEnd**: is the eye spot in the wing seen, and the bird at it (330 prisms)?
+5. **ThornsWithLegs**: are the legs seen against the stem?
+6. **TrustedDoctor**: is the bite out of the lower tail seen from far off?
+
+## 🔴 AutumnWheneverItLikes, OneOfThemStings, WholeCastOfOne, FreeWorm, NotASpider, OneTwigTooMany (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **AutumnWheneverItLikes**: can the middle leaf be found out by its legs? (411 prisms: watch the frame rate with several of them)
+2. **OneOfThemStings**: do the two wings that nearly meet join the insects?
+3. **WholeCastOfOne**: does the pair in the lower left read as two arms out of a hole?
+4. **FreeWorm**: can the worm be seen in the open mouth?
+5. **NotASpider**: does the thin tail lead the eye to the spider?
+6. **OneTwigTooMany**: is the caterpillar found, and only at the second look?
+
+## 🔴 FindersNotKeepers, LookIntoMyEyes, UpYouGo, SmallAlterations, MostlyBluff, ItIsAllInTheStare (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **FindersNotKeepers**: can the two truffles be seen in the gap under the grass?
+2. **LookIntoMyEyes**: does the raised pair of arms read as the cuttlefish's, not as horns?
+3. **UpYouGo**: do the bears' heads sit on their shoulders?
+4. **SmallAlterations**: does the thread reach from the seam to the bill?
+5. **MostlyBluff**: is the lower one seen as a caterpillar?
+6. **ItIsAllInTheStare**: is it a dog and not a wolf?
+
+## 🔴 ExtraPetal, CountTheLegs, SeeingRed, PayMeTomorrow, NoSweat, SavedForLater (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **ExtraPetal**: does the crystal in front of the fangs leave the spider whole?
+2. **CountTheLegs**: can the four small legs under the wing be told from the bird's own two?
+3. **SeeingRed**: is the stream of drops seen from both sides?
+4. **PayMeTomorrow**: do the bats read from behind?
+5. **NoSweat**: do the flat tiles round the pig read as mud?
+6. **SavedForLater**: does the web behind the spider clutter it?
+
+## 🔴 DrinksTheFog, Foretold, OneRoomEach, MindYourNose, SecondHelping (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **DrinksTheFog**: do the streaks read as fog coming in, not spray going out?
+2. **Foretold**: is the long spur read as part of the flower?
+3. **OneRoomEach**: can the egg on its thread be seen against the sky?
+4. **MindYourNose**: do the clumps read as sponges on the beaks?
+5. **SecondHelping**: does the crystal over the back leave the cow whole?
+
+## 🔴 LunchForAMonth, WinterAhead, UntilSpring, FiftyOfHer, TwoMakeOne, TheNightShift (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **LunchForAMonth**: does the empty hump read as a hump, not a saddle cloth?
+2. **WinterAhead**: are the two salmon read as food?
+3. **UntilSpring**: is the lump seen as part of the snake, not a hill?
+4. **FiftyOfHer**: does the stone read as held in the jaws?
+5. **TwoMakeOne**: is the heart between the necks seen with the crystal in it?
+6. **TheNightShift**: does the bat read as a bat from behind?
+
+## 🔴 HangsOnTheWind, TwoAtATime, SeaOnTheSummit, ABillionEach, NewsByFoot (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **HangsOnTheWind**: does the fan behind the bird read as its tail?
+2. **TwoAtATime**: is it seen that the two pictures lift opposite feet?
+3. **SeaOnTheSummit**: can the bones be told from the rock round them in one colour?
+4. **ABillionEach**: do both heartbeats fit in the view at once?
+5. **NewsByFoot**: do the rings read as going through the ground?
+
+## 🔴 WholeValleyKnows, StripedForTheWoods, EverybodyUp, PullsItselfUp (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **WholeValleyKnows**: does the cloud before the mouth read as breath, not a bush?
+2. **StripedForTheWoods**: do the long bands on the piglets read as stripes, not armour?
+3. **EverybodyUp**: does the half disc at the right read as the sun coming up?
+4. **PullsItselfUp**: is the straight middle piece of the tendril seen, so that the two springs read as one?
+
+## 🔴 MindTheIce, PaysItsRent, BestShadeThereIs, BentForTheJob (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **MindTheIce**: does the thing between the two penguins read as an egg, not a chick?
+2. **PaysItsRent**: does the big ring read as one root knob enlarged and cut open?
+3. **BestShadeThereIs**: is the calf seen under its mother, with its own ear and trunk?
+4. **BentForTheJob**: do the two halves of the bill cross, and does the hanging thing read as a cone?
+
+## 🔴 CrackAndSupper, LetGravityDoIt, ThrowsAwayAFeather, LastNightsDinner, SoftestTeeth (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **CrackAndSupper**: does the great domed back read as a chimpanzee, not a bear, and the stone as a stone?
+2. **LetGravityDoIt**: do the splinters over the lower bone read as splinters, not a little bridge?
+3. **ThrowsAwayAFeather**: does the thing on the water read as a feather, and the same bird in both pictures?
+4. **LastNightsDinner**: do the skull, leg bones and ribs below read as bones, not a hut and posts?
+5. **SoftestTeeth**: do the two small ones read as riding in the jaws, not as teeth?
+
+## 🔴 OneMakesTwo, SewnShut, JustAddWater, RightTool, SaysSorry, BringsItsOwnSpring (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **OneMakesTwo**: does it read as a hydra with a young one growing from its side, not a palm tree upside down?
+2. **SewnShut**: do the small bodies along the seam read as ants?
+3. **JustAddWater**: does the shrivelled barrel at the left read as the same animal as the water bear?
+4. **RightTool**: does the crow's head join its neck, and is the grub seen at the end of the twig?
+5. **SaysSorry**: does the grasshopper sit on the stem, and the folded leaf read as folded, not dead?
+6. **BringsItsOwnSpring**: do the blocks read as snow, and the hood as a flower, not a flask?
+
+## 🔴 LarderDoor, JustJump, SnorkelIncluded, EveryNinetyMinutes, DropsItsOwnDarts, ComesAndGoes, WellDug (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **LarderDoor**: do the plugs read as acorns, and the trunk as a tree, not a house with windows?
+2. **JustJump**: do the three in the air read as ducklings falling?
+3. **SnorkelIncluded**: does the thin line read as the top of the water?
+4. **EveryNinetyMinutes**: do the two halves read as one geyser, before and during?
+5. **DropsItsOwnDarts**: do the hanging spears read as seedlings?
+6. **ComesAndGoes**: do the shells read as barnacles, shut and open?
+7. **WellDug**: does the trunk reach the water in the hole?
+
+## 🔴 BringsItsOwnShade, BreathesAllDay, SunTime, GrowsItsSupper, SeatsForThree, SecondsOut, GoodBigLeaf (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **BringsItsOwnShade**: does the dome read as wings, with the legs under it?
+2. **BreathesAllDay**: does the hill read as earth, not as towers? Can the four arrows be read?
+3. **SunTime**: does the lower lizard show under its ledge?
+4. **GrowsItsSupper**: do the held-up pieces read as leaves?
+5. **SeatsForThree**: do the three chicks read as chicks?
+6. **SecondsOut**: do the two read as kangaroos boxing?
+7. **GoodBigLeaf**: does the roof read as a leaf held up?
+
+## 🔴 EverybodyOn, BackInTheBank, OpensAfterTheFire, BackInEverybody, SaysAh, JustAnotherReed (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **EverybodyOn**: do the four on her back read as young, not as spines?
+2. **BackInTheBank**: does the platypus stand out from the bank round it?
+3. **OpensAfterTheFire**: do the flames read as flames?
+4. **BackInEverybody**: do the small fish swim in, not flee?
+5. **SaysAh**: does the reef part from the eel?
+6. **JustAnotherReed**: does the bird show among the reeds, though it is hiding?
+
+## 🔴 LeavesItWetter, BackwardsSpoon, GrowsWhereItWasWiped, OneStandsStill, ShutInUntilSpring, GoesUpForNothing, OnceInTenYears (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **LeavesItWetter**: do the two pictures read as one stream?
+2. **BackwardsSpoon**: do the ears read as ears?
+3. **GrowsWhereItWasWiped**: does the ball read as mistletoe, not a tree?
+4. **OneStandsStill**: do the arcs read as star trails?
+5. **ShutInUntilSpring**: does the walled-up slit show?
+6. **GoesUpForNothing**: do the birds read as one bird circling?
+7. **OnceInTenYears**: does the bare ground read as desert?
+
+## 🔴 ShutsAtDusk, TiesOnFirst, HoldsOnFloatsUp, LetsGoToLeave, HalfAYearOff, EveryoneGetsSome, GoesFishing, OneUpOneDown, Anvil (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **ShutsAtDusk**: do the open and the shut tulip read as one flower?
+2. **TiesOnFirst**: does the leaping spider read, and its line?
+3. **HoldsOnFloatsUp**: do the floats show at the foot of each blade?
+4. **LetsGoToLeave**: do the three bats read as one take-off?
+5. **HalfAYearOff**: does the sleeping mouse read as a mouse, not a barrel?
+6. **EveryoneGetsSome**: do the drops read as water, not quills?
+7. **GoesFishing**: does the stem show between hand and mound?
+8. **OneUpOneDown**: is the right-hand bird plainly head down?
+9. **Anvil**: does the snail read on its stone?
+
+## 🔴 HeardAcrossTheValley, PackedForAHeadache, AtTheEndOfTheTunnel, StillStandingInARow, QuickerLyingDown, FoldedUnderItsChin, LeftOverFromWalking (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **HeardAcrossTheValley**: do the horns read as horns, not wheels?
+2. **PackedForAHeadache**: does the tongue round the skull show?
+3. **AtTheEndOfTheTunnel**: does the bank read as earth, not a wall?
+4. **StillStandingInARow**: does the log read under the trees?
+5. **QuickerLyingDown**: do the sliding penguins read as penguins?
+6. **FoldedUnderItsChin**: does the shot-out jaw show?
+7. **LeftOverFromWalking**: do the two small hip bones show?
+
+## 🔴 PaidByTheDrop, OneGoodSwing, LetsItselfOut, SeventeenYearsDown, ThrowsItsInsides (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **PaidByTheDrop**: does the drop between the ant and the aphid show?
+2. **OneGoodSwing**: do the moth's wings read as wings?
+3. **LetsItselfOut**: do the cracks in the first egg show?
+4. **SeventeenYearsDown**: does the ground read as ground, not a table?
+5. **ThrowsItsInsides**: do the threads read as threads falling on the crab?
+
+## 🔴 TakesTurnsOutside, ShutsTheDoor, PaidInBerries, YourTurnInTheMiddle, FillsItselfIn, NoTeethNeeded, ClapsAndLeaves, OneDartADay, DropsInWhenReady (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **TakesTurnsOutside**: do the stars outside read as snow, not flowers?
+2. **ShutsTheDoor**: does the wall across the stalk in the middle picture show?
+3. **PaidInBerries**: do the seeds in the flying bird show?
+4. **YourTurnInTheMiddle**: do the short streaks read as driven snow?
+5. **FillsItselfIn**: do the three bowls read as the same pond?
+6. **NoTeethNeeded**: does the hen's outline hold, with her insides clear in it?
+7. **ClapsAndLeaves**: does the upper shape read as two shells, not a beak?
+8. **OneDartADay**: does the net on the shell show?
+9. **DropsInWhenReady**: do the falling tadpoles read as tadpoles, not legs?
+
+## 🔴 OutAtTheBottom, OneAndAThousand, DrinksForAYear, AllOnOneSide, ThreeSmallBones, TiesWithItsBeak (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **OutAtTheBottom**: does the water running out at the right show?
+2. **OneAndAThousand**: does the left one read as coral, not a tree?
+3. **DrinksForAYear**: do the star and the wheel read as slices of the cactus?
+4. **AllOnOneSide**: do the loose blocks at the left read as sea?
+5. **ThreeSmallBones**: does the outer ear fit the view?
+6. **TiesWithItsBeak**: do the birds read as birds?
+
+## 🔴 TurnsOnATail, TenThousandFeet, TheGroundReachesUp, KeptSharp, NeverRunsOut, LightEnough, InByTheMouth (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **TurnsOnATail**: does the gazelle stand clear of the cheetah's head?
+2. **TenThousandFeet**: do the three pictures read as one foot, closer each time?
+3. **TheGroundReachesUp**: do the plus and minus signs read inside the cloud?
+4. **KeptSharp**: does the upper claw read as folded away?
+5. **NeverRunsOut**: does the long oval read as a jaw?
+6. **LightEnough**: do the props in the hollow bone read?
+7. **InByTheMouth**: does the arrow read as water, not as a bill?
+
+## 🔴 ShoulderToShoulder, OneBlow, TheWholeRiverKnows, TwiceRound, FloorEnough, BendsToIt, FindsAHold (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **ShoulderToShoulder**: do the horns read against the hair?
+2. **OneBlow**: does the folded club read as an arm?
+3. **TheWholeRiverKnows**: do the lines break where a fish lies?
+4. **TwiceRound**: do the four stomachs read as inside her?
+5. **FloorEnough**: does the lower figure read as a foot, not a face?
+6. **FindsAHold**: does the spring between plant and stick read as a spring?
+7. **BendsToIt**: does the sun read as a sun, not a flower?
+
+## 🔴 AStepBackEveryYear, NobodyHereButInk, RoundAndRoundInside, StraightThroughTheWood, NothingTouchesButTwice (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **AStepBackEveryYear**: does the falling water read as water beside the rock?
+2. **NobodyHereButInk**: does the cloud read as ink, and the thing leaving it as the octopus?
+3. **RoundAndRoundInside**: do the stones on the path grow as you follow it?
+4. **StraightThroughTheWood**: does the grub show in its tunnel?
+5. **NothingTouchesButTwice**: do the marks read as marks, not posts?
+
+## 🔴 NeverFarFromHer, UntilTheNutsAreRipe, NotReallyBroken, AllAboard, AFreeRide, SlowlyThenAtOnce (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NeverFarFromHer**: do the long flippers read as flippers, not legs?
+2. **UntilTheNutsAreRipe**: does the dormouse read as one curled animal with a tail?
+3. **NotReallyBroken**: does the wing on the ground show, and which picture comes first?
+4. **AllAboard**: do the young read as riding on her, not inside her?
+5. **AFreeRide**: do the remoras touch the shark?
+6. **SlowlyThenAtOnce**: does the white cloud read as snow, not as a bush?
+
+## 🔴 AllInARow, AnHourOld, UnderHerWing, HoldsOnBehind, ByTheScruff (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **AllInARow**: do the four ducklings read as ducklings one behind the other?
+2. **AnHourOld**: is the foal clear of its mother at the noses?
+3. **UnderHerWing**: do the chicks read as chicks from the side and from the end?
+4. **HoldsOnBehind**: does the ear stand off the head, and do tail and trunk meet?
+5. **ByTheScruff**: does the kitten read as a kitten, not as prey?
+
+## 🔴 TheSeaGoesOut, LooksBackAtYou, FiveAtTheTable, PloughsByNight (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **TheSeaGoesOut**: does the wave read as a wave, and does the arrow show?
+2. **LooksBackAtYou**: do the two eyes show against the sky?
+3. **FiveAtTheTable**: can the five piglets be told apart?
+4. **PloughsByNight**: do the tunnels show dark through the cut soil?
+
+## 🔴 WaitsAtTheHole, HotAnswer, TeethBrushed, TellsTheWay, NeckAndNeck (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **WaitsAtTheHole**: do the bear, the gap in the ice and the seal read as one story?
+2. **HotAnswer**: does the toad read as a toad?
+3. **TeethBrushed**: do the small fish read as fish, not as prey?
+4. **TellsTheWay**: do the zigzag and the two loops show against the sky?
+5. **NeckAndNeck**: are the two necks two necks where they cross?
+
+## 🔴 PullsItUp, SaysItOnce, DryOrWet, ComesOutSoft, OneWayIn (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **PullsItUp**: do the arrows inside the trunk read as climbing?
+2. **SaysItOnce**: does the spray reach the fox, and does the tail read as a brush?
+3. **DryOrWet**: do the shut and the open cone read as the same thing?
+4. **ComesOutSoft**: does the empty shell read as empty beside the whole crab?
+5. **OneWayIn**: do the two arrows read as a squeeze?
+
+## 🔴 LastGoodDay, OutOfACrash, GoneInABlink, OneOtter, FromOneWolf, BackEndFirst (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **LastGoodDay**: do the head and jaws read at 250 units?
+2. **OutOfACrash**: does the ring of pieces read as rubble round the world?
+3. **GoneInABlink**: does the tongue show against the sky?
+4. **OneOtter**: do the paws and the urchin on its belly come apart?
+5. **FromOneWolf**: does the bulldog have a face?
+6. **BackEndFirst**: is the middle camel clearly tipped forward?
+
+## 🔴 AWarmBlanket, FewerAndFewer, NeverMet, HalfAtATime, GoBetween (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **AWarmBlanket**: do the arrows inside the thick air read as turned back?
+2. **FewerAndFewer**: do the rabbits and foxes read from 250 units?
+3. **NeverMet**: does the globe read as the world?
+4. **HalfAtATime**: do the thin ribs read as the dark half?
+5. **GoBetween**: do the wings show on the bees?
+
+## 🔴 PullAndLetGo, OnlySheBites, ThreeInALine, OnceOneLand, FarAndNear (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **PullAndLetGo**: does the short fat muscle show on the front of the bent arm and on the back of the straight one?
+2. **OnlySheBites**: does the needle show apart from the front legs?
+3. **ThreeInALine**: does the moon show inside the barred shadow?
+4. **OnceOneLand**: do the lands of the lower map read at once?
+5. **FarAndNear**: do the thin and the fat lens show?
+
+## 🔴 HeCarriesThem, BackwardsVeryFast, AlwaysAway, UpsideDownSupper (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **HeCarriesThem**: do the young read as small seahorses?
+2. **BackwardsVeryFast**: do the arrows show against the sky?
+3. **AlwaysAway**: does the sun stand out from the six comet heads?
+4. **UpsideDownSupper**: is the lowered bill clear of the water?
+
+## 🔴 OverEachOther, ByTheLight, ShutsLikeAShield, TwelveTimesAMinute, AllAtOnce (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **OverEachOther**: do the ants that make the bridge show as ants?
+2. **ByTheLight**: do the three widths of pupil show from 250 units?
+3. **ShutsLikeAShield**: is the ball closed on both sides?
+4. **TwelveTimesAMinute**: does the dome of the sheet show under the right-hand lungs?
+5. **AllAtOnce**: is there clear dark all round the lower shark?
+
+## 🔴 LastYearsCoat, TooQuickToSink, BreastToBreast, NothingButTheRibs, HillFromBelow, OnlyALog (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **LastYearsCoat**: does the hooped tube read as an empty skin, not as ribs?
+2. **TooQuickToSink**: do the splashes read as water?
+3. **BreastToBreast**: does the weed show between the two bills?
+4. **NothingButTheRibs**: do the bare ribs show against a dark sky?
+5. **HillFromBelow**: can you fly into the open tunnel?
+6. **OnlyALog**: do the eyes and nostrils show above the water?
+
+## 🔴 ForgotOne, FarShore, NotHerChild, DownForDinner, LetsItFall, BetweenTwoTrees (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **ForgotOne**: does the buried acorn read as an acorn, not as a beetle?
+2. **FarShore**: do the waves read as water from the side?
+3. **NotHerChild**: does the small bird stand clear of the great chick?
+4. **DownForDinner**: is the sheet of water thin enough to see the third duck through?
+5. **LetsItFall**: does the falling urchin read as falling?
+6. **BetweenTwoTrees**: can you fly between the trunks, over the glider?
+
+## 🔴 CaseThenWing, BuildsAllAfternoon, PullsItselfIn, RidesTheWind, TwoTreesInOne, NotWorthEating (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **CaseThenWing**: do the dark spots still show on the raised cases?
+2. **BuildsAllAfternoon**: is the bolt brighter than the rain?
+3. **PullsItselfIn**: do the fingers move like fingers, not like palm leaves?
+4. **RidesTheWind**: do the threads read as silk, not as twigs?
+5. **TwoTreesInOne**: do the fruits stand out from the crown?
+6. **NotWorthEating**: does the bristling hair read as hair, not as a sail?
+
+## 🔴 GrainOfAnnoyance, ColdIsAWedge, TheLodger (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **GrainOfAnnoyance**: is the grain in the first shell large enough to see?
+2. **ColdIsAWedge**: does the ice read as ice, not as more rock?
+3. **TheLodger**: can you fly in through the net of roots?
+
+## 🔴 HandOverHand, NobodyHome, TwoFoldedLevers (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **HandOverHand**: do the three read as one ape on its way along the bough?
+2. **NobodyHome**: is the shut one still a tortoise, not a dome?
+3. **TwoFoldedLevers**: are the folded hind legs clear of the back?
+
+## 🔴 BiggerThanItLooked, TwiceForADrink, AllTheWayRound (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **BiggerThanItLooked**: is it a bear in all three pictures?
+2. **TwiceForADrink**: is it plain that the second trunk is in the mouth?
+3. **AllTheWayRound**: is it plain that the third owl is looking away?
+
+## 🔴 OutOfTheSea, ALongWayDown, StoodSoStill (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **OutOfTheSea**: is the crown of spray clear of the penguin?
+2. **ALongWayDown**: is it plain that the last giraffe is drinking?
+3. **StoodSoStill**: does the fish read as a fish?
+
+## 🔴 FacesTheSun, RisesToLook, OneHornAtATime, ABetterFit, RunsOnWater (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **RisesToLook**: does the coil read as a snake, not a pot?
+2. **RunsOnWater**: does the bird at rest read as a swan?
+3. **ABetterFit**: in the last picture, is the crab in its shell?
+
+## 🔴 AgainstTheStairs, PatientHole, RingOfBreath (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **AgainstTheStairs**: do the four fish read as fish, with their tails joined on?
+2. **PatientHole**: are the jaws at the bottom of the pits clear?
+3. **RingOfBreath**: can you fly into the ring of bubbles?
+
+## 🔴 SuddenGuest, FingerDown, SpringHeeled, NotASound (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **SuddenGuest**: does the third picture read as a crater springing back?
+2. **FingerDown**: can you fly round the tornado, between it and its flying boards?
+3. **SpringHeeled**: do the four kangaroos run into one long animal?
+4. **NotASound**: can you see the mice on the ground?
+
+## 🔴 DropByDrop, KeepsASpare, ForNoReason, LooksImpossible, PaysWithItsTail (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **DropByDrop**: can you fly between the pillars, floor to roof?
+2. **KeepsASpare**: can you tell the bitten arm from the new bud?
+3. **ForNoReason**: do the whales look like whales from the game's distance?
+4. **LooksImpossible**: in the middle picture, is it jaws round an egg, or one big ball?
+5. **PaysWithItsTail**: does the loose tail look like a tail?
+
+## 🔴 ClosesTheDoor, TwiceTheSize, OneLongBreath, LiftsTheCurtain, FoldsIntoAnArrow (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **ClosesTheDoor**: does the walking one read as a hedgehog, or as an echidna?
+2. **TwiceTheSize**: is the lizard with its frill folded a lizard?
+3. **OneLongBreath**: can you see an eye on the round fish?
+4. **LiftsTheCurtain**: does the full fan run into the half-open bird?
+5. **FoldsIntoAnArrow**: can you fly in through the hole in the water?
+
+## 🔴 SixWaysAtOnce, ThirdTouch, OutOfTheCase, OneDrop, RunsOutOfFloor, SqueezeAndGlide (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **SixWaysAtOnce**: do the arms of the last crystal stay apart, or run together from far off?
+2. **ThirdTouch**: can you fly between the lobes of the open trap?
+3. **OutOfTheCase**: is the wide butterfly too near the one with small wings?
+4. **OneDrop**: does the crown read from the side, and can you fly through it?
+5. **RunsOutOfFloor**: can you fly under the curling lip?
+6. **SqueezeAndGlide**: one jellyfish four times, or four of them?
+
+## 🔴 LandsOnItsFeet, FourFeetOff, MeasuresTheTwig, ByMorning (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **LandsOnItsFeet**: can you follow the turn from the top cat to the one on the floor?
+2. **FourFeetOff**: horses, or dogs?
+3. **MeasuresTheTwig**: can you fly through the high loop on the second twig?
+4. **ByMorning**: does the last flower look open and like a poppy?
+
+## 🔴 UnderTheWood, DuneWalks, ThereAndBack, OneLeap, OneWingbeat (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **UnderTheWood**: are the fungus threads thick enough to follow from tree to tree?
+2. **DuneWalks**: is the dashed outline seen as the next place of the dune?
+3. **ThereAndBack**: do the two rings of arrows turn opposite ways?
+4. **OneLeap**: are the four frogs one frog, caught four times?
+5. **OneWingbeat**: do the four gulls hold together from the side?
+
+## 🔴 UnderTheIce, EyeGoesOver, WebByDegrees, AntlerYear, MountainFloors, AskingTheDark (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **UnderTheIce**: can you fly in the open water under the lid?
+2. **EyeGoesOver**: does the lowest fish lie on the sand from most sides?
+3. **WebByDegrees**: are the threads thick enough to see from 200 units?
+4. **AntlerYear**: are the four heads a stag's, and do the two antlers on the ground read as fallen?
+5. **MountainFloors**: do the five floors make one mountain?
+6. **AskingTheDark**: do the bows of sound go out from the dolphin's brow?
+
+## 🔴 GroundOpens, SeaChimney, SkyFloors, GeeseSouth, FoodFromLight (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **GroundOpens**: can you fly in under the thin roof and down the open pit?
+2. **SeaChimney**: is it a vent in the deep sea, or a factory with two stacks?
+3. **SkyFloors**: do the five floors stay apart, and is the curtain more than a row of posts?
+4. **GeeseSouth**: is it a flight of geese from below as well as from in front?
+5. **FoodFromLight**: do the arrows read as arrows from the side the player comes from?
+
+## 🔴 StoneMemory, RockToForest, IslandSinks, TwoPulls, HighLowLoudSoft, IceRiver (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **StoneMemory**: does the fish skeleton show inside the block?
+2. **RockToForest**: is the strip a wood growing up, or a jumble at the low end?
+3. **IslandSinks**: can you fly down into the third ring?
+4. **TwoPulls**: is the ring round the world water, or does it look like Saturn?
+5. **HighLowLoudSoft**: do the four waves stay apart from each other at a slant?
+6. **IceRiver**: are the peaks mountains, or pyramids?
+
+## 🔴 TakenIn, OpenOrShut, MovingFloor, TurnsPairsOrRings, SeaWins (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **TakenIn**: does the double skin read, or does it look like railway track?
+2. **OpenOrShut**: can you fly through the open slot on the left?
+3. **MovingFloor**: do the islands read as volcanoes from the side?
+4. **TurnsPairsOrRings**: do the rings of leaves on the right stem show from the side?
+5. **SeaWins**: can you fly through the arch, and is it a cliff or a ruined castle?
+
+## 🔴 NetOrLines, TwoOrFour, TurnOrFold, JoinOrSplit, ApartTogetherPast, RiverOrIce (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **ApartTogetherPast**: do the arrows show the way each slab moves?
+2. **RiverOrIce**: is there water in the bottom of the sharp valley?
+3. **NetOrLines**: is the right one a blade of grass, or a banana?
+4. **TwoOrFour**: do the threads inside the cells show from across the cell?
+5. **TurnOrFold**: do the broken lines read as lines of symmetry, or as rays?
+6. **JoinOrSplit**: do the balls hold together as bunches?
+
+## 🔴 PaddleOrRudder, ArrowOrOval, FlukeOrPaddle, TwoStrandsOrOne, ShakeOrSqueeze, AboveOrBelow (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **PaddleOrRudder**: is the upper one a beaver by its flat tail, the lower an otter?
+2. **ArrowOrOval**: do the viper's dark diamonds read as a pattern, or as damage?
+3. **FlukeOrPaddle**: can you tell the dugong's forked tail from the manatee's round one?
+4. **TwoStrandsOrOne**: do the rungs of the left one meet in the middle?
+5. **ShakeOrSqueeze**: does the upper one read as a spring, or as a caterpillar?
+6. **AboveOrBelow**: do the stones over the crater read as thrown out, or as flowers on stalks?
+
+## 🔴 WallOrNone, BellOrCup, WaistOrNone, SoftOrHard, BeakOrTongue, BananaOrHelmet (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **WallOrNone**: can you fly in through the open face of a cell?
+2. **BellOrCup**: do the anemone's arms read as arms, or as a potted plant?
+3. **WaistOrNone**: does the right one read as a termite, or as an earwig?
+4. **SoftOrHard**: do the three sheets stand apart?
+5. **BeakOrTongue**: is the right one a moth, or a bee?
+6. **BananaOrHelmet**: are the gaps in the toucan's bill bands, or missing prisms?
+
+## 🔴 HowlOrBark, ScaleOrSkin, CurveOrStraight, HumpOrLevel, FeatheredOrBare, DownOrUp (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **HowlOrBark**: is the upper one a wolf, and the fox's tail its own?
+2. **ScaleOrSkin**: from above, can you tell the lizard's toes from the newt's?
+3. **CurveOrStraight**: does the goose's head stand clear of the swan's water?
+4. **HumpOrLevel**: are the gaps in the cow patches, or missing prisms?
+5. **FeatheredOrBare**: eagle and vulture, or a parrot and an ibis?
+6. **DownOrUp**: do the drops read as drops?
+
+## 🔴 HouseOrNone, CrabOrLobster, EarsAndTail, ManeOrStripes, HornOrMouth, FarEnds, TwoToes, FingersOrPoints, QuillsOrNeedles (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **HouseOrNone**: does the lower one read as a slug, or as a caterpillar?
+2. **CrabOrLobster**: do the crab's and the lobster's legs tangle where they meet?
+3. **EarsAndTail**: does the upper one read as a horse, or as a mule?
+4. **ManeOrStripes**: are the gaps in the right face stripes, or missing prisms?
+5. **HornOrMouth**: the hippopotamus's face, and does the broken ground in front of it read as water?
+6. **FarEnds**: are there fish hanging from the puffin's bill?
+7. **TwoToes**: do the two heads stand clear of each other?
+8. **FingersOrPoints**: fly under it: hawk and falcon, or two of the same?
+9. **QuillsOrNeedles**: the hedgehog's face; it is the weakest part.
+
+## 🔴 HumpOrTwo, BeeOrWasp, TwoElephants, FishOrNot, ShellOrShell, HareOrRabbit, DragonOrDamsel, EightOrTen, HundredOrThousand, OneLeafOrTwo, EarsOrNone, TailOrNone (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **HumpOrTwo**: does the lower camel's head stand clear of the sand above it?
+2. **BeeOrWasp**: are the wasp's wings wings, or two more legs?
+3. **TwoElephants**: does the lower one read as another kind, or as a calf?
+4. **FishOrNot**: is the dolphin's breath a breath, or a small palm?
+5. **ShellOrShell**: is the string of diamonds bubbles from the turtle?
+6. **HareOrRabbit**: can you make out three young in the burrow?
+7. **DragonOrDamsel**: do the bent reed leaves look like legs?
+8. **EightOrTen**: do the octopus's eyes show?
+9. **HundredOrThousand**: the millipede's legs in Mass.
+10. **OneLeafOrTwo**: can you count five petals on the right?
+11. **EarsOrNone**: does the sea lion's ear show?
+12. **TailOrNone**: does the lower one read as a chimpanzee?
+
+## 🔴 FourGrains, FourTeeth, FourWebs, KangarooAges, PenguinAges, MossAges, FourGalaxies, FourVolcanoes, BeeAges (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **FourGrains**: do the rice's grains read as grains, or as little rings?
+2. **FourTeeth**: is the last one, lower right, an elephant's grinder, or a brush?
+3. **FourWebs**: does the funnel, upper right, look deep as you fly past it? Is Mass still a web?
+4. **KangarooAges**: is there a joey in the pouch of the one on the right?
+5. **PenguinAges**: does the diver on the left read as swimming down?
+6. **MossAges**: the smallest leaves in Mass.
+7. **FourGalaxies**: does the one edge on hold together, or is it two hats?
+8. **FourVolcanoes**: are the stones between them a nuisance? They carry the limbs from one hill to the next.
+9. **BeeAges**: is it good to fly through the two empty rooms?
+
+## 🔴 FourWhales, InsectCase, FourGerms, StarAges, HorseToes, AllInFives, FourCrystals, FourHands, FourOddFish (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **FourWhales**: does the third, with its long flippers to each side, read as a humpback?
+2. **InsectCase**: is the case a joy or a trap to fly through? Are the ladybird's spots spots?
+3. **FourGerms**: are these welcome in the HyperSea?
+4. **StarAges**: is the top a cloud winding in, or a galaxy?
+5. **HorseToes**: are the small feet more than crumbs at 250 units?
+6. **AllInFives**: is the last one a sand dollar, or a face?
+7. **FourCrystals**: do the flat faces hold together, or does light show between the tiles?
+8. **FourHands**: the thin skin of the bat's wing in Mass.
+9. **FourOddFish**: does the seahorse's tail curl?
+10. Every ring chart (SproutAges, ChickAges, JellyAges, ButterflyAges, DragonflyAges, FernAges, SalmonAges, MushroomAges, LadybirdAges, MosquitoAges, TurtleAges, PineAges, AppleAges, DandelionAges, WhoEatsWhom) has a new arrowhead: does it point?
+
+## 🔴 FourBills, FourCacti, WhoIsBiggest, FourDinosaurs, TiltedYear, UnderTheRow, DandelionAges, EightWorlds, FourMushrooms (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **FourBills**: is the fish seen in the pelican's bag, and is the second bird a toucan?
+2. **FourCacti**: are the thorns seen, or only noise at 250 units?
+3. **WhoIsBiggest**: is the ruler a ruler, or a pier?
+4. **FourDinosaurs**: do the three-horned one's frill and horns part at 250 units?
+5. **TiltedYear**: does the thin night side read as night, and do all four lean the same way?
+6. **UnderTheRow**: does the thin line of soil read as the ground?
+7. **DandelionAges**: is the shut head on the right understood?
+8. **EightWorlds**: the longest chart, 264 units; does it fit the cells it is sown in?
+9. **FourMushrooms**: is the fourth an earthstar, or an octopus?
+
+## 🔴 MoonMonth, FourSkulls, FourClouds, TurtleAges, PineAges, FourTrees, SixOrEight, FastAndSlow, FourFins (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **MoonMonth**: does the new moon, only an edge, show at 250 units?
+2. **FourSkulls**: does a human skull belong in the game? Take it out if not.
+3. **FourClouds**: is the lowest sheet a cloud, or a pavement?
+4. **TurtleAges**: are the three small ones seen as turtles?
+5. **PineAges**: does the seed with its wing read on its own?
+6. **FourTrees**: is the cypress a tree, or a corn cob?
+7. **SixOrEight**: count the legs from where a ship flies.
+8. **FastAndSlow**: is the top one a cat?
+9. **FourFins**: which way does the sunfish's fin seem to lean from behind?
+
+## 🔴 FourLeaves, MosquitoAges, FourTails, FourEyes, FourShells, FourHomes, ThreeTongues, RainFloors (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **FourLeaves**: do the four leaves still differ at 250 units?
+2. **MosquitoAges**: is the grown gnat seen as a gnat, or as a tangle of stilts?
+3. **FourTails**: is the beaver's rump taken for a head?
+4. **FourEyes**: does the cuttlefish's W read as an eye, or as a grin?
+5. **FourShells**: are the rooms of the cut nautilus seen?
+6. **FourHomes**: fly at the web. Are its threads thick enough to see?
+7. **ThreeTongues**: does the fly look like the chameleon's prey, or the snake's?
+8. **RainFloors**: hit the giant tree's root. How much of the forest goes with it?
+
+## 🔴 FourWings, LongerNose, FourCrowns, AppleAges, FourSeasons, WayDown, TwoGrins, DayAndNight, WhoWentBy (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **FourWings**: is the bat seen as a bat? Its wings are the most broken up.
+2. **LongerNose**: do the two arrows read as arrows?
+3. **FourCrowns**: do the kudu's horns touch the stag's chin?
+4. **AppleAges**: are the two pips seen in the cut apple?
+5. **FourSeasons**: which tree is taken for winter, and which for autumn?
+6. **WayDown**: hit the whale. Do the turtle above and the angler below stay?
+7. **TwoGrins**: can the two snouts be told apart from where a ship flies?
+8. **DayAndNight**: is the butterfly seen side on, or only as two paddles?
+9. **WhoWentBy**: from behind the slabs, can anything be read?
+
+## 🔴 SameBones, BackToSea, FourBeaks, FishToFoot, ScaleToFeather, WhoEatsWhom, FourFeet, HowSeedsGo, ThreeHorses (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **SameBones**: are the bat's thin strips of skin seen, or only its fingers?
+2. **BackToSea**: from in front, do the four beasts stand clear of each other?
+3. **FourBeaks**: are the eyes seen as eyes?
+4. **FishToFoot**: hit the second one. Do the other three stay?
+5. **ScaleToFeather**: do the wings of the bird below touch the feet of the one above?
+6. **WhoEatsWhom**: can the arrows be followed from grass to hawk?
+7. **FourFeet**: does the foot on the bark read, or is it lost in the bark?
+8. **HowSeedsGo**: does the fur under the burr read as fur?
+9. **ThreeHorses**: are the toes of the small one seen from where a ship flies?
+
+## 🔴 SproutAges, ChickAges, JellyAges, ButterflyAges, DragonflyAges, FernAges, SalmonAges, MushroomAges, LadybirdAges (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **SproutAges**: is the hooked seedling seen as a seedling, or as a bird?
+2. **ChickAges**: is the hole in the second egg seen from where a ship flies?
+3. **JellyAges**: five stages. Can the order be followed by the arrows?
+4. **ButterflyAges**: hit the twig. Does the chrysalis go with it and the rest stay?
+5. **DragonflyAges**: is the skin on the reed seen apart from the one climbing out?
+6. **FernAges**: does the green plate read as a heart?
+7. **SalmonAges**: are the bars on the young fish dark sky, or closed up by distance?
+8. **MushroomAges**: do the threads read as threads, and the falling dust as dust?
+9. **LadybirdAges**: are the spots seen as spots? They are square holes.
+
+## 🔴 ShrewLine, GannetDive, MacawClay, FrogAges, EweLamb, LynxSnow, BelugaRing, StarMussel, GorillaSilver (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **ShrewLine**: are there four young, each at the rump of the one before, or one long caterpillar?
+2. **GannetDive**: is there clear sky between the beak and the rings?
+3. **MacawClay**: hit the stack of clay in the middle. Do the birds above the hole go with it?
+4. **FrogAges**: it leans back like a wall chart. Which way does it face in the cell, and can the ring be read from where a ship flies?
+5. **EweLamb**: does the wool look like curls or like loose tiles?
+6. **LynxSnow**: do the ear tufts read as tufts and not as horns?
+7. **BelugaRing**: hit the ring. Do whale and bubbles stay?
+8. **StarMussel**: do the two shells under the star look parted?
+9. **GorillaSilver**: from in front, are the eyes seen under the brow?
+
+## 🔴 AyeAyeTap, CondorWarm, ManateeCalf, BaboonRide, FireSalamander, StickInsect, RobinWorm, ShrikeLarder, EmuChicks (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **AyeAyeTap**: is the thin finger seen as a finger, and does the brush of a tail hang clear of the bough?
+2. **CondorWarm**: hit a wing at the shoulder. Do its feathers go with it, and only those?
+3. **ManateeCalf**: is there open water between mother and calf, or do they join?
+4. **BaboonRide**: hit the mother's back under the baby. Does the baby go too?
+5. **FireSalamander**: seen from above. Are the blotches dark, or do they look like holes?
+6. **StickInsect**: it touches the stem with two legs. Does it hang there, or float?
+7. **RobinWorm**: do the beak and the worm read as two things?
+8. **ShrikeLarder**: hit a bough. Does its catch go with it?
+9. **EmuChicks**: can the three chicks be told apart?
+
+## 🔴 OkapiLeaf, BadgerDoor, YakWind, PythonEggs, MarlinLeap, IguanaRock, TroutRise, CoconutCrab, LlamaPass (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **BadgerDoor**: from in front, are the two stripes dark? From the side it is only a mask and a ruff: is that bad?
+2. **OkapiLeaf**: do the bars on the rump look like bars, or like missing pieces?
+3. **YakWind**: hit the skirt of hair. Does the yak keep the rest?
+4. **PythonEggs**: hit the lowest coil. How much of the snake goes with it?
+5. **MarlinLeap**: is there clear sky between the tail and the ringed sea?
+6. **CoconutCrab**: hit the trunk under the crab. Do crab and crown both go?
+7. **TroutRise**: hit the mayfly. Does the trout stay?
+
+## 🔴 GoatsTree, SquidGiant, SawfishSand, WarthogKneel, FlyingFishWaves, GharialYoung, ArchaeopteryxLimb, CuttlefishHover, MudskipperFlag (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **GoatsTree**: hit a bough at the trunk. Do its goat and its leaves go with it, and only those?
+2. **SquidGiant**: hit one long tentacle. Does only that one go?
+3. **SawfishSand, GharialYoung**: seen from above. Which way up do they stand in the cell?
+4. **WarthogKneel**: the tusks are thick and stand up. From in front, are they tusks or horns?
+5. **ArchaeopteryxLimb**: do the claws at the bend of the wing show, and does the bony tail hang clear of the branch?
+6. **CuttlefishHover**: is the W in its eye seen, and do the bands look dark or like holes?
+7. **MudskipperFlag**: hit the sail. Does the fish stay?
+8. **FlyingFishWaves**: is there clear sky between the fish and the waves?
+
+## 🔴 ZebraStand, CentipedeClutch, TurkeyFan, FiddlerWave, RattlerCoil, StriderRings, DodoFruit, TrilobiteTrack, PterosaurWalk (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **ZebraStand**: only the near flank is drawn, so its stripes stay dark. Fly to the far side. Does it still read as a zebra?
+2. **CentipedeClutch**: hit one plate. Do its two legs go with it, and does the coil past it hold?
+3. **TurkeyFan**: is the head clear of the fan from in front?
+4. **FiddlerWave**: hit the arm. Does the whole great claw go?
+5. **RattlerCoil**: do the loops look like loops, or like one mound?
+6. **StriderRings**: about 400 units wide and only 93 high. Does it fit where cells sow plants?
+7. **DodoFruit, PterosaurWalk**: walk round them. Do the bill and the folded wings hold from behind?
+8. **TrilobiteTrack**: built to be seen from above. Which way up does it stand in the cell?
+
+## 🔴 SpoonbillSweep, BisonGrass, TapirCalf, ReindeerSnow, EchidnaHeap, CicadaSkin, SeadragonLeaves, ArmadilloBall, HorseshoeShore (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **SpoonbillSweep**: the bill ends just above the water. Does it read as feeding?
+2. **TapirCalf, BisonGrass**: the two heaviest here, about 2,100 and 1,800 prisms. Sow three of each and watch the frame rate.
+3. **ReindeerSnow**: hit one antler low down. Does only that antler go?
+4. **EchidnaHeap**: fly round behind. Do the spines still lean back, and is the heap's door open?
+5. **CicadaSkin**: does the empty skin look empty from the side?
+6. **SeadragonLeaves**: hit one leaf's stalk. Does the leaf go with it, and nothing else?
+7. **ArmadilloBall**: does the ball read as a second armadillo?
+8. **HorseshoeShore**: the crabs are built to be seen from above. Which way up does it stand in the cell?
+
+## 🔴 HammerheadSand, LionfishFins, TarsierNight, MantaTurn, GeckoPane, SabreRock, CassowaryChicks, GrasshopperStem, HoopoeDoor (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **TarsierNight**: the stem is thin behind the head on purpose. From the side, does the head hide that?
+2. **GeckoPane**: it holds on to nothing. Does it read as pressed on glass, or as falling?
+3. **HammerheadSand, MantaTurn**: seen from above over ground seen from the side. Fly round them.
+4. **SabreRock**: from in front, are both blades apart from the lower jaw?
+5. **LionfishFins**: hit one ribbon of a fan. Does only that ribbon go?
+6. **HoopoeDoor**: the round hole goes right through the trunk. Does it read as a nest, or as a broken tube?
+7. **CassowaryChicks**: the chicks have gaps for stripes. Do they look striped, or hollow?
+8. **GrasshopperStem**: hit the big hind leg at the hip. Does the whole leg go?
+
+## 🔴 FrilledLizard, PorcupineQuills, PlatypusDive, PangolinPup, LemurSun, ScorpionBrood, MammothSnow, AxolotlDrift, HornbillFig (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **MammothSnow**: over two thousand tiles, the heaviest here. Watch the frame time with several in view, and see that the coat hides the tops of the legs.
+2. **PangolinPup**: does the pup read as a second animal, or as the mother's own tail?
+3. **ScorpionBrood**: are the young seen as young from above?
+4. **PlatypusDive, AxolotlDrift**: the animal is seen from above and its river bed from the side. Does that hold when you fly round them?
+5. **FrilledLizard**: is the frill one sheet, or spokes?
+6. **PorcupineQuills, HornbillFig, LemurSun**: thin quills, a thin horn, a thin-ringed tail. Do they hold beyond 250 units?
+
+## 🔴 CraneDance, LeopardBough, BeetleLift, CheetahMound, KiwiEgg, VultureRibs, MacawPair, LadybirdAphids (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **BeetleLift**: from in front and behind, is it clear whose horn is whose?
+2. **CheetahMound**: over two thousand tiles, the heaviest of the eight. Watch the frame time with several in view.
+3. **LeopardBough**: do the holes in its side read as spots, or as a body still growing?
+4. **KiwiEgg**: is the bill seen as a bill, or as another fern stem?
+5. **VultureRibs**: do the ribs read as ribs from the other side, or as legs?
+6. **MacawPair**: do the hanging tails stay apart from the bough?
+7. **LadybirdAphids**: are the spots spots, or holes somebody shot?
+8. **CraneDance**: does the leaping bird read as off the ground?
+
+## 🔴 ArcherShot, OrcaFloe, SnakeStamp, BoxingHares, LockedStags, BatMoth (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **LockedStags**: do the two sets of antlers read as locked, or as one arch? Fly through between them.
+2. **BatMoth**: from below, is the moth seen before the bat?
+3. **ArcherShot**: a string of drops, or a fishing line?
+4. **OrcaFloe**: from the side of the floe, is the pale patch behind the eye seen?
+5. **BoxingHares, SnakeStamp**: thin legs carry the whole figure. Hit one low down: does the rest stand or fall in a way that makes sense?
+
+## 🔴 AnglerLure, SailStrike, EagleCatch, BearHoney, ChimpStem, KoiRound (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **KoiRound**: sow it flat and look down. Two koi, or two dolphins? Do the discs read as lily pads?
+2. **AnglerLure**: is the lure the first thing seen, and does the small fish read as a fish?
+3. **SailStrike**: does the ball of small fish read as a shoal, or as a bubble?
+4. **EagleCatch**: eagle and osprey are both fair names here.
+5. **BearHoney, ChimpStem**: over 1,100 prisms each. Watch the frame time with three of them in one cell.
+
+## 🔴 ElephantReach, PuffinHome, ToadShelter, CobraStandoff, OctopusDoor, Lyrebird (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **CobraStandoff**: from behind, does the thin hood still read as a hood, with its two rings?
+2. **ElephantReach, OctopusDoor**: over 1,500 prisms each. Watch the frame time with three of them in one cell.
+3. **ToadShelter**: are the spots in the cap seen from above?
+4. **PuffinHome**: fish in the bill, or a comb?
+5. **Lyrebird**: do the thin threads between the two plumes shimmer at a distance?
+
+## 🔴 RhinoBirds, BowerBird, NarwhalHole, RaccoonWash, GorillaSit, PufferRing (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **NarwhalHole**: is the tusk joined to the head from every side, and do the ice slabs left and right read as ice rather than wings?
+2. **RaccoonWash**: raccoon or armadillo? The curved rows on the back are the risk.
+3. **GorillaSit**: does the crest read as part of the skull? At 1,126 prisms it is one of the heaviest scenes: watch the frame time.
+4. **PufferRing**: fly over the ring and look down. Do the ridges read as sand?
+5. **BowerBird**: from behind, is the avenue still an arch?
+6. **RhinoBirds**: are the two birds seen from 250 units?
+
+## 🔴 HedgehogLeaves, HeronEdge, OstrichEggs, KingfisherRise, MantisStem, WalrusHaul, IbexCrag, OrangVine, DragonflyReed, TigerGrass, OwlPounce, TurtleJelly (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **TigerGrass**: fly at it head on, then past it. It is a face with no body behind it: is that a good surprise or a cheat?
+2. **OwlPounce**: is the prey under the talons seen as a mouse?
+3. **OrangVine**: do the plates round the face read as cheeks, or as a lion's mane?
+4. **KingfisherRise**: from 250 units, kingfisher with a fish or hummingbird at a flower?
+5. **HedgehogLeaves**: 275 thin spines. Do they shimmer at a distance?
+6. **IbexCrag, WalrusHaul**: does the open tiling of the rock read as rock?
+
+## 🔴 BeeDaisy, SnailLeaf, ChameleonFly, ScarabBall, ToucanFig, MeerkatWatch, CrocPlover, BearFloe, MoosePond, PelicanCatch, HermitShell, BeaverGnaw, AnteaterHill, WoodpeckerTrunk, SeahorseWeed (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Any of them**: shoot out ONE prism close to the crystal. Only a part of the scene should wither, not all of it (each has two or three roots).
+2. **CrocPlover**: fly between the open jaws. Is there room, and does the bird read as standing in there?
+3. **BeaverGnaw, WoodpeckerTrunk**: do the trunks read as wood, or as brick chimneys?
+4. **ToucanFig**: does the hole in its breast read as a pale bib, or as damage?
+5. **HermitShell**: does the coil read as a shell on its back, or as a ball it is rolling?
+6. **BearFloe**: do the head and short muzzle read as a bear's, not an anteater's?
+
+## 🔴 KangarooJoey, LionRock, CamelOasis, WhaleFluke, HippoEgret, FoxDive (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **WhaleFluke**: fly under the flukes. Does the water streaming off them read as water?
+2. **HippoEgret**: fly into the open mouth. Is there room, and do the two pairs of tusks show?
+3. **FoxDive**: does the mouse in its tunnel read from 250 units, or does the block of snow look like a brick wall?
+4. **LionRock**: does the mane read as a mane, not as a sunflower, from above and from below?
+5. **KangarooJoey, CamelOasis**: does the small head in the pouch show, and does the pool read as water?
+
+## 🔴 FrogOnPad, SalmonRun, FlamingoNest, KoalaFork, SlothBough, SquirrelOak, GiraffeAcacia, PenguinChick, OtterKelp, SwanCygnets, PandaBamboo, ElephantShower (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **FrogOnPad**: does the frog's dark mouth show, and does the pad look round and solid from above?
+2. **SalmonRun**: fly over the falls between the bear and the fish. Is there room, and does the falling water read as water?
+3. **PenguinChick**: does the chick's face show from 250 units, and do the two bowed heads stay clear of the crystal?
+4. **OtterKelp**: does it read as an otter on its back, or as a cat on a table?
+5. **FlamingoNest, KoalaFork, SlothBough, SquirrelOak, GiraffeAcacia, SwanCygnets**: does each still read at once in the Mass form, where the prisms are smallest?
+6. **ElephantShower, PandaBamboo**: does the spray read as water, and do the panda's dark eyes show from 250 units?
+
+## 🔴 Soursop, Sequoia, GrassTree, GhostPipe, Puffball, CoralFungus, HoneyFungus, DuckOrchid, EgretOrchid, CoconutSprout, GnawedTree, WeaverNests, BoulderPine, KissingTrees, BeaverLodge, StillWater, TermiteMound, OwlHollow, EatenLeaf, MonkeyOrchid, DoveOrchid, SquirtingCucumber, Warren, SproutingAcorn, SwallowNest, FunnelWeb, ReedNest, AnemoneFish, WoodpeckerHole, HatchingSpawn, StorkNest, BatRoost, MouseNest, Leafcutters, CuckooInTheNest, TrapdoorSpider, SnowDen, HummingbirdNest, TurtleNest (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Soursop** hangs from a twig: do its soft spines show, or does the fruit read as a pine cone?
+2. **Sequoia**: fly through the way in its foot. Is it wide enough, and do the two firs beside it make it look huge?
+3. **Puffball**: does the smoke read as spores coming out of the hole, and can you get in at the top?
+4. **OwlHollow**: are the owl's two eyes still clear from 250 units?
+5. **StillWater**: does the lower tree read as a reflection, not as roots?
+6. **MonkeyOrchid**: does the face look back at you from the dark opening, and does it still in the Mass form?
+7. **Warren**: fly in at one hole and out at the other. Are the tunnels wide enough to read as tunnels from 250 units?
+8. **GhostPipe, GrassTree, CoralFungus, HoneyFungus, DuckOrchid, EgretOrchid, CoconutSprout, GnawedTree, WeaverNests, BoulderPine, KissingTrees, BeaverLodge, TermiteMound, EatenLeaf, DoveOrchid, SquirtingCucumber, SproutingAcorn, SwallowNest, FunnelWeb, ReedNest, AnemoneFish, WoodpeckerHole, HatchingSpawn, StorkNest, BatRoost, MouseNest, Leafcutters, CuckooInTheNest, TrapdoorSpider, SnowDen, HummingbirdNest, TurtleNest**: sow each in all four elements. Does every one grow whole and hold together?
+9. **Cedar**, **Banana** and **InkCap** were redrawn at their old size with finer pieces. Fly a cell that holds one (abbeywood, canoe): do they still sit well where they stand?
+
+## 🔴 SweetPotato, Taro, Elderberry, PanicleHydrangea (2026-12-27)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **SweetPotato** and **Taro** stand on a strip of ground cut open, the crop hanging under it. Does the strip read as soil, or as a floating mat?
+2. **Elderberry** hangs its plate of berries from a bough above the crystal: is there room to fly in under it?
+3. **PanicleHydrangea**: does the cone read as flowers up close and not as a small fir?
+
+## 🔴 DressedForIt, HomeWithIt, NoHurryNoWater (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **DressedForIt** is a three-pointed iceberg with a standing penguin cut out of it, **HomeWithIt** a toadstool with a snail cut out of the cap, **NoHurryNoWater** a dune with a sharp crest and a two-humped camel cut out of it. The crystal is in the animal each time.
+
+## 🔴 UnderTheBranches, BackBySpring, RoomOfOne (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **UnderTheBranches** is a fir of three skirts with a sitting hare cut out of it, **BackBySpring** a heaped cloud with a fork-tailed swallow cut out of it, **RoomOfOne** one six-sided cell of comb with a bee cut out of it, its stripes left standing. The crystal is in the animal each time.
+
+## 🔴 AllItNeeds, SlowStart, ItsMountain (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **AllItNeeds** is a drop of water with a fish cut out of it (its eye is a small ring on a thread), **SlowStart** an egg with a long-necked dinosaur cut out of it, **ItsMountain** two peaks with a walking bear cut out of the slope. The crystal is inside the animal each time.
+
+## 🔴 WhatItWasFor, AllOfIt, SameBeach (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **WhatItWasFor** is a leaf with a butterfly cut out of it, **AllOfIt** an acorn with an oak tree cut out of the nut, **SameBeach** a round window of light with a sea turtle cut out of it. The crystal is inside the cut shape each time.
+
+## 🔴 LastGoodbye, AllTheWayOut, TheWayToWater (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **LastGoodbye**, **AllTheWayOut** and **TheWayToWater** are each a round, slightly domed sun with its foot sliced into bars and a dark shape cut right through it: a whale's tail, a leaping dolphin and an elephant with its trunk up. The crystal is inside the shape, and you can fly through it.
+
+## 🔴 WhoGoesThere, TheLongNote, NobodysCat (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **WhoGoesThere**, **TheLongNote** and **NobodysCat** are each a round, slightly domed moon with a dark shape cut right through it: an owl on a bough, a howling wolf on a hill and a cat on a wall. The crystal is inside the shape, and you can fly through it.
+
+## 🔴 BigFeet, SomebodyPassed, FishInStone (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **BigFeet** is a stone slab with a three-toed dinosaur print cut right through it, **SomebodyPassed** a snow slab with a paw print, both with the crystal in the print. **FishInStone** is a ring of broken stone with a fish skeleton lying in it, the crystal over its ribs.
+
+## 🔴 OffTheCane, DownToTheCore, EndOfSummer (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **OffTheCane** is a picked raspberry: a cup of round beads you can fly into, with the crystal at the bottom of the hollow. **DownToTheCore** is an apple core with a stalk and one leaf. **EndOfSummer** is a bitten half slice of watermelon, with the crystal in the bite.
+
+## 🔴 UnderTheLotus, CoffeeBean (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **UnderTheLotus** is a thick round slice you can fly through by any of its eight holes. **CoffeeBean** is a plump oval with a bent crease from end to end.
+
+## 🔴 RoundAgain, ReadsTheTape (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. RoundAgain: the crystal hangs in the middle, over the shore, with the cloud, the sun and the arrows round it
+2. ReadsTheTape: the crystal is in the gap between the two halves, between the two carriers
+
+## 🔴 WhereDinnerGoes, BendHere (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+2. WhereDinnerGoes: the crystal is in the bag, clear of the folds, and a ship can fly in at the top and out at the gate
+3. BendHere: the crystal is in the joint, between the two knuckles above and the flat top below
+
+## 🔴 FromHere, InsideADrop, OldestWheel (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. FromHere: the crystal hangs in the hole of the floor, exactly where the two cones meet, and a ship can fly down one cone and out of the other
+2. InsideADrop: the crystal hangs in the middle of the hoop, clear of the lines of light
+3. OldestWheel: the crystal is on the axle, between the two skins
+
+## 🔴 SoonGone, TwoFourEight, MostlyEmpty (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. SoonGone: the crystal hangs in the open, just above the place where the two curls begin
+2. TwoFourEight: the crystal hangs in the middle of the ring of five
+3. MostlyEmpty: the crystal is inside the small ball that turns the paths
+
+## 🔴 LongWayRound (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+2. LongWayRound: the crystal hangs in the hairpin
+
+## 🔴 ToAPoint (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+3. ToAPoint: the crystal hangs where the rays cross; nothing else may stand in that gap
+
+## 🔴 LeftRight, OneString (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. LeftRight: the crystal hangs between two whirls on opposite sides
+2. OneString: the crystal hangs in the one long bead at the top; the rest of the figure is below it
+
+## 🔴 EndlessCoast, ForAMoment, MostlyMiddle (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. EndlessCoast: the crystal hangs alone in the open middle on three long wires
+2. ForAMoment: the crystal hangs in the round loop
+3. MostlyMiddle: the crystal hangs between the last row of pegs and the top of the hill
+
+## 🔴 Outrun, WayThrough, Undone (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. Outrun: the crystal hangs between two of the rings, on the line the dart flew
+2. WayThrough: the crystal hangs inside the ring of staves; fly down through it from one side of the wall to the other
+3. Undone: the crystal hangs in the fork, where the two rails part
+
+## 🔴 TwoDoors, FairShares (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. TwoDoors: the crystal hangs between the two gaps, just behind the wall; the rings cross in front of it
+2. FairShares: the crystal hangs in the clear middle of the cell, between the two sets of rods
+
+## 🔴 ShortCut, MidBeat, FoldedEightTimes (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. ShortCut: the crystal hangs in the throat; fly in at the top net and out at the bottom one
+2. MidBeat: the crystal hangs over the sunken half; the rim stays flat
+3. FoldedEightTimes: the crystal is in one of the bays near the middle; the strip never crosses itself
+
+## 🔴 GreenCoins, ForEverUp, SmallGap (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. GreenCoins: the crystal floats among the stacks of coins, seen from the open side
+2. ForEverUp: the crystal is in the open well; you can fly down it, or between the ramps
+3. SmallGap: the crystal is in the gap, among the grains that have just spilled
+
+## 🔴 GlowInACan, TownBelow, SixBySix (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. GlowInACan: the crystal is inside the can, on the coil; five threads reach out to the coil and the staves
+2. TownBelow: the crystal is in the lowest and largest room; ants and grass stand on the ground line
+3. SixBySix: the crystal is in the middle tunnel; fly down any of them
+
+## 🔴 SmallBreath, NeverRepeats, AllLinked (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. SmallBreath: the crystal is in the open pore, and you can fly through; grains show through windows in the two bean cells
+2. NeverRepeats: a shallow bowl, crystal in front; fat lozenges are open, thin ones filled
+3. AllLinked: the crystal is in the hole of the doughnut; every hoop is closed
+
+## 🔴 LockAndKey, HardAsItGets, CleanWater (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. LockAndKey: the crystal is in the fork of the Y; one notch holds a caught ball and the other is empty on purpose
+2. HardAsItGets: every inner ball holds four others; the crystal is in the empty middle
+3. CleanWater: the crystal is in the funnel, seen from the open side
+
+## 🔴 SameAgain, RedTide, VenusRose (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. SameAgain: the crystal floats just in front of the filled heart; the three contour rings stand toward you, so you fly down into it
+2. RedTide: three separate cells, each held by its own thread; the crystal is between them
+3. VenusRose: one line that winds round eight times and crosses itself without touching; the crystal is in the middle
+
+## 🔴 HalfFlower, FourRooms, SkinDeep (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. HalfFlower: the crystal is in the hollow room at the foot of the pillar; the far petals are outlines on purpose
+2. FourRooms: a heart cut open; fly in through the open side to the largest room
+3. SkinDeep: plant it with its tiled top up; the crystal is in the middle hair's bulb
+
+## 🔴 ThreeSquares, Thinking (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. ThreeSquares: Pythagoras; the crystal is inside the triangle and the tiles can be counted (3, 4 and 5 to a side)
+2. Thinking: a brain; its folds are raised and sunk tiles, with two open grooves. Get in under it, beside the stem
+
+## 🔴 PowerHouse, MaybeHere, LightWave, WiseTooth (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. PowerHouse: a mitochondrion cut open; the folds should read as one skin, not as loose bars
+2. MaybeHere: an electron orbital; the crystal hangs between the two lobes, inside the ring
+3. LightWave: two waves at right angles on one line; fly along the line, under the crests
+4. WiseTooth: fly into the hollow from the open side and down a root
+
+## 🔴 RibCage, HandBones, Bacterium, WideAwake (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. RibCage: fly in between two ribs, or up from below, to the crystal where the heart was
+2. HandBones: the crystal floats just in front of the palm; fly between the fingers
+3. Bacterium: the near side is cut away; the thread and the thin far hoops should not look like one tangle
+4. WideAwake: a molecule of caffeine; check that the balls read as balls from close up
+
+## 🔴 CutEye, BackBone, RiverLoops, DivingPlate (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. CutEye: a round wall cut through, a clear bulge at the front, a lens behind a gap in a ring, a cord leaving at the back; the far half stands behind in thin hoops. Fly in through the open near side to the crystal.
+2. BackBone: a long easy S of stacked bones, small at the top and large at the bottom, a blade pointing back from each.
+3. RiverLoops: a flat square of land with pines, one river swinging across it in loops, and a bent lake beside one loop. Plant it with its top toward open space.
+4. DivingPlate: a flat slab that bends and slides down under a thick wedge with a volcano on it.
+
+## 🔴 SaltLattice, RolledNet, InnerEar, SplitGround (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. SaltLattice: fly in between the rods to the crystal in the middle; 482 prisms and a wide outline
+2. RolledNet: fly straight through the tube from end to end
+3. InnerEar: the hoops were closed after the judges had seen it, so look at where they join the hall
+4. SplitGround: from below you see that the block is hollow
+
+## 🔴 FoldedRock, CrownedBall, WindShadow (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. FoldedRock: fly under the arch past the crystal; only its lowest and highest beds go all the way back
+2. CrownedBall: it is plainly the virus of 2020, so ask whether it is welcome in the HyperSea at all
+3. WindShadow: loops and tail are flat, the bow wave has depth; 34 growth steps, the bow comes last
+
+## 🔴 Canyon, SplitLight, LungTree, StraightCurve (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. Canyon: fly the whole gap from end to end past the crystal; 42 growth steps, so watch how long it takes to come up
+2. SplitLight: the seven rays are one element colour, not a rainbow; see whether it still reads
+3. LungTree: the crystal hangs where the heart would be, and the outlines are flat hoops from the side
+4. StraightCurve: fly in at the top ring and out at the bottom; 778 prisms, the heaviest of the four
+
+## 🔴 Crater, CrescentDune, TwoRipples (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. Crater: fly down into the bowl past the loose rim blocks; from below it looks like a dish, so sow it on ground or low in a cell
+2. CrescentDune: the crystal is in the shelter between the horns; both judges also saw a shell, so look at it beside other dunes
+3. TwoRipples: a flat sheet of rings, a line from edge on
+
+## 🔴 GoldenSpiral, StarOfTwo, Saddle (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. GoldenSpiral: one flat drawing, 142 prisms; from edge on it is a line, so see how it stands in a cell
+2. StarOfTwo: fly in through the bare pyramid's sides; the other one's points are hatched across
+3. Saddle: the crystal sits just above the middle and the round edge is one smooth line
+
+## 🔴 SquareTree, NerveCell, Atoll, BubbleRaft (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. SquareTree: from the front one big open square carries two smaller ones, and so on up to a curled crown; the small squares are whole, not open
+2. NerveCell: the sheath is four beads with bare line between them, and the feet at the far end are joined on
+3. Atoll: the palms stand on the sand ring and the sea comes in through one gap
+4. BubbleRaft: you can fly into the big bubble between its hoops; look for hoops that poke into a neighbour
+
+## 🔴 Hunter, WoundRing, FlowerOfCircles (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Hunter**: 122 prisms, the smallest of the set, and thinner still in Mass and Space. Does it show from far off?
+2. **WoundRing**: fly through the inside of the winding, all the way round.
+3. **FlowerOfCircles**: it is nearly flat. Is it good to look at edge-on?
+
+## 🔴 CutPlanet, AngrySun (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **CutPlanet**: 850 prisms or so, a nearly closed ball. Fly into the cut. Do the layers read as layers in the game's light?
+3. **AngrySun**: is the crystal reachable through the opening in the ball?
+
+## 🔴 Chromosome, CutShell, RobberStar (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **CutShell**: it is 77 units deep and open at the sides. Can you fly round the spiral and into the rooms?
+2. **RobberStar**: is the crystal easy to pick out inside the narrow stream?
+3. **Chromosome**: does the waist read as joined from close by?
+
+## 🔴 ButterflyPath, MagnetLines, GravityWell, LighthouseStar (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **ButterflyPath**: fly along the path. Can you stay on it through the crossing?
+2. **MagnetLines**: is the crystal reachable inside the bar?
+3. **GravityWell**: it is nearly flat. Is it good to look at edge-on?
+4. **LighthouseStar**: do the two beams get in the way when several stand together?
+
+## 🔴 CubeOfHoles, Buckyball, PyramidOfPyramids (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **CubeOfHoles**: fly through the great tunnels. Does the crystal show from every face?
+2. **Buckyball**: do the windows let a vessel in?
+3. **PyramidOfPyramids**: is it still a pyramid of pyramids from far off, or a haze?
+
+## 🔴 Atom, OneSide, CubeInCube, TrefoilKnot, NoInside (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Atom**: fly through the middle, between the three loops. Is the crystal easy to pick out among the ball of small globes?
+2. **OneSide**: follow the band all the way round. You should come back on the other side of it.
+3. **CubeInCube**: can a vessel get from the outer cube into the inner one at speed?
+4. **TrefoilKnot** and **NoInside**: 864 and 1,054 prisms, the heaviest of the set. Watch the frame rate with several grown.
+
+## 🔴 SunAndWorlds, SevenStars, BlackHole (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **SunAndWorlds**: does the great world get in the way when you fly along the rings?
+2. **SevenStars**: 169 prisms, the smallest of the set. Do the joining lines show from far off?
+3. **BlackHole**: fly through the middle. Does the halo still sit over the disc when you look from the side, or only from the front?
+
+## 🔴 QuartzCluster, WaspNest (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **QuartzCluster**: do the flat faces catch the light like stone, and are the tips sharp up close?
+2. **WaspNest**: go in by the low door. Is there room between the tiers of comb to reach the crystal?
+
+## 🔴 SplashCrown, PocketGalaxy (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **SplashCrown**: drop in through the open top; the crystal is inside the hanging drop. Is there room to turn?
+2. **PocketGalaxy**: it is thin from the edge. Are the arms' loose ends still seen from far off?
+
+## 🔴 FlyAgaric, Geyser, StoneStack (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **FlyAgaric**: fly under the tall cap and look up at the gills. Do the raised spots still show from a distance?
+2. **Geyser**: is the jet clearly water and not a tree, from close by?
+3. **StoneStack**: do the seven stones stay apart at the size it grows to?
+
+## 🔴 Sunrise, RingedPlanet, IceComet (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **RingedPlanet**: go in by the round storm on the near side. Is the door wide enough, and do the ring spokes get in the way?
+2. **Sunrise**: the way in is behind the sun, below the rays. Does the sun read from behind too?
+3. **IceComet**: does it still read as a comet when it hangs still?
+
+## 🔴 Thundercloud, MapleLeaf, IcicleBough (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Thundercloud**: fly between the two bolts. Do they read as lightning in the Space and Mass forms, where the plates are thin?
+2. **MapleLeaf**: the crystal sits in the hollow of the leaf. Can it be taken without clipping the points?
+3. **IcicleBough**: is the gap in the middle of the fringe wide enough to fly through?
+
+## 🔴 DesertIsle, BreakingWave, Volcano, Rainbow, Twister, Iceberg, Whirlpool, CrescentMoon (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **BreakingWave**: fly along inside the curl from end to end. Does the foam at the lip get in the way?
+2. **Twister**: fly up the funnel. Can you leave between two ribbons, and is there room at the narrow end to turn back?
+3. **Iceberg**: find the cave under the water line and reach the crystal through it. Is it large enough to find without being told?
+4. **Volcano**: the crystal sits below the crater. Can it be reached through the broken side?
+5. **Rainbow**: five bands in one team's colour. Does it still read as a rainbow in all four elements?
+6. **Whirlpool**, **DesertIsle**, **CrescentMoon**: are the flat sheets of sea and cloud too easy to hit from below?
+
+## 🔴 Dripstone, HatchedEgg, VineHeart, Waterfall (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Waterfall**: go in through the parting in the water. Is there room between the fall and the cliff to reach the crystal and get out?
+2. **Dripstone** (1,795 prisms): fly between the hanging and the standing points. Is it slow to grow, or slow to draw?
+3. **HatchedEgg**: drop in over the low side of the rim. Do the broken points read as points and not as steps?
+4. **VineHeart**: fly through the heart. Does the crystal in the middle spoil or help it?
+
+## 🔴 WhaleBones, NestBough, DewWeb, WildComb, SeaArch (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **WhaleBones**: fly the length of it under the back. Do the ribs leave room, and can you slip out between two of them?
+2. **DewWeb**: the threads are 2.2 to 2.6 units. Do they shimmer or vanish at a distance? The crystal hangs in the open hub.
+3. **WildComb**: fly between two combs. Is the gap wide enough for a vessel, and do the cells read as six-sided up close?
+4. **SeaArch**: fly through. Does the hanging kelp hide the crystal?
+5. **NestBough**: the crystal sits above three eggs. Can they be told apart from it?
+
+## 🔴 Geode, MossShell, StagSkull (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Geode**: do the rings on the cut face read as agate, and is the crystal in the hollow easy to tell from the plant's own crystals?
+2. **MossShell**: follow the whorl into the mouth. Is there room, and do the ferns and flowers on top stay clear of each other?
+3. **StagSkull**: does the open eye socket read from both sides, and do the tines still read under the ivy?
+
+## 🔴 AnchorReef, HelmetReef, AmphoraReef, LeafSkeleton, ChestReef, ShipWheel, RuinArch (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **HelmetReef**: fly in through the open back to the crystal. Is there room to turn, and can you see out of the barred window?
+2. **AnchorReef**: the crystal hangs in the curve of one arm. Do the chain links read as links and not as a rod?
+3. **AmphoraReef**: is the broken hole wide enough to see the crystal from outside?
+4. **LeafSkeleton**: the net is very fine (2.6 units). Does it shimmer at a distance, and does the leaf still read when only its veins are drawn?
+5. **RuinArch**: fly through the opening. Are the hanging strands in the way, and does the stone look heavy enough to be stone?
+6. **ChestReef** (1,648 prisms): can the crystal be reached between the lid and the coral?
+
+## 🔴 RoseWell, Scarecrow, JarGarden, OldBicycle, FlowerBoat, Teapot (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Fly through** RoseWell: down the shaft (about 80 across inside, open at the bottom), past the bucket. Does the bucket leave room?
+2. **JarGarden**: do the thin staves read as glass, and can a vessel see and reach the crystal inside?
+3. **Scarecrow**: is the stitched face visible under the hat from a vessel's height?
+4. **OldBicycle**: do the thin spokes hold up at a distance, or shimmer?
+5. **Taste**: these six, and TreeSwing, FlowerBarrow, Treehouse and OldBoot, are things people made. Do they belong in every cell, or only in some?
+
+## 🔴 Beanstalk, WorldTree, WillowTunnel, TreeSwing, FlowerBarrow, Treehouse, OldBoot, HedgeElephant (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Fly through** WillowTunnel, end to end (about 140 across inside, 190 long): does it stay clear when it is grown, and is the roof solid enough to feel like a tunnel?
+2. **TreeSwing**: the crystal hangs between the ropes. Can a small vessel take it by flying through the swing without hitting a rope?
+3. **WorldTree**: does the woven trunk read as woven up close, and do the roots look right in open space?
+4. **FlowerBarrow** should stand on a floor. The barrow rests on its wheel and two legs: does it sit level?
+5. **Treehouse**: the hut is hollow, with a door 24 across and windows, and the crystal is inside. Can a small vessel get in and out?
+6. **HedgeElephant** (2,410 prisms) is the heaviest here. Fly between its legs, and check it does not get confused with the Elephant creature.
+
+## 🔴 JackOLantern, HangingBasket, BeanTepee, Posy, Cornucopia, HedgeMaze, HedgeHare, SkyIsle, RootBridge, SplitOak, LoopTree, Windthrow (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Fly through** LoopTree (a ring 73 units across inside), BeanTepee, SplitOak and RootBridge (over the deck, between the rails). Does a vessel fit, and is the crystal in the opening easy to take?
+2. **JackOLantern**: the back is open and the crystal is the candle's flame. From the front, does the face read against a bright sky? From above the grin can blend into the shell behind it.
+3. **HedgeMaze**: about 600 large prisms, 213 across and 39 high. Can a small vessel fly the lanes, about 13 units wide? If not, is it still worth having as a thing to fly over?
+4. **SkyIsle** and **HangingBasket** need no ground: do they look right in open space, and wrong standing on a floor?
+5. **Cornucopia** (1,630 prisms) and **HedgeHare** (1,510) are the heaviest. Do several together hold frame rate?
+6. **Windthrow** should lie on a floor, not stand on its roots.
+
+## 🔴 Seedling, WinterOak, Potato, FallenLog, CherryBlossom, OrangeTree, PineBough, Topiary, FairyRing, RoseArch, HollyWreath (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **Fly through** RoseArch (168 x 211 units), HollyWreath (222 x 253) and FallenLog (222 long, hollow). Does a vessel fit without touching? The crystal hangs in each opening.
+2. **FairyRing**: about 1,520 prisms, 238 across, the heaviest. Does it hold frame rate when several stand together? Its crystal hangs over the middle of the ring.
+3. **WinterOak** (1,450 prisms) and **CherryBlossom** (880): do the bare twigs and the petals still read from 300 units?
+4. **OrangeTree** and **Topiary**: do they stand upright on a floor, trunk down?
+5. **Potato** and **Seedling**: roots and tubers hang below the crystal. On a floor, do they sink out of sight?
+6. **PineBough**: can the crystal be reached from the front?
+
+## 🔴 Papaya, Bonsai, PoppyHead, Chanterelle, WheatSheaf, Ponytail, Porcini, Stump (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. None needs ground, but Papaya, Bonsai, Porcini and Stump look best standing on one.
+
+1. **Papaya**: about 1,300 prisms, 235 units tall. The crystal is in the front fruit, open at its back toward the trunk: can a vessel reach it?
+2. **Bonsai**: about 2,000 prisms, 240 units across, the heaviest of these. Does it hold frame rate when several stand together? The crystal hangs in the crook of the trunk.
+3. **PoppyHead**: about 900 prisms, 220 units tall, the crystal in the largest head, open at its back.
+4. **Chanterelle**: about 560 prisms, the crystal in the mouth of the largest trumpet, open above.
+5. **WheatSheaf**: about 1,200 prisms, 200 units tall. The crystal sits among the straws above the band: can a vessel push in, or does it need a wider gap?
+6. **Ponytail**: about 980 prisms, 220 units tall, the crystal beside the trunk behind a curtain of ribbons.
+7. **Porcini**: about 1,450 prisms, 200 units across. The crystal is inside the great cap, with a window at the back. Is the window easy to find?
+8. **Stump**: about 460 prisms, 240 units across, the crystal just above the middle of the rings: easy to take?
+
+## 🔴 Blueberry, Coconut, StarAnise, RoseHip, Maple, Enoki, Onion (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. None needs ground.
+
+1. **Blueberry**: seven berries with five-pointed crowns, the crystal in the largest, open at its back. Can a vessel find that way in?
+2. **Coconut**: a bunch of nuts under feathered fronds. Do the fronds still read as feathers in the Mass form?
+3. **StarAnise**: about 340 prisms, 145 units across, eight boats in a flat star, open to the front. The crystal sits in the middle: easy to take?
+4. **RoseHip**: about 1,150 prisms, 270 units across, four flasks on a thorny arch, the crystal in the largest, open at its back.
+5. **Maple**: about 400 prisms, 200 units across. One leaf with the crystal in front of it, and two pairs of winged keys. Seen edge on the leaf is thin: does it still look good from the side?
+6. **Enoki**: about 930 prisms, 155 units tall, 34 threads with the crystal among them. Can a vessel pass between the threads to reach it?
+7. **Onion**: about 420 prisms, 200 units tall. Four rings, open front and back: can a vessel fly straight through and take the crystal on the way?
+
+## 🔴 Olive, Tomato, Radish, Garlic, Pear, BellPepper, Broccoli, Apple, Leek, Celery, Hazelnut, Fennel, GingerRoot, Persimmon (2026-12-26)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity. None needs ground, so they also suit a cell with no floor. In most of them the crystal is inside a fruit or root with a window at the back.
+
+1. **Olive**: about 1,300 prisms, 260 units across, an arching sprig with the crystal in its greatest olive, which is open below. Can a vessel come up through the hole and take the crystal?
+2. **Tomato**: about 1,350 prisms, 240 units tall, six tomatoes on the vine with the crystal in the greatest, open below. Can a vessel take the crystal, and do the green stars still read in the Mass form?
+3. **Radish**: about 1,180 prisms, 257 units tall, five roots in a tied bunch. The crystal is in the front one, open at its back. Can a vessel find that way in?
+4. **Garlic**: about 800 prisms, 183 units across, the crystal inside the bulb, open at its back. Do the two loose cloves look held, or do they float?
+5. **Pear** and 6. **Apple**: about 1,020 and 1,130 prisms, 250 units across, three fruit on a bough, the crystal in the middle one, open at its back. Does the apple's opening look like a bite?
+7. **BellPepper**: about 740 prisms, 146 units across, the crystal inside, open at its back. Do the grooves between the lobes read in the Mass form?
+8. **Broccoli**: about 920 prisms, 160 units tall, the crystal among the arms under the crown. Can a vessel get in between the arms?
+9. **Leek**: about 410 prisms, 242 units tall, the crystal where the fan of leaves opens. Do the leaves read as folded straps, not tentacles?
+10. **Celery**: about 1,400 prisms, 229 units tall, the crystal between the stalks. Can a vessel drop in from above?
+11. **Hazelnut**: about 910 prisms, 238 units across, the crystal in the middle nut. Does the torn husk read apart from the nut?
+12. **Fennel**: about 870 prisms, 202 units tall, the crystal in the bulb. Do the fine fronds hold up at a distance?
+13. **GingerRoot**: about 950 prisms, 216 units across, the crystal in the middle knuckle. Both judges saw a toy dog second: does it look like one from any side?
+14. **Persimmon**: about 990 prisms, 220 units across, the crystal in the middle fruit. Do the four collar leaves read in the Mass form?
 
 ## 🔴 Fig, Hollyhock (2026-12-26)
 

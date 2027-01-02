@@ -150,6 +150,7 @@ def glass():
     return {"feeling": "the glass squid: vast and thin, threads let go behind it.", "add": add}
 
 
+K.stout_all(["Arm#", "Tentacle#"], limbs, membranes, N, (1.4, 0.9), every=14.0)          # wide enough to see in the game
 SPEC = {
     "species": "Squid",
     "premise": "A jet hunter grown round its Etherion: a woven torpedo of a mantle with two rhombic fins leads, eight "

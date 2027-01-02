@@ -67,6 +67,8 @@ for k, a in enumerate(K.angles(N)):
         e = K.along(leg, 0.985)[0]
         for w, dr, du in (("Claw", -12.0, 5.0), ("ClawB", -12.0, -5.0), ("Knob", 9.0, 0.0)):          # stout toes
             limbs.append(rib(f"{w}{k}_{i}", leg["name"], [e, V(57.0 - s + dr, 7.0 * up + du, -76.0)], (2.8, 1.4), 4.0))
+for k, a in enumerate(K.angles(N)):          # legs with some width, or they are under a pixel in the game (view.py --in-game)
+    K.stout([f"Stride{k}_0", f"Stride{k}_1"], limbs, membranes, a, (5.8, 3.9))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Lamp{k}", "Band{k}", "Case{k}", "Plume{k}", "PlumeB{k}", "PlumeC{k}"] + [f"{w}{{k}}_{i}" for w in ("Flank", "Sail", "Hem", "Claw", "ClawB", "Knob") for i in range(2)]
 FORMS = {

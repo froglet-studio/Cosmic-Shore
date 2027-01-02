@@ -65,6 +65,7 @@ FORMS = {
 
 
 SPEC = {
+    "thin": True,
     "species": "Dickinsonia",
     "premise": "It has no face, no front door and no regrets.",
     "role": "herbivore",

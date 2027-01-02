@@ -37,21 +37,25 @@ for k, a in enumerate(K.angles(N)):
     under = K.grown(f"Smudge{k}", f"Mask{k}", [K.along(face, 0.02)[0], P(1.6, -2.4), P(4.6, -3.0), P(8.4, 0.0)], girth=(0.6, 0.5), design="rib", section=2, step=1.4)
     nib = K.grown(f"Nib{k}", f"Mask{k}", [K.along(face, 0.37)[0], P(1.3, 9.2), P(0.3, 8.2)], girth=(0.9, 0.6), design="rib", section=2, step=0.9)
     lobe = K.grown(f"Lobe{k}", f"Mask{k}", [K.along(face, 0.68)[0], P(10.8, -1.4), P(12.6, -4.4), P(11.0, -7.4), P(7.6, -6.8)], girth=(0.9, 0.7), design="rib", section=2, step=1.4)
-    side = K.grown(f"Side{k}", "Core", [P(0.6, -9.6), P(6.8, -12.4), P(9.0, -19.0), P(11.4, -28.0), P(10.0, -35.6), P(5.6, -39.6), P(0.5, -LONG - 0.4)], girth=(1.2, 0.8), design="rib", section=2, step=2.4)
+    side = K.grown(f"Side{k}", "Core", [P(0.6, -9.6), P(6.8, -12.4), P(9.0, -19.0), P(11.4, -28.0), P(10.0, -35.6), P(5.6, -39.6), P(0.5, -LONG - 0.4)], girth=(1.2, 0.8), design="rib", section=2, step=3.5)
     limbs += [face, lamp, band, under, nib, lobe, side]
     membranes.append(K.web(band, under, 3))
-    fore = K.pawed(f"Fore{k}", side, (0.22, 0.32), [(13.4, -14.0), (17.4, -7.0), (19.0, -1.0)], a, widths=(2.0, 1.1, 1.7), claws=5, step=3.0, reach=4.2, sway=FORE)
-    hind = K.pawed(f"Hind{k}", side, (0.62, 0.73), [(16.0, -33.0), (19.6, -40.0), (20.6, -47.0)], a, widths=(2.4, 1.3, 2.0), claws=4, step=3.0, reach=2.8, sway=HIND)
+    fore = K.pawed(f"Fore{k}", side, (0.22, 0.32), [(13.4, -14.0), (17.4, -7.0), (19.0, -1.0)], a, widths=(2.0, 1.1, 1.7), claws=5, step=4.3, reach=4.2, sway=FORE)
+    hind = K.pawed(f"Hind{k}", side, (0.62, 0.73), [(16.0, -33.0), (19.6, -40.0), (20.6, -47.0)], a, widths=(2.4, 1.3, 2.0), claws=4, step=4.3, reach=2.8, sway=HIND)
     limbs += fore + hind
     for j, (z0, z1, w0, w1) in enumerate(((0.6, 6.0, 2.0, 4.6), (6.0, 11.4, 4.6, 6.0), (11.4, 16.8, 6.0, 6.4), (16.8, 22.2, 6.4, 5.8), (22.2, 27.6, 5.8, 4.4), (27.6, 33.2, 4.4, 1.0))):          # the rings
         ring = K.grown(f"Ring{k}_{j}", "Tail" if j else "Core", [[0, 0, -LONG - z0], P(w0 * 0.9, -LONG - z0 - 0.3), P(0.5 * (w0 + w1) + 0.7, -LONG - 0.5 * (z0 + z1)), P(w1 * 0.9, -LONG - z1 + 0.3), [0, 0, -LONG - z1]], girth=(0.8, 0.8), design="rib", section=2, step=1.8, sway=SWING)
         limbs.append(ring)
     prisms += K.plates(side, (0.28, 0.46, 0.66), (0.5, 1.7, 3.6)) + K.plates(fore[0], (0.20,), (0.5, 1.5, 3.2)) + K.plates(hind[0], (0.20,), (0.5, 1.5, 3.2)) + K.plates(K.find(limbs, f"Ring{k}_2"), (0.50,), (0.5, 1.6, 3.4))
 membranes += [K.web(f"Ring0_{j}", f"Ring1_{j}", 5) for j in (1, 3, 5)]
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    for outline in (f"Fore{k}", f"Hind{k}",):
+        K.fill(outline, limbs, membranes, prisms)
+membranes += [K.web("Side0", "Side1", 4, every=2.6)]
 prisms.append(K.sting(tip, -LONG - 38.4, 5.0))
 FORMS = {
     "Time": K.form(limbs, N, "the long night: ribbons off its hips.", grow=[("stream", "Side{k}", 0.62, (0.8, 0.0, -1.0), 24.0)]),
-    "Charge": K.form(limbs, N, "caught in the light: hooks on the hands.", grow=[("blade", "Ring{k}_3", 0.5, (0.8, 0.0, -0.8), 10.0)], thorns=["Fore{k}"], bare=["Side{k}", "Hind{k}", "Mask{k}", "Lobe{k}", "Lamp{k}", "Nib{k}", "Band{k}", "Smudge{k}"]),
+    "Charge": K.form(limbs, N, "caught in the light: hooks on the hands.", grow=[("blade", "Ring{k}_3", 0.5, (0.8, 0.0, -0.8), 10.0)], thorns=["Fore{k}"], bare=["Side{k}", "Hind{k}", "Mask{k}", "Lobe{k}", "Lamp{k}", "Nib{k}", "Band{k}", "Smudge{k}"] + [f"Ring{{k}}_{j}" for j in (0, 1, 2, 3, 4, 5)]),
     "Mass": K.form(limbs, N, "the fat one, before winter: braced and low.", grow=[("prop", "Side{k}", 0.52, (1.0, 0.0, -0.3), 8.0)]),
     "Space": K.form(limbs, N, "gone over the wall: threads trail from its tail.", grow=[("thread", "Ring{k}_4", 0.5, (0.3, 0.0, -1.0), 28.0)]),
 }

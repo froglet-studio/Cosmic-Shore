@@ -49,6 +49,9 @@ for k, a in enumerate(K.angles(N)):
         limbs.append(rib(f"Chevron{k}_{j}", f"Flesh{k}", [K.along(flesh, 0.14 + 0.14 * j)[0], P(0.9, -LONG - 1.6 - 4.6 * j), P(0.2, -LONG - 5.0 - 4.6 * j)], (0.7, 0.6), 1.6, sway=WAG))
     prisms += K.plates(dome, (0.60, 0.76), (0.5, 1.6, 3.4)) + K.plates(flesh, (0.24, 0.56), (0.5, 1.3, 3.2))
 membranes += [K.web("Dome0", "Dome1", 5), K.web("Fin0", "Flesh0", 3), K.web("Fin1", "Flesh1", 3)]
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    for outline in (f"Hind{k}",):
+        K.fill(outline, limbs, membranes, prisms)
 prisms.append(K.sting(tail, -LONG - 39.4, 4.6))
 SKIN = ["Dome{k}", "Gape{k}", "Lamp{k}", "Dot{k}", "Coil{k}", "Hind{k}", "Fin{k}", "Flesh{k}"] + [f"Chevron{{k}}_{j}" for j in range(5)]
 FORMS = {

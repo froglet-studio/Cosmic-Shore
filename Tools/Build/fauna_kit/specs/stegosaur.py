@@ -58,18 +58,21 @@ for k, a in enumerate(K.angles(N)):
         limbs.append(vein)
         plates.append(vein)
         membranes.append(K.web(p, vein, 2))
-    fore = K.pawed(f"Fore{k}", side, (0.20, 0.27), [(11.6, -9.4), (15.6, -5.0), (17.4, -0.6)], a, widths=(1.8, 1.4, 1.6), claws=3, step=3.4, reach=2.0, sway=FORE)
-    hind = K.pawed(f"Hind{k}", side, (0.50, 0.60), [(15.0, -40.0), (20.4, -45.6), (23.0, -51.4)], a, widths=(3.0, 2.0, 2.0), claws=3, step=3.4, reach=2.2, sway=HIND)
+    fore = K.pawed(f"Fore{k}", side, (0.20, 0.27), [(11.6, -9.4), (15.6, -5.0), (17.4, -0.6)], a, widths=(1.8, 1.4, 1.6), claws=3, step=4.9, reach=2.0, sway=FORE)
+    hind = K.pawed(f"Hind{k}", side, (0.50, 0.60), [(15.0, -40.0), (20.4, -45.6), (23.0, -51.4)], a, widths=(3.0, 2.0, 2.0), claws=3, step=4.9, reach=2.2, sway=HIND)
     limbs += fore + hind
     for j, z in enumerate((-66.0, -72.6)):                  # the four spikes
         limbs.append(K.grown(f"Spike{k}_{j}", "Tail", [[0, 0, z - S], P(7.0, z - 3.0), P(13.6, z - 8.6)], girth=(2.2, 0.15), design="spar", section=2, step=5.0))
     prisms += [q for j in (0, 1, 2) for q in K.plates(plates[j], (0.30,), (0.5, 1.7, 3.6))] + K.plates(hind[0], (0.20,), (0.5, 1.8, 3.6))
 membranes += [K.web("Cap0", "Cap1", 2), K.web("Side0", "Side1", 4)]
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    for outline in (f"Fore{k}", f"Hind{k}",):
+        K.fill(outline, limbs, membranes, prisms)
 prisms.append(K.sting(tail, -LONG - 43.6, 5.0))
 SKIN = ["Lamp{k}"] + [f"Vein{{k}}_{j}" for j in (2, 3, 4)] + [f"Kite{{k}}_{j}" for j in (0, 1, 2, 5, 6, 7)]
 FORMS = {
     "Time": K.form(limbs, N, "a boat with somewhere to be.", grow=[("stream", "Hind{k}", 0.45, (0.5, 0.0, -1.0), 24.0)]),
-    "Charge": K.form(limbs, N, "four spikes, and a tail that knows where you are.", grow=[("blade", "Side{k}", 0.44, (1.0, 0.0, -0.3), 6.0)], thorns=["Kite{k}_3"], bare=SKIN),
+    "Charge": K.form(limbs, N, "four spikes, and a tail that knows where you are.", grow=[("blade", "Side{k}", 0.44, (1.0, 0.0, -0.3), 6.0)], thorns=["Kite{k}_3"], bare=SKIN + [f"Kite{{k}}_{j}" for j in (0, 1, 2, 3, 4, 5, 6, 7)] + [f"Vein{{k}}_{j}" for j in (2, 3, 4)] + [f"Hind{{k}}Claw_{j}" for j in range(3)]),
     "Mass": K.form(limbs, N, "a hedge of kites.", grow=[("prop", "Side{k}", 0.44, (1.0, 0.0, -0.2), 6.0)]),
     "Space": K.form(limbs, N, "every plate turned to the sun.", grow=[("thread", "Hind{k}", 0.5, (1.0, 0.0, 0.3), 24.0)]),
 }

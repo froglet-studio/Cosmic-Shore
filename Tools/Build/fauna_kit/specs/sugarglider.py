@@ -52,6 +52,9 @@ for k, a in enumerate(K.angles(N)):
 membranes += [K.web("Flank0", "Flank1", 5), K.web("Cheek0", "Cheek1", 5), K.web("Flank0", "Line00", 4), K.web("Flank1", "Line10", 4)]
 tail = K.grown("Tail", "Core", [[0, 0, -40.5], [0, 0, -66.0], [0, 0, -99.0]], girth=(0.3, 0.12), design="whip", step=4.0, sway={"dir": [0, 1, 0], "amp": 8.0, "waves": 0.66, "pow": 1.4})
 prisms.append(K.sting(tail, -98.6, 5.0))
+
+K.stout_all(["Hind#", "Arm#"], limbs, membranes, N, (1.6, 1.0), every=8.0, light=True)          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "the long glide: ribbons off its wrists.", grow=[("stream", "Arm{k}", 0.98, (0.8, -0.5, -1.0), 38.0)]),
     "Charge": K.form(limbs, N, "the night raider: a hooked claw at each wrist.", grow=[("blade", "Arm{k}", 0.97, (0.8, 0.1, 1.0), 34.0, -6.0)], thorns=["Edge{k}3"]),

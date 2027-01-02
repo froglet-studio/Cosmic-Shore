@@ -58,6 +58,7 @@ for k, a in enumerate(K.angles(N)):
         prisms += K.plates(R(j), (0.50,), (0.5, 1.5, 2.8))
 membranes += [K.web(f"Ring0_{j}", f"Ring1_{j}", 3) for j in range(RINGS)] + [K.web("Face0", "Face1", 3)]
 prisms.append(K.sting(tail, -LONG - 28.6, 4.6))
+K.stout_all(["Lash#", "Hind#", "Fore#", "Mid#"], limbs, membranes, N, (1.0, 0.7), every=6.0)          # wide enough to see in the game
 SKIN = ["Face{k}", "Lamp{k}", "Feel{k}", "Lash{k}"] + [f"Ring{{k}}_{j}" for j in range(RINGS)] + [f"Hair{{k}}_{j}" for j in (4, 6, 8, 10)]
 FORMS = {
     "Time": K.form(limbs, N, "the light came on, and it ran like water.", grow=[("stream", "Ring{k}_9", 0.5, (0.5, 0.0, -1.0), 20.0)]),

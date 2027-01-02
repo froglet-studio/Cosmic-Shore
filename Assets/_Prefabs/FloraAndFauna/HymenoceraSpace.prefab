@@ -1297,7 +1297,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 903002338675177353}
-  m_Mesh: {fileID: 4300000, guid: 69a0b8c5042d6617ff1f9c1ce8e7e806, type: 2}
+  m_Mesh: {fileID: 4300002, guid: fa15d287eeaf70b4c75fe97297a0a111, type: 2}
 --- !u!23 &426453854674442771
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1454,7 +1454,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 703155203285378522}
-  m_Mesh: {fileID: 4300000, guid: d5d2db9f566e38fdd49121409fcf067d, type: 2}
+  m_Mesh: {fileID: 4300004, guid: fa15d287eeaf70b4c75fe97297a0a111, type: 2}
 --- !u!23 &730263717488022520
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1608,7 +1608,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 549370805439412155}
-  m_Mesh: {fileID: 4300000, guid: 68d14fd0c335fe0a0822079a38791248, type: 2}
+  m_Mesh: {fileID: 4300006, guid: fa15d287eeaf70b4c75fe97297a0a111, type: 2}
 --- !u!23 &1044731034177254307
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1762,7 +1762,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1068881241683217299}
-  m_Mesh: {fileID: 4300000, guid: 875058931ce9ec19fbd195b48186c80d, type: 2}
+  m_Mesh: {fileID: 4300008, guid: fa15d287eeaf70b4c75fe97297a0a111, type: 2}
 --- !u!23 &741827149980638436
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1916,7 +1916,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 749643461926146420}
-  m_Mesh: {fileID: 4300000, guid: 9e17b5cd10be285eb28914eb665e2918, type: 2}
+  m_Mesh: {fileID: 4300010, guid: fa15d287eeaf70b4c75fe97297a0a111, type: 2}
 --- !u!23 &529611252812178476
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2070,7 +2070,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1049032275373192421}
-  m_Mesh: {fileID: 4300000, guid: 526af77af2163c6a87cc5eff20a5fe4e, type: 2}
+  m_Mesh: {fileID: 4300012, guid: fa15d287eeaf70b4c75fe97297a0a111, type: 2}
 --- !u!23 &326573619777679618
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2231,7 +2231,7 @@ MonoBehaviour:
   - {fileID: 529611252812178476}
   - {fileID: 326573619777679618}
   bankRoot: {fileID: 9092437090346515695}
-  reach: 61.19
+  reach: 61.439
   lagSeconds: 0.21
   maxLag: 0.32
   springHz: 0.91
@@ -2248,30 +2248,30 @@ MonoBehaviour:
   turnCentre: {x: 0, y: 0, z: -41.489788}
   turnSmoothing: 0.1
   riderTurnBasis:
-  - -0.061046
-  - -0.216297
-  - -0.442472
-  - -0.269952
-  - 0.159192
-  - 0.03723
-  - 0.044505
-  - -0.099106
-  - -0.158723
-  - -0.244767
-  - -0.492927
-  - -0.28977
-  - 0.148034
-  - 0.035348
-  - 0.055311
-  - -0.08034
-  - 0.094522
-  - -0.153437
-  - -0.289372
-  - -0.126153
-  - 0.124837
-  - -0.066758
-  - 0.070477
-  - -0.078408
+  - -0.05548
+  - -0.221108
+  - -0.385925
+  - -0.212545
+  - 0.133975
+  - 0.022586
+  - 0.03388
+  - -0.082591
+  - -0.157503
+  - -0.243764
+  - -0.490233
+  - -0.291947
+  - 0.150621
+  - 0.036543
+  - 0.054036
+  - -0.080836
+  - 0.094366
+  - -0.15327
+  - -0.288017
+  - -0.124026
+  - 0.123499
+  - -0.067565
+  - 0.070716
+  - -0.077523
   - 0.009079
   - -0.193097
   - -0.321979
@@ -2288,30 +2288,30 @@ MonoBehaviour:
   - -0.114579
   - 0.153956
   - -0.096257
-  - -0.081207
-  - -0.192824
-  - -0.472106
-  - -0.202943
-  - 0.130985
-  - 0.059747
-  - -0.028704
-  - -0.071357
-  - -0.180266
-  - -0.221069
-  - -0.527963
-  - -0.228409
-  - 0.118885
-  - 0.043451
-  - -0.0141
-  - -0.06379
-  - 0.081086
-  - -0.143518
-  - -0.324206
-  - -0.005947
-  - 0.068397
-  - 0.027869
-  - -0.059569
-  - -0.009371
+  - -0.070898
+  - -0.198671
+  - -0.413306
+  - -0.143696
+  - 0.108733
+  - 0.048571
+  - -0.042307
+  - -0.051098
+  - -0.179514
+  - -0.220187
+  - -0.525927
+  - -0.229716
+  - 0.120977
+  - 0.04429
+  - -0.014759
+  - -0.063559
+  - 0.081276
+  - -0.143469
+  - -0.322766
+  - -0.003845
+  - 0.067227
+  - 0.027101
+  - -0.059665
+  - -0.008566
   - -0.027944
   - -0.145957
   - -0.390513

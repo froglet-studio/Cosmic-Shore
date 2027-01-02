@@ -82,6 +82,7 @@ for k, a in enumerate(K.angles(N)):
     prisms += K.plates(low, (0.36, 0.62), (0.5, 2.0, 4.6))
 membranes += [K.web("Case0", "Case1", 2), K.web("Sail0_0", "Sail1_0", 2)]
 prisms.append(K.sting(tail, -LONG - 59.6, 5.0))
+K.stout_all(["Thread#_#"], limbs, membranes, N, (1.6, 1.2), every=14.0)          # wide enough to see in the game
 SKIN = ["Case{k}", "Hoop{k}_0", "Hoop{k}_1", "Hoop{k}_2"] + [f"Frill{{k}}_{j}" for j in range(4)] + [f"Sail{{k}}_{j}" for j in range(5)]
 FORMS = {
     "Time": K.form(limbs, N, "the threads are still in the last bay.", grow=[("stream", "Thread{k}_0", 0.95, (0.5, 0.0, -1.0), 22.0)]),

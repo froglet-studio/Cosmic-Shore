@@ -57,6 +57,7 @@ for k, a in enumerate(K.angles(N)):
     prisms += K.plates(box, (0.14, 0.36, 0.56, 0.76), (0.5, 1.8, 3.8))
 membranes += [K.web("Box0", "Box1", 3), K.web("Cap0", "Cap1", 2), K.web("Neck0", "Neck1", 2)]
 prisms.append(K.sting(tail, -LONG - 21.6, 5.0))
+K.stout_all(["Stilt#_#"], limbs, membranes, N, (2.0, 1.4), every=6.0)          # wide enough to see in the game
 SKIN = ["Lamp{k}", "Club{k}"] + [f"Line{{k}}_{j}" for j in range(3)] + [f"Stilt{{k}}_{j}Hook" for j in range(3)]
 FORMS = {
     "Time": K.form(limbs, N, "the head knows. The box finds out.", grow=[("stream", "Feeler{k}", 0.7, (0.5, 0.0, -1.0), 14.0)]),

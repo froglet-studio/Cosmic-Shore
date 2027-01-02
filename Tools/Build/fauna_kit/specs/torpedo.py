@@ -79,6 +79,7 @@ FORMS = {
 
 
 SPEC = {
+    "thin": True,
     "species": "Torpedo",
     "premise": "Round as a pancake, and it is switched on.",
     "role": "predator",

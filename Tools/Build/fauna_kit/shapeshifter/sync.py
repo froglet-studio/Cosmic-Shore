@@ -64,17 +64,28 @@ def quiet(fn, *a):
         return fn(*a)
 
 
-def fingerprints():
-    """{form name: a fingerprint of the mesh its genome is fitted to}, for every form this checkout can build."""
+def _fingerprint(i):
+    """(name, fingerprint) of one form, or (name, None) where this checkout cannot build its mesh."""
     import forms as FO
-    out = {}
-    for f in quiet(FO.all_forms):
-        try:
-            v, t = quiet(FO.mesh_of, f)
-        except Exception:
-            continue                    # a shipped body whose model is not checked out here: it keeps what is recorded
-        out[f["name"]] = hashlib.md5(np.round(np.asarray(v, np.float64), 3).astype("<f4").tobytes() + np.asarray(t, "<i4").tobytes()).hexdigest()[:16]
-    return out
+    f = _ALL_FORMS[i]
+    try:
+        v, t = quiet(FO.mesh_of, f)
+    except Exception:
+        return f["name"], None          # a shipped body whose model is not checked out here: it keeps what is recorded
+    return f["name"], hashlib.md5(np.round(np.asarray(v, np.float64), 3).astype("<f4").tobytes() + np.asarray(t, "<i4").tobytes()).hexdigest()[:16]
+
+
+def fingerprints():
+    """{form name: a fingerprint of the mesh its genome is fitted to}, for every form this checkout can build.
+
+    One mesh takes about half a second and there are over nine hundred, so they are built on every core: the
+    forms are loaded once and the workers inherit them (fork), since a spec holds functions that cannot be sent."""
+    global _ALL_FORMS
+    import multiprocessing as mp
+    import forms as FO
+    _ALL_FORMS = quiet(FO.all_forms)
+    with mp.get_context("fork").Pool(os.cpu_count() or 1) as pool:
+        return {n: h for n, h in pool.imap(_fingerprint, range(len(_ALL_FORMS)), chunksize=8) if h}
 
 
 def recorded():

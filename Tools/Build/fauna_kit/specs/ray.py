@@ -121,6 +121,7 @@ def ghost():
 
 
 SPEC = {
+    "thin": True,
     "species": "Ray",
     "premise": "A celestial glider grown round its Etherion: one pair of great woven wings, two lobes curling forward "
                "round the light it carries, a whip trailing far behind. Its wings ripple from shoulder to tip and it "

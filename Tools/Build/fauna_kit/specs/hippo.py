@@ -48,6 +48,10 @@ for k, a in enumerate(K.angles(N)):
     scut = K.grown(f"Tuft{k}", "Core", [P(0.4, -LONG + 0.4), P(1.8, -LONG - 4.0), P(2.2, -LONG - 8.0), P(0.3, -LONG - 9.0)], girth=(0.6, 0.4), design="rib", section=2, step=1.6)
     limbs.append(scut)
 membranes += [K.web("Side0", "Side1", 4)]
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    for outline in (f"Fore{k}", f"Hind{k}",):
+        K.fill(outline, limbs, membranes, prisms)
+membranes += [K.web("Mask0", "Mask1", 4, every=2.6)]
 prisms.append(K.sting(tail, -LONG - 10.4, 5.0))
 FORMS = {
     "Time": K.form(limbs, N, "the walk along the bottom: ribbons off its flanks.", grow=[("stream", "Side{k}", 0.34, (0.8, 0.0, -1.0), 24.0)]),

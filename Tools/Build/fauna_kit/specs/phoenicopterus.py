@@ -64,6 +64,7 @@ for k, a in enumerate(K.angles(N)):
     limbs += toes
     membranes.append(K.web(toes[0], toes[1], 2))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
+K.stout_all(["Stride#", "Prop#"], limbs, membranes, N, (1.8, 1.4), every=6.0)          # wide enough to see in the game
 SKIN = [f"{w}{{k}}_{i}" for w in ("Hem", "Claw") for i in range(2)]
 FORMS = {
     "Time": K.form(limbs, N, "hundreds of them, all turning at once.", grow=[("stream", "Sail{k}_0", 0.95, (0.5, 0.0, -1.0), 8.0)]),

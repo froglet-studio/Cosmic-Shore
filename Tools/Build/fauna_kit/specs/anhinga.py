@@ -79,6 +79,9 @@ for k, a in enumerate(K.angles(N)):
     limbs.append(rib(f"Prop{k}", f"Case{k}", [K.along(flank, 0.78)[0], Q(14.0, -50.0), Q(18.0, -66.0)], (2.2, 1.6), 4.4))          # a folded foot
 prisms.append(K.sting(tail, -LONG - 27.6, 5.0))
 SKIN = ["Case{k}", "Lamp{k}", "Prop{k}"] + [f"Streak{{k}}_{j}" for j in range(2)] + [f"Band{{k}}_{j}" for j in range(3)]
+
+K.stout_all(["Side#", "Neck#"], limbs, membranes, N, (1.6, 1.0), every=8.0, light=True)          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "it was drying. It is dry.", grow=[("stream", "Span{k}", 0.7, (0.5, 0.0, -1.0), 14.0)]),
     "Charge": K.form(limbs, N, "a needle, on the end of a spring.", grow=[("blade", "Bill{k}", 0.6, (1.0, 0.0, -0.3), 5.0)], thorns=["Span{k}"], bare=SKIN),

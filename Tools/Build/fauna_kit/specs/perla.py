@@ -63,6 +63,7 @@ for k, a in enumerate(K.angles(N)):
     prisms += K.plates(vane, (0.27, 0.39, 0.51, 0.63), (0.5, 1.8, 4.2)) + K.plates(collar, (0.50,), (0.5, 1.6, 3.2))
 membranes += [K.web("Face0", "Face1", 2), K.web("Collar0", "Collar1", 2)] + [K.web("Vein0_1", "Vein1_1", 3)] + [K.web(f"Vein{k}_0", f"Vein{k}_1", 2) for k in range(N)] + [K.web(f"Vane{k}", f"Vein{k}_0", 2) for k in range(N)]
 prisms.append(K.sting(tail, -LONG - 21.6, 5.0))
+K.stout_all(["Stride#_#", "Whip#"], limbs, membranes, N, (1.8, 1.2), every=6.0)          # wide enough to see in the game
 SKIN = ["Lamp{k}"] + [f"Vein{{k}}_{j}" for j in range(2)] + [f"Net{{k}}_{j}" for j in range(5)]
 FORMS = {
     "Time": K.form(limbs, N, "two weeks of air, and it is spending them sitting.", grow=[("stream", "Vane{k}", 0.7, (0.5, 0.0, -1.0), 16.0)]),

@@ -6,6 +6,7 @@ the four element forms from the body itself: Mass's scale is solved from the shi
 """
 import math
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -33,6 +34,37 @@ def rz(point):
 def polar(r, a, z):
     """A point r out from the travel axis at angle a (RADIANS, as angles() returns them), z along it."""
     return [round(r * math.cos(a), 6), round(r * math.sin(a), 6), round(z, 6)]
+
+
+def domed(a, c, wide, high, droop=0.9, vane=0.0, reach=1e9):
+    """P(r, z) for an animal drawn from above, with depth put into the drawing: a point keeps its r and z and is lifted
+    square to the plane. Between c - wide and c + wide the back is a dome `high` tall, highest on the line z = c; past
+    that edge what sticks out bends down by `droop` (legs), or up by `vane` (wings held in a V). Nothing past `reach`
+    is lifted, and the lift grows from nothing at the axis, so the body still starts on the heart."""
+    def P(r, z):
+        d = abs(z - c)
+        up = high * (1.0 - (d / wide) ** 2) if d < wide else -(d - wide) * droop
+        up = (up + vane * d) * min(1.0, max(0.0, r) / 16.0) * min(1.0, max(0.0, 1.0 - (r - reach) / 24.0))
+        return [round(r * math.cos(a) - up * math.sin(a), 6), round(r * math.sin(a) + up * math.cos(a), 6), round(z, 6)]
+    return P
+
+
+def aloft(a, body=9.0, bank=0.45, ease=0.35):
+    """P(r, z) for a flyer of N = 2 drawn from above, wings to left and right, that BANKS: past `body` a point is lifted
+    square to the plane by a slope `bank` that eases off towards the tips, one wing up and the other down. Both wings up
+    in a V would give the body an up (law L6). Without a bank the bird is a sheet of paper from the side and from ahead."""
+    def P(r, z):
+        d = max(0.0, r - body)
+        up = bank * d * (1.0 - ease * min(1.0, d / 60.0))
+        return [round(r * math.cos(a) - up * math.sin(a), 6), round(r * math.sin(a) + up * math.cos(a), 6), round(z, 6)]
+    return P
+
+
+def across(P, a, c, p, q):
+    """A band over a domed back: from point p on one edge to q on the other, over the middle line z = c on the way. Drawn
+    straight from edge to edge it would cut through the body and look flat from the side."""
+    r = 0.5 * sum((x[0] * math.cos(a) + x[1] * math.sin(a)) for x in (p, q))
+    return [p, P(r, c), q]
 
 
 def lerp(a, b, t):
@@ -115,7 +147,7 @@ def spiral(a, centre, r0, turns, shrink, start=math.pi, steps=9):
 def along(s, t):
     """The point a share t of the way down a grown limb, and the direction it runs there."""
     import organic
-    pts = organic.smooth(s["path"], 41)
+    pts = organic.curve(tuple(map(tuple, s["path"])), 41)
     i = min(39, max(0, int(round(t * 40))))
     a, b = pts[i], pts[i + 1]
     return [round(v, 6) for v in a], [round(b[c] - a[c], 6) for c in range(3)]
@@ -130,10 +162,93 @@ def plates(limb, shares, size=(0.5, 1.5, 3.2), kind="health"):
     return out
 
 
-def web(a, b, across=5):
-    """A membrane between two limbs (the limbs, or their names) that run the same way."""
+def web(a, b, across=5, every=None):
+    """A membrane between two limbs (the limbs, or their names) that run the same way. `every`: the units from row to row
+    (1.3 when left out). A big plain web needs few: 2.6 costs half, and lets a heavy form thin it further."""
     a, b = (x if isinstance(x, str) else x["name"] for x in (a, b))
-    return {"name": f"Web{a}{b}", "a": a, "b": b, "across": across}
+    return {"name": f"Web{a}{b}", "a": a, "b": b, "across": across, **({"every": every} if every else {})}
+
+
+def splay(limb, a, out, by=0.3):
+    """Lean a limb drawn in the plane of angle `a` out of it by `out` units: a wing or a leg to each side of the body, one
+    with +out and one with -out. The lean grows over the first `by` of the way (and falls back over the last, when the
+    limb is a closed outline), so the root stays where it was. Call it before anything is seated on the limb."""
+    path = limb["path"]
+    closed = math.dist(path[0], path[-1]) < 0.5
+    side, last = polar(1.0, a + math.pi / 2, 0.0), len(path) - 1
+    for i, p in enumerate(path):
+        t = i / last
+        w = min(1.0, (min(t, 1.0 - t) * 2.0 if closed else t) / by)
+        w = w * w * (3.0 - 2.0 * w)
+        path[i] = [round(p[c] + out * w * side[c], 6) for c in range(3)]
+    limb["to"] = list(path[-1])
+    return limb
+
+
+def round_out(membranes, names, puff=0.6):
+    """Say how round these webs are (`Web` + its two limbs): each bulges to both sides by `puff` of its half width. A flat
+    body is rounded without being asked (rounding.py); this is for a part that should be rounder or thinner, or 0 for flat."""
+    for name in names:
+        next(m for m in membranes if m["name"] == name)["puff"] = puff
+
+
+def fill(name, limbs, membranes, prisms=(), across=3, every=2.6):
+    """Make a closed outline (a paw, an ear, a leg drawn all the way round) solid: cut it at the far end into two limbs
+    that both leave the root, `name` out and `name`In back, and web them. Nothing moves: what was seated on the outline
+    keeps its place and belongs to the half it sits on. Call it last, when the outline's claws and prisms are made.
+    An open outline is under a pixel wide in the game from 200 units (view.py --in-game), so a leg left open is not seen."""
+    import organic
+    whole = find(limbs, name)
+    pts = organic.smooth(whole["path"], 41)
+    root = [(x + y) / 2 for x, y in zip(pts[0], pts[-1])]
+    far = max(range(8, 33), key=lambda i: math.dist(pts[i], root))
+    keep = lambda run: [[round(v, 6) for v in run[i]] for i in sorted({round(j * (len(run) - 1) / 8) for j in range(9)})]
+    there, back = pts[:far + 1], pts[far:][::-1]
+    whole["path"] = keep(there)
+    other = dict(whole, name=name + "In", path=keep(back), filled=True)
+    limbs.insert(next(i for i, s in enumerate(limbs) if s is whole) + 1, other)
+    nearer = lambda q: min(math.dist(q, p) for p in back) < min(math.dist(q, p) for p in there)
+    for s in limbs:
+        if s.get("parent") == name and nearer(s["path"][0]):
+            s["parent"] = other["name"]
+    for p in prisms:
+        if p["spindle"] == name and nearer(p["at"]):
+            p["spindle"] = other["name"]
+    membranes.append(web(whole, other, across, every=every))
+    return whole, other
+
+
+def stout(names, limbs, membranes, a, wide=(5.0, 3.2), every=3.4, light=False):
+    """Give legs that are drawn as one line some width: each gets a twin beside it, `wide` away at the top and at the foot,
+    in the plane the animal is drawn in (`a`: its angle), and a web between. The leg itself does not move, nor what sits on it.
+    `light` makes the twin a bare edge, without barbs and with half the points: for a body near the vertex limit."""
+    out = polar(1.0, a + math.pi / 2, 0.0)
+    for name in names:
+        leg = find(limbs, name)
+        path, twin = leg["path"], [leg["path"][0]]
+        for i in range(1, len(path)):
+            t = [path[min(i + 1, len(path) - 1)][c] - path[i - 1][c] for c in range(3)]
+            d = [t[1] * out[2] - t[2] * out[1], t[2] * out[0] - t[0] * out[2], t[0] * out[1] - t[1] * out[0]]
+            size = math.sqrt(sum(v * v for v in d)) or 1.0
+            w = wide[0] + (wide[1] - wide[0]) * i / (len(path) - 1)
+            twin.append([round(path[i][c] + d[c] / size * w, 6) for c in range(3)])
+        other = dict(leg, name=name + "In", parent=name, path=twin, to=list(twin[-1]), filled=True)
+        if light:
+            other.update(barbs=False, section=2, step=round((leg.get("step") or 2.4) * 1.8, 3))
+        limbs.insert(next(i for i, s in enumerate(limbs) if s is leg) + 1, other)
+        membranes.append(web(leg, other, 2, every=every))
+
+
+def stout_all(families, limbs, membranes, n, wide=(1.4, 1.0), every=5.0, light=False):
+    """`stout` for every limb of a family, each in its own half of the body: "Stilt#_#" is all the stilts. A limb that is one
+    bare line is under a pixel wide in the game, so a spider was a dot without legs. No limb and no prism moves."""
+    for family in families:
+        names = [s["name"] for s in limbs if re.fullmatch(family.replace("#", r"\d+"), s["name"])]
+        if not names or len(names) % n:
+            raise ValueError(f"{family}: {len(names)} limbs do not share out over {n} halves")
+        for i, name in enumerate(names):
+            stout([name], limbs, membranes, angles(n)[i * n // len(names)], wide, every, light)
+            find(limbs, name + "In")["shell"] = True      # the strip is part of its limb: it must not count as a limb the attack whips
 
 
 def sting(limb, z, long=5.0):
@@ -178,6 +293,9 @@ def form(limbs, n, feeling, grow=(), struts=(), thorns=(), bare=(), change=None)
             changed[limb.format(k=k)] = {"barbs": {"count": 6, "length": [2.0, 1.0], "angle": 62.0, "sides": 1, "dir": [round(v, 6) for v in polar(1.0, a, 0.0)], "flutter": 0.1}}
         for limb in bare:
             changed[limb.format(k=k)] = {"barbs": False}
+    for s in limbs:
+        if s.get("filled") and (thorns or bare):          # the way back of an outline made solid (`fill`): the way out carries the sparks and thorns
+            changed.setdefault(s["name"], {"barbs": False})
     out = {"feeling": feeling, "add": add}
     if changed:
         out["change"] = changed

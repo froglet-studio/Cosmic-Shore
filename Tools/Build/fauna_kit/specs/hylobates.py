@@ -72,7 +72,11 @@ for k, a in enumerate(K.angles(N)):
     for q, (dr, dz) in enumerate(((9.0, 5.0), (3.0, 10.0))):          # long hooked fingers
         limbs.append(rib(f"Barb{k}_{q}", f"Sail{k}", [e, [e[0] + dr * math.cos(a), e[1] + dr * math.sin(a), e[2] + dz], [e[0] + (dr + 3.0) * math.cos(a), e[1] + (dr + 3.0) * math.sin(a), e[2] + dz - 4.0]], (2.0, 1.0), 3.4, normal=out))
 prisms.append(K.sting(tail, -LONG - 8.6, 5.0))
+K.stout_all(["Sail#", "Stride#"], limbs, membranes, N, (2.2, 1.6), every=6.0)          # wide enough to see in the game
 SKIN = ["Band{k}", "Lamp{k}", "Jaw{k}"] + ["Barb{k}_%d" % q for q in range(2)] + [f"{w}{{k}}_{i}" for w in ("Flank", "Claw") for i in range(2)]
+
+K.stout_all(["Prop#_#", "Flank#_#"], limbs, membranes, N, (2.4, 1.6), every=8.0, light=True)          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "fifteen metres of nothing.", grow=[("stream", "Sail{k}", 0.7, (0.5, 0.0, -1.0), 8.0)]),
     "Charge": K.form(limbs, N, "arm over arm.", grow=[("blade", "Sail{k}", 0.7, (1.0, 0.0, -0.3), 6.0)], thorns=["Prop{k}_0"], bare=SKIN),

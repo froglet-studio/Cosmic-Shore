@@ -947,7 +947,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 444804019557485492}
-  m_Mesh: {fileID: 4300000, guid: 0dd659a5e39fcf217b28531d5a62a122, type: 2}
+  m_Mesh: {fileID: 4300002, guid: c2ec8750355a7e0de7d0877e25b5f2cf, type: 2}
 --- !u!23 &377214852390632848
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1101,7 +1101,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 172185295714570049}
-  m_Mesh: {fileID: 4300000, guid: 77ce0b5519c0f490af7324612a1829ba, type: 2}
+  m_Mesh: {fileID: 4300004, guid: c2ec8750355a7e0de7d0877e25b5f2cf, type: 2}
 --- !u!23 &100357747782320142
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1224,7 +1224,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 440146238156902829}
-  m_Mesh: {fileID: 4300000, guid: ebd8b2417e2d6254dd5c2ce8d7cd7a08, type: 2}
+  m_Mesh: {fileID: 4300006, guid: c2ec8750355a7e0de7d0877e25b5f2cf, type: 2}
 --- !u!23 &357551715006504079
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1378,7 +1378,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 375632523557016558}
-  m_Mesh: {fileID: 4300000, guid: e5fd189c430a7855fbc6da4147f797e8, type: 2}
+  m_Mesh: {fileID: 4300008, guid: c2ec8750355a7e0de7d0877e25b5f2cf, type: 2}
 --- !u!23 &284903420503931073
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1501,7 +1501,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 709204124952068412}
-  m_Mesh: {fileID: 4300000, guid: 04026a9f95d83b294432c0cc98e04f0c, type: 2}
+  m_Mesh: {fileID: 4300010, guid: c2ec8750355a7e0de7d0877e25b5f2cf, type: 2}
 --- !u!23 &948967888060115915
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1655,7 +1655,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1083614824497811297}
-  m_Mesh: {fileID: 4300000, guid: 8474182bb8480fbde3d78da8112311f1, type: 2}
+  m_Mesh: {fileID: 4300012, guid: c2ec8750355a7e0de7d0877e25b5f2cf, type: 2}
 --- !u!23 &491331746329094895
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1778,7 +1778,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 936120795392271436}
-  m_Mesh: {fileID: 4300000, guid: 3c63da29c32f8b28da793be4dcbf706a, type: 2}
+  m_Mesh: {fileID: 4300014, guid: c2ec8750355a7e0de7d0877e25b5f2cf, type: 2}
 --- !u!23 &799521353625786409
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1932,7 +1932,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 986192998779522048}
-  m_Mesh: {fileID: 4300000, guid: dcd235d723c21c8a558bd0177642fe23, type: 2}
+  m_Mesh: {fileID: 4300016, guid: c2ec8750355a7e0de7d0877e25b5f2cf, type: 2}
 --- !u!23 &142697996626227552
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2045,19 +2045,19 @@ MonoBehaviour:
   - {fileID: 5298697269211974396}
   - {fileID: 4840948979881691135}
   riderSin:
-  - {x: 0, y: 0, z: 0.5953}
-  - {x: 0, y: 0, z: -0.4064}
+  - {x: 0, y: 0, z: 1.2688}
+  - {x: 0, y: 0, z: -0.986}
   - {x: 0, y: 0, z: 0}
-  - {x: 0, y: 0, z: -0.5953}
-  - {x: 0, y: 0, z: 0.4064}
+  - {x: 0, y: 0, z: -1.2688}
+  - {x: 0, y: 0, z: 0.986}
   - {x: 0, y: 0, z: 0}
   - {x: 0, y: -3.74, z: 0}
   riderCos:
-  - {x: 0, y: 0, z: -0.1777}
-  - {x: 0, y: 0, z: -0.2252}
+  - {x: 0, y: 0, z: -0.7581}
+  - {x: 0, y: 0, z: -0.3297}
   - {x: 0, y: 0, z: 0}
-  - {x: 0, y: 0, z: 0.1777}
-  - {x: 0, y: 0, z: 0.2252}
+  - {x: 0, y: 0, z: 0.7581}
+  - {x: 0, y: 0, z: 0.3297}
   - {x: 0, y: 0, z: 0}
   - {x: 0, y: 0, z: 0}
   waveHz: 0.69
@@ -2080,7 +2080,7 @@ MonoBehaviour:
   - {fileID: 799521353625786409}
   - {fileID: 142697996626227552}
   bankRoot: {fileID: 9092437090346515695}
-  reach: 74.003
+  reach: 73.791
   lagSeconds: 0.126
   maxLag: 0.32
   springHz: 1.95
@@ -2094,62 +2094,62 @@ MonoBehaviour:
   turnFields: {fileID: 4900000, guid: 49cd3bc9b6c8f2641993deeb4d044723, type: 3}
   turnField: 0
   turnLength: 100.924438
-  turnCentre: {x: -0.015774, y: -0.02805, z: -33.598681}
+  turnCentre: {x: -0.015774, y: -0.019492, z: -33.598681}
   turnSmoothing: 0.1
   riderTurnBasis:
-  - -0.025266
-  - -0.220702
-  - -0.355993
-  - -0.23468
-  - 0.148042
-  - 0.001943
-  - 0.058887
-  - -0.105305
-  - -0.223795
-  - -0.29196
-  - -0.420372
-  - -0.237826
-  - 0.102259
-  - -0.023355
-  - 0.113376
-  - -0.026473
-  - 0.078884
-  - -0.170906
-  - -0.316443
-  - -0.172504
-  - 0.157633
-  - -0.005071
-  - 0.029216
-  - -0.096728
-  - -0.064418
-  - -0.167991
-  - -0.414925
-  - -0.095685
-  - 0.117862
-  - 0.061125
-  - -0.075854
-  - -0.038126
-  - -0.27624
-  - -0.224614
-  - -0.50436
-  - -0.093533
-  - 0.066976
-  - -0.00193
-  - -0.053995
-  - 0.004102
-  - 0.064206
-  - -0.160149
-  - -0.337059
-  - -0.101549
-  - 0.124671
-  - 0.044807
-  - -0.042882
-  - -0.052896
-  - -0.62367
-  - -0.322061
-  - -0.42812
-  - -0.128631
-  - 0.068216
+  - -0.022244
+  - -0.220253
+  - -0.357652
+  - -0.216032
+  - 0.130959
+  - -0.009187
+  - 0.067485
+  - -0.09404
+  - -0.223427
+  - -0.291857
+  - -0.420177
+  - -0.238145
+  - 0.10232
+  - -0.023233
+  - 0.112899
+  - -0.02667
+  - 0.074353
+  - -0.173915
+  - -0.301178
+  - -0.168556
+  - 0.162279
+  - -0.000592
+  - 0.022416
+  - -0.099907
+  - -0.058753
+  - -0.169271
+  - -0.417842
+  - -0.077338
+  - 0.099597
+  - 0.050484
+  - -0.072343
+  - -0.032101
+  - -0.275927
+  - -0.224301
+  - -0.504034
+  - -0.093815
+  - 0.06739
+  - -0.001742
+  - -0.054338
+  - 0.004252
+  - 0.059647
+  - -0.162798
+  - -0.320859
+  - -0.097886
+  - 0.130357
+  - 0.048709
+  - -0.049744
+  - -0.054542
+  - -0.623689
+  - -0.322046
+  - -0.42814
+  - -0.1286
+  - 0.068207
   - -0.141454
-  - 0.065091
-  - 0.147532
+  - 0.065046
+  - 0.147536

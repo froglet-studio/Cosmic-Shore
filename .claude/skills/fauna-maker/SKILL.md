@@ -323,6 +323,13 @@ named by both readers at the first try, the other two after one redraw. Read the
   sides out of three. Keep the plan, and bend the limbs off it: `K.lifted(r, a, z, h)` with `K.arch(r, reach, up, down)` for
   a jointed limb (up to a knee, down to a foot), a V or an arched wing for a flyer, antlers one way and limbs the other. The view
   from above does not change. It also raised the outline number of nearly every form at no cost to the animal.
+- **A flat body is rounded for you** (`rounding.py`, 2026-12-27). Drawn in one plane, a trunk was a sheet of paper from its edge:
+  539 of 690 bodies were. Now every web of a flat body bulges to both sides inside its own mesh; no limb or prism moves. Trunks,
+  heads and legs get round; a web named like a wing, fin or feather (Sail, Hem, Fan, Vane, Blade ...) stays thin; a marking stays flat.
+  Name your limbs so. An animal flat by nature says `"thin": True` in its SPEC (a ray), or names its wings, `"thin": ["Fore", "Hind"]`
+  (a butterfly, whose body stays round). Rounder or flatter for one part: `K.round_out(membranes, ["WebDrum0Drum0In"], 0.85)`, 0 for flat.
+  A wing, flipper, leg or ear to each side of the body: `K.splay(limb, a, +5)` and `-5` on its twin, before anything is seated on it.
+  LOOK at all four views (`ladder/view.py <name> out.png --in-game`), not only the one the judges see.
 - **Give a flat trunk a keel**: `K.keel(k, a, parent, outline, depth)` is its outline turned a quarter; weave it to the two flanks
   with four webs and the trunk is a solid with two limbs more.
 - **Write the four forms as a table**: `K.form(limbs, N, feeling, grow=[(kind, limb, share, (out, along, off the plane), length)],
@@ -610,6 +617,25 @@ named in at least one round):
 - **The sheet draws limbs now.** Until 2026-12-11 `fauna.py sheet` drew only membranes and prisms (a grown limb is
   edges, and it drew triangles), so every maker judged a body it could not see. Fixed in `dossier.sheet`. For four
   views, or one element form: `python3 Tools/Build/fauna_kit/ladder/view.py <name> out.png [--form Charge]`.
+- **Those drawings make every limb too bold: look at `view.py <name> out.png --in-game` before you call a body done.**
+  A limb's strand is 0.18 units wide at its root and 0.08 at its tip, which is under one pixel on a 1080-line screen
+  from 200 units. The plain picture and the naming test draw it as a full bright line. Seen in Amoebius on 2026-12-27
+  (not in Unity): a goliath beetle, nearly all web, read well, and a butterfly whose wings were open wire with a few
+  webbed bars fell apart into loose scraps. So the parts that name the animal must be web, or stand on web. Leave a
+  part open only when the animal is still itself without it.
+  - **How to make an outline solid** (126 bodies done this way on 2026-12-27; the bear and the painted lady were seen in
+    Amoebius and read at once). A leg, paw, ear or feather drawn as ONE closed line: `K.fill(name, limbs, membranes,
+    prisms)`, called last, before the sting. Two lines that run the same way, back and belly or the two sides:
+    `K.web(a, b, 3, every=2.6)`. No prism moves. A web over a web is brighter, so solid spots, bands and stripes still
+    show on a solid body.
+  - **A web joins its two lines point by point, so it fills a notch.** Between a butterfly's front wings or an owl's ears
+    that makes a flat top. Web each wing to the body's own line instead (`Fore` to `Core`, `CoreIn` to `Hind`).
+  - **`every`** is the units from row to row (1.3 when left out). A big plain web wants 2.6; a form over the vertex bar
+    wants 5 or 9. Then put the small parts' names in Charge's `bare`: sparks on forty claws cost more than the body.
+  - **A leg drawn as one line vanishes, and the body floats.** `K.stout([names of the leg's parts], limbs, membranes, a,
+    (width at the top, width at the foot))` sets a twin line beside each part and webs the two, in the plane the animal
+    is drawn in (`a` is its angle in `K.angles(N)`). The leg itself stays, and so does any prism on it. A width of about
+    1.25 times the leg's girth at the top and 0.85 at the foot suits horses, dogs and waders alike (47 done this way).
 - **The outline number is a guard against twins, not a target.** `elements.py --silhouette <name>` takes about 10
   seconds: run it on the first ROUGH body to see who you resemble. Under about 0.40 against a kept body means change
   the PLAN. Do not search shape numbers to raise it: makers who did passed the bar and lost the animal. And check the
@@ -660,6 +686,99 @@ named in at least one round):
   - **A crest must start on the forehead.** Parasaurolophus's crest, rooted where the head meets the neck, was an axolotl's gills or a pair of flippers. Rooted two thirds of the way up the face, rising over the skull and lying close along the neck, both judges named it.
   - **Three facts name an animal; one alone does not.** The John Dory got the surest answers so far (3 of 3, twice) from a deep round body, one ringed spot and long trailing threads, each drawn once and large. When a judge is unsure, add the second or third fact before adding detail to the first.
   - **A crest feather is a leaf, not a line.** The cockatoo's crest was a fish's fin when webbed into one sheet and spider legs when drawn as single ribs. Two ribs that meet at a forward-curled tip, webbed only to each other, four of them from one spot on the brow, and both judges named the species.
+  - **Farm animals are named by one thing each**: a donkey is its ears, a Highland cow its fringe under a pair of swept horns. Long hair on the belly hides the legs: keep each hair well under half a leg.
+  - **Not every larva is easy**: a fluke larva with a forked tail was a tuna and a spoonworm, and a Lacrymaria with a winding neck was a lacewing and a worm. The ones that pass at once have an organ nothing else has (a horseshoe, a web of threads from one knot, one huge eye). A long bare tube with something at the end is always a worm.
+  - **Plankton larvae are the easiest animals of all**: nature drew them as open outlines with one or two solid organs, which is exactly what our bodies are. A zoea is a helmet, one huge eye and two spikes; a trochophore is a top with a belt and a tuft. Before another mammal, look for a larva.
+  - **A bag of eggs is a string of solid beads, not a leaf**: with one leaf-shaped web at each hip a Cyclops was a mantis and a water bug; with four round eggs in a string both judges named it, egg sacs and all. **Keep a solid part off the body's own cross line**: a nucleus tied straight across from the edge read as a belt round a Euglena; hang it from the near edge, off the middle.
+  - **A single cell is named by what is inside it**: draw the outline open and the organs solid. Two round nuclei and a median bar are Giardia; a string of beads in a trumpet is Stentor; both were sure at the first drawing. An outline alone is not enough: three drawings of desmids (lobes, forked arms) were named a lobster, a turtle and a Venus flytrap, and a saddleback caterpillar with horns at its corners was named a desmid.
+  - **Listen to the judge who is sure**: a belted cow was a British Saddleback pig to a judge who was sure of it, so it was redrawn as that pig (lop ear forward, disc snout, teats, band moved to the shoulder) and both next judges named the breed. A wrong name given with confidence is often the better animal. A ground sloth was dropped: any long arm with big solid claws is Therizinosaurus, and the game has it.
+  - **Bars between two curved lines are a comb or a brush**: a long upturned beak with close bars across it was Pterodaustro to both judges at once, where a plain upturned beak would be an avocet. Lystrosaurus was dropped: a blunt shovel face with two tusks was a hippopotamus to one judge and Deinotherium to the other.
+  - **A giant is told by its legs and neck, not its beak**: on a round body the same beak was a dodo to one judge; on long legs and a long neck it was a terror bird. A four-tusked elephant was dropped: with a long lower jaw it is Platybelodon to everyone, and the game has one.
+  - **A blunt knob is two lines and a web with an open end**: one thick limb that widens frays into three strands and reads as a twig. A fork on a nose is a moose, whatever its size: the thunder beast was dropped after two tries.
+  - **Relatives are told apart by the crest alone**, so the body can be the same: a hatchet with a spike behind it is Lambeosaurus, never Corythosaurus; a nose horn bent forward is Einiosaurus, never Styracosaurus.
+  - **Dinosaurs read better than most living mammals**: each is known for one odd part (a nose horn, a thumb claw, a brush of bristles), so draw that part twice its size on the same plain two-legged body.
+  - **Half of one animal and half of another names a fossil at once**: a crocodile's head from above on a fish's scales and fins was Tiktaalik to both judges, sure 3.
+  - **An animal that carries something is named by its load**: draw the load big, open and separate (eight eggs beside the legs, not a heap under them) and the plain toad beneath it gets its exact name. For a lizard the pinch between a fat tail and the body says gecko.
+  - **The odd part must be the solid part.** The first shoveler had its head and flank solid and its great beak open with a comb of teeth, and was a caterpillar to both judges. With the beak solid and the rest open it was a shoveler. Teeth along an edge read as legs.
+  - **Two odd solid parts on one plain body are enough for the exact species** (parasol and sleeve). An arm that carries a spike, a web and three fingers is a tangle: judges took an Iguanodon's thumbs for a griffin's wings.
+  - **An ear is a leaf, not a stick**: two straight edges read as a horn or as an aardvark; bulge both edges in the middle and web them. A long hopping foot and small clawed hands then told the bilby from the aardvark. A dinosaur is told by what stands on its nose.
+  - **If the animal's name says what its face does, draw only that, twice its size and solid** (crossbill: two hooked beaks that cross). A coat of loops reads as a mandarinfish when each loop is a solid band left open in the middle.
+  - **A ringed tail is two lines with solid rings between them**, carried up over the back where the sting cannot cross it: that and rows of marks named a genet at the first drawing.
+  - **An animal of two halves is the easiest of all**: fill the upper half solid with a straight hem and leave the lower half open (honey badger, at the first drawing). A hooded merganser was dropped after three: a round crest hanging behind a head is a throat pouch, an ear or a gill, whatever its edge.
+  - **Bands across the breast name a wader at once** (killdeer, sure 3 twice). **Put a cheek under the eye, not behind it**: hung from the back line it was a nape patch and the finch was a redpoll.
+  - **A parrot's beak is one smooth solid hook**: with bristles at the root it was a frogmouth. **A tail cocked up beside the heart** is enough for a wren, though the sting runs through it.
+  - **A crest and bars across the tail are a blue jay; an eye stripe alone is nobody**: a nuthatch was dropped after three drawings, because a stripe through the eye reads as a gill, a wing or a crest. Choose small birds with a mark on the wing, the tail or the outline.
+  - **A small bird is its wing bars**: draw the folded wing as one line, and put only the bars in it solid. Two bars and a collar are a pigeon, one broad bar and a mask are a goldfinch. Nothing may stick out past the beak or the head: a small curl there made the pigeon a quail.
+  - **A fin is a solid border with open rays, swept back**: filled solid to the body, the sea robin's fans were read as gills and wings; with a solid rim, three rays and the back edge swept toward the tail both judges said fins. A parrotfish was dropped after three drawings: its beak read as lips, then as a tail.
+  - **One solid patch in each claw is what makes a scorpion an emperor**: a common family member needs the one part that is biggest in that species drawn solid and drawn too big. Count the legs before judging: judges do.
+  - **The strange corner of a wing names a moth**: the Atlas moth's hooked tip with a snake's eye and its three-cornered windows were named at the first look, while a chessboard butterfly could not be afforded (six patches a wing breaks the vertex budget). **A long fish is two parallel lines, not a lens**, and its jaw has to stand open with the teeth as long as the gap.
+  - **A perched bird side on, tail to the heart**: wire body, one solid folded wing hung from the back line, two thin legs with one toe each, and then ONE solid thing on the head (the cardinal's mask). A mandrill was dropped after two drawings (a heavy monkey on all fours with a beard is a bison), and a kookaburra after two (it is a kingfisher, and there is one).
+  - **A ringed tail held up beside the sting is free**: it stands in the empty space behind the heart, so it can be as long as the body. Leave pale gaps as wide as the rings, or it is one solid leaf.
+  - **A corkscrew is a twisted ribbon**: two lines that swap sides every 14 u with a web between them; as two bare crossing lines it was a scribble. A guinea pig was dropped after three drawings: big solid patches on an animal with no neck and no legs are wings.
+  - **A horse is its neck**: a solid mane standing off the crest, the head hung from the top of it, and a face longer than the neck is wide; then the coat can say which horse.
+  - **Two solid triangles side by side on a head are an open beak.** A lynx with long ears was an eagle twice; ears no longer than the face (11 u), wide at the foot, with a THIN brush on each, and a muzzle that sticks out beyond the forehead, made it a lynx twice. **Legs that end in a point are ribbons; a leg is a closed post with a foot** (eight points: down, along the sole, back up).
+  - **Four-legged animals side on, rump to rump, on four plain legs.** A big solid patch hangs from the back line by two lines and a web (`blob`), so it needs no stalk; small spots do, so scatter them from the back AND the belly, in three sizes. A cow is patches, an udder and a horn; a dog is its ear and muzzle.
+  - **A fish with a long bill goes bill to bill**: the join takes the bill's point, which is a line anyway, and leaves the tail free. **A jet of water is a limb**: an archerfish's spit was an Opabinia's trunk and a sawshark's snout. A thing that flies free of the body cannot be drawn.
+  - **Draw the animal doing the thing it is famous for.** An ant is one of ten ants; an ant with a solid leaf over its back is a leafcutter, sure 3 twice, at the first drawing. Wire body, solid load.
+  - **An animal that pretends to be a thing: draw the thing whole, then put the animal's feelers on it.** The dead-leaf butterfly is one leaf with a solid midrib and six side veins, plus a head and two clubs. **An animal that lives in a shell needs a face outside it**: a queen conch with a lip, knobs and a spire but no animal was a swallowtail, a cuckoo and a whale.
+  - **A tortoise is a shape from the side, a turtle is a shape from above.** Seen from above with bow-tie stars it was a pond turtle; side on, a tall dome with rays spreading DOWN from the top of each plate, a stretched neck and legs like posts was a star tortoise at once. **A mark that is really a number or a letter can be drawn as itself**: the eighty-eight butterfly's 88, thick (3.4) in a thin ring, named the species twice.
+  - **A butterfly with tails goes nose to nose.** Tail to tail, the heart swallows the tails; the other way round they stand free at the ends and the wings fill the middle. And never call a limb's variable `core`: that name is the crystal's.
+  - **Whiskers on a round head are feelers.** The ribbon seal was a beetle until its whiskers came off and its head grew. Leave off any thin line at the head of a mammal that an insect would also have.
+  - **A marking drawn as a closed ring can be two half lines from the middle.** The violin on the fiddler beetle is one limb down the seam and, on each side of it, two lines that leave it and come back to it, with a web between: no line has to cross the open back.
+  - **One solid mark in an open body is the strongest drawing there is.** The black widow is an empty circle, eight thin lines and an hourglass, and both judges were certain. Look for the animals a child knows by one mark, draw the mark solid on a limb of its own down the middle, and leave everything round it bare.
+  - **A snake needs a solid head.** An empty loop at the end of a banded tube was an earwig's pincers; the same loop filled in, with a pale line down the middle, was a viper to both judges. A pattern down the spine goes on a limb of its own that follows the curve: hang each solid diamond on that line.
+  - **Stripes alone say potato beetle; the outline says shield bug.** The same four stripes became a shield bug when the shoulders went square and spiked and the edge got its chequers. When a pattern is shared by two animals, change the outline, not the pattern.
+  - **A narrow wing swept back is an oar.** Two judges saw a backswimmer in the bee fly until the body line was set back to c = -20, which leaves room for wings half as long again, held straight out. A neck in front of elbowed feelers is a weevil: shorten the neck, give the head its eyes, make the feelers straight. And an animal known by its tail goes nose to nose, or the heart hides the tail.
+  - **Stripes that run along the body are as good as bands across it.** Two lines ruled from tail to shoulder with a web between, four of them, named the June beetle to the species at once. And a crab that has a famous thinner cousin (king crab, spider crab) reads as the cousin: thick legs drawn solid turn into fins.
+  - **The view from above is not only for insects.** Turtles, crabs and spiders drawn tail to tail with `K.domed` were named to the species at the first drawing. Give each animal the one thing its name is made of (plates for a hawksbill, paddles for a swimming crab, open arms for a crab spider), draw that solid or out of proportion, and leave the rest open.
+  - **Bands say bee or burying beetle, whatever carries them.** Oil beetles were drawn three times (bands, a solid belly, a long belly) and named once: a swollen body with bands is a bee. A moth at rest with plain wings is a beetle, and the same moth with its wings spread is a red admiral. For a butterfly the EDGE names the species: tear it well into points and bays, and keep its blotches loose inside the wing, because one that runs in from the edge is an admiral's band.
+  - **A judge's wrong guess is the next commission.** The goliath beetle was twice called a cockchafer and the longhorn a wasp beetle; both were free, and both passed at the first drawing. In the Charge form every limb NOT in SKIN grows thorns: a body over budget only in Charge is mended by adding belly lines, eyes and small legs to SKIN, not by cutting the animal.
+  - **An animal drawn from above needs a back and a belly before it is done.** Look at the `above` and `ahead` views of view.py: two slivers there mean a cut-out. Use `P = K.domed(a, c, half width, height, droop=0.8)` in place of `K.polar` (`vane=0.45` for butterflies, whose wings then stand in a V); draw every band with `K.across(P, a, c, p, q)`, because a band drawn straight from edge to edge stays flat; hang a `Keel` line under the body from the tail to the neck and one `Belt` hoop across it (about 200 vertices; where they do not fit keep one). A flat-winged moth takes a low dome (7): at 14 it read as a beetle.
+  - A spot costs four limbs a pair of wings. Ten spots an animal is the most that fits; look for a real cousin with fewer spots before dropping one from the species you meant.
+  - A butterfly's outline can BE the two body spindles, one a side, from the tail round both wings to the head: the edge carries the prisms and leaves the budget for the pattern. Two or three solid marks a wing, in their real places, are enough for the species.
+  - The two-animal plan has a true reading of its own: many insects really do join tail to tail, and judges say so. Choose those first. A spot is two half-hoops webbed together, hung from the edge by one short line.
+  - An insect from above, its real bands solid and in their real places, is the most exactly named drawing in this kit: judges give the Latin name. Look up where the bands sit on the living animal before drawing them.
+  - Solid wing cases with one open seam down the middle say beetle faster than any number of legs.
+  - When two judges who have not spoken agree on the wrong animal, check whether the game has that animal; if not, draw THAT, properly, and judge it again. And stripes inside an open outline float free of the body: stripes need a solid head beside them or edges they touch.
+  - Give the one long part that names an animal (a longhorn's feelers) a clear sweep of its own, outside everything else and crossing nothing.
+  - An insect seen from above with stripes down its back reads at once. A bird that is known by black, white and a RED bill does not read in one colour: without the red it is any wading bird.
+  - Bars that run from the back line to the belly line carry a whole animal when the bars are few (four on a hyena, seven on a snake) and the gaps are as wide as the bars. A body that bends has to bend BELOW the heart: lower the whole curve until every prism on it trails.
+  - A band on a bill is worth as much as a band on a body. And a smooth curved limb set low on a bird is a wing to half the judges, whatever is behind it: a penguin whose flippers curve is a hummingbird.
+  - Two dark parts that touch become one: where a webbed bill meets a webbed cap, leave the bill open. And a stripe that turns a corner is one web between two lines that turn with it, so keep its two lines the same number of points.
+  - WEB WHAT IS DARK, LEAVE OPEN WHAT IS PALE. Before drawing a pied, barred or banded animal, list its dark patches, take the body's own web out, and give each patch two short lines and a web. Four animals drawn this way (okapi, clown loach, lapwing, and the sergeant major before them) are among the surest readings here: the pattern names the species where the outline only names the family.
+  - BARS ON PART OF AN ANIMAL: web the plain part between its own two short lines that lie on the outline, stop it where the pattern begins, and web only the bars after that. The contrast of solid front and barred haunch made the okapi the surest reading in this list. Thin bars carry no sparks: name them in the skin list or the Charge form is thousands over.
+  - SOLID LIMBS: a limb that names the animal is drawn as two lines with a web between them, not as one wide wire. The gorilla's arms as wire were a tangle; webbed and STRAIGHT they were arms (webbed and wavy they were hair). Use it for the one pair of limbs that matters. And leave a small ear out if it stands off the head: judges read it as a horn.
+  - An animal that tapers into its tail, a dinosaur above all, has the heart where nature thins it: tail to tail costs nothing and leaves the whole of both bodies. And an animal known by how it SITS does not work across the axis: drawn upright along the rod it lies on its side in every picture, and nobody turns the picture (proboscis monkey, read as a beagle and a weevil).
+  - Two horns side by side are one horn in profile. Lean them apart in the second plane until the view from ahead shows a V, and leave the snout showing past their roots: with the horns at the very end of the face the head was gone.
+  - The END of a nose names the animal: the same long snout ending wide read as an aardvark, and ending in a point as an elephant shrew. When a judge names a relative, compare the tips before changing the body.
+  - A flat blade that lies across the picture is invisible from the side: draw its loop in the second plane, so that it shows from ahead and in the three-quarter view, and both judges will name it by that loop.
+  - A standing bird tail to tail has everything a judge needs in one side view: the S of the neck, the bill in empty air, and the legs. Five of the six dropped animals tried again this way passed; the one that did not, the barreleye, is known by something transparent, and wire has no glass.
+  - A bill needs empty air on both sides of it: tail to tail, folded wings, nothing beyond the head. Two judges found the folded wings hard, so keep them thin and let the bill carry the name.
+  - Go back over the drop list whenever a new pose is found: an animal that failed for its pose is not an unreadable animal. Both judges found the wrasse's mouth faint; give a face one clear gap for a mouth, not a line inside the web.
+  - TAIL TO TAIL. A pair may also stand with the tails at the heart and the faces outward: start both edges of the body at the heart as the tail stalk, fold the fork of the tail in beside it, and put the eye, the mouth and the brow at the far end where nothing crosses them. Use it for any animal known by its face; two deep fish mouth to mouth are always read as kissing gouramis. SOLID BARS: a stripe drawn on a webbed body vanishes in the hatching. Leave the body's own web out, and web only the bars, each between two straight lines from back to belly.
+  - A wing drawn as a leaf needs veins that start on a midrib; the web's own lines then read as the blade of the leaf and not as fur.
+  - A closed loop for a fin is read as a ring until it has a ray in it. One short line from the body into the loop costs about thirty vertices and is worth it.
+  - Listen to the wrong guesses: judges shown a failed widowbird and a failed springtail said guppy and mayfly nymph, nobody had drawn either, and both passed at once. Two streamers are always a quetzal, a tall scalloped sail is always a sailfish, and a webbed curtain is always a fin, never a bird's tail.
+  - Spines are drawn as narrow wedges with both feet on the back and clear air between them; three wedges were enough for two judges to name the species. A springtail beside it failed three judgings: a forked limb behind three pairs of legs is always read as hind legs or as an earwig's pincers.
+  - An animal told by its face does not work in a pair with the heads at the heart: two fangtooths and two humphead wrasse failed three judgings each, because lips, fangs and brow all fall in the ten units where the two bodies meet. One told by its back, its fins or its tail passes at once.
+  - The one odd part must stand clear of its neighbours: a sword webbed into the tail fan was only a big tail, and pipes behind the sweep of the feelers could not be seen. Give the fan its own root line and leave a wedge of dark between it and the sword.
+  - An open mouth cannot be drawn inside the body's own web: the web fills the gape. Run the body web to the roof of the mouth only and make the lower jaw a small webbed piece of its own hung from the throat. A fin sewn along an edge is one line inside the outline with nine short rays across.
+  - Length against depth names a fish before any fin does: the same face, fin and tail on a body a quarter longer and a fifth shallower went from sea bream to mahi-mahi. An eye ring must not touch the mouth line, or both become a tangle.
+  - Three side-flat animals in a row (flea, hatchetfish, sandhopper) passed first time: look for animals that are thin from side to side, because the pair recipe draws exactly that. Bowed lines across the web at every plate edge turn a filled outline into a plated body, and five rings of radius 2.4 set 13 percent in from the edge read as lamps. The one line judges disliked is the Flank arc on a thin fish: leave it off when the real animal is flat.
+  - An insect that is flat from side to side is made for the pair recipe: the body is one web, five bowed lines across it say hoops, and the view from ahead (a thin line) is itself a clue the judges used. A skimmer was dropped after two drawings (frigatebird, swallow, pterosaur): spread wings outvote any detail of a bill, so a bird known by its bill must stand with its wings shut.
+  - A hoofed animal in the pair recipe is known by horns against the sky and one thing under the chin: two webbed scimitars and three hairs of a beard were enough. A proboscis monkey was dropped (rat, aardvark, big cat, mastiff): a face that hangs down over its own body has no outline, and drawn-up knees in front of a belly are a tangle.
+  - When two judges independently give the same wrong name and nobody has drawn that animal, draw that animal: an Oviraptor that both called Allosaurus became one with four edits. For a bird known by its legs, shrink the body to two thirds, not the legs longer: a longer neck made the stilt a stork both times. Two paddles at the end of a tail say motmot.
+  - A fish known by its bite needs the bite pushed: deepen the notch, put the lower jaw ahead of the upper and make the teeth as long as the eye is wide. A ring of puppies round a bowl was dropped after one judging (rats, ants) and a redraw that ran over budget: a dog is known by its profile, so seen from above it is only a long oval with legs. Rings of whole animals need an animal that is known from above, or one lying flat on its side like a fish.
+  - A ring of small whole animals round a shared knot reads at once. Start every tail at the heart, swing it once round the ring with a rise and a dip so it passes over one neighbour and under the next, and lay each body flat to the front view as two webbed side lines. When a form is over budget after x2.6, thinner lines no longer help: take out a whole line. A back sail outvotes everything else: Ouranosaurus was read as Dimetrodon by both judges and dropped.
+  - Hair cannot stand in for an outline. Two komondors made of hanging cords were read as an Afghan hound, then, with thicker cords, as a flytrap and a larva, and were dropped. If the coat hides the shape in life, choose another animal.
+  - Where a long bill meets a thin neck, the head must be a knob. Raise the top line and drop the under line together over ten units, or the bill and the neck read as one hose.
+  - A standing bird is a long-legged hunter with other numbers. Take the last two-legged pair, change the top and under lines, draw the folded wing as a closed leaf on each flank, thin the legs, and spend the rest on the one part nobody else has (a crest as long as the bill, a pouch).
+  - Use the width too. A bulldog is known from above and ahead: shoulders twice as wide as the hips, legs bowed out. A pair of crests is known the same way, as a V. Give one feature to each view, and the side view needs less.
+  - A head that hangs needs lines of its own. When one web runs from the brow round the face to the belly, it fills the throat and the animal reads as a bison. Draw the face as its own pair of lines from the brow, leave a gap behind the jaw, and hang the beard in the gap.
+  - One proportion pushed all the way names the exact species. The same dog, drawn with a body nearly to the ground, is a Scottish terrier; drawn with legs longer than its body, a maned wolf. Push the one thing people say about the animal, and keep the head plain.
+  - **Wool cannot be drawn as an outline alone (2026-12-26).** A merino sheep was tried three times with a fleece of scallops: sheep and Highland cow, then two bighorn rams, then boar and cattle. Scallops read as rough hair, and anything curved beside a woolly head reads as a horn. A soft animal needs another idea than a ragged edge; a smooth one with one loud part (the pig's corkscrew tail) is named at once.
+  - **An ear smaller than four units is a horn (2026-12-26).** The dromedary's ears were two single ribs standing off the brow, and both judges, sure of the camel, still called them horns or a tangle. A small ear is one short rib folded back along the skull. A tail drawn as a curl (a spiral of one rib, normal across the body) is the quickest way to say dog.
+  - **Let the topline do the naming (2026-12-26).** Corgi, hyena, capybara and bull terrier were each named exactly by two of two judges on one or two drawings, and in every case by the top edge: ears and no tail, a falling back, a flat head with the ears far back, a brow with no step. Write that one sentence about the topline before the first number; if there is none, take another animal. Judges' one steady complaint is a muzzle that thins to a point at the heart: keep it at least six units deep by r = 6.
   - **A flank rib is an arc, not a box (2026-12-26).** Ribs that leave the back at a right angle, run level and come back read as a panel, a saddle or a shell, and both judges said so. Give the rib six points: shallow at the shoulder, deepest at two thirds, shallow at the rump. And two blunt faces need a gap: let only the tips of the noses touch, or two muzzles become one block.
   - **A crest needs a neck to stand clear of (2026-12-26).** Corythosaurus's helmet was the right shape at first drawing and read as a bent neck, because the neck began at the helmet's own back edge. Narrowing the helmet, cutting a notch straight down behind it and starting the neck lower made it a helmet, and two of two judges then named the genus. Do not spend tries on a bird with a deep bill and an S neck (the terror bird, three misses): it is a swan, a flamingo or a pelican to everybody.
   - **Give the famous part empty space (2026-12-26).** Deinotherium's chin tusks were there in the first drawing and could not be seen, because a foreleg stood behind them. Moving the leg eight units back and the tusk four forward, with nothing in between, was the whole repair, and both judges then named the genus. Trunks that meet at the heart make the best join of any pair so far: nothing of the face is pinched into the point.
@@ -825,3 +944,126 @@ element should look like, how it should feel under a rider, and what the engine 
 
 **Not available yet for any grown creature:** a Codex page. The lab's light running down a limb is the lab's stand-in
 for the game's own lace on the spindle shader; it is not ported and is not meant to be.
+
+**Six drawn solid from the start** (2026-12-27: `gypaetus`, `heteroconger`, `antennarius`, `bipes`, `heterocephalus`, `amphioctopus`; both judges named each one
+from the `--in-game` picture, in two drafts at most):
+- **One animal from in front, doing the one thing it is known for** (2026-12-27: thirteen drawn, thirteen named by both judges,
+  twelve of them on the first picture). Two mirrored halves (N = 2), head at the top with the heart on its brow, body, two
+  arms, two feet, a bough or the ground under them. Then exaggerate the ONE odd part and pose it: a slow loris with both arms
+  up, a sifaka in mid leap, a marmoset's ear fans, a sun bear's tongue lying across the dark crescent on its chest, a gelada's
+  hourglass cut out of its mane, an aye-aye's one long finger down on the wood, a howler's round open mouth. When a judge
+  wavers between two species, make that part larger, not the whole drawing finer. Check the pose for a rude gesture: a long
+  middle finger points down. A tail hangs straight down or is wrapped along the feet, never to one side (law L6).
+  By the end of the day about six in seven were named by both judges. Most of the first failures were lost by the MIRROR (a snow leopard's own
+  tail in its mouth became two arms) or by a double (a bloodhound is the basset the game has; a bongo's stripes were a yak's coat).
+- **Leave a dark gap round the odd part, and hollow the body to make room for it** (2026-12-27). A bag, a balloon or a bib laid
+  over a solid body vanishes: both are one bright sheet. Draw the body's inner edge as a second line 2 to 3 units outside the
+  part, web body to that line, and the part stands alone in the dark (siamang's throat bag, hooded seal's balloon, husky's bib).
+- **Fur is a jagged edge with a sheet behind it: two `rib`s and a `K.web`, never one closed `shape`** (2026-12-27). `K.fill`
+  keeps nine points a side, so every tuft on a closed outline is smoothed away. Draw the outer edge as one rib with teeth 8 to 12
+  units deep, the edge round the face as another, and web them (baboon's cloak, mountain goat's trousers, papillon's ears).
+- **A patterned coat is separate patches with the dark between them**, each rooted on the one before (African wild dog). A
+  hollow ring where the pattern should be reads as a horn or a bone. **Folds are the same idea across**: a stack of thick
+  crescents, dark under each (shar pei; with split jowls the same dog was a bulldog to both judges, so the muzzle is one pad).
+- **Glasses, masks and moustaches start on the centre line**, so the two halves join over the nose (spectacled bear, Inca tern).
+- **A part that is there for truth and not for the picture costs a guess**: a tail drawn on both sides was "arms" to everybody.
+  Leave it off when the front view would not show it.
+- **A dark animal is drawn by its marks alone** (2026-12-27, the surest recipe so far: Dobermann, Bernese mountain dog, black
+  and white cat, both judges sure 4 or 5). The outline is one thin bright band (two `rib`s 3 u apart and a `K.web`), dark ears are
+  a rim with nothing in them, and only the light marks are filled: brow spots, blaze, muzzle, bib, boots. Tell the judges that
+  dark inside the outline means dark on the animal; that is what a player sees too.
+- **Breeds people know read at once from in front**: one part exaggerated (bat ears, folded ears, a ruff, an apple skull, a mop of
+  curls over a dark face). When both judges agree on the wrong one, make THAT one if the game lacks it (keeshond for pomeranian,
+  condor for king vulture).
+- **Teeth, tabs and fringes start on the gum or lip they hang from** (`near(gum, ...)`); rooted in the core, their fill runs to the
+  middle and the row becomes one block.
+- **Only an eye gets a light** (2026-12-27). A limb named `Lamp...` is a hole with a light in it, so lit nostrils on a chamois
+  were "a second small face", and lit spots on a serval were a dozen eyes. A nostril on a wide snout (pig, cow, horse) may keep
+  one; a spot or an ear hollow is a rib inside a rib with a web between, nothing lit.
+- **A patch hangs from what is nearest to it, never from the core.** A closed shape rooted in the core is filled right back to the
+  middle: two eye patches became one bright bar. Root it with `near(brow, ...)` or `near(cheek, ...)`, first and last point.
+- **A ragged edge (ears of a spaniel, a mane) is two ribs and a web**, one jagged and one smooth, ending at the same point:
+  `K.fill` keeps nine points a side and irons the waves out.
+- **A smile is a dark gap** between a white upper lip and a white jaw, both ends turned up. Drawn as a bright line it is a moustache.
+- **Rings within rings, small eyes, no beak to speak of: that is how to tell one owl from another.** Two big ringed eyes are
+  "an owl". Three thin bands round each small close-set eye, cut off where the two sets meet, are the great grey owl at once.
+- **A thing in the animal's place needs a line to hang on.** Eggs, pebbles and berries rooted one by one on the body turn into
+  teeth and feathers. Run one thin line through them all (`Clutch`, `Wall`), root each closed ring on it, then fill.
+- **An eye is a HOLE with a light in it** (2026-12-27; photographed in Amoebius). A bright eye drawn on a bright, solid head
+  cannot be seen in the game: the rounded head swallows the flat ring. The builder now cuts a round hole through the head at
+  every limb named `Lamp...` and leaves a small light in it (`Tools/Build/fauna_kit/sockets.py`), so draw the eye as a closed
+  ring (`Lamp{k}`, about 1.4 to 3 units in radius, at least 1.9 radii clear of the head's rim) and lie it on the head. An owl or
+  a monkey, known by its face, is better with a dark mask and bright ringed eyes: put the ring in a gap of the web instead.
+  `"sockets": False` in SPEC turns it off. Judge eyes in a photograph of the game, never in the kit's line drawing.
+- **A face from the front is DARK inside a bright ring** (2026-12-27; snow monkeys in a hot spring, named to the species and the
+  place by both judges). Solid eyes on a solid head cannot be seen: the first try was a blob. Draw the fur as one closed loop, the
+  bare face as a second closed loop inside it (same number of points, both starting on the same side), and web the two into a ring.
+  Then put solid eyes and a solid muzzle in the dark. Ears must stand clear of the ring. The place tells the species: water to the
+  chest and steam made it a snow monkey, a hole in a mound made it a burrowing owl.
+- **Or the other way round: dark eyes are HOLES in a bright face** (seal pup). Web the head's outline to an inner line that goes
+  round the OUTSIDE of the eye and down beside the muzzle, fill the bridge of the nose and the whisker pads, and what is left
+  open is the eye. Put one small solid light in it, two units wide, high up. Keep the hole a quarter of the face or it is a skull.
+- **One animal from in front is the easiest body there is** (snow monkey, orangutan, bushbaby, hamster, seal pup: all named on the
+  first picture). It is made of two mirrored halves, so give every line `k` and web half to half across the belly. The heart sits
+  on the brow. Nothing may be on one side only: a tail that curls to the left breaks the no-up law, so hang it straight down.
+- **A barred tail or cape: web the BARS, not the tail.** Draw pairs of short lines across it and web each pair; the gaps stay dark
+  (golden pheasant). A bird's foot needs a toe behind, or the bird is a small dinosaur.
+- **An odd part that looks like a limb needs the real limb beside it.** The emperor tamarin's moustache was read as arms until
+  it had arms.
+- **Two animals and one thing between them** (2026-12-27; robins and one worm, boobies bill to bill, storks on one nest were
+  named by both judges on the first draft). With N = 2 the crystal is the thing they share: the middle of the worm, the point
+  where the bills meet, the ridge of the tent. The act names the animal, so pick one people already know from a picture.
+  It does not rescue a plain outline: eagles with locked talons came back as eagles, then crows, then parrots, and wasps
+  on a paper comb came back as honeybees every time.
+- **Fill as you draw, in the same loop**: every part is a closed outline, and one `K.fill` list at the end names them all. A solid first draft shows at
+  once what the shape says; an open one hides a bad outline behind its lines.
+- **A slim body (an eel, an arm, a neck) is one middle line and a list of half widths**: `strip` in `heteroconger`, the arms in `amphioctopus`. Moving the
+  middle line keeps the width right.
+- **A row of necks out of one base is a hydra.** Tall and short by turns, heads no wider than the neck, and a lip round each hole made them eels.
+- **What is carried must be held.** The bone floated behind the vulture and one judge saw a fish; two legs with the feet closed round it, and both were sure.
+- **Long front teeth are rabbit ears** until they are short, touch each other and stand in front of a clear lip. Two, not four.
+- **When both judges agree on another animal and the game lacks it, make it that one** (2026-12-27: it saved ten drawings of about
+  fifty). A fox terrier was a border collie, a muntjac a pronghorn, a cotton-top a golden lion tamarin, a ferret a meerkat, a king
+  penguin a Magellanic. Then change the marks that did not fit (a second chest band, throat bands, dark low ears) and judge it again.
+- **A solid pale body from in front: web the outer edge to an inner line that runs straight down the middle** (r 0.8, eight points
+  or so from the neck to the belly). It is one even sheet, and any dark mark is a dent in that inner line: an eye is a small notch
+  reached by a corridor one unit wide, a nose a short wide notch. A corridor wider than two units joins the eyes into a mask.
+- **Horned animals are told apart by the horns' curve and one white mark**: a blaze pinched between the eyes (bontebok), a bib
+  (waterbuck), two throat bands and a prong (pronghorn), four spikes (chousingha). Horns that spread sideways are cattle. Let them
+  rise, and state a `lead` up to a quarter of the body's length for them.
+- **Torn patches on a coat fail from in front.** Patches on the middle are a second face; patches on the edge cut the outline up.
+- **Traps in the code**: a variable of your own called `tail`, or a limb called `Tail{k}`, takes over the sting's, and the port
+  then says "Tail1 is in two moving parts": call it `plume` or `Fan{k}`. Claws, whiskers and tassels are teeth on a web's outer
+  line, not shapes of their own.
+- **Look the name up in the game before drawing it, not after** (2026-12-27). A Sphynx and a spectacled owl were drawn over specs
+  the game already had, because both judges had named them and the change of name skipped the check. Every change of name is a new
+  name: `ls specs/<name>.py` and `twins.py` again. A drawing script should refuse a name that has a spec.
+- **A duck on the water from in front is an owl on a branch** (2026-12-27: a spectacled eider read as a spectacled owl, a smew as a
+  barn owl). Round face, round eyes, one flat line underneath. Draw a duck side on, or pick another bird.
+- **A boldly marked bird is easiest IN FLIGHT, from above or below, drawn by its pattern** (2026-12-27: ruddy turnstone, harlequin duck,
+  Sabine's gull and swallow-tailed kite, both judges right, up to 5 and 5): `rib` outlines for the dark wing and body, a filled `shape` for each
+  white patch, in the places a field guide points at. A dark forked tail stays dark but gets BROAD blades with a thicker rib (2.8). Rows of
+  small squares down the back read as a spine (Cape petrel, dropped), and there is no grey: a web is always solid.
+- **Do not write such a bird by hand: `python3 Tools/Build/fauna_kit/flyer.py my_bird.py`** (2026-12-27) builds the whole spec, banked and with
+  solid wing edges, from one pattern file: the outline, two wing edges, the light patches. `--example` prints a file to start from. Nineteen birds
+  came out of this recipe in one afternoon, each named by two fresh judges. What decided it:
+  - An OUTLINE nobody else has beats any pattern: pennants on the wings, scissors or ribbons for a tail, a scythe of a wing (all 4 or 5 of 5).
+  - A long bill and a ragged crest settled the pied kingfisher after its breast bands had read as a killdeer.
+  - A big patch on the lower back is taken for a belly seen from below. Keep a rump small, and lay shoulder stripes in a V along the back.
+  - Ducks are the hardest: only a head pattern nobody else has worked (bufflehead). Egyptian goose and king eider were dropped.
+  - When both judges agree on ANOTHER bird the game lacks, that is the bird you drew: check the name and make it that one (Abdim's stork, woodchat
+    shrike, long-tailed sylph, brown booby and Wilson's petrel all came about so).
+- **A dark body still needs an edge you can see.** In Amoebius (2026-12-27) the mockingbird was two wings and a tail: its outline was a hairline. `K.stout([Pad, Side, Fan], limbs, membranes, a, (1.3, 0.9), every=5.0)` draws the outline of head, body and tail as a band and costs few vertices; 33 birds were redone so. `flyer.py` does it by itself. Photograph one of every new kind in the game before drawing twenty.
+- **One model file a form (2027-01-02).** `unity_port.py` writes the body and every limb as Meshes of ONE asset, `<Species>Body.asset`: the body is `fileID: 4300000`, the limbs follow in joint order (`mesh_ids`). Unity imports file by file, and a file a limb made 84,000 files of 3,600 forms. Never write a mesh file per limb again; a tool that opens a creature's mesh must read the `fileID`, not only the guid (`dossier._native_mesh`).
+- **Find the faint ones with `python3 Tools/Build/fauna_kit/ladder/fading.py`** (2026-12-27): it draws every spec as the game does, ranks them by how much still shows, and lists the bare limbs. Cure: `K.stout_all(["Stilt#_#"], limbs, membranes, N, (1.8, 1.2))` just before SKIN or FORMS. It moves no limb and no prism, and its strips are marked `shell`, so the attack whips the same limbs as before. A strip added by hand with `K.stout` is NOT marked and can change which limbs whip: look for new `...InWhip0` meshes after `unity_port.py`. 59 long-legged species were redone so.
+- **A body near the vertex limit takes the light strip:** `K.stout_all([...], limbs, membranes, N, (1.8, 1.2), every=8.0, light=True)` (no barbs, long steps). 144 more species were widened so (2026-12-27). An animal seen from in front loses its outline FIRST (penguins, antelopes and bears were markings floating in the dark): widen `Side#`, `Pad#`, `Neck#`, `Mask#` before the legs. The Mass form is the one that goes over the limit; drop the least important family, not the width. Do not widen one half of a leg only, and do not widen what is meant to be dark (a coat pattern): look at before and after side by side.
+- **Prove "only wider" with `python3 Tools/Build/fauna_kit/ladder/moved.py`** before you commit: it compares every prism and limb of the changed prefabs with the last commit.
+- **Butterflies and moths from above also go through `flyer.py`**: four outlines (`front`, `hem`), `"coarse": 1.6` to 2.3 to stay under the vertex bar, one bold pattern per wing as patches. Named at once: mourning cloak, monarch, blue morpho, cecropia, white-lined sphinx. Not named: white admiral, malachite, bluebottle (thin bars alone say nothing; the outline must be odd as well).
+- **A bird drawn from above is a sheet of paper from the side: bank it** with `P = K.aloft(a)` in place of `K.polar` (one wing up, the other
+  down; both up in a V breaks L6, the body must not have an up). Its dark wing edges are hairlines in the game: `K.stout([...], a, (0.9, 0.6),
+  every=2.6)` makes them solid. At (2.6, 1.2) a judge took them for extra limbs and named three of seven; at 0.9 two judges named all six.
+- **A ragged edge survives as a zigzag RIB webbed to a smooth inner rib** (the bald eagle's hackles, the Maine Coon's ruff); as one filled `shape`
+  its points are smoothed away, and as separate tufts it falls apart.
+- **White marks on a dark face do the whole job for an antelope** (nyala, nilgai, both named at once): a chevron or stacked cheek spots,
+  a pale lip, a bib, bands on the legs. Root each mark on the head limb at its outer edge; a mark rooted on the core is pulled to
+  the middle line and becomes a rib cage.

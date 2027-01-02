@@ -63,6 +63,8 @@ for k, a in enumerate(K.angles(N)):
         for i, d in enumerate((-2.0, 0.2, 2.4)):
             limbs.append(rib(f"Toe{k}_{j}_{i}", f"Reach{k}_{j}", [K.along(leg, 0.98)[0], P(r2 + d * 0.7, z2 + s * 2.6), P(r2 + d, z2 + s * 5.0)], (1.5, 0.6), 1.7, sway=TROT))
     prisms += K.plates(side, (0.20, 0.32, 0.44, 0.56, 0.68), (0.5, 1.9, 4.2))
+membranes.append(K.web(f"Side0", f"Side1", 2, every=9.0))
+membranes.append(K.web(f"Face0", f"Face1", 2, every=9.0))
 prisms.append(K.sting(tail, -LONG - 33.6, 5.0))
 SKIN = ["Ridge{k}", "Lamp{k}"] + [f"Hoop{{k}}_{j}" for j in range(5)] + [f"Bar{{k}}_{j}" for j in range(8)] + [f"Edge{{k}}_{j}" for j in range(8)] + [f"Toe{{k}}_{j}_{i}" for j in range(2) for i in range(3)]
 FORMS = {

@@ -64,8 +64,15 @@ for k, a in enumerate(K.angles(N)):
     for i, up in enumerate((13.0, -13.0)):
         limbs.append(rib(f"Dome{k}_{i}", f"Case{k}", [K.along(case, 0.19)[0], V(20.0, up * 0.8, 28.0), V(17.0, up, 6.0), V(17.0, up, -12.0), V(20.0, up * 0.8, -32.0), K.along(case, 0.835)[0]], (2.4, 2.4), 7.0))          # plump
 membranes.append(K.web("Pup0", "Pup1", 2))
+for k in range(N):          # solid, or it is under a pixel wide in the game (view.py --in-game)
+    for outline in (f"Fore{k}",):
+        K.fill(outline, limbs, membranes, prisms)
+membranes.append(K.web(f"Case0", f"Case1", 4, every=2.6))
 prisms.append(K.sting(tail, -LONG - 15.6, 5.0))
 SKIN = ["Hem{k}", "Yolk{k}", "Dome{k}_0", "Dome{k}_1", "Pup{k}", "Lamp{k}", "Pod{k}", "Oar{k}", "OarHem{k}"]
+
+K.stout_all(["Hind#"], limbs, membranes, N, (1.6, 1.0), every=8.0, light=True)          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "round and round the weed, until it holds.", grow=[("stream", "Hind{k}", 0.95, (0.5, 0.0, -1.0), 8.0)]),
     "Charge": K.form(limbs, N, "stop swimming. Hold your breath.", grow=[("blade", "Case{k}", 0.5, (1.0, 0.0, -0.3), 7.0)], thorns=["Fore{k}"], bare=SKIN),

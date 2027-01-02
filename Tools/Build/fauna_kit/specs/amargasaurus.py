@@ -67,6 +67,7 @@ for k, a in enumerate(K.angles(N)):
         prisms += K.plates(front, (0.46,), (0.5, 2.0, 4.6))
 membranes += [K.web("Side0", "Side1", 2), K.web("Neck0", "Neck1", 2)]
 prisms.append(K.sting(tail, -LONG - 31.6, 5.0))
+K.stout_all(["Spine#_#"], limbs, membranes, N, (1.8, 1.0), every=6.0)          # wide enough to see in the game
 SKIN = ["Lamp{k}", "Case{k}", "ForePillar{k}", "HindPillar{k}"] + [f"Spine{{k}}_{j}" for j in (0, 1, 2, 7)]
 FORMS = {
     "Time": K.form(limbs, N, "the tail is still in last week.", grow=[("stream", "Side{k}", 0.95, (0.5, 0.0, -1.0), 22.0)]),

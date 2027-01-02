@@ -74,6 +74,7 @@ for k, a in enumerate(K.angles(N)):
         prisms += K.plates(limb, (0.52,), (0.5, 1.8, 3.8))
 membranes += [K.web("Side0", "Side1", 2), K.web("Drum0", "Drum1", 2), K.web("Cap0", "Cap1", 2)]
 prisms.append(K.sting(tail, -LONG - 37.6, 5.0))
+K.stout_all(["Stilt#_#"], limbs, membranes, N, (1.8, 1.2), every=6.0)          # wide enough to see in the game
 SKIN = ["Lamp{k}", "Seam{k}"] + [f"Hoop{{k}}_{j}" for j in range(4)]
 FORMS = {
     "Time": K.form(limbs, N, "three steps, and it is up the tree.", grow=[("stream", "Stilt{k}_0", 0.8, (0.5, 0.0, -1.0), 14.0)]),

@@ -77,6 +77,9 @@ for k, a in enumerate(K.angles(N)):
 membranes += [K.web("Side0", "Side1", 2)]
 prisms.append(K.sting(tail, -LONG - 21.6, 5.0))
 SKIN = ["Case{k}"] + [f"Band{{k}}_{j}" for j in range(5)] + [f"Whisker{{k}}_{j}" for j in range(3)] + [f"Hair{{k}}_{j}_{i}" for j in range(3) for i in range(2)]
+
+K.stout_all(["Prop#_#"], limbs, membranes, N, (1.6, 1.0), every=8.0, light=True)          # wide enough to see in the game
+
 FORMS = {
     "Time": K.form(limbs, N, "it was sitting very still for a bee.", grow=[("stream", "Sail{k}", 0.95, (0.5, 0.0, -1.0), 14.0)]),
     "Charge": K.form(limbs, N, "through the back of the neck.", grow=[("blade", "Beak{k}", 0.95, (1.0, 0.0, -0.3), 5.0)], thorns=["Prop{k}_0"], bare=SKIN),

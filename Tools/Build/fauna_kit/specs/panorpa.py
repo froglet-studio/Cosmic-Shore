@@ -70,6 +70,7 @@ for k, a in enumerate(K.angles(N)):
         limbs.append(rib(f"Stride{k}_{j}", f"Side{k}", [K.along(side, t)[0], *(P(*p) for p in pts)], (1.0, 0.5), 2.6))
 membranes += [K.web("Side0", "Side1", 2), K.web("Bulb0", "Bulb1", 2)]
 prisms.append(K.sting(tail, -LONG - 27.6, 5.0))
+K.stout_all(["Stride#_#"], limbs, membranes, N, (1.8, 1.2), every=6.0)          # wide enough to see in the game
 SKIN = ["Lamp{k}", "Feeler{k}", "Bulb{k}"] + [f"Hoop{{k}}_{j}" for j in range(6)] + [f"Band{{k}}_{w}_{j}_{i}" for w in range(2) for j in range(3) for i in range(2)] + [f"Stride{{k}}_{j}" for j in range(2)]
 FORMS = {
     "Time": K.form(limbs, N, "it brought you something. It would rather you did not ask what.", grow=[("stream", "Vane{k}_0", 0.9, (0.5, 0.0, -1.0), 12.0)]),
