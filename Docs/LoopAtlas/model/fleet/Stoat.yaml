@@ -2,14 +2,10 @@
 # Edit here; Tools/Build/loop_atlas.py build rebuilds model.json and the page.
 label: Stoat
 identity:
-  playerPitch: Never flies straight for long. Squeeze one trigger to lay a black hole on that side and fly past it to swing round;
-    squeeze both to lay two holes ahead and slingshot straight through them, faster. A faint reticle only you see shows
-    the path. Every hole that collapses throws a space-time ripple that strips rivals.
-  controls:
-  - one-stick
-  - one-mouse
-  - keyboard
-  - one-thumb
+  playerPitch: Never flies straight for long. Squeeze one trigger to lay a black hole on that side and fly past it to swing
+    round; squeeze both to lay two holes ahead and slingshot straight through them, faster. A faint reticle only you see
+    shows the path. Every hole that collapses throws a space-time ripple that strips rivals.
+  controls: [one-stick, one-mouse, keyboard, one-thumb]
 verbs:
   Time:
     ability: Timed Slingshot
@@ -24,8 +20,8 @@ verbs:
   Charge:
     ability: Neck Bite
     does: 'A ring marks the creature or rival nearest where the black hole reticle aims (since 2026-12-19 one reticle aims
-      both, StoatLatchMath.ReticleAxis; at rest it is the middle of the screen); the left trigger lunges at it at 1,400 u/s
-      and bites. A creature dies by predation and drops its heart; a rival sheds one petal of every element and is never
+      both, StoatLatchMath.ReticleAxis; at rest it is the middle of the screen); the left trigger lunges at it at 1,400
+      u/s and bites. A creature dies by predation and drops its heart; a rival sheds one petal of every element and is never
       killed, moved or slowed. 1.2 s between bites; a press with no prey costs nothing. Level 5, Big Game: the ring marks
       giants instead (a swarm, a body-plan population, the worm), and a bite takes an eighth of their members. Replaces
       the Ripple (Yash, 2026-12-10; the name is Garrett''s rework rw-stoat-xjdn21).'
@@ -38,24 +34,26 @@ verbs:
     ability: Heavy Hole
     does: 'Mass is the weight of your black hole: it pulls prisms harder and from further out, and swallows more of them.
       Mass comes from Mass crystals, as on every other hull: since 2026-12-19 swallowed prisms grant no Mass petals (the
-      feed is off, prismsPerFeedLevel 0, PR #2966). A hole that swallowed 3 or more leaves a stone when it dies: one
-      shielded prism of your colour where the hole was. Level 5, Neutron Star: the stone is super-shielded. It never pulls
-      a vessel and never changes your swing (2026-12-10).'
+      feed is off, prismsPerFeedLevel 0, PR #2966). A hole that swallowed 3 or more leaves a stone when it dies: one shielded
+      prism of your colour where the hole was. Level 5, Neutron Star: the stone is super-shielded. It never pulls a vessel
+      and never changes your swing (2026-12-10).'
     trigger: Passive - while your hole is up, and when it dies
     scales: 'More Mass makes the hole pull prisms harder (x1 to x3 at level 10) and the stone bigger: x1.0 plus 0.1 a Mass
       level, at most x2.5, at least x0.5, of the old two-rail slab (20 x 0.75 x 5.5, StoatSlingConfigSO.stoneBaseScale,
-      PR #2933); from level 5 the super-shielded stone is x0.45 of that. Since the Mass rebalance (2026-12-19, Yash''s
-      middle point on PR #2966 after Brood Rush playtests found the stones far too big) the largest stone holds about
-      1/11 of the volume it did.'
+      PR #2933); from level 5 the super-shielded stone is x0.45 of that. Since the Mass rebalance (2026-12-19, Yash''s middle
+      point on PR #2966 after Brood Rush playtests found the stones far too big) the largest stone holds about 1/11 of the
+      volume it did.'
     source: Docs/Stoat/MASS_PLAN.md; Docs/Stoat/MASS_L5_PLAN.md
     arch: passive
     t: [2, 15]
   Space:
     ability: Catch Orbit
     does: 'The left stick alone flies. Hold the right stick where you want the hole (let go and the reticle returns to rest)
-      and place a black hole there with the right trigger: fly past it and it swings you round toward it, then lets you go
-      on that heading with the swing''s speed. Place a second hole on the other side while the first is up and a pass
-      between them slingshots you straight forward (2026-12-10, replacing a hole per trigger).'
+      and place a black hole there with the right trigger: fly past it and it swings you round toward it, then lets you
+      go on that heading with the swing''s speed. With the stick at rest the hole is on your nose and throws you straight
+      on, faster; the more you tilt the stick the further the swing turns you, a half circle at full tilt. Push the left
+      stick against a swing to stop it early. Place a second hole on the other side while the first is up and a pass between
+      them slingshots you straight forward.'
     trigger: Right stick aims, right trigger places; hold to pick the angle, release mid-swing to leave at once
     scales: More Space starts the swing from further out and lets the reticle reach further.
     source: Docs/Stoat/CONTROLS_PLAN.md; Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT.md
@@ -63,8 +61,8 @@ verbs:
     t: [2, 12]
   Omni:
     ability: Lookout
-    does: 'Taking an omni crystal stands a super-shielded prism of your colour where it was, and the view pulls back for up
-      to 5 seconds while your autopilot flies. Move the reticle over any prey the Neck Bite may take and press the left
+    does: 'Taking an omni crystal stands a super-shielded prism of your colour where it was, and the view pulls back for
+      up to 5 seconds while your autopilot flies. Move the reticle over any prey the Neck Bite may take and press the left
       trigger: the view ends and the Neck Bite lunges at it however far it is. Replaces Fulmen (Yash, 2026-12-10).'
     trigger: Pick up an omni crystal, then aim and press the left trigger within 5 s
     scales: ''

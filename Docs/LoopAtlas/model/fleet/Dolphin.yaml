@@ -2,22 +2,17 @@
 # Edit here; Tools/Build/loop_atlas.py build rebuilds model.json and the page.
 label: Dolphin
 identity:
-  playerPitch: Thread the narrowest needles at the highest speeds to build max charge, then drift sideways into a crystal to release
-    one of the biggest blasts in the Hypersea.
-  controls:
-  - two-stick
-  - two-mice
-  - keyboard
-  - two-thumbs
-  - gyro
+  playerPitch: Thread the narrowest needles at the highest speeds to build max charge, then drift sideways into a crystal
+    to release one of the biggest blasts in the Hypersea.
+  controls: [two-stick, two-mice, keyboard, two-thumbs, gyro]
 verbs:
   Time:
     ability: Drift Charge
     does: Hold to drift, sliding at the speed you entered with while your boost meter fills. Let go and the stored boost
       carries you off in a burst that fades back to cruise.
     trigger: Hold, release to boost
-    scales: More Time fills the boost meter faster while you drift, up to 2.5 times as fast at Time 10, and seeds crystals
-      more often; it does not raise boost speed.
+    scales: More Time fills the boost meter faster while you drift, twice as fast at Time 10 (a full bank in 1.3 s instead
+      of 2.6 s), and seeds crystals more often; it does not raise boost speed.
     source: Assets/Resources/ElementalAbilityMaps/Dolphin.asset
     arch: hold_release
     t: [2, 12]

@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "fetched": "2026-12-28T13:28:04Z",
+ "fetched": "2027-01-02T17:09:26Z",
  "window_days": 90,
- "prs_opened_in_window": 3014,
- "commits_in_window": 8884,
+ "prs_opened_in_window": 3055,
+ "commits_in_window": 9292,
  "history_cut": null,
  "telemetry": "none: no hook under .claude/ records a skill being run, so usage is read from what runs leave behind (PRs and commits that name the skill)",
  "how": {
@@ -47,8 +47,8 @@
    "prs90": 31,
    "commits30": 2,
    "commits90": 6,
-   "edits30": 1,
-   "edits90": 55,
+   "edits30": 3,
+   "edits90": 57,
    "who": {
     "Garrett": 21,
     "Yash": 1
@@ -69,7 +69,7 @@
    ],
    "last": "2026-12-14",
    "last_pr": 2924,
-   "edited": "2026-12-11",
+   "edited": "2026-12-29",
    "created": "2026-10-24",
    "landed": 1567
   },
@@ -159,39 +159,39 @@
    "landed": 1676
   },
   "approve": {
-   "prs30": 97,
-   "prs90": 257,
-   "commits30": 101,
-   "commits90": 316,
+   "prs30": 59,
+   "prs90": 264,
+   "commits30": 49,
+   "commits90": 317,
    "edits90": 5,
    "who": {
     "Shombith": 49,
     "Garrett": 42,
-    "Caleb": 6,
-    "Yash": 6
+    "Yash": 8,
+    "Caleb": 6
    },
    "prs": [
+    4425,
+    4423,
+    4419,
+    4418,
+    4417,
+    4416,
+    4412,
     3088,
     3063,
     3055,
     3044,
-    3029,
-    3011,
-    3005,
-    2984,
-    2973,
-    2964,
-    2955,
-    2951
+    3029
    ],
-   "last": "2026-12-24",
-   "last_pr": 3088,
+   "last": "2027-01-01",
+   "last_pr": 4425,
    "edited": "2026-11-17",
    "created": "2026-11-10",
    "landed": 1875
   },
   "arcadegame": {
-   "prs30": 3,
+   "prs30": 2,
    "prs90": 29,
    "commits30": 4,
    "commits90": 32,
@@ -265,7 +265,7 @@
    "prs90": 16,
    "commits30": 1,
    "commits90": 13,
-   "edits30": 3,
+   "edits30": 2,
    "edits90": 63,
    "who": {
     "Garrett": 2
@@ -323,33 +323,35 @@
   "bug-ledger": {
    "prs90": 2,
    "commits90": 7,
-   "edits90": 14,
+   "edits30": 2,
+   "edits90": 16,
    "prs": [
     1713,
     1511
    ],
    "last": "2026-11-20",
-   "edited": "2026-11-20",
+   "edited": "2026-12-28",
    "created": "2026-10-15",
    "by": "Yash",
    "landed": 1098
   },
   "canon-check": {
-   "prs30": 4,
-   "prs90": 4,
+   "prs30": 5,
+   "prs90": 5,
    "edits30": 1,
    "edits90": 1,
    "who": {
-    "Garrett": 4
+    "Garrett": 5
    },
    "prs": [
+    4375,
     4028,
     3714,
     3349,
     2910
    ],
-   "last": "2026-12-27",
-   "last_pr": 4028,
+   "last": "2026-12-28",
+   "last_pr": 4375,
    "edited": "2026-12-12",
    "created": "2026-12-12",
    "landed": 2881
@@ -357,10 +359,9 @@
   "cardart": {
    "prs30": 2,
    "prs90": 28,
-   "commits30": 1,
    "commits90": 31,
    "edits30": 1,
-   "edits90": 10,
+   "edits90": 9,
    "who": {
     "Garrett": 13
    },
@@ -387,10 +388,10 @@
   "cell-maker": {
    "prs30": 30,
    "prs90": 30,
-   "commits30": 12,
-   "commits90": 12,
-   "edits30": 319,
-   "edits90": 319,
+   "commits30": 14,
+   "commits90": 14,
+   "edits30": 327,
+   "edits90": 327,
    "who": {
     "Garrett": 29
    },
@@ -408,9 +409,8 @@
     3223,
     3215
    ],
-   "last": "2026-12-28",
-   "last_pr": 4241,
-   "edited": "2026-12-28",
+   "last": "2026-12-30",
+   "edited": "2026-12-30",
    "created": "2026-12-21",
    "landed": 3038
   },
@@ -432,11 +432,8 @@
    "landed": 1895
   },
   "compute": {
-   "prs30": 1,
    "prs90": 4,
-   "commits30": 1,
    "commits90": 4,
-   "edits30": 1,
    "edits90": 12,
    "who": {
     "Shombith": 1
@@ -488,7 +485,7 @@
    "prs30": 1,
    "prs90": 7,
    "commits90": 10,
-   "edits30": 2,
+   "edits30": 1,
    "edits90": 64,
    "who": {
     "Garrett": 1
@@ -511,9 +508,10 @@
   "ecology": {
    "prs30": 1,
    "prs90": 5,
-   "commits90": 2,
+   "commits30": 1,
+   "commits90": 3,
    "edits30": 1,
-   "edits90": 10,
+   "edits90": 11,
    "who": {
     "Garrett": 1
    },
@@ -524,9 +522,8 @@
     1402,
     1326
    ],
-   "last": "2026-12-06",
-   "last_pr": 2603,
-   "edited": "2026-12-02",
+   "last": "2026-12-29",
+   "edited": "2026-12-29",
    "created": "2026-06-11",
    "landed": 551
   },
@@ -557,7 +554,7 @@
    "landed": 1922
   },
   "fauna": {
-   "prs30": 2,
+   "prs30": 1,
    "prs90": 3,
    "commits30": 1,
    "commits90": 7,
@@ -659,10 +656,10 @@
    "landed": 2905
   },
   "fleet-codex": {
-   "prs30": 3,
+   "prs30": 1,
    "prs90": 8,
    "commits90": 5,
-   "edits30": 3,
+   "edits30": 1,
    "edits90": 23,
    "who": {
     "Shombith": 2,
@@ -688,8 +685,8 @@
    "prs30": 7,
    "prs90": 9,
    "commits90": 4,
-   "edits30": 74,
-   "edits90": 89,
+   "edits30": 75,
+   "edits90": 90,
    "who": {
     "Garrett": 7
    },
@@ -706,7 +703,7 @@
    ],
    "last": "2026-12-24",
    "last_pr": 3128,
-   "edited": "2026-12-26",
+   "edited": "2026-12-30",
    "created": "2026-09-16",
    "landed": 896
   },
@@ -755,11 +752,9 @@
    "landed": 2881
   },
   "froglet-compute": {
-   "prs30": 1,
    "prs90": 2,
-   "commits30": 1,
    "commits90": 2,
-   "edits30": 2,
+   "edits30": 1,
    "edits90": 3,
    "who": {
     "Shombith": 1
@@ -796,10 +791,9 @@
    "landed": 1732
   },
   "frogma": {
-   "prs30": 8,
+   "prs30": 6,
    "prs90": 29,
    "commits90": 24,
-   "edits30": 1,
    "edits90": 14,
    "who": {
     "Shombith": 12,
@@ -826,10 +820,9 @@
    "landed": 1731
   },
   "frogma-new": {
-   "prs30": 2,
+   "prs30": 1,
    "prs90": 3,
    "commits90": 1,
-   "edits30": 1,
    "edits90": 2,
    "who": {
     "Shombith": 1
@@ -846,10 +839,9 @@
    "landed": 1731
   },
   "frogma-show": {
-   "prs30": 2,
+   "prs30": 1,
    "prs90": 4,
    "commits90": 1,
-   "edits30": 1,
    "edits90": 2,
    "who": {
     "Shombith": 1
@@ -867,10 +859,10 @@
    "landed": 1731
   },
   "frogma-to-unity": {
-   "prs30": 8,
+   "prs30": 4,
    "prs90": 14,
    "commits90": 2,
-   "edits30": 2,
+   "edits30": 1,
    "edits90": 4,
    "who": {
     "Shombith": 9
@@ -1078,17 +1070,18 @@
    "landed": 1758
   },
   "loop-atlas": {
-   "prs30": 26,
-   "prs90": 35,
+   "prs30": 27,
+   "prs90": 36,
    "commits30": 6,
    "commits90": 9,
    "edits30": 14,
    "edits90": 23,
    "who": {
-    "Garrett": 31,
+    "Garrett": 32,
     "Shombith": 1
    },
    "prs": [
+    4375,
     4028,
     3714,
     3349,
@@ -1099,11 +1092,10 @@
     3023,
     2929,
     2910,
-    2875,
-    2850
+    2875
    ],
-   "last": "2026-12-27",
-   "last_pr": 4028,
+   "last": "2026-12-28",
+   "last_pr": 4375,
    "edited": "2026-12-11",
    "created": "2026-11-19",
    "landed": 2277
@@ -1111,22 +1103,22 @@
   "multiplayer": {
    "prs90": 2,
    "commits90": 3,
-   "edits30": 2,
-   "edits90": 7,
+   "edits30": 4,
+   "edits90": 9,
    "prs": [
     1875,
     1838
    ],
    "last": "2026-11-12",
-   "edited": "2026-12-19",
+   "edited": "2026-12-30",
    "created": "2026-11-07",
    "landed": 1838
   },
   "perf-hunt": {
    "prs90": 5,
    "commits90": 6,
-   "edits30": 1,
-   "edits90": 17,
+   "edits30": 2,
+   "edits90": 18,
    "who": {
     "Shombith": 1
    },
@@ -1139,7 +1131,7 @@
    ],
    "last": "2026-11-20",
    "last_pr": 2294,
-   "edited": "2026-12-07",
+   "edited": "2026-12-26",
    "created": "2026-10-15",
    "by": "Yash",
    "landed": 1098
@@ -1147,13 +1139,14 @@
   "phone-hunt": {
    "prs90": 1,
    "commits90": 1,
-   "edits90": 1,
+   "edits30": 1,
+   "edits90": 2,
    "prs": [
     1732
    ],
    "last": "2026-11-03",
    "last_pr": 1732,
-   "edited": "2026-11-02",
+   "edited": "2026-12-26",
    "created": "2026-11-02",
    "by": "Yash",
    "landed": 1712
@@ -1256,17 +1249,16 @@
   },
   "refactor": {
    "prs30": 2,
-   "prs90": 4,
+   "prs90": 3,
    "commits90": 1,
-   "edits90": 4,
+   "edits90": 3,
    "who": {
     "Garrett": 1
    },
    "prs": [
     2890,
     2801,
-    1059,
-    933
+    1059
    ],
    "last": "2026-12-12",
    "last_pr": 2890,
@@ -1312,8 +1304,8 @@
    "prs90": 3,
    "commits30": 2,
    "commits90": 2,
-   "edits30": 12,
-   "edits90": 12,
+   "edits30": 13,
+   "edits90": 13,
    "who": {
     "Garrett": 1
    },
@@ -1324,7 +1316,7 @@
    ],
    "last": "2026-12-22",
    "last_pr": 3039,
-   "edited": "2026-12-24",
+   "edited": "2026-12-30",
    "created": "2026-12-12",
    "landed": 2853
   },
@@ -1349,35 +1341,35 @@
    "landed": 2853
   },
   "ship": {
-   "prs30": 1181,
-   "prs90": 1598,
-   "commits30": 97,
-   "commits90": 399,
-   "edits30": 6,
-   "edits90": 43,
+   "prs30": 1158,
+   "prs90": 1630,
+   "commits30": 95,
+   "commits90": 420,
+   "edits30": 7,
+   "edits90": 45,
    "who": {
-    "Garrett": 1074,
-    "Shombith": 123,
-    "Yash": 26,
+    "Garrett": 1097,
+    "Shombith": 125,
+    "Yash": 27,
     "Caleb": 12
    },
    "prs": [
-    4374,
-    4372,
-    4371,
-    4370,
-    4369,
-    4367,
-    4366,
-    4364,
-    4363,
-    4361,
-    4360,
-    4359
+    4428,
+    4426,
+    4424,
+    4423,
+    4420,
+    4419,
+    4418,
+    4417,
+    4416,
+    4414,
+    4411,
+    4410
    ],
-   "last": "2026-12-28",
-   "last_pr": 4374,
-   "edited": "2026-12-24",
+   "last": "2027-01-02",
+   "last_pr": 4428,
+   "edited": "2026-12-30",
    "created": "2026-07-17",
    "landed": 604
   },
@@ -1448,7 +1440,6 @@
    "landed": 667
   },
   "sound-brief": {
-   "prs30": 1,
    "prs90": 2,
    "commits90": 3,
    "edits90": 3,
@@ -1483,8 +1474,8 @@
    "prs90": 17,
    "commits30": 1,
    "commits90": 12,
-   "edits30": 3,
-   "edits90": 23,
+   "edits30": 4,
+   "edits90": 24,
    "who": {
     "Shombith": 4,
     "Garrett": 4,
@@ -1506,7 +1497,7 @@
    ],
    "last": "2026-12-23",
    "last_pr": 3066,
-   "edited": "2026-12-23",
+   "edited": "2026-12-26",
    "created": "2026-11-08",
    "landed": 1850
   },
@@ -1539,7 +1530,7 @@
    "landed": 1154
   },
   "trunk-doctor": {
-   "prs30": 9,
+   "prs30": 7,
    "prs90": 17,
    "commits90": 1,
    "edits90": 2,
@@ -1663,7 +1654,7 @@
    "prs90": 16,
    "commits30": 1,
    "commits90": 16,
-   "edits30": 4,
+   "edits30": 1,
    "edits90": 46,
    "who": {
     "Garrett": 3
@@ -1736,24 +1727,26 @@
  "tools": {
   "ai_branch_sync": {
    "prs90": 1,
-   "commits90": 4,
-   "edits90": 4,
+   "commits30": 1,
+   "commits90": 5,
+   "edits30": 1,
+   "edits90": 5,
    "prs": [
     1636
    ],
-   "last": "2026-10-29",
-   "last_pr": 1636,
-   "edited": "2026-10-17"
+   "last": "2026-12-26",
+   "edited": "2026-12-26"
   },
   "ai_learn": {
    "prs90": 2,
-   "commits90": 11,
+   "commits30": 1,
+   "commits90": 12,
    "edits90": 9,
    "prs": [
     1704,
     1659
    ],
-   "last": "2026-11-11",
+   "last": "2026-12-27",
    "edited": "2026-11-10"
   },
   "ai_look": {
@@ -1832,34 +1825,34 @@
    "edited": "2026-10-18"
   },
   "approvals": {
-   "prs30": 249,
-   "prs90": 415,
-   "commits30": 49,
-   "commits90": 94,
+   "prs30": 217,
+   "prs90": 429,
+   "commits30": 52,
+   "commits90": 112,
    "edits30": 1,
    "edits90": 7,
    "who": {
-    "Garrett": 183,
+    "Garrett": 190,
     "Shombith": 47,
     "Caleb": 14,
-    "Yash": 1
+    "Yash": 2
    },
    "prs": [
-    4372,
-    4360,
-    4352,
-    4338,
-    4325,
-    4315,
-    4302,
-    4290,
-    4275,
-    4259,
-    4248,
-    4235
+    4428,
+    4427,
+    4421,
+    4419,
+    4416,
+    4415,
+    4414,
+    4413,
+    4404,
+    4397,
+    4395,
+    4381
    ],
-   "last": "2026-12-28",
-   "last_pr": 4372,
+   "last": "2027-01-02",
+   "last_pr": 4428,
    "edited": "2026-12-11"
   },
   "arcade_fidelity": {
@@ -1900,11 +1893,10 @@
    "edited": "2026-12-19"
   },
   "arcade_mode_lib": {
-   "prs30": 1,
    "prs90": 11,
-   "commits30": 2,
+   "commits30": 1,
    "commits90": 3,
-   "edits30": 4,
+   "edits30": 2,
    "edits90": 19,
    "who": {
     "Garrett": 7
@@ -1942,9 +1934,7 @@
    "edited": "2026-10-31"
   },
   "ark_squad_flipbooks": {
-   "prs30": 1,
    "prs90": 1,
-   "edits30": 1,
    "edits90": 1,
    "who": {
     "Shombith": 1
@@ -2028,18 +2018,18 @@
   },
   "audit_prism_clipping": {
    "prs90": 4,
-   "commits90": 3,
-   "edits30": 1,
-   "edits90": 9,
+   "commits30": 1,
+   "commits90": 4,
+   "edits30": 3,
+   "edits90": 11,
    "prs": [
     1874,
     1871,
     1863,
     1326
    ],
-   "last": "2026-11-10",
-   "last_pr": 1874,
-   "edited": "2026-12-21"
+   "last": "2026-12-29",
+   "edited": "2026-12-31"
   },
   "audit_ui_color_literals": {
    "prs90": 1,
@@ -2134,8 +2124,9 @@
    "edited": "2026-10-18"
   },
   "author_arboretum_cell": {
-   "edits90": 2,
-   "edited": "2026-10-26"
+   "edits30": 1,
+   "edits90": 3,
+   "edited": "2026-12-28"
   },
   "author_arena_launch_panel_layout": {
    "prs90": 1,
@@ -2152,11 +2143,9 @@
    "edited": "2026-10-15"
   },
   "author_ark_backdrop_assets": {
-   "prs30": 3,
+   "prs30": 1,
    "prs90": 9,
-   "commits30": 2,
    "commits90": 6,
-   "edits30": 2,
    "edits90": 10,
    "who": {
     "Shombith": 7,
@@ -2178,11 +2167,8 @@
    "edited": "2026-11-29"
   },
   "author_ark_squad_flipbooks": {
-   "prs30": 2,
    "prs90": 2,
-   "commits30": 2,
    "commits90": 2,
-   "edits30": 2,
    "edits90": 2,
    "who": {
     "Shombith": 2
@@ -2223,10 +2209,11 @@
    "edited": "2026-12-12"
   },
   "author_bends_assets": {
-   "prs30": 1,
    "prs90": 2,
-   "edits30": 1,
-   "edits90": 4,
+   "commits30": 1,
+   "commits90": 1,
+   "edits30": 2,
+   "edits90": 6,
    "who": {
     "Garrett": 1
    },
@@ -2234,18 +2221,17 @@
     2513,
     964
    ],
-   "last": "2026-12-02",
-   "last_pr": 2513,
-   "edited": "2026-12-01"
+   "last": "2026-12-27",
+   "edited": "2026-12-27"
   },
   "author_blastline_assets": {
-   "edits30": 1,
    "edits90": 3,
    "edited": "2026-12-02"
   },
   "author_bloomrush_assets": {
    "prs90": 1,
-   "edits30": 1,
+   "commits30": 1,
+   "commits90": 1,
    "edits90": 6,
    "who": {
     "Garrett": 1
@@ -2253,21 +2239,23 @@
    "prs": [
     1012
    ],
-   "last": "2026-10-08",
-   "last_pr": 1012,
+   "last": "2026-12-27",
    "edited": "2026-12-02"
   },
   "author_borromean_flora_assets": {
-   "prs90": 1,
+   "prs30": 1,
+   "prs90": 2,
    "commits90": 1,
    "edits90": 1,
    "who": {
     "Garrett": 1
    },
    "prs": [
+    4415,
     967
    ],
-   "last": "2026-10-28",
+   "last": "2026-12-29",
+   "last_pr": 4415,
    "edited": "2026-10-28"
   },
   "author_breach_assets": {
@@ -2288,7 +2276,7 @@
    "prs30": 1,
    "prs90": 2,
    "commits90": 2,
-   "edits30": 2,
+   "edits30": 1,
    "edits90": 7,
    "who": {
     "Garrett": 1
@@ -2306,14 +2294,14 @@
    "prs90": 1,
    "commits30": 1,
    "commits90": 1,
-   "edits30": 2,
-   "edits90": 2,
+   "edits30": 3,
+   "edits90": 3,
    "prs": [
     2870
    ],
    "last": "2026-12-12",
    "last_pr": 2870,
-   "edited": "2026-12-12"
+   "edited": "2026-12-28"
   },
   "author_brittle_star_time_assets": {
    "prs90": 3,
@@ -2387,9 +2375,12 @@
    "edited": "2026-10-26"
   },
   "author_bullrush_assets": {
-   "edits30": 1,
-   "edits90": 4,
-   "edited": "2026-12-15"
+   "commits30": 1,
+   "commits90": 1,
+   "edits30": 2,
+   "edits90": 5,
+   "last": "2026-12-28",
+   "edited": "2026-12-28"
   },
   "author_burrowrun_assets": {
    "prs90": 2,
@@ -2444,8 +2435,10 @@
   },
   "author_callsign_assets": {
    "prs90": 2,
-   "commits90": 3,
-   "edits90": 2,
+   "commits30": 1,
+   "commits90": 4,
+   "edits30": 1,
+   "edits90": 3,
    "who": {
     "Shombith": 1
    },
@@ -2453,16 +2446,14 @@
     1969,
     1604
    ],
-   "last": "2026-11-13",
-   "last_pr": 1969,
-   "edited": "2026-11-13"
+   "last": "2026-12-30",
+   "edited": "2026-12-30"
   },
   "author_card_acts": {
    "prs30": 1,
    "prs90": 2,
-   "commits30": 2,
+   "commits30": 1,
    "commits90": 2,
-   "edits30": 1,
    "edits90": 1,
    "prs": [
     2984,
@@ -2497,11 +2488,11 @@
    "last_pr": 2345
   },
   "author_card_short_lines": {
-   "prs30": 3,
+   "prs30": 1,
    "prs90": 3,
    "commits30": 2,
    "commits90": 3,
-   "edits30": 2,
+   "edits30": 1,
    "edits90": 3,
    "who": {
     "Shombith": 1
@@ -2518,6 +2509,14 @@
   "author_cavein_assets": {
    "edits90": 2,
    "edited": "2026-11-18"
+  },
+  "author_cell_catalog": {
+   "commits30": 1,
+   "commits90": 1,
+   "edits30": 1,
+   "edits90": 1,
+   "last": "2026-12-28",
+   "edited": "2026-12-28"
   },
   "author_chakra_petch_semibold": {
    "commits90": 1,
@@ -2577,10 +2576,8 @@
    "edited": "2026-11-18"
   },
   "author_cleave_assets": {
-   "prs30": 1,
    "prs90": 4,
    "commits90": 6,
-   "edits30": 1,
    "edits90": 12,
    "who": {
     "Garrett": 2,
@@ -2597,9 +2594,9 @@
    "edited": "2026-12-02"
   },
   "author_colour_set_assets": {
-   "prs30": 5,
+   "prs30": 4,
    "prs90": 14,
-   "commits30": 4,
+   "commits30": 3,
    "commits90": 10,
    "edits90": 9,
    "who": {
@@ -2669,7 +2666,8 @@
   "author_corona_assets": {
    "prs90": 3,
    "commits90": 2,
-   "edits90": 4,
+   "edits30": 1,
+   "edits90": 5,
    "prs": [
     1917,
     1894,
@@ -2677,7 +2675,7 @@
    ],
    "last": "2026-11-12",
    "last_pr": 1917,
-   "edited": "2026-11-18"
+   "edited": "2026-12-29"
   },
   "author_decoy_run_assets": {
    "prs90": 1,
@@ -2696,7 +2694,6 @@
   "author_depth_charge_assets": {
    "prs90": 1,
    "commits90": 1,
-   "edits30": 1,
    "edits90": 3,
    "who": {
     "Garrett": 1
@@ -2749,8 +2746,8 @@
   },
   "author_drill_assets": {
    "prs90": 1,
-   "commits90": 3,
-   "edits90": 6,
+   "commits90": 1,
+   "edits90": 4,
    "prs": [
     1295
    ],
@@ -2760,7 +2757,6 @@
   "author_dustup_assets": {
    "prs30": 1,
    "prs90": 2,
-   "edits30": 2,
    "edits90": 7,
    "who": {
     "Garrett": 1
@@ -2776,10 +2772,10 @@
   "author_ecology_species_catalog": {
    "prs30": 3,
    "prs90": 3,
-   "commits30": 3,
-   "commits90": 3,
-   "edits30": 4,
-   "edits90": 4,
+   "commits30": 5,
+   "commits90": 5,
+   "edits30": 6,
+   "edits90": 6,
    "who": {
     "Garrett": 3
    },
@@ -2788,14 +2784,11 @@
     3124,
     3089
    ],
-   "last": "2026-12-24",
-   "last_pr": 3151,
-   "edited": "2026-12-24"
+   "last": "2026-12-28",
+   "edited": "2026-12-30"
   },
   "author_economy_catalog": {
-   "prs30": 1,
    "prs90": 4,
-   "commits30": 1,
    "commits90": 2,
    "edits90": 1,
    "prs": [
@@ -2859,11 +2852,9 @@
    "edited": "2026-11-03"
   },
   "author_engine_flare_assets": {
-   "prs30": 2,
+   "prs30": 1,
    "prs90": 2,
-   "commits30": 1,
    "commits90": 1,
-   "edits30": 1,
    "edits90": 1,
    "prs": [
     2586,
@@ -2969,7 +2960,7 @@
    "prs90": 3,
    "commits30": 2,
    "commits90": 2,
-   "edits30": 3,
+   "edits30": 2,
    "edits90": 5,
    "who": {
     "Garrett": 1
@@ -2984,26 +2975,29 @@
    "edited": "2026-12-10"
   },
   "author_garland_cell": {
-   "prs90": 1,
+   "prs30": 2,
+   "prs90": 3,
    "commits90": 1,
-   "edits30": 1,
-   "edits90": 2,
+   "edits30": 2,
+   "edits90": 3,
    "who": {
+    "Yash": 1,
     "Garrett": 1
    },
    "prs": [
+    4419,
+    4416,
     1011
    ],
-   "last": "2026-10-08",
-   "last_pr": 1011,
-   "edited": "2026-12-12"
+   "last": "2026-12-30",
+   "last_pr": 4419,
+   "edited": "2026-12-29"
   },
   "author_glasshouse_assets": {
-   "prs30": 1,
    "prs90": 2,
-   "commits30": 2,
+   "commits30": 1,
    "commits90": 3,
-   "edits30": 2,
+   "edits30": 1,
    "edits90": 5,
    "prs": [
     2498,
@@ -3131,7 +3125,6 @@
   "author_harvest_assets": {
    "prs90": 3,
    "commits90": 2,
-   "edits30": 1,
    "edits90": 5,
    "prs": [
     1884,
@@ -3143,11 +3136,10 @@
    "edited": "2026-12-01"
   },
   "author_haul_assets": {
-   "prs30": 1,
    "prs90": 2,
    "commits30": 1,
    "commits90": 2,
-   "edits30": 3,
+   "edits30": 2,
    "edits90": 7,
    "who": {
     "Garrett": 1
@@ -3162,7 +3154,6 @@
   "author_headlong_assets": {
    "prs90": 2,
    "commits90": 2,
-   "edits30": 1,
    "edits90": 8,
    "who": {
     "Garrett": 2
@@ -3246,6 +3237,11 @@
    "last_pr": 1964,
    "edited": "2026-11-13"
   },
+  "author_hotseat_assets": {
+   "edits30": 19,
+   "edits90": 19,
+   "edited": "2027-01-02"
+  },
   "author_hull_ability_rows": {
    "prs30": 1,
    "prs90": 24,
@@ -3312,11 +3308,9 @@
    "edited": "2026-11-15"
   },
   "author_ingame_hud": {
-   "prs30": 3,
+   "prs30": 1,
    "prs90": 10,
-   "commits30": 1,
    "commits90": 12,
-   "edits30": 1,
    "edits90": 24,
    "who": {
     "Shombith": 4
@@ -3338,11 +3332,8 @@
    "edited": "2026-12-02"
   },
   "author_intro_cameras": {
-   "prs30": 3,
    "prs90": 9,
-   "commits30": 2,
    "commits90": 5,
-   "edits30": 3,
    "edits90": 9,
    "who": {
     "Shombith": 2,
@@ -3415,9 +3406,10 @@
   },
   "author_jackstraw_assets": {
    "prs90": 6,
-   "commits90": 1,
+   "commits30": 1,
+   "commits90": 2,
    "edits30": 1,
-   "edits90": 5,
+   "edits90": 6,
    "prs": [
     1871,
     1869,
@@ -3426,13 +3418,11 @@
     1865,
     1864
    ],
-   "last": "2026-11-10",
-   "last_pr": 1871,
-   "edited": "2026-12-01"
+   "last": "2026-12-28",
+   "edited": "2026-12-28"
   },
   "author_jewel_wasp_assets": {
    "prs90": 3,
-   "commits30": 1,
    "commits90": 3,
    "edits30": 1,
    "edits90": 7,
@@ -3598,11 +3588,8 @@
    "edited": "2026-11-18"
   },
   "author_maelstrom_ui": {
-   "prs30": 1,
    "prs90": 3,
-   "commits30": 1,
    "commits90": 3,
-   "edits30": 1,
    "edits90": 4,
    "who": {
     "Shombith": 2
@@ -3724,7 +3711,6 @@
    "edited": "2026-12-09"
   },
   "author_meerkat_assets": {
-   "prs30": 4,
    "prs90": 16,
    "commits30": 1,
    "commits90": 17,
@@ -3753,11 +3739,11 @@
    "edited": "2026-12-03"
   },
   "author_menu_arcade": {
-   "prs30": 4,
+   "prs30": 2,
    "prs90": 16,
-   "commits30": 3,
+   "commits30": 1,
    "commits90": 18,
-   "edits30": 4,
+   "edits30": 2,
    "edits90": 46,
    "who": {
     "Shombith": 7
@@ -3795,11 +3781,9 @@
    "edited": "2026-10-25"
   },
   "author_menu_ark": {
-   "prs30": 11,
+   "prs30": 1,
    "prs90": 30,
-   "commits30": 8,
    "commits90": 33,
-   "edits30": 9,
    "edits90": 44,
    "who": {
     "Shombith": 19
@@ -3823,11 +3807,10 @@
    "edited": "2026-12-02"
   },
   "author_menu_codex": {
-   "prs30": 2,
+   "prs30": 1,
    "prs90": 8,
-   "commits30": 2,
+   "commits30": 1,
    "commits90": 6,
-   "edits30": 1,
    "edits90": 12,
    "who": {
     "Shombith": 3,
@@ -3848,12 +3831,12 @@
    "edited": "2026-11-29"
   },
   "author_menu_configure": {
-   "prs30": 7,
+   "prs30": 3,
    "prs90": 20,
-   "commits30": 7,
+   "commits30": 3,
    "commits90": 27,
-   "edits30": 6,
-   "edits90": 42,
+   "edits30": 3,
+   "edits90": 43,
    "who": {
     "Shombith": 6,
     "Yash": 2,
@@ -3874,7 +3857,7 @@
     1720
    ],
    "last": "2026-12-13",
-   "edited": "2026-12-11"
+   "edited": "2026-12-24"
   },
   "author_menu_credits": {
    "prs90": 1,
@@ -3931,9 +3914,8 @@
    "edited": "2026-11-26"
   },
   "author_menu_home": {
-   "prs30": 2,
+   "prs30": 1,
    "prs90": 7,
-   "commits30": 1,
    "commits90": 9,
    "edits90": 26,
    "who": {
@@ -4008,11 +3990,8 @@
    "edited": "2026-11-06"
   },
   "author_menu_portrait": {
-   "prs30": 1,
    "prs90": 2,
-   "commits30": 1,
    "commits90": 5,
-   "edits30": 1,
    "edits90": 5,
    "who": {
     "Shombith": 1
@@ -4026,11 +4005,9 @@
    "edited": "2026-12-01"
   },
   "author_menu_profile": {
-   "prs30": 4,
+   "prs30": 2,
    "prs90": 13,
-   "commits30": 2,
    "commits90": 11,
-   "edits30": 2,
    "edits90": 26,
    "who": {
     "Shombith": 4
@@ -4082,11 +4059,8 @@
    "edited": "2026-11-06"
   },
   "author_menu_settings": {
-   "prs30": 1,
    "prs90": 7,
-   "commits30": 1,
    "commits90": 10,
-   "edits30": 1,
    "edits90": 13,
    "who": {
     "Shombith": 2
@@ -4153,9 +4127,8 @@
   },
   "author_mode_previews": {
    "prs90": 2,
-   "commits90": 2,
-   "edits30": 1,
-   "edits90": 3,
+   "commits90": 1,
+   "edits90": 2,
    "who": {
     "Garrett": 1
    },
@@ -4172,8 +4145,8 @@
    "prs90": 2,
    "commits30": 1,
    "commits90": 1,
-   "edits30": 1,
-   "edits90": 1,
+   "edits30": 2,
+   "edits90": 2,
    "who": {
     "Garrett": 1
    },
@@ -4183,7 +4156,7 @@
    ],
    "last": "2026-12-19",
    "last_pr": 2995,
-   "edited": "2026-12-13"
+   "edited": "2026-12-28"
   },
   "author_nav_glyphs": {
    "prs90": 1,
@@ -4413,7 +4386,8 @@
   "author_pod_hunt_assets": {
    "prs90": 1,
    "commits90": 1,
-   "edits90": 2,
+   "edits30": 1,
+   "edits90": 3,
    "who": {
     "Garrett": 1
    },
@@ -4422,7 +4396,7 @@
    ],
    "last": "2026-11-15",
    "last_pr": 2010,
-   "edited": "2026-11-15"
+   "edited": "2026-12-28"
   },
   "author_preview_intensities": {
    "prs90": 4,
@@ -4442,12 +4416,11 @@
    "edited": "2026-11-10"
   },
   "author_preview_spawns": {
-   "prs30": 2,
+   "prs30": 1,
    "prs90": 22,
-   "commits30": 1,
    "commits90": 6,
    "edits30": 2,
-   "edits90": 53,
+   "edits90": 54,
    "who": {
     "Garrett": 7,
     "Shombith": 1
@@ -4468,7 +4441,7 @@
    ],
    "last": "2026-12-08",
    "last_pr": 2653,
-   "edited": "2026-12-03"
+   "edited": "2027-01-01"
   },
   "author_primitive_meshes": {
    "prs90": 1,
@@ -4486,8 +4459,8 @@
    "prs90": 3,
    "commits30": 1,
    "commits90": 1,
-   "edits30": 2,
-   "edits90": 2,
+   "edits30": 3,
+   "edits90": 3,
    "prs": [
     2893,
     2870,
@@ -4495,7 +4468,7 @@
    ],
    "last": "2026-12-12",
    "last_pr": 2893,
-   "edited": "2026-12-12"
+   "edited": "2026-12-28"
   },
   "author_race_lines": {
    "prs90": 14,
@@ -4540,7 +4513,6 @@
   "author_redline_assets": {
    "prs90": 3,
    "commits90": 4,
-   "edits30": 1,
    "edits90": 11,
    "who": {
     "Garrett": 3
@@ -4600,9 +4572,7 @@
   },
   "author_riposte_assets": {
    "prs90": 2,
-   "commits30": 1,
    "commits90": 6,
-   "edits30": 1,
    "edits90": 9,
    "who": {
     "Garrett": 2
@@ -4623,27 +4593,30 @@
    "last": "2026-10-28"
   },
   "author_salvo_assets": {
-   "edits30": 1,
    "edits90": 3,
    "edited": "2026-12-01"
   },
   "author_scarab_rally_assets": {
-   "prs90": 3,
+   "prs30": 2,
+   "prs90": 5,
    "commits90": 2,
-   "edits90": 2,
+   "edits30": 1,
+   "edits90": 3,
    "who": {
     "Garrett": 1
    },
    "prs": [
+    4423,
+    4422,
     2108,
     1841,
     1644
    ],
-   "last": "2026-11-24",
-   "edited": "2026-11-24"
+   "last": "2026-12-31",
+   "last_pr": 4423,
+   "edited": "2026-12-30"
   },
   "author_sentry_assets": {
-   "prs30": 1,
    "prs90": 1,
    "commits30": 1,
    "commits90": 1,
@@ -4694,16 +4667,20 @@
    "edited": "2026-11-24"
   },
   "author_shapeshifter_cell": {
-   "prs30": 16,
-   "prs90": 16,
+   "prs30": 19,
+   "prs90": 19,
    "commits30": 9,
    "commits90": 9,
-   "edits30": 23,
-   "edits90": 23,
+   "edits30": 26,
+   "edits90": 26,
    "who": {
-    "Garrett": 13
+    "Garrett": 13,
+    "Yash": 1
    },
    "prs": [
+    4421,
+    4419,
+    4416,
     3095,
     3082,
     3078,
@@ -4712,14 +4689,11 @@
     2962,
     2960,
     2958,
-    2913,
-    2908,
-    2906,
-    2902
+    2913
    ],
-   "last": "2026-12-24",
-   "last_pr": 3095,
-   "edited": "2026-12-24"
+   "last": "2026-12-31",
+   "last_pr": 4421,
+   "edited": "2026-12-30"
   },
   "author_shatterplane_assets": {
    "prs90": 5,
@@ -4741,7 +4715,7 @@
    "prs90": 2,
    "commits30": 1,
    "commits90": 1,
-   "edits30": 2,
+   "edits30": 1,
    "edits90": 4,
    "who": {
     "Garrett": 1
@@ -4759,8 +4733,8 @@
    "prs90": 5,
    "commits30": 2,
    "commits90": 2,
-   "edits30": 1,
-   "edits90": 1,
+   "edits30": 2,
+   "edits90": 2,
    "who": {
     "Garrett": 4
    },
@@ -4773,7 +4747,7 @@
    ],
    "last": "2026-12-19",
    "last_pr": 2995,
-   "edited": "2026-12-18"
+   "edited": "2026-12-28"
   },
   "author_shrike_assets": {
    "prs30": 1,
@@ -4814,7 +4788,6 @@
   },
   "author_sirocco_assets": {
    "prs90": 2,
-   "edits30": 3,
    "edits90": 8,
    "who": {
     "Garrett": 1
@@ -4829,9 +4802,7 @@
   },
   "author_skein_assets": {
    "prs90": 3,
-   "commits30": 1,
    "commits90": 3,
-   "edits30": 2,
    "edits90": 10,
    "who": {
     "Garrett": 2
@@ -4846,8 +4817,8 @@
   },
   "author_skimrace_ai_config": {
    "prs90": 7,
-   "commits90": 18,
-   "edits90": 23,
+   "commits90": 16,
+   "edits90": 18,
    "who": {
     "Garrett": 1,
     "Yash": 1
@@ -4865,6 +4836,24 @@
    "last_pr": 2210,
    "edited": "2026-11-08"
   },
+  "author_skimrace_cell_life_assets": {
+   "prs30": 2,
+   "prs90": 2,
+   "commits30": 3,
+   "commits90": 3,
+   "edits30": 7,
+   "edits90": 7,
+   "who": {
+    "Yash": 1
+   },
+   "prs": [
+    4419,
+    4416
+   ],
+   "last": "2026-12-30",
+   "last_pr": 4419,
+   "edited": "2026-12-30"
+  },
   "author_skimrace_relativity_track": {
    "prs90": 2,
    "commits90": 1,
@@ -4880,7 +4869,6 @@
   "author_slingshot_assets": {
    "prs90": 2,
    "commits90": 3,
-   "edits30": 1,
    "edits90": 7,
    "who": {
     "Yash": 1
@@ -4923,8 +4911,8 @@
    "prs90": 8,
    "commits30": 1,
    "commits90": 6,
-   "edits30": 207,
-   "edits90": 218,
+   "edits30": 208,
+   "edits90": 219,
    "who": {
     "Garrett": 6
    },
@@ -4940,13 +4928,12 @@
    ],
    "last": "2026-12-24",
    "last_pr": 3089,
-   "edited": "2026-12-26"
+   "edited": "2026-12-28"
   },
   "author_spearline_assets": {
    "prs30": 1,
    "prs90": 2,
    "commits90": 3,
-   "edits30": 1,
    "edits90": 8,
    "who": {
     "Garrett": 2
@@ -5029,11 +5016,8 @@
    "edited": "2026-10-21"
   },
   "author_start_flow": {
-   "prs30": 2,
    "prs90": 11,
-   "commits30": 2,
    "commits90": 11,
-   "edits30": 1,
    "edits90": 13,
    "who": {
     "Shombith": 8
@@ -5086,10 +5070,10 @@
   "author_stoat_assets": {
    "prs30": 14,
    "prs90": 25,
-   "commits30": 14,
-   "commits90": 41,
+   "commits30": 15,
+   "commits90": 42,
    "edits30": 15,
-   "edits90": 54,
+   "edits90": 55,
    "who": {
     "Caleb": 2,
     "Garrett": 2,
@@ -5110,9 +5094,8 @@
     2661,
     2659
    ],
-   "last": "2026-12-19",
-   "last_pr": 2966,
-   "edited": "2026-12-19"
+   "last": "2026-12-27",
+   "edited": "2026-12-27"
   },
   "author_stoat_icon_placeholders": {
    "prs90": 1,
@@ -5143,9 +5126,9 @@
   },
   "author_swarm_fauna": {
    "prs90": 9,
-   "commits90": 12,
-   "edits30": 1,
-   "edits90": 36,
+   "commits90": 5,
+   "edits30": 2,
+   "edits90": 23,
    "who": {
     "Garrett": 5
    },
@@ -5162,7 +5145,7 @@
    ],
    "last": "2026-10-25",
    "last_pr": 1546,
-   "edited": "2026-12-13"
+   "edited": "2026-12-28"
   },
   "author_switchback_assets": {
    "prs90": 1,
@@ -5180,7 +5163,6 @@
   "author_swordfish_assets": {
    "prs30": 1,
    "prs90": 6,
-   "commits30": 1,
    "commits90": 2,
    "edits30": 1,
    "edits90": 8,
@@ -5258,7 +5240,6 @@
   },
   "author_tapestry_assets": {
    "prs90": 2,
-   "edits30": 2,
    "edits90": 8,
    "who": {
     "Garrett": 1
@@ -5365,7 +5346,6 @@
   },
   "author_tigermoth_assets": {
    "prs90": 4,
-   "commits30": 1,
    "commits90": 3,
    "edits90": 5,
    "prs": [
@@ -5390,7 +5370,8 @@
   },
   "author_tollway_assets": {
    "prs90": 3,
-   "edits30": 1,
+   "commits30": 1,
+   "commits90": 1,
    "edits90": 10,
    "who": {
     "Garrett": 2
@@ -5400,8 +5381,7 @@
     1012,
     967
    ],
-   "last": "2026-10-14",
-   "last_pr": 1097,
+   "last": "2026-12-27",
    "edited": "2026-12-02"
   },
   "author_touch_profiles": {
@@ -5469,11 +5449,11 @@
    "edited": "2026-11-18"
   },
   "author_treeline_assets": {
-   "prs30": 3,
+   "prs30": 2,
    "prs90": 3,
-   "commits30": 3,
+   "commits30": 1,
    "commits90": 3,
-   "edits30": 6,
+   "edits30": 3,
    "edits90": 6,
    "who": {
     "Garrett": 1
@@ -5524,10 +5504,8 @@
    "edited": "2026-11-17"
   },
   "author_ui_kit_sprites": {
-   "prs30": 2,
    "prs90": 7,
    "commits90": 5,
-   "edits30": 3,
    "edits90": 16,
    "prs": [
     2534,
@@ -5560,7 +5538,7 @@
    "edited": "2026-11-17"
   },
   "author_undermine_assets": {
-   "prs30": 2,
+   "prs30": 1,
    "prs90": 2,
    "commits30": 1,
    "commits90": 1,
@@ -5579,9 +5557,10 @@
   },
   "author_undertow_assets": {
    "prs90": 7,
-   "commits90": 3,
-   "edits30": 2,
-   "edits90": 7,
+   "commits30": 3,
+   "commits90": 6,
+   "edits30": 5,
+   "edits90": 11,
    "who": {
     "Garrett": 1,
     "Yash": 1
@@ -5595,15 +5574,14 @@
     1638,
     1636
    ],
-   "last": "2026-11-01",
-   "last_pr": 1677,
-   "edited": "2026-12-09"
+   "last": "2026-12-28",
+   "edited": "2026-12-28"
   },
   "author_untested_lifeforms_cell": {
    "prs30": 3,
    "prs90": 3,
-   "edits30": 2,
-   "edits90": 2,
+   "edits30": 3,
+   "edits90": 3,
    "who": {
     "Garrett": 3
    },
@@ -5614,7 +5592,7 @@
    ],
    "last": "2026-12-13",
    "last_pr": 2913,
-   "edited": "2026-12-13"
+   "edited": "2026-12-28"
   },
   "author_urchin_assets": {
    "prs30": 1,
@@ -5683,11 +5661,10 @@
    "edited": "2026-11-26"
   },
   "author_voyage_archetypes": {
-   "prs30": 4,
+   "prs30": 1,
    "prs90": 6,
-   "commits30": 1,
    "commits90": 2,
-   "edits30": 5,
+   "edits30": 1,
    "edits90": 6,
    "who": {
     "Shombith": 4
@@ -5705,12 +5682,12 @@
    "edited": "2026-12-08"
   },
   "author_voyage_assets": {
-   "prs30": 11,
+   "prs30": 3,
    "prs90": 67,
-   "commits30": 5,
-   "commits90": 25,
-   "edits30": 10,
-   "edits90": 69,
+   "commits30": 1,
+   "commits90": 26,
+   "edits30": 4,
+   "edits90": 70,
    "who": {
     "Shombith": 38,
     "Garrett": 5
@@ -5729,14 +5706,12 @@
     2445,
     2406
    ],
-   "last": "2026-12-08",
-   "last_pr": 2660,
-   "edited": "2026-12-24"
+   "last": "2026-12-28",
+   "edited": "2026-12-28"
   },
   "author_voyage_board": {
    "prs90": 6,
    "commits90": 4,
-   "edits30": 1,
    "edits90": 7,
    "who": {
     "Shombith": 3
@@ -5784,9 +5759,7 @@
    "edited": "2026-11-24"
   },
   "author_warren_assets": {
-   "prs30": 1,
    "prs90": 1,
-   "edits30": 1,
    "edits90": 3,
    "prs": [
     2559
@@ -5796,15 +5769,16 @@
    "edited": "2026-12-02"
   },
   "author_waystation_assets": {
-   "prs30": 1,
-   "prs90": 6,
+   "prs30": 2,
+   "prs90": 7,
    "commits30": 1,
    "commits90": 7,
-   "edits90": 13,
+   "edits90": 12,
    "who": {
     "Yash": 2
    },
    "prs": [
+    4415,
     2727,
     1865,
     1669,
@@ -5812,15 +5786,15 @@
     1571,
     1558
    ],
-   "last": "2026-12-10",
-   "last_pr": 2727,
+   "last": "2026-12-29",
+   "last_pr": 4415,
    "edited": "2026-11-18"
   },
   "author_wildlife_liberation_assets": {
    "prs90": 1,
    "commits30": 2,
    "commits90": 2,
-   "edits30": 3,
+   "edits30": 2,
    "edits90": 11,
    "who": {
     "Garrett": 1
@@ -5839,7 +5813,6 @@
    "edited": "2026-12-15"
   },
   "author_woodpecker_assets": {
-   "edits30": 1,
    "edits90": 4,
    "edited": "2026-12-02"
   },
@@ -5908,10 +5881,12 @@
    "edited": "2026-11-24"
   },
   "author_wrecking_ball_assets": {
-   "commits90": 1,
-   "edits90": 3,
-   "last": "2026-10-28",
-   "edited": "2026-11-18"
+   "commits30": 2,
+   "commits90": 3,
+   "edits30": 1,
+   "edits90": 4,
+   "last": "2026-12-27",
+   "edited": "2026-12-27"
   },
   "bake_omni_crystal_combine": {
    "prs90": 1,
@@ -5937,8 +5912,10 @@
   },
   "bake_prism_layouts": {
    "prs90": 11,
-   "commits90": 4,
-   "edits90": 1,
+   "commits30": 2,
+   "commits90": 6,
+   "edits30": 1,
+   "edits90": 2,
    "prs": [
     1884,
     1883,
@@ -5952,15 +5929,15 @@
     1666,
     1326
    ],
-   "last": "2026-11-10",
-   "last_pr": 1884,
-   "edited": "2026-10-20"
+   "last": "2026-12-29",
+   "edited": "2026-12-29"
   },
   "bake_static_skybox": {
    "prs30": 1,
    "prs90": 5,
    "commits90": 1,
-   "edits90": 2,
+   "edits30": 1,
+   "edits90": 3,
    "who": {
     "Garrett": 2
    },
@@ -5973,7 +5950,7 @@
    ],
    "last": "2026-12-26",
    "last_pr": 3648,
-   "edited": "2026-10-06"
+   "edited": "2026-12-28"
   },
   "bed_figures": {
    "prs30": 1,
@@ -6065,7 +6042,6 @@
   },
   "breakwater_ruins_harness": {
    "commits90": 2,
-   "edits30": 1,
    "edits90": 6,
    "last": "2026-11-24",
    "edited": "2026-12-01"
@@ -6214,7 +6190,6 @@
   },
   "butterfly_games_common": {
    "prs90": 1,
-   "edits30": 1,
    "edits90": 3,
    "who": {
     "Garrett": 1
@@ -6267,32 +6242,32 @@
    "edited": "2026-12-27"
   },
   "cell_kit": {
-   "prs30": 927,
-   "prs90": 927,
-   "commits30": 1,
-   "commits90": 1,
-   "edits30": 2068,
-   "edits90": 2068,
+   "prs30": 952,
+   "prs90": 952,
+   "commits30": 3,
+   "commits90": 3,
+   "edits30": 2214,
+   "edits90": 2214,
    "who": {
-    "Garrett": 915
+    "Garrett": 938
    },
    "prs": [
-    4374,
-    4372,
-    4371,
-    4370,
-    4369,
-    4367,
-    4366,
-    4364,
-    4363,
-    4361,
-    4360,
-    4359
+    4428,
+    4422,
+    4411,
+    4410,
+    4409,
+    4407,
+    4405,
+    4404,
+    4403,
+    4402,
+    4401,
+    4400
    ],
-   "last": "2026-12-28",
-   "last_pr": 4374,
-   "edited": "2026-12-28"
+   "last": "2027-01-02",
+   "last_pr": 4428,
+   "edited": "2026-12-30"
   },
   "charge_arcs_harness": {
    "commits90": 2,
@@ -6309,10 +6284,10 @@
    "last_pr": 1991
   },
   "check_agent_first": {
-   "prs30": 90,
-   "prs90": 96,
-   "commits30": 17,
-   "commits90": 23,
+   "prs30": 65,
+   "prs90": 97,
+   "commits30": 14,
+   "commits90": 25,
    "edits90": 1,
    "who": {
     "Garrett": 27,
@@ -6320,6 +6295,7 @@
     "Yash": 2
    },
    "prs": [
+    4414,
     3738,
     3675,
     3587,
@@ -6330,18 +6306,17 @@
     3108,
     3045,
     3039,
-    3038,
-    3024
+    3038
    ],
-   "last": "2026-12-26",
-   "last_pr": 3738,
+   "last": "2026-12-29",
+   "last_pr": 4414,
    "edited": "2026-11-20"
   },
   "check_ai_no_state_writes": {
    "prs30": 1,
    "prs90": 6,
-   "commits90": 7,
-   "edits90": 10,
+   "commits90": 6,
+   "edits90": 9,
    "who": {
     "Garrett": 2
    },
@@ -6372,16 +6347,15 @@
   "check_arcade_contract": {
    "prs30": 1,
    "prs90": 1,
-   "commits30": 6,
-   "commits90": 6,
-   "edits30": 3,
-   "edits90": 3,
+   "commits30": 7,
+   "commits90": 7,
+   "edits30": 4,
+   "edits90": 4,
    "prs": [
     2973
    ],
-   "last": "2026-12-19",
-   "last_pr": 2973,
-   "edited": "2026-12-13"
+   "last": "2026-12-27",
+   "edited": "2026-12-27"
   },
   "check_claude_md_size": {
    "prs30": 6,
@@ -6406,9 +6380,9 @@
    "edited": "2026-12-03"
   },
   "check_conditional_compilation": {
-   "prs30": 22,
-   "prs90": 71,
-   "commits30": 5,
+   "prs30": 17,
+   "prs90": 72,
+   "commits30": 4,
    "commits90": 19,
    "edits90": 1,
    "who": {
@@ -6417,6 +6391,7 @@
     "Shombith": 3
    },
    "prs": [
+    4414,
     3022,
     3014,
     3013,
@@ -6427,25 +6402,25 @@
     2707,
     2695,
     2694,
-    2649,
-    2629
+    2649
    ],
-   "last": "2026-12-20",
-   "last_pr": 3022,
+   "last": "2026-12-29",
+   "last_pr": 4414,
    "edited": "2026-10-13"
   },
   "check_console_logging": {
-   "prs30": 70,
+   "prs30": 42,
    "prs90": 160,
-   "commits30": 11,
+   "commits30": 9,
    "commits90": 36,
    "edits90": 2,
    "who": {
     "Garrett": 39,
     "Shombith": 18,
-    "Yash": 7
+    "Yash": 6
    },
    "prs": [
+    4414,
     3022,
     3014,
     3013,
@@ -6456,15 +6431,13 @@
     2895,
     2878,
     2869,
-    2868,
-    2867
+    2868
    ],
-   "last": "2026-12-20",
-   "last_pr": 3022,
+   "last": "2026-12-29",
+   "last_pr": 4414,
    "edited": "2026-10-31"
   },
   "check_crew_vessels": {
-   "prs30": 1,
    "prs90": 4,
    "commits90": 6,
    "edits90": 4,
@@ -6495,7 +6468,6 @@
   "check_doc_summaries": {
    "prs30": 2,
    "prs90": 4,
-   "commits30": 1,
    "commits90": 2,
    "edits90": 2,
    "who": {
@@ -6529,7 +6501,6 @@
    "edited": "2026-12-19"
   },
   "check_element_petals": {
-   "prs30": 1,
    "prs90": 2,
    "commits90": 1,
    "edits90": 1,
@@ -6567,8 +6538,8 @@
    "last": "2026-11-10"
   },
   "check_enum_member_references": {
-   "prs90": 7,
-   "commits90": 2,
+   "prs90": 6,
+   "commits90": 1,
    "edits90": 2,
    "who": {
     "Garrett": 2
@@ -6579,8 +6550,7 @@
     1076,
     1075,
     1064,
-    998,
-    933
+    998
    ],
    "last": "2026-11-15",
    "last_pr": 2010,
@@ -6667,34 +6637,34 @@
    "edited": "2026-11-20"
   },
   "check_generated_assets": {
-   "prs30": 170,
-   "prs90": 220,
-   "commits30": 2,
-   "commits90": 26,
-   "edits30": 2,
-   "edits90": 19,
+   "prs30": 185,
+   "prs90": 237,
+   "commits30": 6,
+   "commits90": 30,
+   "edits30": 6,
+   "edits90": 23,
    "who": {
-    "Garrett": 166,
+    "Garrett": 182,
     "Yash": 3,
     "Shombith": 2
    },
    "prs": [
-    4374,
-    4372,
-    4371,
-    4363,
-    4360,
-    4356,
-    4352,
-    4349,
-    4343,
-    4338,
-    4336,
-    4325
+    4428,
+    4424,
+    4410,
+    4404,
+    4402,
+    4400,
+    4397,
+    4395,
+    4394,
+    4390,
+    4388,
+    4385
    ],
-   "last": "2026-12-28",
-   "last_pr": 4374,
-   "edited": "2026-12-13"
+   "last": "2027-01-02",
+   "last_pr": 4428,
+   "edited": "2026-12-30"
   },
   "check_graphic_canvas_renderer": {
    "prs90": 1,
@@ -6828,10 +6798,10 @@
   "check_network_prefab_hashes": {
    "prs30": 3,
    "prs90": 5,
-   "commits30": 3,
-   "commits90": 6,
+   "commits30": 2,
+   "commits90": 7,
    "edits30": 1,
-   "edits90": 5,
+   "edits90": 6,
    "prs": [
     3019,
     2853,
@@ -6839,9 +6809,8 @@
     1040,
     1039
    ],
-   "last": "2026-12-20",
-   "last_pr": 3019,
-   "edited": "2026-12-01"
+   "last": "2026-12-26",
+   "edited": "2026-12-26"
   },
   "check_orthographic_views": {
    "prs90": 1,
@@ -6855,31 +6824,31 @@
    "edited": "2026-10-22"
   },
   "check_perf_design": {
-   "prs30": 84,
-   "prs90": 84,
-   "commits30": 7,
+   "prs30": 80,
+   "prs90": 90,
+   "commits30": 6,
    "commits90": 8,
    "edits90": 1,
    "who": {
-    "Garrett": 44,
+    "Garrett": 50,
     "Yash": 1
    },
    "prs": [
+    4428,
+    4404,
+    4397,
+    4395,
+    4381,
+    4377,
     4372,
     4360,
     4352,
     4338,
     4325,
-    4315,
-    4302,
-    4290,
-    4275,
-    4259,
-    4248,
-    4235
+    4315
    ],
-   "last": "2026-12-28",
-   "last_pr": 4372,
+   "last": "2027-01-02",
+   "last_pr": 4428,
    "edited": "2026-11-27"
   },
   "check_rest_scale_capture": {
@@ -6933,6 +6902,23 @@
    "last": "2026-10-08",
    "last_pr": 1000
   },
+  "check_sky_shader": {
+   "prs30": 1,
+   "prs90": 1,
+   "commits30": 1,
+   "commits90": 1,
+   "edits30": 1,
+   "edits90": 1,
+   "who": {
+    "Yash": 1
+   },
+   "prs": [
+    4412
+   ],
+   "last": "2026-12-28",
+   "last_pr": 4412,
+   "edited": "2026-12-28"
+  },
   "check_squirrel_card_fit": {
    "prs90": 1,
    "who": {
@@ -6966,9 +6952,10 @@
    "edited": "2026-12-23"
   },
   "check_ui_colors": {
-   "prs30": 5,
+   "prs30": 2,
    "prs90": 21,
-   "commits90": 3,
+   "commits30": 1,
+   "commits90": 4,
    "edits90": 1,
    "who": {
     "Garrett": 6,
@@ -6988,8 +6975,7 @@
     1743,
     1742
    ],
-   "last": "2026-12-08",
-   "last_pr": 2650,
+   "last": "2026-12-27",
    "edited": "2026-10-24"
   },
   "check_ui_pr": {
@@ -7080,11 +7066,9 @@
    "edited": "2026-12-23"
   },
   "check_voyage_grounds": {
-   "prs30": 5,
+   "prs30": 1,
    "prs90": 5,
-   "commits30": 1,
    "commits90": 1,
-   "edits30": 1,
    "edits90": 1,
    "who": {
     "Shombith": 1
@@ -7106,7 +7090,6 @@
    "edited": "2026-12-27"
   },
   "cleave_budget": {
-   "prs30": 1,
    "prs90": 3,
    "commits90": 4,
    "edits90": 4,
@@ -7177,11 +7160,10 @@
    "edited": "2026-11-03"
   },
   "colour_grade": {
-   "prs30": 5,
+   "prs30": 4,
    "prs90": 23,
-   "commits30": 2,
-   "commits90": 23,
-   "edits30": 1,
+   "commits30": 4,
+   "commits90": 26,
    "edits90": 3,
    "who": {
     "Garrett": 4,
@@ -7202,8 +7184,7 @@
     1954,
     1952
    ],
-   "last": "2026-12-23",
-   "last_pr": 3052,
+   "last": "2026-12-29",
    "edited": "2026-11-29"
   },
   "colour_set_maker": {
@@ -7232,10 +7213,10 @@
    "edited": "2026-11-10"
   },
   "colour_trace": {
-   "prs30": 35,
+   "prs30": 17,
    "prs90": 71,
-   "commits30": 7,
-   "commits90": 16,
+   "commits30": 6,
+   "commits90": 17,
    "edits90": 4,
    "who": {
     "Shombith": 26,
@@ -7256,8 +7237,7 @@
     2677,
     2664
    ],
-   "last": "2026-12-25",
-   "last_pr": 3410,
+   "last": "2026-12-29",
    "edited": "2026-11-17"
   },
   "converter_round5_harness": {
@@ -7318,7 +7298,8 @@
   "crystal_morph_harness": {
    "prs90": 8,
    "commits90": 2,
-   "edits90": 11,
+   "edits30": 1,
+   "edits90": 12,
    "who": {
     "Garrett": 3
    },
@@ -7334,7 +7315,7 @@
    ],
    "last": "2026-11-02",
    "last_pr": 1703,
-   "edited": "2026-11-02"
+   "edited": "2026-12-30"
   },
   "curious_figures": {
    "edits30": 1,
@@ -7383,9 +7364,7 @@
    "edited": "2026-11-07"
   },
   "dolphin_sling_model": {
-   "commits30": 1,
    "commits90": 1,
-   "edits30": 1,
    "edits90": 1,
    "last": "2026-12-01",
    "edited": "2026-12-01"
@@ -7407,7 +7386,7 @@
   },
   "drill_harness": {
    "edits30": 1,
-   "edits90": 8,
+   "edits90": 4,
    "edited": "2026-12-27"
   },
   "droplet_figures": {
@@ -7471,14 +7450,14 @@
    "prs90": 1,
    "commits30": 5,
    "commits90": 5,
-   "edits30": 4,
-   "edits90": 4,
+   "edits30": 8,
+   "edits90": 8,
    "prs": [
     2964
    ],
    "last": "2026-12-19",
    "last_pr": 2964,
-   "edited": "2026-12-19"
+   "edited": "2026-12-30"
   },
   "editmode_headless": {
    "prs30": 1,
@@ -7516,7 +7495,7 @@
    "commits30": 1,
    "commits90": 8,
    "edits30": 2,
-   "edits90": 6,
+   "edits90": 5,
    "who": {
     "Garrett": 26
    },
@@ -7565,9 +7544,9 @@
    "edited": "2026-11-16"
   },
   "elemental_loop": {
-   "prs30": 4,
+   "prs30": 3,
    "prs90": 23,
-   "commits30": 4,
+   "commits30": 1,
    "commits90": 8,
    "edits90": 5,
    "who": {
@@ -7619,8 +7598,8 @@
    "prs90": 12,
    "commits30": 2,
    "commits90": 5,
-   "edits30": 308,
-   "edits90": 324,
+   "edits30": 309,
+   "edits90": 325,
    "who": {
     "Garrett": 8
    },
@@ -7640,7 +7619,7 @@
    ],
    "last": "2026-12-20",
    "last_pr": 3026,
-   "edited": "2026-12-26"
+   "edited": "2026-12-29"
   },
   "fbx_scene": {
    "prs30": 1,
@@ -7754,11 +7733,10 @@
    "edited": "2026-11-10"
   },
   "fleet_codex": {
-   "prs30": 2,
    "prs90": 13,
-   "commits30": 2,
+   "commits30": 1,
    "commits90": 9,
-   "edits30": 4,
+   "edits30": 2,
    "edits90": 26,
    "who": {
     "Shombith": 1
@@ -8039,6 +8017,8 @@
   },
   "grizzly_time_course_harness": {
    "prs90": 1,
+   "commits30": 1,
+   "commits90": 1,
    "edits90": 3,
    "who": {
     "Garrett": 1
@@ -8046,8 +8026,7 @@
    "prs": [
     2301
    ],
-   "last": "2026-11-21",
-   "last_pr": 2301,
+   "last": "2026-12-30",
    "edited": "2026-11-24"
   },
   "ground_figures": {
@@ -8248,7 +8227,6 @@
   },
   "honeyguide_games_common": {
    "prs90": 1,
-   "edits30": 1,
    "edits90": 3,
    "who": {
     "Garrett": 1
@@ -8298,8 +8276,8 @@
   "icon_kit": {
    "prs90": 17,
    "commits90": 9,
-   "edits30": 2,
-   "edits90": 139,
+   "edits30": 4,
+   "edits90": 141,
    "who": {
     "Garrett": 6
    },
@@ -8319,7 +8297,7 @@
    ],
    "last": "2026-11-12",
    "last_pr": 1930,
-   "edited": "2026-12-15"
+   "edited": "2026-12-29"
   },
   "jackstraw_budget": {
    "prs90": 1,
@@ -8420,9 +8398,10 @@
   "learn_drives_from_flights": {
    "prs30": 1,
    "prs90": 7,
-   "commits90": 21,
-   "edits30": 1,
-   "edits90": 28,
+   "commits30": 2,
+   "commits90": 23,
+   "edits30": 3,
+   "edits90": 30,
    "who": {
     "Yash": 3,
     "Garrett": 3
@@ -8436,9 +8415,8 @@
     1547,
     1201
    ],
-   "last": "2026-12-19",
-   "last_pr": 3010,
-   "edited": "2026-12-16"
+   "last": "2026-12-27",
+   "edited": "2026-12-26"
   },
   "learn_from_flights": {
    "prs90": 2,
@@ -8492,16 +8470,17 @@
    "edited": "2026-12-09"
   },
   "loop_atlas": {
-   "prs30": 58,
-   "prs90": 78,
+   "prs30": 54,
+   "prs90": 79,
    "commits30": 4,
    "commits90": 8,
    "edits30": 11,
    "edits90": 18,
    "who": {
-    "Garrett": 68
+    "Garrett": 69
    },
    "prs": [
+    4375,
     4028,
     3714,
     3640,
@@ -8512,22 +8491,22 @@
     3041,
     3028,
     3023,
-    2975,
-    2952
+    2975
    ],
-   "last": "2026-12-27",
-   "last_pr": 4028,
+   "last": "2026-12-28",
+   "last_pr": 4375,
    "edited": "2026-12-15"
   },
   "loop_journeys": {
-   "prs30": 20,
-   "prs90": 24,
+   "prs30": 16,
+   "prs90": 25,
    "commits90": 1,
    "edits90": 2,
    "who": {
-    "Garrett": 24
+    "Garrett": 25
    },
    "prs": [
+    4375,
     4028,
     3714,
     3349,
@@ -8538,11 +8517,10 @@
     2889,
     2840,
     2827,
-    2639,
-    2636
+    2639
    ],
-   "last": "2026-12-27",
-   "last_pr": 4028,
+   "last": "2026-12-28",
+   "last_pr": 4375,
    "edited": "2026-11-21"
   },
   "loop_timescale_sim": {
@@ -8592,7 +8570,7 @@
   "maelstrom_tiers": {
    "prs30": 1,
    "prs90": 2,
-   "commits30": 2,
+   "commits30": 1,
    "commits90": 3,
    "edits90": 1,
    "who": {
@@ -8792,7 +8770,6 @@
    "last_pr": 1593
   },
   "meerkat_games_common": {
-   "prs30": 1,
    "prs90": 2,
    "commits90": 1,
    "edits90": 1,
@@ -8839,11 +8816,8 @@
    "edited": "2026-10-26"
   },
   "mp_auto": {
-   "prs30": 2,
    "prs90": 3,
-   "commits30": 3,
    "commits90": 5,
-   "edits30": 1,
    "edits90": 2,
    "who": {
     "Yash": 1
@@ -8931,9 +8905,9 @@
    "edited": "2026-12-27"
   },
   "net_logs": {
-   "prs30": 5,
+   "prs30": 4,
    "prs90": 9,
-   "commits30": 5,
+   "commits30": 4,
    "commits90": 16,
    "edits30": 1,
    "edits90": 9,
@@ -8955,12 +8929,12 @@
    "edited": "2026-12-04"
   },
   "net_scenarios": {
-   "prs30": 4,
+   "prs30": 3,
    "prs90": 5,
    "commits30": 3,
-   "commits90": 5,
-   "edits30": 4,
-   "edits90": 7,
+   "commits90": 6,
+   "edits30": 7,
+   "edits90": 10,
    "prs": [
     2585,
     2584,
@@ -8968,9 +8942,8 @@
     2556,
     1838
    ],
-   "last": "2026-12-04",
-   "last_pr": 2585,
-   "edited": "2026-12-04"
+   "last": "2026-12-28",
+   "edited": "2026-12-31"
   },
   "night_figures": {
    "prs30": 1,
@@ -8990,7 +8963,6 @@
   "nose_lead_harness": {
    "prs90": 2,
    "commits90": 1,
-   "edits30": 1,
    "edits90": 2,
    "who": {
     "Garrett": 1
@@ -9106,6 +9078,14 @@
    "last": "2026-10-13",
    "edited": "2026-11-02"
   },
+  "on_demand": {
+   "commits30": 1,
+   "commits90": 1,
+   "edits30": 2,
+   "edits90": 2,
+   "last": "2026-12-28",
+   "edited": "2026-12-30"
+  },
   "open_figures": {
    "edits30": 1,
    "edits90": 1,
@@ -9141,7 +9121,8 @@
   "orca_games_common": {
    "prs90": 1,
    "commits90": 1,
-   "edits90": 3,
+   "edits30": 1,
+   "edits90": 4,
    "who": {
     "Garrett": 1
    },
@@ -9150,7 +9131,7 @@
    ],
    "last": "2026-11-15",
    "last_pr": 2010,
-   "edited": "2026-11-18"
+   "edited": "2026-12-28"
   },
   "orchard_figures": {
    "prs30": 1,
@@ -9169,16 +9150,18 @@
   },
   "orrery_port": {
    "prs90": 1,
-   "commits90": 1,
-   "edits90": 1,
+   "commits30": 1,
+   "commits90": 2,
+   "edits30": 1,
+   "edits90": 2,
    "who": {
     "Yash": 1
    },
    "prs": [
     1723
    ],
-   "last": "2026-11-03",
-   "edited": "2026-11-03"
+   "last": "2026-12-27",
+   "edited": "2026-12-27"
   },
   "outline_figures": {
    "prs30": 1,
@@ -9231,9 +9214,9 @@
   "perf_capture_report": {
    "prs30": 3,
    "prs90": 3,
-   "commits30": 3,
+   "commits30": 2,
    "commits90": 8,
-   "edits30": 3,
+   "edits30": 2,
    "edits90": 8,
    "prs": [
     3640,
@@ -9245,12 +9228,12 @@
    "edited": "2026-12-19"
   },
   "perf_hunt": {
-   "prs30": 5,
+   "prs30": 4,
    "prs90": 13,
-   "commits30": 5,
-   "commits90": 21,
-   "edits30": 1,
-   "edits90": 20,
+   "commits30": 6,
+   "commits90": 23,
+   "edits30": 2,
+   "edits90": 21,
    "who": {
     "Yash": 4,
     "Shombith": 1
@@ -9269,9 +9252,8 @@
     1189,
     1150
    ],
-   "last": "2026-12-19",
-   "last_pr": 3008,
-   "edited": "2026-12-03"
+   "last": "2026-12-27",
+   "edited": "2026-12-26"
   },
   "pilot_art": {
    "prs30": 2,
@@ -9371,9 +9353,9 @@
    "edited": "2026-11-21"
   },
   "principles": {
-   "prs30": 7,
+   "prs30": 6,
    "prs90": 11,
-   "commits30": 5,
+   "commits30": 4,
    "commits90": 8,
    "edits30": 1,
    "edits90": 3,
@@ -9400,13 +9382,13 @@
   "prism_clip_audit": {
    "prs90": 1,
    "commits90": 1,
-   "edits30": 2,
-   "edits90": 10,
+   "edits30": 3,
+   "edits90": 11,
    "prs": [
     1326
    ],
    "last": "2026-10-25",
-   "edited": "2026-12-27"
+   "edited": "2026-12-29"
   },
   "prism_collision_burst_lab": {
    "prs90": 1,
@@ -9528,9 +9510,8 @@
   "race_course_source_harness": {
    "prs30": 1,
    "prs90": 1,
-   "commits90": 2,
    "edits30": 2,
-   "edits90": 8,
+   "edits90": 6,
    "prs": [
     2663
    ],
@@ -9751,8 +9732,8 @@
    "prs30": 1,
    "prs90": 45,
    "commits90": 14,
-   "edits30": 3,
-   "edits90": 66,
+   "edits30": 5,
+   "edits90": 69,
    "who": {
     "Garrett": 16,
     "Shombith": 2
@@ -9773,7 +9754,7 @@
    ],
    "last": "2026-12-23",
    "last_pr": 3070,
-   "edited": "2026-12-23"
+   "edited": "2027-01-02"
   },
   "repoint_vendored_ui_assets": {
    "prs90": 1,
@@ -9903,16 +9884,18 @@
   },
   "risky_merge": {
    "prs30": 10,
-   "prs90": 14,
+   "prs90": 16,
    "commits30": 4,
    "commits90": 5,
    "edits90": 1,
    "who": {
+    "Yash": 2,
     "Shombith": 2,
-    "Garrett": 1,
-    "Yash": 1
+    "Garrett": 1
    },
    "prs": [
+    4419,
+    4416,
     3024,
     2973,
     2907,
@@ -9922,12 +9905,10 @@
     2726,
     2608,
     2483,
-    2449,
-    2388,
-    2382
+    2449
    ],
-   "last": "2026-12-20",
-   "last_pr": 3024,
+   "last": "2026-12-30",
+   "last_pr": 4419,
    "edited": "2026-11-17"
   },
   "river_figures": {
@@ -10028,11 +10009,30 @@
    "last": "2026-11-07",
    "edited": "2026-11-07"
   },
+  "scarab_rally_lab_export": {
+   "edits30": 2,
+   "edits90": 2,
+   "edited": "2026-12-31"
+  },
+  "scarab_rally_road_harness": {
+   "commits30": 1,
+   "commits90": 1,
+   "edits30": 1,
+   "edits90": 1,
+   "last": "2026-12-30",
+   "edited": "2026-12-30"
+  },
   "scarab_rally_ruins_harness": {
    "commits90": 1,
-   "edits90": 2,
+   "edits30": 1,
+   "edits90": 3,
    "last": "2026-11-24",
-   "edited": "2026-11-24"
+   "edited": "2026-12-29"
+  },
+  "scarab_tumble_harness": {
+   "edits30": 1,
+   "edits90": 1,
+   "edited": "2026-12-31"
   },
   "scene_signoffs": {
    "prs30": 2,
@@ -10197,33 +10197,33 @@
    "edited": "2026-11-10"
   },
   "ship_gates": {
-   "prs30": 172,
-   "prs90": 187,
-   "commits30": 10,
-   "commits90": 24,
-   "edits30": 13,
-   "edits90": 23,
+   "prs30": 180,
+   "prs90": 198,
+   "commits30": 12,
+   "commits90": 27,
+   "edits30": 17,
+   "edits90": 30,
    "who": {
-    "Garrett": 159,
-    "Shombith": 3
+    "Garrett": 169,
+    "Shombith": 3,
+    "Yash": 1
    },
    "prs": [
-    4373,
-    4368,
-    4362,
-    4358,
-    4354,
-    4350,
-    4345,
-    4340,
-    4334,
-    4330,
-    4327,
-    4320
+    4412,
+    4408,
+    4399,
+    4396,
+    4392,
+    4391,
+    4389,
+    4386,
+    4383,
+    4379,
+    4378,
+    4373
    ],
-   "last": "2026-12-28",
-   "last_pr": 4373,
-   "edited": "2026-12-25"
+   "last": "2026-12-30",
+   "edited": "2026-12-30"
   },
   "ship_triage": {
    "prs30": 1,
@@ -10426,7 +10426,7 @@
   "skimrace_benchmark_report": {
    "prs90": 1,
    "commits90": 1,
-   "edits90": 3,
+   "edits90": 1,
    "prs": [
     945
    ],
@@ -10446,15 +10446,15 @@
   },
   "skimrace_sim_harness": {
    "prs90": 2,
+   "commits30": 1,
    "commits90": 1,
    "edits30": 1,
-   "edits90": 26,
+   "edits90": 20,
    "prs": [
     1023,
     945
    ],
-   "last": "2026-10-08",
-   "last_pr": 1023,
+   "last": "2026-12-27",
    "edited": "2026-12-20"
   },
   "skimrace_track_fingerprint": {
@@ -10520,7 +10520,6 @@
    "edited": "2026-11-24"
   },
   "sound_placeholders": {
-   "prs30": 1,
    "prs90": 2,
    "commits90": 3,
    "edits90": 1,
@@ -10536,10 +10535,8 @@
    "edited": "2026-11-16"
   },
   "sound_slots": {
-   "prs30": 2,
    "prs90": 4,
    "commits90": 3,
-   "edits30": 2,
    "edits90": 6,
    "who": {
     "Shombith": 2
@@ -10648,7 +10645,6 @@
   },
   "starling_rules_parity": {
    "prs90": 2,
-   "edits30": 1,
    "edits90": 4,
    "who": {
     "Garrett": 1
@@ -10690,7 +10686,7 @@
    "edited": "2026-12-27"
   },
   "stoat_orbit_sim": {
-   "prs30": 9,
+   "prs30": 6,
    "prs90": 12,
    "commits30": 10,
    "commits90": 21,
@@ -10735,12 +10731,11 @@
    "edited": "2026-12-25"
   },
   "studio_to_unity": {
-   "prs30": 4,
    "prs90": 13,
-   "commits30": 2,
-   "commits90": 9,
-   "edits30": 1,
-   "edits90": 66,
+   "commits30": 3,
+   "commits90": 10,
+   "edits30": 2,
+   "edits90": 67,
    "who": {
     "Yash": 2,
     "Garrett": 1
@@ -10759,9 +10754,8 @@
     1176,
     1099
    ],
-   "last": "2026-12-03",
-   "last_pr": 2560,
-   "edited": "2026-12-03"
+   "last": "2026-12-31",
+   "edited": "2026-12-31"
   },
   "subject_figures": {
    "prs30": 1,
@@ -10799,21 +10793,17 @@
    "edited": "2026-12-27"
   },
   "swarm_core_harness": {
-   "commits90": 3,
    "edits30": 1,
-   "edits90": 53,
-   "last": "2026-10-01",
+   "edits90": 30,
    "edited": "2026-12-27"
   },
   "swarm_glue_typecheck": {
-   "commits90": 1,
    "edits30": 1,
-   "edits90": 29,
-   "last": "2026-10-01",
+   "edits90": 14,
    "edited": "2026-12-27"
   },
   "swarm_plans": {
-   "edits90": 3,
+   "edits90": 1,
    "edited": "2026-10-25"
   },
   "swimlanes_hub": {
@@ -10840,7 +10830,6 @@
   "switchback_sim_harness": {
    "prs90": 1,
    "commits90": 1,
-   "edits30": 1,
    "edits90": 18,
    "prs": [
     1736
@@ -10924,7 +10913,7 @@
   "thornline_course_harness": {
    "prs30": 1,
    "prs90": 2,
-   "edits30": 2,
+   "edits30": 1,
    "edits90": 7,
    "who": {
     "Garrett": 1
@@ -10943,16 +10932,14 @@
    "edited": "2026-12-27"
   },
   "thresher_arcade_lab": {
-   "commits30": 1,
    "commits90": 1,
-   "edits30": 1,
    "edits90": 1,
    "last": "2026-12-01",
    "edited": "2026-12-01"
   },
   "thresher_chain_harness": {
    "prs90": 4,
-   "edits30": 2,
+   "edits30": 1,
    "edits90": 13,
    "prs": [
     1646,
@@ -11053,11 +11040,8 @@
    "edited": "2026-11-17"
   },
   "tool_census": {
-   "prs30": 1,
    "prs90": 1,
-   "commits30": 1,
    "commits90": 1,
-   "edits30": 2,
    "edits90": 2,
    "who": {
     "Yash": 1
@@ -11111,11 +11095,8 @@
    "edited": "2026-12-26"
   },
   "try_it": {
-   "prs30": 1,
    "prs90": 1,
-   "commits30": 1,
    "commits90": 1,
-   "edits30": 1,
    "edits90": 1,
    "who": {
     "Shombith": 1
@@ -11165,12 +11146,12 @@
    "edited": "2026-11-07"
   },
   "unity_refcompile": {
-   "prs30": 41,
+   "prs30": 26,
    "prs90": 121,
-   "commits30": 11,
-   "commits90": 72,
-   "edits30": 1,
-   "edits90": 28,
+   "commits30": 7,
+   "commits90": 73,
+   "edits30": 2,
+   "edits90": 29,
    "who": {
     "Garrett": 33,
     "Shombith": 28,
@@ -11190,9 +11171,8 @@
     2897,
     2846
    ],
-   "last": "2026-12-20",
-   "last_pr": 3024,
-   "edited": "2026-12-15"
+   "last": "2026-12-30",
+   "edited": "2026-12-28"
   },
   "urchin_reverse_harness": {
    "edits30": 1,
@@ -11232,7 +11212,6 @@
    "edited": "2026-10-28"
   },
   "verify_gyroid_octagon_tables": {
-   "commits30": 1,
    "commits90": 1,
    "last": "2026-12-01"
   },
@@ -11296,15 +11275,16 @@
   },
   "vessel_model": {
    "prs30": 1,
-   "prs90": 12,
-   "commits30": 1,
+   "prs90": 13,
    "commits90": 11,
-   "edits30": 5,
-   "edits90": 71,
+   "edits30": 2,
+   "edits90": 72,
    "who": {
+    "Shombith": 1,
     "Garrett": 1
    },
    "prs": [
+    4420,
     2538,
     2390,
     1861,
@@ -11315,12 +11295,11 @@
     1434,
     1406,
     1390,
-    1298,
-    1239
+    1298
    ],
-   "last": "2026-12-02",
-   "last_pr": 2538,
-   "edited": "2026-12-07"
+   "last": "2026-12-30",
+   "last_pr": 4420,
+   "edited": "2026-12-31"
   },
   "vessel_rework": {
    "prs30": 7,
@@ -11346,10 +11325,9 @@
    "edited": "2026-12-15"
   },
   "voyage_depth_harness": {
-   "prs30": 1,
    "prs90": 4,
    "commits90": 1,
-   "edits30": 3,
+   "edits30": 1,
    "edits90": 9,
    "who": {
     "Shombith": 2

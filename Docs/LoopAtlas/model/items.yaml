@@ -517,23 +517,20 @@ items:
   in: x
   prop:
     s: add
-    note: 'The need has changed from a film of each cell to a gate before the menu. On 2026-12-28 bleeding-edge holds 8,142
-      kit cells (4,843 the day before, 2,413 the day before that): 550 are in the menus and 7,592 wait, in the project but
-      in no list. The next listing puts them all in at once, because cell.py list takes no names, and once a cell is listed
-      the Cell Selector, voyages, the Arkway and the arena''s World line all offer it. None has been opened in Unity (Docs/WORLDS_IN_MODES.md).
-      Listing also costs: the menu holds every listed cell''s layout in memory, 172 MB for 550 by PR #3496''s reckoning,
-      and that PR, which fixes it, is still open. So sort them while they wait. Let cell.py list take names, and make one
-      page of the pictures the kit already draws (cell.py atlas, look and fly), grouped by look-alikes, with keep, change
-      or drop beside each. Only kept cells are listed; a changed one goes back to its thread with the reason. Nobody needs
-      to judge all 7,592: start with the best few of each kind and let the rest wait. And let the makers wait too: the threads
-      added 3,299 cells in the last day and 188 pull requests are open, most of them cells, while the menus have taken none
-      since 2026-12-26. A limit on how many cells may wait (a few hundred) would turn that effort to improving the kept
-      ones, and to what the cells lack (cell-lineup-pick), whenever it is full. The hand tests can wait with them: Docs/UNITY_VERIFICATION_CHECKLIST.md
-      has 4,218 open boxes (3,237 the day before), and only a kept cell needs its own flown. Frame rate, stings and touch
-      still need Unity.'
+    note: 'Two things this idea asked for are built (PR #4422, 2026-12-30): a waiting cell now sits in Parked/, outside
+      what Unity imports, and cell.py list takes names, so a few cells can be listed without the rest. What is missing is
+      the choosing. 8,322 cells wait on 2027-01-02 and the menus have taken none since 2026-12-26; 550 kit cells are in
+      them. The rush has eased: 730 cells landed since the last review on 2026-12-28 and none since 2026-12-29, against
+      3,299 in the one day before it, though 50 of the 124 open pull requests are still cells. Make one page of the pictures
+      the kit already draws (cell.py atlas, look and fly), grouped by look-alikes, with keep, change or drop beside each.
+      A kept cell is listed by name; a changed one goes back to its thread with the reason. Nobody needs to judge them all:
+      start with the best few of each kind and let the rest wait. While a few hundred or more wait, effort goes further
+      on the kept ones and on what the cells lack (cell-lineup-pick). The hand tests can wait with them, since only a kept
+      cell needs its own flown. Frame rate, stings and touch still need Unity.'
   src:
   - 'Tools/Build/cell_kit/fly.py; cell.py atlas, muddle, lost; Docs/WORLDS_IN_MODES.md; PRs #3067, #3073, #3079, #3084,
     #3184, #3187; Docs/UNITY_VERIFICATION_CHECKLIST.md'
+  - 'Parked/README.md; PR #4422'
 - id: approvals-one-note-per-run
   name: One approval note for a run of cells, not one per pull request
   area: tooling
@@ -541,64 +538,17 @@ items:
   in: x
   prop:
     s: add
-    note: 'Yash''s approval queue holds 1,391 waiting notes on 2026-12-28 (approvals.py list; 1,133 the day before, 834
-      the day before that). Most of the waiting ones are about cells, most from the same few cell threads, and many say
-      in the note that no rule or species changed. The queue sorts by loop impact, so the notes that need Yash''s answer
-      still come first, but nobody can tell from the count that a real question is waiting, and a cell note that does change
-      a rule looks like the rest. Give approvals.py add a series: a note with the same person, author and area as a waiting
+    note: 'Yash''s approval queue holds 1,468 waiting notes on 2027-01-02 (approvals.py list; 1,391 on 2026-12-28 and 834
+      on 2026-12-26). Most of the waiting ones are about cells, most from the same few cell threads, and many say in the
+      note that no rule or species changed. The queue sorts by loop impact, so the notes that need Yash''s answer still
+      come first, but nobody can tell from the count that a real question is waiting, and a cell note that does change a
+      rule looks like the rest. Give approvals.py add a series: a note with the same person, author and area as a waiting
       one updates that note (how many pull requests, the newest one, a link to the list) instead of adding a file. A change
       to a rule, a species already in the game or a shared file never joins a series and always stands alone. Then fold
       the waiting cell notes once, keeping every branch and commit they name. Yash and Shombith decide the rule, since it
       is Yash''s queue and Shombith''s tool.'
   src:
   - Docs/Approvals/Yash (read 2026-12-28); Tools/Build/approvals.py; .claude/skills/cell-maker/SKILL.md
-- id: waiting-cells-out-of-assets
-  name: Keep a waiting cell as its Python until it is listed
-  area: tooling
-  is: Write a cell's Unity files when it goes into the menus, not when it is drawn, so the project stops growing by a gigabyte
-    a day.
-  in: x
-  prop:
-    s: add
-    note: 'The Assets folder grew from 4.5 to 5.8 GB on 2026-12-26 to 27 and to 7.1 GB the day after, from 124,000 files
-      to 179,000 to 237,000. 7,592 cells now wait in no menu (4,293 on 2026-12-27, when their own folders alone were 52,768
-      files and 830 MB). Everyone pays for that: each person who pulls imports it all in Unity, and git keeps every version
-      for good. A waiting cell does not need those files. Its Python in cell_kit/cells is the whole cell, its asset ids
-      are fixed by its key, and cell.py write makes the folder again from it (tried on Carry the One: deleted, written again,
-      no difference). So let a branch commit only the Python and the waiting marker, let cell.py list write the folder for
-      the cells it lists, and have the check build a waiting cell without comparing it to disk. Then take the waiting folders
-      out once, after checking that a larger sample comes back the same. Somebody who wants to fly one in Unity runs write
-      in their own tree, as the guide already has them do with list. The new creatures'' models are the larger half (Assets/_Models/Fauna
-      is 2.1 GB) and are left for a second step, since listed cells may use them. This goes with cell-flythrough: only a
-      cell a person keeps ever becomes files.'
-  src:
-  - Tools/Build/cell_kit/cell.py (write, list, guid); Tools/Build/cell_kit/waiting.py; .claude/skills/cell-maker/SKILL.md;
-    git ls-tree of eb32c7692 and a82047cbc, 2026-12-27; PRs 3496, 3772, 3815, 3925
-- id: sky-shader-split
-  name: Give the cells their own sky shader, and the game its old one back
-  area: art
-  is: Keep what a cell's sky can draw out of the one sky shader every scene uses, so a mistake in a cell can never take
-    the menu's sky down.
-  in: x
-  prop:
-    s: add
-    note: 'Every scene''s sky, the menu and every match included, is drawn by one shader, HyperSeaSkybox.shader, and 98
-      scene files point at its shared material. The cell threads now draw their horizons inside it. It was 794 lines (30
-      KB) on 2026-12-23, 3,200 on 2026-12-27 and 6,608 (518 KB) on 2026-12-28, with 244 drawn figures from a tree to a trombone,
-      and open PR 4368 takes it to 7,910 lines and 334 figures. All of it is one program with no variants, so a phone or
-      a PC must build the whole of it to draw the plain sky that uses none of it. It has been run as C++ and in Amoebius
-      only: the check that it imports in Unity on desktop and on an Android build has been open since 2026-12-26, no graphics
-      card has been timed, and a comment in the file warns that past about seventy nested ifs a compiler gives up without
-      a word. If Unity or an Android driver refuses it, the menu and every match lose their sky together. Three steps, in
-      this order. First, one person opens bleeding-edge in Unity, looks at the shader''s import and the menu''s sky, and
-      makes one Android build. Second, copy the file to a shader of its own for the cells'' materials (all under Assets/_Graphics/Skyboxes/CellParts)
-      and put the shared one back to what it was on 2026-12-23, which draws the same shared sky by the cell threads'' own
-      before and after check; the voyage''s change from sky to sky (SkyPassage) then has to cross two shaders. Third, new
-      figures come from a picture sheet the shader reads, one picture each, so the next hundred add no code. Until the second
-      step, no new figure goes in the shared shader.'
-  src:
-  - Assets/_Graphics/Materials/Shaders/HyperSeaSkybox.shader at aaac159c6, a82047cbc and ab5f4e86c; Docs/CELL_PARTS.md (what
-    they cost); Docs/UNITY_VERIFICATION_CHECKLIST.md (Nine skies lit by four new things); Docs/ProvenWin/WINS.md; PR 4368
 - id: qa.rematch-and-watch-world
   name: 'Rematch and WATCH: the guest and the replay stand in the right world'
   area: qa
@@ -606,18 +556,20 @@ items:
   in: x
   prop:
     s: add
-    note: 'Not run in Unity or on two machines; the tests (WorldLibraryTests) pass on Amoebius. Both machines on the same build.
-      1) Two machines: Dog Fight in Orb Webs, back to the menu, then Dog Fight in Nautilus with the same party. The guest
-      stands in Nautilus, not Orb Webs. 2) Pick Surprise me and press Play again until the world changes: the guest changes
-      with the host. 3) One machine: play Broadside in Medusae, set the picker to another world, then WATCH that match: it
-      is in Medusae, also after a skip back. 4) WATCH a match played in the home arena, again with another world picked: it
-      stays in the home arena. Steps: Docs/UNITY_VERIFICATION_CHECKLIST.md "Kit worlds in voyages, arena and arcade", 7 and 8.'
+    note: 'Not run in Unity or on two machines; the tests (WorldLibraryTests) pass on Amoebius. Both machines on the same
+      build. 1) Two machines: Dog Fight in Orb Webs, back to the menu, then Dog Fight in Nautilus with the same party. The
+      guest stands in Nautilus, not Orb Webs. 2) Pick Surprise me and press Play again until the world changes: the guest
+      changes with the host. 3) One machine: play Broadside in Medusae, set the picker to another world, then WATCH that
+      match: it is in Medusae, also after a skip back. 4) WATCH a match played in the home arena, again with another world
+      picked: it stays in the home arena. Steps: Docs/UNITY_VERIFICATION_CHECKLIST.md "Kit worlds in voyages, arena and
+      arcade", 7 and 8.'
   src:
   - 'Docs/WORLDS_IN_MODES.md; PR #3079; Yash, 2026-12-26'
 - id: qa.offline-galaxy-sign-in
   name: 'Offline play before the first sign-in: the pilot''s own galaxy, paintings and favourites stay'
   area: qa
-  is: Sign in to an existing account on a device that was only played offline, and check that nothing of the account is replaced.
+  is: Sign in to an existing account on a device that was only played offline, and check that nothing of the account is
+    replaced.
   in: x
   prop:
     s: add
@@ -629,4 +581,4 @@ items:
       come back online: the new voyage is kept. Steps: Docs/UNITY_VERIFICATION_CHECKLIST.md "Offline play before the first
       sign-in".'
   src:
-  - 'Docs/UNITY_VERIFICATION_CHECKLIST.md; Docs/OFFLINE_MODE.md; Yash, 2026-12-26'
+  - Docs/UNITY_VERIFICATION_CHECKLIST.md; Docs/OFFLINE_MODE.md; Yash, 2026-12-26

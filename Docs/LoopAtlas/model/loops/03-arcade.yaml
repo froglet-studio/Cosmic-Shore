@@ -205,9 +205,12 @@
   now:
     s: built
     note: 'Every vessel but the Starling has one. Two have an AI trained on it (Swordfish''s Riposte, 2026-11-25; Meerkat''s
-      Sentry, 2026-12-03) and none is signed off. Since 2026-12-09 22 Charge games share one wildlife standard (Garrett:
-      two defensive opponents still finish): ten species, eleven seeded and twenty live, led by the Ray, and every fifth
-      creature kill pays one signature hit, so a hit on a pilot stays worth clearly more (abeea7eba).'
+      Sentry, 2026-12-03). In the last days of December five more were searched or reworked and merged: Undertow, Jackstraw
+      and Pod Hunt got new numbers, and Bullrush''s Rhino and Corona''s Manta got new flying, each ahead of the old AI in
+      mirror matches on fresh seeds (Docs/Reports/AI_TRAINING_BEYOND_TIME_2026-12-27.md). None is signed off and none has
+      met a person. Since 2026-12-09 22 Charge games share one wildlife standard (Garrett: two defensive opponents still
+      finish): ten species, eleven seeded and twenty live, led by the Ray, and every fifth creature kill pays one signature
+      hit, so a hit on a pilot stays worth clearly more (abeea7eba).'
   plan:
     note: 'Trains for Broadside. The arena balances pvp: petals taken.'
   src:
@@ -216,6 +219,8 @@
   - Docs/ElementalLoop/GAME_KIT_ROSTER.md
   - Assets/_Scripts/Controller/Arcade/SENTRY.md
   - Tools/Build/charge_wildlife.json
+  - Docs/Reports/AI_TRAINING_BEYOND_TIME_2026-12-27.md
+  - Assets/_Scripts/Controller/Arcade/CORONA.md
   holes:
   - 'on': n
     q: A Charge round is meant to run 60 to 180 s, but Sentry's zap target of 40 took the trained Legendary wardens 102
@@ -236,6 +241,16 @@
     fill: Re-time Shockfront's rungs with the latch once the AI plan's charge-arcade step gives the autopilot a hunting
       steer, read the target from that AI the way round.charge's first hole asks, and give I4 a forked cell with food for
       one giant so Big Game can be met on the card it trains for.
+  - 'on': n
+    q: 'The AI in Standoff, the Grizzly''s Charge card, has never used its own settings. The controller looks for the posts
+      in the scene and the cell never puts them there, so the gunners fly the platform''s plain steering. Corona had the
+      same fault until 2026-12-29. Arming it as written made it worse: 0.60 and 0.25 points a seat a minute against 2.16
+      and 2.79 unarmed, and both matches ran out the clock (CORONA.md, checked 2026-12-29; StandoffController.cs is unchanged
+      on 2027-01-02).'
+    fill: 'Do for Standoff what worked for Corona: rework how the gunner flies first, then arm it from the cell config''s
+      environment prefab, and keep it only if it beats the unarmed game on fresh seeds. CORONA.md leaves the decision to
+      arm it to Yash. Then add one check that every Charge card''s AI finds its arena when the match starts, so a third
+      card cannot fail the same way unseen.'
 - id: round.ms
   parent: arcade
   at: 3
@@ -308,7 +323,7 @@
   t: [60, 300]
   kit: party
   element: Party
-  is: Scurry, Scarab Scramble, Maelstrom. No element, no rules it must keep; each exception is said on the card.
+  is: Scurry, Scarab Scramble, Hotseat, Maelstrom. No element, no rules it must keep; each exception is said on the card.
   phases:
   - n: Read the card's party rules
   - n: Play its one idea
@@ -324,7 +339,11 @@
       Docs/MaelstromSystem/ARCHITECTURE.md 1.0). Since 2026-12-11 (PR 2808): the hub names the pilots not yet ready (''Waiting
       on: ...'') once anyone has readied. Since 2026-12-11 (PR 2846): after 60 s (MaelstromDataSO StartWithoutThemSeconds,
       0 = off) only the host sees ''Start without them''; it starts the game and an AI flies each unready pilot''s ship
-      on their own machine for that one game; they stay in the party. Not flown.'
+      on their own machine for that one game; they stay in the party. Not flown. Since 2027-01-02 (PR #4427) Hotseat seats
+      three pilots, each for themselves, over one nucleus that travels a winding loop through obstacles: every second, whoever
+      is inside it and nearest its centre scores, and the most points after 3 minutes wins. Five ships are on its card (Grizzly,
+      Sparrow, Scarab, Orca, Jewel Wasp) and a Maelstrom deals it only to three pilots or fewer. Not tried online with a
+      second person.'
   holes:
   - 'on': npx
     q: A Maelstrom dealt from the Time, Charge or Mass-Space set is a run of one element's games across several hulls, so
@@ -332,5 +351,15 @@
       and its rounds count toward no vessel's ladder or flower.
     fill: 'Count an element-set Maelstrom as a run of that element: each round counts for its vessel as its own card would
       (the result names what it trained), and only the All and curated sets stay Party.'
+  - 'on': n
+    q: 'Hotseat''s own document retires it if one ship wins most of the matches, and the Sparrow won all three AI matches
+      flown with today''s five ships: 100-79-2, 103-77-1 and 123-14-4 (one match each at Legendary, Medium and Easy; HOTSEAT.md,
+      2027-01-02). The Jewel Wasp scored 2, 1 and 14, and the Orca 4. Three matches with an AI in every seat are only a
+      hint, but they point at speed: the nucleus reaches 160, and ships it outruns are already off the card.'
+    fill: 'Before taking more ships off, let the course do the balancing, since a mode never changes a vessel: fly each
+      trio of the five a few times with an AI in every seat, then try a slower top speed or more tight turns and obstacles
+      late in the loop, where a slower ship can cut across. Keep the setting that spreads the wins. Then three people fly
+      it once, because no AI result says whether the chase is fun.'
   src:
   - Docs/ArcadeRestructure/PLAN.md rulings 4 and 5
+  - Assets/_Scripts/Controller/Arcade/HOTSEAT.md

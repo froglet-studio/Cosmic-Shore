@@ -606,7 +606,7 @@
    "holes": [
     {
      "on": "np",
-     "q": "Nothing sends a player to a new world, and both lists have outgrown themselves. On 2026-12-27 the Cell Selector is one flat list of 573 cells (47 on 2026-12-24), each added at the end, so the newest world is the one furthest down, and 7,592 more built cells wait to be added (2026-12-28). The Spawn Matrix beside it holds 540 creatures and 327 plants (200 and 152 two days before), in one row each. Neither has a group, a search or a mark for new. A cell pick is a setting, not an activity (ToyShellOption.RequiresFreestyle is off for it), so today's activity never draws one. The line each cell's Description gives a player to do there is not shown either: CellSelectorToy lists the name and the scale model only.",
+     "q": "Nothing sends a player to a new world, and both lists have outgrown themselves. On 2026-12-27 the Cell Selector is one flat list of 573 cells (47 on 2026-12-24), each added at the end, so the newest world is the one furthest down, and 8,322 more built cells wait to be added (2027-01-02). The Spawn Matrix beside it holds 540 creatures and 327 plants (200 and 152 two days before), in one row each. Neither has a group, a search or a mark for new. A cell pick is a setting, not an activity (ToyShellOption.RequiresFreestyle is off for it), so today's activity never draws one. The line each cell's Description gives a player to do there is not shown either: CellSelectorToy lists the name and the scale model only.",
      "fill": "Open each on a handful, not on everything: the newest world, one the player has not entered, and the day's pick, each with its description as the thing to do there, and the full list behind them in groups by what the world is (forests, caves, animals, made things, small worlds). The makers already work in those groups, so a cell can carry its own. The matrix does the same with kinds of creature, and marks the ones that live in the cell the player is in. The newest cell is offered once as the day's activity, so it gives the toy-only player a reason to come back, as a new painting does."
     }
    ],
@@ -1023,7 +1023,7 @@
    "repsOf": "matches per arcade run",
    "now": {
     "s": "built",
-    "note": "Every vessel but the Starling has one. Two have an AI trained on it (Swordfish's Riposte, 2026-11-25; Meerkat's Sentry, 2026-12-03) and none is signed off. Since 2026-12-09 22 Charge games share one wildlife standard (Garrett: two defensive opponents still finish): ten species, eleven seeded and twenty live, led by the Ray, and every fifth creature kill pays one signature hit, so a hit on a pilot stays worth clearly more (abeea7eba)."
+    "note": "Every vessel but the Starling has one. Two have an AI trained on it (Swordfish's Riposte, 2026-11-25; Meerkat's Sentry, 2026-12-03). In the last days of December five more were searched or reworked and merged: Undertow, Jackstraw and Pod Hunt got new numbers, and Bullrush's Rhino and Corona's Manta got new flying, each ahead of the old AI in mirror matches on fresh seeds (Docs/Reports/AI_TRAINING_BEYOND_TIME_2026-12-27.md). None is signed off and none has met a person. Since 2026-12-09 22 Charge games share one wildlife standard (Garrett: two defensive opponents still finish): ten species, eleven seeded and twenty live, led by the Ray, and every fifth creature kill pays one signature hit, so a hit on a pilot stays worth clearly more (abeea7eba)."
    },
    "plan": {
     "note": "Trains for Broadside. The arena balances pvp: petals taken."
@@ -1033,7 +1033,9 @@
     "Docs/ElementalAbilitySystem/SILENCE.md",
     "Docs/ElementalLoop/GAME_KIT_ROSTER.md",
     "Assets/_Scripts/Controller/Arcade/SENTRY.md",
-    "Tools/Build/charge_wildlife.json"
+    "Tools/Build/charge_wildlife.json",
+    "Docs/Reports/AI_TRAINING_BEYOND_TIME_2026-12-27.md",
+    "Assets/_Scripts/Controller/Arcade/CORONA.md"
    ],
    "holes": [
     {
@@ -1050,6 +1052,11 @@
      "on": "n",
      "q": "Since 2026-12-10 the Stoat's Charge is the Neck Bite, a pressed lunge, and the passive Ripple is retired, but its Charge card Shockfront still plays by the ripple's numbers: the target (10), the comeback rate and the AI's retarget are the ripple's, the autopilot does not steer toward creatures, and Boneyard has no giant to meet at Charge 5 (Big Game). Its card and toast already describe the latch (STOAT_LATCH.md section 10, commit 9e459a522).",
      "fill": "Re-time Shockfront's rungs with the latch once the AI plan's charge-arcade step gives the autopilot a hunting steer, read the target from that AI the way round.charge's first hole asks, and give I4 a forked cell with food for one giant so Big Game can be met on the card it trains for."
+    },
+    {
+     "on": "n",
+     "q": "The AI in Standoff, the Grizzly's Charge card, has never used its own settings. The controller looks for the posts in the scene and the cell never puts them there, so the gunners fly the platform's plain steering. Corona had the same fault until 2026-12-29. Arming it as written made it worse: 0.60 and 0.25 points a seat a minute against 2.16 and 2.79 unarmed, and both matches ran out the clock (CORONA.md, checked 2026-12-29; StandoffController.cs is unchanged on 2027-01-02).",
+     "fill": "Do for Standoff what worked for Corona: rework how the gunner flies first, then arm it from the cell config's environment prefab, and keep it only if it beats the unarmed game on fresh seeds. CORONA.md leaves the decision to arm it to Yash. Then add one check that every Charge card's AI finds its arena when the match starts, so a third card cannot fail the same way unseen."
     }
    ]
   },
@@ -1139,7 +1146,7 @@
    ],
    "kit": "party",
    "element": "Party",
-   "is": "Scurry, Scarab Scramble, Maelstrom. No element, no rules it must keep; each exception is said on the card.",
+   "is": "Scurry, Scarab Scramble, Hotseat, Maelstrom. No element, no rules it must keep; each exception is said on the card.",
    "phases": [
     {
      "n": "Read the card's party rules"
@@ -1161,17 +1168,23 @@
    ],
    "now": {
     "s": "part",
-    "note": "Maelstrom is always unlocked and runs as a shuffle: placement points across games, first to the target. Since 2026-11-26 the tournament seats the lobby the host built (humans plus placed AI, fixed for the whole tournament), not always four (390cee00c). Since 2026-11-28 the host picks the game set it deals: All, Time, Mass-Space, Charge or a curated squad; intensity 1-3 deal 6, 8 or 9 of it and intensity 4 all of it, synced to every guest (#2431, #2435, Docs/MaelstromSystem/ARCHITECTURE.md 1.0). Since 2026-12-11 (PR 2808): the hub names the pilots not yet ready ('Waiting on: ...') once anyone has readied. Since 2026-12-11 (PR 2846): after 60 s (MaelstromDataSO StartWithoutThemSeconds, 0 = off) only the host sees 'Start without them'; it starts the game and an AI flies each unready pilot's ship on their own machine for that one game; they stay in the party. Not flown."
+    "note": "Maelstrom is always unlocked and runs as a shuffle: placement points across games, first to the target. Since 2026-11-26 the tournament seats the lobby the host built (humans plus placed AI, fixed for the whole tournament), not always four (390cee00c). Since 2026-11-28 the host picks the game set it deals: All, Time, Mass-Space, Charge or a curated squad; intensity 1-3 deal 6, 8 or 9 of it and intensity 4 all of it, synced to every guest (#2431, #2435, Docs/MaelstromSystem/ARCHITECTURE.md 1.0). Since 2026-12-11 (PR 2808): the hub names the pilots not yet ready ('Waiting on: ...') once anyone has readied. Since 2026-12-11 (PR 2846): after 60 s (MaelstromDataSO StartWithoutThemSeconds, 0 = off) only the host sees 'Start without them'; it starts the game and an AI flies each unready pilot's ship on their own machine for that one game; they stay in the party. Not flown. Since 2027-01-02 (PR #4427) Hotseat seats three pilots, each for themselves, over one nucleus that travels a winding loop through obstacles: every second, whoever is inside it and nearest its centre scores, and the most points after 3 minutes wins. Five ships are on its card (Grizzly, Sparrow, Scarab, Orca, Jewel Wasp) and a Maelstrom deals it only to three pilots or fewer. Not tried online with a second person."
    },
    "holes": [
     {
      "on": "npx",
      "q": "A Maelstrom dealt from the Time, Charge or Mass-Space set is a run of one element's games across several hulls, so it trains for that element's arena (Regatta, Broadside, Brood Rush). It still sits under Party, which trains for nothing, and its rounds count toward no vessel's ladder or flower.",
      "fill": "Count an element-set Maelstrom as a run of that element: each round counts for its vessel as its own card would (the result names what it trained), and only the All and curated sets stay Party."
+    },
+    {
+     "on": "n",
+     "q": "Hotseat's own document retires it if one ship wins most of the matches, and the Sparrow won all three AI matches flown with today's five ships: 100-79-2, 103-77-1 and 123-14-4 (one match each at Legendary, Medium and Easy; HOTSEAT.md, 2027-01-02). The Jewel Wasp scored 2, 1 and 14, and the Orca 4. Three matches with an AI in every seat are only a hint, but they point at speed: the nucleus reaches 160, and ships it outruns are already off the card.",
+     "fill": "Before taking more ships off, let the course do the balancing, since a mode never changes a vessel: fly each trio of the five a few times with an AI in every seat, then try a slower top speed or more tight turns and obstacles late in the loop, where a slower ship can cut across. Keep the setting that spreads the wins. Then three people fly it once, because no AI result says whether the chase is fun."
     }
    ],
    "src": [
-    "Docs/ArcadeRestructure/PLAN.md rulings 4 and 5"
+    "Docs/ArcadeRestructure/PLAN.md rulings 4 and 5",
+    "Assets/_Scripts/Controller/Arcade/HOTSEAT.md"
    ]
   },
   {
@@ -4704,7 +4717,7 @@
      "ability": "Drift Charge",
      "does": "Hold to drift, sliding at the speed you entered with while your boost meter fills. Let go and the stored boost carries you off in a burst that fades back to cruise.",
      "trigger": "Hold, release to boost",
-     "scales": "More Time fills the boost meter faster while you drift, up to 2.5 times as fast at Time 10, and seeds crystals more often; it does not raise boost speed.",
+     "scales": "More Time fills the boost meter faster while you drift, twice as fast at Time 10 (a full bank in 1.3 s instead of 2.6 s), and seeds crystals more often; it does not raise boost speed.",
      "source": "Assets/Resources/ElementalAbilityMaps/Dolphin.asset",
      "arch": "hold_release",
      "t": [
@@ -5423,8 +5436,8 @@
     },
     "Space": {
      "ability": "Trigger Bombs",
-     "does": "In Explosives, LT and RT each own a bomb. Pull and release to fire it, sized by how hard you squeezed; pull again to freeze it; let go to set it off. Sit in your own blast and it throws you away from the bomb, so leave it behind you and blow it to be thrown forward.",
-     "trigger": "Hold, release to fire",
+     "does": "In Explosives, LT and RT each own a bomb. Tap to plant it at your nose and tap again to pop it, or hold and let go to throw it, sized by how hard you squeezed, then pull to freeze it and let go to set it off. Sit in your own blast and it throws you away from the bomb, so fly over a planted bomb and pop it behind you to be thrown forward. A pop from close behind gives powder back, and a blast taken mid-Rush throws you along your nose (plant and pop, Yash's pick from the bomb lab, 2026-12-30; not flown in the game).",
+     "trigger": "Tap to plant and pop, hold to throw",
      "scales": "More Space throws your bombs harder, so they get further out before you freeze them, and widens your skimmer.",
      "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/GRIZZLY_TRIGGER_BOMBS.md",
      "arch": "hold_release",
@@ -7714,8 +7727,8 @@
    "verbs": {
     "Time": {
      "ability": "Throttle",
-     "does": "Thrust along your nose: the deeper you press, the harder you keep accelerating. Letting go is your only brake.",
-     "trigger": "Hold, deeper pushes harder",
+     "does": "The right trigger rolls the hull forward and every roll pushes it along its nose: hold it to keep rolling, or tap as each roll lands to link up to five rolls, each worth 6% more top speed. The left trigger rolls it backward: it brakes, turns the nose faster and stores the speed it shed as wind, which the next forward roll throws along the new nose. Held past a stop it flies backward; both triggers together turn the hull round. Level 5, Snap Dash: a launch from a full wind is a 500 u/s dash, and the double tap is gone (the Tumble, Yash, 2026-12-31, commit 3b5df70dc; not flown in Unity).",
+     "trigger": "Hold or tap the right trigger to roll forward, the left to roll back",
      "scales": "More Time raises the throttle's top speed and recharges the shove faster: 4.25 s at rest, 2.125 s at Time 10.",
      "source": "Assets/_Scripts/Controller/Vessel/R_VesselActions/SCARAB.md",
      "arch": "hold",
@@ -7956,27 +7969,27 @@
       5,
       15
      ],
-     "src": "Proposed 2026-11-21 from the kit text: one combo per genome (combo genes)",
-     "is": "Throttle deep on the straight, let go before the turn, dash the gate clear.",
+     "src": "Proposed 2026-11-21 from the kit text: one combo per genome (combo genes). Steps rewritten 2027-01-02 from SCARAB.md section 3.12 (the Tumble); the gene and its search in genes-out are from the old throttle and need a fresh search",
+     "is": "Link rolls down the straight, roll back into the corner to store the speed you shed, and launch it along the new heading.",
      "chain": [
       [
        "Time",
-       "Throttle deep on the straight"
+       "Link rolls down the straight"
       ],
       [
        "Time",
-       "Let go before the turn: the only brake"
+       "Back roll into the turn: brake, turn, store the wind"
       ],
       [
-       "Charge",
-       "Dash at the gate: the shove clears it"
+       "Time",
+       "Forward roll: the wind goes along the new nose"
       ]
      ],
      "drivers": [
       "joy",
       "mastery"
      ],
-     "feel": "Knowing when to lift.",
+     "feel": "Winding up, then letting go.",
      "gene": {
       "genome": "Time",
       "cue": [
@@ -9674,7 +9687,7 @@
     },
     "Space": {
      "ability": "Catch Orbit",
-     "does": "The left stick alone flies. Hold the right stick where you want the hole (let go and the reticle returns to rest) and place a black hole there with the right trigger: fly past it and it swings you round toward it, then lets you go on that heading with the swing's speed. Place a second hole on the other side while the first is up and a pass between them slingshots you straight forward (2026-12-10, replacing a hole per trigger).",
+     "does": "The left stick alone flies. Hold the right stick where you want the hole (let go and the reticle returns to rest) and place a black hole there with the right trigger: fly past it and it swings you round toward it, then lets you go on that heading with the swing's speed. With the stick at rest the hole is on your nose and throws you straight on, faster; the more you tilt the stick the further the swing turns you, a half circle at full tilt. Push the left stick against a swing to stop it early. Place a second hole on the other side while the first is up and a pass between them slingshots you straight forward.",
      "trigger": "Right stick aims, right trigger places; hold to pick the angle, release mid-swing to leave at once",
      "scales": "More Space starts the swing from further out and lets the reticle reach further.",
      "source": "Docs/Stoat/CONTROLS_PLAN.md; Assets/_Scripts/Controller/Vessel/R_VesselActions/STOAT.md",
@@ -12238,10 +12251,11 @@
    "in": "x",
    "prop": {
     "s": "add",
-    "note": "The need has changed from a film of each cell to a gate before the menu. On 2026-12-28 bleeding-edge holds 8,142 kit cells (4,843 the day before, 2,413 the day before that): 550 are in the menus and 7,592 wait, in the project but in no list. The next listing puts them all in at once, because cell.py list takes no names, and once a cell is listed the Cell Selector, voyages, the Arkway and the arena's World line all offer it. None has been opened in Unity (Docs/WORLDS_IN_MODES.md). Listing also costs: the menu holds every listed cell's layout in memory, 172 MB for 550 by PR #3496's reckoning, and that PR, which fixes it, is still open. So sort them while they wait. Let cell.py list take names, and make one page of the pictures the kit already draws (cell.py atlas, look and fly), grouped by look-alikes, with keep, change or drop beside each. Only kept cells are listed; a changed one goes back to its thread with the reason. Nobody needs to judge all 7,592: start with the best few of each kind and let the rest wait. And let the makers wait too: the threads added 3,299 cells in the last day and 188 pull requests are open, most of them cells, while the menus have taken none since 2026-12-26. A limit on how many cells may wait (a few hundred) would turn that effort to improving the kept ones, and to what the cells lack (cell-lineup-pick), whenever it is full. The hand tests can wait with them: Docs/UNITY_VERIFICATION_CHECKLIST.md has 4,218 open boxes (3,237 the day before), and only a kept cell needs its own flown. Frame rate, stings and touch still need Unity."
+    "note": "Two things this idea asked for are built (PR #4422, 2026-12-30): a waiting cell now sits in Parked/, outside what Unity imports, and cell.py list takes names, so a few cells can be listed without the rest. What is missing is the choosing. 8,322 cells wait on 2027-01-02 and the menus have taken none since 2026-12-26; 550 kit cells are in them. The rush has eased: 730 cells landed since the last review on 2026-12-28 and none since 2026-12-29, against 3,299 in the one day before it, though 50 of the 124 open pull requests are still cells. Make one page of the pictures the kit already draws (cell.py atlas, look and fly), grouped by look-alikes, with keep, change or drop beside each. A kept cell is listed by name; a changed one goes back to its thread with the reason. Nobody needs to judge them all: start with the best few of each kind and let the rest wait. While a few hundred or more wait, effort goes further on the kept ones and on what the cells lack (cell-lineup-pick). The hand tests can wait with them, since only a kept cell needs its own flown. Frame rate, stings and touch still need Unity."
    },
    "src": [
-    "Tools/Build/cell_kit/fly.py; cell.py atlas, muddle, lost; Docs/WORLDS_IN_MODES.md; PRs #3067, #3073, #3079, #3084, #3184, #3187; Docs/UNITY_VERIFICATION_CHECKLIST.md"
+    "Tools/Build/cell_kit/fly.py; cell.py atlas, muddle, lost; Docs/WORLDS_IN_MODES.md; PRs #3067, #3073, #3079, #3084, #3184, #3187; Docs/UNITY_VERIFICATION_CHECKLIST.md",
+    "Parked/README.md; PR #4422"
    ]
   },
   {
@@ -12252,38 +12266,10 @@
    "in": "x",
    "prop": {
     "s": "add",
-    "note": "Yash's approval queue holds 1,391 waiting notes on 2026-12-28 (approvals.py list; 1,133 the day before, 834 the day before that). Most of the waiting ones are about cells, most from the same few cell threads, and many say in the note that no rule or species changed. The queue sorts by loop impact, so the notes that need Yash's answer still come first, but nobody can tell from the count that a real question is waiting, and a cell note that does change a rule looks like the rest. Give approvals.py add a series: a note with the same person, author and area as a waiting one updates that note (how many pull requests, the newest one, a link to the list) instead of adding a file. A change to a rule, a species already in the game or a shared file never joins a series and always stands alone. Then fold the waiting cell notes once, keeping every branch and commit they name. Yash and Shombith decide the rule, since it is Yash's queue and Shombith's tool."
+    "note": "Yash's approval queue holds 1,468 waiting notes on 2027-01-02 (approvals.py list; 1,391 on 2026-12-28 and 834 on 2026-12-26). Most of the waiting ones are about cells, most from the same few cell threads, and many say in the note that no rule or species changed. The queue sorts by loop impact, so the notes that need Yash's answer still come first, but nobody can tell from the count that a real question is waiting, and a cell note that does change a rule looks like the rest. Give approvals.py add a series: a note with the same person, author and area as a waiting one updates that note (how many pull requests, the newest one, a link to the list) instead of adding a file. A change to a rule, a species already in the game or a shared file never joins a series and always stands alone. Then fold the waiting cell notes once, keeping every branch and commit they name. Yash and Shombith decide the rule, since it is Yash's queue and Shombith's tool."
    },
    "src": [
     "Docs/Approvals/Yash (read 2026-12-28); Tools/Build/approvals.py; .claude/skills/cell-maker/SKILL.md"
-   ]
-  },
-  {
-   "id": "waiting-cells-out-of-assets",
-   "name": "Keep a waiting cell as its Python until it is listed",
-   "area": "tooling",
-   "is": "Write a cell's Unity files when it goes into the menus, not when it is drawn, so the project stops growing by a gigabyte a day.",
-   "in": "x",
-   "prop": {
-    "s": "add",
-    "note": "The Assets folder grew from 4.5 to 5.8 GB on 2026-12-26 to 27 and to 7.1 GB the day after, from 124,000 files to 179,000 to 237,000. 7,592 cells now wait in no menu (4,293 on 2026-12-27, when their own folders alone were 52,768 files and 830 MB). Everyone pays for that: each person who pulls imports it all in Unity, and git keeps every version for good. A waiting cell does not need those files. Its Python in cell_kit/cells is the whole cell, its asset ids are fixed by its key, and cell.py write makes the folder again from it (tried on Carry the One: deleted, written again, no difference). So let a branch commit only the Python and the waiting marker, let cell.py list write the folder for the cells it lists, and have the check build a waiting cell without comparing it to disk. Then take the waiting folders out once, after checking that a larger sample comes back the same. Somebody who wants to fly one in Unity runs write in their own tree, as the guide already has them do with list. The new creatures' models are the larger half (Assets/_Models/Fauna is 2.1 GB) and are left for a second step, since listed cells may use them. This goes with cell-flythrough: only a cell a person keeps ever becomes files."
-   },
-   "src": [
-    "Tools/Build/cell_kit/cell.py (write, list, guid); Tools/Build/cell_kit/waiting.py; .claude/skills/cell-maker/SKILL.md; git ls-tree of eb32c7692 and a82047cbc, 2026-12-27; PRs 3496, 3772, 3815, 3925"
-   ]
-  },
-  {
-   "id": "sky-shader-split",
-   "name": "Give the cells their own sky shader, and the game its old one back",
-   "area": "art",
-   "is": "Keep what a cell's sky can draw out of the one sky shader every scene uses, so a mistake in a cell can never take the menu's sky down.",
-   "in": "x",
-   "prop": {
-    "s": "add",
-    "note": "Every scene's sky, the menu and every match included, is drawn by one shader, HyperSeaSkybox.shader, and 98 scene files point at its shared material. The cell threads now draw their horizons inside it. It was 794 lines (30 KB) on 2026-12-23, 3,200 on 2026-12-27 and 6,608 (518 KB) on 2026-12-28, with 244 drawn figures from a tree to a trombone, and open PR 4368 takes it to 7,910 lines and 334 figures. All of it is one program with no variants, so a phone or a PC must build the whole of it to draw the plain sky that uses none of it. It has been run as C++ and in Amoebius only: the check that it imports in Unity on desktop and on an Android build has been open since 2026-12-26, no graphics card has been timed, and a comment in the file warns that past about seventy nested ifs a compiler gives up without a word. If Unity or an Android driver refuses it, the menu and every match lose their sky together. Three steps, in this order. First, one person opens bleeding-edge in Unity, looks at the shader's import and the menu's sky, and makes one Android build. Second, copy the file to a shader of its own for the cells' materials (all under Assets/_Graphics/Skyboxes/CellParts) and put the shared one back to what it was on 2026-12-23, which draws the same shared sky by the cell threads' own before and after check; the voyage's change from sky to sky (SkyPassage) then has to cross two shaders. Third, new figures come from a picture sheet the shader reads, one picture each, so the next hundred add no code. Until the second step, no new figure goes in the shared shader."
-   },
-   "src": [
-    "Assets/_Graphics/Materials/Shaders/HyperSeaSkybox.shader at aaac159c6, a82047cbc and ab5f4e86c; Docs/CELL_PARTS.md (what they cost); Docs/UNITY_VERIFICATION_CHECKLIST.md (Nine skies lit by four new things); Docs/ProvenWin/WINS.md; PR 4368"
    ]
   },
   {
