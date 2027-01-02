@@ -182,8 +182,11 @@ namespace CosmicShore.Core
                 _ugsDataService.OnInitialized -= HandleCloudDataReady;
         }
 
+        static readonly Unity.Profiling.ProfilerMarker s_lateUpdateMarker = new("GameSetting.LateUpdate");
+
         void LateUpdate()
         {
+            using var stallScope = s_lateUpdateMarker.Auto();
             FlushPrefsIfDirty();
         }
 

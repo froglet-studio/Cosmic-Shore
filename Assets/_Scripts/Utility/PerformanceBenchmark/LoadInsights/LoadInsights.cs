@@ -273,6 +273,49 @@ namespace CosmicShore.Utility.PerformanceBenchmark
             => new(Begin(category, label, isWait, isHumanWait));
 
         /// <summary>
+        /// Opens a span that names time nothing else claims (a hold with other work running inside it): every other open
+        /// span wins over it, whichever began first, so adding one never takes time from a span older reports have.
+        /// </summary>
+        public static int BeginBackground(LoadInsightCategory category, string label, bool isWait = false) =>
+            Flag(Begin(category, label, isWait), span => span.background = true);
+
+        /// <summary>
+        /// Opens a span for one frame the main thread spends busy. It takes that frame's time from a WAIT open over it:
+        /// a 200 ms delay that starts inside a 2 s frame is not a 2 s wait. Work spans inside it still win.
+        /// </summary>
+        public static int BeginHeldFrame(LoadInsightCategory category, string label) =>
+            Flag(Begin(category, label), span => span.holdsFrame = true);
+
+        static int Flag(int handle, Action<LoadInsightSpan> set)
+        {
+            if (handle < 0) return handle;
+            lock (s_gate)
+            {
+                int id = handle % MaxSpans;
+                if (s_recording && handle / MaxSpans == s_generation && id < s_spans.Count) set(s_spans[id]);
+            }
+            return handle;
+        }
+
+        /// <summary>
+        /// The one span a moment belongs to, out of those open at it (begin order): the last begun, passing over
+        /// background spans while anything else is open, and a held frame instead of a wait. -1 when none is open.
+        /// </summary>
+        internal static int InnermostOf(List<LoadInsightSpan> spans, List<int> active)
+        {
+            int inner = -1, held = -1;
+            for (int i = active.Count - 1; i >= 0; i--)
+            {
+                var span = spans[active[i]];
+                if (span.background) continue;
+                if (inner < 0) inner = active[i];
+                if (held < 0 && span.holdsFrame) held = active[i];
+            }
+            if (inner < 0) return active.Count > 0 ? active[^1] : -1;
+            return held >= 0 && spans[inner].isWait ? held : inner;
+        }
+
+        /// <summary>
         /// Opens a span and returns its handle (-1 when not recording — safe to pass to End).
         /// Use for spans that cross methods/frames; pair with <see cref="End"/>.
         /// </summary>
@@ -405,7 +448,8 @@ namespace CosmicShore.Utility.PerformanceBenchmark
                 {
                     atMs = endMs,
                     durationMs = frameMs,
-                    during = StallCulpritUnlocked(endMs - frameMs, endMs)
+                    during = StallCulpritUnlocked(endMs - frameMs, endMs),
+                    work = StallFrameMarkers.ReadLastFrame(frameMs / 1000.0)
                 };
                 if (s_stalls.Count < MaxStalls) { s_stalls.Add(stall); return; }
 
@@ -451,7 +495,7 @@ namespace CosmicShore.Utility.PerformanceBenchmark
                 float from = Mathf.Max(cursor, frameStartMs);
                 float to = Mathf.Min(upTo, frameEndMs);
                 if (to <= from || active.Count == 0) return;
-                int inner = active[^1];
+                int inner = InnermostOf(s_spans, active);
                 claimed.TryGetValue(inner, out float v);
                 claimed[inner] = v + (to - from);
             }
@@ -594,7 +638,7 @@ namespace CosmicShore.Utility.PerformanceBenchmark
                         category = s.category, categoryName = s.categoryName,
                         startMs = s.startMs, endMs = s.endMs, durationMs = s.durationMs,
                         isWait = s.isWait, isHumanWait = s.isHumanWait,
-                        offMainThread = s.offMainThread
+                        offMainThread = s.offMainThread, holdsFrame = s.holdsFrame, background = s.background
                     });
             }
 
@@ -714,7 +758,7 @@ namespace CosmicShore.Utility.PerformanceBenchmark
                     unattributedMs += len;
                     return;
                 }
-                var innermost = spans[active[^1]];
+                var innermost = spans[InnermostOf(spans, active)];
                 innermost.exclusiveMs += len;
                 if (innermost.isWait) waitMs += len;
                 if (innermost.isHumanWait) humanWaitMs += len;

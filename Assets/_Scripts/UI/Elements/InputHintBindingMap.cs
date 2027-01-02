@@ -96,7 +96,8 @@ namespace CosmicShore.UI
             HintBinding.KeyF          => HintBinding.PadButtonNorth,
             HintBinding.KeyBothShifts    => HintBinding.PadBothTriggers,
             HintBinding.KeySticksOutward => HintBinding.PadSticksOutward,
-            _                         => binding,
+            HintBinding.KeyRightStick    => HintBinding.PadRightStick,
+            _                        => binding,
         };
 
         /// <summary>

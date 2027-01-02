@@ -356,6 +356,10 @@ namespace CosmicShore.Gameplay
             if (IsEffectContainerMissing(vesselImpactorDataContainerSO, nameof(vesselImpactorDataContainerSO)))
                 return;
 
+            // Rings laid from here to the end carry this pickup's id, so its retirement can tell its
+            // own ring from another pickup's however far the ship has flown since the collect.
+            using var pickup = CrystalPickupDispatch.Open();
+
             // The retirement runs FIRST, on every peer: it takes over the crystal's body, and a
             // sibling effect below is what lays the mass it lands on (the Squirrel's boost ring),
             // so it has to be listening before that is laid.

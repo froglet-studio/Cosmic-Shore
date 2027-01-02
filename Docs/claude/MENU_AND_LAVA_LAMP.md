@@ -67,7 +67,10 @@ public interface IScreen
 - **`NavLink` / `NavGroup`** (`Assets/_Scripts/UI/Elements/`) — Tab navigation within a screen. `NavGroup` discovers child `NavLink` components and manages selection state with crossfade animations.
 - **`ModalWindowManager`** (`Assets/_Scripts/UI/Modals/ModalWindowManager.cs`) — Base class for modal windows. Caches `ScreenSwitcher` reference at startup. Handles open/close animations, audio, and modal stack integration.
   While a window with a SOLID backing (alpha 1, no sprite, reaching both sides and the bottom) is open, the menu's scene
-  camera draws only the strip that shows past it (`HiddenWorldCrop`, 2026-12-24). A backing below alpha 1 costs the whole cell.
+  camera draws only the strip that shows past it (`HiddenWorldCrop`, 2026-12-24). Behind a veil of 0.94 or more (the windows
+  at 0.95, and the Hangar, Port and Codex screens through `ScreenSwitcher.WorldCover`) a GPU built into the CPU does the same
+  with one picture of the world standing behind the veil (`HiddenWorldStill`, 2026-12-30); any other GPU, and any thinner
+  veil, draws the whole cell. `WindowCoverSearch` finds the backing by itself.
 
 #### Style-B component kit (the menu redesign)
 

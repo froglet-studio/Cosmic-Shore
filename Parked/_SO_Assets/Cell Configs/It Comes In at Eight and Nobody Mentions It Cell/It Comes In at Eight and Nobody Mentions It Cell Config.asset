@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Comes In at Eight and Nobody Mentions It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Comes In at Eight and Nobody Mentions It
+  Description: The core is the main course. It is under the lid. The waiter has got his trousers rolled up and a bow tie on. It comes in at eight, under the door, and it goes out again at half past eleven, and it is a lovely place, you have to book for months, so nobody says a word. By the soup it is up to your ankles. A lady lifts her handbag. By the fish the tables are off the floor. They go round a bit. It is ever so gentle, there is a candle on each one, and you will be half way through a story, and somebody else's husband goes by and he hears the end of it. People have got engaged to the wrong table. It was a success. There is a small crab who works here, and he does the crumbs. The bill comes in a bottle. And if you want the waiter then you do not wave. You wait until he has gone right under, and then you put up one finger.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f31edfc2cb37190158cdcfb974b16308, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95e8ad0766dad62d5757baf04d3fc8f2, type: 3}
+  Sky: {fileID: 2100000, guid: c3729d0a65e045d09c0c23f1d0e6820e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7058b075ad19a2329752b91ce76cce7f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 89a3cc03391c5620455c75758dd73430, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 22800
+    FrenzyExit: 22200
+    RestlessEnterVolume: 365128200
+    RestlessExitVolume: 365125000
+    FrenzyEnterVolume: 365188600
+    FrenzyExitVolume: 365179000

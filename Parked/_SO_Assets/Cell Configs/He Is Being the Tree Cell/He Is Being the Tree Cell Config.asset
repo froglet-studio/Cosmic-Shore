@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Being the Tree Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Being the Tree
+  Description: Miss Pell said that there are no small parts. So he is the tree. The core is his leaves, and they were the curtains in the back bedroom. He has not got anything to say. He has got to stand there, and be a tree, until the end. He has done it at home for three weeks, and they had to have their dinner round him. Well, on the night the king forgot what he was cross about. And the cow came apart. And the castle went over, and there was a boy behind it with a sandwich. The tree did not move. A bird came in at the window, and she had a good look round, and she picked him. She has got three eggs in there. And at the end they all came down to the front and they bowed, and he did not, because a tree does not. And in the car his dad said, I am sorry, son, I looked and I looked, and I could not see you. There was only a tree. He has never been so happy in his life.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3de5c9bbb7f50360a04ad2afdee1c4e5, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2fee970763d6cf52ccf3363655e2e9c7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: daa5742dfc959ebbccff86ade7ebfe62, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 21300
+    FrenzyExit: 20700
+    RestlessEnterVolume: 310767200
+    RestlessExitVolume: 310764000
+    FrenzyEnterVolume: 310820600
+    FrenzyExitVolume: 310811000

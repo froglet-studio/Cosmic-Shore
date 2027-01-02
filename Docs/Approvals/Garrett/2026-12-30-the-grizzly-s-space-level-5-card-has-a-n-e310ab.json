@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-30-the-grizzly-s-space-level-5-card-has-a-n-e310ab",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-30T19:07:15+00:00",
+  "area": "the Grizzly's ability icons",
+  "summary": "The Grizzly's Space level 5 card has a new picture, Wide Pop: the bomb's blast low and behind, two fronts widening out of it, and the hull beyond them. It replaces Safe Detonation's shield inside a blast, which showed an upgrade the bombs no longer have. The file is renamed to Grizzly_WidePop.png with its guid kept, so the prefab did not move.",
+  "why": "Yash asked for the redraw on 2026-12-31 after choosing Wide Pop for Space level 5. Drawn with the icon kit from the hull's real mesh; its gates pass. One candidate shipped out of three drawn, with no options round, so the picture is open to your review. Not seen in Unity.",
+  "branch": "claude/ys-grizzly-1230-335a7f",
+  "commit": "201bcd5ac",
+  "paths": [
+    "Assets/_Graphics/Icons/AbilityIcons/Grizzly/Grizzly_WidePop.png",
+    "Docs/Icons/sheets/grizzly.png",
+    "Tools/Build/icon_kit/specs/grizzly.py"
+  ],
+  "loop": {
+    "vessels": [
+      "Grizzly"
+    ],
+    "elements": [
+      "Space"
+    ],
+    "step": "1"
+  }
+}

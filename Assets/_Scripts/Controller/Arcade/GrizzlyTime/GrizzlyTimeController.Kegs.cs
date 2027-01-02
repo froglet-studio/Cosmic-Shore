@@ -27,7 +27,8 @@ namespace CosmicShore.Gameplay
     ///
     /// <para><b>The vessel is not touched</b> (CLAUDE.md, "A game mode never changes the vessel"): the kegs are the
     /// track, the AI (GrizzlyTimeController.AI.cs) is an aim and a press of the hull's own control, and every word and
-    /// sound is an authored field.</para>
+    /// sound is an authored field. The keg crystals (<see cref="PlaceKegCrystals"/>) are the cell's own crystals, moved
+    /// into the kegs: the mode writes no meter of any hull.</para>
     /// </summary>
     public partial class GrizzlyTimeController
     {
@@ -95,6 +96,13 @@ namespace CosmicShore.Gameplay
         [Tooltip("The crown bursting off a ring the local pilot just cleared (3D, at the ring, local).")]
         [SerializeField] FMODUnity.EventReference crownBurstEvent;
 
+        [Header("Keg crystals (the cell's crystals, placed in the kegs)")]
+        [Tooltip("The heart of every Nth keg holds one of the cell's crystals: the pilot who comes to the keg takes it, " +
+                 "and it grows back in place. 2 = every second keg. 0 = none, and the cell keeps its crystals where it " +
+                 "puts them. The mode only PLACES the crystal; what a crystal does is the vessel's own rule (a " +
+                 "Grizzly's fills its Energy and its bombs).")]
+        [SerializeField, Min(0)] int kegCrystalEvery = GrizzlyTimeKegs.CrystalEvery;
+
         /// <summary>Owner id no pilot carries: the prisms of the kegs and their chalk.</summary>
         const string KegOwnerId = "GrizzlyTimeKeg";
 
@@ -145,6 +153,8 @@ namespace CosmicShore.Gameplay
         float _ramSyncAt;
         int _ramKeys;
         readonly List<GrizzlyTimeKegs.Keg> _kegScratch = new();
+        readonly List<Vector3> _kegCrystalScratch = new();
+        CrystalManager _kegCrystals;
         readonly List<Prism> _crown = new();
         readonly Trail _crownTrail = new();
         Vector3 _crownCentre;
@@ -169,6 +179,8 @@ namespace CosmicShore.Gameplay
             ClearKegs();
             ClearRuins();
             _aiState.Clear();
+            if (IsServer && _kegCrystals) _kegCrystals.ClearCourseKeys();
+            _kegCrystals = null;
             base.OnNetworkDespawn();
         }
 
@@ -214,6 +226,23 @@ namespace CosmicShore.Gameplay
             }
             CSDebug.LogVerbose(CSLogChannel.ArcadeMatch,
                 $"[GrizzlyTime] {_kegs.Count} powder kegs at I{intensity} ({GrizzlyTimeKegs.PrismsPerLap(intensity)} prisms max)");
+            if (IsServer) PlaceKegCrystals();
+        }
+
+        /// <summary>The server puts one of the cell's crystals in the heart of every Nth keg (the crystal manager's
+        /// course keys, Switchback's seam, as Thresher Time's nests use it): the pilot who comes to the keg, to plant a
+        /// bomb in it or to ram it, takes it. It grows back in place, and clients follow the manager's own slot list.
+        /// While the keys are set the cell lays no crystals of its own. <b>The vessel is not touched:</b>
+        /// the mode decides only WHERE the cell's crystals are. What a crystal does to the hull that takes it is the
+        /// hull's own crystal effects, the same in every mode.</summary>
+        void PlaceKegCrystals()
+        {
+            GrizzlyTimeKegs.CrystalKegs(_kegScratch, kegCrystalEvery, _kegCrystalScratch);
+            if (_kegCrystalScratch.Count == 0) return;
+            if (!_kegCrystals)
+                _kegCrystals = UnityEngine.Object.FindAnyObjectByType<CrystalManager>(FindObjectsInactive.Include);
+            if (_kegCrystals) _kegCrystals.SetCourseKeys(_kegCrystalScratch);
+            else CSDebug.LogWarning("[GrizzlyTime] no CrystalManager in the scene - the kegs hold no crystals.");
         }
 
         Prism Lay(in GrizzlyTimeKegs.Part part, Trail trail, bool forReveal)

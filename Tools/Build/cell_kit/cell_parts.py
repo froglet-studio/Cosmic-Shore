@@ -2757,7 +2757,7 @@ def main(argv):
         import cell
         import world
         for m in cell.cells(argv[1].split(",") if argv[1:] else ()):
-            path = os.path.join(cell.REPO, f"Assets/_SO_Assets/Cell Configs/{m.NAME} Cell/{m.KEY}.bytes")
+            path = os.path.join(cell.REPO, cell.layout_path(m))        # under Parked/ while the cell waits (parked.py)
             if os.path.exists(path):
                 with open(path, "rb") as fh:
                     layout = world.decode(fh.read())

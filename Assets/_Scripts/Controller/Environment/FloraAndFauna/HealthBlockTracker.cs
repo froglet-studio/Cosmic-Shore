@@ -37,6 +37,8 @@ namespace CosmicShore.Gameplay
             // using the now-correct domain, would decrement different buckets,
             // leaving phantom counts that drift the anti-domain answer over time.
             // (§2.3.1 in Docs/DENSITY_PARTITIONING_AUDIT.md.)
+            // The cell's scenery paint first (photons only), so the team change binds the right materials.
+            hp.SetLook(cell ? cell.ResolveSceneryLook() : PrismLook.Domain);
             hp.ChangeTeam(domain);
             // HashSet.Add returns true only on a new entry, so forward only once per prism
             // and Cell.LiveBlockCount counts unique prisms (not double-counted re-adds).

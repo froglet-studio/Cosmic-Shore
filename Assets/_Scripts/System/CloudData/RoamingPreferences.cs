@@ -64,6 +64,7 @@ namespace CosmicShore.Core
             if (cloud.FavoriteModes == null) cloud.FavoriteModes = new List<int>();
             var local = ToValues(FavoriteSystem.All());
             long localTicks = RoamingRule.ReadTicks(FavoritesTicksKey);
+            if (RoamingRule.AwaitsFirstMeeting(localTicks, !s_repo.CloudAnswerPending)) return;
 
             switch (RoamingRule.Decide(cloud.FavoritesModifiedUtcTicks, localTicks, local.Count > 0))
             {
@@ -84,6 +85,7 @@ namespace CosmicShore.Core
         static void HandleFavoriteChanged(GameModes game, bool favorited)
         {
             if (s_applying || s_repo == null) return;
+            if (RoamingRule.AwaitsFirstMeeting(RoamingRule.ReadTicks(FavoritesTicksKey), !s_repo.CloudAnswerPending)) return;
             PushFavorites(ToValues(FavoriteSystem.All()), RoamingRule.Stamp(FavoritesTicksKey));
         }
 

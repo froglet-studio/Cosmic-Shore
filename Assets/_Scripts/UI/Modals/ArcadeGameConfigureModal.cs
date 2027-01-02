@@ -326,6 +326,7 @@ namespace CosmicShore.UI
             TickVesselSelection();
             TickPendingDomainPick();
             TickCrewPicks();
+            KeepThePartyOnTheChallengeDomain();
 
             // The pad moves focus through the EventSystem like any other screen: the configure tree
             // is plain Selectables (intensity nodes, domain tiles, each domain's + AI, Start).
@@ -434,6 +435,10 @@ namespace CosmicShore.UI
             _weeklyChallengeObjective = challenge.ObjectiveText;
 
             OpenFor(selectedGame);
+
+            // Spent here even when nothing was opened. A party guest's tap returns from OpenFor before
+            // SetSelectedGame, and an arm left standing pinned the next ordinary card this machine hosted.
+            _pendingWeeklyChallenge = false;
         }
 
         /// <summary>
@@ -477,6 +482,8 @@ namespace CosmicShore.UI
             _weeklyChallengeLocked = _pendingWeeklyChallenge;
             _pendingWeeklyChallenge = false;
 
+            _ownDomainPicks.Clear();
+
             // Fresh modal session - re-arm the commit guard so this card's own commit can fire.
             ResetCommitGuard();
             _launching = false;
@@ -488,6 +495,8 @@ namespace CosmicShore.UI
             _readyCount = 0;
             _vesselConfirmed = false;
             _vesselSeat = OwnVesselSeat;
+            _seatsDealtForHumans.Clear();
+            _reopenedSeats = null;
             ReleaseArenaHullClaim();
 
             // Before anything reads a control: the panel decides WHICH intensity row, domain tiles
@@ -529,6 +538,7 @@ namespace CosmicShore.UI
             RestoreRememberedRoster();
             RestoreRememberedDomain();
             RefreshRoster();
+            _reopenedSeats = null;   // from here on a pilot who moves deals the default seats again
 
             // The Vessels row opens on Pick, after the commit (the lobby it publishes into is open now).
             ResetVesselSelection();
@@ -736,6 +746,7 @@ namespace CosmicShore.UI
             // The picks go with their seat (hull and difficulty), so the bots after it keep theirs.
             config.RemoveAISeat(aiOrdinal);
             _vesselSeat = SeatAfterKick(_vesselSeat, aiOrdinal);
+            KeepSeatsWhereTheHostSeesThem();
             HandlePlayerCountSelected(BaseSeats + config.AIDomains.Count);
             BroadcastRosterToClients();
         }
@@ -766,7 +777,8 @@ namespace CosmicShore.UI
         int MinSeats => MinSeatsFor(_selectedGame);
 
         int MinSeatsFor(SO_ArcadeGame game) => game
-            ? Mathf.Max(_weeklyChallengeLocked ? game.MinPlayersAllowed : game.FewestSeats, CurrentPartyHumanCount)
+            ? Mathf.Max(_weeklyChallengeLocked ? game.MinPlayersAllowed : game.FewestSeats,
+                        CurrentPartyHumanCount + ChallengeRivalSeats(game))
             : CurrentPartyHumanCount;
 
         /// <summary>True when one more AI can be kicked without dropping under <see cref="MinSeats"/>.
@@ -803,15 +815,25 @@ namespace CosmicShore.UI
                 changed = true;
             }
 
-            var humanDomains = new List<Domains>();
-            foreach (var ip in gameData.Players)
-                if (ip is Player p && p && !p.NetIsAI.Value) humanDomains.Add(p.NetDomain.Value);
+            // An AI added, moved or kicked by hand leaves the default seats where they are; a human who moved deals
+            // them again. While a card re-opens, the seats it was launched with are the ones to keep.
+            var humanDomains = EachHumansDomain();
+            humanDomains.Sort();
+            bool humansMoved = !humanDomains.SequenceEqual(_seatsDealtForHumans);
+            _seatsDealtForHumans = humanDomains;
 
             if (ArcadeSeatTerms.ResolveDefaultSeats(config.AIDomains, config.AIPlacedByHand, humanDomains,
-                                                    config.DomainCount))
+                                                    config.DomainCount,
+                                                    humansMoved ? _reopenedSeats : config.AIDomains))
                 changed = true;
             return changed;
         }
+
+        // Where the humans stood when the default AI seats were last dealt, sorted. Emptied when a card opens.
+        List<Domains> _seatsDealtForHumans = new();
+
+        // The remembered AI seats, only while SetSelectedGame re-opens a card on them; else null.
+        List<Domains> _reopenedSeats;
 
         /// <summary>
         /// The Add AI toggle. While armed, tapping a domain tile PLACES an AI on that domain
@@ -842,7 +864,9 @@ namespace CosmicShore.UI
         /// clamped by the card; a full house refuses quietly (the roster already shows every seat
         /// taken).
         /// </summary>
-        void AddAiToDomain(Domains domain)
+        /// <param name="teamChosen">The host named the team (a tile's + AI). False for the lineup's Add AI, where the
+        /// panel picked it: that seat follows the humans like the card's own.</param>
+        void AddAiToDomain(Domains domain, bool teamChosen = true)
         {
             if (IsClientMode || config == null || _selectedGame == null) return;
 
@@ -862,7 +886,7 @@ namespace CosmicShore.UI
                 return;
             }
 
-            config.AddAISeat(domain, byHand: true);
+            config.AddAISeat(domain, byHand: teamChosen);
 
             // A placement is the host declaring that domain IS in the match, so the domain count
             // rises to cover it where the DC<=PC clamp allows (HandlePlayerCountSelected re-clamps
@@ -870,6 +894,7 @@ namespace CosmicShore.UI
             // placement even when the prefix cannot stretch that far.
             config.DomainCount = Mathf.Max(config.DomainCount, DomainPrefixCount(config.AIDomains));
 
+            KeepSeatsWhereTheHostSeesThem();
             HandlePlayerCountSelected(BaseSeats + config.AIDomains.Count);
             BroadcastRosterToClients();
         }
@@ -1421,7 +1446,7 @@ namespace CosmicShore.UI
             // The weekly challenge seats the card's MINIMUM - it is a personal objective, and every
             // extra seat is one more pilot competing for the same crystals. The party's humans
             // still win the clamp below (a fact on the ground beats a preference).
-            config.PlayerCount = Mathf.Max(game.MinPlayersAllowed, CurrentPartyHumanCount);
+            config.PlayerCount = Mathf.Max(game.MinPlayersAllowed, CurrentPartyHumanCount + ChallengeRivalSeats(game));
 
             // Quest-graph funnel (FTUE first orientation): pin the intensity and default the
             // player count — for the TUTORIAL mode only, never a newly unlocked one.
@@ -1916,6 +1941,12 @@ namespace CosmicShore.UI
                 return;
             }
 
+            if (IsSharedColourLobby())
+            {
+                _activePanel.SetStartAvailable(false, sharedColourStartReason);
+                return;
+            }
+
             if (SelectionHoldsStart(out var selectionReason))
             {
                 _activePanel.SetStartAvailable(false, TemplateText.Fill(selectionReason));
@@ -1956,7 +1987,8 @@ namespace CosmicShore.UI
         {
             // Jade is the ordinary default AND what MenuServerPlayerVesselInitializer resets every
             // player to on spawn, so it is the one value that is already true without asking.
-            var domain = _weeklyChallengeLocked ? _weeklyChallengeDomain : Domains.Jade;
+            var domain = _weeklyChallengeLocked ? _weeklyChallengeDomain
+                : DomainSetByChallenge ? _hostChallengeDomain : Domains.Jade;
 
             if (config != null)
                 config.SelectedDomain = domain;
@@ -1995,12 +2027,12 @@ namespace CosmicShore.UI
             return null;
         }
 
-        void HandleDomainSelected(Domains domain)
+        void HandleDomainSelected(Domains domain, OwnDomainPick by = OwnDomainPick.Press)
         {
             // The challenge's terms are not negotiable. The tiles are already non-interactable, so
             // this only catches a tap that arrives some other way (a gamepad Submit landing on a
             // dimmed tile, a stray inspector onClick). Nor is a team the mode cannot seat ever picked or placed on.
-            if (_weeklyChallengeLocked || !CardSeatsTeam(domain)) return;
+            if (DomainSetByChallenge || !CardSeatsTeam(domain)) return;
 
             // Armed Add AI mode captures the tap: the tile names WHERE the bot goes, not where
             // the local player goes. Host-only by construction (_addAiArmed can only arm on the
@@ -2016,7 +2048,7 @@ namespace CosmicShore.UI
             // the tile must not highlight - the UI shown to the player always matches the
             // server's truth (chip movement is already NetDomain-event-driven).
             var player = ResolveLocalOwnedPlayer();
-            if (player == null) { ParkDomainPick(domain); return; }   // sent once the Player resolves (E-9befe1d612)
+            if (player == null) { ParkDomainPick(domain, by); return; }   // sent once the Player resolves (E-9befe1d612)
             _hasPendingDomainPick = false;   // this pick supersedes a parked one
 
             if (config != null)
@@ -2027,6 +2059,7 @@ namespace CosmicShore.UI
             // fires on every client (including the host) and triggers the surgical
             // reparent in HandlePlayerDomainChanged. No refresh-everything-each-event.
             player.RequestSetDomain_ServerRpc(domain);
+            NoteOwnDomainPick(by, domain);
 
             SyncGameDataDomain();
             RefreshTileVisibility();
@@ -2562,6 +2595,7 @@ namespace CosmicShore.UI
                 SpawnChipForPlayer(p,
                     NetworkManager.Singleton ? NetworkManager.Singleton.LocalClientId : 0UL,
                     PlayerDataService.Instance);
+                RefreshRoster();   // the default AI seats answer this move too, chip or no chip
                 RefreshStartAvailability();
                 return;
             }
@@ -2678,7 +2712,7 @@ namespace CosmicShore.UI
                 // The ONE exception is a weekly challenge, where the domain is part of the fixed
                 // ask like the intensity - and there the tiles are dimmed precisely BECAUSE the
                 // choice has already been made, which is the honest reading.
-                item.SetInteractable(!_weeklyChallengeLocked);
+                item.SetInteractable(!DomainSetByChallenge);
                 item.SetSelected(item.Domain == selected);
             }
         }
@@ -2720,7 +2754,8 @@ namespace CosmicShore.UI
                     _selectedGame.MaxSeats,
                     CurrentPartyHumanCount,
                     config.DomainCount,
-                    (int)config.AIDifficulty);
+                    (int)config.AIDifficulty,
+                    _weeklyChallengeLocked ? (int)_weeklyChallengeDomain : 0);
             }
 
             // Local: spawn chips (after the server reset to Jade) and refresh the tiles the panel
@@ -2750,6 +2785,7 @@ namespace CosmicShore.UI
                 arcadeConfigSyncManager.NotifyConfigClosed();
 
             _isClientMode = false;
+            _weeklyChallengeLocked = false;   // the challenge's terms end with its card
 
             // Clear stale state so the modal never reopens showing a
             // previously-selected game (e.g. after returning from a game scene).
@@ -2816,6 +2852,13 @@ namespace CosmicShore.UI
             {
                 CSDebug.LogVerbose(CSLogChannel.ArcadeLaunch,
                     "[ArcadeConfigModal] Start refused - every pilot is on one team.");
+                return;
+            }
+
+            if (IsSharedColourLobby())
+            {
+                CSDebug.LogVerbose(CSLogChannel.ArcadeLaunch,
+                    "[ArcadeConfigModal] Start refused - two pilots share a colour in a mode with no teams.");
                 return;
             }
 
@@ -2920,7 +2963,8 @@ namespace CosmicShore.UI
             // own, and any close that is not marked as a launch now broadcasts a dismissal.
             _launching = true;
 
-            bool shouldLaunch = ShouldLocalPlayerLaunch(hostConnectionData, arcadeConfigSyncManager != null);
+            bool shouldLaunch = IsLaunchAuthority();
+            var shown = ShownTerms();   // read before the sync below touches anything
 
             // The setup that is about to fly is the one to remember - written here, before the
             // config below is reset, and never on a mere ready press (a pilot who readies and
@@ -2954,7 +2998,9 @@ namespace CosmicShore.UI
             // this, clients sit on the menu/modal with no transition visual
             // until the network scene load arrives.
             CSDebug.LogVerbose(CSLogChannel.NetworkFlow, $"[FLOW-2] [ArcadeConfigModal] Calling gameData.InvokeGameLaunch() (launchAuthority={shouldLaunch})");
+            var launched = shouldLaunch ? LaunchedTerms() : null;
             gameData.InvokeGameLaunch();
+            RecordLaunch(shown, launched);
 
             // Clear runtime state so it can't resurface after returning to menu
             _selectedGame = null;
@@ -3007,7 +3053,7 @@ namespace CosmicShore.UI
             // override applied for a challenge has to be handed back when the next ordinary card
             // opens, or Add AI is gone from every card after it.
             _activePanel.SetAddAIAvailable(!weekly);
-            _activePanel.SetLeaderboardAvailable(weekly);
+            _activePanel.SetLeaderboardAvailable(DomainSetByChallenge);   // and the header's eyebrow: a guest reads it too
 
             RefreshStartAvailability();
 
@@ -3188,6 +3234,9 @@ namespace CosmicShore.UI
 
             _isClientMode = true;
             _launching = false;
+            _weeklyChallengeLocked = false;   // this machine's own challenge, never the host's: a guest only mirrors
+            _hostChallengeDomain = arcadeConfigSyncManager
+                ? (Domains)arcadeConfigSyncManager.CurrentLobby.ChallengeDomain : default;
             // A generation this guest has never drawn is a NEW lobby: the one moment its own
             // remembered domain should be re-picked. A re-draw of the same lobby (the guest
             // tapping the card to get back in) must not override a pick made since.
@@ -3228,6 +3277,7 @@ namespace CosmicShore.UI
 
             BuildAvailableShips(game);
             InitializeGameMetaView(game);
+            ApplyWeeklyChallengePresentation();   // undresses a panel this guest last opened as a challenge
             ApplyAIDifficultyPresentation();
             InitializeConfigControls(game);
             RefreshSwitchbackSeedPicker();

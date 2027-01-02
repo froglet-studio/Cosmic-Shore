@@ -67,7 +67,7 @@ namespace CosmicShore.Gameplay
         {
             var world = PickedWorld();
             if (world == null) return null;
-            var own = CellConfigs is { Count: > 0 } ? CellConfigs[0] : null;
+            var own = ConfigAt(0);
             return WorldLibrarySO.Load().ConfigFor(WorldMode, world, own);
         }
 

@@ -7,7 +7,7 @@ namespace CosmicShore.Utility
     /// The look-back view: the gameplay camera moves to the mirror of its own follow offset —
     /// the same distance AHEAD of the vessel that it normally sits behind it — and keeps
     /// looking at the ship, so the pilot sees their own nose against everything that is
-    /// chasing them. Toggled by <see cref="RearViewGesture"/> (C, or D-pad down).
+    /// chasing them. Up while <see cref="RearViewGesture"/> is held (C, or D-pad down).
     ///
     /// <para>It replaces the picture-in-picture rear view (<c>Pip</c> / <c>PipUI</c> /
     /// <c>PipCamera.prefab</c>), which showed the same information in a 300x150 corner panel at
@@ -35,7 +35,7 @@ namespace CosmicShore.Utility
     /// keeps working while the rear view is up — the zoom-out ability
     /// (<c>ZoomOutAction</c>, <c>CameraZoomFollowScaleProvider</c>), adaptive zoom, the
     /// skimmer's camera-scaling prism effect, and a mid-flight vessel swap re-applying its own
-    /// <c>CameraSettingsSO</c>. Had the toggle written a mirrored offset instead, the first of
+    /// <c>CameraSettingsSO</c>. Had the flip written a mirrored offset instead, the first of
     /// those to fire would have written a negative z back and silently dropped the pilot out of
     /// the rear view with nothing to explain it.</para>
     ///
@@ -56,10 +56,11 @@ namespace CosmicShore.Utility
     {
         static Transform _targetKey;
         static bool _engaged;
+        static bool _heldThisFrame;
         static CustomCameraController _appliedController;
         static bool _warnedNoCameraManager;
 
-        /// <summary>True while the pilot has asked to look behind them.</summary>
+        /// <summary>True while the pilot is holding the look-back.</summary>
         public static bool IsEngaged => _engaged;
 
         /// <summary>True while the rear vantage is actually being applied to a camera.</summary>
@@ -68,8 +69,7 @@ namespace CosmicShore.Utility
         /// <summary>
         /// Bind the local pilot's vessel. The ONLY callers are <c>VesselController.Initialize</c>
         /// and <c>ChangePlayer</c> under <c>IPlayer.IsLocalPilot</c>. Re-binding always lands
-        /// FORWARD-facing: a fresh vessel, a new round or a mid-match hull swap must not inherit
-        /// a rear view the pilot asked for on a ship they are no longer flying.
+        /// FORWARD-facing; a pilot still holding the look-back gets it back on the next frame.
         /// </summary>
         public static void SetTarget(Transform key)
         {
@@ -94,11 +94,19 @@ namespace CosmicShore.Utility
             SetEngaged(false);
         }
 
-        /// <summary>Flip between the forward and rear vantage. Raised by the gesture.</summary>
-        public static void Toggle() => SetEngaged(!_engaged);
+        /// <summary>
+        /// Look back for THIS frame. The gesture's poller calls it every frame the button is down;
+        /// the first frame nobody does, the view returns forward. A lease rather than an on/off
+        /// pair because the poller stops running when the game pauses, the window loses focus or
+        /// the pilot's input is paused - a release that happens then is never seen by anyone.
+        /// </summary>
+        public static void Hold()
+        {
+            _heldThisFrame = true;
+            if (!_engaged) SetEngaged(true);
+        }
 
-        /// <summary>Set the vantage directly. Idempotent, so "tell it again" is always safe.</summary>
-        public static void SetEngaged(bool engaged)
+        static void SetEngaged(bool engaged)
         {
             _engaged = engaged;
             Apply();
@@ -194,6 +202,7 @@ namespace CosmicShore.Utility
             // session would otherwise park the camera ahead of a vessel that no longer exists.
             _targetKey = null;
             _engaged = false;
+            _heldThisFrame = false;
             _appliedController = null;
             _warnedNoCameraManager = false;
 
@@ -219,7 +228,12 @@ namespace CosmicShore.Utility
 
             void LateUpdate()
             {
-                using (s_lateUpdate.Auto()) Apply();
+                using (s_lateUpdate.Auto())
+                {
+                    if (!_heldThisFrame) _engaged = false;
+                    _heldThisFrame = false;
+                    Apply();
+                }
             }
 
             void OnDisable()

@@ -182,6 +182,10 @@ namespace CosmicShore.UI
 
         protected virtual void Start()
         {
+            // Until the connecting screen is done (HandleClientReady), Escape / Select must not stop the clock the
+            // arena builds on.
+            CosmicShore.Core.PauseSystem.BeginMatchLoad();
+
             SubscribeToEvents();
 
             EnsureReadyButtonWiring();
@@ -338,7 +342,7 @@ namespace CosmicShore.UI
             // Two paused-ness tests, because the multiplayer overview never freezes time:
             // OnClickMultiplayerPauseButton pauses only the local player's input, so PauseSystem
             // alone would let a second Escape re-invoke the button on an already-open panel.
-            if (CosmicShore.Core.PauseSystem.Paused) return;
+            if (CosmicShore.Core.PauseSystem.Paused || CosmicShore.Core.PauseSystem.HeldForLoad) return;
             // `?.` on an interface reference skips Unity's destroyed-object check, so a Player torn
             // down by a replay's scene reload passed it and threw every frame. Test it as an Object.
             var localPlayer = gameData != null ? gameData.LocalPlayer : null;
@@ -752,6 +756,9 @@ namespace CosmicShore.UI
                     // The nucleus: control is decided only by mass laid inside it, and every
                     // wave hatched under a claim is the score. Hidden while you are inside it.
                     return CreateProviderComponent<BroodRushObjectiveProvider>("ObjectiveProvider_BroodRush");
+                case GameModes.Hotseat:
+                    // The same question, "which way is the nucleus?", with the same hide inside it.
+                    return CreateProviderComponent<BroodRushObjectiveProvider>("ObjectiveProvider_Hotseat");
                 case GameModes.Scurry:
                     // Rampage's provider: the nearest collectable MANAGED crystal. Scurry's
                     // crystals are neutral and manager-spawned, so this names exactly the
@@ -781,6 +788,7 @@ namespace CosmicShore.UI
 
         protected virtual void OnDisable()
         {
+            CosmicShore.Core.PauseSystem.EndMatchLoad();
             UnsubscribeFromEvents();
 
             _lifecycleCts?.Cancel();
@@ -896,6 +904,7 @@ namespace CosmicShore.UI
                     finally
                     {
                         PrismTrailBuilder.SetLoadGateHolding(false);
+                        CosmicShore.Core.PauseSystem.EndMatchLoad();
                     }
                 }
                 else
@@ -912,6 +921,7 @@ namespace CosmicShore.UI
                     finally
                     {
                         PrismTrailBuilder.SetLoadGateHolding(false);
+                        CosmicShore.Core.PauseSystem.EndMatchLoad();
                     }
 
                     // Announce this machine's build even with no panel to draw it: a PEER's panel

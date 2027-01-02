@@ -6,7 +6,7 @@
 |---|---|---|
 | **Crash Detector** | *Why did my editor die?* — even when Unity itself never got to say | `Logs/CrashDetector/` (machine-local, gitignored) |
 | **Bug Ledger** (no window, no question: new errors and captures go to Claude by themselves after a play test) | *What is broken right now, and is the fix actually proven?* | `BugLedger/local/` (gitignored live store) → sent to the sender's own `bugledger/<user>` branch |
-| **Compile Timing** | *What does an edit cost?* — compile + domain-reload seconds, and which assemblies rebuilt | `Logs/CompileTiming/` (machine-local, gitignored) |
+| **Compile Timing** | *What does an edit cost?* — compile + domain-reload seconds, seconds until the editor is usable again, and which assemblies rebuilt | `Logs/CompileTiming/` (machine-local, gitignored) |
 | **Report On-Screen UI** (menu item, not a tab) | *What is that thing covering my screen?* — every enabled `Graphic` ≥2% of the display, biggest first | nothing — console + clipboard |
 
 ## Report On-Screen UI
@@ -333,7 +333,10 @@ staged change untouched.)
 **Fixes come back the same way.** `bug_ledger.py mark-fixed <id> --note … [--commit <sha>]` (default
 HEAD; push the fix first) rewrites the issue as VALIDATING with `fixCommit` on every
 `origin/bugledger/*` branch that carries it — same throwaway-index technique, held by
-`--self-test` with a negative control. The editor syncs at load and before every send, and adopts
+`--self-test` with a negative control. The editor syncs when it opens, then after a script reload
+once this checkout's HEAD has moved (a pull) or `BugLedgerSettings.FixSyncMinutes` (default 15)
+have passed, and before every send (until 2026-12-28 it synced after every reload, which started
+git on each compile). It adopts
 the fix (`BugLedger.AdoptPublishedFix`) **only once `fixCommit` is in its HEAD** — play runs on code
 without the fix must never credit it. Until then a send keeps Claude's claim on the branch instead
 of overwriting it. Then the lifecycle above runs unseen: clean play runs close it, a recurrence

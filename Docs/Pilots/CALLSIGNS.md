@@ -28,6 +28,16 @@ in a scrolled column. FLUME (18) has its sight too: `FlumeSight` traces every li
 account's crew: a name, human plus two animals, a faction, a homeworld, a backstory and a growing chronicle, on one
 callsign. A squad seat and the Hangar seat hold the person; the match still plays the callsign.
 
+**Built 2026-12-29 (Yash, `claude/skim-race-env-colour-pilot`, unverified in the editor): NEEDLE, and a mode that
+seats its sight.** `NeedleSight` marks every drawn race ring (`RaceGateRing.Live`) and Scarab switch
+(`ScarabSwitch.Live`) with a halo the size of its mouth, in its owner's domain colour, another domain's at
+`needleRivalDim` (0.35); goals have no live list yet. `CallsignSet.objectiveSights` (rows in
+`author_callsign_assets.py` `OBJECTIVE_SIGHTS`) names, per game mode, the sight seated for the local pilot whatever
+the Hangar seat holds: Skim Race and Scarab Rally seat NEEDLE, so LB lights the rings a Time game asks the pilot to
+thread. The Hangar seat is not written and a squad's seat is untouched. **This puts a mode above the player's own
+pilot choice in the listed modes: queued for Garrett's `/approve`.** Sixteen of the eighteen sights are built
+(RAMPART and HORNET wait on per-instance prism states).
+
 **Decided since (Garrett, 2026-10-28): a pilot is a person layered on a callsign.** The eighteen `PilotSO`s above are
 the **callsigns**: the ability and the sight, shared by every crew. A pilot in your Ark crew is a unique person (name,
 story, race, faction) who carries one callsign, so two crews can each have a VOLT who are different people. A crew
@@ -188,7 +198,7 @@ never as 2D text or a ring on the screen.
 |---|---|---|
 | **LB** (hold) | the pilot's sight | **built 2026-10-27** (`PilotSightGesture`, keyboard V) |
 | **RB** | grab and activate the payload | **built 2026-10-27** (`InputEvents.PayloadAction`, keyboard E) |
-| **D-pad down** | look-back camera | **moved here 2026-10-27** (`RearViewGesture`, was LB + RB together) |
+| **D-pad down** (hold) | look-back camera | **moved here 2026-10-27** (`RearViewGesture`, was LB + RB together); held since 2026-12-31, a toggle before |
 | D-pad left / right | swap hulls (`PilotSwap`) | shipped |
 | **Y** | the three abilities that were on RB | **moved here 2026-10-27** |
 

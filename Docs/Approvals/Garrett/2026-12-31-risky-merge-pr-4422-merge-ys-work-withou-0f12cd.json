@@ -1,0 +1,61 @@
+{
+  "id": "2026-12-31-risky-merge-pr-4422-merge-ys-work-withou-0f12cd",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-31T16:35:35+00:00",
+  "area": "risky merges",
+  "summary": "Risky merge PR #4422 (merge(Ys-work, without sign-in): Grizzly plant and pop, Scarab Rally on Track Forge laps, party and freeze fixes (protocol 61), waiting cells out of Assets/) went in without waiting for you.",
+  "why": "merged past a review rule (no approving review): no approving review; vessel kit numbers (abilities, stats, element maps, hull prefabs): Assets/Resources/ElementalAbilityMaps/Grizzly.asset, Assets/_Prefabs/Spacevessels/Grizzly.prefab, Assets/_SO_Assets/VesselActions/Grizzly/GrizzlyTriggerBombConfig.asset; multiplayer wire format (NetworkConfig.ProtocolVersion): Assets/_Prefabs/CORE/NetworkManager.prefab",
+  "branch": "claude/gallant-keller-634xjt",
+  "pr": 4422,
+  "commit": "4cf995f0b",
+  "paths": [
+    ".claude/skills/ability-icon/references/LESSONS.md",
+    ".claude/skills/cell-maker/SKILL.md",
+    ".claude/skills/ecology/SKILL.md",
+    ".claude/skills/flora/SKILL.md",
+    ".claude/skills/labmaker/CATALOG.md",
+    ".claude/skills/multiplayer/SKILL.md",
+    ".claude/skills/shapeshifter/SKILL.md",
+    ".claude/skills/ship/SKILL.md",
+    ".github/workflows/bleeding-edge-guard.yml",
+    "Assets/Resources/ElementalAbilityMaps/Grizzly.asset",
+    "Assets/Resources/PrismLayouts/SpawnableBoneyard_3c20d35d99887454.bytes",
+    "Assets/Resources/PrismLayouts/SpawnableBoneyard_3c20d35d99887454.bytes.meta",
+    "Assets/Resources/PrismLayouts/SpawnableBoneyard_9bc627514ba85502.bytes",
+    "Assets/Resources/PrismLayouts/SpawnableBoneyard_9bc627514ba85502.bytes.meta",
+    "Assets/Resources/PrismLayouts/SpawnableBoneyard_b25465092feaf5a4.bytes",
+    "Assets/Resources/PrismLayouts/SpawnableBoneyard_b25465092feaf5a4.bytes.meta",
+    "Assets/Resources/PrismLayouts/SpawnableGarland_a1566e6511c72c0b.bytes",
+    "Assets/Resources/PrismLayouts/SpawnableHarvest_9d9e5e97a85a1ba5.bytes",
+    "Assets/Resources/PrismLayouts/SpawnableHarvest_beeaf0773f5fb727.bytes",
+    "Assets/Resources/PrismLayouts/SpawnableHarvest_cd82d4c56a8af441.bytes",
+    "Assets/Resources/PrismLayouts/SpawnableHarvest_fd8ae1c5145877a5.bytes",
+    "Assets/Resources/PrismLayouts/SpawnableJackstraw_0aa28a6169093ffd.bytes",
+    "Assets/Resources/PrismLayouts/SpawnableJackstraw_77aead8fe58d573e.bytes",
+    "Assets/Resources/PrismLayouts/SpawnableJackstraw_e009eef158d30dc4.bytes",
+    "Assets/Resources/PrismLayouts/SpawnableJackstraw_eae0e65c30c98980.bytes",
+    "Assets/Resources/PrismLayouts/SpawnableShatterplane_0f2b746492752d0a.bytes",
+    "Assets/Resources/PrismLayouts/SpawnableShatterplane_8327a690ae507167.bytes",
+    "Assets/Resources/PrismLayouts/SpawnableShatterplane_86d6c366dfe1f8f3.bytes",
+    "Assets/Resources/PrismLayouts/SpawnableShatterplane_903cf3c8b1d7b9ea.bytes",
+    "Assets/_Graphics/Icons/AbilityIcons/Grizzly/Grizzly_SafeDetonation.png"
+  ],
+  "risky": [
+    {
+      "key": "ruleset-bypass",
+      "name": "merged past a review rule (no approving review)",
+      "detail": "no approving review"
+    },
+    {
+      "key": "vessel-kit",
+      "name": "vessel kit numbers (abilities, stats, element maps, hull prefabs)",
+      "detail": "Assets/Resources/ElementalAbilityMaps/Grizzly.asset, Assets/_Prefabs/Spacevessels/Grizzly.prefab, Assets/_SO_Assets/VesselActions/Grizzly/GrizzlyTriggerBombConfig.asset"
+    },
+    {
+      "key": "protocol",
+      "name": "multiplayer wire format (NetworkConfig.ProtocolVersion)",
+      "detail": "Assets/_Prefabs/CORE/NetworkManager.prefab"
+    }
+  ]
+}

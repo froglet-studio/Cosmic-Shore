@@ -498,8 +498,9 @@ ECOLOGY_STEPS_A_SECOND = 20  # the lab's controller steps a game second (its tim
 
 
 def shapes_asset(forms):
-    ref = lambda g: f"{{fileID: 11400000, guid: {g}, type: 2}}" if g else "{fileID: 0}"
-    rows = "".join(f"  - Form: {name}\n" + "".join(f"    {e}: {ref(g.get(e))}\n" for e in ELEMENTS)
+    # by KEY, in the order Charge, Mass, Space, Time (ShapeshifterLibraryAsset.Species): as references these rows loaded
+    # 29,700 files with any world that has a shapeshifter in it (Docs/ON_DEMAND_ASSETS.md)
+    rows = "".join(f"  - Form: {name}\n    ElementKeys:\n" + "".join(f"    - {g.get(e, '')}\n" for e in ELEMENTS)
                    for name, g in species_rows(forms))
     return arboretum.HEADER % (guid("script:ShapeshifterLibraryAsset"), "Shapeshifter Shapes") + (
         f"  library: {{fileID: 4900000, guid: {meta_guid(LIBRARY)}, type: 3}}\n"
@@ -562,7 +563,7 @@ def free_config(e, name, population, synced=True):
     t = sub1(t, r"^  Element: .*$", f"  Element: {ELEMENT_ID[e]}", name)
     # No body scale here: a shapeshifter's size is its FORM's, in its element (the library's element scales, applied
     # by ShapeshifterFauna every frame), so the donor's own is taken out and the prefab's 1 stands under it.
-    t = re.sub(r"(?m)^    (BaseBodyScale|HeartWorldScale): .*\n", "", t)
+    t = re.sub(r"(?m)^    (BaseBodyScale|MaxShieldedPrismSize|HeartWorldScale): .*\n", "", t)
     if not re.search(r"(?m)^  Variant:\n    \w", t):
         t = sub1(t, r"^  Variant:\n", "  Variant:\n    Enabled: 0\n", name)
     return network_synced(t, name, synced)
@@ -859,7 +860,7 @@ def verify(out, forms, colonies, st):
 
 
 def listed():
-    return guid(f"cell:{PREFIX} Cell Config") in read(MENU_SCENE)
+    return arboretum.listed_in_menu(guid(f"cell:{PREFIX} Cell Config"))
 
 
 def report(forms, colonies, st):
@@ -896,7 +897,7 @@ def main():
     if args.check:
         drift = [p for p, text in out.items() if not exists(p) or read(p) != text]
         if not listed():
-            drift.append(f"{MENU_SCENE} (Cell.CellConfigs)")
+            drift.append(f"{arboretum.MENU_CATALOG} (does not list the cell)")
         if drift or problems:
             print("\nFAIL")
             for p in problems:
@@ -920,10 +921,8 @@ def main():
     if listed():
         print("  Cell Selector: already listed in Menu_Main")
     else:
-        text = open(os.path.join(REPO, MENU_SCENE), encoding="utf-8", newline="").read()
-        with open(os.path.join(REPO, MENU_SCENE), "w", encoding="utf-8", newline="") as fh:
-            fh.write(arboretum.scene_patch(text, guid(f"cell:{PREFIX} Cell Config")))
-        print("  Cell Selector: appended to Menu_Main's Cell.CellConfigs")
+        arboretum.list_in_menu(guid(f"cell:{PREFIX} Cell Config"))
+        print(f"  Cell Selector: appended to {arboretum.MENU_CATALOG}")
     return 0
 
 

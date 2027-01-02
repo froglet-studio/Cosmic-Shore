@@ -311,7 +311,7 @@ namespace CosmicShore.Gameplay
             var valid = new List<SpawnMatrixToyDefinitionSO.FaunaSpecies>();
             if (_def && _def.Fauna != null)
                 foreach (var entry in _def.Fauna)
-                    if (entry?.ElementConfigs is { Length: > 0 }) valid.Add(entry);
+                    if (entry is { HasConfigs: true }) valid.Add(entry);   // not ElementConfigs: that loads the creatures
             return valid;
         }
 

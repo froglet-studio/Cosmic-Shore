@@ -3,8 +3,8 @@ using UnityEngine.InputSystem;
 namespace CosmicShore.Gameplay
 {
     /// <summary>
-    /// "Look behind me." The gesture that flips the gameplay camera to the rear vantage and
-    /// back — <b>C</b> on the keyboard, or <b>D-pad down</b> on a pad.
+    /// "Look behind me." HELD, not toggled: the gameplay camera is on the rear vantage for
+    /// exactly as long as <b>C</b> (keyboard) or <b>D-pad down</b> (pad) is held.
     ///
     /// <para>One predicate, in one place, for the same reason <see cref="OverviewGesture"/> is:
     /// the view a pilot gets is a property of the PLATFORM, not of a vessel or a mode, so the
@@ -13,10 +13,10 @@ namespace CosmicShore.Gameplay
     /// already local-pilot gated and pause gated — a remote replica, an AI hull and a paused
     /// game cannot fire it.</para>
     ///
-    /// <para><b>It fires on the press EDGE and carries no state.</b> <c>wasPressedThisFrame</c>
-    /// cannot re-fire while the button is held, and a remembered was-held-last-frame flag could
-    /// survive a scene load, a device swap or an editor play-mode exit and desynchronise the
-    /// toggle from what the player is holding.</para>
+    /// <para><b>It reads the live button and carries no state.</b> A remembered flag could survive
+    /// a scene load, a device swap or an editor play-mode exit and disagree with what the player
+    /// is holding. Letting go is <c>VesselRearView.Hold</c>'s job: it lapses on any frame nobody
+    /// renews it, so a pause mid-hold cannot leave the camera facing backwards.</para>
     ///
     /// <para><b>Why D-pad down</b> (Garrett, 2026-10-27). It was LB + RB together until the
     /// shoulders were given to the pilot: LB opens the pilot's vision and RB grabs the payload
@@ -31,15 +31,13 @@ namespace CosmicShore.Gameplay
     /// </summary>
     public static class RearViewGesture
     {
-        public static bool RequestedThisFrame()
+        public static bool Held()
         {
             var keyboard = Keyboard.current;
-            if (keyboard != null && keyboard.cKey.wasPressedThisFrame) return true;
+            if (keyboard != null && keyboard.cKey.isPressed) return true;
 
             var pad = Gamepad.current;
-            if (pad == null) return false;
-
-            return pad.dpad.down.wasPressedThisFrame;
+            return pad != null && pad.dpad.down.isPressed;
         }
     }
 }

@@ -116,6 +116,16 @@ LADDERS = {
 }
 
 
+# The hunter sets the Rhino's throttle (2026-12-28, BULLRUSH.md "Why the AI stops goring"): flat out at 1400 u/s it
+# never met a rival in the 680 u heap. Slow (0.2 of top speed, 280 u/s) to turn, run out, refuel or wait; open once the
+# nose is within 15 degrees of the run point on a charge, so it arrives faster than a prey that is turning (the gore's
+# faster-than-victim rule). One setting for every AI level: difficulty edits what the hunter believes (the ladders
+# above), never its throttle (vessel-ai skill, rule 2).
+AI_TURN_THROTTLE = 0.2
+AI_CHARGE_THROTTLE = 1.0
+AI_CHARGE_ALIGN_DEGREES = 15.0
+
+
 def ladder_yaml(name):
     return f"  {name}:\n" + "".join(f"  - {lib.num(float(v))}\n" for v in LADDERS[name][0])
 
@@ -127,8 +137,12 @@ g.emit_asset("Assets/_SO_Assets/Games/BullrushSettings.asset", G_ASSET["Bullrush
   clearingFill: 0.5
   crystalRegrowSeconds: 8
   crystalSeed: 121
-""" + "".join(ladder_yaml(n) for n in LADDERS) + """  aiOvershoot: 140
+""" + "".join(ladder_yaml(n) for n in LADDERS) + f"""  aiOvershoot: 140
   aiHumanFocus: 2
+  aiGovernsThrottle: 1
+  aiTurnThrottle: {lib.num(AI_TURN_THROTTLE)}
+  aiChargeThrottle: {lib.num(AI_CHARGE_THROTTLE)}
+  aiChargeAlignDegrees: {lib.num(AI_CHARGE_ALIGN_DEGREES)}
 """)
 
 # ── 4. Arcade card ───────────────────────────────────────────────────────────
@@ -283,9 +297,18 @@ for name, (values, harder) in LADDERS.items():
         errors.append(f"{name}: not monotone toward harder ({values})")
 settings_cs = g.read(f"{AR}/Jackstraw/JackstrawSettingsSO.cs")
 for name in list(LADDERS) + ["crystalsPerClearing", "clearingFill", "crystalRegrowSeconds", "crystalSeed",
-                             "aiOvershoot", "aiHumanFocus", "progressSampleSeconds"]:
+                             "aiOvershoot", "aiHumanFocus", "progressSampleSeconds", "aiGovernsThrottle",
+                             "aiTurnThrottle", "aiChargeThrottle", "aiChargeAlignDegrees"]:
     if name not in settings_cs:
         errors.append(f"JackstrawSettingsSO no longer has '{name}' - BullrushSettings authors it")
+
+if not 0 < AI_TURN_THROTTLE < AI_CHARGE_THROTTLE <= 1:
+    errors.append("the hunter must turn slower than it charges (AI_TURN_THROTTLE < AI_CHARGE_THROTTLE <= 1)")
+if "public bool aiGovernsThrottle;" not in settings_cs:
+    errors.append("JackstrawSettingsSO.aiGovernsThrottle must default to OFF: only Bullrush's asset switches it on")
+jackstraw_settings = g.read("Assets/_SO_Assets/Games/JackstrawSettings.asset")
+if "aiGovernsThrottle: 1" in jackstraw_settings:
+    errors.append("JackstrawSettings.asset governs the throttle - that is Bullrush's switch, not the Thresher's")
 
 if scene is not None:
     for name, gd in {**G_SCRIPT, "BullrushSettings": G_ASSET["BullrushSettings"],
