@@ -8775,6 +8775,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 It Is About Nine Miles if You Pull It, He Has Gone Up for the Milk, Has Anybody Seen the Big Pole, It Is Always Ten to Two Over There, It Goes With the Lake, The Ones on the South Side Are First (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "It Is About Nine Miles if You Pull It, He Has Gone Up for the Milk, Has Anybody Seen the Big Pole, It Is Always Ten to Two Over There, It Goes With the Lake, The Ones on the South Side Are First". Never run in Unity. Toy Box, Cell Selector.
+
+1. **It Is About Nine Miles if You Pull It**: Along the thread inside the reel, and off with the loose end
+2. **He Has Gone Up for the Milk**: Up one flight a step at a time, across the top and down the other
+3. **Has Anybody Seen the Big Pole**: In under the hem and round between the poles
+4. **It Is Always Ten to Two Over There**: Round the face from breakfast to supper, under the hands
+5. **It Goes With the Lake**: Along the string from the smallest to the big one, round each hill
+6. **The Ones on the South Side Are First**: In and out of the slats, up one of the streets
+7. Frame rate in each with the plants grown.
+
 ## 🔴 You Get Used to It by the Post Office, Whoever Is on the Bottom, Do Not Sneeze, It Is Colder in the Next One, I Will Just Have the Lake, It Was for the Jubilee, It Is Only Ever in One Place (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "You Get Used to It by the Post Office, Whoever Is on the Bottom, Do Not Sneeze, It Is Colder in the Next One, I Will Just Have the Lake, It Was for the Jubilee, It Is Only Ever in One Place". Never run in Unity. Toy Box, Cell Selector.

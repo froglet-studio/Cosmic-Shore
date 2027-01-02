@@ -14186,6 +14186,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**It Is About Nine Miles if You Pull It, He Has Gone Up for the Milk, Has Anybody Seen the Big Pole, It Is Always Ten to Two Over There, It Goes With the Lake, The Ones on the South Side Are First** (2026-12-25), six cells:
+
+- **It Is About Nine Miles if You Pull It**: A country as wide as a road, wound nine times round a cotton reel, with one end loose and everybody walking along it to the needle.
+- **He Has Gone Up for the Milk**: Thirteen steps up each side of the world, a field and a village on every one, and a ball that has been coming down since dinner time.
+- **Has Anybody Seen the Big Pole**: A range of mountains that is a tent: snow on top, hollow inside, a pole up every peak, and a band on under it for as long as they hold.
+- **It Is Always Ten to Two Over There**: A clock face on each side of the world with a country between every hour: breakfast in one, asleep in another, and both hands at ten to two.
+- **It Goes With the Lake**: Fifteen hills threaded on a string round the world, biggest in the middle, a village on every one, and two people at the clasp.
+- **The Ones on the South Side Are First**: A trellis round the sky with six streets climbing it out of their pots, houses coming out along them, and her up a ladder with the string.
+
 **You Get Used to It by the Post Office, Whoever Is on the Bottom, Do Not Sneeze, It Is Colder in the Next One, I Will Just Have the Lake, It Was for the Jubilee, It Is Only Ever in One Place** (2026-12-25), six cells:
 
 - **You Get Used to It by the Post Office**: A street round the inside of one great hoop, houses and cars and lamps and all, with everybody's feet on the road and a jelly on its way down.
