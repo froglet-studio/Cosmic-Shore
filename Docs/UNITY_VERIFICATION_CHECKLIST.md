@@ -9526,6 +9526,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 The Snow Falls Off It in the Spring, Feet First, Please, It Had a Bit of Snow on the Handle, The Ferry Comes Down at Ten, Wipe Your Feet, You Are a Cloud, We Do Not Know Who Lives Underneath (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "The Snow Falls Off It in the Spring, Feet First, Please, It Had a Bit of Snow on the Handle, The Ferry Comes Down at Ten, Wipe Your Feet, You Are a Cloud, We Do Not Know Who Lives Underneath". Never run in Unity. Toy Box, Cell Selector.
+
+1. **The Snow Falls Off It in the Spring**: Up the inside of a rope and in between the points
+2. **Feet First, Please**: In at a bend and all the way round the inside, and mind the post
+3. **It Had a Bit of Snow on the Handle**: Round inside the stand between the folds, then up over the handles
+4. **The Ferry Comes Down at Ten**: Low over the sea between the boats, then under it past the legs
+5. **Wipe Your Feet, You Are a Cloud**: Round the stand through the clouds, and up the post to the knob
+6. **We Do Not Know Who Lives Underneath**: Along the gutter between two rows, then down through and find the piano
+7. Frame rate in each with the plants grown.
+
 ## 🔴 If It Breaks You Have to Marry Him, Take Your Shoes Off for the Third One, It Has Been About to Since Tuesday, We Have Got a Blue and a Blue, Something Moved, Yours Has Got a Swing (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "If It Breaks You Have to Marry Him, Take Your Shoes Off for the Third One, It Has Been About to Since Tuesday, We Have Got a Blue and a Blue, Something Moved, Yours Has Got a Swing". Never run in Unity. Toy Box, Cell Selector.

@@ -14195,6 +14195,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**The Snow Falls Off It in the Spring, Feet First, Please, It Had a Bit of Snow on the Handle, The Ferry Comes Down at Ten, Wipe Your Feet, You Are a Cloud, We Do Not Know Who Lives Underneath** (2026-12-25), six cells:
+
+- **The Snow Falls Off It in the Spring**: Fifteen mountains hung upside down from the ceiling of the sky, snow on the points, with villages in between that let down very long ropes.
+- **Feet First, Please**: A town in one long pipe that goes twice round the world, homes in the bends with the roof off, and people sat down going to work.
+- **It Had a Bit of Snow on the Handle**: Nine mountains folded up like wet umbrellas, points down in a stand round the world, with a walking stick, a tray and a goat.
+- **The Ferry Comes Down at Ten**: A sea stretched tight on thirty-six springs, with nine boats that have gone up and not come down yet, a whale, and everybody's shoes along the edge.
+- **Wipe Your Feet, You Are a Cloud**: The clouds hung up on a hat stand when they come in, one to a peg, a puddle under each, and one peg with nothing on it.
+- **We Do Not Know Who Lives Underneath**: Three rows of rooftops all the way round the world, chimneys as big as churches, washing across the street, and a piano somewhere underneath.
+
 **If It Breaks You Have to Marry Him, Take Your Shoes Off for the Third One, It Has Been About to Since Tuesday, We Have Got a Blue and a Blue, Something Moved, Yours Has Got a Swing** (2026-12-25), six cells:
 
 - **If It Breaks You Have to Marry Him**: A country coming off its hill in one long peel, fields on one side and white on the other, with nobody allowed to talk to the man with the knife.
