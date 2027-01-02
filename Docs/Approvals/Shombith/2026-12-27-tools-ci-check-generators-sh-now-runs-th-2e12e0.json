@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-27-tools-ci-check-generators-sh-now-runs-th-2e12e0",
+  "to": "Shombith",
+  "by": "Garrett",
+  "date": "2026-12-27T07:01:47+00:00",
+  "area": "the bleeding-edge guard and unity-ci",
+  "summary": "Tools/CI/check_generators.sh now runs the generators side by side, up to four at a time; output and verdicts stay in list order",
+  "why": "One after another they took 7 of Static validation's 10 minutes, and the job was being cancelled (PR 3911, twice)",
+  "branch": "claude/generators-side-by-side",
+  "commit": "78908a33d",
+  "paths": [
+    "Tools/CI/check_generators.sh"
+  ]
+}

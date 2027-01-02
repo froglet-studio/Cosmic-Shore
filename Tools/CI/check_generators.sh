@@ -9,6 +9,7 @@
 # Usage:
 #   bash Tools/CI/check_generators.sh               # the whole family (what CI runs)
 #   bash Tools/CI/check_generators.sh <gen.py>...   # only these (a negative control, or one generator)
+#   GENERATOR_JOBS=1 bash Tools/CI/check_generators.sh   # one after another
 #
 # Output: each generator's own --check output under a "== <path>" header, then a summary naming every
 # red one. Under GitHub Actions it also emits one ::error annotation per red generator, appends the
@@ -32,8 +33,26 @@ if ! python3 Tools/Build/arcade_mode_lib.py --self-test; then
   red+=("Tools/Build/arcade_mode_lib.py --self-test")
 fi
 
+# Side by side, GENERATOR_JOBS at a time (default: one per processor, at most 4). One after another they took
+# 7 of the job's 10 minutes (2026-12-27) and the job was being cancelled. Each generator's output goes to a file of
+# its own and is printed afterwards in list order, so the log reads the same as a run one after another.
+jobs="${GENERATOR_JOBS:-$(n=$(nproc 2>/dev/null || echo 2); echo $((n > 4 ? 4 : n)))}"
+out="$(mktemp -d)"
+trap 'rm -rf "$out"' EXIT
+
+check_one() { # <output folder> <index> <generator>
+  python3 "$3" --check > "$1/$2.log" 2>&1
+  echo "$?" > "$1/$2.code"
+}
+export -f check_one
+
+for i in "${!generators[@]}"; do
+  [ -f "${generators[$i]}" ] && printf '%s\0%s\0' "$i" "${generators[$i]}"
+done | xargs -0 -r -n 2 -P "$jobs" bash -c 'check_one "$0" "$1" "$2"' "$out"
+
 checked=0
-for f in "${generators[@]}"; do
+for i in "${!generators[@]}"; do
+  f="${generators[$i]}"
   if [ ! -f "$f" ]; then
     echo "== $f: no such file"
     red+=("$f (missing)")
@@ -41,7 +60,9 @@ for f in "${generators[@]}"; do
   fi
   echo "== $f"
   checked=$((checked + 1))
-  python3 "$f" --check || red+=("$f")
+  cat "$out/$i.log" 2>/dev/null
+  # No code file means the check never finished: that is red, never a pass.
+  [ "$(cat "$out/$i.code" 2>/dev/null)" = 0 ] || red+=("$f")
 done
 
 echo
