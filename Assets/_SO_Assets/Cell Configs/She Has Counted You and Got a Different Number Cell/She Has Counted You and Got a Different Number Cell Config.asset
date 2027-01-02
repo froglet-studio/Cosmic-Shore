@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Counted You and Got a Different Number Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Counted You and Got a Different Number
+  Description: A fox's face right across the top of the hole, all the way round the core, seen from down in the den with the cubs. She's only been to the bins. She left four. She's put her head in, and she's counted, and she's got to five. So she's gone back to the first one and done it again, slower, with her nose. And it's five. And there's one of them that's got no tail, and it's in a jumper. You could see her thinking about it. It's a lot of work, is a cub, she's not had a hot dinner since March. And you've looked at her. And you've tried to look like the others. And she's breathed out, right down her nose, and she's shoved half a pasty at you and all. You had to eat it in front of her. She did your ears after. You've had a very good school report since. It says you share.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: be93bf65fef1b76eac767be9d314eb24, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 795924cd30ffb2cb635b0aa3b1920477, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cd26aa7ad6620f753c8971618e11a40d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 15700
+    FrenzyExit: 15100
+    RestlessEnterVolume: 38492200
+    RestlessExitVolume: 38489000
+    FrenzyEnterVolume: 38541600
+    FrenzyExitVolume: 38532000

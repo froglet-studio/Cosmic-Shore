@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Would Like You to Put the Other Half Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Would Like You to Put the Other Half Back
+  Description: Half a lettuce, seen from the cut side, all the leaves folded round and round the core like a map of somewhere, and a snail about a third of the way in. It had been there since Tuesday. It'd got it just how it likes it. It had a front room. And there's been this noise, like a very big door, and half the house has gone. It's put its eyes out one at a time. And there's a woman with a knife, and there's a bowl, and there's six people coming at half past. And they've had a good look at each other. And she's got the other half, and she's put it back on, and she's put an elastic band round it. And she's told them the lettuce was off. They had beans. It's out on the step with the elastic band on. There's a light on in it some nights. It's been a week, and she's noticed it's put a second one on, for the look of it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: c89e16ceb59d277d50e4e943205c615e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 352ea9a48758bc6fbdfdf1854a259687, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bbe39c3ada75bd692767848b9e6747f3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 15400
+    FrenzyExit: 14800
+    RestlessEnterVolume: 22122200
+    RestlessExitVolume: 22119000
+    FrenzyEnterVolume: 22170600
+    FrenzyExitVolume: 22161000

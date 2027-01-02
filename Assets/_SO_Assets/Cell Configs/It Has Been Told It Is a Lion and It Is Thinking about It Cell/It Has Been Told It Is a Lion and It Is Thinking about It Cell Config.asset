@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been Told It Is a Lion and It Is Thinking about It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been Told It Is a Lion and It Is Thinking about It
+  Description: A cat's face in the middle of a big cardboard mane, and the core's its nose. It's a play. They're doing it in the garage. She's written it herself, she's nine, and there's a queen, that's her, and there's a wizard, that's her brother, he's got a colander. And they needed a lion. It took a whole box that a boiler came in. And it's sat there while they've done it up at the back with string and it's not moved. They think that it doesn't mind. It's looking straight in front. It's never had anybody say it before. It's always thought so. It's always said, when it's looked in the window at night. And the garage door's gone up, and there's four people on kitchen chairs, and one's her nan. And it's opened its mouth. It's come from right down there. They heard it in the next road. She'd only put it down for a walk-on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 15c60c8c544d4d3fcee2eb505bec554d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dab5da2c1799381348a606a7fefde2f7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 15f21dd425d1de3e670915a7390f9838, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 16400
+    FrenzyExit: 15800
+    RestlessEnterVolume: 32060200
+    RestlessExitVolume: 32057000
+    FrenzyEnterVolume: 32110600
+    FrenzyExitVolume: 32101000

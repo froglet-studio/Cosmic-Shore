@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Heard You the First Time and It Is Finishing This Bit Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Heard You the First Time and It Is Finishing This Bit
+  Description: A camel's face, right in front of you, with those eyelashes, and the core for the end of its nose. You've been walking since Tuesday. You've got one shoe. You've come up over the top of the last one and there's nothing there, there's only more, and there's a camel sat down with its legs under it. And you've gone right up to its face and you've said, water. And it's looked at you. It goes round, its mouth, it doesn't go up and down. It's gone round four times. You've said it again. It's lovely eyelashes, haven't they. It's looked over your left shoulder, and it's looked down its nose, and it's had a swallow. And it's said, you want to go back to the bottom, love, and it's on your right. There's a hotel. It does a buffet. You'd walked round it twice. It didn't like to say, only you were waving.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d8ec8791df08d0095ba7dd331db6fa03, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 39010340abaa77706250dc8960777d70, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2899afedbfbedde3f9d4e6577e3d9af2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a19f4b1e916df4357fcc2d1914050831, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6600
+    RestlessExit: 6400
+    FrenzyEnter: 18700
+    FrenzyExit: 18100
+    RestlessEnterVolume: 36084200
+    RestlessExitVolume: 36081000
+    FrenzyEnterVolume: 36135600
+    FrenzyExitVolume: 36126000

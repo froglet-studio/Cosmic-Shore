@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Would Have Liked You to Knock Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Would Have Liked You to Knock
+  Description: Half an apple, cut from the top to the bottom, with the core for the core, and a grub that lives in it with its head out at the side. It started at the bottom, in June, when it was about that big. It's done a hall. It's done a front room, and then it went round the pips, because you don't touch the pips, they're load bearing. It's all done by mouth. And it was having a sit down. And there was a great big bang, and the whole of one side of the house has gone, and it's a lovely day, and there's a face there with its mouth open. They looked at each other. You could see it working out how much of it there'd been, and which end. And the grub's said, are you from the council. They had cheese instead. It's kept the wall like that. It gets the sun now till gone four.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: c89e16ceb59d277d50e4e943205c615e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2d310f59dfea3f5aa99df57e31af070d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5d3ff584356b9c891207cad44faeb67c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 16100
+    FrenzyExit: 15500
+    RestlessEnterVolume: 39937200
+    RestlessExitVolume: 39934000
+    FrenzyEnterVolume: 39986600
+    FrenzyExitVolume: 39977000
