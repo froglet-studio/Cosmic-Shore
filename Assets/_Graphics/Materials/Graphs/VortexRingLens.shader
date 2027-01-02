@@ -6,12 +6,14 @@
 // HOW IT DRAWS. VortexRingLensPass.cs, after URP has drawn the TRANSPARENTS, copies the camera colour
 // (_VortexRingSceneColor) and draws one full-screen triangle with this shader. Each pixel sums every ring's pull,
 // samples the copy at the displaced point (a whisper of chromatic split: red bent a little more, blue a little
-// less) and adds the rim. The rings' screen ellipses are worked out per camera on the CPU from the camera's REAL
+// less), then lights the rim with what it bends: the tube's edge sends on a share of the light behind it and of the
+// world just outside it, mirrored across the edge. Nothing is tinted (the lens clause, world-look R4, 2026-12-14):
+// every pixel is made of pixels of the real scene. The rings' screen ellipses are worked out per camera on the CPU from the camera's REAL
 // matrices (VortexRingLens.ScreenRing), so the Pistol's off-axis seat lens is exact, and handed over in a
 // MaterialPropertyBlock with the draw. A pixel no ring changes is discarded: it keeps exactly what the camera drew.
 //
-// THE KNOBS are this material's properties (Resources/VortexRingLens.mat): how hard the tube bends, how bright its
-// rim is, the chromatic split, and the swirl. The pass never overrides them.
+// THE KNOBS are this material's properties (Resources/VortexRingLens.mat): how hard the tube bends, how much of its
+// edge gathers and sends on, the chromatic split, and the swirl. The pass never overrides them.
 //
 // Requires the camera's depth texture, which the project has OFF in URP_Asset; VortexRingLens switches it on
 // (through BlackHoleLens.CameraSupport) for every game camera while a ring is live and restores it after.
@@ -20,7 +22,7 @@ Shader "CosmicShore/VortexRingLens"
     Properties
     {
         _VRBend ("Bend (how hard the tube bends the light, in tube widths)", Range(0, 2)) = 0.55
-        _VRRim ("Rim (the tube edge's faint glow)", Range(0, 1)) = 0.07
+        _VRRim ("Rim (how much light the tube's edge gathers from behind it and the world just outside; no colour of its own)", Range(0, 1)) = 0.8
         _VRChroma ("Chromatic split (share of the bend)", Range(0, 0.5)) = 0.12
         _VRSwirl ("Swirl (ripple across the tube, share of the bend)", Range(0, 1)) = 0.3
         _VRSwirlRate ("Swirl rate (radians of ripple per radian of the ring's spin)", Range(0, 2)) = 0.5
@@ -103,7 +105,7 @@ Shader "CosmicShore/VortexRingLens"
                 float sceneZ = LinearEyeDepth(SampleSceneDepth(uv), _ZBufferParams);
 
                 float2 disp = float2(0.0, 0.0);
-                float3 glow = float3(0.0, 0.0, 0.0);
+                float3 rim = float3(0.0, 0.0, 0.0);
                 for (int i = 0; i < VORTEX_RING_LENS_MAX_RINGS; i++)
                 {
                     if (i >= (int)_VRCount) break;
@@ -111,9 +113,9 @@ Shader "CosmicShore/VortexRingLens"
                     float4 l = _VRL[i];
                     // the material's knobs × the ring's own strength; the swirl's phase runs on the ring's spin
                     l = float4(l.x * _VRBend, l.y * _VRRim, _VRSwirl, _VRView.y * _VRSwirlRate * l.w);
-                    VortexRingLensRing(p, sceneZ, _VRC[i], _VRA[i], _VRZ[i], l, _VRT[i], disp, glow);
+                    VortexRingLensRing(p, sceneZ, _VRC[i], _VRA[i], _VRZ[i], l, _VRT[i], disp, rim);
                 }
-                if (VortexRingLensUntouched(disp, glow)) discard;
+                if (VortexRingLensUntouched(disp, rim)) discard;
 
                 float r = SAMPLE_TEXTURE2D_LOD(_VortexRingSceneColor, sampler_LinearClamp,
                                                VortexRingLensSampleUV(p, disp * (1.0 + _VRChroma), aspect), 0).r;
@@ -122,7 +124,15 @@ Shader "CosmicShore/VortexRingLens"
                 float b = SAMPLE_TEXTURE2D_LOD(_VortexRingSceneColor, sampler_LinearClamp,
                                                VortexRingLensSampleUV(p, disp * (1.0 - _VRChroma), aspect), 0).b;
                 float3 col = float3(r, g, b);
-                return half4(col + glow, 1.0);
+                // the rim: lit by what it bends, the light behind the edge and the world just outside it, gathered
+                float share = VortexRingLensRimShare(rim);
+                if (share > 0.0)
+                {
+                    float3 mirror = SAMPLE_TEXTURE2D_LOD(_VortexRingSceneColor, sampler_LinearClamp,
+                                                         VortexRingLensSampleUV(p, VortexRingLensRimOffset(rim), aspect), 0).rgb;
+                    col += share * (col + mirror);
+                }
+                return half4(col, 1.0);
             }
             ENDHLSL
         }

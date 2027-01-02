@@ -16,9 +16,18 @@
 // the smooth well's profile (BlackHoleLens.hlsl, kind 3) laid along a curve instead of round a point, cut smoothly to
 // zero at u = 3. A pull toward the core magnifies what lies behind the tube, the look of a clear glass rod. Where the
 // ring is nearly edge-on the doughnut's hole is narrower than the bend's reach and the nearest point flips across the
-// major axis; the bend is faded to zero on that line (the medial axis) so it never creases. A faint rim lights the
-// tube's edge (u ≈ 1/0.6, the tube's radius) in the ring's tint, and a slow ripple runs across the tube (the swirl).
+// major axis; the bend is faded to zero on that line (the medial axis) so it never creases. A slow ripple runs across
+// the tube (the swirl).
 //
+// THE RIM IS LIT BY WHAT IT BENDS (the lens clause, world-look round R4, 2026-12-14: "a lens is lit by what it bends
+// (a rim, a glint), never tinted", .claude/skills/world-look/references/LOOK_LANGUAGE.md). Where the tube's edge
+// grazes the eye (u ≈ 1/0.6, the tube's radius) the glass gathers light and sends it on: the light passing behind the
+// edge (the bent sample) and the world just outside the tube, mirrored across the edge (the scene at
+// u_ref = REACH + (REACH − u) σ out from the core on the same side). The edge shows the bent pixel plus a share of
+// both: pixel + share·(pixel + mirror). No colour of its own: over empty space the edge is as dark as the space,
+// across the cells it is the cells' own light, brighter, so the tube reads as a body of glass all the way round.
+// Until R4 the rim was a fixed colour (0x9fe8ff) ADDED on the edge, the same over anything: a glow from nowhere.
+
 // WHAT IS NOT BENT. A pixel whose opaque depth is in front of the core point by more than the ring's margin is
 // skipped for that ring: a vessel between you and the ring is drawn unbent over it. No shadow, no singularity.
 
@@ -32,6 +41,8 @@
 // The rim sits at the tube's radius: σ is 0.6 of the tube (VortexRingLens.SigmaPerTube), so u = 1/0.6.
 #define VORTEX_RING_LENS_RIM_AT 1.6667
 #define VORTEX_RING_LENS_RIM_WIDTH 0.4
+// The gather cap: however many rings overlap, the edge adds at most this share of its gathered light.
+#define VORTEX_RING_LENS_RIM_MAX 0.85
 // The swirl's ripple: radians of phase per σ across the tube.
 #define VORTEX_RING_LENS_SWIRL_K 2.5
 // The bend fades to zero over this many σ either side of the doughnut's medial axis.
@@ -50,7 +61,8 @@ float VortexRingLensProfile(float u)
     return u * exp(-0.5 * u * u) * w * w;
 }
 
-// The rim: a soft band at the tube's edge, zero on the core and beyond the reach.
+// The rim: a soft band at the tube's edge, zero on the core and beyond the reach (the share of gathered light the
+// edge adds, before the material's rim knob).
 float VortexRingLensRim(float u)
 {
     if (u >= VORTEX_RING_LENS_REACH) return 0.0;
@@ -150,15 +162,16 @@ float2 VortexRingLensNearest(float2 l, float a, float b)
 }
 
 // One ring at the pixel p (screen-height units), its opaque depth sceneZ (eye units). Adds its pull to disp and its
-// rim to glow. The rows, filled per camera by VortexRingLens.ScreenRing:
+// rim to rim: xy the offset from p of the mirrored sample, weighted by the rim's share; z that share (the caller
+// divides xy by z). The rows, filled per camera by VortexRingLens.ScreenRing:
 //   rc  xy the ellipse's centre, z a (major semi-axis), w b (minor semi-axis)
 //   ra  xy the major axis (unit), z the cull reach (3·σ at the ring's nearest point), w 1 when live
 //   rz  xyz the inverse depth of the core point at angle τ: x + y·cos τ + z·sin τ (the sin τ term faded out as the
 //       ring turns edge-on); w σ per unit of inverse depth
 //   rl  x the bend (material bend × strength × near fade), y the rim (material rim × strength × fade), z swirl, w phase
-//   rt  rgb the rim's tint, w the foreground margin (eye units)
+//   rt  xyz unused (the rim's tint until R4), w the foreground margin (eye units)
 void VortexRingLensRing(float2 p, float sceneZ, float4 rc, float4 ra, float4 rz, float4 rl, float4 rt,
-                        inout float2 disp, inout float3 glow)
+                        inout float2 disp, inout float3 rim)
 {
     float a = rc.z;
     float b = rc.w;
@@ -200,13 +213,29 @@ void VortexRingLensRing(float2 p, float sceneZ, float4 rc, float4 ra, float4 rz,
     float swirl = 1.0 + rl.z * sin(VORTEX_RING_LENS_SWIRL_K * u - rl.w);
     float amp = rl.x * sigma * VortexRingLensProfile(u) * swirl * g;
     disp -= dir * amp;
-    glow += rt.rgb * (rl.y * VortexRingLensRim(u) * g);
+    // the gather: how much light the edge sends on, and where its mirrored half comes from (the world just outside
+    // the tube on this side, folded back across the edge)
+    float w = rl.y * VortexRingLensRim(u) * g;
+    // (u_ref − u = 2(REACH − u) widths of the tube, out from the core)
+    float2 off = dir * (2.0 * sigma * (VORTEX_RING_LENS_REACH - u) * w);
+    rim += float3(off.x, off.y, w);
+}
+
+// The share of gathered light the edge adds, capped, and the mirrored sample's offset from p.
+float VortexRingLensRimShare(float3 rim)
+{
+    return min(rim.z, VORTEX_RING_LENS_RIM_MAX);
+}
+
+float2 VortexRingLensRimOffset(float3 rim)
+{
+    return rim.z > 1e-6 ? rim.xy / rim.z : float2(0.0, 0.0);
 }
 
 // True when no ring changed the pixel: it keeps exactly what the camera drew.
-bool VortexRingLensUntouched(float2 disp, float3 glow)
+bool VortexRingLensUntouched(float2 disp, float3 rim)
 {
-    return dot(disp, disp) < 1e-14 && max(glow.r, max(glow.g, glow.b)) < (1.0 / 1024.0);
+    return dot(disp, disp) < 1e-14 && rim.z < (1.0 / 1024.0);
 }
 
 // The copy's uv for a displaced sample; a ray bent off the screen shows the screen mirrored at its edge.

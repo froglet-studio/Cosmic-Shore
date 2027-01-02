@@ -62,7 +62,10 @@ Grizzly bomb's casing), `FacetedWake.cs` (a wake as faceted tubes, braided when 
 missile's plume and the bomb's comet; R2's `VolumeTrail` is the ribbon template, `FacetedWake` the plume and braid, and
 one wake builder for both is a follow-up), `wire_orca_grizzly.py` and `clip_orca_grizzly.py` (20 negative controls in
 all); a prefab that already has a generator (`author_grizzly_bomb_assets.py`) reads the spec instead of being written
-by the round's wirer. Until the look
+by the round's wirer. Round R4 (2026-12-14) added `clip_vortex_ring.py`: a lens's side by side rendered by the SHIPPED HLSL on both sides
+(the base ref's and the working tree's, translated to C++ by the lens verifier's `hlsl_to_cpp`) over a /cardart
+backdrop; a lens has no prefab, so its gate is its verifier (`verify_vortex_ring_lens.py` A6, the lens clause, with a
+negative control). Until the look
 sheet (`/unity-look`) runs, the sheet is Blender Cycles for geometry and motion (the vessel sheets' way) and an
 Amoebius clip for the effect in play (`Docs/claude/VIDEOS_AND_PREVIEWS.md`).
 
@@ -96,5 +99,6 @@ Amoebius clip for the effect in play (`Docs/claude/VIDEOS_AND_PREVIEWS.md`).
   (`Docs/claude/SHADERS_AND_PERFORMANCE.md`) and `audit.py --check` run before the commit.
 - The checklist entry names the sheet; the PR body shows it; the editor look is a hand test in the checklist.
 - Round status: `Docs/Shaders/WORLD_LOOK_SKILL_PLAN.md` section 8 (R0 built 2026-11-07; R1 the crystal capture
-  built 2026-12-09; R2 the Swordfish's blades built 2026-12-09; R3 the Orca's missile and Grizzly bomb built 2026-12-09: Garrett's order).
+  built 2026-12-09; R2 the Swordfish's blades built 2026-12-09; R3 the Orca's missile and Grizzly bomb built 2026-12-09: Garrett's order; R4 the vortex ring's rim, the lens clause's
+  first test, built 2026-12-14).
 - In a mature area, bring a side-by-side video (`clip.py`) before wiring: it is what the owner answers (LESSONS R1.3).

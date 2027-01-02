@@ -23,7 +23,9 @@ namespace CosmicShore.Gameplay
     /// draw it where the ring is.</para>
     ///
     /// <para><b>The knobs</b> live on the material, <c>Resources/VortexRingLens.mat</c> (bend, rim, chromatic split,
-    /// swirl); per ring the caller passes only its strength (0..1, e.g. <see cref="LifeFade"/>) and the rim's tint.</para>
+    /// swirl); per ring the caller passes only its strength (0..1, e.g. <see cref="LifeFade"/>). The rim has no colour
+    /// of its own: it mirrors the world just outside the tube (the lens clause, world-look R4, 2026-12-14: "a lens is
+    /// lit by what it bends, never tinted"; the 0x9fe8ff tint it was drawn in until then is retired).</para>
     /// </summary>
     public static class VortexRingLens
     {
@@ -45,15 +47,11 @@ namespace CosmicShore.Gameplay
         /// <summary>Seconds to fade in after the ring is born, and out before it dies (<see cref="LifeFade"/>).</summary>
         public const float DefaultFadeIn = 0.25f, DefaultFadeOut = 0.5f;
 
-        /// <summary>The rim's tint when the caller has no domain colour: the lab's ring colour, 0x9fe8ff.</summary>
-        public static readonly Color DefaultTint = new(0x9f / 255f, 0xe8 / 255f, 1f, 1f);
-
         struct Ring
         {
             public object Key;
             public Vector3 Centre, Axis;
             public float Radius, Tube, Strength, Spin;
-            public Color Tint;
             public int Frame;
         }
 
@@ -79,17 +77,16 @@ namespace CosmicShore.Gameplay
         /// Place or move the ring named <paramref name="key"/> this frame. World units throughout:
         /// <paramref name="radius"/> is the ring's radius (centre to core), <paramref name="tube"/> the tube's radius
         /// (the Pistol's <c>pVortexR × VortexRing.Tube</c>), <paramref name="strength01"/> how much it bends now
-        /// (0 draws nothing; <see cref="LifeFade"/> is the usual value), <paramref name="tint"/> the rim's colour and
-        /// <paramref name="spin"/> how fast the swirl ripples (the ring's own spin, radians per second; 0 holds it still).
+        /// (0 draws nothing; <see cref="LifeFade"/> is the usual value) and <paramref name="spin"/> how fast the swirl ripples (the ring's own spin, radians per second; 0 holds it still).
         /// </summary>
         public static void Set(object key, Vector3 centre, Vector3 axis, float radius, float tube, float strength01,
-            Color tint, float spin = 0f)
+            float spin = 0f)
         {
             if (key == null) return;
             var ring = new Ring
             {
                 Key = key, Centre = centre, Axis = axis, Radius = radius, Tube = tube,
-                Strength = Mathf.Clamp01(strength01), Spin = spin, Tint = tint, Frame = Time.frameCount,
+                Strength = Mathf.Clamp01(strength01), Spin = spin, Frame = Time.frameCount,
             };
             int i = IndexOf(key);
             if (i >= 0) { s_rings[i] = ring; return; }
@@ -285,8 +282,7 @@ namespace CosmicShore.Gameplay
             float aspect = ScreenAspect(cam);
             var projection = cam.projectionMatrix;
             var view = cam.worldToCameraMatrix;
-            bool linear = QualitySettings.activeColorSpace == ColorSpace.Linear;
-            int count = 0;
+                int count = 0;
             for (int i = 0; i < s_rings.Count; i++)
             {
                 var ring = s_rings[i];
@@ -295,11 +291,11 @@ namespace CosmicShore.Gameplay
                         out var rc, out var ra, out var rz, out float depth, out float nearFade)) continue;
                 float s = ring.Strength * nearFade;
                 if (s <= 0f) continue;
-                var tint = linear ? ring.Tint.linear : ring.Tint;
                 var drawn = new Drawn
                 {
                     C = rc, A = ra, Z = rz, L = new Vector4(s, s, 0f, ring.Spin),
-                    T = new Vector4(tint.r, tint.g, tint.b, ForegroundMargin(ring.Tube)), Depth = depth,
+                    // T.xyz held the rim's tint until R4; only the foreground margin is read now
+                    T = new Vector4(0f, 0f, 0f, ForegroundMargin(ring.Tube)), Depth = depth,
                 };
                 // Keep the nearest MaxRings, nearest first (insertion into a short sorted bank).
                 int at = count < MaxRings ? count : MaxRings;

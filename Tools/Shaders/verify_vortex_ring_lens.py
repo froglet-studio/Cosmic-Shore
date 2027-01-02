@@ -13,7 +13,11 @@ A. THE PIXEL (clang++, VortexRingLens.hlsl).
    3. NO CREASE: walking straight lines across random rings in fine steps, the displacement never jumps — including
       a nearly edge-on ring, whose nearest point flips across the major axis inside the doughnut's hole.
    4. FOREGROUND: an opaque pixel in front of the ring's core by more than its margin is not bent.
-   5. NEGATIVE CONTROL: the HLSL with the medial-axis fade removed must FAIL check 3.
+   5. BEYOND THE REACH: a pixel past the lens is untouched.
+   6. THE LENS CLAUSE (world-look R4, 2026-12-14): the rim is lit by what it bends, never tinted - the ring's colour row
+      changes nothing, the rim's share stays in [0, RIM_MAX], and its mirrored sample lies outside the lens.
+   7. NEGATIVE CONTROL: the HLSL with the medial-axis fade removed must FAIL check 3.
+   8. NEGATIVE CONTROL: the HLSL with the rim tinted again must FAIL check 6.
 
 B. THE CAMERA'S NUMBERS (dotnet, VortexRingLens.ScreenRing). Random rings on random cameras — Unity's symmetric
    perspective and the Pistol's OFF-AXIS Matrix4x4.Frustum, a ring seen edge-on among them. Every point of the ring,
@@ -48,7 +52,7 @@ SHIM = r"""// Minimal HLSL -> C++ shim: enough vector maths for VortexRingLens.h
 #pragma once
 #include <cmath>
 struct float2 { float x=0,y=0; float2(){} float2(float a,float b):x(a),y(b){} float2 xy() const { return *this; } };
-struct float3 { float x=0,y=0,z=0; float3(){} float3(float a,float b,float c):x(a),y(b),z(c){} };
+struct float3 { float x=0,y=0,z=0; float3(){} float3(float a,float b,float c):x(a),y(b),z(c){} float2 xy() const { return float2(x,y); } };
 struct float4 { float x=0,y=0,z=0,w=0; float4(){} float4(float a,float b,float c,float d):x(a),y(b),z(c),w(d){}
   float2 xy() const { return float2(x,y); } float3 xyz() const { return float3(x,y,z); } };
 #define OP2(op) \
@@ -184,7 +188,7 @@ int main() {
         float zMin = 1.0f / (r.rz.x + sqrtf(r.rz.y * r.rz.y + r.rz.z * r.rz.z));
         VortexRingLensRing(p, zMin - r.rt.w - 0.01f, r.rc, r.ra, r.rz, r.rl, r.rt, d2, g2);
         if (dot(d1, d1) > 0) fgBent++;
-        if (dot(d2, d2) != 0 || g2.x != 0) fgBad++;
+        if (dot(d2, d2) != 0 || g2.z != 0) fgBad++;
     }
     printf("A4. foreground: %d bent pixels in the open, %d bent behind a foreground object (want 0)\n", fgBent, fgBad);
     if (fgBad || fgBent == 0) fails++;
@@ -202,6 +206,41 @@ int main() {
     printf("A5. beyond the reach: %d of 2000 touched (want 0)\n", farBad);
     if (farBad) fails++;
 
+    // 6. THE LENS CLAUSE (world-look R4): the rim is lit by what it bends, never tinted. (a) The ring's colour row
+    // (rt.xyz, the tint until R4) changes nothing; (b) the rim's share of a pixel is in [0, RIM_MAX]; (c) the mirrored
+    // sample lies outside the lens's reach on the pixel's own side, so the edge shows unbent world, not a colour.
+    int tintBad = 0, shareBad = 0, mirrorBad = 0, rimSeen = 0;
+    for (int n = 0; n < 4000; n++) {
+        Ring r = randomRing(n % 3);
+        double ang = U(0, 2 * M_PI), t = U(0, 2 * M_PI);
+        double sig = r.rz.w * r.rz.x, d = U(0.0, 3.0) * sig;
+        // a point near the core ellipse, d off it along a random direction
+        float2 p((float)(r.rc.x + r.rc.z * cos(t) * r.ra.x - r.rc.w * sin(t) * r.ra.y + d * cos(ang)),
+                 (float)(r.rc.y + r.rc.z * cos(t) * r.ra.y + r.rc.w * sin(t) * r.ra.x + d * sin(ang)));
+        float2 d1(0, 0), d2(0, 0); float3 g1(0, 0, 0), g2(0, 0, 0);
+        VortexRingLensRing(p, 1e9f, r.rc, r.ra, r.rz, r.rl, r.rt, d1, g1);
+        Ring k = r; k.rt = float4(0.0f, 0.0f, 0.0f, r.rt.w);
+        VortexRingLensRing(p, 1e9f, k.rc, k.ra, k.rz, k.rl, k.rt, d2, g2);
+        if (g1.x != g2.x || g1.y != g2.y || g1.z != g2.z || d1.x != d2.x || d1.y != d2.y) tintBad++;
+        float share = VortexRingLensRimShare(g1);
+        if (share < 0.0f || share > VORTEX_RING_LENS_RIM_MAX + 1e-6f) shareBad++;
+        if (g1.z > 1e-3f) {
+            rimSeen++;
+            float2 m = p + VortexRingLensRimOffset(g1);
+            float2 l0 = m - r.rc.xy(); float2 e(r.ra.x, r.ra.y), f(-r.ra.y, r.ra.x);
+            float2 lm(dot(l0, e), dot(l0, f));
+            float2 l1 = p - r.rc.xy(); float2 lp(dot(l1, e), dot(l1, f));
+            float2 qp = VortexRingLensNearest(lp, r.rc.z, r.rc.w);
+            // measured from the pixel's own core point (in a narrow hole the mirror may reach the far arc: still scene)
+            float dm = sqrtf(dot(lm - qp, lm - qp)), dp = sqrtf(dot(lp - qp, lp - qp));
+            // σ varies a little round the ring with depth; 0.9·REACH leaves room for it
+            if (dm < 0.9f * VORTEX_RING_LENS_REACH * r.rz.w * (r.rz.x - sqrtf(r.rz.y * r.rz.y + r.rz.z * r.rz.z)) || dm < dp) mirrorBad++;
+        }
+    }
+    printf("A6. lens clause: %d pixels with a rim; tint changed %d, share out of range %d, mirror inside the lens %d (want 0)\n",
+           rimSeen, tintBad, shareBad, mirrorBad);
+    if (tintBad || shareBad || mirrorBad || rimSeen == 0) fails++;
+
     printf(fails ? "RESULT FAIL\n" : "RESULT PASS\n");
     return fails ? 1 : 0;
 }
@@ -211,7 +250,12 @@ int main() {
 def hlsl_to_cpp(src, mutate=False):
     """HLSL -> C++ spelling only."""
     out = src
-    if mutate:
+    if mutate == "tint":
+        # the rim lit by a colour of its own again (the look before R4): the lens clause must catch it
+        before = "float w = rl.y * VortexRingLensRim(u) * g;"
+        assert before in out, "the rim's share moved: update the tint negative control"
+        out = out.replace(before, "float w = rl.y * VortexRingLensRim(u) * g * rt.x;")
+    elif mutate:
         out = out.replace("g = smoothstep(0.0, sigma * VORTEX_RING_LENS_MEDIAL_FADE, m);", "g = 1.0;")
         assert "g = 1.0;\n    }" in out, "the medial fade moved: update the negative control"
     out = re.sub(r"\binout (float[234]) (\w+)", r"\1& \2", out)
@@ -543,8 +587,15 @@ def main():
             return 1
         m = re.search(r"worst slope ([\d.]+)", neg.stdout)
         slope = float(m.group(1)) if m else 0.0
-        print(f"A6. negative control (medial-axis fade removed): worst slope {slope:.1f} (want > 30)")
+        print(f"A7. negative control (medial-axis fade removed): worst slope {slope:.1f} (want > 30)")
         ok &= slope > 30.0
+        tint = build_and_run(work, "tint", "negative_tint")
+        if tint is None:
+            return 1
+        m = re.search(r"tint changed (\d+)", tint.stdout)
+        changed = int(m.group(1)) if m else 0
+        print(f"A8. negative control (the rim tinted again): tint changed {changed} pixels (want > 0)")
+        ok &= changed > 0
         ok &= run_tier_b(work, require_real)
         ok &= run_tier_c(work, require_real)
     finally:
