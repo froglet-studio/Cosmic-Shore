@@ -3940,7 +3940,7 @@
    "description": "One moving nucleus, up to three pilots, no teams. Whoever is inside and closest to its center scores a point every second.",
    "beats": [
     {
-     "dur": 2.2,
+     "dur": 2.1,
      "camera": "reveal",
      "focus": "Center",
      "callout": "Hotseat",
@@ -3948,14 +3948,21 @@
      "needsAnchor": "Nucleus"
     },
     {
-     "dur": 2.4,
-     "camera": "orbit",
+     "dur": 1.3,
+     "camera": "push-in",
      "focus": "Center",
-     "callout": "Get inside. Closest to the white plant scores",
+     "callout": "Get inside the nucleus",
      "needsAnchor": "Nucleus"
     },
     {
-     "dur": 2.0,
+     "dur": 1.7,
+     "camera": "orbit",
+     "focus": "Center",
+     "callout": "Closest to the white plant scores",
+     "needsAnchor": "Nucleus"
+    },
+    {
+     "dur": 1.6,
      "camera": "hero",
      "focus": "Player",
      "callout": "Most points after 3 minutes wins"
