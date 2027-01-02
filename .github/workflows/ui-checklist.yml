@@ -36,7 +36,7 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           printf '%s' "$PR_BODY" > "$RUNNER_TEMP/body.md"
-          gh api "repos/$REPO/pulls/$PR_NUMBER/files" --paginate --jq '.[].filename' > "$RUNNER_TEMP/files.txt"
+          gh api "repos/$REPO/pulls/$PR_NUMBER/files?per_page=100" --paginate --jq '.[].filename' > "$RUNNER_TEMP/files.txt"
           wc -l < "$RUNNER_TEMP/files.txt"
       - name: Check the UI checklist
         run: python3 Tools/Build/check_ui_pr.py --body-file "$RUNNER_TEMP/body.md" --files "$RUNNER_TEMP/files.txt"
