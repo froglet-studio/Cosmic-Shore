@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Got a Flap and It Has Got a Key Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Got a Flap and It Has Got a Key
+  Description: The inside of somebody's front door, with a cat's arm through the letter box right up to the shoulder, feeling about for the core. You can see its eyes. It's got its own flap. It was four hundred pounds, that flap, it knows who it is, it plays a tune. It's never been through it. It's seen the post go in this way every morning for six years, and nobody's ever said to the post, use the back. And there's been a thing come in here today, and it went plop. And it's had a feel about. It's had the mat. It's had a menu. It's had a hat, it's had a glove, it's got hold of the umbrella and it won't go through. And you've opened the door. And it's come in with it, on its toes, still in there, with its arm out. It didn't let go.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fa145af121f03a229f952f23940b1f9d, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fff3246c656a266c9b24ac6295e5ae0f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2e0a774f147a2ed4248b226370cf6a1c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 17700
+    FrenzyExit: 17100
+    RestlessEnterVolume: 60074200
+    RestlessExitVolume: 60071000
+    FrenzyEnterVolume: 60123600
+    FrenzyExitVolume: 60114000

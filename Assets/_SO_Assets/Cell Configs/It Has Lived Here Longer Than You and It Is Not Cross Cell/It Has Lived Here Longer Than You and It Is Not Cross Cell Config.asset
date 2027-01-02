@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Lived Here Longer Than You and It Is Not Cross Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Lived Here Longer Than You and It Is Not Cross
+  Description: A mouse's face, looking out of the hole in the skirting board with the core for its nose. It's a nice room. It's had four lots in here. It had the ones with the piano, and it had a man that never took his coat off, and then it was empty, and it was cold, and it used to come out and sit in the middle. And you've come. You've put a carpet down. And you've dropped a bit of cheese on toast, just there, by your foot, and you've not seen. And it's looked at the crumb and it's looked at you. It could be over there and back before you'd turned the page. It's not going to. It's waited for you to go up. It's had it on its own by the fire, sat up, with its hands. It's put the light off after. You said to them at work that you'd got a mouse. It's told its mum that it's got a lodger.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 33510155ff2ebb8ac5e189588cc6e407, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 16f17e6695e3e536b927054edea68f44, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 06d07b59ce74dfa0b428a336a7b8bb2a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f23fa420dd18ce3e4c58feab8519115e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 16200
+    FrenzyExit: 15600
+    RestlessEnterVolume: 82608200
+    RestlessExitVolume: 82605000
+    FrenzyEnterVolume: 82658600
+    FrenzyExitVolume: 82649000

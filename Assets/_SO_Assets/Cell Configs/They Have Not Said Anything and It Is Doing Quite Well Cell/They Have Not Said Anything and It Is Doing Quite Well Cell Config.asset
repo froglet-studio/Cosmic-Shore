@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Not Said Anything and It Is Doing Quite Well Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Not Said Anything and It Is Doing Quite Well
+  Description: A bear sat on the bank with a rod, with the core for the float, and three men along from it doing the same. It used to stand in the river. It had its arms, and it had its teeth, it was in up to its chest, and it was perishing. And it's watched them. They've got a stool each and a flask. And it's thought, well. It's got a permit. It's got a hat with things stuck in it. And it's sat there since five, and nothing's bit. And that's when it's understood. It isn't about the fish. The one next to it's passed it the biscuits without looking. And he's said, wife all right. And it's nodded. They've all looked at the water for another hour. It's the best day that it's ever had. There was salmon going past the whole time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: e756ed8d6ab5fd4b94c934c28e90781f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bad1396808566c636b7aecf5cfb87bf0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 89edebf4b331dafb68c2aea6950058a9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 18600
+    FrenzyExit: 18000
+    RestlessEnterVolume: 67223200
+    RestlessExitVolume: 67220000
+    FrenzyEnterVolume: 67272600
+    FrenzyExitVolume: 67263000
