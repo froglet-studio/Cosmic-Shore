@@ -6,6 +6,7 @@ import numpy as np
 
 import land
 import room
+import terrain
 import world as W
 
 KEY = "stampworld"
@@ -17,7 +18,7 @@ ORIGIN = {
     "today": "a hundred countries, and some very small hinges",
     "needs": "the other half of Bechuanaland",
 }
-G0 = 456.0
+G0 = 440.0
 H = W.frame([0.24, 0.92, 0.32], [0.92, 0.18, 0.36])
 X, Z, Y = H[:, 0], H[:, 1], H[:, 2]
 A, B, C = W.TEAMS
@@ -365,8 +366,11 @@ def look_out(w, c, u, f, r, k, hue, brow=0.35, glance=(0.0, 0.0)):
         w.plate(c + g * (r - 2) + u * 29 * k, g, W.unit(s * q + u * brow), (10 * k, 14, 37 * k), hue)
 
 
+GROUND = terrain.Ground("dunes", "stones", "shop", SEED, UP, (A, B, C))
+
+
 def rise(d):
-    return R + 12
+    return GROUND.rise(d)
 
 
 def rest(w):
@@ -721,11 +725,11 @@ def rest(w):
         if near(c1 + d1 * 60):
             return
         if k % 8 == 2:
-            hs(w, c1 + d1 * 2, d1, f1, (W.BLUE, B, A)[k // 8 % 3], (C, C, B)[k // 8 % 3], 1 + k // 8 % 2, 1.05)
+            GROUND.home(w, c1 + d1 * 2, d1, f1, k)
         else:
             prop("letterbox" if k % 5 < 3 else "flag", c1 + d1 * 2, d1, f1, k, 0.87 + 0.12 * (k % 3))
     spread(w, 99, clear, put)
-    ground(w, rise, 48, lambda d1, i, h: ("land", (A, W.BLUE, B, W.BLUE)[(i + int(3 * math.sin(h * 0.5))) // 2 % 4], (i + h) % 2 == 0, 0), S)
+    ground(w, rise, 48, GROUND.paint, S)
 
 
 def core(w):
@@ -773,10 +777,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Peel", "membrane": "Script", "cytoplasm": ("Pockets", "streams"), "sky": "Barometer"}
 FLORA = [
-    {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
-    {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
-    {"species": "SeaHolly", "element": "Mass", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.26},
+    {"species": "SeaPalm", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.42},
+    {"species": "Halimeda", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "Elkhorn", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
+    {"species": "SeaSquirt", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
-    ("Silkmoth", "Charge", 4), ("Swallow", "Space", 4), ("Hare", "Time", 3), ("Beetle", "Mass", 3))]
+    ("WhaleShark", "Time", 2), ("Parthenope", "Charge", 4), ("SeaDragon", "Mass", 4), ("Aurelia", "Space", 4), ("Flounder", "Time", 4))]
 HIVES = []

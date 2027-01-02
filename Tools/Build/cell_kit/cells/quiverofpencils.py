@@ -6,6 +6,7 @@ import numpy as np
 
 import land
 import room
+import terrain
 import world as W
 
 KEY = "quiverofpencils"
@@ -17,7 +18,7 @@ ORIGIN = {
     "today": "sixteen pencils, all the same height",
     "needs": "the other half of that rubber",
 }
-G0 = 456.0
+G0 = 440.0
 H = W.frame([0.24, 0.92, 0.32], [0.92, 0.18, 0.36])
 X, Z, Y = H[:, 0], H[:, 1], H[:, 2]
 A, B, C = W.TEAMS
@@ -365,8 +366,11 @@ def look_out(w, c, u, f, r, k, hue, brow=0.35, glance=(0.0, 0.0)):
         w.plate(c + g * (r - 2) + u * 29 * k, g, W.unit(s * q + u * brow), (10 * k, 14, 37 * k), hue)
 
 
+GROUND = terrain.Ground("rivers", "mushroom", "caravan", SEED, UP, (A, B, C))
+
+
 def rise(d):
-    return R + 12
+    return GROUND.rise(d)
 
 
 def rest(w):
@@ -690,7 +694,7 @@ def rest(w):
         if near(c1 + d1 * 60):
             return
         if k % 9 == 2:
-            hs(w, c1 + d1 * 2, d1, f1, (W.BLUE, B, A)[k // 9 % 3], (C, C, B)[k // 9 % 3], 1 + k // 9 % 2, 1.05)
+            GROUND.home(w, c1 + d1 * 2, d1, f1, k)
         else:
             prop("books" if k % 5 < 3 else "numbers", c1 + d1 * 2, d1, f1, k, 0.97 + 0.12 * (k % 3))
     spread(w, 96, clear, put)
@@ -709,7 +713,7 @@ def rest(w):
             hs(w, c1, d, turned(d, F), (B, W.BLUE, A)[m % 3], (C, B, C)[m % 3], 1, 1.02 + 0.13 * (m % 3))
         elif m % 3:
             prop("numbers" if m % 4 < 2 else "books", c1, d, turned(d, F * math.sin(m) + S * math.cos(m)), m, 1.00 + 0.12 * (m % 3))
-    ground(w, rise, 48, lambda d1, i, h: ("land", (A, W.BLUE, B, W.BLUE)[(i + int(3 * math.sin(h * 0.5))) // 2 % 4], (i + h) % 2 == 0, 0), S)
+    ground(w, rise, 48, GROUND.paint, S)
 
 
 def core(w):
@@ -757,10 +761,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Peel", "membrane": "Script", "cytoplasm": ("Workbench", "even"), "sky": "Leadlight"}
 FLORA = [
-    {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
-    {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
-    {"species": "SeaHolly", "element": "Mass", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.26},
+    {"species": "Coneflower", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.46},
+    {"species": "Daffodil", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.35},
+    {"species": "Fritillary", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Magnolia", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
-    ("Silkmoth", "Charge", 4), ("Swallow", "Space", 4), ("Hare", "Time", 3), ("Beetle", "Mass", 3))]
+    ("Panorpa", "Space", 4), ("OrchidMantis", "Mass", 4), ("LeafInsect", "Charge", 4), ("Micromys", "Time", 4), ("Dynastes", "Charge", 4))]
 HIVES = []
