@@ -2954,7 +2954,7 @@ def main(argv):
                  for slot, table in tables.items()}
         worn, tells = wearers(), dressing.telling(os.path.join(HERE, "cells"))
         for m in cell.cells(argv[1].split(",")):
-            path, hidden = os.path.join(cell.REPO, f"Assets/_SO_Assets/Cell Configs/{m.NAME} Cell/{m.KEY}.bytes"), None
+            path, hidden = os.path.join(cell.REPO, cell.layout_path(m)), None
             if os.path.exists(path):
                 with open(path, "rb") as fh:
                     layout = world.decode(fh.read())
