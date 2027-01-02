@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Would Be Down Directly and It Had Said That on Monday Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Would Be Down Directly and It Had Said That on Monday
+  Description: There was a tree and there was somebody in it who was all over spots. And it was asleep. It had its arms round something and it had its tail done up in a curl like a bun. And there was a parrot had come and it had said, it is seven o'clock. And there was one eye. It was as big as a saucer and it was orange. And it had said, directly. And there was all of a day went by. And there were ants had gone up, and they had come down with things. And there was somebody building a nest over there with a good deal of shouting. And there was the parrot. It said, it is seven o'clock. And there were two eyes. And it had moved one hand. It had moved it from here, and it had put it there. And it had looked at it. And it had said, there. And that was Tuesday. And there was a big storm come in off the sea, and it had taken off all the leaves and the nest and there was a canoe gone over. And it had gone. And there was the tree. And there was somebody in it all over spots with their arms round something, and it had not let go. And there was the parrot all blown inside out. It had crept in under one arm. And it had said, what time is it. And there was nobody said. Fly in over the arms, round the spots, round the core, and five more minutes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 476dbf475105b310b6964edcd80bc5b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 860c4e8745fc685a68d2258db9ddfa1c, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3bffc4db7946fd6cb5dd9f756bf337bf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4cb87286d4b7a39d1e2cc2a248c98411, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 10100
+    FrenzyExit: 9500
+    RestlessEnterVolume: 40021200
+    RestlessExitVolume: 40018000
+    FrenzyEnterVolume: 40069600
+    FrenzyExitVolume: 40060000

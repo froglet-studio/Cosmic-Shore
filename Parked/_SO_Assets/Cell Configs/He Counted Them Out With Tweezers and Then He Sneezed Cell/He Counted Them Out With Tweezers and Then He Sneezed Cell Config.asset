@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Counted Them Out With Tweezers and Then He Sneezed Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Counted Them Out With Tweezers and Then He Sneezed
+  Description: There was a hot wood, and it was thorns from top to bottom. And there was a little crooked fruit in it. It looked like something that you find down the back of a cooker. And there was a bird that knew about it, and there were some people who had known about it for forty thousand years. And they had not said. And there was a cook, and he had a very small restaurant with very big plates. And he had broken one in half. And they had come up out of there like frogspawn, they were all round, they were pink and they were green. And he put one on his tongue. And it went pop. And he had sat down on a crate. And he had them on the menu by the Friday. It said, pearls. And it was four of them on an oyster. And he did it himself with tweezers, and there was nobody allowed to talk. And he had done one, and he had done two. There was a lady waiting who was from the newspaper. And there was a bit of pepper about. And he had felt it coming. He had held his breath, he had looked at the light. And they never did find the third one. They had heard it. It was behind the fridge. And the lady had put that it was a lively evening. Fly in at the broken end, between the beads, round the core, and hold your nose.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 03c46dd319430fb8831cabde28c59e06, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2279097c5e9b4d5beb182fb222000bb2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0d7821528f3435b30ba912aa0233c1a5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 20138200
+    RestlessExitVolume: 20135000
+    FrenzyEnterVolume: 20185600
+    FrenzyExitVolume: 20176000

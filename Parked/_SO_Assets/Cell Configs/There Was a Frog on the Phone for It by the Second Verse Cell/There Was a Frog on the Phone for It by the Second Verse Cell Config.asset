@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was a Frog on the Phone for It by the Second Verse Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was a Frog on the Phone for It by the Second Verse
+  Description: There was a band and it was a hot night. There were a great many trumpets. And there was a man at the back and he had a gourd and he had a stick. And there were cuts down the side of it, and he went up them and he went down them. And that was all that he did. It went, rrrik, tik tik. And there were ladies in red. And nobody looks at a man with a gourd. And there was a ditch behind the hall. And there was a frog in it. And he had been on his own since March. And he sat up. And he said it back. He had a very good one, it was from down in his boots. And the gourd went, rrrik, tik tik. And the frog could not believe it. He had thought that there was nobody. He said it again, he put a bit on the end. He said that he had a ditch, it was his own ditch. And the trumpets had stopped for a drink. And you could hear it, there was one inside and there was one out. And the man at the back had stopped with his stick up. He had gone over to the window. And he had looked at the gourd. And he did it very quietly, he did it just the once, he did it up and not down. And there was a long wait. And something had come in over the sill. It was green, it had got a flower. Fly in down the cuts, over the sill, round the core, and tik tik.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0842c4fc5e553b7af4140d8f5806e238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c30155b4cb738150f941ac02310627dc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bee88d2dd73d274fb157e64d4b8ca016, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 7100
+    FrenzyExit: 6500
+    RestlessEnterVolume: 55469200
+    RestlessExitVolume: 55466000
+    FrenzyEnterVolume: 55516600
+    FrenzyExitVolume: 55507000

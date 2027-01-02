@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Were Stairs but Nobody Had Asked Her That Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Were Stairs but Nobody Had Asked Her That
+  Description: There was a tower in a wood and there was a girl at the top of it, and she had hair. She had seventy feet of it. And there was a witch who came on Thursdays, and she would shout up, and down it would come. And there was a prince who had been behind a tree. And he had heard how you did it. And he shouted, and there was the hair, and it had come down past him and it went on for a bit. It was in a plait and it was as thick as a horse. And he had got hold of it. And she had said, ow. And he had said, sorry. And he had got up as far as the ivy. And she had said, do you mind if I ask you what you are doing. And he said, I am coming to save you. And she had thought about it. And it was very hard to think with somebody on it. And she had said, there are stairs. And he had stopped. He was about halfway. And he could see right over the wood from there and it was all gold. And he had said, does the witch know. And she said, she likes the climb. And there was a bird had got in the plait, it was making a start. And he had gone back down and he went round. And he came up the stairs. And she had cut it off. She said, there, you can keep that. Fly in at the window, down the plait, round the core, and use the stairs.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 30a31bad27aa058126099ed399aabf0e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6c1726ff21990e6c82f7c963ea323a2d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 57799ada1e79d401bef6732b4d4347ee, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 42941200
+    RestlessExitVolume: 42938000
+    FrenzyEnterVolume: 42988600
+    FrenzyExitVolume: 42979000

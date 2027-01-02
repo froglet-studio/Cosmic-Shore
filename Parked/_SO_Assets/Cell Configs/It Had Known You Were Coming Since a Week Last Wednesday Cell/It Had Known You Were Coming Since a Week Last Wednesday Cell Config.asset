@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Known You Were Coming Since a Week Last Wednesday Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Known You Were Coming Since a Week Last Wednesday
+  Description: There was a beetle and it had come out of a log. It had been three years in there with its elbows in, and it had come out by a round hole, and it had unrolled. And there was one feeler and it went off that way. And there was the other. And they had gone on. And it had said, good heavens. And it had never seen the ends of them. They went off round the corner in front, they were in stripes, and they would send back word. They said that there was a leaf. They said that there was a wet bit. And there was a day when the left one had been gone a good while. And it had come back all of a tremble. It said that there was another one out there. It was a feeler. And they had gone all down the one side of each other, touching at every stripe, and it was ever so thin and it had smelt of pine. And the beetle had stood there. And the right one had gone to have a look, and it had not come back either. And they had been at it all of the afternoon out there by the ferns, the four of them. And the beetle had begun to walk. It was a long way. It had gone along its own feeler. And there was somebody coming the other way along hers. Fly in along the stripes, round the corner, round the core, and send back word.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3c74e917fee5a4d884f7cbccd42fe895, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d0ce4380399d92b189011e035e0a35e7, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a4b1c707d2028363802643bd907ffba8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f7c8a9a6fc85b0786a81f92641d13ee1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 6900
+    FrenzyExit: 6300
+    RestlessEnterVolume: 12157200
+    RestlessExitVolume: 12154000
+    FrenzyEnterVolume: 12204600
+    FrenzyExitVolume: 12195000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Rowed Across Half of It Before Somebody Noticed Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Rowed Across Half of It Before Somebody Noticed
+  Description: There were some men, and they had come over the mountains, and it was bad. They had eaten a horse. They had eaten some candles. And they came out of the trees at the top. And there was a lake. It was as blue as anything, it had ripples on. And the captain had written it in his book. He put, a lake of fine clear water. And they had gone down there with the boat on their heads. And they had put it down, and they had got in. And there was a man at the front with a pole. He had said, it is not very wet. And it was flowers. It was a hundred thousand blue flowers up to your belt. And there was a lady stood in the middle of it, she had a stick and a basket. And she had been watching for some time. And she had waved. And they had a hole in the ground with hot stones in, and it had been in there for two days. And she had given them all one. It was brown, it was like a pear, it was like a fig that had been somewhere. And they had cried. And they had eaten all of them, they had a whole basket each. And she had said not to. She had said it twice. And they were ill for a week, they had lain down flat on the bottom of the boat. And they looked up, and it was blue all over. The captain had written, rough crossing. Fly in over the lake, down the hole, round the core, and not the white one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 47551c9463cf5465018740cb01f08b7c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d665f136a0214876000efced1a1f7733, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 43fd19a0a4b8fc4129f78223a387830b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2300
+    RestlessExit: 2100
+    FrenzyEnter: 6500
+    FrenzyExit: 5900
+    RestlessEnterVolume: 20945200
+    RestlessExitVolume: 20942000
+    FrenzyEnterVolume: 20992600
+    FrenzyExitVolume: 20983000

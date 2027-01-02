@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Stood in Pairs and They Never Saw a War Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Stood in Pairs and They Never Saw a War
+  Description: It was the edge of a river, and it was as quiet as you like. And there were two of them on every step, they were back to back. They had tin hats on. And there was one on this side and one on that side, all of the way up. And they had been told to look out. And they had not been told what for. And there was a day, and there was a night. There was a duck. And the one on the left said, halt. And it was a cow. And they did it by turns. They looked at one another out of the side, they were not meant to talk. And one said, what will you do after. And it was a long time, and the other one said, seed I suppose. And there was a bee, and she had knocked on the hat. She had the password, it was not a very hard one. And it lifted up and she went in underneath. And there was a man in a boat, he had been to a real one. He had come back from it. And he had stopped rowing. He had seen them, there were hundreds, they were stood there with their hats straight. And there was not a thing for miles but water. And he had sat up. He did it before he had thought. He had put his hand to his head. And they had all of them stood a bit taller. Fly in up the lip, in under the hat, round the core, and the password is bee.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c941049041f3232d4ecae5989ca7b1e8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 28d5e274c608d0ca7b750994644e9460, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 7300
+    FrenzyExit: 6700
+    RestlessEnterVolume: 31756200
+    RestlessExitVolume: 31753000
+    FrenzyEnterVolume: 31803600
+    FrenzyExitVolume: 31794000

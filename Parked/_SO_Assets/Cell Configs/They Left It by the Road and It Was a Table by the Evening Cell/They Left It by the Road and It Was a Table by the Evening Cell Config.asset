@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Left It by the Road and It Was a Table by the Evening Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Left It by the Road and It Was a Table by the Evening
+  Description: There was a road and they were putting something in under it. And there was a reel, it was as tall as a man, and it had come on a lorry. And there was half a mile of cable on it. And it had gone round and round, it was the best day it ever had. And it was empty. And they had gone off, they had left it on its side in the nettles. It had some numbers on it. And there were two people had taken a room. They had got a mattress, and they had got one spoon. And they had come by, it was about nine at night. And he looked at her. And she had said, it is too big. And they had rolled it. They had rolled it all down the hill, it had got away from them twice, there was a dog in it for some of the way. And it would not go in at the door. And they had taken the window out. And there it was. It was a table. She had a candle in a bottle. And they had their dinner on it, it was chips. And they had a baby on it, very nearly. And there was a cloth, and there was a better cloth. And they had a house with a real one that went with the chairs. And it was out in the garden. And he had gone out there with a drink one night, and there she was, she had two forks. She had got some chips. Fly in between the two wheels, round the drum, round the core, and there is room for one more.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a33e6ab900bdb75cab9ce90d9ac6cf21, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e4af299311ffc13f08007b520ea4d206, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ca3b0a0383a97f2286b766408564f1d8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8000
+    FrenzyExit: 7400
+    RestlessEnterVolume: 123356200
+    RestlessExitVolume: 123353000
+    FrenzyEnterVolume: 123402600
+    FrenzyExitVolume: 123393000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Made Everything Smooth but It Is Still Like That Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Made Everything Smooth but It Is Still Like That
+  Description: There was a boat, it was a small one, and he was building it for his wife. And he had not told her. And it was in the shed under a sheet, she said, what is it that you do in there. And there was a sheet of the rough stuff. It had come in a packet with some others. They were none of them nice to know. And it was scratchy, and it said what it thought. And he took it and he folded it round a block. And he went up and he went down. And he did not say a thing, he had the radio on. And there was a lump, and it said, I do not like that. And it took it off. There was a bit that would have gone in your hand for the rest of your life. And it took that as well, it kept it. And it could feel that it was losing it. It had not got the bite. There was a corner of it gone bald. And he had stopped. And he shut his eyes, and he put his hand flat, and he went all the way along. It was like the neck of a horse. And he stood there. And she had come in. She did not have her shoes on. And she put her hand down by his. And neither of them said a word. And there was a bit of old paper on the floor, it was all curled up, it had got nothing left. It was as smooth as you like. Fly in along the curl, between the grit, round the core, and go with the grain.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 74e7d51b9fc53843235eaeb838b3cf33, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a0aadac9b94595be261f3a708f7dc33e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 48433200
+    RestlessExitVolume: 48430000
+    FrenzyEnterVolume: 48480600
+    FrenzyExitVolume: 48471000

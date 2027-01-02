@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Angels Went up and Down and One of Them Had a Knee Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Angels Went up and Down and One of Them Had a Knee
+  Description: There was a man asleep in a field with his head on a stone. And there was a ladder and it had its foot down by him, and it went right up. And there were angels on it. And he had said, that is a wonderful thing. And there was one of the angels, and he was called Derek, and he had been going up and down it since a quarter to four. And nobody had said what for. You went up, and you turned round, and you came down. And he had got wings. He had said about the wings. He said, could we not just. And they had said that it was for how it looked. And there was his knee. And there was a flower at the side of it, it was blue. And it had said, do you want to sit down. And he had said, I am not supposed to. And it had a leaf and it was a ladder as well. It was only a small one. It had nineteen rungs and it did not go anywhere. And he had looked at that. And he sat on it. And there was a bee. And it was very nice there. You could see all of the field and you could see the man, he had his mouth open. And there was the ladder with them all going by. And there was another one had stopped. She said, is there room on there. And in the morning there was the man and he had a crick in his neck. Fly in at the foot, up the rungs, round the core, and take the lift.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 542d3f7357a384012e1bc9f704a484e4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ea3d243fc77de37431e036d4cfb2d8d6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b38aa33abfd85fe3987f546e1790fb5f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 8200
+    FrenzyExit: 7600
+    RestlessEnterVolume: 26846200
+    RestlessExitVolume: 26843000
+    FrenzyEnterVolume: 26893600
+    FrenzyExitVolume: 26884000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Sell Your Coat and Buy Some and Be Cold but All Right Cell Config
+  m_EditorClassIdentifier:
+  CellName: Sell Your Coat and Buy Some and Be Cold but All Right
+  Description: There was a flower and it was purple and it lived in the edge of the wood. And there was a doctor, he was the doctor of an emperor, and he had written a book about it. It was good for forty seven things. It was good for your head and it was good for the dog. And it was good for monsters. They had said, sell your coat and buy betony. And there was a lady and she had. And it was January. And there was something in her room. It was in by the wardrobe. It had been there a week and it had a lot of elbows. And she had put the betony under the pillow, and there was some on the sill and she had some in her nightcap. And she lay there. And it had come out from the wardrobe. And it had come right up to the bed. And it had bent down. And there was a smell like a wood when it has stopped raining. And it had stood there. And it had said, is that betony. It said that its mother used to have that. And she had looked out with one eye. And it was sat on the end of the bed. It said that it had not been sleeping. And she had thought about it. And she had given it half. And they were both of them off by ten. Fly in at the lip, up between the leaves, round the core, and shove over.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6368926158370dbbfb82f0305cb2698d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d732853b1a1e2e70d40da214cdc71c96, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 517ab729af085dcb7bfe06e1f5c5dba0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2700
+    RestlessExit: 2500
+    FrenzyEnter: 7100
+    FrenzyExit: 6500
+    RestlessEnterVolume: 23214200
+    RestlessExitVolume: 23211000
+    FrenzyEnterVolume: 23261600
+    FrenzyExitVolume: 23252000

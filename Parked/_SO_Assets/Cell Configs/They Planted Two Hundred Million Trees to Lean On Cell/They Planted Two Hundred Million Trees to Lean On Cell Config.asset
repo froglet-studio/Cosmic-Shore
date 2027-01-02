@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Planted Two Hundred Million Trees to Lean On Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Planted Two Hundred Million Trees to Lean On
+  Description: There was a farm and it had blown away. It had gone in the May, it was a whole field and it went over like a big brown wall, and they had it in the milk in Chicago. There was some of it on the president's desk. And there was a man came in a truck with sticks in wet sacks. He had said, these are trees. And there was the farmer, and he had looked at the sticks and he looked at the sky. And they had put them in. They put in three rows, and there were two hundred million. And they went from Canada to Texas. And the wind had come. It had come right across with nothing in the way, as it was used to, with its head down. And it had gone smack into a stick. And it had said, sorry. And it had gone round. And then there were a lot of sticks. And the trees had all leaned over, and they had leaned on each other, and there was a bit behind them the size of a rug where it was not blowing. And there was a hen had got into it. And her feathers had gone down flat. And she had stood there and she had looked surprised. And there was a lady came, and she had put a chair. And there was a match lit. It stayed lit. And they had all come out of the house to have a look at it. Fly in with the wind, over the trees, round the core, and get in behind.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f55e0ea542a9a772b6e97560c7da0eb3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 05545db85ae526968eb263f49c4cca16, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 26593200
+    RestlessExitVolume: 26590000
+    FrenzyEnterVolume: 26641600
+    FrenzyExitVolume: 26632000

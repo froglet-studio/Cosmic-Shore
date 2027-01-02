@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Got as Far as the Neck of the Swan Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Got as Far as the Neck of the Swan
+  Description: There was a lady and she had a pillow and she had forty bobbins, and they were turned out of plum and spindle and there was one that was a bone. And they had beads on so that they would lie still. And each of them had a name cut in it, there was a Tom and a Ruth, and there was one that said, hanged at Bedford. And she would cross that one over Ruth. And she would twist, and she would put a pin in. And there was the lace. It came out at the top as slow as grass. And it was a swan. It had taken since Easter. And the bobbins could not see it. They were hanging down underneath. And Tom had said, what is it. And there was nobody knew. They had only got their own bit. It was over and under and over. And Ruth said, I think it might be a boat. And there was a boy put his head in at the door and he had said, is there any jam. And there was a silence, and it went right along the row. And she had looked down. And there were forty of them, and they were all just hanging there. And she did not know who was next. And there was the one from Bedford. He had done wrong things. And he had moved over, all by himself. He knew where it went. It was past Ruth. Fly in under the threads, up through the bobbins, round the core, and shut the door.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d0ce4380399d92b189011e035e0a35e7, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1c0de4b8054ffcb5d53544f8e8ce0d44, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bfefa4092bdffc6fb91364c1bfd4fbef, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 35270200
+    RestlessExitVolume: 35267000
+    FrenzyEnterVolume: 35317600
+    FrenzyExitVolume: 35308000

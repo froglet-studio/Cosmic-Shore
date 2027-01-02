@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was All Lumps and It Was Over a Thing With No Bottom Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was All Lumps and It Was Over a Thing With No Bottom
+  Description: They had put a stone in the bog to see how deep it was, and they had put a church in it, and nobody had heard it land. And there was a town on the one side and there was a doctor on the other. And so they had laid it. They took a wood, and they lay it down, one and one and one, and it did not go anywhere, it just sat on the top. And if you went over it, it went, bmp, bmp, bmp, bmp, and your hat came down over your nose. And there was not a tooth in that town that was not loose. And it had been a wood. It had been used to being up. And they lay there, and they were in the wet, and they had got the whole of the bog in the small of their backs. And there it was, it was very big and it was soft. And it had been lonely. It only had the church. And it held them up. It did not have to. And at night there would be somebody come, he would be running. He had got a lamp and he had got no coat. And they could all feel it a mile off, it was a baby. And they got hold of each other. They lay as flat as they could. And he went over them, and he never knew it. But that was the one time that it did not go bmp. Fly in along the logs, round, and round again, over the soft bit, and hold on to your hat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d5732cdc6447e1b948a447baa78a2ea4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 409e47475c6ae6c6aec41f6ca72f4e99, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b2665273f2f9d1743753c0309af2b41f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 7900
+    FrenzyExit: 7300
+    RestlessEnterVolume: 31628200
+    RestlessExitVolume: 31625000
+    FrenzyEnterVolume: 31675600
+    FrenzyExitVolume: 31666000

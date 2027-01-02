@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Worked Out That There Must Be a Wood on the Sea Bed Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Worked Out That There Must Be a Wood on the Sea Bed
+  Description: There was a nut and it was as big as a pig. It was two nuts and they had not had the heart to separate. And they used to come in on the tide, one a year. And nobody had seen the tree. There were kings had one with a gold foot on it. They drank out of it for poison. And there was a sailor had sat down and thought about that. It came up out of the sea, and so it grew in the sea. He had drawn it. There was a wood down there, he had put the fish in the branches where you would have birds. There was a great big bird that lived in the top and it ate ships. And everybody said, that will be it. And he was going to go down. He had a bucket for his head. And there was an old palm, and it was on a hill, on an island that nobody had been to. It had one nut on it. It had been on that for seven years. And it was listening. And it let go. It went all down the hill and it went in the water like a cow. And it sank. And it had lain there on the bottom in the dark, it was being a wood. It was not getting anywhere. And there was a light. And there was a man with a bucket on, he had a pencil. And he looked at it. He was so pleased. He said, I knew it. Fly in at the split, along the husk, round the core, and do not be sad for it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 205ceeb2bae47fc508258b8a7cd33c91, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bcf58a1ab0c0264c9112f6c6b7412c92, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fb7e807375e8ccbfd5f21badb8df8572, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 29062200
+    RestlessExitVolume: 29059000
+    FrenzyEnterVolume: 29109600
+    FrenzyExitVolume: 29100000

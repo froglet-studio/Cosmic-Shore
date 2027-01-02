@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Burned the Sticks and the Sticks Burned Parliament Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Burned the Sticks and the Sticks Burned Parliament
+  Description: There was a stick and it was hazel. And there was a man and he had wanted some money. So they had cut it in the stick. There was a cut as wide as a hand, and that was a thousand pounds. And there was one like a thumb, and that was a hundred. And one like a barleycorn, and it was a pound. And then they had split it. And he had one half and they had the other. And it was the same tree. And you could not cheat it, for they had to fit. And there were sticks and sticks. They had been at it since Henry the First. And there was a king had one for a boat. And there was somebody had one for a duck. And then there was paper. And there was a cellar with seven hundred years of sticks in it, and there was a man and he had a stove. And it was a Thursday. And they had said, get rid of those. They had said that nobody would want them. And he had put one in. And he had put in a duke. And it was ever so warm. And there was a lady being shown round upstairs, and she had said that the floor was hot through her shoes. And they said it was nothing. And the sticks had found each other in there. They had not seen each other for hundreds of years. And they fitted. And it was the whole of the House of Lords. Fly in down the split, along the notches, round the core, and see if yours fits.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6724c02add1fb3a92fdd8286bf5242a9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3032d1bc96a226575a636f18dd21542d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: de1995f2aa62481bcf66e377a864df92, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 39102200
+    RestlessExitVolume: 39099000
+    FrenzyEnterVolume: 39149600
+    FrenzyExitVolume: 39140000

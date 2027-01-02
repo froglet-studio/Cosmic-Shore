@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was One of Everything and He Was Only Peckish Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was One of Everything and He Was Only Peckish
+  Description: There was a mountain and it was as far up as you can go, and there was a door in it. And you went in and you went down. And it was cold, it was eighteen under. And there were shelves, they went all of the way round. And on the shelves there was one of everything. There was barley, there was a sort of a bean that there is only one valley of. There were a thousand apples in a tin. It was for if it all went wrong. And there was a man to look after it. He had a chair and he had a torch. And he had been told, it is for the end of the world. And it had not been that. It had been a Wednesday, and it was a Thursday now. And he had finished his sandwich. And he was looking at the peas. It was only one packet. He had got as far as holding it. And you could hear them in there, they were very quiet. They had been told as well. And they thought that this was it. They had all of them sat up, there was a rustle that went right down the mountain, there were nine hundred thousand of them. They said, is it time. And he had looked at them. And he put it back, he put it back straight. He said, not yet. He said, you go back to sleep. And he had turned the light off, and he sat there in the dark with his stomach going. Fly in at the door, round the shelves, round the core, and shut it after you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 48b0c81a497d1bd049002867eea12746, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 894a2697162b2d86909c27112cf7e42f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2600
+    RestlessExit: 2400
+    FrenzyEnter: 6700
+    FrenzyExit: 6100
+    RestlessEnterVolume: 60652200
+    RestlessExitVolume: 60649000
+    FrenzyEnterVolume: 60700600
+    FrenzyExitVolume: 60691000

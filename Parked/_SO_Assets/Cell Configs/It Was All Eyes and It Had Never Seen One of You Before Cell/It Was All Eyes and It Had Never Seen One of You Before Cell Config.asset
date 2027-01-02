@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was All Eyes and It Had Never Seen One of You Before Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was All Eyes and It Had Never Seen One of You Before
+  Description: There was a noise and it was in a tree, and it was like a baby. And there was a man had got up out of his bed. And his wife had said, leave it. And he had got his lamp and his big stick and he had gone out there in his night shirt. And it was so dark that you could lean on it. And it had cried again. And he had said, hello. And he had held up the lamp. And there were two moons up there and they were side by side. And they had both of them looked at him. They were as big as plates. And there were two ears, and they had folded up and they had folded out again, one and then the other. And there was a hand, and it had got nails on. And he could not run because his legs would not. And it could not run because it had only got the one idea about lamps. And it was a good while. And there was a moth had come and it had gone round the lamp. And the ears had gone round after it. And there was a hop. It was from there to there and there was nothing in between, it was like a page that you had missed. And it was sat on his stick. And it had got the moth. It weighed about as much as an egg. And he said, was that you then. And it ate the moth, and it looked at him the whole time. Fly in between the eyes, round the one ear, round the core, and was that you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6368926158370dbbfb82f0305cb2698d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c27be359e7e1be2c65121637d466aa77, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 95b82841234ecd66979bbd38c3a746cb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2600
+    RestlessExit: 2400
+    FrenzyEnter: 6800
+    FrenzyExit: 6200
+    RestlessEnterVolume: 28427200
+    RestlessExitVolume: 28424000
+    FrenzyEnterVolume: 28475600
+    FrenzyExitVolume: 28466000

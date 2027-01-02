@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Nobody in This Tree and We Have All Agreed Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Nobody in This Tree and We Have All Agreed
+  Description: There was an oak and it was a thousand years old and it had gone hollow, and it could fit nine. And there was a sheriff and he had forty men. They had looked behind it. And there were nine of them in it with hats on, and one of them was a friar and he counted as three. And they were all breathing in. And the sheriff had come and he had leaned on it. He had got a sandwich. And there were the eyes, they were at all the holes, they were looking down at it. It was cheese. And the friar had not had anything since the deer. And there was a noise, it was a very long low one, it went right down through the roots. And the sheriff had said, what was that. And there was nobody said anything. And the tree had seen that it was up to the tree. And it had never said a word in a thousand years. And it said, it is only me. And the sheriff had thought about that. He took his hat off. He said, I beg your pardon, I am sure. And he had moved along a bit. And he had left it the crusts. And there was an arm came out of a hole, it had a green sleeve on. And it went back in. And they were all very quiet. And there was somebody chewing. Fly in at the front, up past the hats, round the core, and do not breathe out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 49bbf4ba7fad548ffe23c1fd8006a1dc, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a0a79badf290fc93ef431c9574960efa, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 28ad555729f44b2d9c24d88636b8ecd2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 7100
+    FrenzyExit: 6500
+    RestlessEnterVolume: 24101200
+    RestlessExitVolume: 24098000
+    FrenzyEnterVolume: 24147600
+    FrenzyExitVolume: 24138000

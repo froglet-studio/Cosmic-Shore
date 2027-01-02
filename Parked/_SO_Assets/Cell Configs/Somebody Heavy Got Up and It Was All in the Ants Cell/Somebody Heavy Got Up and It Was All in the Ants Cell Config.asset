@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Heavy Got Up and It Was All in the Ants Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Heavy Got Up and It Was All in the Ants
+  Description: They had been told that there would be a jelly. The first one had seen it, he had been up on the bench. He came back down the whole of the leg and he could not talk. He just did it with his arms. And they had come out. They were in a line, it went under the fence and it went across the car park, and there was one at the back who did not know what it was for. And up there they were having the sandwiches. There were four on the one side and there was an uncle on the other. And he had been told. They had all told him, they said, do not get up, not without you say. And he said, I know how a table works. And there was a wasp. It was only a little one. And he got up. And it went ever so slowly. The other end came up, and all of the cups set off, and somebody said, oh, very quietly, and the jelly went by. It was red. It had got a slice of orange in it. It went over the edge with everybody looking at it and it was as big as the sun. And there was a line of ants, and they had stopped, and they were all looking up. And there was the one at the back. He could not see. And he said, is it coming, and they said, yes. They said, it is coming now. Fly in along the bench, over the cloth, round the jelly, and do not get up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 860c4e8745fc685a68d2258db9ddfa1c, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 612101fc8cd5f093957845b7d836b604, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8aef5a6acc1c90624cd2c4b0604a128a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2700
+    RestlessExit: 2500
+    FrenzyEnter: 7600
+    FrenzyExit: 7000
+    RestlessEnterVolume: 18883200
+    RestlessExitVolume: 18880000
+    FrenzyEnterVolume: 18930600
+    FrenzyExitVolume: 18921000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Said It Was in the Wrist and It Was All in the Song Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Said It Was in the Wrist and It Was All in the Song
+  Description: There was a kitchen with a window over the sea, and there was a grandmother in it, and she had a bowl. It was olive wood. It was as old as the stairs. And she had a stick with a fat end that was worn on the one side, it was worn to her hand and it was worn to her mother's. And there were some leaves, and they were only the small ones. And there was the garlic, it was one, it was the same number for everything. There were nuts out of a pine. And she did not bang. She went round. And she had a song that she did it to, it was about a man who did not come back, there were nineteen verses. And if you did it to the end then it was done. And there was a grandson. He was a kind boy, he had got her a machine. It was white and it had a lid, and it went, wheee. And it was four seconds. And they had put them side by side in two dishes. And he had some of that. And he had some of the other one. And he had not said anything, he had only looked at the sea. And she had patted him on the hand. And she had looked at the machine, it was sat there with its lid on. She said, it does not know the words. And she had plugged it in. She sang to it. It did try. Fly in over the rim, round with the stick, round the core, and sing all nineteen.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 60e4841ea1bef95b49ea94aeefa90474, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6006801d1e22fad7a817352f7adb267b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 7700
+    FrenzyExit: 7100
+    RestlessEnterVolume: 41762200
+    RestlessExitVolume: 41759000
+    FrenzyEnterVolume: 41809600
+    FrenzyExitVolume: 41800000

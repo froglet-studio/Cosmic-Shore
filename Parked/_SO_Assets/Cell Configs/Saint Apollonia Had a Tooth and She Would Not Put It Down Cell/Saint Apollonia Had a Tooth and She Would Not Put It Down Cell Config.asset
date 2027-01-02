@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Saint Apollonia Had a Tooth and She Would Not Put It Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: Saint Apollonia Had a Tooth and She Would Not Put It Down
+  Description: There was a screen and it went right across, and it was all little arches with vines along the top and there was a bird in them eating the grapes. And there were saints along the bottom. There was one with a wheel and there was one with a dragon in a boot. And there was Saint Apollonia, and she had a tooth in some pincers, she was for teeth. And people came. They had come from three villages, holding their faces. And there was a man came from the king with a ladder. He had a list. And he had done the one with the wheel. And he had done the one with the boot. It was one coat and you could not see them. And he had got to her. And he had the brush up. And she had looked at him. And he had this tooth. It was at the back, he had had it since Norwich. And he had gone a bit nearer. And there was nobody about. And he said, only if you are not busy. And he had stood there with his hat off, and there was a drip come off the brush. And he had gone down the path, and he was whistling. And he had put on the list, all done. And it was four hundred years, and there was a lady with a small sponge. And there was a boot, and there was a wheel. And there she was. And there were three hundred people outside with a hand up to their face. Fly in at the middle door, under the vines, round the core, and open wide.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 66461ceaecff65f01b551b21e1789009, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4b93c647156de4aebad2c66c9a65f126, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 41953200
+    RestlessExitVolume: 41950000
+    FrenzyEnterVolume: 42000600
+    FrenzyExitVolume: 41991000

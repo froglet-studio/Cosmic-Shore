@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Were Called Sleepers and They Had Not Had a Wink Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Were Called Sleepers and They Had Not Had a Wink
+  Description: There was an oak and they had cut it up, and it was all in lengths, and they had soaked it in tar. And they had put it down on some stones. And they had said that it was a sleeper. And it had thought, well that is nice. And it had shut its eyes. And there was the milk. That was at ten to four. And there was a coal train and there were fifty two of them and it had counted them. And there was the ten fifteen. And they did ask. They had asked it down the line, one to the other, they said is there anything after this one. And there was the boat train. And there was a man with a hammer and he came and hit them, he said that it was for their own good. And they were a hundred years at it. And there was a Sunday, and there was not the milk. And there was not the ten fifteen. And they had lain there with their eyes shut. And it was so quiet. And there was one that said, did you hear that. And they had said, no. And it said, no, nor did I. And they could none of them get off. And there was grass come up. And somebody had made some of them into a garden. They go round a pond. And there is an old man there and he sits on one, and he goes tickety tick, tickety tick, with his fingers. And it has gone right off. Fly in between the rails, over the sleepers, round the core, and tickety tick.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cb42c39c9d0b9bed24a69cd5b1ffa64b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e156e3691224213c729889e78392ce22, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d09489e773943813e3281c0f2abfc5b0, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: de28f4e3c530d7b56d133a406ec6de67, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 57ed6a653d489904b2c6b2d9878d3d5c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2400
+    RestlessExit: 2200
+    FrenzyEnter: 6300
+    FrenzyExit: 5700
+    RestlessEnterVolume: 67491200
+    RestlessExitVolume: 67488000
+    FrenzyEnterVolume: 67537600
+    FrenzyExitVolume: 67528000

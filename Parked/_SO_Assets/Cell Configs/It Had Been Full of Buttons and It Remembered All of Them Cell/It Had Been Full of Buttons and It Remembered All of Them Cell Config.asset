@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Been Full of Buttons and It Remembered All of Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Been Full of Buttons and It Remembered All of Them
+  Description: There was a box, and it was cedar, and it had a picture of a lady on the lid with some mountains. It had come over on a boat with fifty in it. And they had been smoked by a judge. And it smelt of that. And then there was a woman and she had her buttons in it. There was one off a wedding and there was one off a uniform, and there were three that nobody knew. And there was a boy. And he had tipped the buttons out, he was going to catch it for that. And he had put a broom handle through it. He had some wire off the screen door. And he had gone out on the porch, and he had the neck of a bottle on his finger. And he slid it. And it went, oh. It was not like a note. It was like somebody who has sat down on the edge of a bed. And there was the judge in there, and there was the wedding, and there was the uniform. And there were the three that nobody knew. And there was a dog had got up from under the steps. And he had put his chin on the boy's foot. And she had come to the door for to shout. She had her mouth open. And she had stood there with her hand on the screen, it had not got any wire in it. She had shut her mouth. She said, play the blue one. Fly in at the lid, between the wires, round the core, and mind the buttons.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 12b9184d0d1d9a2a7cb044fc3d4684f5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 219a23d292f89ef607d53c7928c35333, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 29665200
+    RestlessExitVolume: 29662000
+    FrenzyEnterVolume: 29712600
+    FrenzyExitVolume: 29703000

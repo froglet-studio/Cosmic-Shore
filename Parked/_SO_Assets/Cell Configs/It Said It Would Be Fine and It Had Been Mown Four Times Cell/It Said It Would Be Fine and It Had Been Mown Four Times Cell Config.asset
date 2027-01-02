@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Said It Would Be Fine and It Had Been Mown Four Times Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Said It Would Be Fine and It Had Been Mown Four Times
+  Description: There was a lawn, and it had been a very good lawn, it had stripes. And there was a man who did it on a Saturday. And there was a thing in it, it was short, it was purple, it had a square sort of a head like a fir cone that had been to a party. And he had gone over it. And there it was on the Sunday. It had come up at half the height. It said, I am all right. And he had gone over it again. And it had lain down flat, and it did the whole thing lying on its side, the leaves and the flowers and the lot. It said, honestly, I am fine. And he had got a spray, and he had got a little fork. And there was a lady in the old days had come for it with a basket. It was for a cut and it was for a sore throat, it was for carpenters. They would put it on a thumb and tie a rag round it. And he had put his foot down, and he had the fork in his hand. And he said a word. And there was some blood on the grass. And it was only looking at him. And there was nobody about. And he had got down on his knees. And he picked a bit of it. And he had sat there on his lawn in the stripes with it round his thumb. And it said, there you are. It said, I have had worse. Fly in low, under the blades, round the core, and it is only a scratch.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 99c8f33f6906370b980caf61ef56dd88, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dc602069ddd381623ab5fd5d8de7e60b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 8100
+    FrenzyExit: 7500
+    RestlessEnterVolume: 61511200
+    RestlessExitVolume: 61508000
+    FrenzyEnterVolume: 61558600
+    FrenzyExitVolume: 61549000

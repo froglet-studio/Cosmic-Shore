@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Been Holding That Pancake Since the Thaw Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Been Holding That Pancake Since the Thaw
+  Description: There is one week. It has got to freeze in the night and then it has got to be warm. And there was an old tree, and it had felt it go up. It is a thing like a yawn. It went all the way from its feet. And there was a horse, it had bells on, it was up to its knees. And there was a man with a small hammer. And he put his ear on the bark, and he said, are you up. And there was a tap, and there was a bucket hung on it. And it went, plink. And then it did not. And then it went, plink. And there was a girl, and she had looked in, it was only water. It was not even much. She tasted it off her mitten. And she said, that is just tree. And they had tipped it in a pan as big as a door. There was a shed, and it was all steam, and somebody sat up with it for the whole of a night. And it went down, and it went down. There had been forty of them and there was one. And it was gold. And the tree could smell that, it was coming through the cracks. And it had been holding on to that since last June. It was all of the sun it had had. And there was a bit of snow on a plate and he poured it on. And she put it in her mouth. And she had not got anything to say. Fly in under the spout, down with the drip, round the core, and have it while it is hot.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 03c46dd319430fb8831cabde28c59e06, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 502dd32a3c7a849c6f73387204e65f23, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ea3b6af1464d7d5e3fbfd8a80f161af9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 55371200
+    RestlessExitVolume: 55368000
+    FrenzyEnterVolume: 55419600
+    FrenzyExitVolume: 55410000

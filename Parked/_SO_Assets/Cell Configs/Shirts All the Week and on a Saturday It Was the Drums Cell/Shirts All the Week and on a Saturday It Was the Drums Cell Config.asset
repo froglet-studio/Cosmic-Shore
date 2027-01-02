@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Shirts All the Week and on a Saturday It Was the Drums Cell Config
+  m_EditorClassIdentifier:
+  CellName: Shirts All the Week and on a Saturday It Was the Drums
+  Description: It was a Monday and it was raining. And there were eleven shirts, and there was a sheet that somebody had been ill in. And she had her sleeves up. And it stood in the tub with its feet in the hot, and it leaned on her. And up it went and down it went. And it had got ridges, and there was a tune in it. She did not know that she was doing it. It was one and two, it was one and two and. And it was every Monday. And she had red hands, and she had a back like a gate. And then there was a brother. He had got a tea chest and a broom and a bit of string. And there was a lad who could play the comb. And they had got no money and they had no drum. And she had come out into the yard with it. She had put her thimbles on. And they all looked at her. She said, what. And she hung it round her neck. And she went down it. And it had waited for that, it had been waiting since it was a tree. It was a hundred Mondays and it all came out. There were people on the wall. There was a policeman who was doing it with his foot. And there was a sheet on the line, it was dancing. And it was ever so clean. Fly in over the suds, down all of the ridges, round the core, and one and two and.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3e8de37662ed9c94a318f4bf97a317f6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1c8210539dfec1881e6907fa2855d260, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2200
+    RestlessExit: 2000
+    FrenzyEnter: 6100
+    FrenzyExit: 5500
+    RestlessEnterVolume: 16844200
+    RestlessExitVolume: 16841000
+    FrenzyEnterVolume: 16891600
+    FrenzyExitVolume: 16882000

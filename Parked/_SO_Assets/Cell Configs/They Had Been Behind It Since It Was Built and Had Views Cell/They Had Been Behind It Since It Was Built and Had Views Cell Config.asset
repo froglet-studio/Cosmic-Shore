@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Had Been Behind It Since It Was Built and Had Views Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Had Been Behind It Since It Was Built and Had Views
+  Description: There was a room and it was panelled up to here, and it was oak. And there was a gentleman who sat in it. And there was a gap at the back of the panels as wide as a hand. And there was a family in there. And they had come with the oak. They had a front door and it was in the skirting, and they had an upstairs, and there was a long corridor that went right round behind the sideboard and they had bicycles for that. And they had heard it all. They knew about the will. They knew about the lady with the veil. And there was a night when the gentleman was sat there and he had a letter. And he had read it and he had read it again. And he had put it down. And it was very quiet. And they had stopped the bicycles. And they had all got their ear up to the wood on the one side, and there was the grandmother in her bed and she had said, what is it, what is he doing. And they said he is not doing anything. And she had thought about it. And there was a small knock at the skirting. And he had looked down. There was a plate about as big as a penny. And there was a bit of cheese on it with one corner gone. And the door had shut. Fly in at the fireplace, along the skirting, round the core, and wipe your feet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1bc6b72a563992bb7b34f5c3ce287cb1, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 066222f5bfe8e197cc4220e02cf96717, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cfc304bcc8cd8f644a297ba42e5028bb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 32898200
+    RestlessExitVolume: 32895000
+    FrenzyEnterVolume: 32945600
+    FrenzyExitVolume: 32936000

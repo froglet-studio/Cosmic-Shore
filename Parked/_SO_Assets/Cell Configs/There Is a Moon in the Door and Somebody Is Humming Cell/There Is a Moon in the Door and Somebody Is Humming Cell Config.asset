@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is a Moon in the Door and Somebody Is Humming Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is a Moon in the Door and Somebody Is Humming
+  Description: It had been put as far off as they could get it. It was past the beans. And it had got a door with a moon in it, and it had got a nail with some squares of the Tuesday paper. And you went down there with a lamp. And there was a big spider, he was called Gordon. And there was a board, and it was very cold. And it was the only place in all of that house where there was nobody. There were nine of them. There was a mother and she had got eight, and she had a chair, and there was always one on it. And she went down there of an evening. She did not want to go. She took the lamp and she put the hook across. And the little house shut itself up as well as it could. It was only planks. And there were feet came down the path, there was one that had lost a shoe, there was one that said, he hit me. And they banged on it. And it leaned on its hook. And there was the moon on her knee, it was the one from the door. And there was a bit of the paper, it was about a ship that had gone to Peru. And she had read the half of it that there was. And she was humming. It had stood there in the nettles for ninety years, and folk had made jokes. Fly in at the moon, along the planks, round the core, and take your time.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a958f3ce1cdce8cd2aaa376de7aafd59, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4de53102357ff45ed5dc611c8f26fb3f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: efb3bb151cd033d3f2963e53202ac081, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 7400
+    FrenzyExit: 6800
+    RestlessEnterVolume: 25369200
+    RestlessExitVolume: 25366000
+    FrenzyEnterVolume: 25415600
+    FrenzyExitVolume: 25406000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Went In Talking and She Was Talking When She Came Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Went In Talking and She Was Talking When She Came Up
+  Description: There was a village and it had a pond, and there was a lady in it who told people. She told the baker about his bread. She had told the vicar about his feet. And they had got together. And they had a long bit of elm and they had put a chair on the end of it. And they said, that will teach her. And they had all come down on the Saturday with their dinners. She came down by herself. She had a towel. She had her hair in a cap, and she sat herself in it and she did the strap. She said, that is not straight. And there were six men on the other end, they had let go of it. And down she went. And it was very quiet. And there were some bubbles came up. And every one of them said something. And they had pulled on the rope and up she came. She said, and another thing. And they had put her down again. And there was a duck in there who had never heard about the baker. And it was a warm sort of a day. She had got some soap out. And she said, you could do with a new plank in this, it is all rot at the pin. She said, go on, I have got my back to do. And they had looked at each other. They were very hot, and there was a lot of beam. And there was one of them took his boots off. He said, is there a queue. Fly in under the beam, over the pond, round the core, and mind the splash.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d5732cdc6447e1b948a447baa78a2ea4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 497849257abc1ec7cbde7e8bcd03b344, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e82160c20f5ac21e8e3dbb8873a2ed92, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 15942200
+    RestlessExitVolume: 15939000
+    FrenzyEnterVolume: 15990600
+    FrenzyExitVolume: 15981000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was for Crows and Then for Gas and Then for the Cup Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was for Crows and Then for Gas and Then for the Cup
+  Description: There was a boy in a field and he was six, and he had a rattle, and he was to walk up and he was to walk down and there were crows. And it was from when it got light. And he had told them that he was sorry. And there was the same one hung on a nail, and there was a war, and a man had come and he had give one to every street. And you were to swing it if there was gas. And there was an old lady had it by her bed for five years, and there was not any. And she had looked after it. And there was a Saturday and it was all over, and there was a crowd and it was forty thousand. And they were all in the same coat. And they had not made a noise in such a long while. And it was one each. And there was a man had got that rattle up under his arm, it had been his when he was six. And there was a small one with a bad leg had got it by the wing, and he had gone past one and he had gone past two. And it was very quiet. You know the sort. And the net had gone out like a sheet on a line. And he had swung it. And they all had. And there were crows got up off of a field nine miles away and they had looked at each other. Fly in past the tongue, round with the cog, round the core, and once only.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6498411d2c2d53d57ff2a6859df8498b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 55c253e7bf03f70b66c44e3680abd3f8, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e441d0c75dfe33039c0af6c69e2d561b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c31da80764defa54f1b53c006c7acba0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 8000
+    FrenzyExit: 7400
+    RestlessEnterVolume: 81754200
+    RestlessExitVolume: 81751000
+    FrenzyEnterVolume: 81800600
+    FrenzyExitVolume: 81791000

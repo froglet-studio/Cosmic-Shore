@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Been Just About to Do It Since Last Tuesday Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Been Just About to Do It Since Last Tuesday
+  Description: There had been two of them, and she had gone on the Monday. She had not even said. She had put her wings out and there was a bit of a gust, and there she was, she was a mile off, she was shouting. And he had got feet like boathooks. And he had both of them round a stick. And he looked over. And there was the lake, it was about as big as a plate, and there was a thing on it that was a boat. And he was a very big bird. He was bigger than his mother. And she had stopped bringing the fish. She came by with it, and she let him have a look, and she went and sat on the other tree. And she ate it slowly. And the nest had seen all of this. It was a great deal of old sticks, it had seen thirty of them go off that edge. And you can not tell them. There had been one, he had stood there so long that there was moss. And it creaked a bit. It was only the wind, it was getting under. And there was a stick that he had hold of. It was a good one, it was right at the bottom, it had been the very first. And it had held up all of them. And it thought, now then. And it let go. And there was a great deal of flapping, and there was a word. And then it had all gone quiet. He was looking down. He said, oh, I see. Fly in up the pine, over the edge, round the egg, and off you go.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 151da5b1822b4ba8871ac57c837fc9fd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fde1cea32a3e5dbcef37681544048217, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 16680200
+    RestlessExitVolume: 16677000
+    FrenzyEnterVolume: 16728600
+    FrenzyExitVolume: 16719000

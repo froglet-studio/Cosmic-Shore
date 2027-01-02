@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Tails up, Noses Down, and Whose Sandwich Was That Cell Config
+  m_EditorClassIdentifier:
+  CellName: Tails up, Noses Down, and Whose Sandwich Was That
+  Description: There was a wood and there was long grass in it, and there were thirty of them. And they had long noses and they had stripes on their tails, and they went along with the tails stuck right up, like a lot of umbrellas. And that is all that you could see. There were thirty tails going through the grass. And there was an aunt at the front. And there was a small one at the back and he could see the tail in front, and that one could see the tail in front of that. And there was a picnic. And there was a family sat on a rug, and there was a boy and he had said, look. And they had looked, and there was a row of tails coming, ever so slowly. And they went by one side of the rug and they came by the other. And it was very quiet. And they had gone. And there was the rug. And there was not one thing on it, there was a flask. And they had gone right round the big fig tree. And the aunt was following a tail. She had thought, there is somebody in front, that is all right then. It had a crumb on it. And the small one at the back had thought that there was somebody behind him. And they are going round there now. And they have none of them ever felt so safe. Fly in at the back, along under the tails, round the core, and pass the sandwich.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1de14d7418c5bb7a8d65f8e03468dedc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9be708a9d61ac56b9d00c66bcb32a005, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 11100
+    FrenzyExit: 10500
+    RestlessEnterVolume: 40165200
+    RestlessExitVolume: 40162000
+    FrenzyEnterVolume: 40213600
+    FrenzyExitVolume: 40204000

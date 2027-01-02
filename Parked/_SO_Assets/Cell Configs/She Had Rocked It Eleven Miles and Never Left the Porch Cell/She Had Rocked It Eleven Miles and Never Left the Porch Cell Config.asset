@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Rocked It Eleven Miles and Never Left the Porch Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Rocked It Eleven Miles and Never Left the Porch
+  Description: There was a chair and somebody had put it on two bent bits of ash. And it had stood on a porch, and there was a road. And there was a girl who had it to begin with and it was too big for her. And her feet had stuck out. And she had a baby in it then, and she had gone up and down on it all of the one winter in the dark with a hand on its back. And that one was all right. And there were beans to do, and there was a bowl for the beans. And there were two worn places on the boards as long as your arm, and they were as smooth as a spoon. And she had watched that road. There was a boy went off down it with a bag, and there was one had come up it with a hat in his hand. And there was a man with a clipboard and he had wanted to measure something, so they had let him do the chair. And he had said that it was eleven miles. And she said, well, and is it far now. And the cat had moved his tail. He did it every time, he did not even wake up. And it is a still night and there is nobody on the porch. It has got a shawl on the back. And it is going. And the cat is looking at it. He has moved his tail. Fly in over the arm, up between the sticks, round the core, and mind the cat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cb42c39c9d0b9bed24a69cd5b1ffa64b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d7af63627fac6b6d4284c10796f71efe, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: adb811a664d876150dda45c85f340130, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 31789200
+    RestlessExitVolume: 31786000
+    FrenzyEnterVolume: 31836600
+    FrenzyExitVolume: 31827000

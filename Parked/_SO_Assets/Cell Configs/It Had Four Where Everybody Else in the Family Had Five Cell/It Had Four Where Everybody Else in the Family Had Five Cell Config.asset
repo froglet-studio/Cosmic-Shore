@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Four Where Everybody Else in the Family Had Five Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Four Where Everybody Else in the Family Had Five
+  Description: There was a family and they were all fives. There was a strawberry and there was a rose, they had five of everything. And there was this one. And it was four. They had counted it twice. And it was put out on the moor by itself where it was wet, and there was nothing there but sheep. And it was very small, and it was as yellow as a yolk. And it had a root on it like a fist. And it was red inside. It was so red that they boiled their nets in it. And there was a man, and he had ate something. It was off a cart. And he was bent over like a gate. And he had come up on the moor so nobody would hear. And he had said, oh. He had said it a few times. And there was a bit of yellow by his boot. It had said, how many of these have I got. And he was not very well. He had counted. He said, four. And it said, go on, say it. And he said, four is a good number. He said, it is a cow. It is a table. And nobody had ever put it like that. And it went right down into its root and it got him something. He had it hot. And he had straightened up a bit at a time. You could hear it. And he had gone off over the hill on his two feet. And it had stood there. It said, a table. Fly in at the notch, down to the root, round the core, and count them again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4780475129f17d4f62dc3a659957c1af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 48a660e3efa9cf4f5e6c9ec669fc3c6c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 232b2368024b2bfcb0b84d914e89fbba, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2600
+    RestlessExit: 2400
+    FrenzyEnter: 7600
+    FrenzyExit: 7000
+    RestlessEnterVolume: 22011200
+    RestlessExitVolume: 22008000
+    FrenzyEnterVolume: 22057600
+    FrenzyExitVolume: 22048000

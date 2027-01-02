@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Full of What It Had Been Going to Say Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Full of What It Had Been Going to Say
+  Description: It had been the fat one on the end of the vine. And it had thought that it was going to be a lot of gourds. It had got them all in there, they were in rows, they were ever so good. And nobody came. And it went dry. It hung there and it got lighter and lighter, and it was all as hard as a door. And one night there was a wind. And they had come loose, and they all went over to the one side, and it said, shhh. And it frightened the life out of it. And it kept still. And a man had heard. He came along the fence in the morning with his head on one side. And he picked it up and he held it by his ear. And he gave it a bit of a tip. And he said, is that so, and he put a stick in it. And there were a lot of people in a yard, with a light on a string. And there was a lady, she was eighty eight, she had a chair. And he shook it. And it said everything that it had been going to say. It said the whole field. It said the rain, and the bees, and there were all of those leaves. It said it very fast. And she was out of the chair. And she had got her shoes off. And one of them had come out through the hole, and it went under the steps, and in the spring there it was. Fly in by the cut, in with the seeds, round the core, and mind her feet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 309b428a34f51c34a28ce71786daab3a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 627b8955db0a220852cbe403485d95e2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90ebb8a17b90206c4c488446c6d6d8ff, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 42cab6406bf0ebde4708a31f85322579, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4265fce8bda97f10c3d2019c67e8e5b2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 46294200
+    RestlessExitVolume: 46291000
+    FrenzyEnterVolume: 46342600
+    FrenzyExitVolume: 46333000

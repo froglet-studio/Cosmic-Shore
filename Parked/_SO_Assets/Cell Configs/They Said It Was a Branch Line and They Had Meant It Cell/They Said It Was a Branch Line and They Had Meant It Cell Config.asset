@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Said It Was a Branch Line and They Had Meant It Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Said It Was a Branch Line and They Had Meant It
+  Description: There was a railway and it wanted to go to all the villages. And the villages were up a tree. And there was an engineer and he had looked at that, he had said, it is a branch line. And he meant it. And there was a train went up it, it had two coaches and it was in no hurry. It went up the trunk and round, and you had to say which bough. And there was Twig End and there was Upper Leaf, there was Little Fork. They had each got a lamp and a bench and a man asleep. And there was a lady got on with a goose. She had said, is this right for the Acorn. And they said, change at the knot. And it would stop for a caterpillar. And it was a good service all through the summer. And then it was the autumn, and the leaves came down on the line. They had never thought of that. And there was a man in an office in the city with a pencil, and he had a map of it. He had crossed out all of the thin ones. And the lamps went out one by one. And it was a long time. And there was a boy had climbed up after a ball. And he found a bench. And he had sat down on it with his legs hanging. And there was a noise a long way down, like a kettle. And there was a goose put her head out. Fly in at the bottom, round the bough, by the core, and change at the knot.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cb42c39c9d0b9bed24a69cd5b1ffa64b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e156e3691224213c729889e78392ce22, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1a35758127f3199afd5473e614e528dd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7ddaaf509b720ec76244bc31abc6fad3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2400
+    RestlessExit: 2200
+    FrenzyEnter: 6400
+    FrenzyExit: 5800
+    RestlessEnterVolume: 25346200
+    RestlessExitVolume: 25343000
+    FrenzyEnterVolume: 25393600
+    FrenzyExitVolume: 25384000

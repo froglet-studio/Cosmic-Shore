@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have Been Reading the Ends of Them for Forty Miles Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have Been Reading the Ends of Them for Forty Miles
+  Description: There is no way round it. There is a bend, and there is another bend. And your dad is leaning out. He says a word and your mum looks at the map. And you have got nothing to look at but the ends of them. And they are all round, and they have got rings on. And you count one. It is a big one and it is ninety four. And there is a place where they go very thin, there was a year when it did not rain. And there is one that has got a sort of a black mark. And your dad says, forty miles. And you say, this one is as old as grandma. And nobody says a thing. And you say, this was when she was born. And you have got your finger on the glass. This was the war. Here is where she met him, look, it is a good fat one. And your mum has turned round. She has got her finger on it as well. And there was a tree. It was going along backwards, it was the first time that it had been anywhere. And it had thought, that is that, then. And there was a small face behind the glass, and it was reading it. It was going a line at a time and its mouth was moving. And there was a straight bit. And it was clear for a mile. And your dad did not go. Fly in at the back, along between the logs, round the core, and stay well behind.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4780475129f17d4f62dc3a659957c1af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d0ce4380399d92b189011e035e0a35e7, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: df99b0ad097c349bad8ebb096fe5505e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2c9db18f366207a87b86bbdadaea6330, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 7900
+    FrenzyExit: 7300
+    RestlessEnterVolume: 27244200
+    RestlessExitVolume: 27241000
+    FrenzyEnterVolume: 27292600
+    FrenzyExitVolume: 27283000

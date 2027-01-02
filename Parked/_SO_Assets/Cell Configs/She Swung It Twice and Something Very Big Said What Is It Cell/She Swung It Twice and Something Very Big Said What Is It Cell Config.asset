@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Swung It Twice and Something Very Big Said What Is It Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Swung It Twice and Something Very Big Said What Is It
+  Description: There was a bit of wood and it was as long as your hand and it had a hole in the one end. And it was in the grass on top of a hill, by some stones. And there was a girl had it, and there was a bit of string in her pocket. There is always string. And it did not do anything. And she had swung it round. And it had only gone flap. And she had let it out a bit, and she had gone faster. And it had started to turn over on itself, and there was a sort of a growl. And she had looked behind her. And she had looked at the cows and it was not the cows. And it was in the ground and it was in her teeth. And it went up when she went fast and it went down when she went slow. And it was like when a very big person is asleep under the floor. And then he was not asleep. And all the grass had gone flat in a ring. And it had said, what is it. And she had got the string going round and she could not very well stop. And she said, nothing. She said, I was only playing. And there was a bit where nobody said anything. The cows had all sat down. And it said, go on then. And it was four thousand years since anybody had. She did it until it was tea. Fly in under the string, round with the wood, round the core, and go on then.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3e9f496df746a4b98bc3c1462a1543bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6724c02add1fb3a92fdd8286bf5242a9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 247bc3995caefc331b39f50be74d5275, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 44f377e3dce78ae94ea659bb5b6262f6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 8000
+    FrenzyExit: 7400
+    RestlessEnterVolume: 23678200
+    RestlessExitVolume: 23675000
+    FrenzyEnterVolume: 23724600
+    FrenzyExitVolume: 23715000

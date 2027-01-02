@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Been in the Table for Three Years and It Came Out Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Been in the Table for Three Years and It Came Out
+  Description: There was a big wasp, and she had a drill on her as long as herself. And everybody ran. And she was not that sort, she was a joiner. She had come down on a pine and she had knocked on it. She listened. And she put her drill down and it went in like a pin in butter, she had it up to her waist. And she put an egg down there in the dark. And she had left it a bit of a mould to eat, it was in a little bag. It was like leaving somebody a sandwich. And she had gone. And they came and cut it down. And it went to a mill, and it was planks. And there was a man had made a table out of that. And it was a wedding present. It had a cloth on. And there was somebody in it. He had been eating since before they met. And it was a very nice table and they would sit there of an evening. And there was a noise. And she had said, it is you. And he said, it is not me. And it was three years. It was a Christmas. They had her mother there. And the goose had moved. And there was a hole and it was as round as a penny. And there was a face looking out of that. It had long yellow feelers, it had a bow tie. It had looked all round the table. And it was the first thing it had ever seen. And there was the mother, she had passed it a sprout. Fly in down the drill, along the hole, round the core, and pass the sprouts.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2f74871014803bc8334e4a7060e3b406, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 671a173e9cc009098cb933cbcf01473f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2700
+    RestlessExit: 2500
+    FrenzyEnter: 7500
+    FrenzyExit: 6900
+    RestlessEnterVolume: 26130200
+    RestlessExitVolume: 26127000
+    FrenzyEnterVolume: 26176600
+    FrenzyExitVolume: 26167000
