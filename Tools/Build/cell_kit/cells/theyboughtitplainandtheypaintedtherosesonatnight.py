@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import floors
 import land
 import room
 import things as T
@@ -218,10 +219,7 @@ def build(w):
     PT2 = "that is the tax man and he looked at it for a long time"; c = P(280, FY + 14, -750); f = W.unit(P(-0.5, 0, 0.9)); man(w, c, UP, f, ROSE, 1.9, ((0.9, 1.3), (0.8, 1.9)), 0.0, part=PT2); hd(c + UP * 372, 52, f, W.BLUE, WALL, PT2, False); [fill(w, c + UP * 426 + P(math.cos(b), 0, math.sin(b)) * 58, UP, P(-math.sin(b), 0, math.cos(b)), (56, 18, 66), ROSE, PT2, 446, 1130) for n in range(6) for b in [math.tau * n / 6]]; fill(w, c + UP * 448, UP, f, (74, 30, 74), ROSE, PT2, 446, 1130)
     for (i, (x, z)) in enumerate(((-640, -420), (-740, -160), (700, -330))): c = P(x, FY + 14, z); f = W.unit(P(-x, 0, 300)); man(w, c, UP, f, WALL if i % 2 else NIGHT, 1.5, ((0.9, 2.1), (0.5, 0.6)), 0.0, part="and those are the ones with the cut-out"); hd(c + UP * 294, 43, f, W.BLUE, ROSE, "and those are the ones with the cut-out", i == 0); o = c + f * 130 + UP * 250; s_ = np.cross(UP, f); [fill(w, o + s_ * dx + UP * dy, f, UP, (52, 11, 52), W.BLUE, "and those are the ones with the cut-out", 446, 1130) for dx in (-56, 0, 56) for dy in (-56, 0, 56) if dx or dy]
 
-    for i in range(23):
-        for j_ in range(23):
-            x, z = (i - 11) * 90, (j_ - 11) * 90; q = P(x, FY - 6, z); r_ = math.hypot(x, z)
-            if np.linalg.norm(q) < 1102: fill(w, q, UP, Z, (85, 13, 85), ROSE if (3 * i + 5 * j_) % 13 == 0 else NIGHT if (i + j_) % 2 else W.BLUE if i % 4 == 0 else WALL, "that is the floor and there are some drips", 446, 1130)
+    floors.lay(w, "stones", FY - 6, "that is the floor and there are some drips", NIGHT, ROSE)
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
     land.first(w, "and those are the roses and they are still wet", "that is the ladder and that is the man up it", "that is the one with the pink and she has got it on her nose")
@@ -240,9 +238,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Candles", "membrane": "Tracery", "cytoplasm": ("Leaf", "even"), "sky": "Pinpricks"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "Bramble", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "SpiderPlant", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Monstera", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.7},
+    {"species": "Ginkgo", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.7},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Moth", "Space", 3), ("Swift", "Space", 2))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Fox", "Time", 2), ("Caligo", "Space", 4), ("Comet", "Time", 4), ("Deinopis", "Charge", 4), ("Corgi", "Mass", 4))]
 HIVES = []

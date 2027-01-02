@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import floors
 import land
 import room
 import things as T
@@ -211,10 +212,7 @@ def build(w):
     for (i, (x, z)) in enumerate(((370, -720), (540, -600))): c = P(x, FY + 14, z); f2 = W.unit(P(-0.7, 0, -0.6)); man(w, c, UP, f2, MAN if i else HILL, 1.6, ((0.6, 2.7), (0.6, 2.7) if i else (0.8, 1.0)), 0.0, part="those are the two men from the pub and that one owes him"); hd(c + UP * 314, 44, f2, W.BLUE, HILL if i else MAN, "those are the two men from the pub and that one owes him", False)
     for i in range(26): a = math.radians(6 + 168 * i / 25); [fill(w, P(math.cos(a) * (850 - 50 * r), FY + 50 + 90 * r, math.sin(a) * (850 - 50 * r)), W.unit(P(-math.cos(a) * 0.8, 1, -math.sin(a) * 0.8)), P(-math.sin(a), 0, math.cos(a)), (106, 13, 94), W.BLUE if (i + 2 * r) % 8 == 0 else HILL if (i + r) % 4 else MAN, "those are the hills and there are twenty-two miles of them", 446, 1130) for r in range(int(2.6 + 1.6 * math.sin(0.75 * i)))]
 
-    for i in range(23):
-        for j_ in range(23):
-            x, z = (i - 11) * 90, (j_ - 11) * 90; q = P(x, FY - 6, z); r_ = math.hypot(x, z)
-            if np.linalg.norm(q) < 1102: fill(w, q, UP, Z, (85, 13, 85), W.BLUE if abs(z - 120 * math.sin(x / 260)) < 90 and (i + j_) % 2 else MAN if abs(z - 120 * math.sin(x / 260)) < 90 else HILL if (i + j_) % 2 else MAN, "that is the bog and that is the river, you go through it", 446, 1130)
+    floors.lay(w, "ripples", FY - 6, "that is the bog and that is the river, you go through it", MAN, HILL)
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
     land.first(w, "that is the man and he is two minutes in front", "that is the horse and it is trying ever so hard", "and that is a man with a dog and he is not even in it")
@@ -233,9 +231,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Heartbeat", "membrane": "Knotwork", "cytoplasm": ("Leaf", "streams"), "sky": "Pinpricks"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "MonkeyPuzzle", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "DesertRose", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Cypress", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.45},
+    {"species": "Cooksonia", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Swift", "Space", 3), ("Moth", "Space", 2))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Ostrich", "Space", 2), ("Myrmeleon", "Mass", 4), ("Vulture", "Time", 2), ("Stegosaur", "Charge", 2), ("Kentrosaurus", "Time", 2))]
 HIVES = []

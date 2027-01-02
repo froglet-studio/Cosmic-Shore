@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import floors
 import land
 import room
 import things as T
@@ -214,10 +215,7 @@ def build(w):
     PF = "and those are the family and they always win"
     for (i, (x, z, k_)) in enumerate(((-420, -650, 1.9), (-560, -520, 1.7), (-690, -400, 1.2))): c = P(x, FY + 14, z); f = W.unit(P(0.8, 0, -0.5)); up = W.unit(UP - f * 0.24); man(w, c, up, f, CARPET if i % 2 else LEAF, k_, ((0.4, 0.4), (0.3, 0.5)), 0.2, part=PF); hd(c + up * k_ * 196, 27 * k_, W.unit(f + UP * 0.5), W.BLUE, CHERRY, PF, i == 1)
 
-    for i in range(23):
-        for j_ in range(23):
-            x, z = (i - 11) * 90, (j_ - 11) * 90; q = P(x, FY - 6, z); r_ = math.hypot(x, z)
-            if np.linalg.norm(q) < 1102: fill(w, q, UP, Z, (85, 13, 85), W.BLUE if i == 5 or (3 * i + 5 * j_) % 23 == 0 else CARPET if abs(z + 640) < 190 else LEAF if (i + j_) % 3 else CARPET, "that is the carpet and your feet must not go over the line", 446, 1130)
+    floors.lay(w, "rug", FY - 6, "that is the carpet and your feet must not go over the line", LEAF, CARPET)
     for i in range(12): a = math.radians(4 + 172 * i / 11); c = P(math.cos(a) * 860, FY + 20, math.sin(a) * 860); [fill(w, c + UP * (40 + 60 * g), Z, UP, (24, 24, 56), CARPET, "and those are little trees and nobody planted them", 446, 1130) for g in range(2)]; ball(c + UP * 180, P(66, 62, 66), LEAF, "and those are little trees and nobody planted them", 26, 12); fill(w, c + UP * 180 - P(math.cos(a), 0, math.sin(a)) * 84, P(math.cos(a), 0, math.sin(a)), UP, (28, 16, 28), CHERRY, "and those are little trees and nobody planted them", 446, 1130)
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
@@ -237,9 +235,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Fruitbowl", "membrane": "Tracery", "cytoplasm": ("Leaf", "streams"), "sky": "Pinpricks"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "Pumpkin", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "GlobeThistle", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Coneflower", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.46},
+    {"species": "Daffodil", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.35},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Moth", "Space", 3), ("Swift", "Space", 2))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Dynastes", "Time", 4), ("LeafInsect", "Space", 4), ("Wasp", "Mass", 4), ("MoleCricket", "Charge", 4), ("Mantid", "Time", 4))]
 HIVES = []

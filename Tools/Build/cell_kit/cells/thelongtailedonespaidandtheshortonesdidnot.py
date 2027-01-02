@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import floors
 import land
 import room
 import things as T
@@ -210,10 +211,7 @@ def build(w):
         ball(c, P(110 * k, 58 * k, 56 * k), C, PQ, 27, 12); [fill(w, c + P(dx * k, -78 * k * 0.9, dz * k), Z, UP, (24, 24, 62 * k), C, PQ, 446, 1130) for dx in (-66, 66) for dz in (-30, 30)]; h = c + P(s_ * 128 * k, 74 * k, -14); ball(h, P(50 * k, 46 * k, 46 * k), C, PQ, 19, 12); fill(w, h + P(s_ * 58 * k, -10 * k, -6), X, UP, (32 * k, 34 * k, 28 * k), W.BLUE, PQ, 446, 1130); [fill(w, h + P(0, 48 * k, dz * k), Z, UP, (28 * k, 13, 34 * k), W.BLUE if C is DOGS else DOGS, PQ, 446, 1130) for dz in (-30, 30)]; fill(w, c + P(-s_ * 116 * k, 30 * k, 0), X, UP, (20, 18, 20), W.BLUE, "and those are the bits where it was", 446, 1130)
     PL = "that is the lady and she says that it is a sheepdog"; c = P(290, FY + 14, -770); f = W.unit(P(-0.5, 0, -0.8)); [fill(w, c + UP * y + P(math.cos(b), 0, math.sin(b)) * R, W.unit(P(math.cos(b), 0.5, math.sin(b))), UP, (R * 0.72, 12, 84), W.BLUE if n % 4 == 0 else DOGS, PL, 446, 1130) for (y, R) in ((44, 130), (120, 94)) for n in range(8) for b in [math.tau * n / 8]]; man(w, c + UP * 66, UP, f, DOGS, 1.4, ((0.8, 1.2), (0.8, 1.2)), 0.0, part=PL); hd(c + UP * 340, 41, f, W.BLUE, MAN, PL, True); ball(c + f * 110 + UP * 220, P(44, 34, 34), W.BLUE, PL, 16, 12)
 
-    for i in range(23):
-        for j_ in range(23):
-            x, z = (i - 11) * 90, (j_ - 11) * 90; q = P(x, FY - 6, z); r_ = math.hypot(x, z)
-            if np.linalg.norm(q) < 1102: fill(w, q, UP, Z, (85, 13, 85), W.BLUE if (3 * i + 5 * j_) % 17 == 0 else MAN if (i + j_) % 2 else DOGS if i % 3 else MAN, "that is the street and those are the cups", 446, 1130)
+    floors.lay(w, "bricks", FY - 6, "that is the street and those are the cups", MAN, DOGS)
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
     land.first(w, "that is the lady and she says that it is a sheepdog", "that is the man with the tape and he writes it down", "and that is the old dog and he is ever so pleased")
@@ -232,9 +230,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Bells", "membrane": "Signals", "cytoplasm": ("Feather", "even"), "sky": "Pinpricks"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "Pumpkin", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "GlobeThistle", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Dahlia", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
+    {"species": "Turnip", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Swift", "Space", 3), ("Moth", "Space", 2))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Panorpa", "Time", 4), ("MoleCricket", "Mass", 4), ("Mantid", "Space", 4), ("Squirrel", "Mass", 3), ("StagBeetle", "Charge", 4))]
 HIVES = []

@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import floors
 import land
 import room
 import things as T
@@ -215,10 +216,7 @@ def build(w):
     PC = "that is the man with the camera and they are all waving at him"; c = P(330, FY + 14, -740); f = W.unit(P(-0.5, 0.3, 0.6)); f0 = W.unit(P(-0.6, 0, 0.6)); man(w, c, UP, f0, PARIS, 1.6, ((1.0, 1.4), (1.0, 1.4)), 0.0, part=PC); hd(c + UP * 314, 44, f0, W.BLUE, LADY, PC, False); q = c + f0 * 150 + UP * 280; fill(w, q, f, UP, (84, 110, 84), ROAD, PC, 446, 1130); disc(q + f * 74, f, 32, W.BLUE, PC, 24, 14); [fill(w, q - UP * (70 + 62 * g) + P(dx * (10 + 16 * g), 0, dz * (8 + 14 * g)), Z, UP, (13, 13, 57), ROAD, PC, 446, 1130) for g in range(3) for (dx, dz) in ((-1, 0), (1, 0), (0, -1))]
     PF = "that gentleman has fallen over and it was on purpose"; c = P(-330, FY + 60, -740); man(w, c, W.unit(P(1, 0.25, 0)), W.unit(P(0.2, 1, -0.4)), LADY, 1.6, ((0.9, 1.9), (0.9, 1.4)), 0.5, part=PF); hd(c + W.unit(P(1, 0.25, 0)) * 314, 43, W.unit(P(0.2, 0.7, -0.7)), W.BLUE, ROAD, PF, False)
 
-    for i in range(23):
-        for j_ in range(23):
-            x, z = (i - 11) * 90, (j_ - 11) * 90; q = P(x, FY - 6, z); r_ = math.hypot(x, z)
-            if np.linalg.norm(q) < 1102: fill(w, q, UP, Z, (85, 13, 85), W.BLUE if (3 * i + 5 * j_) % 23 == 0 else ROAD if (i + j_) % 2 else LADY, "that is the ordinary road and nobody wants it", 446, 1130)
+    floors.lay(w, "street", FY - 6, "that is the ordinary road and nobody wants it", LADY, ROAD)
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
     land.first(w, "those are the people and they are standing still and going along", "that is the pavement and it is the pavement that is walking", "that is the man with the camera and they are all waving at him")
@@ -237,9 +235,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Waterwheel", "membrane": "Bunting", "cytoplasm": ("Note", "even"), "sky": "Pinpricks"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "SpiderPlant", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Hydrangea", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.5},
+    {"species": "Ginkgo", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.7},
+    {"species": "Clematis", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Moth", "Space", 3), ("Swift", "Space", 2))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Harvestman", "Space", 4), ("Earwig", "Charge", 4), ("Dryocopus", "Time", 4), ("Silverfish", "Mass", 5), ("Greyhound", "Time", 4))]
 HIVES = []

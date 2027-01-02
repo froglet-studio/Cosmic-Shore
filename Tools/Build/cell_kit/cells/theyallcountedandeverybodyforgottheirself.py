@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import floors
 import land
 import room
 import things as T
@@ -208,10 +209,7 @@ def build(w):
     PH = "that is the man on the horse and he knows how many"; c = P(150, FY + 20, -740); ball(c + UP * 150, P(112, 50, 50), FIELD, PH, 28, 13); [fill(w, c + P(dx, 38 + 58 * m, dz), Z, UP, (24, 24, 53), FIELD, PH, 446, 1130) for dx in (-74, 74) for dz in (-28, 28) for m in range(2) if np.linalg.norm(c + P(dx, 38 + 58 * m, dz)) < 1130]; tube(w, [c + P(-90, 180, 0), c + P(-140, 250, 0), c + P(-165, 300, 0)], [38, 30, 26], FIELD, PH, 6, 44, lambda t, k: W.BLUE if k == 0 else FIELD, th=10); ball(c + P(-205, 290, 0), P(48, 24, 24), FIELD, PH, 17, 11); sit(w, c + UP * 200, W.unit(P(-1, 0, -0.3)), MEN, 1.4, ((0.9, 1.6), (0.4, 0.5)), PH); hd(c + UP * 372, 40, W.unit(P(-0.8, 0, -0.6)), W.BLUE, RIVER, PH, False)
     for i in range(12): c = P(-380 + 0 * i + 74 * (i % 4), FY + 22, -760 + 74 * (i // 4) + 20 * (i % 4)); ball(c, P(26, 16, 26), RIVER if i != 7 else W.BLUE, "and those are the nose holes and you count those", 12, 9) if np.linalg.norm(c) < 1140 else None
 
-    for i in range(23):
-        for j_ in range(23):
-            x, z = (i - 11) * 90, (j_ - 11) * 90; q = P(x, FY - 6, z); r_ = math.hypot(x, z)
-            if np.linalg.norm(q) < 1102: fill(w, q, UP, Z, (85, 13, 85), W.BLUE if (3 * i + 5 * j_) % 19 == 0 else FIELD if (i + j_) % 2 else MEN if (i // 2) % 2 else FIELD, "that is the field and it is muddy", 446, 1130)
+    floors.lay(w, "floes", FY - 6, "that is the field and it is muddy", FIELD, MEN)
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
     land.first(w, "that is the man on the horse and he knows how many", "those are the men and there are twelve but do not tell them", "that is how many there are and it is wrong")
@@ -230,9 +228,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Dice", "membrane": "Kites", "cytoplasm": ("Pip", "even"), "sky": "Pinpricks"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "Liverwort", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "Salvinia", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.46},
+    {"species": "WaterNet", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.49},
+    {"species": "GiantPad", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Swift", "Space", 3), ("Moth", "Space", 2))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Jacana", "Time", 4), ("Waterscorpion", "Mass", 4), ("TreeFrog", "Charge", 4), ("Sunbittern", "Space", 4), ("WaterBug", "Space", 4))]
 HIVES = []

@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import floors
 import land
 import room
 import things as T
@@ -219,10 +220,7 @@ def build(w):
         a = math.radians(20 + (160 - (20)) * i / max(1, 13 - 1)); c = P(math.cos(a) * 850, FY + 10, math.sin(a) * 850); f = W.unit(P(-math.cos(a), 0, -math.sin(a))); C = (CATCH, SHELL, FIELD)[i % len((CATCH, SHELL, FIELD))]
         if np.linalg.norm(c) < 1150: man(w, c, UP, f, C, 1.4, ((0.6, 2.5), (0.4, 0.5)), 0.15, part="and those are all the people and some have come from Japan"); hd(c + UP * 1.4 * 196, 27 * 1.4, W.unit(f + UP * 0.3), W.BLUE, (CATCH, SHELL, FIELD)[(i + 1) % len((CATCH, SHELL, FIELD))], "and those are all the people and some have come from Japan", i % 3 == 0)
 
-    for i in range(23):
-        for j_ in range(23):
-            x, z = (i - 11) * 90, (j_ - 11) * 90; q = P(x, FY - 6, z); r_ = math.hypot(x, z)
-            if np.linalg.norm(q) < 1102: fill(w, q, UP, Z, (85, 13, 85), W.BLUE if (7 * i + 5 * j_) % 17 == 0 else FIELD if (i // 2) % 2 else CATCH if j_ % 2 else FIELD, "that is the field and it is a bit slippery now", 446, 1130)
+    floors.lay(w, "floes", FY - 6, "that is the field and it is a bit slippery now", FIELD, CATCH)
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
     land.first(w, "that is her and she has to catch it like a baby", "and that is the one that did not break", "that is him and he has thrown it ever so well")
@@ -241,9 +239,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Snowglobe", "membrane": "Bunting", "cytoplasm": ("Feather", "even"), "sky": "Pinpricks"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "Strawberry", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Maize", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "Artichoke", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.35},
+    {"species": "Banana", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Moth", "Space", 3), ("Swift", "Space", 2))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Helix", "Mass", 4), ("Platypus", "Charge", 3), ("Koala", "Space", 2), ("Meleagris", "Time", 4), ("Goose", "Time", 4))]
 HIVES = []

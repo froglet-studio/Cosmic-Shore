@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import floors
 import land
 import room
 import things as T
@@ -207,10 +208,7 @@ def build(w):
     PM = "and that is the man and he says do you really"; c = P(270, FY + 20, -740); f = W.unit(P(-0.8, 0, -0.25)); up = W.unit(UP + f * 0.3); man(w, c, up, f, GENT, 1.8, ((0.8, 1.0), (0.4, 0.4)), 0.3, part=PM); hd(c + up * 353, 48, f, W.BLUE, GENT, PM, False); [fill(w, c + up * (408 + 40 * g), up, f, (120 if g == 0 else 76, 14 if g == 0 else 38, 120 if g == 0 else 76), GENT, PM, 446, 1130) for g in range(4)]
     for (i, (x, z)) in enumerate(((-500, -600), (560, -560), (-760, -160), (770, -120))): c = P(x, FY + 20, z); f = W.unit(P(-x * 0.5, 0, -400)); C = FLOWER if i % 2 else FAN; [fill(w, c + P(math.cos(b) * R, y, math.sin(b) * R), W.unit(P(math.cos(b), 0.5, math.sin(b))), UP, (R * 0.72, 14, 92), W.BLUE if (n + y) % 5 == 0 else C, "and those are the others and nobody has read the card", 446, 1130) for (y, R) in ((40, 140), (124, 100)) for n in range(8) for b in [math.tau * n / 8]]; man(w, c + UP * 60, UP, f, C, 1.45, ((0.9, 1.7), (0.4, 0.7)), 0.0, part="and those are the others and nobody has read the card"); hd(c + UP * 346, 42, f, W.BLUE, GENT, "and those are the others and nobody has read the card", True); fan(c + UP * 280 + f * 130, W.unit(f - Z * 0.4), UP, 120, GENT if i % 2 else FLOWER)
 
-    for i in range(23):
-        for j_ in range(23):
-            x, z = (i - 11) * 90, (j_ - 11) * 90; q = P(x, FY - 6, z); r_ = math.hypot(x, z)
-            if np.linalg.norm(q) < 1102: fill(w, q, UP, Z, (85, 13, 85), W.BLUE if i % 4 == 0 and j_ % 4 == 0 else GENT if (i // 2 + j_ // 2) % 2 else FLOWER, "that is the floor and it is very shiny", 446, 1130)
+    floors.lay(w, "herringbone", FY - 6, "that is the floor and it is very shiny", GENT, FLOWER)
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
     land.first(w, "that is the lady and she is only hot", "and that is the man and he says do you really", "that is the fan and it is saying something")
@@ -229,9 +227,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "MusicBox", "membrane": "Chandeliers", "cytoplasm": ("Feather", "even"), "sky": "Pinpricks"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "NoddingMoss", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "Cyclamen", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
+    {"species": "Cherry", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.49},
+    {"species": "StranglerFig", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Moth", "Space", 3), ("Swift", "Space", 2))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Mouse", "Time", 3), ("Porcupine", "Charge", 2), ("Hylobates", "Space", 4), ("Koala", "Space", 2), ("Tapirus", "Mass", 2))]
 HIVES = []

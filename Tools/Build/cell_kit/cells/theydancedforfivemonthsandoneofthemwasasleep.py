@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import floors
 import land
 import room
 import things as T
@@ -218,10 +219,7 @@ def build(w):
                 if (n * 5 + r * 3) % 7 < 5: fill(w, q + UP * 56, -e_, UP, (52, 34, 74), C, PS, 446, 1130); fill(w, q + UP * 116, -e_, UP, (34, 30, 36), W.BLUE, PS, 446, 1130)
     PB = "and that is the mean one with the trumpet"; c = P(-300, FY + 14, -790); c = P(170, FY + 14, -830); c = P(480, FY + 200, -250); f = W.unit(P(-0.5, 0, -0.9)); [fill(w, c + P((i - 1) * 88, -20, (j - 1) * 88), UP, X, (84, 30, 84), HALL if (i + j) % 2 else SUIT, PB, 446, 1130) for i in range(3) for j in range(3)]; man(w, c, UP, f, SUIT, 1.5, ((0.9, 2.1), (0.9, 2.2)), 0.0, part=PB); hd(c + UP * 294, 42, f, W.BLUE, HALL, PB, False); [fill(w, c + UP * (290 + 5 * g) + f * (70 + 44 * g), UP, f, (22 + (50 if g == 3 else 0), 22 + (40 if g == 3 else 0), 40), FROCK if g < 3 else W.BLUE, PB, 446, 1130) for g in range(4)]
 
-    for i in range(23):
-        for j_ in range(23):
-            x, z = (i - 11) * 90, (j_ - 11) * 90; q = P(x, FY - 6, z); r_ = math.hypot(x, z)
-            if np.linalg.norm(q) < 1102: fill(w, q, UP, Z, (85, 13, 85), W.BLUE if (i + j_) % 8 == 0 else HALL if (i // 2 + j_ // 2) % 2 else SUIT if i % 2 else HALL, "that is the floor and it is ever so shiny and worn", 446, 1130)
+    floors.lay(w, "planks", FY - 6, "that is the floor and it is ever so shiny and worn", FROCK, SUIT)
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
     land.first(w, "those are the dancers and one of each is asleep", "that says what day it is and it is a lot", "and that is the mean one with the trumpet")
@@ -240,9 +238,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Tumblers", "membrane": "Chandeliers", "cytoplasm": ("Note", "even"), "sky": "Pinpricks"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "KangarooPaw", "element": "Time", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "Bromeliad", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "BirdOfParadise", "element": "Space", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
+    {"species": "Trumpet", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 1.2},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Moth", "Space", 3), ("Swift", "Space", 2))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Paradisaea", "Space", 4), ("PeacockSpider", "Time", 4), ("Macaw", "Time", 3), ("Theraphosa", "Mass", 4), ("Lyrebird", "Charge", 4))]
 HIVES = []

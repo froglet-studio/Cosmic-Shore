@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import floors
 import land
 import room
 import things as T
@@ -209,10 +210,7 @@ def build(w):
     for (i, (x, z)) in enumerate(((330, -690), (480, -600), (-400, -640), (620, -440), (-540, -520))): c = P(x, FY + 14, z); f = W.unit(P(-x, 0, -160)); k = (1.6, 1.4, 1.7, 1.5, 1.2)[i]; man(w, c, UP, f, FIR if i % 2 else SHOPMAN, k, ((0.8, 1.6), (0.3, 0.2)), 0.2, part="and that is everybody with their shopping"); hd(c + UP * k * 196, 28 * k, f, W.BLUE, SQUIRREL, "and that is everybody with their shopping", i % 2 == 0); [fill(w, c + f * 104 * k + np.cross(UP, f) * (34 + 15 * (g - 2)) + UP * (k * 176 - 66), np.cross(UP, f), UP, (30, 11, 96), W.BLUE if g % 2 else SQUIRREL, PB, 446, 1130) for g in range(5)]
     for i in range(9): a = math.radians((8, 34, 60, 84, 108, 134, 160, 178, 352)[i]); b0 = P(math.cos(a) * 830, FY, math.sin(a) * 830); H = 5 + i % 3; [fill(w, b0 + UP * (60 + 74 * g) + P(math.cos(b), 0, math.sin(b)) * (128 - 128 * g / (H + 1)) * 0.62, W.unit(P(math.cos(b), 0.9, math.sin(b))), W.unit(UP - P(math.cos(b), 0, math.sin(b)) * 0.9), (74 - 54 * g / H, 13, 92), W.BLUE if n % 5 == g % 5 else FIR, "and those are the trees and there is no gold", 446, 1130) for g in range(H) for n in range(7) for b in [math.tau * (n + 0.5 * (g % 2)) / 7]]
 
-    for i in range(23):
-        for j_ in range(23):
-            x, z = (i - 11) * 90, (j_ - 11) * 90; q = P(x, FY - 6, z); r_ = math.hypot(x, z)
-            if np.linalg.norm(q) < 1102: fill(w, q, UP, Z, (85, 13, 85), W.BLUE if (i + 2 * j_) % 5 == 0 else FIR if (i + j_) % 2 else SHOPMAN, "that is the snow", 446, 1130)
+    floors.lay(w, "floes", FY - 6, "that is the snow", SHOPMAN, FIR)
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
     land.first(w, "that is the shop and everything has got a price", "and that is everybody with their shopping", "and those are the squirrels in tens")
@@ -231,9 +229,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Fruitbowl", "membrane": "Icicles", "cytoplasm": ("Snowflake", "even"), "sky": "Pinpricks"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "Dahlia", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.59},
+    {"species": "Fritillary", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "Cabbage", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.55},
+    {"species": "CenturyPlant", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.7},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Moth", "Space", 3), ("Swift", "Space", 2))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Goose", "Time", 5), ("Squirrel", "Mass", 3), ("Vinegaroon", "Space", 4), ("Helix", "Charge", 4), ("Tapirus", "Space", 2))]
 HIVES = []
