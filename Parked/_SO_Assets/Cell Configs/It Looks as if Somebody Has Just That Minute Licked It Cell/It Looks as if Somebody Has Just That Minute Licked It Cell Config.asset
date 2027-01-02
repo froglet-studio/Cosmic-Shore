@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Looks as if Somebody Has Just That Minute Licked It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Looks as if Somebody Has Just That Minute Licked It
+  Description: There was a field and nobody had ever done anything to it. There was a man had been going to. He had been going to plough it on a Monday, and it was eight hundred years ago, and his horse had looked at him. And it had been left. And there were toadstools had come up in it, they were red and there was a yellow one, they were as shiny as a shoe. And there was a sheep. She was called Doreen, she did the mowing, and she had got a hairnet on. And there was a gentleman had come in a car, and he had got a roll of paper and it was houses. And he had put his foot in. And he had looked down. And it had looked up. It was so red. And he had said, is that wet. And Doreen had said, it is always wet. And he had got down on his knees in his good trousers, he had never seen anything as red as that and it was only for him. And he had put out his tongue. He does not know why. And it was raining on the paper, and the houses were running, they were going down into the grass one after the other. And he had got the sack. He does teas now, at the gate, he has got one table. And it says on the board, do not lick. Fly in under the edge, between the gills, round the core, and keep your tongue in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ca8513d7c742ae3a10d73bf640c88a0d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c58d7d37f4ae8e2fc6a8f2251a95ef70, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 12100
+    FrenzyExit: 11500
+    RestlessEnterVolume: 51250200
+    RestlessExitVolume: 51247000
+    FrenzyEnterVolume: 51299600
+    FrenzyExitVolume: 51290000

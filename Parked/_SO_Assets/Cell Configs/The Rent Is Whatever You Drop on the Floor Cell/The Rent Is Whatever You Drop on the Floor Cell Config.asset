@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Rent Is Whatever You Drop on the Floor Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Rent Is Whatever You Drop on the Floor
+  Description: There was a plant and it was forty foot up, and there was not any ground. It had got nothing to put its foot in. And it had made a bag out of a leaf. It was empty, it was a green one and it was quite dark in there. And it had put a card in the window. And it was the monsoon. And there was a queen had come up the branch in the wet with nine children and a suitcase, they had been washed out twice. And she had looked at the card. And it had said, rooms. And she had said, how much is it. And the plant had never had a visitor. And it had said, oh, whatever you drop. And they had thought that it was being kind. And there were crumbs, there were wings and bits of leg, they were not tidy, they were ever so sorry about it. And there was a thing had come in at the door in the night, it was thin and it was white, and it had felt about on the floor. And they had all sat up in bed. And it was only a root. And it had got hold of a crumb. And it had gone red. And the queen had got up, she had got her curlers in. And she had said, you should have said. And they leave it a plate out now. It has got its own chair. It has got forty rooms and they are all took. Fly in at the door, over the crumbs, past the root, round the core, and do not wipe your feet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4456f1a780c160dac6fbaf0f1d845d73, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b08d19bac09cc0b955247eba375bbdce, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 222b17b81d7d9d352720d6ee2ef81490, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 13400
+    FrenzyExit: 12800
+    RestlessEnterVolume: 55033200
+    RestlessExitVolume: 55030000
+    FrenzyEnterVolume: 55083600
+    FrenzyExitVolume: 55074000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only a Coat and It Knows That It Is Only a Coat Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only a Coat and It Knows That It Is Only a Coat
+  Description: There was a leaf and it was not out yet, it was all folded up like a letter. And there was a coat round it. It was pink, and it was about as thick as nothing. And the coat had been told that it was only for a month. And it had held on all of the winter. And it had had ice on. And there was a blue tit had tried to get in, and it had said, there is nobody here. And it had talked to it. It had said, there is a thing called the sun. It had never seen it. It had only been told. And it had said, it is a great big one, you will like it, it is yellow. And there was a morning in April and there had been a push. And there was another. And the coat had come undone all down the one side, and it knew. And it had said, right then, elbows in. And it was out, it had opened up, it was so green. And it had looked up. It had not looked down, they never do. And it had said, oh, it is yellow. And the coat had heard it. It had been half of the way to the ground. And there was a shrew stood underneath, she had not got a thing on, and it was a sharp sort of a morning. And it had gone round her as if it had been cut. And they go up there on a Sunday to have a look at it. Fly in up the fold, past the coat, out where it is green, round the core, and elbows in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 516e430534fa2c08428dca37a60000a9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f5475b5ab5b84aecb47ec46eb9c45090, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 13700
+    FrenzyExit: 13100
+    RestlessEnterVolume: 47612200
+    RestlessExitVolume: 47609000
+    FrenzyEnterVolume: 47661600
+    FrenzyExitVolume: 47652000

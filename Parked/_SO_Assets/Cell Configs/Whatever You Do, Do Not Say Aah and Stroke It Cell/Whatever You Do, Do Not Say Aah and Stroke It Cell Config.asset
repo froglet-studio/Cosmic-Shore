@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Whatever You Do, Do Not Say Aah and Stroke It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Whatever You Do, Do Not Say Aah and Stroke It
+  Description: There was a bean and it was gorgeous. It was hung up in a bunch and it had got fur on, it was ginger, it was like the ear of somebody that you love. And there was a sign. The sign had said do not. That is all that it had said, the rest had come off in the rain. And there was a bear had come along, he was called Desmond, and he had read it. And he had said, do not what. And he had stroked it. And there was a bit where nothing happened. And then he had gone up a tree. He had gone up it backwards, he had done his back on it all of the way up and all of the way down, and he had gone in the river, and he had gone along the ground on his bottom like a dog. And the bean had watched him. And nobody had ever stroked it twice, and it had been going to say sorry, they are always gone by then. And he had come back. He had come back on the Thursday, he was pink, and he had got the oven gloves on. And he had stroked it from the top right down to the bottom, ever so slow. And it had made a noise. It did not know that it had got one. And there is a new sign and it says do not, and then underneath it somebody has put, without gloves. Fly in under the bunch, between the pods, mind the fur, round the core, and scratch.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 55c253e7bf03f70b66c44e3680abd3f8, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 61919797fc8b6b100a659b470d9e987d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 75acc255c3471f6af7f7ffbe1f1325a7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 12600
+    FrenzyExit: 12000
+    RestlessEnterVolume: 30739200
+    RestlessExitVolume: 30736000
+    FrenzyEnterVolume: 30789600
+    FrenzyExitVolume: 30780000

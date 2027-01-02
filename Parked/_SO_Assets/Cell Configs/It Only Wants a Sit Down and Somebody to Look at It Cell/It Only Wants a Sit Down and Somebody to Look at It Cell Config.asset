@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Only Wants a Sit Down and Somebody to Look at It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Only Wants a Sit Down and Somebody to Look at It
+  Description: There was a mushroom under a pine and it had got rings on, and it was orange. And there was a lad had come by with a stick, and he had given it a poke, he was only bored. And it had bled. It had come out orange and it had gone down over the edge in a drip. And he had gone home quite fast. And there was a vole, he was called Nurse Pocock, and he was on nights. And he had come along with his bag. And he had got a dock leaf out. And he had said, what is all this. And it had said that it was nothing. And he had said, it does not look like nothing. And he had pulled up a cone. And it was a great big wood, and there was a lot went on in it, there were things getting eaten. And nobody had ever asked it if it was all right. And it had started, and it had gone on. It was not even about the stick. And he had not said a word, he had held on to the leaf. And it had got light. And there was somebody stood there, and it was the lad. And he had got a plaster with a boat on, it was one of his own. And it had gone green, the bit where it was. It goes green. And you can see where the boat was. Fly in over the rim, down the rings, past the drips, round the core, and sit down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a5bbe936e135d59a21dd543ef7e33188, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26e4d89ddf064c3b865375f1e20fe8c2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c65d7d6c2ce07c3071c46931c0be1e15, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f8d09a165c853376b96d2c198cce3e41, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 66205200
+    RestlessExitVolume: 66202000
+    FrenzyEnterVolume: 66259600
+    FrenzyExitVolume: 66250000

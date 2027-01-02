@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Ring Goes Up and It Goes Down and It Never Comes Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Ring Goes Up and It Goes Down and It Never Comes Off
+  Description: There was a mushroom and it had got a ring on. It was a lovely one, it was double. And it was loose, it went up and it went down, and it had never been asked, it had only come up like that. And everybody had thought that it was married. They had said, how is he. And it had said that he was very well. It had just come out. And it had gone on for years, he was away a lot, he was in lighthouses. And there was a toad, he was called Mister Clasp, and he had come under it out of the rain one time and he had stopped. He was not any trouble. He did the crossword. And there was a lady had said, and is this him, is this the husband. And it had gone ever so quiet. And you could hear it on the hat. And he had put down his pencil and he had stood up. And he had said, how do you do, I have been in lighthouses. And they had not known where to look, either of them. And he had said, after, it is a bit big for me. And it had said, it goes up and down. And they did it on the Saturday. There was an owl and there was a bun. He holds it up for her when it rains. Fly in under the hat, down the stalk, through the ring, round the core, and mind the bun.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4d8a31d4e84c6ecf693dad1e4284265f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9406a77679509d39345fd740f7776096, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1135abeb7aff59de3a573a1c36bf9224, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 87f4411a8ebe4363dd5c025be8d39dd1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3eac5d8f6386771060de4999feb08ba2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 51427200
+    RestlessExitVolume: 51424000
+    FrenzyEnterVolume: 51476600
+    FrenzyExitVolume: 51467000

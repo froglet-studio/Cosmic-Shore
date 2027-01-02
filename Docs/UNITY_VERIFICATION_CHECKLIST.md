@@ -46612,6 +46612,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, It Only Wants a Sit Down and Somebody to Look at It to It Is Two Hundred Thousand of Them and Here Comes a Sneeze (2026-12-27, `claude/forest-cells-225`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{milkcapwood,beardlichenwood,stipulewood,dischidiawood,salviniawood,whiskfernwood,velvetbeanwood,spikemosswood,budscalewood,waxcapwood,parasolmushroomwood,bulrushwood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] It Only Wants a Sit Down and Somebody to Look at It: in over the rim, down the rings, past the drips, round the core, and sit down.
+- [ ] It Will Only Live Where Nobody Has Been Coughing: in through the beards, along the bough, in and out, round the core, and breathe.
+- [ ] It Is Only a Coat and It Knows That It Is Only a Coat: in up the fold, past the coat, out where it is green, round the core, and elbows in.
+- [ ] The Rent Is Whatever You Drop on the Floor: in at the door, over the crumbs, past the root, round the core, and do not wipe your feet.
+- [ ] You Can Push It Under All You Like, It Comes Up Dry: in low over the leaves, between the whisks, round the core, under and up, and shake.
+- [ ] None, None, and Would You Like a Yellow One: in at the bottom, left or right, left or right, round the core, and take a yellow one.
+- [ ] Whatever You Do, Do Not Say Aah and Stroke It: in under the bunch, between the pods, mind the fur, round the core, and scratch.
+- [ ] It Is Only Blue if You Do Not Go On About It: in with your lights off, under the fronds, over the scales, round the core, and do not say oh.
+- [ ] It Had Got Its Overcoat On Over Its Overcoat: in at the point, between the coats, one at a time, round the core, and hang it up.
+- [ ] It Looks as if Somebody Has Just That Minute Licked It: in under the edge, between the gills, round the core, and keep your tongue in.
+- [ ] The Ring Goes Up and It Goes Down and It Never Comes Off: in under the hat, down the stalk, through the ring, round the core, and mind the bun.
+- [ ] It Is Two Hundred Thousand of Them and Here Comes a Sneeze: in down the stalks, past the sausages, into the fluff, round the core, and bless you.
+
 ## 🔴 Twelve forests, He Can Not Go Up but He Can Go Along a Good Long Way to It Is a Very Small Bit of Wood and It Is a Very Big Door (2026-12-27, `claude/forest-cells-224`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{dracowood,tinamouwood,pittawood,treeviperwood,tokaywood,origamiwood,clothespropwood,monkeypodwood,antbirdwood,crestedtitwood,loftladderwood,doorwedgewood}.py`.

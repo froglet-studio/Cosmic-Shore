@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Will Only Live Where Nobody Has Been Coughing Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Will Only Live Where Nobody Has Been Coughing
+  Description: There was a wood and it had got a beard. It was on all of them, it was grey and it was six foot long. And it had been there since for ever. And it will not grow where there is smoke. It just goes. And there was a town with chimneys, it was over the hill, and it had come up a bit at a time, and the trees that end were as bare as a chin. And there was one tree left with it on. And it was an old spruce, he was called Uncle, and he had said to it, go on, there is a wind, you want to get out. And it had said that it was not going to leave him with nothing on. And there was a girl lived in the town and she could not breathe. She had got a thing that went over her face. And they had sent her up there on a pony. And she had sat down under Uncle. And there was a bit of it was hanging right down, and it had gone in and out. It had gone in and out quite slowly. And she had done it as well. And she had been there for a week and she had run. And her dad had come up in his big coat to see, and he had got the keys to all of the chimneys. And he had stood there for a good bit. And it is right down to the river now. He has got one himself. Fly in through the beards, along the bough, in and out, round the core, and breathe.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5fe501abe21386b638e5b8f056923d2e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4456f1a780c160dac6fbaf0f1d845d73, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2c89aa8cb4667068d49cc0dfe4e74765, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: eff4786ee58f12cc9946c1387bdae18e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 11200
+    FrenzyExit: 10600
+    RestlessEnterVolume: 12575200
+    RestlessExitVolume: 12572000
+    FrenzyEnterVolume: 12624600
+    FrenzyExitVolume: 12615000

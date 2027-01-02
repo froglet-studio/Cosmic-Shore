@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: None, None, and Would You Like a Yellow One Cell Config
+  m_EditorClassIdentifier:
+  CellName: None, None, and Would You Like a Yellow One
+  Description: There was a plant and there was a mole had come from the office. He had got a form, he had got a pencil on a string. And he had said that it would not take a minute. And he had said, leaves. And it had said, none. And he had looked at it over his glasses, and he had put none. And he had said, roots. And it had said, none, sorry. And he had said, flowers. And it had had a think about it. And it had said that there was a thing once but it might have been a wasp. And he had said, well then madam, what have you got. And it had said that it had got sticks. It had said, this one goes into two. And he had put two. And that one goes into two, and that one. And he had gone up it with the pencil, and it was teatime, and he had been right out to the end of every one, and there was a yellow ball on it. It was four hundred million years old. It had not wanted to say, it had thought that he might think it was showing off. And there was not a box for that. And he had drawn one. He had used a ruler. And he had put a tick in it, it is the best one that he has ever done. Fly in at the bottom, left or right, left or right, round the core, and take a yellow one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2c5fd0375a4acf0cc10292c1fe34374e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3c74e917fee5a4d884f7cbccd42fe895, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6c772c71d5b5a1b7fb65c2e78217a1fe, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ca50c55c7eec56ae315566e649d8a142, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6400
+    RestlessExit: 6200
+    FrenzyEnter: 14900
+    FrenzyExit: 14300
+    RestlessEnterVolume: 20099200
+    RestlessExitVolume: 20096000
+    FrenzyEnterVolume: 20150600
+    FrenzyExitVolume: 20141000
