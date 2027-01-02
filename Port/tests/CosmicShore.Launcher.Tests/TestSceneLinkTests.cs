@@ -159,6 +159,51 @@ namespace CosmicShore.Launcher.Tests
         }
 
         [Fact]
+        public void Join_BecomesTheJoinFlag_AndPlaysOnline()
+        {
+            var s = TestSceneLink.Parse("amoebius://join/AbC123xyz_-45?commit=84c55692a4", out var err);
+            Assert.NotNull(s);
+            Assert.Equal("", err);
+            Assert.True(s!.Online);
+            Assert.Equal("84c55692a4", s.Join!.Commit);
+            Assert.False(s.Join.Watch);
+            Assert.Equal(new[] { "--join", "AbC123xyz_-45" }, s.PlayerArgs());
+        }
+
+        [Fact]
+        public void Join_Watch_AndPlacement()
+        {
+            var s = TestSceneLink.Parse("amoebius://join/AbC123xyz45?watch=1&at=10,20&size=800x600", out _);
+            Assert.True(s!.Join!.Watch);
+            Assert.Null(s.Join.Commit);
+            Assert.Equal(new[] { "--join", "AbC123xyz45", "--join-watch", "--position", "10,20", "--size", "800x600", "--borderless", "--windowed" }, s.PlayerArgs());
+        }
+
+        [Fact]
+        public void APlayLink_IsNotOnline()
+        {
+            Assert.False(TestSceneLink.Parse("amoebius://play/Joust", out _)!.Online);
+            Assert.False(TestSceneLink.Parse("amoebius://start", out _)!.Online);
+        }
+
+        [Theory]
+        [InlineData("amoebius://join")]
+        [InlineData("amoebius://join/")]
+        [InlineData("amoebius://join/short")]
+        [InlineData("amoebius://join/AbC123xyz45/extra")]
+        [InlineData("amoebius://join/AbC123xyz45%20--do")]
+        [InlineData("amoebius://join/-AbC123xyz45")]
+        [InlineData("amoebius://join/AbC123xyz45?watch=yes")]
+        [InlineData("amoebius://join/AbC123xyz45?commit=HEAD")]
+        [InlineData("amoebius://join/AbC123xyz45?commit=84c55692a4%20--scene")]
+        [InlineData("amoebius://join/AbC123xyz45?size=1x1")]
+        public void Join_BadLinks_AreRefused(string link)
+        {
+            Assert.Null(TestSceneLink.Parse(link, out var err));
+            Assert.NotEqual("", err);
+        }
+
+        [Fact]
         public void APlacedScene_IsNeverFullScreen()
         {
             var s = TestSceneLink.Parse("amoebius://play/Joust?at=10,20&size=800x600", out _);

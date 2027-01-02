@@ -52,6 +52,9 @@ namespace CosmicShore.Player
     ///                                host opens the card for the party, a guest waits for it, each person's Ready
     ///                                is theirs (HubParty)
     ///   menu                         back to the main menu, the way the pause menu's Main Menu button goes
+    ///   join SESSION [watch]         join the party with that session id through the game's own Join (or Spectate), once
+    ///                                its pilot shows in this game's online list (HubJoin); `join` alone says how it went
+    ///   presence                     what this game is doing, as the presence file holds it (HubPresence)
     ///   quit                         close the player
     ///
     /// <para><b>Who may call.</b> The port listens on 127.0.0.1 only, and a request that carries an <c>Origin</c>
@@ -296,6 +299,24 @@ namespace CosmicShore.Player
                     Finish(p, done, extra);
                     return;
                 }
+                case "joinparty":
+                {
+                    // a party joined by its session id (HubJoin): the game's own Join, or Spectate when the host is in a match
+                    var w = arg.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                    if (w.Length == 0) { Console.WriteLine("[hub-join] " + (HubJoin.Phase.Length > 0 ? HubJoin.Phase : "nothing asked")); break; }
+                    if (w.Length > 2 || !HubJoin.SessionOk(w[0]) || (w.Length == 2 && w[1] != "watch"))
+                    {
+                        Console.WriteLine("joinparty SESSION [watch]");
+                        Finish(p, false, null);
+                        return;
+                    }
+                    ArcadeAutoStart.Cancel();
+                    HubJoin.Begin(w[0], w.Length == 2);
+                    break;
+                }
+                case "presence":
+                    Console.WriteLine(HubPresence.Snapshot());
+                    break;
                 case "toybox":
                     // the game's Toy Box, set up as an amoebius://toybox link asks and handed over flying (ToyBoxRun)
                     if (!(arg == "options" ? ToyBoxRun.PrintOptions() : ToyBoxRun.Begin(arg))) { Finish(p, false, null); return; }
@@ -317,7 +338,7 @@ namespace CosmicShore.Player
                     _sweeping = p;
                     return;
                 default:
-                    Console.WriteLine($"unknown command '{p.Cmd}' (state, do, wait, screenshot, find, hierarchy, get, set, ui_at, dump_ui, logs, scene, resize, ui_sweep, window, play, join, party, toybox, menu, quit)");
+                    Console.WriteLine($"unknown command '{p.Cmd}' (state, do, wait, screenshot, find, hierarchy, get, set, ui_at, dump_ui, logs, scene, resize, ui_sweep, window, play, join, party, joinparty, presence, toybox, menu, quit)");
                     Finish(p, false, null);
                     return;
             }

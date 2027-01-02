@@ -550,6 +550,66 @@ and signs it off on the atlas.
   threw). CI: `.github/workflows/amoebius-scenes.yml` (manual, and on PRs to the scene tooling); the atlas's Build
   action opens its Run button.
 
+## Join links and the presence file - joining a teammate's game from outside it
+
+Two small pieces let a host app beside the game (the Froglet Hub) show where a person is working and put a teammate
+into their game (2026-12-20, Yash: "others can join me while testing"). Neither adds netcode: the join is the game's
+own Join button, pressed for the player.
+
+**The presence file.** The game PLAY starts (START, START ONLINE and a link's game; not player 2, a test or a trainer)
+writes `presence\PID.json` in the launcher's data folder (`%LOCALAPPDATA%\Amoebius` on Windows; the launcher passes
+the folder in `COSMIC_SHORE_PRESENCE_DIR`, the player's `HubPresence`). One file per running game, because a host's
+hidden warm engine and a game a person plays can run at once. Each is one JSON object, rewritten when something
+changes and at least every five seconds, deleted when the game closes (a starting game removes files a crashed one
+left). A reader takes the online game first, then the one in a game, then the newest:
+
+| Key | Meaning |
+|---|---|
+| `v`, `pid`, `at` | Format version (1), the game's process id, the UTC time it was written. A reader treats a file older than 15 s, or one whose process is gone, as no game. |
+| `game`, `engine` | `cosmic-shore`, `amoebius`. |
+| `branch`, `commit` | What the launcher built the game from. |
+| `scene`, `mode`, `intensity` | The loaded scene; the game mode and intensity while a game is on (empty and 0 on the menu). |
+| `vessel` | The local pilot's vessel class, when it has one. |
+| `online` | False for START (offline): nobody can join it. |
+| `session` | The party session a teammate can join. Empty offline, and while this player only watches a match. |
+| `host`, `members`, `seats`, `watching`, `inMatch` | Whether this player hosts its party, how many are in it, the party's seats, whether it is a spectator, whether a match is running. |
+| `join` | How a join asked of this game is going: empty, `waiting: ...`, `joining`, `joined`, `watching`, `failed: why`. |
+
+It says nothing about the person: no name and no player id. The control port's `presence` prints the same object.
+
+**The join link.** `amoebius://join/SESSION[?watch=1&commit=SHA&at=X,Y&size=WxH]` starts the game ONLINE with
+`--join SESSION` (`--join-watch` for `watch=1`). Once the main menu is up and the game sees, in its own online list,
+the pilot whose party session that is, the player's `HubJoin` presses the game's own Join on that pilot
+(`PartyInviteController.JoinPartyAsync`), or its Spectate when watching was asked or that pilot is in a match (a
+running match takes no new pilot; the watcher can join when it ends). The control port's `joinparty SESSION [watch]` does
+the same in a running online game, and `join` alone says how it went.
+
+- **Same build.** `commit` is the commit the host's game was built from. A link starts the game with no launcher
+  window only when this PC's build is from that commit; otherwise the launcher opens, gets the branch and builds, as
+  for any link. The game's own protocol check still decides whether two builds may play together.
+- **Safety.** The link carries a session id (8 to 64 letters, digits, `_`, `-`) and validated flags, nothing else. The
+  id only picks a row the game already shows, and the game's own checks decide (still online, a seat free, not
+  hosting others); a refusal shows the game's own toast. A game started offline says it cannot join.
+- **It gives up** after 90 s without the host in the online list, two seconds after the game's own join returns without
+  the party (a refusal, or a join that bounced), or 60 s after the press; `join`
+  in the presence file then starts with `failed:`.
+- **Checked against live UGS, 2026-12-20** (three headless online games on one PC, the `amoebius` UGS environment,
+  driven over the control port; the owner's go-ahead in chat). `--ugs-relay-check` passed first: two sign-ins, relay
+  in us-central1, 10 round trips averaging 595 ms.
+  - `joinparty SESSION` at the menu: the second player was in the host's party within 8 s (`join: joined`, both presence
+    files `members: 2` and the host's session id).
+  - `joinparty SESSION` on a pilot in a Slingshot match: the game's Spectate was pressed, the player left its party and
+    loaded the match (`watching: true`, `join: watching`).
+  - A host with a guest asked to join someone else: refused by the game ("we host a party with other pilots in it"),
+    said as `failed:` within 4 s.
+  - Presence files were deleted when each game closed.
+- **Seen in that run, not part of this change:** the host's START with a guest in the party did not begin a match
+  while the headless guest sat at the menu, and began once the guest left; a `KeyNotFoundException` in
+  `ThemeManagerDataContainerSO.GetTeamTransparentBlockMaterial` (domain 199) on the guest from a fauna birth sent by
+  the host; an `IndexOutOfRangeException` in `SnowChanger.AddMorphedShardUngated` on the host.
+- **Not checked yet:** two PCs; a clicked link through an installed launcher (the launcher's online start); a match
+  played together after the join. Parser tests: `TestSceneLinkTests` (`Join_*`).
+
 ## How START works
 
 ```

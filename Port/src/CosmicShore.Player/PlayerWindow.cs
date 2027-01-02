@@ -123,6 +123,7 @@ namespace CosmicShore.Player
             _window.Run();
             // An online test's log first, while the network still answers who this player was.
             NetTestLog.Write("window closed");
+            HubPresence.Close();
             // The window was closed (its close button, Alt+F4, or the game's own quit): the game hears
             // OnApplicationQuit and Application.quitting once either way, as in a Unity player.
             if (_boot?.Loop != null) Application.RunQuitSequence(cancellable: false);
@@ -241,6 +242,8 @@ namespace CosmicShore.Player
             ToyBoxRun.Tick(_frameIndex);
             HubParty.Tick(_frameIndex);
             AiSeat.Tick(_frameIndex);
+            HubJoin.Tick();
+            HubPresence.Tick();
             if (GalleryFrame > 0 && _frameIndex == GalleryFrame) ShaderGallery.Build(GalleryLegend);
             if (ModelViewer.Path != null)
             {
@@ -309,7 +312,7 @@ namespace CosmicShore.Player
 
         /// <summary>A host's warm player, hidden, with nothing asked of it: no `play` on its way, no screenshot wanted.</summary>
         bool HostHidden => HostWindow.Owner != 0 && !Scripted && !AiSeat.On && _window is IWindow { IsVisible: false }
-                           && !ArcadeAutoStart.Busy && !ToyBoxRun.Busy && Control is not { WantsFrame: true };
+                           && !ArcadeAutoStart.Busy && !ToyBoxRun.Busy && !HubJoin.Busy && Control is not { WantsFrame: true };
 
         /// <summary>The boot is over: the menu came, or it has had <see cref="BootFrames"/> frames (paced while hidden, HostBooting).</summary>
         bool BootDone => ArcadeAutoStart.MenuSeen || _frameIndex > BootFrames;
