@@ -2,7 +2,7 @@
  "counts": {
   "exempt": 7,
   "grey": 603,
-  "ui": 1905,
+  "ui": 1906,
   "world": 1
  },
  "doc": "Docs/VesselModels/COLOR_TRACE.md",
@@ -4900,6 +4900,13 @@
    "graded": "ui",
    "kind": "sprite",
    "sha": "1b9a7e230e1931c7",
+   "why": "drawn on a canvas: the default UI material or a repo UI shader grades it"
+  },
+  "Assets/_Graphics/ARCADE/CardBackgrounds/Hotseat.png": {
+   "coloured": 0.9757,
+   "graded": "ui",
+   "kind": "sprite",
+   "sha": "5406e65384d83bde",
    "why": "drawn on a canvas: the default UI material or a repo UI shader grades it"
   },
   "Assets/_Graphics/ARCADE/CardBackgrounds/IceShelf.png": {
