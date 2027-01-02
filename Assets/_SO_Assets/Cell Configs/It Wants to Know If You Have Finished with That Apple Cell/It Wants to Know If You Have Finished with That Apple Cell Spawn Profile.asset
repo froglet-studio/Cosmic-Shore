@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: It Wants to Know If You Have Finished with That Apple Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 09b1d07634c989fbc785883f27a2aab6, type: 2}
+  - {fileID: 11400000, guid: e0a5f6636a080fe2966ba4dc28ab84cd, type: 2}
+  - {fileID: 11400000, guid: fe69f65ef4b8a6edf4b3d4daafbd7a0d, type: 2}
+  - {fileID: 11400000, guid: fd490bc6fa0b0ddde6f06f7d16e619bb, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 32a16e683925d07736c4351e7f12abdd, type: 2}
+  - {fileID: 11400000, guid: 50ed612364e6b83fee5b6c648cb8b7de, type: 2}
+  - {fileID: 11400000, guid: d3ade0f677c6c81e086438c3bfc3b157, type: 2}
+  - {fileID: 11400000, guid: 391fd013288da25ead41c24e416bc1a5, type: 2}

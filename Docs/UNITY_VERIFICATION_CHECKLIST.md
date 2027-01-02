@@ -6242,6 +6242,63 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 It Would Have Liked You to Knock, She Has Counted You and Got a Different Number, It Can Undo That and It Is Just Being Polite, It Says Next Day and It Did Not Say Next to What, It Has Missed Two and It Would Like to Know What Happened (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Would Have Liked You to Knock**: does it read as an apple cut in half, and do you see the grub and its tunnel?
+2. **She Has Counted You and Got a Different Number**: does it read as a fox's face, and do you see the cubs, and which one isn't a cub?
+3. **It Can Undo That and It Is Just Being Polite**: does it read as a pig, and do you see the gate and the bucket?
+4. **It Says Next Day and It Did Not Say Next to What**: does it read as a tortoise, and do you see the string, the bow and the cap?
+5. **It Has Missed Two and It Would Like to Know What Happened**: does it read as a moth's face, and do you see the feelers and the window?
+6. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Is Making Itself Look Big in Case, It Has Been Told It Is a Lion and It Is Thinking about It, It Is Not Looking at You There Is a Moth, It Heard You the First Time and It Is Finishing This Bit, You Were Only Looking for a Pound, There Is a Soft Side and Hardly Anybody Gets Shown (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Is Making Itself Look Big in Case**: does it read as an elephant from in front, and do you see the ears and the trunk?
+2. **It Has Been Told It Is a Lion and It Is Thinking about It**: does it read as a cat, and do you see that the mane's cardboard?
+3. **It Is Not Looking at You There Is a Moth**: does it read as a frog on the glass, and do you see the toes stuck to it?
+4. **It Heard You the First Time and It Is Finishing This Bit**: does it read as a camel's face, and do you see its eyelashes?
+5. **You Were Only Looking for a Pound**: does it read as a cat from underneath, and do you see the four flat feet and the face?
+6. **There Is a Soft Side and Hardly Anybody Gets Shown**: does it read as a hedgehog on its back, and do you see the two hands holding it?
+7. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Is Half Past Nine and It Has Smelt a Peanut, It Has Been in There Three Weeks and It Has Got a List, It Has Never Seen You and It Is Very Pleased You Came, He Has Said Good Afternoon and It Has Started at the End, It Has Lived Here Longer Than You and It Is Not Cross (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Is Half Past Nine and It Has Smelt a Peanut**: does it read as a badger's face, and do you see the two stripes?
+2. **It Has Been in There Three Weeks and It Has Got a List**: does it read as a chick, and do you see the shell under it and the bit on its head?
+3. **It Has Never Seen You and It Is Very Pleased You Came**: does it read as a sheepdog, and do you see its one eye where the hair's held up?
+4. **He Has Said Good Afternoon and It Has Started at the End**: does it read as a goat's face, and do you see the tie and who's on the other end?
+5. **It Has Lived Here Longer Than You and It Is Not Cross**: does it read as a mouse's face, and do you see the hole that it's looking out of?
+6. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 It Has Stopped Half Way to See Who Is Clapping, It Has Got a Flap and It Has Got a Key, You Were Four Minutes and He Has Told Everybody, There Is a Gate and It Is Open and It Knows, It Wants to Know If You Have Finished with That Apple (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **It Has Stopped Half Way to See Who Is Clapping**: does it read as a tiger's face, and do you see the hoop with the torn paper round it?
+2. **It Has Got a Flap and It Has Got a Key**: does it read as a cat's arm, and do you see that it comes out of a letter box?
+3. **You Were Four Minutes and He Has Told Everybody**: does it read as a bulldog's face, and do you see his tongue on the glass?
+4. **There Is a Gate and It Is Open and It Knows**: does it read as a horse's face, and do you see the hedge that it's come through?
+5. **It Wants to Know If You Have Finished with That Apple**: does it read as an eye, and do you see the window and the trunk?
+6. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
+## 🔴 Nobody Has Told It There Is Going to Be Another One, He Has Asked It Not to Laugh Till He Has Done the Top, Do You Have This One in a Thirty Four, They Have Not Said Anything and It Is Doing Quite Well, It Has Got You Down as a Common One, It Was Told to Bend Its Knees and It Has Got Eight (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **Nobody Has Told It There Is Going to Be Another One**: does it read as a kangaroo, and do you see its boxing gloves?
+2. **He Has Asked It Not to Laugh Till He Has Done the Top**: does it read as a walrus, and do you see the foam and the two tusks?
+3. **Do You Have This One in a Thirty Four**: does it read as a snake, and do you see the belts hanging up behind it?
+4. **They Have Not Said Anything and It Is Doing Quite Well**: does it read as a bear, and do you see its rod and its line?
+5. **It Has Got You Down as a Common One**: does it read as an owl, and do you see that it's holding binoculars up?
+6. **It Was Told to Bend Its Knees and It Has Got Eight**: does it read as a moose, and do you see the skis?
+7. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Says Here That There Is a Bear in the Park, It Is Warm and It Is Dry and It Has Lights On, They Have Asked If Somebody Could Wet It, It Would Like Them Dry before It Goes Back In, There Is Somebody Else Who Wants to Get in There, It Will Not Say but There Is Grass on the Paper, It Said to Put It on the Bill (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is a Gate and It Is Open and It Knows Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is a Gate and It Is Open and It Knows
+  Description: A horse with its whole face through a hedge, looking at you, and the core's the white bit in the middle of its forehead. You'd got a sandwich. You'd only just undone it, you were sat there on the grass with your back on the hedge, and there wasn't a sound, and then it's gone dark. It's breathed out. It's all gone warm down your neck. And it's not asked for any. It's just come to see how you were getting on. It's got a very kind face and there's a lot of it. It's got a bird's nest on its ear. And there is a gate, it's just there, it's been open since Easter. It likes to come through here. It says that you get to know people. It's had the crusts, it's had the bag. It's had a look in your eyes, one and then the other. And it's gone. There's only a hole there and the sky.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d8ec8791df08d0095ba7dd331db6fa03, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: bda5dc865756e573c64e069904e5972c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 703b20e77790cbb316d2b1a7a62b662b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3c16d7de3bfb32c6165f026e6ac16105, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 14500
+    FrenzyExit: 13900
+    RestlessEnterVolume: 45351200
+    RestlessExitVolume: 45348000
+    FrenzyEnterVolume: 45399600
+    FrenzyExitVolume: 45390000

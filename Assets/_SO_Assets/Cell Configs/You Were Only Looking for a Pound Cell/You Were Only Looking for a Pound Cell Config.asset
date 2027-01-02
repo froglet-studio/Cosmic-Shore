@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Were Only Looking for a Pound Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Were Only Looking for a Pound
+  Description: A cat on a glass table, seen from underneath, with all four feet flat on it and the core for its tummy. You'd dropped a pound. It's gone under the table, and you've got down there after it, and you've looked up. Well. You've known that cat for nine years. You've only ever seen the outside. It's like a big cushion that somebody's sat on, and there's four feet and they've gone all flat, they're like little biscuits. And it's got a chin. And it's felt something. It's looked under one side, and it's looked under the other. And it's put its face right down flat on the glass between its feet, and there you both are. Neither of you's ever going to bring it up. It gets down now if you so much as drop a spoon. It had the pound. It was sat on it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b7d70930dfb38ee9bb0cb9bb80f0f2a3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7e150edf83627af5092b7619cda89af3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6500
+    RestlessExit: 6300
+    FrenzyEnter: 16900
+    FrenzyExit: 16300
+    RestlessEnterVolume: 33617200
+    RestlessExitVolume: 33614000
+    FrenzyEnterVolume: 33666600
+    FrenzyExitVolume: 33657000
