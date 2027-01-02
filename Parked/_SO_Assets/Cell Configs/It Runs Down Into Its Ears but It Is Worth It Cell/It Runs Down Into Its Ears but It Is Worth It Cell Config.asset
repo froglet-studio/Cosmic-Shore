@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Runs Down Into Its Ears but It Is Worth It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Runs Down Into Its Ears but It Is Worth It
+  Description: A fruit bat upside down off a branch, with a mango in its arms and the core for the mango, and its face underneath, all over juice. It's got a routine. It smells every one on the tree, and there's four hundred, and it goes back to the third one. And it gets its arms round it, and it shuts its eyes. And it runs down, when you're that way up, it goes up your nose and it goes in your ears. It doesn't mind. It's got the stone left at the end and it carries that about for a bit because it doesn't like to say goodbye. And it drops it. And there's a tree comes up there. There's a whole wood, that way, all in a line, and it's got no idea. It thinks it's lucky. It thinks, everywhere I go there's mangoes. There's a man who sells them at the bottom of the hill. He puts the third one out for it, on a plate.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 40b93cf6cea52cc40677127896773052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d2656139f9de0e28b6e53f4b50a8b715, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b3f712ab0d42ee9de1bc88d64c980ff2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6800
+    RestlessExit: 6600
+    FrenzyEnter: 17400
+    FrenzyExit: 16800
+    RestlessEnterVolume: 21493200
+    RestlessExitVolume: 21490000
+    FrenzyEnterVolume: 21544600
+    FrenzyExitVolume: 21535000

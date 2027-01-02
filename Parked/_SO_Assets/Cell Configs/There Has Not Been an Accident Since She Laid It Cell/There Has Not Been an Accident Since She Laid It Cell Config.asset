@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Has Not Been an Accident Since She Laid It Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Has Not Been an Accident Since She Laid It
+  Description: A big policeman's hat with a star on the front, and the core in the star, and a pigeon sat on the knob, with bits of twig, looking pleased. It was a Monday, he was doing the crossroads. And he's felt something. And he's not to move his head, it's in the book, only his arms. And she's brought a twig, and she's brought another one. She likes it up there, there's a view. And there was an egg. So he's gone home on the bus stood up. He's slept in a chair. His wife's done it a little umbrella. And everybody's gone past ever so slowly to have a look, and they've wound the window down, and there's not been a bump for three weeks. There's not been a horn. And it's hatched. He's shown it how to do left. The two of them did the whole of the High Street on the Saturday, and it stopped a tram. It's a sergeant. She's looking at a fireman.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 55b660f592434f133ac258ecb0728b65, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 02971b035972c28ba537a5d5bfe5b36b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: df7e6ef09b2fc4c7135ea57b3a02318b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 14200
+    FrenzyExit: 13600
+    RestlessEnterVolume: 13725200
+    RestlessExitVolume: 13722000
+    FrenzyEnterVolume: 13773600
+    FrenzyExitVolume: 13764000

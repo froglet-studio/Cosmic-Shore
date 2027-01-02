@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: If Anybody Rings It Is Not In Cell Config
+  m_EditorClassIdentifier:
+  CellName: If Anybody Rings It Is Not In
+  Description: A lion's face with every bit of its mane done up in rollers, all the way round the core, and a slice of cucumber on each eye. It's Thursday. It doesn't do anything of a Thursday. People think that it just grows like that. There's sixty of them go in, and there's a bit of paper to every one, and it's got to have them in till teatime or it drops. And you've come round the rock, with your camera. You've waited nine years to see one. And it's lifted up one cucumber, and it's had a look at you, and it's put it back. It's said, she's not in. In a sort of a voice. And you've said, sorry, and you've gone off on your tiptoes. And there was a roar, about six o'clock, and you could hear it for five miles, and it was all shiny. You never told anybody. It sent you a photograph, a proper one. It's got its good side.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 348427b1b5ab801b0dff0ba273288d5c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 43465c5221948b9d7701405208777883, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8c324f3b30258c8dcbf054bf22ce5a63, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 46805200
+    RestlessExitVolume: 46802000
+    FrenzyEnterVolume: 46855600
+    FrenzyExitVolume: 46846000

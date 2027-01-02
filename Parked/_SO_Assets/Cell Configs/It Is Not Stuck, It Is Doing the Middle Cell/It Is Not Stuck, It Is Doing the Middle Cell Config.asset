@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not Stuck, It Is Doing the Middle Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not Stuck, It Is Doing the Middle
+  Description: A great big ring doughnut with sprinkles on, and a hamster in the hole with the core for its tummy. They'd let it out for a run. And there was a box on the side with the lid up, and there was six in there, and they had all of them got a hole. It thought they were wheels. You can see how. It's got in the pink one and it's set off, and it's gone right across the worktop, and it's gone past the kettle and it's gone past the cat. It was ever so good. It went better than the one at home, that squeaks. And then it was a bit out of breath, and it's stopped, and it's licked its hand. And it's looked at the wheel. It's never been the same about running since. They've had to move it to a bigger cage. It's got a treadmill in there with a cushion on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: 16f17e6695e3e536b927054edea68f44, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6d70b9f995277a850007add3821736a9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0bd98293c2af78f011b5836d12420271, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7000
+    RestlessExit: 6800
+    FrenzyEnter: 17800
+    FrenzyExit: 17200
+    RestlessEnterVolume: 61348200
+    RestlessExitVolume: 61345000
+    FrenzyEnterVolume: 61398600
+    FrenzyExitVolume: 61389000

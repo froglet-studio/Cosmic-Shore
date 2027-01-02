@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Meant to Be a Lady but She Had Got the Bus Wrong Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Meant to Be a Lady but She Had Got the Bus Wrong
+  Description: A great tall cake with pillars, and the core stood in the middle where the middle one goes, and the lid's come off the top and there's a rat in it with its arms out. There was meant to be a lady jump out. They'd paid. She'd got the forty two, and it's the forty two A. And they've all done the countdown, and there's been a bit of a wait. And it had been in there since the Thursday. It was having a lie down. It could hear them all counting, and it thought, well, that's for me. So it's come up. And it's gone, ta da. And there wasn't a sound. And then there was somebody's nan at the back, and she's started clapping. She couldn't see that far. And they've all joined in. It does it for a living now. It's fully booked till March. It comes with its own cake, there's always a bit gone.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: 58187383adc28a0089b20e2cbd304838, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3f9aafb0cf5306af14a11ac33b50608d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5a7bc9f2ca12cdb305e9205a0adc6771, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6400
+    RestlessExit: 6200
+    FrenzyEnter: 16300
+    FrenzyExit: 15700
+    RestlessEnterVolume: 42148200
+    RestlessExitVolume: 42145000
+    FrenzyEnterVolume: 42197600
+    FrenzyExitVolume: 42188000

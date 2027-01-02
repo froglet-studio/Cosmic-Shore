@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Has Been No Trouble Since but It Has Been Very Damp Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Has Been No Trouble Since but It Has Been Very Damp
+  Description: A sheriff's badge, a star with five points, and a knob on the end of each one, and there's a shirt behind it, and it's a starfish, and the core's in the middle. He'd dropped the proper one down the well. And there's a man coming in on the noon train, and he can't go out with nothing on. And there was this bucket. So it's held on, it's very good at that. And he's gone and stood in the street, and there's the man, and he's got a hat on. And nobody's moving. And the star's let go with one arm, ever so slowly, and it's gone like that. And the man's looked at that. He's never seen a badge point at him. He's got back on the train. And he's a good sheriff now, he has to be in the sea by six. It's had one arm off him since, in a door, and that's grown. The arm's grown as well. It's the deputy.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d8ec8791df08d0095ba7dd331db6fa03, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 018e30275ed0fde76aa0a0e49f38dc2b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e390c7b7ae6f2ef218b980edbcb86bbe, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9d2bb68b62a52711a1c53292701293ba, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 16300
+    FrenzyExit: 15700
+    RestlessEnterVolume: 27061200
+    RestlessExitVolume: 27058000
+    FrenzyEnterVolume: 27111600
+    FrenzyExitVolume: 27102000

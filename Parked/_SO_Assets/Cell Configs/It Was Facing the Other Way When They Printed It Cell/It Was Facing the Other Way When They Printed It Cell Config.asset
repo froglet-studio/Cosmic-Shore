@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Facing the Other Way When They Printed It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Facing the Other Way When They Printed It
+  Description: A stamp, with the crinkly edges, and the sun on it, and that's the core, and a penguin stood on some ice, looking right at you. It was sideways on. It'd been sideways on since 1957. It was a very dignified stamp. It was only for the inland rate. And she'd found it at the back of a drawer, and she's thought, that'll do, and she's licked it. And it's gone hoo. It's jumped about a foot. It's cold where it lives, it wasn't used to it. And it's looked round, and it's stopped like that. And she's stuck it on, a bit fast, and she's posted it. There's been a bit of a queue at the post office. They've all been held up to the light. There's a man offered four thousand pounds. It went to her sister. She wrote back and said thank you for the card, and who's that. It's got its flipper up in the one she sent back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6368926158370dbbfb82f0305cb2698d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: d6ef21582bb6468e8cfe3b25748bc0b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cf17af26f7500ff72acd185752907a8b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 81eceaab9aa8d44ba45ea2ca35006d0d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 16300
+    FrenzyExit: 15700
+    RestlessEnterVolume: 21748200
+    RestlessExitVolume: 21745000
+    FrenzyEnterVolume: 21797600
+    FrenzyExitVolume: 21788000
