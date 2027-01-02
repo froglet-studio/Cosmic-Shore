@@ -20216,6 +20216,37 @@ And seven more, from a bear with a newspaper to a fox with a loaf:
 
 They ask for a park with bins in it, a road under a hill, a playground at the bottom of a hill, a beauty parlour, a house with one bathroom, a school hall on a Thursday, and a square with a baker's on the corner.
 
+And six more, from a kangaroo in a boxing ring to a moose on skis:
+
+- **Nobody Has Told It There Is Going to Be Another One**: a kangaroo in the corner of a boxing ring with its gloves on, and the core's the bell.
+- **He Has Asked It Not to Laugh Till He Has Done the Top**: a walrus in the barber's chair with foam on its chin, and the core's the bowl.
+- **Do You Have This One in a Thirty Four**: a snake hung up among the belts in a shop, and the core's the light in there.
+- **They Have Not Said Anything and It Is Doing Quite Well**: a bear on the river bank with a rod, and three men along from it, and the core's the float.
+- **It Has Got You Down as a Common One**: an owl over the core with a pair of binoculars, looking at you.
+- **It Was Told to Bend Its Knees and It Has Got Eight**: a moose going down a ski slope with the core between its legs, past a class of little ones.
+
+They ask for a hall with a light on, a barber's by a harbour, a gentlemen's outfitters, a river bank at five in the morning, a wood with a hedge round it, and a hill with a café at the top.
+
+And five more, from a tiger in a paper hoop to an elephant at a window:
+
+- **It Has Stopped Half Way to See Who Is Clapping**: the whole face of a tiger coming through a paper hoop, and the core's its nose.
+- **It Has Got a Flap and It Has Got a Key**: a cat's arm come in through the letter box as far as it goes, and the core's what it's after.
+- **You Were Four Minutes and He Has Told Everybody**: the whole face of a bulldog pressed flat on a glass door, and the core's his nose.
+- **There Is a Gate and It Is Open and It Knows**: the whole face of a horse come through a hedge, and the core's the star on its forehead.
+- **It Wants to Know If You Have Finished with That Apple**: an elephant's eye as big as the bedroom window, and the core's the middle of it.
+
+They ask for a big tent, a hall with a mat in it, a house with a glass door, a hedge with a gate in it, and a bedroom at the front.
+
+And five more, five whole faces, from a badger to a mouse:
+
+- **It Is Half Past Nine and It Has Smelt a Peanut**: the whole face of a badger come up out of its hole, and the core's its nose.
+- **It Has Been in There Three Weeks and It Has Got a List**: the whole face of a chick with half the egg still on, and the core's what it's shouting.
+- **It Has Never Seen You and It Is Very Pleased You Came**: the whole face of an old sheepdog with its hair in its eyes, and the core's its nose.
+- **He Has Said Good Afternoon and It Has Started at the End**: the whole face of a goat with somebody's tie going in at its mouth, and he's still got it on.
+- **It Has Lived Here Longer Than You and It Is Not Cross**: the whole face of a mouse looking out of the skirting board, and the core's its nose.
+
+They ask for a garden with a hole at the bottom, a shed with the sun coming in, a farm with eleven years of sheep, a wall with a drain by it, and a front room with a carpet down.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
