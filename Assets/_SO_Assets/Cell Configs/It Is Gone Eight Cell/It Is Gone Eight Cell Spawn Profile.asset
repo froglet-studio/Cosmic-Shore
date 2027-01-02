@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: It Is Gone Eight Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 78eaaa45525d3b74b74577d26284917a, type: 2}
+  - {fileID: 11400000, guid: 0620633a38b3a60933c290811e2ebc37, type: 2}
+  - {fileID: 11400000, guid: 171d8e3d5435a42ba3530e9dbd4399df, type: 2}
+  - {fileID: 11400000, guid: af03960a9be6ec59a020f90cf3cfc644, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: df14b48c2d152b641d295844a8e3613f, type: 2}
+  - {fileID: 11400000, guid: e4a215812bd0329406ea342a37f7b5ab, type: 2}
+  - {fileID: 11400000, guid: 8176f826165127048d432030481990c1, type: 2}
+  - {fileID: 11400000, guid: a2a4e275d9712f375143f906f14c173f, type: 2}
+  - {fileID: 11400000, guid: 25580960753f02e45030fa7854212f58, type: 2}
