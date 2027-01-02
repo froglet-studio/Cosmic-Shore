@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import floors
 import land
 import room
 import things as T
@@ -222,10 +223,7 @@ def build(w):
     PD = "that is the duke and he is making everybody promise"; c = P(-470, FY + 14, -720); f = W.unit(P(0.5, 0, -0.8)); man(w, c, UP, f, DUKE, 1.8, ((0.5, 2.05), (0.4, 1.2)), 0.1, part=PD); h = c + UP * 353; hd(h, 49, f, W.BLUE, BAND, PD, False); [fill(w, h + UP * (40 + 40 * g) + P(math.cos(b), 0, math.sin(b)) * (50 + 12 * g), P(math.cos(b), 0, math.sin(b)), UP, (40, 12, 37), DUKE if g else W.BLUE, PD, 446, 1130) for g in range(2) for b in [math.tau * n / 8 for n in range(8)]]
     PF = "that is the pheasant and you have to promise it"; c = P(420, FY + 210, -760); ball(c, P(84, 58, 56), BAND, PF, 28, 13, lambda d: W.BLUE if d[1] > 0.7 else BAND); hq = c + P(-86, 92, 0); ball(hq, P(28, 28, 26), CRUST, PF, 9, 11); tube(w, [c + P(-60, 30, 0), c + P(-84, 62, 0)], [26, 20], DUKE, PF, 5, 34, lambda t, k: DUKE, th=10); [fill(w, c + P(100 + 58 * g, 14 + 16 * g, 0), W.unit(P(-0.25, 1, 0)), W.unit(P(1, 0.25, 0)), (40 - 6 * g, 13, 55), W.BLUE if g % 2 else BAND, PF, 446, 1130) for g in range(4)]; [fill(w, P(420 + math.cos(b) * 56, FY + 70 + 70 * m, -760 + math.sin(b) * 56), P(math.cos(b), 0, math.sin(b)), UP, (52, 13, 66), CRUST if m else DUKE, PF, 446, 1130) for m in range(2) for b in [math.tau * n / 6 for n in range(6)] if np.linalg.norm(P(420 + math.cos(b) * 56, FY + 70 + 70 * m, -760 + math.sin(b) * 56)) < 1170]
 
-    for i in range(23):
-        for j_ in range(23):
-            x, z = (i - 11) * 90, (j_ - 11) * 90; q = P(x, FY - 6, z); r_ = math.hypot(x, z)
-            if np.linalg.norm(q) < 1102: fill(w, q, UP, Z, (85, 13, 85), W.BLUE if (i % 5 == 0) != (j_ % 5 == 0) else DUKE if (i // 5 + j_ // 5) % 2 else BAND, "that is the tablecloth and it is as big as a field", 446, 1130)
+    floors.lay(w, "herringbone", FY - 6, "rings", DUKE, BAND)
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
     land.first(w, "those are the band and there are twenty-eight of them", "that is the duke and he is making everybody promise", "that is the lid and they have lifted it up")
@@ -244,9 +242,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "MusicBox", "membrane": "Chandeliers", "cytoplasm": ("Note", "even"), "sky": "Pinpricks"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "Fig", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
+    {"species": "Lemon", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "PassionFlower", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.5},
+    {"species": "Artichoke", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Moth", "Space", 3), ("Swift", "Space", 2))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Elephant", "Charge", 2), ("Agapornis", "Mass", 4), ("Warthog", "Space", 4), ("Litocranius", "Time", 4), ("Myrmeleon", "Mass", 4))]
 HIVES = []

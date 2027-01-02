@@ -240,9 +240,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Piggybank", "membrane": "Buoys", "cytoplasm": ("Bubbles", "even"), "sky": "Galleries"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "SeaSquirt", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.49},
+    {"species": "MushroomCoral", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.35},
+    {"species": "GooseBarnacle", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.49},
+    {"species": "BubbleCoral", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Crab", "Mass", 4), ("Lantern", "Charge", 4), ("Moth", "Space", 3))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Megaptera", "Time", 2), ("HorseshoeCrab", "Space", 4), ("Tursiops", "Mass", 2), ("Cowfish", "Charge", 4), ("Puffin", "Charge", 4))]
 HIVES = []

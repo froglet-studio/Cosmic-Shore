@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import floors
 import land
 import room
 import things as T
@@ -212,10 +213,7 @@ def build(w):
     for (e, u_) in ((-1, -210), (1, -210), (-1, 210), (1, 210)): tube(w, [ob + hx * u_ + hs * e * 80 - UP * 130, ob + hx * u_ + hs * e * 86 - UP * 290, ob + hx * (u_ + 20) + hs * e * 86 - UP * 440], [46, 36, 34], HORSE, PH, 6, 74, lambda t, k: W.BLUE if k == 0 else HORSE, th=12)
     tube(w, [ob + hx * 270 + UP * 60, ob + hx * 350 + UP * 210, ob + hx * 390 + UP * 370], [110, 88, 72], HORSE, PH, 8, 76, lambda t, k: W.BLUE if k == 0 else HORSE, th=13); tube(w, [ob + hx * 390 + UP * 400, ob + hx * 500 + UP * 350, ob + hx * 590 + UP * 270], [78, 62, 48], HORSE, PH, 7, 70, lambda t, k: W.BLUE if t > 0.8 else HORSE, th=13); [fill(w, ob + hx * 370 + UP * 490 + hs * e * 36, hx, W.unit(UP + hs * e * 0.3), (30, 14, 66), RING, PH, 446, 1130) for e in (-1, 1)]
 
-    for i in range(23):
-        for j_ in range(23):
-            x, z = (i - 11) * 90, (j_ - 11) * 90; q = P(x, FY - 6, z); r_ = math.hypot(x, z)
-            if np.linalg.norm(q) < 1102: fill(w, q, UP, Z, (85, 13, 85), None if False else W.BLUE if (3 * i + 5 * j_) % 13 == 0 else RING if (i + j_) % 3 == 0 else EARTH, "there was an earthquake and the ground has got a crack in it", 446, 1130)
+    floors.lay(w, "rays", FY - 6, "there was an earthquake and the ground has got a crack in it", RING, EARTH)
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
     land.first(w, "it is the ring and you turn it round and you are gone", "that is him and he is only half there now", "it is a bronze horse and it has got little doors in")
@@ -234,9 +232,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Gyroid", "membrane": "Knotwork", "cytoplasm": ("Star", "even"), "sky": "Pinpricks"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "ScaleTree", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "PassionFlower", "element": "Time", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "Cypress", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.45},
+    {"species": "WindPine", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Moth", "Space", 3), ("Swift", "Space", 2))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Tiger", "Mass", 2), ("Stegosaur", "Charge", 2), ("Weta", "Space", 4), ("Kudu", "Time", 2), ("Llama", "Charge", 2))]
 HIVES = []

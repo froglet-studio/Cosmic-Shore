@@ -275,9 +275,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Bestseat", "membrane": "Dragonsiege", "cytoplasm": ("Herebe", "even"), "sky": "Longgrass"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "Cocoa", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Lemon", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "Banana", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
+    {"species": "Papyrus", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.55},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Hare", "Time", 3), ("Moth", "Space", 4), ("Lantern", "Charge", 3))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Uca", "Charge", 4), ("HorseshoeCrab", "Mass", 4), ("Delphinapterus", "Time", 2), ("Platypus", "Mass", 1), ("Chimaera", "Space", 4))]
 HIVES = []

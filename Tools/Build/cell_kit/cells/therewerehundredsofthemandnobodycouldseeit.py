@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import floors
 import land
 import room
 import things as T
@@ -209,10 +210,7 @@ def build(w):
     PF = "that is the fool and he said a speech and they lit a fire behind him"; c = P(470, FY + 130, -760); [fill(w, c - UP * 40 + P(math.cos(b), 0, math.sin(b)) * r, UP if r < 50 else W.unit(P(math.cos(b), 0.3, math.sin(b))), P(-math.sin(b), 0, math.cos(b)), (66, 74, 64), W.BLUE if n % 3 == 0 else SWAY, PF, 446, 1130) for r, k in ((0.1, 1), (76, 7)) for n in range(k) for b in [math.tau * n / k]]
     f = W.unit(P(-0.5, 0, -0.8)); man(w, c, UP, f, FOOL, 1.75, ((0.4, 2.1), (0.4, 1.9)), 0.1, part=PF); h = c + UP * 343; hd(h, 47, f, W.BLUE, HOOD, PF, False); [fill(w, h + UP * 44 + P(math.cos(b), 0, math.sin(b)) * 54, UP, P(-math.sin(b), 0, math.cos(b)), (60, 12, 50), FOOL if n % 2 else W.BLUE, PF, 446, 1130) for n in range(8) for b in [math.tau * n / 8]]; [fill(w, c + UP * (90 + 24 * (g % 5)) + P(math.cos(g * 0.9), 0, math.sin(g * 0.9)) * (74 + 4 * (g % 3)), W.unit(P(math.cos(g * 0.9), 0.5, math.sin(g * 0.9))), W.unit(P(0.3 * math.sin(g), -1, 0.5)), (24, 11, 50), (HOOD, W.BLUE, SWAY, FOOL)[g % 4], PF, 446, 1130) for g in range(26)]
 
-    for i in range(23):
-        for j_ in range(23):
-            x, z = (i - 11) * 90, (j_ - 11) * 90; q = P(x, FY - 6, z); r_ = math.hypot(x, z)
-            if np.linalg.norm(q) < 1102: fill(w, q, UP, Z, (85, 13, 85), W.BLUE if (i + j_) % 2 and r_ > 900 else HOOD, "that is the field and there used to be a wall", 446, 1130)
+    floors.lay(w, "furrows", FY - 6, "that is the field and there used to be a wall", HOOD, SWAY)
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
     land.first(w, "it is called the sway and nobody is allowed to run", "that is the hood and it is not a hood it is a tube", "and they all put their hands up to get it")
@@ -231,9 +229,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Cauldron", "membrane": "Tracery", "cytoplasm": ("Ash", "streams"), "sky": "Pinpricks"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "Hogweed", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Cabbage", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.55},
+    {"species": "Maize", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "Chestnut", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Moth", "Space", 3), ("Swift", "Space", 2))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Rootvole", "Time", 3), ("StagBeetle", "Space", 4), ("LeafInsect", "Charge", 4), ("MoleCricket", "Mass", 4), ("Colinus", "Mass", 4))]
 HIVES = []

@@ -239,9 +239,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Linked", "membrane": "Skyislands", "cytoplasm": ("Key", "even"), "sky": "Cloudtops"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "GooseBarnacle", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.49},
+    {"species": "Aeonium", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "BubbleCoral", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.48},
+    {"species": "SeaSquirt", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Swift", "Space", 4), ("Moth", "Space", 3), ("Lantern", "Charge", 4))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Albatross", "Mass", 1), ("Flyingfish", "Charge", 5), ("Balistoides", "Space", 4), ("Pelican", "Mass", 2), ("Stingray", "Mass", 2))]
 HIVES = []

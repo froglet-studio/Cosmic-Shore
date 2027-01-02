@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import floors
 import land
 import room
 import things as T
@@ -208,10 +209,7 @@ def build(w):
     PG = "the page took his hat off as well because what else can you do"; c = P(-260, FY + 14, -770); f = W.unit(P(0.9, 0, 0.1)); man(w, c, UP, f, COACH, 1.6, ((0.4, 0.5), (0.1, 0.2)), 0.0, part=PG); hd(c + UP * 314, 44, f, W.BLUE, KING, PG, False)
     B = P(-640, -520, -430); u = W.unit(P(0.6, 0, -0.8)); v = P(-u[2], 0, u[0]); [fill(w, B + u * a + v * b_ + UP * y, W.unit(P(*(np.array(u) * (a > 100) - np.array(u) * (a < -100) + np.array(v) * (b_ > 80) - np.array(v) * (b_ < -80)))), UP, (76, 14, 76), W.BLUE if y == 80 and (i % 2) else KING if y < 0 and i % 5 == 0 else COACH, "that is his coach and the horses are having a rest", 446, 1130) for y in (-80, 0, 80) for i, (a, b_) in enumerate([(x_, z_) for z_ in (-100, 100) for x_ in (-80, 0, 80)] + [(x_, z_) for x_ in (-130, 130) for z_ in (-42, 42)]) if 510 < np.linalg.norm(B + u * a + v * b_ + UP * y) < 1085]
     [fill(w, B + u * e * 130 + v * g * 128 - UP * 150 + (u * math.cos(b) + UP * math.sin(b)) * 74, u * math.cos(b) + UP * math.sin(b), -u * math.sin(b) + UP * math.cos(b), (22, 15, 44), W.BLUE if n % 4 == 0 else KING, "that is his coach and the horses are having a rest", 446, 1130) for e in (-1, 1) for g in (-1, 1) for n in range(9) for b in [math.tau * n / 9] if 510 < np.linalg.norm(B + u * e * 130 + v * g * 128 - UP * 150) < 1000]
-    for i in range(23):
-        for j_ in range(23):
-            x, z = (i - 11) * 90, (j_ - 11) * 90; q = P(x, FY - 10, z)
-            if np.linalg.norm(q) < 1102: fill(w, q, UP, Z, (85, 13, 85), W.BLUE if (3 * i + 5 * j_) % 17 == 0 else COACH if abs(i - 11 + 0.3 * (j_ - 8)) < 2.2 else KING if (i + j_) % 2 == 0 else TREE, "that is the park and it was a nice morning for it", 446, 1130)
+    floors.lay(w, "floes", FY - 10, "that is the park and it was a nice morning for it", KING, COACH)
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
     land.first(w, "how do you do he said and he gave it a good shake", "the page took his hat off as well because what else can you do", "it was a very old oak and it did not like to say")
@@ -230,9 +228,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Gyroid", "membrane": "Knotwork", "cytoplasm": ("Leaf", "streams"), "sky": "Pinpricks"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "Fritillary", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "Chestnut", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Hyacinth", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.51},
+    {"species": "Nigella", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.5},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Swift", "Space", 3), ("Moth", "Space", 2))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Triturus", "Space", 4), ("LeafInsect", "Mass", 4), ("Betta", "Charge", 4), ("Sturgeon", "Time", 4), ("Caddis", "Charge", 4))]
 HIVES = []

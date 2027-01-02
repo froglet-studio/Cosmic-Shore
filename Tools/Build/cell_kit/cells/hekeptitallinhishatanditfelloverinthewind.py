@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import floors
 import land
 import room
 import things as T
@@ -219,10 +220,7 @@ def build(w):
     for i in range(9):
         a = math.radians(6 + 21 * i); C = (COAT, PAPER, HAT)[i % 3]; d = P(math.cos(a), 0, math.sin(a)); t = P(-d[2], 0, d[0]); hgt = 4 + (i * 2) % 3
         for m in range(hgt + 3): wd = 3 if m < hgt else 3 - (m - hgt + 1); [fill(w, q, -d, t, (84, 13, 82), W.BLUE if m < hgt and m % 2 and g == 1 else C if m < hgt else HAT, PT_, 446, 1130) for g in range(max(0, wd)) for q in [d * 900 + t * (g - (wd - 1) / 2) * 86 + UP * (FY + 50 + 88 * m)] if np.linalg.norm(q) < 1085]
-    for i in range(23):
-        for j_ in range(23):
-            x, z = (i - 11) * 90, (j_ - 11) * 90; q = P(x, FY - 6, z)
-            if np.linalg.norm(q) < 1102: fill(w, q, UP, X, (85, 13, 85), W.BLUE if (3 * i + 5 * j_) % 17 == 0 else COAT if j_ % 2 else PAPER, "that is the road and there was a letter in the puddle", 446, 1130)
+    floors.lay(w, "herringbone", FY - 6, "planks", COAT, PAPER)
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
     land.first(w, "he bent down to get them and they all jumped on his back", "when he had a good idea he put it in his hat", "some boys put a string across the path and it only got the hat")
@@ -241,9 +239,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Druse", "membrane": "Gaslights", "cytoplasm": ("Feather", "even"), "sky": "Pinpricks"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "PussyWillow", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "Peacock", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 1.4},
+    {"species": "Frond", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.45},
+    {"species": "Fuchsia", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Moth", "Space", 3), ("Swift", "Space", 2))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Casuarius", "Charge", 2), ("Sloth", "Mass", 2), ("Lampris", "Space", 4), ("PeacockSpider", "Time", 4), ("Caprella", "Mass", 4))]
 HIVES = []

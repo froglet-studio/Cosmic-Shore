@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import floors
 import land
 import room
 import things as T
@@ -220,10 +221,7 @@ def build(w):
     PP = "he went by registered post and his dad had to sign for him"; bk = P(720, FY + 100, -200); u = W.unit(P(-0.4, 0, -0.9)); v = P(-u[2], 0, u[0]); [fill(w, bk + u * e * 130 + (u * math.cos(b) + UP * math.sin(b)) * 82, u * math.cos(b) + UP * math.sin(b), -u * math.sin(b) + UP * math.cos(b), (15, 13, 40), W.BLUE if n % 4 == 0 else ONION, PP, 446, 1130) for e in (-1, 1) for n in range(12) for b in [math.tau * n / 12]]; [tube(w, [bk + a_, bk + b_], [12, 12], BOX, PP, 5, 48, th=10) for (a_, b_) in ((u * 130, u * 50 + UP * 110), (u * -130, u * -30 + UP * 110), (u * 50 + UP * 110, u * -30 + UP * 110))]; man(w, bk + UP * 96 - u * 20, UP, u, BOX, 1.3, ((0.9, 1.0), (0.9, 1.0)), 0.4, part=PP); hd(bk + UP * 352 - u * 20, 38, u, W.BLUE, POST, PP, False)
     c = P(-740, FY + 14, -150); f = W.unit(P(0.75, 0, -0.5)); man(w, c, UP, f, POST, 1.75, ((0.9, 1.0), (0.1, 0.1)), 0.0, part=PP); hd(c + UP * 343, 48, f, W.BLUE, ONION, PP, False)
     for i in range(70): b = i * W.GOLDEN; r = 560 + 440 * ((i * 0.7549) % 1); y = -560 + 1300 * ((i * 0.5698) % 1); q = P(math.cos(b) * r, y, math.sin(b) * r); fill(w, q, W.unit(P(math.sin(i), 0.8, math.cos(2 * i))), W.unit(P(math.cos(i), 0, math.sin(i))), (66, 11, 96), W.BLUE if i % 3 == 0 else (ONION, POST)[i % 2], "and there was the rest of the post and nobody was in that", 446, 1130) if 720 < np.linalg.norm(q) < 1085 and not (q[2] < -300 and abs(q[0]) < 560) else None
-    for i in range(23):
-        for j_ in range(23):
-            x, z = (i - 11) * 90, (j_ - 11) * 90; q = P(x, FY - 6, z)
-            if np.linalg.norm(q) < 1102: fill(w, q, UP, Z, (85, 13, 85), W.BLUE if (i * 2 + j_) % 9 == 0 else POST if (i + j_) % 2 else ONION, "that is the pavement and it was a foggy night", 446, 1130)
+    floors.lay(w, "street", FY - 6, "that is the pavement and it was a foggy night", POST, ONION)
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
     land.first(w, "he posted an onion and a turnip and they came in the morning", "he went by registered post and his dad had to sign for him", "that is his face and it had got a stamp on it")
@@ -242,9 +240,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Gyroid", "membrane": "Telegraph", "cytoplasm": ("Pip", "even"), "sky": "Pinpricks"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "Bramble", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "Hollyhock", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Ginkgo", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.7},
+    {"species": "Hydrangea", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.5},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Moth", "Space", 3), ("Swift", "Space", 2))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Tapirus", "Charge", 2), ("Apteryx", "Mass", 4), ("Harvestman", "Time", 4), ("Olm", "Space", 4), ("Greyhound", "Space", 4))]
 HIVES = []

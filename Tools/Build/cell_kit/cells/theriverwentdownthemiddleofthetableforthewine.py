@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import floors
 import land
 import room
 import things as T
@@ -224,10 +225,7 @@ def build(w):
     for i in range(8):
         a = math.radians(-155 + 36 * i * 1.15); c = P(math.cos(a) * 900, -430, math.sin(a) * 900); [fill(w, c * 1.0 + P(math.cos(a) * -60 * (g / 6) ** 2, 104 * g, math.sin(a) * -60 * (g / 6) ** 2), W.unit(P(-math.cos(a), 0, -math.sin(a))), W.unit(P(0.12 * math.sin(2 * g + i), 1, 0.1)), (26 + 7 * g, 10, 88), W.BLUE if g == 5 else RIVER, "and that is the squirt and it comes out of the chairs", 446, 1130) for g in range(7) if np.linalg.norm(c + P(0, 104 * g, 0)) < 1070]
 
-    for i in range(23):
-        for j_ in range(23):
-            x, z = (i - 11) * 90, (j_ - 11) * 90; q = P(x, FY - 6, z); r_ = math.hypot(x, z)
-            if np.linalg.norm(q) < 1102: fill(w, q, UP, Z, (85, 13, 85), W.BLUE if (abs(i) + abs(j_)) % 7 == 0 else RED if (abs(i) + abs(j_)) % 7 < 3 else RIVER if (i + j_) % 2 else RED, "that is the garden and it is ever so tidy", 446, 1130)
+    floors.lay(w, "plots", FY - 6, "that is the garden and it is ever so tidy", RED, RIVER)
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
     land.first(w, "it is a table and it has got a river down the middle", "that is the cardinal and he pressed the tap", "that is the lobster and the water comes down it")
@@ -246,9 +244,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Waterwheel", "membrane": "Birdcages", "cytoplasm": ("Drop", "streams"), "sky": "Pinpricks"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "Llareta", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.8},
+    {"species": "WindPine", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "MossCampion", "element": "Time", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 1.4},
+    {"species": "Columbine", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Swift", "Space", 3), ("Moth", "Space", 2))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Vulture", "Time", 2), ("Stag", "Time", 2), ("Chelodina", "Space", 4), ("Matamata", "Charge", 4), ("Protoceratops", "Mass", 2))]
 HIVES = []

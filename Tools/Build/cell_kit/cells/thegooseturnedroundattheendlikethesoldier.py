@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import floors
 import land
 import room
 import things as T
@@ -217,10 +218,7 @@ def build(w):
     h = c + UP * 560 + f * 180; ball(h, P(62, 52, 52), SNOW, PJ, 20, 12); [fill(w, h + f * (72 + 42 * g) - UP * 10, UP, f, (52 - 20 * g, 24 - 6 * g, 40), COLLAR, PJ, 446, 1130) for g in range(2)]; [ball(h + s * e * 46 + f * 22 + UP * 12, P(12, 12, 8), SOLDIER, PJ, 5, 8) for e in (-1, 1)]; [fill(w, c + s * e * 44 + UP * (54 + 40 * (e > 0)), f, UP, (22, 20, 74), COLLAR, PJ, 446, 1130) for e in (-1, 1)]; [fill(w, c + s * e * 44 + f * 34 + UP * (12 + 40 * (e > 0)), UP, f, (66, 12, 80), COLLAR, PJ, 446, 1130) for e in (-1, 1)]
     PM = "that is his friend and they turn round at the same time"; c = P(-330, FY + 14, -720); man(w, c, UP, f, SOLDIER, 1.8, ((0.2, 0.6), (0.3, 1.2)), 0.55, part=PM); hd(c + UP * 353, 49, f, W.BLUE, SOLDIER, PM, False); [fill(w, c + UP * (412 + 40 * g) + (f * math.cos(b) + s * math.sin(b)) * 46, f * math.cos(b) + s * math.sin(b), UP, (44, 13, 37), SOLDIER if g else W.BLUE, PM, 446, 1130) for g in range(3) for n in range(6) for b in [math.tau * n / 6]]; [fill(w, c + s * 62 + UP * (190 + 74 * g), f, UP, (18, 18, 70), W.BLUE if g == 4 else COLLAR, PM, 446, 1130) for g in range(5)]
 
-    for i in range(23):
-        for j_ in range(23):
-            x, z = (i - 11) * 90, (j_ - 11) * 90; q = P(x, FY - 6, z); r_ = math.hypot(x, z)
-            if np.linalg.norm(q) < 1102: fill(w, q, UP, Z, (85, 13, 85), W.BLUE if (3 * i + 5 * j_) % 17 == 0 else COLLAR if (i + j_) % 2 else SOLDIER, "that is the snow and those are only goose feet", 446, 1130)
+    floors.lay(w, "floes", FY - 6, "that is the snow and those are only goose feet", SNOW, COLLAR)
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
     land.first(w, "that is his collar and it says his name", "that is Jacob and he is on duty", "that is his friend and they turn round at the same time")
@@ -239,9 +237,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Bells", "membrane": "Festmasks", "cytoplasm": ("Feather", "even"), "sky": "Pinpricks"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "PaperLantern", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.3},
+    {"species": "InkCap", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.49},
+    {"species": "GhostOrchid", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.41},
+    {"species": "SeaPalm", "element": "Mass", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Swift", "Space", 3), ("Moth", "Space", 2))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Zeus", "Mass", 4), ("Octopus", "Time", 4), ("Caligo", "Space", 4), ("Vipera", "Charge", 4), ("Tursiops", "Charge", 2))]
 HIVES = []

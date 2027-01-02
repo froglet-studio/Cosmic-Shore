@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import floors
 import land
 import room
 import things as T
@@ -215,10 +216,7 @@ def build(w):
     for i in range(13):
         a = math.radians(-60 + 24 * i + (12 if i > 5 else 0)); R = 850; c = P(math.cos(a) * R, FY + 14, math.sin(a) * R); f = W.unit(P(-math.cos(a), 0, -math.sin(a))); s = P(-f[2], 0, f[0]); C = (NIGHT, FIRE)[i % 2]; man(w, c, UP, f, C, 1.4, ((0.9, 1.4), (0.4, 1.9)), 0.25, part=PU); hd(c + UP * 274, 38, f, W.BLUE, (TURF, NIGHT)[i % 2], PU, i % 4 == 3); o = c + UP * 175 + f * 120 - s * 60; ball(o, P(30, 36, 30), FIRE if C is NIGHT else TURF, PU, 12, 11, lambda d: W.BLUE if d[1] > 0.6 else FIRE)
 
-    for i in range(23):
-        for j_ in range(23):
-            x, z = (i - 11) * 90, (j_ - 11) * 90; q = P(x, FY - 6, z); r_ = math.hypot(x, z)
-            if np.linalg.norm(q) < 1102: fill(w, q, UP, Z, (85, 13, 85), W.BLUE if (3 * i + 5 * j_) % 23 == 0 else FIRE if (i + j_) % 2 else NIGHT, "that is the common and it is nobody's until the morning", 446, 1130)
+    floors.lay(w, "lattice", FY - 6, "that is the common and it is nobody's until the morning", FIRE, NIGHT)
     for i, d in enumerate(W.fibonacci(28)):
         w.sow(d * (440 if i % 2 else 1110), d if i % 2 else -d, (W.BED, W.LEDGE, W.CLIMB, W.WATER)[i % 4])
     land.first(w, "it is all turf and they have only got one night", "that is the smoke and it has to come out before the sun", "that is his brother and he throws further")
@@ -237,9 +235,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Campfires", "membrane": "Gaslights", "cytoplasm": ("Ash", "even"), "sky": "Pinpricks"}
 FLORA = [
-    {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
-    {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},
+    {"species": "Muguet", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.4},
+    {"species": "Bramble", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "Hollyhock", "element": "Space", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.4},
+    {"species": "Cyclamen", "element": "Mass", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
 ]
-FAUNA = [{"species": s, "element": e, "count": n} for s, e, n in (
-    ("Moth", "Space", 3), ("Swift", "Space", 2))]
+FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
+    ("Raccoon", "Mass", 2), ("Zeus", "Time", 4), ("BarnOwl", "Space", 4), ("Squirrel", "Space", 2), ("Vipera", "Charge", 4))]
 HIVES = []
