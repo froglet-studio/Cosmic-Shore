@@ -39,6 +39,72 @@ namespace CosmicShore.Tests
             Assert.IsFalse(ReplayLiveRecorder.RecordsLive(false, configured: true, renderAfterPlay: true, integratedGpu: false));
         }
 
+        // B45, 2026-12-22: Tollway ran at 11-14 fps while filmed on a tester's editor and froze 82.5 s and 142.2 s in the
+        // GPU read-back 11 and 15 s after the film started; Relay dropped the session both times.
+        [Test]
+        public void ASlowMatch_StopsItsLiveVideo_BeforeTheFreeze()
+        {
+            var floor = new LiveVideoFrameFloor();
+            floor.Begin(now: 100.0);
+            int frame = 0;
+            bool stood = false;
+            double stoodAt = 0;
+            for (double t = 100.0; t < 111.0 && !stood; t += 0.078)   // 78 ms a frame, about 13 fps
+            {
+                stood = floor.Observe(t, frame++, minFps: 20f);
+                stoodAt = t;
+            }
+            Assert.IsTrue(stood, "13 fps is under the 20 fps floor");
+            Assert.Less(stoodAt - 100.0, 6.0, "the grace and one window: well before the freezes at 11 and 15 s");
+            Assert.That(floor.LastFps, Is.EqualTo(12.8).Within(0.5));
+        }
+
+        [Test]
+        public void AMatchThatHoldsItsFrameRate_KeepsItsLiveVideo()
+        {
+            var floor = new LiveVideoFrameFloor();
+            floor.Begin(now: 0.0);
+            int frame = 0;
+            for (double t = 0.0; t < 60.0; t += 1.0 / 45.0)
+                Assert.IsFalse(floor.Observe(t, frame++, minFps: 20f), "45 fps holds the floor");
+        }
+
+        [Test]
+        public void OneSlowFrame_AndTheLoadAtTheStart_DecideNothing()
+        {
+            var floor = new LiveVideoFrameFloor();
+            floor.Begin(now: 0.0);
+            int frame = 0;
+            // The first two seconds are a slide show (the match's own load): inside the grace.
+            for (double t = 0.0; t < LiveVideoFrameFloor.GraceSeconds; t += 0.5)
+                Assert.IsFalse(floor.Observe(t, frame++, minFps: 20f));
+            // Then 60 fps with one frame of a full second in the middle of a window.
+            double now = LiveVideoFrameFloor.GraceSeconds;
+            for (int i = 0; i < 600; i++)
+            {
+                now += i == 90 ? 1.0 : 1.0 / 60.0;
+                Assert.IsFalse(floor.Observe(now, frame++, minFps: 20f), "a window's average, not its worst frame");
+            }
+        }
+
+        [Test]
+        public void AFloorOfZero_NeverStops_AndAPauseStartsTheCountAgain()
+        {
+            var off = new LiveVideoFrameFloor();
+            off.Begin(0.0);
+            int frame = 0;
+            for (double t = 0.0; t < 30.0; t += 0.5) Assert.IsFalse(off.Observe(t, frame++, minFps: 0f));
+
+            // A paused editor draws nothing for a minute; the recorder calls Begin while paused, so the pause is not a window.
+            var floor = new LiveVideoFrameFloor();
+            floor.Begin(0.0);
+            frame = 0;
+            for (double t = 0.0; t < 10.0; t += 1.0 / 60.0) floor.Observe(t, frame++, 20f);
+            floor.Begin(70.0);
+            for (double t = 70.0; t < 80.0; t += 1.0 / 60.0)
+                Assert.IsFalse(floor.Observe(t, frame++, 20f), "60 fps after the pause");
+        }
+
         [Test]
         public void OnlyTheReplaysOfThePlayTestThatEnded_WaitForARender()
         {

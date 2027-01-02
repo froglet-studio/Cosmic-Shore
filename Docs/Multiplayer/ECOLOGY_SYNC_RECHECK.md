@@ -146,7 +146,8 @@ use the same mirror rule as the spawner, and after finding 7 they too stand a gu
    caller "asked" apart from "started". S1's hand-off raised the first half. It touches the toys (Shombith's lane).
 2. **A late joiner sees every wounded creature whole.** The snapshot carries births and extra state, not past prism
    losses (measured: 5 prisms on the guest, 3 on the host). The death still replicates. Replaying the losses at join
-   would run their explosions on the joiner; carrying a "lost" mask in the birth is a wire change (protocol 54).
+   would run their explosions on the joiner; carrying a "lost" mask in the birth is a wire change (protocol 54). The jousted members a colony carries are
+   there since protocol 61 (2026-12-30), whole in the same way.
 3. **Under pose loss a puppet overshoots a stop and pops back.** `FaunaPoseBuffer` extrapolates for 0.5 s and then
    holds there. When the at-rest sample of finding 8 is lost, the puppet rests past the stop until a keep-alive
    (measured: up to 12 u at 30 u/s under 30% loss; 0 on a clean link). Options: ease back to the newest sample after the

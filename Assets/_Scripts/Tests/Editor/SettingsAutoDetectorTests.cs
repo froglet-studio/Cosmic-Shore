@@ -197,6 +197,37 @@ namespace CosmicShore.Tests
             Assert.AreEqual(79, d.RenderScalePercent);
             Assert.AreEqual(UpscalingSetting.Linear, d.Upscaling);
             Assert.AreEqual(AntiAliasingSetting.FXAA, d.AntiAliasing);
+            Assert.IsTrue(d.FitRenderScaleToScreen);
+        }
+
+        [Test]
+        public void IntegratedGpu_FirstSeenInASmallGameView_IsFittedWhenItGrows()
+        {
+            // Bidipta's laptop, December 2026: fitted in a 1194x672 Game view, then played at 1080p.
+            var d = new GraphicsSettingsData { QualityPreset = QualityPresetSetting.High };
+            SettingsAutoDetector.FitToPixels(d, 1194L * 672L, integratedGpu: true);
+            Assert.AreEqual(100, d.RenderScalePercent);
+
+            Assert.IsTrue(SettingsAutoDetector.RefitRenderScale(d, Pixels1080p));
+            Assert.AreEqual(79, d.RenderScalePercent);
+            Assert.AreEqual(UpscalingSetting.Linear, d.Upscaling);
+            Assert.AreEqual(QualityPresetSetting.High, d.QualityPreset);
+            Assert.IsFalse(SettingsAutoDetector.RefitRenderScale(d, Pixels1080p), "the same screen changes nothing");
+
+            Assert.IsTrue(SettingsAutoDetector.RefitRenderScale(d, 1194L * 672L));
+            Assert.AreEqual(100, d.RenderScalePercent);
+        }
+
+        [Test]
+        public void Refit_StaysUnderThePresetsCeiling_AndLeavesAHandPickedScaleAlone()
+        {
+            var low = new GraphicsSettingsData { QualityPreset = QualityPresetSetting.Low, FitRenderScaleToScreen = true };
+            SettingsAutoDetector.RefitRenderScale(low, 1194L * 672L, presetCeilingPercent: 80);
+            Assert.AreEqual(80, low.RenderScalePercent);
+
+            var picked = new GraphicsSettingsData { RenderScalePercent = 100 };
+            Assert.IsFalse(SettingsAutoDetector.RefitRenderScale(picked, Pixels4K));
+            Assert.AreEqual(100, picked.RenderScalePercent);
         }
 
         [Test]
@@ -213,6 +244,7 @@ namespace CosmicShore.Tests
                 Assert.AreEqual(percent < 100 ? UpscalingSetting.FSR : UpscalingSetting.Auto, d.Upscaling);
                 Assert.AreEqual(SettingsAutoDetector.RecommendAntiAliasing(preset, pixels * percent * percent / 10_000L),
                     d.AntiAliasing);
+                Assert.IsFalse(d.FitRenderScaleToScreen);
             }
         }
 

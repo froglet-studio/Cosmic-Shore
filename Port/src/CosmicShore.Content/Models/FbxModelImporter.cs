@@ -376,8 +376,10 @@ namespace CosmicShore.Content.Models
                 }
             }
 
-            // Triangulate into submeshes by material index.
-            var bySubmesh = new SortedDictionary<int, List<int>>();
+            // Triangulate into submeshes, one per material in the order the polygons first use them: that is Unity's
+            // order, and a renderer's material array is keyed by it (Tools/Build/vessel_model/domain_share.py).
+            // Sorting by the file's material index put the Manta's glass on its body.
+            var bySubmesh = new OrderedDictionary<int, List<int>>();
             foreach (int p in kept)
             {
                 int mat = 0;

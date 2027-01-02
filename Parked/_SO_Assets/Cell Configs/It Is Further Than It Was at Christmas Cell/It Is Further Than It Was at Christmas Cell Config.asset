@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Further Than It Was at Christmas Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Further Than It Was at Christmas
+  Description: The core is his back. It is the only map there is. An old man did it with a needle, in a room over a pub, the night before they sailed. There is the island, and the reef, and the two palm trees, and there is a dotted line, and there is the cross. It is very good work. It said nine days. That was in the spring, and since then there has been Christmas, and he does the cooking. He has had a bit of a year. The reef has moved. There is a hundred miles of sea now that nobody has ever sailed in, just under the ribs, and the palm trees are not on speaking terms. They have been up there with the big compasses since breakfast. The captain says that if they put him on nothing but soup then they could be there by Thursday. He says would they mind warming their hands. And when he laughs there is a storm.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed65fe447e5787153c44bc8b8399350d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e373fc0ad7898818ab4e1ecf2415e982, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 58fd4de2734b5391f528473d27a467e9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b01a4b0c688e87b04d31c95905ea210e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11300
+    RestlessExit: 11100
+    FrenzyEnter: 24400
+    FrenzyExit: 23800
+    RestlessEnterVolume: 309131200
+    RestlessExitVolume: 309128000
+    FrenzyEnterVolume: 309190600
+    FrenzyExitVolume: 309181000

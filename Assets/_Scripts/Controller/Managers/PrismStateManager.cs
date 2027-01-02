@@ -135,8 +135,8 @@ namespace CosmicShore.Gameplay
             prism.prismProperties.IsSuperShielded = false;
 
             materialAnimator.UpdateMaterial(
-                _themeManagerData.GetTeamTransparentDangerousBlockMaterial(teamManager.Domain),
-                _themeManagerData.GetTeamDangerousBlockMaterial(teamManager.Domain)
+                _themeManagerData.GetTeamTransparentDangerousBlockMaterial(teamManager.Domain, teamManager.Look),
+                _themeManagerData.GetTeamDangerousBlockMaterial(teamManager.Domain, teamManager.Look)
             );
             CurrentState = BlockState.Dangerous;
 
@@ -203,8 +203,8 @@ namespace CosmicShore.Gameplay
             // keep the OPAQUE team material - the transparent super-shield material renders over
             // the stellation and hides it (see SegmentSpawner.SuperShieldSpawnedPrisms).
             materialAnimator.UpdateMaterial(
-                _themeManagerData.GetTeamTransparentBlockMaterial(teamManager.Domain),
-                _themeManagerData.GetTeamBlockMaterial(teamManager.Domain)
+                _themeManagerData.GetTeamTransparentBlockMaterial(teamManager.Domain, teamManager.Look),
+                _themeManagerData.GetTeamBlockMaterial(teamManager.Domain, teamManager.Look)
             );
             CurrentState = BlockState.SuperShielded;
 
@@ -422,8 +422,8 @@ namespace CosmicShore.Gameplay
             prism.prismProperties.IsDangerous = false;
 
             materialAnimator.UpdateMaterial(
-                _themeManagerData.GetTeamTransparentShieldedBlockMaterial(teamManager.Domain),
-                _themeManagerData.GetTeamShieldedBlockMaterial(teamManager.Domain)
+                _themeManagerData.GetTeamTransparentShieldedBlockMaterial(teamManager.Domain, teamManager.Look),
+                _themeManagerData.GetTeamShieldedBlockMaterial(teamManager.Domain, teamManager.Look)
             );
             CurrentState = BlockState.Shielded;
 
@@ -441,8 +441,8 @@ namespace CosmicShore.Gameplay
             var wasShielded = prism.prismProperties.IsShielded || prism.prismProperties.IsSuperShielded;
 
             materialAnimator.UpdateMaterial(
-                _themeManagerData.GetTeamTransparentBlockMaterial(teamManager.Domain),
-                _themeManagerData.GetTeamBlockMaterial(teamManager.Domain)
+                _themeManagerData.GetTeamTransparentBlockMaterial(teamManager.Domain, teamManager.Look),
+                _themeManagerData.GetTeamBlockMaterial(teamManager.Domain, teamManager.Look)
             );
 
             prism.prismProperties.IsShielded = false;

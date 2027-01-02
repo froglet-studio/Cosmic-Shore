@@ -783,7 +783,9 @@ SKIES.update({
 
 def material(text, name, sky):
     """The shared sky's .mat with this sky's numbers in it."""
+    import os
     import re
+    import sys
     text, n = re.subn(r"(?m)^  m_Name: .*$", f"  m_Name: Sky {name}", text, count=1)
     if n != 1:
         raise SystemExit("HyperSeaSkybox.mat changed: no name")
@@ -792,4 +794,9 @@ def material(text, name, sky):
         text, n = re.subn(rf"(?m)^    - {key}: .*$", f"    - {key}: {new}", text)
         if n != 1:
             raise SystemExit(f"HyperSeaSkybox.mat changed: no {key}")
-    return text
+    # The shader compiles only the scenery a sky's keywords name (Tools/Build/check_sky_shader.py).
+    build = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    if build not in sys.path:
+        sys.path.insert(0, build)
+    import check_sky_shader as V
+    return V.with_keywords(text, V.read(V.SHADER))

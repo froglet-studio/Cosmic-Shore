@@ -76,15 +76,8 @@ namespace CosmicShore.Gameplay
         public static bool ComputeWorldIsTheHosts(bool simAuthority, bool hostDecidesConfig, bool configFromHost) =>
             simAuthority || !hostDecidesConfig || configFromHost;
 
-        /// <summary>The index of <paramref name="config"/> in this cell's <c>CellConfigs</c>, or -1. The config id
-        /// on the wire is this index (S2's species catalog will name configs globally; until then the host and
-        /// the guest load the same scene, so the same list).</summary>
-        public int ConfigIndexOf(CellConfigDataSO config) =>
-            config && CellConfigs != null ? CellConfigs.IndexOf(config) : -1;
-
-        /// <summary>The config at <paramref name="index"/> in <c>CellConfigs</c>, or null when out of range.</summary>
-        public CellConfigDataSO ConfigAt(int index) =>
-            CellConfigs != null && index >= 0 && index < CellConfigs.Count ? CellConfigs[index] : null;
+        // ConfigIndexOf and ConfigAt (the config id on the wire is the index in this cell's list) live with the list:
+        // Cell.ConfigList.cs.
 
         /// <summary>True when the current config was taken from the host rather than chosen on this peer.</summary>
         public bool ConfigCameFromHost => _configFromHost && cellConfigData;

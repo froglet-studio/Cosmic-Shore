@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did Think That It Was a Nice Lot of People Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did Think That It Was a Nice Lot of People
+  Description: The core is the bale. Mr Tuck is taking it over to his brother's. It is no distance, but it is as wide as the lane is, and he does four miles an hour, and he sings. There are four thousand cars behind him. He did think that it was a nice lot of people out today, and he has given them a wave. There is a bride in the ninth one. There is an ice cream van, and that is mostly a van now. The man at the very back does not know what it is, he is eleven miles off, he has got out and he has put some beans in. And there is a place up here where you can pull in, and he always does, he is very good like that. So they have all gone past, and he had his sandwich, and you could hear them all singing. And round the next bend there is his brother, with the other one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 435fee683185892a3591d2f12cfc88b3, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c1fef4264ee5b3cfadeb56428ae74afa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 78f294b10733a8226d469f2394ade660, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6796639028b913044f1a71e35f1271c9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 813af2ec09b3ea5022c6ef742e64691f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12300
+    RestlessExit: 12100
+    FrenzyEnter: 25400
+    FrenzyExit: 24800
+    RestlessEnterVolume: 304040200
+    RestlessExitVolume: 304037000
+    FrenzyEnterVolume: 304094600
+    FrenzyExitVolume: 304085000

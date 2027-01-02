@@ -539,8 +539,11 @@ namespace CosmicShore.Utility
         /// </summary>
         sealed class Publisher : MonoBehaviour
         {
+            static readonly Unity.Profiling.ProfilerMarker s_lateUpdateMarker = new("VesselVisionShading.LateUpdate");
+
             void LateUpdate()
             {
+                using var stallScope = s_lateUpdateMarker.Auto();
                 Publish();
                 Heal();
             }

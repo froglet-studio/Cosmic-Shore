@@ -7,37 +7,36 @@ using UnityEngine.UI;
 namespace CosmicShore.UI
 {
     /// <summary>
-    /// The Stoat's HUD readouts (design: <c>R_VesselActions/STOAT_DIPOLE.md</c> §1d). The row order IS the element map:
-    /// <b>Ripple (charge) · Orbit Mode (mass) · Catch Orbit (space) · Timed Slingshot (time)</b>.
+    /// The Stoat's HUD readouts. The row order IS the element map:
+    /// <b>Neck Bite (charge) · Heavy Hole (mass) · Catch Orbit (space) · Timed Slingshot (time)</b>.
     ///
-    /// <para>One gauge per card, each answering the one question its element poses:</para>
+    /// <para>One gauge per card, each answering the one question its element poses (the gauge fields keep older names):</para>
     /// <list type="number">
-    /// <item><b>Neck Latch</b> (charge, since 2026-12-10; the fields keep the ripple's names) — the latch's cooldown: full
-    /// when LT will jump, refilling after a bite. The card's rings light while a prey is in the lock ring.</item>
-    /// <item><b>Mode</b> (mass) — 1 in Mass mode, 0.5 in Gate, 0 in Time mode, eased: a SWITCH moving between its
-    /// ends, never a meter being spent (the Butterfly's Mass card). The card's ICON follows the mode too
-    /// (<see cref="SetModeIcon"/>), so the mode B is in reads at a glance on every device - on a phone the card is the
-    /// button that switches it.</item>
-    /// <item><b>Accretion</b> (space) — how far the open pair has grown on what its sink swallowed (Space 5); empty
+    /// <item><b>Neck Bite</b> (charge; <c>rippleGauge</c>) — the latch's cooldown: full when LT will jump, refilling after
+    /// a bite. The card's lock ring lights while a prey is in the ring.</item>
+    /// <item><b>Heavy Hole</b> (mass; <c>modeGauge</c>) — how near the fullest placed hole is to leaving its stone
+    /// (<c>StoatSlingExecutor.MassGauge01</c>).</item>
+    /// <item><b>Accretion</b> (space) — how many rival prisms a hole has stolen toward its cap (Space 5); empty
     /// without the upgrade.</item>
-    /// <item><b>Time</b> — in Mass mode the pathfinder's boost (how much of the warp's speed-up is on); in Time mode,
-    /// while orbiting, how far round toward the 90° sweet spot, turning to the ready colour inside the window.</item>
+    /// <item><b>Time</b> — while the swing turns the hull, how far through the turn it is, in the pilot's domain colour.</item>
     /// </list>
-    /// The four cards are drawn in parts for the orbit-only kit (<c>Tools/Build/icon_kit/specs/stoat.py</c>, 2026-11-07)
-    /// that <c>RefreshParts</c> paints; the Mass card's mode-icon swap below now lands on a transparent holder.
+    /// The four cards are drawn in parts (<c>Tools/Build/icon_kit/specs/stoat.py</c>) that <c>RefreshParts</c> paints:
+    /// redrawn for the Neck Bite on 2026-12-27 and for the placed hole (Heavy Hole, Catch Orbit, Timed Slingshot) on
+    /// 2026-12-28. The part fields keep the orbit-only kit's names so no prefab reference moves. The Mass card's
+    /// mode-icon swap below lands on a transparent holder.
     /// Colour here is a GAUGE channel; the upgrade lives on the lockup's card, so this view only re-anchors its
     /// captured rest scales in <see cref="SetAbilityUpgraded"/> (<c>SquirrelVesselHUDView</c> is the reference).
     /// </summary>
     public class StoatHUDView : VesselHUDView
     {
         [Header("Gauges (one filled Image per card; the lockup re-homes and masks each to its plate)")]
-        [Tooltip("Charge card: the ripple a let-go would throw now, as a share of the largest.")]
+        [Tooltip("Charge card: the Neck Bite's cooldown, full when LT will jump. The field keeps the ripple's name.")]
         [SerializeField] Image rippleGauge;
-        [Tooltip("Mass card: the mode switch — full in Mass mode, empty in Time mode, eased between.")]
+        [Tooltip("Mass card: how near the fullest placed hole is to leaving its stone. The field keeps the mode switch's name.")]
         [SerializeField] Image modeGauge;
-        [Tooltip("Space card: Space-5 Accretion, how far the open pair has grown.")]
+        [Tooltip("Space card: Space-5 Accretion, how many rival prisms a hole has stolen toward its cap.")]
         [SerializeField] Image accretionGauge;
-        [Tooltip("Time card: the pathfinder's boost (Mass mode) or the orbit's progress to the sweet spot (Time mode).")]
+        [Tooltip("Time card: how far through the turn the swing is, while it swings you.")]
         [SerializeField] Image timeGauge;
 
         [Header("Colours")]
@@ -56,50 +55,49 @@ namespace CosmicShore.UI
         [SerializeField] Sprite timeModeIcon;
 
         [Header("Ability parts (icon kit: Tools/Build/icon_kit/specs/stoat.py)")]
-        [Tooltip("Charge card: the Stoat side-on (domain).")]
+        [Tooltip("Charge card (Neck Bite): the Stoat lunging onto its prey (domain).")]
         [SerializeField] Image rippleStoatIcon;
-        [Tooltip("Charge card: the pair meeting (white; faint with no pair held).")]
+        [Tooltip("Charge card: the retired hole pair. Never drawn since the Neck Bite (2026-12-10).")]
         [SerializeField] Image ripplePairIcon;
-        [Tooltip("Charge card: the ripple (white; faint with no pair held).")]
+        [Tooltip("Charge card (Neck Bite): the lock ring (white; faint with nothing in the ring, bright on a lock).")]
         [SerializeField] Image rippleRingsIcon;
-        [Tooltip("Charge card: a fauna it reaches (danger).")]
+        [Tooltip("Charge card (Neck Bite): the prey (danger).")]
         [SerializeField] Image rippleFaunaIcon;
-        [Tooltip("Charge card, Siphon (Charge 5): the stripped petals coming back (danger).")]
+        [Tooltip("Charge card, Big Game (Charge 5): the school the ring holds (danger).")]
         [SerializeField] Image rippleSiphonIcon;
-        [Tooltip("Mass card: the Stoat leaping (domain).")]
+        [Tooltip("Mass card (Heavy Hole): the stone a dead hole leaves (domain).")]
         [SerializeField] Image launchStoatIcon;
-        [Tooltip("Mass card: the launch's kick (white; just launched).")]
+        [Tooltip("Mass card (Heavy Hole): the black hole (white; faint with no hole up).")]
         [SerializeField] Image launchKickIcon;
-        [Tooltip("Mass card: its wake (domain; faint at rest).")]
+        [Tooltip("Mass card (Heavy Hole): rival prisms falling in (danger; faint with no hole up).")]
         [SerializeField] Image launchWakeIcon;
-        [Tooltip("Mass card, Mass 5 (Neutron Star since 2026-12-10; drawn for Armoured Wake): the wake rimmed (white).")]
+        [Tooltip("Mass card, Neutron Star (Mass 5): the stone's thick shell (white).")]
         [SerializeField] Image launchShieldIcon;
-        [Tooltip("Space card: the Stoat (domain).")]
+        [Tooltip("Space card (Catch Orbit): the Stoat on the swing (domain).")]
         [SerializeField] Image orbitStoatIcon;
-        [Tooltip("Space card: the attractor (white; faint with no pair).")]
+        [Tooltip("Space card (Catch Orbit): the placed hole (white; only while a hole is up).")]
         [SerializeField] Image orbitAttractorIcon;
-        [Tooltip("Space card: the repulsor (white; faint with no pair).")]
+        [Tooltip("Space card (Catch Orbit): the reticle (white; only with no hole up).")]
         [SerializeField] Image orbitRepulsorIcon;
-        [Tooltip("Space card: the orbit (white; caught).")]
+        [Tooltip("Space card (Catch Orbit): the half circle the hole swings you through (white; bright while it does).")]
         [SerializeField] Image orbitRingIcon;
-        [Tooltip("Space card, Accretion (Space 5): a rival prism (danger).")]
+        [Tooltip("Space card, Accretion (Space 5): a rival prism's far half (danger).")]
         [SerializeField] Image orbitPreyIcon;
-        [Tooltip("Space card, Accretion (Space 5): its fall into the attractor (white).")]
+        [Tooltip("Space card, Accretion (Space 5): the prism's near half, already yours (domain).")]
         [SerializeField] Image orbitPullIcon;
-        [Tooltip("Time card: the attractor (white).")]
+        [Tooltip("Time card (Timed Slingshot): the hole (white; faint with no hole up).")]
         [SerializeField] Image slingAttractorIcon;
-        [Tooltip("Time card: the orbit (white).")]
+        [Tooltip("Time card (Timed Slingshot): the swing's arc (white; only while it swings you).")]
         [SerializeField] Image slingOrbitIcon;
-        [Tooltip("Time card: the 90-degree window (white; lit inside it).")]
+        [Tooltip("Time card: the retired 90-degree window. Never drawn: the swing has no window.")]
         [SerializeField] Image slingWindowIcon;
-        [Tooltip("Time card: the Stoat riding the orbit (domain).")]
+        [Tooltip("Time card (Timed Slingshot): the Stoat on the swing (domain).")]
         [SerializeField] Image slingStoatOrbitIcon;
-        [Tooltip("Time card: the Stoat let go on the tangent (domain).")]
+        [Tooltip("Time card (Timed Slingshot): the Stoat thrown off the hole (domain).")]
         [SerializeField] Image slingStoatGoneIcon;
-        [Tooltip("Time card: the slingshot's speed (white; just let go).")]
+        [Tooltip("Time card (Timed Slingshot): the throw, one bar (white; just let go).")]
         [SerializeField] Image slingSpeedIcon;
-        [Tooltip("Time card: the part that showed Foresight (Time 5), a rival's predicted path. Foresight was deleted with the " +
-                 "old pathfinder on 2026-11-21, so it stays hidden until Time 5 has an upgrade again.")]
+        [Tooltip("Time card, Chain (Time 5): a second ring linked to the hole (white). The field keeps Foresight's name.")]
         [SerializeField] Image slingForesightIcon;
         [Tooltip("Rival colour on the parts (the fleet danger orange).")]
         [SerializeField] Color dangerColor = new(1f, 0.3294f, 0.1020f, 1f);
@@ -137,7 +135,8 @@ namespace CosmicShore.UI
             RefreshParts();
         }
 
-        /// <summary>The orbit's live state: a pair held, caught on the orbit, inside the 90-degree window, just let go.</summary>
+        /// <summary>The swing's live state: a hole is up (<paramref name="pairHeld"/>), it is swinging the hull, the same
+        /// again (the swing has no window, so <paramref name="inWindow"/> follows <paramref name="orbiting"/>), just let go.</summary>
         public void SetOrbitState(bool pairHeld, bool orbiting, bool inWindow, bool launched)
         {
             if (pairHeld == _pairHeld && orbiting == _orbiting && inWindow == _inWindow && launched == _launched) return;
@@ -179,27 +178,34 @@ namespace CosmicShore.UI
             Paint(rippleFaunaIcon, danger, 1f);
             Paint(rippleSiphonIcon, danger, IsAbilityUpgraded(Element.Charge) ? 1f : 0f);
 
-            Paint(launchStoatIcon, _domain, 1f);
-            Paint(launchKickIcon, Color.white, _launched ? 1f : 0f);
-            Paint(launchWakeIcon, _domain, _launched ? 1f : idlePartAlpha);
-            Paint(launchShieldIcon, Color.white, IsAbilityUpgraded(Element.Mass) ? 1f : 0f);
+            // The Mass, Space and Time cards were redrawn for the placed hole on 2026-12-28 (icon kit, specs/stoat.py).
+            // The fields keep the orbit-only kit's names so no prefab reference moves; each line says what it paints now.
+            bool holeUp = _pairHeld;
+            float hole = holeUp ? 1f : idlePartAlpha;
 
+            // Mass, Heavy Hole: rival prisms fall into the hole, which leaves a stone of your domain.
+            Paint(launchStoatIcon, _domain, 1f);                                              // the stone
+            Paint(launchKickIcon, Color.white, hole);                                         // the black hole
+            Paint(launchWakeIcon, danger, hole);                                              // rival prisms falling in
+            Paint(launchShieldIcon, Color.white, IsAbilityUpgraded(Element.Mass) ? 1f : 0f);  // Neutron Star's shell
+
+            // Space, Catch Orbit: the reticle until a hole is placed, then the hole swinging the Stoat round it.
             bool accretion = IsAbilityUpgraded(Element.Space);
             Paint(orbitStoatIcon, _domain, 1f);
-            Paint(orbitAttractorIcon, Color.white, held);
-            Paint(orbitRepulsorIcon, Color.white, held);
-            Paint(orbitRingIcon, Color.white, _orbiting ? 1f : 0f);
-            Paint(orbitPreyIcon, danger, accretion ? 1f : 0f);
-            Paint(orbitPullIcon, Color.white, accretion ? 1f : 0f);
+            Paint(orbitAttractorIcon, Color.white, holeUp ? 1f : 0f);                         // the placed hole
+            Paint(orbitRepulsorIcon, Color.white, holeUp ? 0f : 1f);                          // the reticle
+            Paint(orbitRingIcon, Color.white, _orbiting ? 1f : idlePartAlpha);                // the half circle
+            Paint(orbitPreyIcon, danger, accretion ? 1f : 0f);                                // a rival prism's far half
+            Paint(orbitPullIcon, _domain, accretion ? 1f : 0f);                               // its near half, already yours
 
-            float ring = _orbiting ? 1f : idlePartAlpha;
-            Paint(slingAttractorIcon, Color.white, ring);
-            Paint(slingOrbitIcon, Color.white, ring);
-            Paint(slingWindowIcon, Color.white, _orbiting && _inWindow ? 1f : idlePartAlpha);
+            // Time, Timed Slingshot: the Stoat thrown off its hole; on the swing it rides a short arc at the hole.
+            Paint(slingAttractorIcon, Color.white, hole);
+            Paint(slingOrbitIcon, Color.white, _orbiting ? 1f : 0f);
+            Paint(slingWindowIcon, Color.white, 0f);                                          // the swing has no window
             Paint(slingStoatOrbitIcon, _domain, _orbiting ? 1f : 0f);
             Paint(slingStoatGoneIcon, _domain, _orbiting ? 0f : 1f);
             Paint(slingSpeedIcon, Color.white, !_orbiting && _launched ? 1f : 0f);
-            Paint(slingForesightIcon, danger, 0f);   // Time 5 has no upgrade since Foresight was deleted (2026-11-21)
+            Paint(slingForesightIcon, Color.white, IsAbilityUpgraded(Element.Time) ? 1f : 0f); // Chain's linked ring
         }
 
         static void Paint(Image part, Color color, float alpha)

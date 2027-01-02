@@ -35,10 +35,18 @@ namespace CosmicShore.Utility
             _reported.Remove(clientId);
         }
 
+        /// <summary>
+        /// What put this machine's pilot on their domain while the card was open, oldest first ("remembered Ruby -21.4s,
+        /// gamepad Gold -6.0s": seconds before Start). Written into the flight record, so a race flown on a colour nobody
+        /// meant to pick says where the colour came from. Empty when nothing picked one, or for a launch outside the panel.
+        /// </summary>
+        public string LocalPicks { get; set; } = string.Empty;
+
         public void Clear()
         {
             _domains.Clear();
             _reported.Clear();
+            LocalPicks = string.Empty;
         }
 
         public bool TryGet(ulong clientId, out Domains domain) => _domains.TryGetValue(clientId, out domain);

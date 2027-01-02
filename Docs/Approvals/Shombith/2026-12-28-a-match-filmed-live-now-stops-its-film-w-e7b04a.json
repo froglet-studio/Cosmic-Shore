@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-28-a-match-filmed-live-now-stops-its-film-w-e7b04a",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-28T18:47:01+00:00",
+  "area": "the Replay Uploader's live match video (ReplayLiveRecorder)",
+  "summary": "A match filmed live now stops its film when it runs under ReplayUploaderSettings.LiveVideoMinFps (20, on the window as 'Stop live video under (fps)', 0 = never) for a 3 s window; the part is discarded and the replay is rendered after Play. FrameStallWatch's stallContext says whether a film was running.",
+  "why": "B45: Soncub's editor froze 82.5 s and 142.2 s in EarlyUpdate.UpdateAsyncReadbackManager in Tollway on 22 Dec while Unity Recorder filmed a GPU-bound match; Relay dropped both times",
+  "branch": "claude/awesome-edison-92t0hw",
+  "commit": "684e3e1b7",
+  "paths": [
+    "Assets/_Scripts/Editor/ReplayUploads/LiveVideoFrameFloor.cs",
+    "Assets/_Scripts/Editor/ReplayUploads/ReplayLiveRecorder.cs",
+    "Assets/_Scripts/Editor/ReplayUploads/ReplayUploaderSettings.cs"
+  ]
+}

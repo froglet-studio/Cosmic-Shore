@@ -1573,7 +1573,9 @@ def self_test(index: Index) -> int:
         control("events", None, {})
 
     # intensity: the cell ladder loses a rung
-    it = pick(lambda r: "cell ladder 4" in (r["facts"].get("intensity") or "") and r["rules"]["intensity"] == "ok")
+    # (a cell the scene owns: a prefab instance's ladder is overrides, with no block of its own to edit, as Skim Race's)
+    it = pick(lambda r: "cell ladder 4" in (r["facts"].get("intensity") or "") and r["rules"]["intensity"] == "ok"
+              and comp_doc(r, "Cell") is not None)
     if it:
         cell = comp_doc(it, "Cell")
         control("intensity", it, {scene_of(it): in_doc(cell, r"(  CellConfigs:\n(?:  - [^\n]*\n)*?)  - [^\n]*\n(?!  - )", r"\1")},

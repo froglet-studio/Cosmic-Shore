@@ -152,7 +152,8 @@ are in `Docs/UNITY_VERIFICATION_CHECKLIST.md`.
 
 ## 9. Not built, and follow-ups
 
-1. **The omni icon** is still Fulmen's (`Stoat_Fulmen.png`). A Lookout icon is `/ability-icon` work.
+1. **The omni icon** was Fulmen's until 2026-12-28. The Stoat's omni card now shows `Core/Stoat_Lookout.png` (the crystal
+   and a ring on a prey; icon kit, `specs/stoat.py`). `Stoat_Fulmen.png` stays for the Meerkat. Not seen on the HUD yet.
 2. **Audio**: `openEvent`, `pickEvent` and `closeEvent` ship empty.
 3. **The rings are drawn before the black-hole lens**, like the latch's ring.
 4. **A rebound LT or aim stick is not followed in the view** (section 5).

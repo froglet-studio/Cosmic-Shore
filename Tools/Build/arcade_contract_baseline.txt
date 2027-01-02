@@ -23,6 +23,9 @@ ArcadeGameMaelstrom  platform    hub scene: no cell, crystals or volume HUD; not
 ArcadeGameMaelstrom  intensity   the Maelstrom's intensity picks the TIER of cards it draws (Docs/MaelstromSystem/INTENSITY_TIERS.md), read by the tournament, not by this scene
 ArcadeGameMaelstrom  ai          hub scene: the AI difficulty is carried to each drawn mode, whose own spawner stamps it
 
+# --- Hotseat: a party game, not an arena game ------------------------------------------------------------------
+ArcadeGameHotseat    panel       party card on the Arcade roster that flies every hull once (ArenaRules): ArenaLaunchPanel.Handles takes any ArenaRules card, on its roster or not (ArenaHullStripTests), so its hull picker opens
+
 # --- Joust -----------------------------------------------------------------------------------------------------
 ArcadeGameJoust      platform    OPEN no CellNetworkSync / FloraNetworkSync / FaunaPopulationSync on the scene's Cell.prefab instances (cell phase and flora are per-peer in a networked match), needs the editor: Docs/Reports/ARCADE_CONTRACT.md "Open"; the missing NetworkCrystalManager is by design (a joust is a collision, the mode has no crystals)
 

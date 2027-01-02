@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Both Had a Black One Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Both Had a Black One
+  Description: The core is the bag. They were on the same bus. There was a doctor, and there was a clown, and they both had a black one, and they each got off at the right stop. So it is ten past three. In the hospital the doctor has put his hand in and he has got hold of something, and it is a flag. There is another one tied to it. He has pulled out nine yards, and there is no end to it, and the students have started to clap. The man in the bed says that he feels a lot better. And next door the clown is out in the middle of the ring, and he has got a very cold thing on a tube, and he has looked at it, and he has looked at the elephant. He did not know what else to do. He has said, say ah. And the elephant has said it. It went on for some time. He says that she wants to stay in bed until Monday.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c483856e4415c5d991e2a636ab45e823, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 082dd95226c8341ec146ba9e0addfc88, type: 3}
+  Sky: {fileID: 2100000, guid: 9592d3e28c5bbdb9765ace7b49f2a5c7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e1f0ac0b33bad0eb29b455c06f01fd18, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 64fa87de7df3a33d50a0922e081c571e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11100
+    RestlessExit: 10900
+    FrenzyEnter: 25000
+    FrenzyExit: 24400
+    RestlessEnterVolume: 355515200
+    RestlessExitVolume: 355512000
+    FrenzyEnterVolume: 355571600
+    FrenzyExitVolume: 355562000
