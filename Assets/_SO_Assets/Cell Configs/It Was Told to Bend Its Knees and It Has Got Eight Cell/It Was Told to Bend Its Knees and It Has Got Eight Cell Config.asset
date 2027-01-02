@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Told to Bend Its Knees and It Has Got Eight Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Told to Bend Its Knees and It Has Got Eight
+  Description: A moose going down a ski slope with the core between its legs, on somebody's skis. They'd left them stuck up in the snow outside the café. It'd gone to eat them. And it's put a foot on one, and it's put a foot on the other, and the café's gone. It's leaned a bit and it went round. It's leaned the other way. It turns out it's got a gift. There's a class of eleven little ones all in a line, in bibs, with their arms out, and it's gone straight past the front of them, and the teacher's said, like that. And it's come to the bottom, and there's a man with a stopwatch. It's took nine seconds off. They've looked in the rules, and it doesn't say. It's stood there with a medal on and a flat hat of snow. It only knows how to go down. It's got the bus back up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e2ee0dd884506ef0d13d2cb8c0d6cc63, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 99ae0b7cfab12a71019c8d0e61041acf, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3bab2c7d999436c891e240561b3a9932, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ab202e75161e50b1fdf8bab5053502e8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 19500
+    FrenzyExit: 18900
+    RestlessEnterVolume: 57981200
+    RestlessExitVolume: 57978000
+    FrenzyEnterVolume: 58031600
+    FrenzyExitVolume: 58022000

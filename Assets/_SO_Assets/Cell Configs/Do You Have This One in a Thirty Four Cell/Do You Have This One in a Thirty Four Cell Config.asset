@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do You Have This One in a Thirty Four Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do You Have This One in a Thirty Four
+  Description: A round rail of belts in a gentlemen's outfitters, with the core in the middle, and one of them's a snake. It's hung itself up. It had seen the others, and they looked very settled. They'd got a hook each and there was somebody in on a Saturday with a duster. And it's been there since the sales. It's been tried on four times. A man's come in for a wedding, and he's had it round him in front of the mirror, and he's said, it's got a lot of give in it. It's done itself up. And the lad's come over with the tape, and he's looked at it, and it's looked at him. And he's said that one's display only, sir. They get on very well. It has its dinner in the stock room. It's got a ticket on now. It's marked at nineteen ninety nine, and it's quite pleased with that.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 55c253e7bf03f70b66c44e3680abd3f8, type: 3}
+  Sky: {fileID: 2100000, guid: 15c60c8c544d4d3fcee2eb505bec554d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b19a9a97f0432d5d01b8105ca3ebb637, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 97e911a1c581da3d6e71c5c00a81dc25, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 18100
+    FrenzyExit: 17500
+    RestlessEnterVolume: 50765200
+    RestlessExitVolume: 50762000
+    FrenzyEnterVolume: 50814600
+    FrenzyExitVolume: 50805000
