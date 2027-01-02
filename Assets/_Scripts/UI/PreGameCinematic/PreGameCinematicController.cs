@@ -514,6 +514,10 @@ namespace CosmicShore.UI
             float duration = _skipped ? 0.3f : transitionToPlayerTime;
             float elapsed = 0f;
 
+            // From in front of the ship the straight way back goes through it, so swing round it instead.
+            bool swing = DistanceToSegment(_playerTarget.position, startPos, behindPlayer)
+                         < CustomCameraController.MeasureHullSize(_playerTarget);
+
             while (elapsed < duration)
             {
                 // The vessel or the camera can be destroyed mid-move (the match ends, the scene unloads).
@@ -533,12 +537,30 @@ namespace CosmicShore.UI
                 if (lookDir.sqrMagnitude > 0.001f)
                     targetRot = Quaternion.LookRotation(lookDir, _playerTarget.up);
 
-                _cameraTransform.position = Vector3.Lerp(startPos, behindPlayer, t);
-                _cameraTransform.rotation = Quaternion.Slerp(startRot, targetRot, t);
+                if (swing)
+                {
+                    var ship = _playerTarget.position;
+                    var from = Vector3.Slerp(startPos - ship, behindPlayer - ship, t);
+                    var atShip = Quaternion.LookRotation(-from, Vector3.Slerp(startRot * Vector3.up, _playerTarget.up, t));
+                    _cameraTransform.SetPositionAndRotation(ship + from,
+                        Quaternion.Slerp(startRot, atShip, Mathf.Clamp01(t * 3f)));
+                }
+                else
+                {
+                    _cameraTransform.position = Vector3.Lerp(startPos, behindPlayer, t);
+                    _cameraTransform.rotation = Quaternion.Slerp(startRot, targetRot, t);
+                }
                 if (_mainCamera != null) _mainCamera.fieldOfView = Mathf.Lerp(startFov, _playerFov, t);
                 onProgress?.Invoke(t);
                 yield return null;
             }
+        }
+
+        private static float DistanceToSegment(Vector3 point, Vector3 a, Vector3 b)
+        {
+            var along = b - a;
+            float t = along.sqrMagnitude > 1e-6f ? Mathf.Clamp01(Vector3.Dot(point - a, along) / along.sqrMagnitude) : 0f;
+            return Vector3.Distance(point, a + along * t);
         }
 
         private void FinishCinematic()

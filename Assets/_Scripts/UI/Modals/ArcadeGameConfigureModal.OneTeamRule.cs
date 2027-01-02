@@ -15,6 +15,22 @@ namespace CosmicShore.UI
                                  "Empty shows no reason (Start still stays off).")]
         private string oneTeamStartReason = "Put a pilot on a second team to start.";
 
+        [SerializeField, Tooltip("Why Start is off in an every-pilot-for-themselves mode while two pilots share a colour. " +
+                                 "Empty shows no reason (Start still stays off).")]
+        private string sharedColourStartReason = "Every pilot needs their own colour to start.";
+
+        /// <summary>The modes with no teams: each pilot flies a colour of their own.</summary>
+        public static bool IsEveryPilotForThemselves(GameModes mode) => mode is GameModes.Hotseat;
+
+        /// <summary>True when <paramref name="mode"/> has no teams and two seats in <paramref name="seatDomains"/>
+        /// (humans and placed AI) share a colour.</summary>
+        public static bool SharedColourHoldsStart(GameModes mode, IReadOnlyCollection<Domains> seatDomains) =>
+            IsEveryPilotForThemselves(mode) && new HashSet<Domains>(seatDomains).Count < seatDomains.Count;
+
+        bool IsSharedColourLobby() =>
+            _selectedGame != null && gameData != null && IsEveryPilotForThemselves(_selectedGame.Mode) &&
+            SharedColourHoldsStart(_selectedGame.Mode, SeatDomains());
+
         /// <summary>
         /// The modes a one-team lobby can never finish. The Maelstrom draws versus modes (Corona scores only
         /// by hitting an opponent), so its tournament never ends (Shombith, 2026-11-28). Joust ends on jousts
@@ -43,11 +59,17 @@ namespace CosmicShore.UI
         {
             if (_selectedGame == null || gameData == null || !NeedsTwoTeams(_selectedGame.Mode)) return false;
 
+            return OneTeamHoldsStart(_selectedGame.Mode, SeatDomains());
+        }
+
+        /// <summary>The colour of every seat in the lobby: the humans, then the placed AI.</summary>
+        List<Domains> SeatDomains()
+        {
             var domains = new List<Domains>();
             foreach (var ip in gameData.Players)
                 if (ip is Player p && p && !p.NetIsAI.Value) domains.Add(p.NetDomain.Value);
             if (config != null) domains.AddRange(config.AIDomains);
-            return OneTeamHoldsStart(_selectedGame.Mode, domains);
+            return domains;
         }
     }
 }

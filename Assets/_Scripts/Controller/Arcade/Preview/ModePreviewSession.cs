@@ -1363,6 +1363,7 @@ namespace CosmicShore.Gameplay
                 var course = _gateCourse;
                 localCount = () => course ? course.Threaded : 0;
             }
+            else if (_arena.Stage is { } stage) localCount = () => stage.Score;   // a mode that runs its own preview keeps its own score
             _runner.Begin(gameData?.LocalPlayer?.RoundStats, definition, HandleRunnerFinished, localCount);
 
             // The beside-the-window HUD (mode title, objective sentence, "0 / 200" progress, the

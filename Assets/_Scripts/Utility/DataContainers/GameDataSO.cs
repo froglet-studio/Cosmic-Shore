@@ -9,7 +9,6 @@ using Unity.Services.Multiplayer;
 using UnityEngine;
 using UnityEngine.Serialization;
 using CosmicShore.ScriptableObjects;
-using CosmicShore.Utility;
 using CosmicShore.Core;
 using IPlayer = CosmicShore.Gameplay.IPlayer;
 
@@ -22,7 +21,7 @@ namespace CosmicShore.Utility
     [CreateAssetMenu(
         fileName = "DataContainer_" + nameof(GameDataSO),
         menuName = "ScriptableObjects/Data Containers/" + nameof(GameDataSO))]
-    public class GameDataSO : ScriptableObject
+    public partial class GameDataSO : ScriptableObject
     {
         // Events - Maybe later it will be better to change all Actions to ScriptableEvent of SOAP
         public ScriptableEventNoParam OnLaunchGame;
@@ -564,6 +563,7 @@ namespace CosmicShore.Utility
                 for (int i = 0; i < game.Vessels.Count; i++)
                     if (game.Vessels[i] != null)
                         AllowedVesselClasses.Add(game.Vessels[i].Class);
+            PublishAIDraw(game);
 
             // The mode's HARD team-shape limit, published for the same reason as the hull list:
             // it was authored on SO_ArcadeGame and read only by the launch modal, so nothing

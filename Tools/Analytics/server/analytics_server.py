@@ -84,6 +84,10 @@ HTTP:
     GET  /v1/traffic?game=website&build&days&device   where froglet.games visitors come from: channels, sources,
                                            campaigns, landing pages, pages, countries, devices, clicks; scripted set aside
 
+  2027-01-01 (Shombith): milestones, kept in the Froglet Atlas (analytics_milestones.py).
+    GET  /v1/milestone?game&what=together&shape=2v2&times=5&mode&build=release&device&finished=1&since=<ms>   how far
+                                           it has come and when it was reached: counts and times only
+
 Data lives in data_dir (events.db raw, aggregates.db for reading). Standard library only, except the two Claude
 features, which need `pip install anthropic` and ANTHROPIC_API_KEY. Run behind Caddy for HTTPS
 (setup-analytics-vm.sh). README.md beside this file has the whole picture.
@@ -112,6 +116,7 @@ import analytics_views as V  # noqa: E402
 import analytics_notebook as NB  # noqa: E402  the Notebook page's routes
 import analytics_compare as CMP  # noqa: E402  Rev 66 A: the Funnel builder and Release compare
 import analytics_pairs as P  # noqa: E402  the coop pair ladder (nightly, with player ids in events.db)
+import analytics_milestones as MS  # noqa: E402  how far a milestone of the Atlas has come (totals only)
 import analytics_traffic as TR  # noqa: E402  the website's traffic sources (game `website`)
 import analytics_instrumentation as INS  # noqa: E402  Froglet Atlas: each event's last sighting, and the live feed
 
@@ -902,6 +907,12 @@ def _live(h):
     return 200, _with_events(h, lambda db: INS.live(db, q, _schema_parameters(app)))
 
 
+def _milestone(h):
+    """Froglet Atlas (Shombith, 2027-01-01): how far a milestone has come. Counts and times only, never an id."""
+    app, q = _app(h), h._params()
+    return 200, _with_events(h, lambda db: MS.milestone(app.agg, db, q, app.game))
+
+
 R67_GET = {"/v1/sessions": _r67_page(V.sessions), "/v1/balance": _r67_page(V.balance), "/v1/quits": _r67_page(V.quits),
            "/v1/invites": _r67_page(V.invites), "/v1/errors": _r67_page(V.errors),
            "/v1/signins": _r67_page(V.signins), "/v1/pairladder": _r67_page(V.pair_ladder)}
@@ -917,7 +928,8 @@ REV65_DELETE = {"/v1/queries": _queries_delete, "/v1/dashboards": _dashboards_de
                 "/v1/segments": _segments_delete, "/v1/presets": _presets_delete}
 REV65_GET.update(R67_GET)
 REV65_GET.update({"/v1/funnel/steps": _funnel_steps, "/v1/releases": _releases})
-REV65_GET.update({"/v1/instrumentation": _instrumentation, "/v1/live": _live, "/v1/traffic": _traffic})
+REV65_GET.update({"/v1/instrumentation": _instrumentation, "/v1/live": _live, "/v1/traffic": _traffic,
+                  "/v1/milestone": _milestone})
 REV65_POST["/v1/funnel"] = _funnel
 # The Notebook (analytics_notebook.py) mounts its routes into the tables above.
 for _routes, _nb in ((REV65_GET, NB.GET), (REV65_POST, NB.POST), (REV65_PUT, NB.PUT), (REV65_DELETE, NB.DELETE)):

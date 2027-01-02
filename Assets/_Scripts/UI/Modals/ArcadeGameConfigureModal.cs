@@ -1941,6 +1941,12 @@ namespace CosmicShore.UI
                 return;
             }
 
+            if (IsSharedColourLobby())
+            {
+                _activePanel.SetStartAvailable(false, sharedColourStartReason);
+                return;
+            }
+
             if (SelectionHoldsStart(out var selectionReason))
             {
                 _activePanel.SetStartAvailable(false, TemplateText.Fill(selectionReason));
@@ -2846,6 +2852,13 @@ namespace CosmicShore.UI
             {
                 CSDebug.LogVerbose(CSLogChannel.ArcadeLaunch,
                     "[ArcadeConfigModal] Start refused - every pilot is on one team.");
+                return;
+            }
+
+            if (IsSharedColourLobby())
+            {
+                CSDebug.LogVerbose(CSLogChannel.ArcadeLaunch,
+                    "[ArcadeConfigModal] Start refused - two pilots share a colour in a mode with no teams.");
                 return;
             }
 
