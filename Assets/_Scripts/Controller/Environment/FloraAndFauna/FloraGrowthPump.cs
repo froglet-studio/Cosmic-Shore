@@ -74,8 +74,11 @@ namespace CosmicShore.Gameplay
             return true;
         }
 
+        static readonly Unity.Profiling.ProfilerMarker s_lateUpdateMarker = new("FloraGrowthPump.LateUpdate");
+
         void LateUpdate()
         {
+            using var stallScope = s_lateUpdateMarker.Auto();
             if (s_ticks.Count == 0 && s_drains.Count == 0) return;
 
             long start = Stopwatch.GetTimestamp();

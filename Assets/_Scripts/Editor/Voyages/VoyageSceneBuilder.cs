@@ -24,7 +24,8 @@ namespace CosmicShore.Editor
     public static class VoyageSceneBuilder
     {
         const string MenuScenePath = "Assets/_Scenes/Menu_Main.unity";
-        const string BarrenConfigPath = "Assets/_SO_Assets/Cell Configs/Barren Cell/Barren Cell Config.asset";
+        // The worlds the voyage's sea can be, by key, Barren first (written by Tools/Build/author_cell_catalog.py).
+        const string VoyageCatalogPath = "Assets/_SO_Assets/Cell Catalogs/Voyage Cell Catalog.asset";
 
         /// <summary>Under the UI's safe area, the only children a voyage keeps: the flight HUD and the toasts.</summary>
         static readonly string[] KeptSafeAreaChildren = { "Game UI", "ToastNotificationContainer" };
@@ -136,25 +137,22 @@ namespace CosmicShore.Editor
                 Object.DestroyImmediate(child);
             }
 
-            // The harbour's world is empty water (Barren: no environment, no spawn profile). The corridor clones its
-            // worlds from the cell's other configs, which stay, in order.
-            var barren = AssetDatabase.LoadAssetAtPath<ScriptableObject>(BarrenConfigPath);
+            // The harbour's world is empty water (Barren: no environment, no spawn profile), the first slot of the
+            // voyage's catalog. The corridor clones its worlds from the catalog's other slots. The cell names the
+            // catalog and lists no config itself: a list of references would load every world with the scene
+            // (Docs/ON_DEMAND_ASSETS.md), and the template scene's own list is the menu's, in the menu's order.
+            var catalog = AssetDatabase.LoadAssetAtPath<ScriptableObject>(VoyageCatalogPath);
+            if (!catalog) sb.Append($"NO CATALOG at {VoyageCatalogPath} (run Tools/Build/author_cell_catalog.py). ");
             foreach (var cell in env.GetComponentsInChildren<Cell>(true))
             {
                 var cso = new SerializedObject(cell);
+                var named = cso.FindProperty("cellCatalog");
                 var configs = cso.FindProperty("CellConfigs");
-                if (!barren || configs == null) continue;
-                int at = -1;
-                for (int i = 0; i < configs.arraySize; i++)
-                    if (configs.GetArrayElementAtIndex(i).objectReferenceValue == barren) at = i;
-                if (at < 0)
-                {
-                    configs.InsertArrayElementAtIndex(0);
-                    configs.GetArrayElementAtIndex(0).objectReferenceValue = barren;
-                }
-                else if (at > 0) configs.MoveArrayElement(at, 0);
+                if (!catalog || named == null || configs == null) continue;
+                named.objectReferenceValue = catalog;
+                configs.arraySize = 0;
                 cso.ApplyModifiedPropertiesWithoutUndo();
-                sb.Append($"cell '{cell.name}' boots Barren. ");
+                sb.Append($"cell '{cell.name}' takes its worlds from the voyage catalog and boots Barren. ");
             }
             return sb.ToString();
         }

@@ -320,6 +320,18 @@ namespace UnityEngine
     }
 }
 
+namespace UnityEngine
+{
+    /// <summary>Nothing sits in a Resources folder here: every load misses, as a key with no handle does.</summary>
+    public static class Resources { public static T Load<T>(string path) where T : Object => null; }
+}
+
+namespace UnityEngine.SceneManagement
+{
+    public struct Scene { }
+    public static class SceneManager { public static event Action<Scene> sceneUnloaded; }
+}
+
 namespace UnityEditor
 {
     /// <summary>No asset database here: every load answers null, and the runner lists the tests that need one as "could not run".</summary>
@@ -329,5 +341,16 @@ namespace UnityEditor
         public static string[] FindAssets(string filter) => Array.Empty<string>();
         public static string[] FindAssets(string filter, string[] folders) => Array.Empty<string>();
         public static string GUIDToAssetPath(string guid) => "";
+    }
+}
+
+namespace Unity.Profiling
+{
+    /// <summary>FaunaPopulationSync times its LateUpdate for the freeze record; here the marker does nothing.</summary>
+    public readonly struct ProfilerMarker
+    {
+        public ProfilerMarker(string name) { }
+        public AutoScope Auto() => default;
+        public readonly struct AutoScope : System.IDisposable { public void Dispose() { } }
     }
 }

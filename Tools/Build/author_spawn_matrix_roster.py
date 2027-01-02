@@ -15,6 +15,10 @@ already there and appended to the end of its kingdom otherwise, so rows owned by
 order. Configs are resolved by PATH and read for their guid, so a renamed or deleted asset fails
 loudly here instead of leaving a dangling reference in the toy.
 
+FAUNA ROWS NAME THEIR CONFIGS BY KEY (ElementKeys: each config's guid), not by reference, so the toy - which the
+menu holds - loads no creature until its row is opened (Docs/ON_DEMAND_ASSETS.md). Tools/Build/on_demand.py writes
+the handle each key is loaded through; this script runs it. Flora rows stay references (ElementConfigs).
+
 A species may express fewer than four elements (most Swarm-cell species are one element each);
 the toy's variant row shows one station per element the species actually has.
 
@@ -31,6 +35,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.append(str(ROOT / "Tools" / "Build"))
+import on_demand  # noqa: E402
 SO = ROOT / "Assets/_SO_Assets"
 TOY = SO / "Toys/Toy_SpawnMatrix.asset"
 
@@ -936,7 +942,8 @@ def element_of(rel):
     return int(m.group(1)) if m else 0
 
 
-def row_text(name, paths):
+def row_text(name, paths, by_key=False):
+    """One roster row. `by_key` (fauna): the configs as ElementKeys, their guids; else as ElementConfigs references."""
     seen = set()
     for p in paths:
         e = element_of(p)
@@ -945,8 +952,26 @@ def row_text(name, paths):
         if e in seen:
             sys.exit(f"author_spawn_matrix_roster: row '{name}' has two configs for element {e}")
         seen.add(e)
+    if by_key:
+        body = "\n".join(f"    - {guid_of(p)}" for p in paths)
+        return f"  - Name: {name}\n    ElementKeys:\n{body}\n"
     body = "\n".join(f"    - {{fileID: 11400000, guid: {guid_of(p)}, type: 2}}" for p in paths)
     return f"  - Name: {name}\n    ElementConfigs:\n{body}\n"
+
+
+def fauna_by_key(toy):
+    """Any fauna row still written as references (a row another script appended) becomes keys. Changes nothing twice."""
+    start, end = section_bounds(toy, "faunaSpecies")
+    section = toy[start:end].replace("    ElementConfigs: []\n", "    ElementKeys: []\n")
+
+    def keyed(m):
+        guids = re.findall(r"guid: ([0-9a-f]{32}), type: 2", m.group(0))
+        return "    ElementKeys:\n" + "".join(f"    - {g}\n" for g in guids)
+
+    section = re.sub(r"    ElementConfigs:\n(?:    - \{fileID: \d+, guid: [0-9a-f]{32}, type: 2\}\n)+", keyed, section)
+    if "ElementConfigs" in section:
+        sys.exit("author_spawn_matrix_roster: a fauna row holds a reference this script cannot read as a key")
+    return toy[:start] + section + toy[end:]
 
 
 def section_bounds(toy, key):
@@ -1003,7 +1028,7 @@ def main():
         drifted.append(path.relative_to(ROOT))
         if not args.check:
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(text)
+            path.write_text(text, newline="\n")    # the repo holds LF; Windows would write CRLF
     if drifted and args.check:
         print("author_spawn_matrix_roster: bench configs drifted: " + ", ".join(map(str, drifted)))
         sys.exit(1)
@@ -1014,7 +1039,8 @@ def main():
         for p in paths:
             if "Flora" in Path(p).name:
                 sys.exit(f"author_spawn_matrix_roster: flora config listed as fauna: {p}")
-        toy = upsert(toy, "faunaSpecies", name, row_text(name, paths))
+        toy = upsert(toy, "faunaSpecies", name, row_text(name, paths, by_key=True))
+    toy = fauna_by_key(toy)
     for name, paths in FLORA:
         for p in paths:
             if "Fauna" in Path(p).name:
@@ -1064,7 +1090,7 @@ def main():
         m = re.search(r"^guid: ([0-9a-f]{32})$", meta.read_text(errors="ignore"), re.M)
         if m:
             known.add(m.group(1))
-    dangling = [g for g in re.findall(r"guid: ([0-9a-f]{32}), type: 2", toy) if g not in known]
+    dangling = [g for g in re.findall(r"guid: ([0-9a-f]{32}), type: 2", toy) + on_demand.keys_named(toy) if g not in known]
     if dangling:
         sys.exit(f"author_spawn_matrix_roster: toy references missing assets: {dangling}")
 
@@ -1073,12 +1099,15 @@ def main():
 
     if toy == original:
         print(f"author_spawn_matrix_roster: up to date ({fauna_rows} fauna, {flora_rows} flora rows)")
+        if not args.check:
+            on_demand.sync(str(ROOT))
         return
     if args.check:
         print("author_spawn_matrix_roster: Toy_SpawnMatrix.asset has drifted; run without --check")
         sys.exit(1)
-    TOY.write_text(toy)
+    TOY.write_text(toy, newline="\n")
     print(f"author_spawn_matrix_roster: wrote Toy_SpawnMatrix.asset ({fauna_rows} fauna, {flora_rows} flora rows)")
+    on_demand.sync(str(ROOT))   # one handle per fauna key, so the toy can load it
 
 
 if __name__ == "__main__":

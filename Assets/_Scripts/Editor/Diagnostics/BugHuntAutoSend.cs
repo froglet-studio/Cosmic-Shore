@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Text;
 using UnityEditor;
@@ -23,7 +24,9 @@ namespace CosmicShore.Editor
     /// <para>Everything after the click is automatic: Claude fixes from that branch and marks the
     /// issue fixed there; once you pull the fix, your next clean play runs close it (the ledger
     /// does this silently); if the error returns it reopens and the next play test asks again.
-    /// At editor load the fixes Claude published are picked up in the background.</para>
+    /// When the editor opens the fixes Claude published are picked up in the background, and again after a
+    /// script reload once this checkout's HEAD has moved (a pull) or
+    /// <see cref="BugLedgerSettings.FixSyncMinutes"/> have passed.</para>
     ///
     /// <para>This replaced the Bug Ledger window, its Stage &amp; Push tab and the daily check-in
     /// reminder (2026-10-15, Yash: "no complex UI toolboxes in Unity... just auto send consoles").
@@ -35,6 +38,13 @@ namespace CosmicShore.Editor
         /// <summary>What the last automatic send carried, for the Scene view badge ("" before the first).</summary>
         public static string LastSent { get; private set; } = "";
 
+        // Seconds since the editor started (EditorApplication.timeSinceStartup) at the last fix sync. SessionState,
+        // so it survives the script reload that wipes this class and is forgotten when the editor closes.
+        const string LastFixSyncKey = "CosmicShore.BugHunt.LastFixSyncAt";
+
+        // HeadStamp() at the last fix sync, also in SessionState.
+        const string LastFixSyncHeadKey = "CosmicShore.BugHunt.LastFixSyncHead";
+
         static BugHuntAutoSend()
         {
             if (Application.isBatchMode) return;
@@ -43,7 +53,65 @@ namespace CosmicShore.Editor
                 if (change == PlayModeStateChange.EnteredEditMode)
                     EditorApplication.delayCall += AskWhenPeersLanded;
             };
-            EditorApplication.delayCall += BugLedgerSender.SyncFixesInBackground;
+            EditorApplication.delayCall += SyncFixesWhenDue;
+        }
+
+        /// <summary>
+        /// This class is rebuilt by every script reload, so until 2026-12-28 every compile ran the fix sync: git
+        /// started on the main thread and a network fetch behind it, although fixes arrive a few times a day.
+        /// The sync now runs when the editor opens, then after a reload only when it can change something: this
+        /// checkout's HEAD moved since the last sync, or <see cref="BugLedgerSettings.FixSyncMinutes"/> have
+        /// passed. A send after a play test adopts fixes too, as before.
+        ///
+        /// <para>The HEAD check is the one that must not be throttled. A fix is adopted only once its commit is
+        /// in HEAD, so the reload a pull causes is the moment a published fix becomes adoptable; skip it and the
+        /// play test right after the pull runs with the issue still open, a clean run is not counted, and an
+        /// error that comes back is not seen as the fix failing.</para>
+        /// </summary>
+        static void SyncFixesWhenDue()
+        {
+            double now = EditorApplication.timeSinceStartup;
+            float last = SessionState.GetFloat(LastFixSyncKey, -1f);
+            string head = HeadStamp();
+
+            bool timerRunning = last >= 0f && now - last < BugLedgerSettings.instance.FixSyncMinutes * 60.0;
+            if (timerRunning && head == SessionState.GetString(LastFixSyncHeadKey, string.Empty)) return;
+
+            SessionState.SetFloat(LastFixSyncKey, (float)now);
+            SessionState.SetString(LastFixSyncHeadKey, head);
+            BugLedgerSender.SyncFixesInBackground();
+        }
+
+        /// <summary>
+        /// Changes whenever this checkout's HEAD moves (pull, merge, commit, branch switch): the write time of
+        /// git's own log of HEAD. One file stat, no git process. Empty when there is no such file (the project is
+        /// not at the root of its repository, or is not in one); the caller then goes by the timer alone.
+        /// </summary>
+        static string HeadStamp()
+        {
+            try
+            {
+                string project = Directory.GetParent(Application.dataPath)!.FullName;
+                string gitDir = Path.Combine(project, ".git");
+
+                // In a linked worktree ".git" is a one-line file that names the real git directory.
+                if (File.Exists(gitDir))
+                {
+                    const string prefix = "gitdir:";
+                    string pointer = File.ReadAllText(gitDir).Trim();
+                    if (!pointer.StartsWith(prefix, StringComparison.Ordinal)) return "";
+                    gitDir = Path.GetFullPath(Path.Combine(project, pointer.Substring(prefix.Length).Trim()));
+                }
+
+                string headLog = Path.Combine(gitDir, "logs", "HEAD");
+                return File.Exists(headLog)
+                    ? File.GetLastWriteTimeUtc(headLog).Ticks.ToString(CultureInfo.InvariantCulture)
+                    : "";
+            }
+            catch (Exception)
+            {
+                return "";
+            }
         }
 
         /// <summary>

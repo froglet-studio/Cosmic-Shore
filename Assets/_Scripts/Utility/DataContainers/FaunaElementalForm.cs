@@ -37,6 +37,15 @@ namespace CosmicShore.Utility
         /// Mass CREATURE kept the size its heart's swing needs (§64.8), so Space still out-spans it by this.</summary>
         public const float SpaceLengthOverMass = 1.6477f;
 
+        /// <summary>The uniform factor that brings a shielded prism of <paramref name="worldSize"/> down to
+        /// <paramref name="maxSize"/> on its longest side (<see cref="FaunaVariantTuning.MaxShieldedPrismSize"/>): 1 for
+        /// one already within it, and always 1 when the limit is 0.</summary>
+        public static float ShieldedShrink(Vector3 worldSize, float maxSize)
+        {
+            float longest = Mathf.Max(worldSize.x, Mathf.Max(worldSize.y, worldSize.z));
+            return maxSize > 0f && longest > maxSize ? maxSize / longest : 1f;
+        }
+
         /// <summary>The lattice flora's fitting margin: a fitted plate is the largest that clears, less 3%.</summary>
         public const float FitClearance = 0.97f;
 

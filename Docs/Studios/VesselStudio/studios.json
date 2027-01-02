@@ -202,6 +202,35 @@
       "docs": ".claude/skills/duo-vessel/references/designs/goby-and-pistol.md"
     },
     {
+      "id": "scarab",
+      "name": "Scarab",
+      "file": "scarab.html",
+      "kind": "shipped vessel - studio round 1 (the RT / LT rolls, a design)",
+      "chip": "shipped vessel · a new RT / LT, round 1",
+      "summary": "The Scarab as Unity ships it, and a new way to fly it beside it: RT rolls the hull forward, LT rolls it backward. Hold the trigger and it flies as fast as today; tap in time with each landing and the rolls chain into more top speed; roll back into a turn and the speed you shed launches you out of it. Race the game's own Scarab Rally courses, or practise in the Ball yard. Keys 1, 2 and 3 swap between today and the new rolls in flight.",
+      "spec": [
+        {
+          "k": "Flight",
+          "v": "120 u/s² · 216 u/s · chain to 281"
+        },
+        {
+          "k": "RT / LT",
+          "v": "roll forward / roll backward · both: turn round"
+        },
+        {
+          "k": "Games",
+          "v": "Scarab Rally I1-I4 · Ball yard (lab-only)"
+        },
+        {
+          "k": "Status",
+          "v": "the rolls are in Unity on Ys-work, for play test"
+        }
+      ],
+      "preview": "previews/scarab.png",
+      "accent": "#ffc14d",
+      "docs": "Assets/_Scripts/Controller/Arcade/SCARABRALLY.md"
+    },
+    {
       "id": "serpent",
       "name": "Serpent",
       "file": "serpent.html",
@@ -721,7 +750,6 @@
     "Sparrow",
     "Urchin",
     "Grizzly",
-    "Scarab",
     "Butterfly",
     "Termite"
   ],

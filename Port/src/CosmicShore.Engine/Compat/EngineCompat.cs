@@ -316,8 +316,12 @@ namespace CosmicShore.Engine
             foreach (var asset in PathRegistry.Values)
                 if (type.IsInstanceOfType(asset) && !results.Contains(asset)) results.Add(asset);
             if (!typeof(ScriptableObject).IsAssignableFrom(type))
+            {
+                // A set, not results.Contains: a race holds thousands of GameObjects, and a list scan each is quadratic.
+                var known = new HashSet<Object>(results, ReferenceEqualityComparer.Instance);
                 foreach (var o in Object.FindObjectsByType(type, FindObjectsInactive.Include, FindObjectsSortMode.None))
-                    if (!results.Contains(o)) results.Add(o);
+                    if (known.Add(o)) results.Add(o);
+            }
             return results.ToArray();
         }
 
@@ -330,8 +334,11 @@ namespace CosmicShore.Engine
                 if (asset is T match && !results.Contains(match)) results.Add(match);
             // Scene objects (active and inactive) are part of "all loaded objects" too.
             if (!typeof(ScriptableObject).IsAssignableFrom(typeof(T)))
+            {
+                var known = new HashSet<Object>(results, ReferenceEqualityComparer.Instance);
                 foreach (var o in Object.FindObjectsByType<T>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-                    if (!results.Contains(o)) results.Add(o);
+                    if (known.Add(o)) results.Add(o);
+            }
             return results.ToArray();
         }
 

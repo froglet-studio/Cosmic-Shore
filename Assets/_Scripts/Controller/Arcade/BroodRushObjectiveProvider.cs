@@ -1,3 +1,4 @@
+using CosmicShore.Data;
 using CosmicShore.UI;
 using CosmicShore.Utility;
 using Reflex.Attributes;
@@ -34,6 +35,8 @@ namespace CosmicShore.Gameplay
         [Header("Dependencies")]
         [Inject] GameDataSO gameData;
 
+        const float AtTheCentre = 60f;   // Hotseat: this near the centre there is nothing left to point at
+
         Cell _cell;
 
         public bool TryGetObjective(out Transform target)
@@ -48,10 +51,13 @@ namespace CosmicShore.Gameplay
             if (!_cell) _cell = Cell.FindNearestActiveCell(vesselTf.position, sceneCellsOnly: true);
             if (!_cell) return false;
 
-            // On the objective already: nothing to point at.
-            if (_cell.IsInsideNucleus(vesselTf.position)) return false;
+            // On the objective already: nothing to point at. In Hotseat the objective is the nucleus's very centre.
+            bool there = gameData.GameMode == GameModes.Hotseat
+                ? Vector3.Distance(vesselTf.position, _cell.NucleusCentre) < AtTheCentre
+                : _cell.IsInsideNucleus(vesselTf.position);
+            if (there) return false;
 
-            target = _cell.transform;
+            target = _cell.NucleusVisual ? _cell.NucleusVisual.transform : _cell.transform;   // it travels in Hotseat
             return true;
         }
     }

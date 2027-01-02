@@ -42,6 +42,11 @@ namespace CosmicShore.Gameplay
                 UnsubscribeFromEvents();
                 _subscribedViaNetwork = false;
             }
+
+            // The match is over for this machine, and the unsubscribe above means no turn end can stop the
+            // monitors any more. OnDisable is too late: a network shutdown despawns a scene object and leaves
+            // it alive, so the monitors' loops kept ticking and sent RPCs on a stopped network (E-b616bf230d).
+            StopMonitors();
             base.OnNetworkDespawn();
         }
 

@@ -1,5 +1,10 @@
 # Slingshot (`GameModes.Slingshot = 64`)
 
+> **The controls today (2026-12-09 onward, `Docs/Stoat/CONTROLS_PLAN.md`):** the right stick (or the mouse) holds a
+> wireframe hole reticle up to 85 u ahead and 35 u to the side, RT (left mouse button) places a black hole there, the
+> left stick (WASD) flies, LT (right mouse button) is the Neck Bite. The paragraph below is the 2026-11-21 history:
+> where it says LT or RT lays a hole 150 u ahead, read the line above.
+
 > **Flown on the swing — the Stoat's only slingshot, for every pilot (2026-11-21, Yash: "make sure all AI uses our latest
 > slingshot mechanics, and delete all other old pathfinding and other mechanics").** Press LT or RT and one small black
 > hole is laid 150 u ahead and 35 u to that side; fly past beside it and it swings your heading toward itself until you
@@ -24,9 +29,10 @@ always like ring and all like switchback of dolphin, we need unique environment 
 that resembles and can take opportunity from stoat's orbit mechanics." Slingshot's environment is now a planetary system:
 every corner is a body you whip round (`SlingshotOrrery`, laid by `SlingshotController.OnCourseRaised`).
 
-**The move.** The orrery was laid for the catch pair's press point, 150 u ahead and 45 u to that side
-(`SlingshotOrrery.PressAhead` / `PressSide`); the swing lays its hole 150 u ahead and 35 u aside, so a press as the moon
-comes up puts the hole just inside it (D18 in `STOAT_DIPOLE.md` §8). Every turning corner (15 deg or more) has a MOON just
+**The move.** The I1 beacon stands where a press with the reticle pushed all the way to the moon's side lays the hole
+on the moon: 85 u ahead and 35 u to that side (`SlingshotOrrery.PressAhead` / `PressSide`, read back from
+`StoatSlingConfig.asset`'s `aimAhead` / `aimSideMax` by `SlingshotOrreryTests`). Until 2026-12-27 it was the retired catch
+pair's press point (150 / 45), which put the beacon 65 u early for the placed hole of 2026-12-10. Every turning corner (15 deg or more) has a MOON just
 outside its ring, on the turn's inside (its surface 8 u from the rim). **The moons are only obstacles** (LOCKED: a game
 mode never changes the vessel): they pull nothing.
 

@@ -14,7 +14,7 @@ namespace CosmicShore.Gameplay
     /// Example: LT=1.0, RT=0.5 → turn left at 0.5 intensity, boost at 0.5 intensity.
     /// Both triggers fully pulled → full boost, no turn (current behavior preserved).
     ///
-    /// Only active when InputDevice is Gamepad or Keyboard. On touch, the event-driven
+    /// Active on every device that writes the trigger mirrors (pad, keyboard, both mouse schemes). On touch, the event-driven
     /// Yawstery + Boost actions handle control via _gamepadActionOverrides.
     ///
     /// <para><b>An autopilot has no triggers, so it needs a DRIVE.</b> AIPilot writes the stick
@@ -41,6 +41,11 @@ namespace CosmicShore.Gameplay
         [Header("Yaw Response")]
         [Tooltip("Max yaw speed (deg/sec) at full net trigger pull.")]
         [SerializeField] private float maxYawDegPerSec = 60f;
+        [Tooltip("The Yawstery asset whose Time turn-rate dial (turnRateMultiplier, x1 at rest to x1.5 at Time 10) " +
+                 "this trigger turn follows. The number lives on that asset alone; until 2026-12-27 only the touch " +
+                 "turn read it, so on a pad, a keyboard or a mouse Time did not speed the flat turn. " +
+                 "Empty = a fixed rate.")]
+        [SerializeField] private YawsteryActionSO yawsteryTuning;
 
         [Header("Boost")]
         [Tooltip("If > 0, overrides VesselStatus.BoostMultiplier as the base value.")]
@@ -116,8 +121,12 @@ namespace CosmicShore.Gameplay
                 // Keyboard rides the same path: KeyboardInputStrategy writes the trigger analogs
                 // from the two Shifts (digital 0/1), and keyboard resolves through the gamepad
                 // override map — without this the desktop Manta had no turn or boost at all.
-                var device = _status.InputStatus.ActiveInputDevice;
-                if (device != InputDeviceType.Gamepad && device != InputDeviceType.Keyboard) return;
+                // The two mouse schemes are the same case (2026-12-27): DualMouse and MouseKeyboard
+                // also resolve their trigger presses against the gamepad overrides
+                // (R_VesselActionHandler.OverridesFor) and write the trigger mirrors from the mouse
+                // buttons, so naming only the pad and the keyboard here left a mouse-flown Manta with
+                // no Yawstery and no Soar. Touch alone keeps the event-driven actions.
+                if (_status.InputStatus.ActiveInputDevice == InputDeviceType.Touch) return;
 
                 lt = _status.InputStatus.LeftTriggerAnalog;
                 rt = _status.InputStatus.RightTriggerAnalog;
@@ -136,7 +145,10 @@ namespace CosmicShore.Gameplay
             // Apply yaw
             if (Mathf.Abs(rawTurn) > 0.001f && !_status.IsTranslationRestricted)
             {
-                float yawDeg = rawTurn * maxYawDegPerSec * Time.deltaTime;
+                // Time's turn dial, read at use time off the Yawstery asset (one authored number for
+                // the touch turn and this one).
+                float timeMultiplier = yawsteryTuning ? yawsteryTuning.TurnRateMultiplier(_status) : 1f;
+                float yawDeg = TriggerYawDegrees(rawTurn, maxYawDegPerSec, timeMultiplier, Time.deltaTime);
                 vesselTransformer.ApplyRotation(yawDeg, _status.Transform.up);
             }
 
@@ -184,6 +196,14 @@ namespace CosmicShore.Gameplay
 
         private bool IsAutopilotDriven =>
             _status.AIPilot != null && _status.AIPilot.AutoPilotEnabled;
+
+        /// <summary>
+        /// Degrees the trigger turn yaws the hull this frame: the net trigger (<c>rt - lt</c>, -1..1) times the
+        /// authored rate times Time's turn dial. A multiplier of 1 (rest, or no Yawstery asset wired) is the rate as
+        /// it shipped, and the dial never reverses or stops the turn (it is floored on the asset; negative is clamped).
+        /// </summary>
+        public static float TriggerYawDegrees(float netTrigger, float maxYawDegPerSec, float timeMultiplier, float deltaTime) =>
+            netTrigger * maxYawDegPerSec * Mathf.Max(0f, timeMultiplier) * deltaTime;
 
         /// <summary>
         /// How hard an autopilot holds the triggers: 1 with the stick inside

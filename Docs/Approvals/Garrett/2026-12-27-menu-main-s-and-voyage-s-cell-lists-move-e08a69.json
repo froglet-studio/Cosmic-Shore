@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-27-menu-main-s-and-voyage-s-cell-lists-move-e08a69",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-27T21:10:44+00:00",
+  "area": "the cell kit and the shared cell lists",
+  "summary": "Menu_Main's and Voyage's cell lists moved out of the scenes into two catalogs of keys (Assets/_SO_Assets/Cell Catalogs), and WorldLibrary.asset names its worlds by key. cell.py list, arenas.py, fly.py, merge_trunk.py and the hand-written cell generators now write the catalogs through author_cell_catalog.py. Order and indices are unchanged.",
+  "why": "The menu loaded all 573 listed worlds and every creature as it started (43,552 files), and the game stopped at 'creating session'. Docs/ON_DEMAND_ASSETS.md.",
+  "branch": "claude/ys-load-on-demand-1228",
+  "commit": "c1a31945b",
+  "paths": [
+    "Assets/Resources/WorldLibrary.asset",
+    "Assets/_Scenes/Menu_Main.unity",
+    "Assets/_Scenes/Voyage.unity",
+    "Tools/Build/author_cell_catalog.py",
+    "Tools/Build/cell_kit",
+    "Tools/Build/on_demand.py"
+  ]
+}

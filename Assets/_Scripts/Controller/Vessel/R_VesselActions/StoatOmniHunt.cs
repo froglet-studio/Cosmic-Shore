@@ -483,7 +483,7 @@ namespace CosmicShore.Gameplay
         {
             if (reference.IsNull) return;
             var audio = AudioSystem.Instance;
-            if (audio) audio.PlaySFXEvent(reference, at);
+            if (audio) audio.PlayVesselSFXEvent(reference, at, _status);
         }
 
         // A vessel swap, a despawn or the round's end brings the view down and gives the pilot the controls back.

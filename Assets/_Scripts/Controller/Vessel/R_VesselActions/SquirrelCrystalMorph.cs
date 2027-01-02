@@ -39,13 +39,12 @@ namespace CosmicShore.Gameplay
     [DisallowMultipleComponent]
     public sealed class SquirrelCrystalMorph : CrystalMorphRunner
     {
-        Domains _domain;
+        PickupRingMatch _match;
         Vector3 _collectPosition;
         readonly List<Prism> _held = new();
         Color _targetDark, _targetBright;
         bool _haveTargetColour;
         bool _subscribed;
-        int _ringsSeen;
 
         protected override string Owner => "Squirrel";
 
@@ -97,7 +96,7 @@ namespace CosmicShore.Gameplay
                 return null;
             }
 
-            morph._domain = domain;
+            morph._match = new PickupRingMatch(CrystalPickupDispatch.Current, domain);
             morph._collectPosition = origin.Position;
             morph.BeginWaiting();
             BoostRingBuilder.RingLaid += morph.OnRingLaid;
@@ -113,27 +112,12 @@ namespace CosmicShore.Gameplay
         void OnRingLaid(BoostRingLay lay)
         {
             if (IsStamped) return;
-            _ringsSeen++;
 
-            if (lay.Domain != _domain)
-            {
-                CSDebug.LogVerbose(CSLogChannel.CrystalMorph,
-                    $"[CrystalMorph] Squirrel: skipped a {lay.Domain} ring — this morph is {_domain}'s.");
-                return;
-            }
-            if (lay.Spec.Kind != PrismKind.Shielded)
-            {
-                CSDebug.LogVerbose(CSLogChannel.CrystalMorph,
-                    $"[CrystalMorph] Squirrel: skipped a {lay.Spec.Kind} ring — the morph ends on " +
-                    "SHIELD octahedra (a joust's danger ring lays through the same builder).");
-                return;
-            }
             float distance = Vector3.Distance(lay.Pose.position, _collectPosition);
-            if (distance > Config.RingCaptureRadius)
+            if (_match.Judge(lay.Pickup, lay.Domain, lay.Spec.Kind, distance) != PickupRingVerdict.Mine)
             {
                 CSDebug.LogVerbose(CSLogChannel.CrystalMorph,
-                    $"[CrystalMorph] Squirrel: skipped a shielded ring {distance:F0}u from the " +
-                    $"collect (capture radius {Config.RingCaptureRadius:F0}u) — another pickup's.");
+                    $"[CrystalMorph] Squirrel: skipped a ring. So far: {_match.Refusals}");
                 return;
             }
 
@@ -148,6 +132,7 @@ namespace CosmicShore.Gameplay
             }
             if (targets.Count != lay.Prisms.Count)
             {
+                _match.Refuse($"only {targets.Count}/{lay.Prisms.Count} shields could be measured", distance);
                 CSDebug.LogWarning($"[SquirrelCrystalMorph] {targets.Count}/{lay.Prisms.Count} ring " +
                                    $"prisms exposed a shield octahedron ({firstRefusal}) — the morph " +
                                    "cannot land on a ring it cannot measure, so the crystal will fade instead.");
@@ -160,6 +145,7 @@ namespace CosmicShore.Gameplay
                                                         out string diagnosis);
             if (mesh == null)
             {
+                _match.Refuse("the crystal could not be mapped onto it", distance);
                 CSDebug.LogError($"[SquirrelCrystalMorph] cannot morph this crystal onto the ring: {diagnosis}");
                 return;
             }
@@ -179,7 +165,7 @@ namespace CosmicShore.Gameplay
             Stamp(mesh);
 
             CSDebug.LogVerbose(CSLogChannel.CrystalMorph,
-                $"[CrystalMorph] Squirrel: took ring #{_ringsSeen} {distance:F1}u from the collect — " +
+                $"[CrystalMorph] Squirrel: took ring #{_match.Seen} {distance:F1}u from the collect — " +
                 $"{_held.Count} prisms held, {MorphVertexCount} morph vertices, {MorphSeconds:F2}s of " +
                 $"morph + {Config.Duration - MorphSeconds:F2}s of dissolve (colour target " +
                 $"{(_haveTargetColour ? "read" : "NOT FOUND")}).");
@@ -289,8 +275,9 @@ namespace CosmicShore.Gameplay
             Unsubscribe();
             CSDebug.LogWarning(
                 $"[SquirrelCrystalMorph] no usable {PrismKind.Shielded} boost ring arrived within " +
-                $"{Config.TargetGraceSeconds:F2}s ({_ringsSeen} ring(s) seen), so the crystal is " +
-                "fading out instead of morphing. The ring is laid by a SIBLING effect " +
+                $"{Config.TargetGraceSeconds:F2}s ({_match.Seen} ring(s) seen), so the crystal is " +
+                $"fading out instead of morphing. Rings refused: {_match.Refusals}. " +
+                "The ring is laid by a SIBLING effect " +
                 "(SquirrelVesselExplosionByCrystalEffect → AOEShieldedRingSpawner), whose anti-spam " +
                 "cooldown skips a second pickup inside 0.15 s — check it is still in the Squirrel's " +
                 "VesselCrystalEffects. Trace with FrogletTools ▸ Toolbox ▸ Logging ▸ CrystalMorph.");

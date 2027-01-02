@@ -113,6 +113,10 @@ understood as a **view** of the same lifecycle, not an independent system.
   AABB for tight radii, but fall back to one linear pass over the 16B hot array
   when the AABB covers more buckets than there are slots (a 100m Scout probe is
   26³ ≈ 17k bucket lookups vs one ~64KB scan).
+  Both halves of `QuerySphere` / `QuerySegment` are Burst passes: `LinearCapsuleScanJob`, and
+  `BucketCapsuleScanJob` for a walk of more than 64 buckets (marker `PrismSpatialIndex.BucketScan`), which returns
+  the managed walk's hits in the managed walk's order. A fauna sense (82 u, ~10k buckets) is linear in a small
+  world and changes to the bucket walk once the index passes ~10k slots.
 - **Reservation set** `_reservations` — managed `Dictionary` keyed by quantized
   position. A reservation is a *claim* on a site by a growth system, made
   synchronously with the grow decision. It is **bookkeeping, not mass** — it

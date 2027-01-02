@@ -56,6 +56,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import breathing_crystal_bake as bake   # noqa: E402
+import author_cell_catalog as cell_catalog   # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 A = lambda *p: os.path.join(REPO, "Assets", *p)   # noqa: E731
@@ -63,7 +64,6 @@ SO = A("_SO_Assets")
 CELL_DIR = os.path.join(SO, "Cell Configs", "Breathing Crystals Cell")
 LIFEFORMS = os.path.join(SO, "Lifeforms")
 SCRIPTS = A("_Scripts")
-SCENES = [A("_Scenes", "Menu_Main.unity")]
 
 TABLE_NAME = "BreathingCrystalTable_{element}.bytes"     # one per element: the struts move alike, the cages differ
 OLD_TABLE = A("Resources", "BreathingCrystalTable.bytes")   # the one table of version 1, removed on write
@@ -113,7 +113,6 @@ ICON = "6aa1c06e11b265744a5f9fa8858ac72a"          # shared with Blob - no new a
 
 MEMBRANE_RADIUS = 1200.0    # CapsuleMembrane.prefab -> radius
 NUCLEUS_RADIUS = 392.0      # Node2 half-extent 0.9798 x Nucleus.prefab scale 400
-CELL_TARGET = "{fileID: 3197094124088707225, guid: cb702179ff5b42f41a3521ccd59e6934,\n        type: 3}"
 
 SHELL = 0.62                # founders root at SHELL x membrane radius
 CLEARANCE = 40.0            # world units of open space verify() demands round every crystal
@@ -588,39 +587,6 @@ def cell_asset(profile_name, L):
     return name, body
 
 
-# ── Scene registration (author_quasicrystal_lab_assets.py's, for the same list) ──
-
-SIZE_RE = re.compile(r"(      propertyPath: CellConfigs\.Array\.size\n      value: )(\d+)\n")
-ENTRY_RE = re.compile(
-    r"    - target: \{fileID: 3197094124088707225, guid: cb702179ff5b42f41a3521ccd59e6934,\n"
-    r"        type: 3\}\n"
-    r"      propertyPath: 'CellConfigs\.Array\.data\[(\d+)\]'\n"
-    r"      value: \n"
-    r"      objectReference: \{fileID: 11400000, guid: ([a-f0-9]{32}),\n"
-    r"        type: 2\}\n")
-
-
-def register_in_scene(text, cell_guid):
-    """The scene text with the cell appended to CellConfigs (unchanged if it is already listed)."""
-    entries = list(ENTRY_RE.finditer(text))
-    size = SIZE_RE.search(text)
-    if not entries or not size:
-        raise SystemExit("scene: no CellConfigs list found on the Cell prefab instance")
-    if any(m.group(2) == cell_guid for m in entries):
-        return text
-    count = int(size.group(2))
-    last = entries[-1]
-    if count != len(entries) or int(last.group(1)) != count - 1:
-        raise SystemExit("scene: CellConfigs size and entries disagree - register the cell by hand")
-    entry = (f"    - target: {CELL_TARGET}\n"
-             f"      propertyPath: 'CellConfigs.Array.data[{count}]'\n"
-             f"      value: \n"
-             f"      objectReference: {{fileID: 11400000, guid: {cell_guid},\n"
-             f"        type: 2}}\n")
-    text = text[:last.end()] + entry + text[last.end():]
-    return SIZE_RE.sub(lambda m: f"{m.group(1)}{count + 1}\n", text, count=1)
-
-
 def plan():
     """{path: text or bytes} for everything this file owns."""
     rows = budget()
@@ -661,9 +627,6 @@ def plan():
         files[path] = body
         files[path + ".meta"] = ASSET_META.format(guid=guid_for(name))
 
-    for scene in SCENES:
-        with open(scene, encoding="utf-8", newline="") as fh:
-            files[scene] = register_in_scene(fh.read(), guid_for(cn))
     return rows, L, files
 
 
@@ -746,6 +709,11 @@ def main():
             with open(target, "wb") as fh:
                 fh.write(wanted)
 
+    # The Cell Selector's list: the menu Cell's catalog (author_cell_catalog.py), once the config above is on disk.
+    unlisted = cell_catalog.offer(cell_catalog.MENU_SCENE, guid_for(f"{CELL_NAME} Cell Config"), check)
+    if unlisted:
+        drift.append(unlisted)
+
     if check:
         if drift:
             print("DRIFT - these files no longer match the model:")
@@ -756,7 +724,7 @@ def main():
     else:
         print(f"Wrote {len(files)} files: {len(ELEMENTS)} tables, the config, the prefab, {len(ELEMENTS)} species configs, "
               f"the {CELL_NAME} cell ({len(rows)} crystals) and its entry in "
-              f"{', '.join(os.path.basename(s) for s in SCENES)}")
+              f"{cell_catalog.CATALOGS[cell_catalog.MENU_SCENE][0]}")
     return 0
 
 

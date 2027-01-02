@@ -101,7 +101,41 @@ namespace CosmicShore.ScriptableObjects
         public Color CrystalMarkColor => crystalMarkColor;
         public float MarkIntensity => markIntensity;
         public float MarkMinScreenRadius => markMinScreenRadius;
+        /// <summary>One mode and the sight that shows its objective.</summary>
+        [Serializable]
+        public class ObjectiveSight
+        {
+            [Tooltip("The game mode.")]
+            public GameModes mode;
+            [Tooltip("The sight seated for the local pilot in that mode: the one that lights what the mode asks the " +
+                     "pilot to reach (NEEDLE for a race through rings or switches).")]
+            public PilotVision sight = PilotVision.None;
+        }
+
+        [Header("The sight a mode seats")]
+        [Tooltip("Modes that seat a pilot for the match, whatever the Hangar seat holds: the callsign whose sight on " +
+                 "LB shows the mode's objective (Yash, 2026-12-29: each vessel's Time game). A mode with no row " +
+                 "flies the pilot the player chose. One row per mode; the pilot seated is the first one, in the " +
+                 "catalog's order, that carries the sight and can fly the hull.")]
+        [SerializeField] ObjectiveSight[] objectiveSights = Array.Empty<ObjectiveSight>();
+
+        [Tooltip("NEEDLE: how bright a ring or switch of ANOTHER domain is marked against your own and the neutral " +
+                 "ones (1 = the same). Yours are the ones to reach, so the others sit back.")]
+        [Range(0f, 1f)]
+        [SerializeField] float needleRivalDim = 0.35f;
+
         public PilotVision UnassignedSight => unassignedSight;
+        public float NeedleRivalDim => needleRivalDim;
+
+        /// <summary>The sight <paramref name="mode"/> seats for the match, or None when it leaves the seat to the
+        /// player's own pilot.</summary>
+        public PilotVision ObjectiveSightFor(GameModes mode)
+        {
+            if (objectiveSights == null) return PilotVision.None;
+            for (int i = 0; i < objectiveSights.Length; i++)
+                if (objectiveSights[i] != null && objectiveSights[i].mode == mode) return objectiveSights[i].sight;
+            return PilotVision.None;
+        }
         public int Count => callsigns?.Length ?? 0;
 
         /// <summary>The row for <paramref name="sight"/>, or null.</summary>

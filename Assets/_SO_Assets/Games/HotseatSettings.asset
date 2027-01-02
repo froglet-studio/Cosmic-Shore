@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98a52069b18cc35d08e787573d41765d, type: 3}
+  m_Name: HotseatSettings
+  m_EditorClassIdentifier:
+  nucleusRadius: 440
+  cactusShape: {fileID: 11400000, guid: 90646d1cf73f3765166ef5ecaf859aaa, type: 2}
+  cactusBlock: {fileID: 4300000, guid: 8f4a329b97818584886f68265bb01988, type: 2}
+  cactusBlockMaterial: {fileID: 2100000, guid: 5140ec1c42866e849927f442d5965f7f, type: 2}
+  cactusStalk: {fileID: 4001295183539655222, guid: f7ec1bbfe690a184b935434a6e0dcb7a, type: 3}
+  cactusScale: 1
+  cactusRim: 0.8
+  cactusFace: 0.2
+  startSpeed: 50
+  topSpeed: 160
+  secondsToTopSpeed: 180
+  pathReach: 1800
+  obstaclePrefab: {fileID: 4563009547826722997, guid: ed9defc56162b4b4588e61c20984b6d9, type: 3}
+  obstacleKind: 1
+  obstacleCount: 60
+  obstacleNearPath: 450
+  obstacleScatter: 1000
+  startClearRadius: 900
+  secondsPerPoint: 1
+  lookSeconds: 0.5
+  freeGlow: 1.2
+  heldGlow: 2
+  colourEaseSeconds: 0.25
+  flareGain: 1.5
+  flareSeconds: 0.6
+  takenToastSeconds: 10
+  aiLeadSeconds: 90
+  aiCatchUpSeconds: 1.3
+  aiSlowest: 30
+  aiThrottleBand: 40
+  aiMisjudgeSeconds: 3
+  easy:
+    seesLate: 1
+    misjudges: 0.8
+    looksAhead: 0.5
+  medium:
+    seesLate: 0.5
+    misjudges: 0.45
+    looksAhead: 0.9
+  hard:
+    seesLate: 0.2
+    misjudges: 0.2
+    looksAhead: 1.2
+  legendary:
+    seesLate: 0
+    misjudges: 0
+    looksAhead: 1.5

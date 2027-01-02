@@ -21,6 +21,8 @@ namespace CosmicShore.UI
         [SerializeField] GrizzlyDigInActionExecutor digInExecutor;
         [SerializeField] GrizzlyWeaponModeExecutor weaponModeExecutor;
         [SerializeField] GrizzlySniperShotActionExecutor sniperExecutor;
+        [SerializeField, Tooltip("The trigger bombs: drives the two bomb pips (which trigger has a bomb out, and whether it waits for its pop).")]
+        GrizzlyTriggerBombExecutor bombExecutor;
 
         IVesselStatus _vesselStatus;
 
@@ -75,6 +77,15 @@ namespace CosmicShore.UI
                 sniperExecutor.OnScopeFovChanged += HandleScopeFov;
             }
 
+            if (bombExecutor)
+            {
+                bombExecutor.OnBombStateChanged += HandleBombState;
+                bombExecutor.OnBombDetonated += HandleBombDetonated;
+                bombExecutor.OnCleanPop += HandleCleanPop;
+                HandleBombState(GrizzlyBombActionSO.TriggerSide.Left, bombExecutor.StateOf(GrizzlyBombActionSO.TriggerSide.Left));
+                HandleBombState(GrizzlyBombActionSO.TriggerSide.Right, bombExecutor.StateOf(GrizzlyBombActionSO.TriggerSide.Right));
+            }
+
             if (_vesselStatus.ResourceSystem != null)
             {
                 _vesselStatus.ResourceSystem.OnResourceChanged += HandleResourceChanged;
@@ -103,6 +114,12 @@ namespace CosmicShore.UI
                 sniperExecutor.OnRoundInFlight -= HandleRoundInFlight;
                 sniperExecutor.OnRoundEnded -= HandleRoundEnded;
                 sniperExecutor.OnScopeFovChanged -= HandleScopeFov;
+            }
+            if (bombExecutor)
+            {
+                bombExecutor.OnBombStateChanged -= HandleBombState;
+                bombExecutor.OnBombDetonated -= HandleBombDetonated;
+                bombExecutor.OnCleanPop -= HandleCleanPop;
             }
             if (_vesselStatus?.ResourceSystem != null)
                 _vesselStatus.ResourceSystem.OnResourceChanged -= HandleResourceChanged;
@@ -148,6 +165,19 @@ namespace CosmicShore.UI
         }
 
         void HandleChargeChanged(float charge01) { if (view) view.SetCharge(charge01); }
+
+        void HandleBombState(GrizzlyBombActionSO.TriggerSide side, GrizzlyTriggerBombExecutor.BombState state)
+        {
+            if (view) view.SetBombState(side, state, bombExecutor.BombColor(side));
+        }
+
+        /// <summary>A bomb went off: the Space card (Trigger Bombs) flashes.</summary>
+        void HandleBombDetonated(GrizzlyBombActionSO.TriggerSide side, float size01)
+        {
+            if (view) view.PlayAbilityFlash(Element.Space);
+        }
+
+        void HandleCleanPop(GrizzlyBombActionSO.TriggerSide side) { if (view) view.PlayCleanPop(side); }
         int _rushCharges = -1;
 
         /// <summary>The Time card's veil: with the bank empty it is the refill still to wait, so the card says when the

@@ -627,6 +627,8 @@ EDITOR_REFERENCE_GAPS = [
      "PlayerSettings.Get/SetScriptingDefineSymbols(NamedBuildTarget), 2021.2"),
     (r"name 'PrefabStageUtility' does not exist", "UnityEditor.SceneManagement.PrefabStageUtility (out of Experimental), 2021.2"),
     (r"'EditorUtility' does not contain a definition for 'EntityIdToObject'", "EditorUtility.EntityIdToObject, 6000.2"),
+    # Compiled by Unity 6000.3.17f1 itself on Ys-work, 2026-12-28 (QuietImportsInPlay.cs).
+    (r"'AssetDatabase' does not contain a definition for 'DesiredWorkerCount'", "AssetDatabase.DesiredWorkerCount, after 2021.1"),
     (r"name 'TestTools' does not exist in the namespace 'UnityEditor'", "com.unity.test-framework (not fetched)"),
     (r"name 'LogAssert' does not exist", "UnityEngine.TestTools.LogAssert, com.unity.test-framework (not fetched)"),
     # com.unity.recorder is an editor-only package (Unity.Recorder.Editor), which the editor config does not compile.

@@ -613,7 +613,7 @@ namespace CosmicShore.Gameplay
         {
             if (reference.IsNull) return;
             var audio = AudioSystem.Instance;
-            if (audio) audio.PlaySFXEvent(reference, at);
+            if (audio) audio.PlayVesselSFXEvent(reference, at, _status);
         }
 
         // A vessel swap or despawn ends a lunge in flight (the hull is handed back un-held) and hides the ring.

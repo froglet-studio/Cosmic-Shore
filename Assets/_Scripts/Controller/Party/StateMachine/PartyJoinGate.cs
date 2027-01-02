@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // PartyJoinGate.cs
-// The three decisions that keep a join (Accept, Join, Spectate, Rejoin) and this machine's own party
+// The decisions that keep a join (Accept, Join, Spectate, Rejoin) and this machine's own party
 // session create from running over each other (Docs/PartySystem/BUGS.md B55).
 //
 // WHY this exists:
@@ -66,6 +66,29 @@ namespace CosmicShore.Gameplay
             // Compared only when both are known: an id this machine cannot read yet is not evidence of a wrong session.
             if (string.IsNullOrEmpty(activeSessionId) || string.IsNullOrEmpty(targetSessionId)) return true;
             return string.Equals(activeSessionId, targetSessionId, StringComparison.Ordinal);
+        }
+
+        /// <summary>
+        /// A join has lost its host when a host loss was reported since the join began AND Netcode has stopped (B69).
+        /// The report alone is not enough: the loss may belong to a first attempt the join has already replaced with a
+        /// running client, or come from a watchdog that saw no broken link.
+        /// </summary>
+        public static bool JoinLostItsHost(bool lossReportedSinceJoinBegan, bool netcodeRunning) =>
+            lossReportedSinceJoinBegan && !netcodeRunning;
+    }
+
+    /// <summary>
+    /// The host went away while a join was still waiting to connect, become ready or start watching (B69).
+    /// <see cref="PartyInviteController"/> answers it with one bounce and the authored failed-join toast.
+    /// </summary>
+    public sealed class JoinHostLostException : Exception
+    {
+        /// <summary>What reported the loss ("Host disconnected", or the connection-lost reason).</summary>
+        public string Reason { get; }
+
+        public JoinHostLostException(string reason) : base($"the host was lost during the join ({reason}).")
+        {
+            Reason = reason;
         }
     }
 

@@ -39,6 +39,8 @@ namespace CosmicShore.Utility.PerformanceBenchmark
         NetworkSceneManager _hookedSceneManager;
         float _nextFlushAt;
         int _clientSceneSpan = -1;   // Netcode Load → local LoadComplete (client-side scene load)
+        int _firstFrameSpan = -1;    // sceneLoaded → the next frame: every Start, the first layout and render
+        int _firstFrameAt = -1;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void AutoSpawn()
@@ -104,6 +106,15 @@ namespace CosmicShore.Utility.PerformanceBenchmark
 
             if (!LoadInsights.IsRecording) return;
 
+            // An armed offline load has no FrameStallWatch to start the recorders its stalls are named by.
+            StallFrameMarkers.EnsureStarted();
+
+            if (_firstFrameSpan >= 0 && Time.frameCount > _firstFrameAt)
+            {
+                LoadInsights.End(_firstFrameSpan);
+                _firstFrameSpan = -1;
+            }
+
             LoadInsights.RecordFrame(Time.unscaledDeltaTime * 1000f);
 
             if (Time.unscaledTime >= _nextFlushAt)
@@ -129,6 +140,15 @@ namespace CosmicShore.Utility.PerformanceBenchmark
             // A return-to-menu or boot recording is MEANT to land there (B36); it ends when the menu shows.
             if (!IsGameScene(scene.name) && !LoadInsights.IsRecordingMenuLoad)
                 LoadInsights.AbortLoad($"landed in non-game scene '{scene.name}'");
+
+            // The rest of the frame a Single load lands in runs every Start of the new scene and its first layout and
+            // render. On the return to the menu that was about 2 s, and the reports filed it under the 200 ms
+            // pre-spawn delay, the only span open by then (2026-12-31).
+            if (mode != LoadSceneMode.Single) return;
+            LoadInsights.End(_firstFrameSpan);
+            _firstFrameSpan = LoadInsights.BeginHeldFrame(LoadInsightCategory.SceneLoad,
+                $"First frame after the scene load ({scene.name}: Start calls, first layout and render)");
+            _firstFrameAt = Time.frameCount;
         }
 
         // ── Netcode scene events (the client-side trigger) ──

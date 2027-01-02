@@ -144,11 +144,19 @@ def claimed_fire():
     return (flame & ~_dilate(prism_m, 6)) | prism_m
 
 
-def safe_detonation():
-    """Space 5 Safe Detonation: the shell's blast with a shield standing whole in its heart - friendly fire off."""
-    blast = burst(64, 64, 58, spikes=11, inner=0.78, rot=8)
-    shield = fill([(46, 42), (64, 36), (82, 42), (80, 66), (64, 88), (48, 66)])
-    return (blast & ~_dilate(shield, 6)) | shield
+def wide_pop():
+    """Space 5 Wide Pop (2026-12-31): the bomb's blast low and behind, two fronts widening out of it, and the Grizzly
+    (its REAL mesh, side-on, nose up and away) beyond the outer one - a clean pop still counts, and still pays powder
+    back, from further behind you (25 u, not 15 u: GrizzlyTriggerBombConfig.widePopRadius). The blast is the base
+    card's own burst, so the pair reads as one bomb: thrown out on the base card, popped far behind on this one. What
+    grows is the reach, so the fronts carry it and the blast keeps its size (LESSONS 59). Before: Safe Detonation, a
+    shield inside a blast, for a friendly-fire rule that only the retired cannon ever gated (the file was
+    Grizzly_SafeDetonation.png, renamed with its guid kept)."""
+    bx, by = 28, 96
+    blast = burst(bx, by, 24, spikes=9, inner=0.52, rot=12)
+    hull = mesh_silhouette.silhouette(FBX, pitch=-90, yaw=0, box=52, cx=91, cy=40, dilate_px=1.4, roll=-24)
+    fronts = band(bx, by, 35, -72, -12, w=8) | band(bx, by, 49, -66, -18, w=8)
+    return blast | hull | (fronts & ~_dilate(hull, 5))
 
 
 def vector_control():
@@ -181,8 +189,8 @@ ICONS = [
     dict(name="Grizzly_ClaimedFire", element="Mass", act="Mass 5 Claimed Fire: the claw's flame and the prism it claims",
          draw=claimed_fire, exempt={"components": "the flame and the prism's two halves",
                                     "gap": "the prism's cut between its halves and the flame's tongues"}),
-    dict(name="Grizzly_SafeDetonation", element="Space", act="Space 5 Safe Detonation: a shield whole inside the blast",
-         draw=safe_detonation),
+    dict(name="Grizzly_WidePop", element="Space", act="Space 5 Wide Pop: a far blast's fronts reaching the hull",
+         draw=wide_pop, exempt={"gap": "the hull's real mesh (vessel-model SKILL 0.5) and the even gaps between the fronts"}),
     dict(name="Grizzly_VectorControl", element="Time", act="Time 5 Vector Control: the rush's bar bending, steered",
          draw=vector_control, exempt={"gap": "the hull's real mesh (vessel-model SKILL 0.5)"}),
 ]

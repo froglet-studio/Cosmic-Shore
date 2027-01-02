@@ -9,14 +9,14 @@ namespace CosmicShore.Tests
 {
     /// <summary>
     /// The look-back view (Docs/REAR_VIEW.md): the gameplay camera flips to the mirror of its own
-    /// follow offset — the same distance AHEAD of the vessel that it normally sits behind — on
-    /// <c>C</c> or D-pad down, and flips back.
+    /// follow offset — the same distance AHEAD of the vessel that it normally sits behind — while
+    /// <c>C</c> or D-pad down is held, and returns on release.
     ///
     /// <para>Two kinds of test, because the invariant has two halves. The GEOMETRY is real
     /// behaviour and is exercised against a live <c>CustomCameraController</c>. The rest are
     /// source-text laws in the shape <c>SpeedTunnelLawTests</c> and
     /// <c>InputDeviceUnificationTests</c> use, because "there is exactly one gesture", "it is
-    /// bound where the other camera laws are bound" and "the toggle never writes the offset" are
+    /// bound where the other camera laws are bound" and "the flip never writes the offset" are
     /// claims about structure — you cannot detect a second implementation by calling the first,
     /// and the camera and post stack this touches only exist in play mode.</para>
     /// </summary>
@@ -198,23 +198,46 @@ namespace CosmicShore.Tests
         }
 
         [Test]
-        public void ThePadGestureIsARisingEdgeAndCarriesNoState()
+        public void TheGestureIsHeldAndCarriesNoState()
         {
             string code = Code(GesturePath);
-            Assert.IsTrue(code.Contains("wasPressedThisFrame"),
-                "The gesture must fire on an EDGE, or holding D-pad down flips the camera every frame.");
+            Assert.AreEqual(2, Regex.Matches(code, @"\bisPressed\b").Count,
+                "Both bindings must read the live button: the look-back is hold-to-look.");
+            Assert.IsFalse(code.Contains("wasPressedThisFrame"),
+                "An edge turns the look-back into a toggle; it must end when the button is let go.");
             Assert.IsFalse(Regex.IsMatch(code, @"\bstatic\s+(bool|int|float)\s+\w+\s*[;=]"),
                 "RearViewGesture must stay stateless: a remembered was-held flag survives a " +
-                "scene load and an editor play-mode exit, and desynchronises the toggle from " +
-                "what the player is actually holding.");
+                "scene load and an editor play-mode exit, and disagrees with what the player " +
+                "is actually holding.");
+        }
+
+        [Test]
+        public void TheViewLapsesWhenNobodyRenewsTheHold()
+        {
+            // The poller stops running on pause, focus loss and paused input, so a release that
+            // happens there is never reported. The driver must drop the view by itself.
+            string code = Code(DriverPath);
+            int lapse = code.IndexOf("if (!_heldThisFrame) _engaged = false;", System.StringComparison.Ordinal);
+            int consume = code.LastIndexOf("_heldThisFrame = false;", System.StringComparison.Ordinal);
+            Assert.Greater(lapse, code.IndexOf("void LateUpdate()", System.StringComparison.Ordinal),
+                "The per-frame driver must end the look-back on a frame nobody held it.");
+            Assert.Greater(consume, lapse, "The hold must be consumed each frame, or it never lapses.");
+            Assert.IsFalse(code.Contains("Toggle("), "The look-back is held, never toggled.");
+        }
+
+        [Test]
+        public void ADiagonalWhileLookingBackDoesNotSwapSeats()
+        {
+            Assert.IsTrue(Code("Assets/_Scripts/Controller/IO/PilotSwapGesture.cs").Contains("!pad.dpad.down.isPressed"),
+                "D-pad down is held to look back, so left/right must not swap seats during it.");
         }
 
         [Test]
         public void OnlyInputControllerPollsTheGesture()
         {
             // One poller, on the one pump that is already local-pilot and pause gated. A second
-            // caller is how the same press comes to toggle twice and appear to do nothing.
-            Assert.IsTrue(Code(ControllerPath).Contains("RearViewGesture.RequestedThisFrame"),
+            // caller could hold the view up past the gates InputController stops at.
+            Assert.IsTrue(Code(ControllerPath).Contains("RearViewGesture.Held"),
                 "InputController must poll the shared gesture.");
 
             foreach (var path in ScriptsExcept(GesturePath, ControllerPath))
@@ -232,7 +255,7 @@ namespace CosmicShore.Tests
             string code = Code(ControllerPath);
             int pilotGate = code.IndexOf("IsLocalPilot", System.StringComparison.Ordinal);
             int pauseGate = code.IndexOf("PauseSystem.Paused", System.StringComparison.Ordinal);
-            int poll = code.IndexOf("RearViewGesture.RequestedThisFrame", System.StringComparison.Ordinal);
+            int poll = code.IndexOf("RearViewGesture.Held", System.StringComparison.Ordinal);
 
             Assert.Greater(pilotGate, -1);
             Assert.Greater(pauseGate, -1);

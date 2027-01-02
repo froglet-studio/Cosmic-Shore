@@ -77,10 +77,19 @@ MARKS = {
                   "<ControllerType>: <name> pressed Ready | <ControllerType>: client <id> disconnected"),
     "leaverToAI": ("Controller/Multiplayer/ServerPlayerVesselInitializer.cs ConvertPlayerToAI (host only)", "<display name>"),
     "seatReclaimed": ("Controller/Multiplayer/ServerPlayerVesselInitializer.cs TryReclaimSeat (host only)", "<display name>"),
-    "refused": ("Controller/Party/PartyInviteController.cs PreflightOrToast and PartyLayerBusyToast (nothing torn down); "
+    "refused": ("Controller/Party/PartyInviteController.cs PreflightOrToast and PartyLayerBusyToast (nothing torn down), "
+                "RunClientJoinAsync when its wait behind another transition gives up (B67); "
                 "Controller/Party/StateMachine/PartyJoinTurns.cs BeginJoinOrThrow (B55)",
                 "the JoinTargetValidator message: <name>'s party is no longer available. | <name>'s party is full. | hosting a party with others | "
-                "<flow>: party layer <State>[, own session still being created | , another join in flight] (B55)"),
+                "<flow>: party layer <State>[, own session still being created | , another join in flight] (B55) | "
+                "<flow>: another transition still running (B67)"),
+    "joinPress": ("UI/Elements/FriendsListPanel.cs OnJoinClicked and OnSpectateClicked (every way out), UI/Elements/OnlineInfoEntry.cs "
+                  "(a press the row drops), UI/Elements/Party/FriendProfilePopup.cs PressJoin (its row is gone) (B67)",
+                  "<name>: sent to the party layer | spectate sent to the party layer | accepts their invite | "
+                  "asked to confirm leaving the party | no joinable party on the row | no match to watch on the row | no party controller | "
+                  "dropped, inside the row's press cooldown | dropped, the row offers no join (<JoinMode>); profile card: dropped, its row is gone"),
+    "menuGroupHealed": ("Controller/Multiplayer/MenuCrystalClickHandler.cs HealSettledMenuGroups (B67): a menu canvas group found drawn "
+                        "but taking no input with the menu settled, restored", "<how many groups>"),
     "createStoodDown": ("Controller/Party/StateMachine/PartyJoinTurns.cs, asked by EnsurePartySessionAsync (B55)",
                         "at entry | while session creation waited for its turn | after create, <State>: a join owned the party layer"),
     "joinNotLanded": ("Controller/Party/PartyInviteController.cs LandedAsClientOf (B55), followed by a bounce",
@@ -98,13 +107,23 @@ MARKS = {
     "onlineCleared": ("Controller/Party/Services/RosterMarks.cs, what the Online list / party tree shows, a frame after it changes", ""),
     "partyAdd": ("Controller/Party/Services/RosterMarks.cs, what the Online list / party tree shows, a frame after it changes", "<name>, '<name> (you)' for this player"),
     "partyRemove": ("Controller/Party/Services/RosterMarks.cs, what the Online list / party tree shows, a frame after it changes", "<name>"),
+    "partyKick": ("Controller/Party/HostConnectionService.cs KickPartyMemberAsync (host only, B68), just before partyRemove",
+                  "<name>: by <method> (OnKickSlotPressed = the party slot's X, OnKickMemberClicked = the friends row's X, "
+                  "Handle = the console, CheckJoinedMemberPoolAsync = fair play)"),
+    "partyGone": ("Controller/Party/Services/PartyMemberService.cs SyncFromSession (B68): the roster lost a member with no kick here",
+                  "<name>: the lobby service said they left or were removed | they became a spectator | missing from 2 party reads in a row, ..."),
+    "sessionLost": ("Controller/Party/Services/PartySessionService.cs (B68): the lobby service put this machine out of the party session",
+                    "removed from the session (...) | the session was deleted (...)"),
+    "sessionLeft": ("Controller/Party/Services/PartySessionService.cs LeaveAsync (B68): this machine's own code left (Leave, a quit, a join elsewhere, a recovery)", "host | guest"),
+    "linkClosed": ("Controller/Multiplayer/MultiplayerSetup.cs OnClientDisconnect (guest only, B68)",
+                   "by this machine | by the host, or timed out; then Netcode's own reason"),
     "partyCleared": ("Controller/Party/Services/RosterMarks.cs, what the Online list / party tree shows, a frame after it changes", ""),
     "testPurpose": ("Utility/Diagnostics/TestPurposeRun.cs Begin, from the editor's Play-time picker (2026-12-04)",
                     "multiplayer | performance | gamemodes | vessels | ai | play: what the tester said the run was for"),
     "stall": ("Utility/FrameStallWatch.cs", "<seconds>s in <scene>"),
     "stallContext": ("Utility/FrameStallWatch.cs", "what was loading"),
     "stallFrame": ("Utility/FrameStallWatch.cs + StallFrameMarkers.cs, one frame after the stall",
-                   "<marker> <ms> ms; ... the engine work the frozen frame was made of, longest first"),
+                   "<marker> <ms> ms; ... | scripts: <Type>.<Callback>() <ms> ms; ... what the frozen frame was made of, longest first"),
     "netConfig": ("Controller/Multiplayer/MultiplayerSetup.cs", "hash=<hex> prefabs=<n> <key>:<name> ... (B35)"),
     "manual": ("Utility/NetSessionConsoleCommand.cs", "whatever the person typed after `net mark`"),
     "offlineChosen": ("System/OfflineModeService.cs", ""),

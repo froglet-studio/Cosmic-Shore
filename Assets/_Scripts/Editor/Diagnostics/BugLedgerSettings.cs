@@ -42,6 +42,13 @@ namespace CosmicShore.Editor
                                                   "seen in the last 30 days.")]
         int maxAutoIssues = 150;
 
+        [SerializeField, Range(0, 240), Tooltip("Minutes between background checks for fixes Claude published " +
+                                                "(one git fetch of this machine's bugledger branch). The check " +
+                                                "runs when the editor opens, then after a script reload once " +
+                                                "this long has passed or as soon as a pull has moved HEAD; " +
+                                                "0 checks after every reload.")]
+        int fixSyncMinutes = 15;
+
         [SerializeField, HideInInspector] string sentFingerprints = "";
 
         // Note: closing an issue ALWAYS stamps it into BugLedger/local/resolved/ — the archive
@@ -53,6 +60,7 @@ namespace CosmicShore.Editor
         public int MinValidationPlaySeconds { get => minValidationPlaySeconds; set => minValidationPlaySeconds = Mathf.Clamp(value, 0, 300); }
         public int MinEditorSessionMinutes { get => minEditorSessionMinutes; set => minEditorSessionMinutes = Mathf.Clamp(value, 0, 120); }
         public int MaxAutoIssues { get => maxAutoIssues; set => maxAutoIssues = Mathf.Clamp(value, 10, 1000); }
+        public int FixSyncMinutes { get => fixSyncMinutes; set => fixSyncMinutes = Mathf.Clamp(value, 0, 240); }
         /// <summary>"id:regressions" of every open error this machine already sent or chose not to
         /// send, newline-separated — so the after-play question is asked once per new error,
         /// never again for the same one (<see cref="BugHuntAutoSend"/>).</summary>

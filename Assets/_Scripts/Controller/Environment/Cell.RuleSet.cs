@@ -82,6 +82,44 @@ namespace CosmicShore.Gameplay
             if (show) EnsureNucleusControlTint();
         }
 
+        Vector3? _movedNucleusCentre;
+        Renderer _movedNucleusLook;
+        MaterialPropertyBlock _nucleusBlock;
+
+        /// <summary>The nucleus's world centre: the cell's own, unless a mode moved it (<see cref="MoveNucleus"/>).</summary>
+        public Vector3 NucleusCentre => _movedNucleusCentre ?? transform.position;
+
+        /// <summary>
+        /// Carry the nucleus, its look and its control zone, to <paramref name="worldCentre"/>. For a mode whose nucleus
+        /// travels (Hotseat); call it on every peer. The cell, its membrane and its mass stay where they are.
+        /// </summary>
+        public void MoveNucleus(Vector3 worldCentre)
+        {
+            _movedNucleusCentre = worldCentre;
+            if (!nucleus) return;
+            nucleus.transform.position = worldCentre;
+            _nucleusBlock ??= new MaterialPropertyBlock();
+            if (!_movedNucleusLook) _movedNucleusLook = nucleus.GetComponentInChildren<Renderer>();
+            if (_movedNucleusLook) NucleusControlTint.TellCentre(_movedNucleusLook, _nucleusBlock, worldCentre);
+        }
+
+        /// <summary>
+        /// For a mode whose nucleus is the goal itself (Hotseat), beside <see cref="ShowControl"/>: while nobody holds it, it
+        /// glows white at <paramref name="freeGlow"/> times the cage's brightness, and its
+        /// holder's colour at <paramref name="heldGlow"/> times. 0 and 1 are the plain cage.
+        /// </summary>
+        public void ShowControlAsGoal(float freeGlow, float heldGlow)
+        {
+            ControlFreeGlow = Mathf.Max(0f, freeGlow);
+            ControlHeldGlow = Mathf.Max(0f, heldGlow);
+        }
+
+        /// <summary>The glow of an unheld nucleus, in white (0: it keeps its authored colours).</summary>
+        public float ControlFreeGlow { get; private set; }
+
+        /// <summary>The glow of a nucleus anybody holds (1: as authored).</summary>
+        public float ControlHeldGlow { get; private set; } = 1f;
+
         /// <summary>The domain whose hold glows brighter while <see cref="ShowsControl"/> (the escort's squad; Blue: none).</summary>
         public Domains ControlHighlightDomain { get; private set; } = Domains.Blue;
 
