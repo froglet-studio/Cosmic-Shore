@@ -35365,6 +35365,90 @@ MonoBehaviour:
     - shelf: GoesNowhereAllDayFlora
       config: GoesNowhereAllDay Flora Time
       id: b48b60b25c9a8fd5f447062ffc99b630
+  - Name: BackToTheStart
+    configs:
+    - shelf: BackToTheStartFlora
+      config: BackToTheStart Flora Charge
+      id: be5f6773434fdd201a313f98b6119a46
+    - shelf: BackToTheStartFlora
+      config: BackToTheStart Flora Mass
+      id: e5d7d01ff9cb36038adc66662d8b6fc1
+    - shelf: BackToTheStartFlora
+      config: BackToTheStart Flora Space
+      id: d37007317c05e7f37ef60c296b7589e9
+    - shelf: BackToTheStartFlora
+      config: BackToTheStart Flora Time
+      id: 7d07b4d731e5dbb1444a87132aaa5d6a
+  - Name: SweepingUp
+    configs:
+    - shelf: SweepingUpFlora
+      config: SweepingUp Flora Charge
+      id: 1193c91d0cdc4f2f34ed664aa4ada36b
+    - shelf: SweepingUpFlora
+      config: SweepingUp Flora Mass
+      id: f7d19d69aeaca5678c566c1c097a26c1
+    - shelf: SweepingUpFlora
+      config: SweepingUp Flora Space
+      id: 0d0ae14e931a2a5de1c71e153eae2051
+    - shelf: SweepingUpFlora
+      config: SweepingUp Flora Time
+      id: 487b898f9273a626731c105eaab0f381
+  - Name: WarmUnderneath
+    configs:
+    - shelf: WarmUnderneathFlora
+      config: WarmUnderneath Flora Charge
+      id: 27eeff1d5c2670c14cc773b43dbde77f
+    - shelf: WarmUnderneathFlora
+      config: WarmUnderneath Flora Mass
+      id: e5985b25989da752bb0b4a3aa3706f31
+    - shelf: WarmUnderneathFlora
+      config: WarmUnderneath Flora Space
+      id: 853b9ff64c3cef9e41fbb7190df8cf1d
+    - shelf: WarmUnderneathFlora
+      config: WarmUnderneath Flora Time
+      id: f87324af9343adf042199a3e492255ca
+  - Name: RatherNotBeEaten
+    configs:
+    - shelf: RatherNotBeEatenFlora
+      config: RatherNotBeEaten Flora Charge
+      id: 9deeb00995fd603cc0ef1e875dd7cd62
+    - shelf: RatherNotBeEatenFlora
+      config: RatherNotBeEaten Flora Mass
+      id: 2b8f2af7dcc5eef6f3e2cef5cbf40d9c
+    - shelf: RatherNotBeEatenFlora
+      config: RatherNotBeEaten Flora Space
+      id: 6c2499afa36eff60304349c616ebb762
+    - shelf: RatherNotBeEatenFlora
+      config: RatherNotBeEaten Flora Time
+      id: 42b66f969109336aeb54ec2e11200967
+  - Name: PullsWithoutShrinking
+    configs:
+    - shelf: PullsWithoutShrinkingFlora
+      config: PullsWithoutShrinking Flora Charge
+      id: 8b74f8b2d9b4d409c8a2783d1fa32a4c
+    - shelf: PullsWithoutShrinkingFlora
+      config: PullsWithoutShrinking Flora Mass
+      id: bbb1a9cffdfb9f6dec0bbefd393d2b0c
+    - shelf: PullsWithoutShrinkingFlora
+      config: PullsWithoutShrinking Flora Space
+      id: 4153c00f8d1adeace077f1f2e524b612
+    - shelf: PullsWithoutShrinkingFlora
+      config: PullsWithoutShrinking Flora Time
+      id: 6298e67236928e8d5068b2b338625394
+  - Name: DropsTheHeavyOnesFirst
+    configs:
+    - shelf: DropsTheHeavyOnesFirstFlora
+      config: DropsTheHeavyOnesFirst Flora Charge
+      id: 3b5ced3b641c1e88a33cd70ec632131d
+    - shelf: DropsTheHeavyOnesFirstFlora
+      config: DropsTheHeavyOnesFirst Flora Mass
+      id: 8f782da57c8b11245e15e91f52bcbca2
+    - shelf: DropsTheHeavyOnesFirstFlora
+      config: DropsTheHeavyOnesFirst Flora Space
+      id: dfad741eb71521c753e37123eafc2757
+    - shelf: DropsTheHeavyOnesFirstFlora
+      config: DropsTheHeavyOnesFirst Flora Time
+      id: b3a209e5cb4692ab09e5da9137ac0982
   - Name: Nested Gyroid
     configs:
     - shelf: NestedGyroidFlora
@@ -40476,6 +40560,18 @@ MonoBehaviour:
     Description: "The light you see set out long before you were born. Each element is its own plant."
   - Species: GoesNowhereAllDay
     Description: "The wave gets to the beach. The water never does. Each element is its own plant."
+  - Species: BackToTheStart
+    Description: "Everybody had some, and there is still one left. Each element is its own plant."
+  - Species: SweepingUp
+    Description: "Every one of them began as dust under somebody's bed. Each element is its own plant."
+  - Species: WarmUnderneath
+    Description: "Nobody has looked in yet. Each element is its own plant."
+  - Species: RatherNotBeEaten
+    Description: "None of them can run. Each element is its own plant."
+  - Species: PullsWithoutShrinking
+    Description: "Nothing in it gets any shorter, and yet it does. Each element is its own plant."
+  - Species: DropsTheHeavyOnesFirst
+    Description: "It carries everything, just not all the way. Each element is its own plant."
   - Species: Nested Gyroid
     Description: "Seven nested gyroid sheets woven together by fibres: a solid 3D lattice rather than one surface. Each plant is one octagon tile on every sheet; the colony buds into neighbouring tiles about every 30s."
   - Species: Borromean

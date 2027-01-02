@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f2a2b08c364aa77188cd2da607eb88, type: 3}
+  m_Name: DropsTheHeavyOnesFirstFlora
+  m_EditorClassIdentifier: 
+  faunas: []
+  floras:
+  - {fileID: 11400000, guid: 3b5ced3b641c1e88a33cd70ec632131d, type: 2}
+  - {fileID: 11400000, guid: 8f782da57c8b11245e15e91f52bcbca2, type: 2}
+  - {fileID: 11400000, guid: b3a209e5cb4692ab09e5da9137ac0982, type: 2}
+  - {fileID: 11400000, guid: dfad741eb71521c753e37123eafc2757, type: 2}

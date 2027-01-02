@@ -5562,6 +5562,17 @@ Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only
 3. **Tamarind**, **Bougainvillea** and **Chrysanthemum**: one tamarind pod is open and shows its seeds; look for it in the Space form.
 4. **Trillium** is six arms, three leaves behind and three petals before. Can the two be told apart in the Mass form?
 
+## 🔴 PullsWithoutShrinking, WarmUnderneath, BackToTheStart, SweepingUp, RatherNotBeEaten, DropsTheHeavyOnesFirst (2026-12-28)
+
+Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
+
+1. **PullsWithoutShrinking**: can you see that the rods keep their length and only slide?
+2. **WarmUnderneath**: is it an icy moon with a sea inside, and not a dreamcatcher?
+3. **BackToTheStart**: do the four pictures of the apple read in order?
+4. **SweepingUp**: do the new worlds sit in the lanes they have swept?
+5. **RatherNotBeEaten**: do the holly's spines read as a leaf's and not as an insect's legs?
+6. **DropsTheHeavyOnesFirst**: do the stones get smaller all the way to the sea?
+
 ## 🔴 DrinksThroughItsWalls, ThousandLittleWindows, OneNameTwoOwners, GoesNowhereAllDay, OneShotOnly, HotterAllTheWayDown (2026-12-28)
 
 Toybox > Spawn Matrix, each in all four elements. Drawn and checked offline only; never opened in Unity.
