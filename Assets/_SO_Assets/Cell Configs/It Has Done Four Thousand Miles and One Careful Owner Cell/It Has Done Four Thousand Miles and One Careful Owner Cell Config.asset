@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Done Four Thousand Miles and One Careful Owner Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Done Four Thousand Miles and One Careful Owner
+  Description: A great fat tyre with all its tread on, stood up in the sand with weed on it, and the core's in the hole, and there's an eel come right round the inside with its head out at the bottom and its tail out at the top. It's looked at a wreck. It's looked at a drain. It didn't like the drain. And then there was this. There's no corners. You can lie all the way round and hold your own tail. And it's got a bit of a grip on it, for the winter. There was a diver came, and he'd got a rope, he was tidying up. And it's put its head out, and it's done its mouth at him. It's only breathing. It always looks like that. And he's looked at the tyre, and he's got his little gauge out, and he's done the tread. It's legal. He's wrote it on his slate, and he's held it up. It was ever so pleased. He's put a bit of air in it, and he comes and does it every April.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2d0fab6e77123af3ddafe9e866d729df, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0e27b5ba79783e674c094d2452b81c6f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5000
+    RestlessExit: 4800
+    FrenzyEnter: 11800
+    FrenzyExit: 11200
+    RestlessEnterVolume: 51991200
+    RestlessExitVolume: 51988000
+    FrenzyEnterVolume: 52040600
+    FrenzyExitVolume: 52031000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been in There Three Weeks and It Has Got a List Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been in There Three Weeks and It Has Got a List
+  Description: A chick with its face out of an egg and its beak wide open, and the core's in the beak. It's just this minute got out. It's not even all out, it's only got the lid off. And it's started. It's dark in there, it's said, and it's all one room. It's said that there's been a draught. It's asked who's in charge. It says it's been turned over four times a day by somebody who never once said good morning. It wants to know what that noise was on the Tuesday. And there's its mum, and she's looked at it, and she's got eight more of them there and they've all just started to crack. It wants its tea. It hasn't got any hair, it says, look, it's all wet, it's a disgrace. And then the sun's come in at the shed door and it's gone right down its back. And it's stopped. It's said, oh. It's said, is that for me.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3b8f8e53cc35ce6c9028246789be69d3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fb857b424e997793f15c40e7eb5b2b9c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5800
+    RestlessExit: 5600
+    FrenzyEnter: 15900
+    FrenzyExit: 15300
+    RestlessEnterVolume: 30634200
+    RestlessExitVolume: 30631000
+    FrenzyEnterVolume: 30683600
+    FrenzyExitVolume: 30674000

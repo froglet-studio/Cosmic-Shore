@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Never Gone So Fast and It Is Every Other One Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Never Gone So Fast and It Is Every Other One
+  Description: The whole of the bottom of a wellington, toe one side and heel the other, with the zigzags and a number nine, and the core stuck on it, and a snail tucked in one of the gaps. It was asleep in there. She'd left them on the step. And it's gone up. And it's come down. And it's in the bit that doesn't touch, so it's all right, it's got its own door, and it's looking out, and there's grass going by. Up it goes. There's a road. Up it goes. There's a cow. It's never seen the top of a hill before, it'd heard there was one. It was eleven miles. And she's sat down on a wall at the finish and she's got her foot up on her knee, and she's looked at it. And it's looked at her, and it was grinning. She's got a sticker for it. It's done the coast path since, and the Pennines. It's on the left one. The right one's got a waiting list.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ad34d39e5e330d7614bfd297ab929040, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 60892115f4be95a0f354b887652267eb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6100
+    RestlessExit: 5900
+    FrenzyEnter: 16800
+    FrenzyExit: 16200
+    RestlessEnterVolume: 24932200
+    RestlessExitVolume: 24929000
+    FrenzyEnterVolume: 24980600
+    FrenzyExitVolume: 24971000

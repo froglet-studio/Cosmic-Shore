@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was Going to Be a Band but It Has All the Sticks Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was Going to Be a Band but It Has All the Sticks
+  Description: An octopus sat up behind a drum kit with the core for the big drum in the middle, and it's going at all of it. There's two snares and there's three toms and there's a cymbal out each side, and it's got an arm for every one and there's one left over for its squash. There was going to be four of them. There was a crab for the guitar and a sort of a flat thing that sang. And it said, I'll just do a bit at the front. That was in nineteen eighty eight. It's never come to the end. And they all got sat down, and then they got up and got married, and they've had children, and they bring them, they stand at the front with their hands over their ears. And last Wednesday it stopped. It just stopped. And you could've heard a pin. And it's looked at them all. And it's said, one two three four. They'd left the guitar at home.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 8e1d6026a65968a2a0ff2d325361d54a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: bea500c35026375648e14ff0b6adc3d8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 21dcc8a6151e617182b1f0a1b8d54ea3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7a9f4dbd293bd5ff469bef5563628360, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 15900
+    FrenzyExit: 15300
+    RestlessEnterVolume: 90591200
+    RestlessExitVolume: 90588000
+    FrenzyEnterVolume: 90640600
+    FrenzyExitVolume: 90631000

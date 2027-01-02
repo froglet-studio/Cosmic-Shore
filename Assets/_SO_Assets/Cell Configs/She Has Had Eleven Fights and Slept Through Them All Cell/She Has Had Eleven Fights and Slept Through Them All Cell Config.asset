@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Had Eleven Fights and Slept Through Them All Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Had Eleven Fights and Slept Through Them All
+  Description: One big boxing glove, with a thumb, and a lace, and the cuff at the top, and the core's in the fat bit, and there's a spider come up out of the cuff with four legs over the edge to see who it is. It's him. He's come back. He'd hung them up, he said that was that, he had his photo took. It was nine years. She's got it lovely in there. And they've offered him one more. So he's come in, and he's put his hand in, and there's a sort of a pause. And he's took it out, and he's gone and asked if he can borrow one. And he's gone in with one red one and one brown one. And there's this lad, and he's twenty-two, and he's thrown a big one and it's got as far as here. And there's a thread on it. She'd come to watch. He never found out what stopped it. They held up the old boy's arm. She waved.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9f2369a00b4a930e4a6e0165a8212974, type: 3}
+  Sky: {fileID: 2100000, guid: c723a4910bbf38c01f15a9c44bafbf92, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 05c4a9c1bfe8734182451c8e02d9e0e7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 003240bee95818363acef707e4f2e9af, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 16600
+    FrenzyExit: 16000
+    RestlessEnterVolume: 10863200
+    RestlessExitVolume: 10860000
+    FrenzyEnterVolume: 10911600
+    FrenzyExitVolume: 10902000
