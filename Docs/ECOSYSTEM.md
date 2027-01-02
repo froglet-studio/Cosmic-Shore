@@ -20355,6 +20355,16 @@ And six more, from a tortoise taken for a pie to a parrot on a stop sign:
 
 They ask for a tent with a long table in it, a floor with a fire at one end, a field with two captains on it, a street with nobody in it, a bus with a seat by the window, and a road by a school.
 
+And five more, from a cat licking the picture off a plate to a spider with a yo-yo:
+
+- **There Were Three People on That Bridge Before Dinner**: a dinner plate with a willow tree, a bridge and two birds on it and a cat licking it, and the core's the middle.
+- **It Is Lunch and It Has Been Lunch Since About Nine**: a kitchen clock with an octopus sat on it holding two arms out for the hands, and the core's the middle.
+- **It Says You Are a Forty but It Is Not Going to Tell Anyone**: a tape measure wound up flat with a snake's head on the end of it, and the core's in the middle.
+- **They Have Had to Send a Boy Round to Say It Is Sunday**: a church bell with a swallow's nest on the side of it, and the core's the clapper.
+- **It Came Back and Nobody Had Told Her That It Did That**: a yo-yo with a star on it and a spider holding the string, and the core's the middle.
+
+They ask for a shed with a flat roof, a kitchen with a wireless, a shop with a drawer of buttons in it, a tower with a ladder in it, and a web with a hole in it.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.

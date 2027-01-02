@@ -6242,6 +6242,17 @@ Never opened in Unity; flown in Amoebius (`Tools/Build/cell_kit/fly.py`). Menu_M
 4. **The Horsefly**: out through one cell of an eye and in through another. Do the stripes read from outside?
 5. **Nerves**: down one cable through its barrels. Can a wide vessel take them without scraping?
 
+## 🔴 There Were Three People on That Bridge Before Dinner, It Is Lunch and It Has Been Lunch Since About Nine, It Says You Are a Forty but It Is Not Going to Tell Anyone, They Have Had to Send a Boy Round to Say It Is Sunday, It Came Back and Nobody Had Told Her That It Did That (2026-12-25)
+
+Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
+
+1. **There Were Three People on That Bridge Before Dinner**: does it read as a plate with a picture on it, and do you see the cat?
+2. **It Is Lunch and It Has Been Lunch Since About Nine**: does it read as a clock, and do you see the octopus's two eyes and which of its arms are the hands?
+3. **It Says You Are a Forty but It Is Not Going to Tell Anyone**: does it read as a tape measure, and do you find the head and the tongue?
+4. **They Have Had to Send a Boy Round to Say It Is Sunday**: does it read as a bell, and do you see the nest and the swallow coming in?
+5. **It Came Back and Nobody Had Told Her That It Did That**: does it read as a yo-yo, and do you see the spider and the string?
+6. In each: does the round start with every pilot in clear air, with one pilot and with nine?
+
 ## 🔴 It Won Second Prize and It Has Walked Home With It, He Told It About His Brother and It Has Not Interrupted, It Has Come Down on Its Edge Because It Wants to See, There Has Been No Trouble Since but It Has Been Very Damp, It Has Tried All Four and It Is Going to Have a Word, It Can Only Say the One Word but It Says It Very Well (2026-12-25)
 
 Seen in Amoebius, never opened in Unity. Toy Box, Cell Selector.
