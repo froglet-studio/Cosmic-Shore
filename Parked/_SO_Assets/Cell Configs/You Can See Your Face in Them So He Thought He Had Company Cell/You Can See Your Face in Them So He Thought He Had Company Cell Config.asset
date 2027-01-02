@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Can See Your Face in Them So He Thought He Had Company Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Can See Your Face in Them So He Thought He Had Company
+  Description: There is a bird and he is brown and he is a bit round, and nobody has ever turned to look. And he goes about under the ferns by himself. And there was a lady had been, and she had stopped a day, and she had left him nine eggs and she had gone. And they were green, and they had got a shine on them like a new car. And he had sat down. And he had looked, and there was somebody in there. There was a chap, he had got a kind face. And he had said good evening. And the chap had said it as well, you could see him. And he had thought, well, that is nice. And he had told him about it. He had told him all of it, he had told him about the lady. And there were nine of them and they were all listening. They had all got the same look. And it was twelve nights and it was raining, and he had never talked so much in his life. And there was one of them went. It had got a crack in it. And he had been beside himself, he had said, are you all right in there, hold on, can you hear me. And the front had come off. And there was a small one, it was brown, it was a bit round, and it had got a kind face. It had said good evening. Fly in under the ferns, over the shine, between the eggs, round the core, and look at yourself.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 97f305b57e6d1d984b376d71d7e439d8, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d2814219a267b588dbb5ec791d010bdb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0d0b4f98b901989b3fb2847f5a1182ae, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 12700
+    FrenzyExit: 12100
+    RestlessEnterVolume: 17033200
+    RestlessExitVolume: 17030000
+    FrenzyEnterVolume: 17091600
+    FrenzyExitVolume: 17082000

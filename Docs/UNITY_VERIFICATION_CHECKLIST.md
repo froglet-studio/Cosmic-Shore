@@ -46612,6 +46612,26 @@ Flown in Amoebius with `fly.py`, never in Unity.
 - [ ] Pixie Cups, Mistletoe, Liverworts, Whistling Thorns and The Avenue in a voyage: all are a little over 11,000 prisms, so they
       are thinned there. Check that they still read.
 
+## 🔴 Twelve forests, He Can Not Go Up but He Can Go Along a Good Long Way to It Is a Very Small Bit of Wood and It Is a Very Big Door (2026-12-27, `claude/forest-cells-224`, NOT RUN IN EDITOR)
+
+Data only, no new C#: `Tools/Build/cell_kit/cells/{dracowood,tinamouwood,pittawood,treeviperwood,tokaywood,origamiwood,clothespropwood,monkeypodwood,antbirdwood,crestedtitwood,loftladderwood,doorwedgewood}.py`.
+Flown in Amoebius with `fly.py`, never in Unity.
+
+- [ ] Toy Box, Cell Selector: each of the twelve builds with its own sky, core, wall and motes, and nothing stands inside the core
+      or outside the membrane.
+- [ ] He Can Not Go Up but He Can Go Along a Good Long Way: in between the ribs, under the wing, round the core, and off the end.
+- [ ] You Can See Your Face in Them So He Thought He Had Company: in under the ferns, over the shine, between the eggs, round the core, and look at yourself.
+- [ ] He Has Got Every Colour On and He Lives in the Dark: in over the leaves, up to the light, down the front of him, round the core, and hop.
+- [ ] She Puts Herself Away Every Night and She Does It Neatly: in over the branch, through the loops, one and two and three, round the core, and budge up.
+- [ ] He Shouts His Own Name in the Night in Case He Forgets It: in up the wall, under the toes, round the core, and say who you are.
+- [ ] It Was a Tree and Then It Was Flat and Then It Was a Bird: in under the wing, along the fold, up the neck, round the core, and pull.
+- [ ] If That Goes Then Everything Goes: in along the line, under the sheets, up the prop, round the core, and hold on to your hat.
+- [ ] It Shuts All Its Leaves When It Rains So You Can Have Some: in under the edge, up along the boughs, through where it has shut, round the core, and put your tongue out.
+- [ ] He Has Never Eaten One and People Will Keep Asking: in along the road, round the root, over the bridge that they have made, round the core, and jump.
+- [ ] It Does That on Its Own and She Has Tried Water: in past the point, down the squares, round the strap, round the core, and leave it.
+- [ ] There Is a Light On up There and Nobody Left It On: in through the square, up the rungs, under the rafters, round the core, and mind your head.
+- [ ] It Is a Very Small Bit of Wood and It Is a Very Big Door: in at the gap, over the wedge, along the light, round the core, and leave it open.
+
 ## 🔴 Twelve forests, This Is the Nine Hundred and Eleventh Go to There Is Plenty of Room If Everybody Moves Up (2026-12-27, `claude/forest-cells-223`, NOT RUN IN EDITOR)
 
 Data only, no new C#: `Tools/Build/cell_kit/cells/{kendamawood,quoitwood,milkingstoolwood,bootjackwood,trojanhorsewood,carpenterbeewood,shieldbugwood,pergolawood,scythewood,deathwatchwood,dibberwood,troughwood}.py`.

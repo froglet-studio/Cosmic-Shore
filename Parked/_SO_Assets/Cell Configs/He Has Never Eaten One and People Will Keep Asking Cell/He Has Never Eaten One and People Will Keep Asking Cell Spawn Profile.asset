@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: He Has Never Eaten One and People Will Keep Asking Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 21185b9e11e09ba61d23d1281f2f3bf8, type: 2}
+  - {fileID: 11400000, guid: 11c09d0983908efbac7e89aa2892038b, type: 2}
+  - {fileID: 11400000, guid: a2f8d01ce881e5cad16955ef5098f374, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: c0ec701e5007f832e9f0ecdea9e8a84e, type: 2}
+  - {fileID: 11400000, guid: 876051fe9b44e704acc5d52fd0129553, type: 2}
+  - {fileID: 11400000, guid: 77567f83e6d5f5505fa7803631879283, type: 2}
+  - {fileID: 11400000, guid: 4467f700aaa8799db2cc64addb0ed710, type: 2}
+  - {fileID: 11400000, guid: 080e47c98f958608382cb44cfe49eade, type: 2}
+  - {fileID: 11400000, guid: 2da057774b084d6083edda8518a9d320, type: 2}

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Does That on Its Own and She Has Tried Water Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Does That on Its Own and She Has Tried Water
+  Description: There was a bird and her hair went up. It went up in a point. And she had tried water, she had tried sitting on it. And they had all of them been told to look smart as there was a photograph. And there were the coal tits and the marsh tits, they had got it flat, it was as if it had been painted on. And her mum had said, can you not do something with it. And she had gone to a stoat, he did a dry cut. And he had walked all round her. And he had put his scissors down. And he had said, I am not touching that. And she had said, please. And he had said, no. And he had got a bit of glass and he had held it up at the back. And she had never seen the back. It had got squares on, it was black and it was white, it was like the floor in a palace. And she had looked and she had looked. And he had said, who do you know that has got one. And she had said that she did not know anybody. And he had said, well then. And she had gone back. She was late and there was a row, they were all lined up on the wire. And it was grey and it was raining and it was all just small brown birds. And there is one bit in that photograph that you look at. They have got it on the stairs. Fly in past the point, down the squares, round the strap, round the core, and leave it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a5bbe936e135d59a21dd543ef7e33188, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d0ce4380399d92b189011e035e0a35e7, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b78eacc0fd70a016591a4beda11c4746, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: be119dcb553fa9ef55096568addc5812, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 11000
+    FrenzyExit: 10400
+    RestlessEnterVolume: 11841200
+    RestlessExitVolume: 11838000
+    FrenzyEnterVolume: 11891600
+    FrenzyExitVolume: 11882000

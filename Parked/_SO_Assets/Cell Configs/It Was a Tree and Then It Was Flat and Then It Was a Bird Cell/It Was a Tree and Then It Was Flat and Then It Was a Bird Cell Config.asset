@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was a Tree and Then It Was Flat and Then It Was a Bird Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was a Tree and Then It Was Flat and Then It Was a Bird
+  Description: There was a tree and it used to have birds in. And then it was cut down, and it was boiled, it does not like to talk about that. And then it was a sheet of paper, and it was quite flat, and it was so white, and there was not one thing on it. And it had gone in a drawer. And there was a girl in a bed and she had got a tray. And she was doing them for a wish, you had to do a thousand. And she was up to nine hundred and ninety nine, and there was not any more paper. She had used the menus. She had used the bill. And there was a night nurse called Tam and she had gone right down to the bottom, it was a drawer nobody went in. And she had folded it. And it had hurt. It had said, what are you doing, I am flat. And she had folded it that way and she had folded it this way. She was very slow by then. And she had pulled, and it had come up at the two sides. It had looked round. It had said, oh. It had said, oh, I know this. And there was the window, and there was a tree, and there was a bit of room in it. And nobody has got the wish written down. But she was out in the yard with her coat on, it was the May. And she was throwing them, and they went. Fly in under the wing, along the fold, up the neck, round the core, and pull.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 309b428a34f51c34a28ce71786daab3a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6cb5b189be588f7f59d1e3b84928ea7b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 80e181424a11d70425c28f8d93c08888, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 10700
+    FrenzyExit: 10100
+    RestlessEnterVolume: 22188200
+    RestlessExitVolume: 22185000
+    FrenzyEnterVolume: 22236600
+    FrenzyExitVolume: 22227000

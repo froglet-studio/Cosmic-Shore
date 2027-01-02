@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: He Can Not Go Up but He Can Go Along a Good Long Way Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 54a28c366cd17d401b6eb909ed971876, type: 2}
+  - {fileID: 11400000, guid: b2457bd45d1eb577f3f2a6f0f668cf9b, type: 2}
+  - {fileID: 11400000, guid: 809d97e9f773903baa7ef5a945f70c1b, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 251e01a505b487fe7c876d34f25220ad, type: 2}
+  - {fileID: 11400000, guid: a60bc638972b1fbbad4abbbabb42a68c, type: 2}
+  - {fileID: 11400000, guid: b61302b79a650263252c06fd03c01dd0, type: 2}
+  - {fileID: 11400000, guid: 93547d74b15d64777baaa8ec5054d9eb, type: 2}
+  - {fileID: 11400000, guid: 87645c957085d8713811681af48d0007, type: 2}
+  - {fileID: 11400000, guid: 84b1ce7ab5a7192ab36b03ac13a7a35e, type: 2}

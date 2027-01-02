@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Shuts All Its Leaves When It Rains So You Can Have Some Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Shuts All Its Leaves When It Rains So You Can Have Some
+  Description: There was a tree and it was as wide as it liked. And they all used to come and be under it. There was the school had its lessons there, and there was a man who did hair. And it was the only bit of shade for eleven miles. And they had said how kind it was. And there was a small thing in the grass, it was only a daisy sort of a thing, and it had never said. And there was one time it had been dry for a year. And there was a cloud coming, it was a big black one, and they had all run in under the tree, there were the goats, there was the whole of the school. And the daisy had said, it is all right for them. It had said it under its breath. It had said, it never gets down here, does rain. And the tree had heard. And it had thought about it. It was going to look a bit odd. And it had shut. It had shut the lot, it was nine million of them, it was like somebody closing a book. And it had come down like a tin bath. And there was a man with half of a hair cut. And there were eighty children, and they were stood there with their mouths open. And they had started to dance. And it does it every time. And you want to see that daisy. Fly in under the edge, up along the boughs, through where it has shut, round the core, and put your tongue out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0c1e043c2172cb7b8d97a8cd8734cdb2, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c0bc443a6bcfa297c2289ba87aad386a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b179d1d62f91c81707fdf79d2f2ad782, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 12300
+    FrenzyExit: 11700
+    RestlessEnterVolume: 12885200
+    RestlessExitVolume: 12882000
+    FrenzyEnterVolume: 12934600
+    FrenzyExitVolume: 12925000

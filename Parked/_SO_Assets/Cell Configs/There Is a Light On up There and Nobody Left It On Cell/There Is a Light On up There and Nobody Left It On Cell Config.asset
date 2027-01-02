@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is a Light On up There and Nobody Left It On Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is a Light On up There and Nobody Left It On
+  Description: There was a square in the ceiling and nobody ever went up. It was where they put it. There was a cot up there and there was a tent, and there was a box that just said misc. And there was a light and it was on. And he had looked up at it off the landing, he was called Raf, he had said, who is up there. And his mum had said, nobody, it is the switch. And his gran had gone in the spring. And there was the pole and he had got it on the hook and it had come down, it was like a giraffe having a drink. And he had gone up. He had done it on his hands and knees. And it was warm, and it was all gold, and it smelled of paper. And there was a hamster up there. They had had a card up about him. And he had got a bed made in a hat. It was her hat. And he had got his cheeks full, and he had looked at Raf. And he had put it out on the floor, all of it, it was in a row. There was a button and there was a hair grip, there was one of her mints. And there was a ticket for the pictures and it was two, it was the front row. And they had both looked at it for a bit. And his mum was stood at the bottom. And he had said, you had better come up. And they put the light on for him now. Fly in through the square, up the rungs, under the rafters, round the core, and mind your head.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fa7ec4c53734bbe99cc58a9bf1dd2e8b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b33e3b88198db1d46a9a4c02af74ed3c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 12500
+    FrenzyExit: 11900
+    RestlessEnterVolume: 36403200
+    RestlessExitVolume: 36400000
+    FrenzyEnterVolume: 36451600
+    FrenzyExitVolume: 36442000

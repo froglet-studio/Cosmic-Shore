@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Puts Herself Away Every Night and She Does It Neatly Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Puts Herself Away Every Night and She Does It Neatly
+  Description: There was a snake and she was green, and she was very particular. And she used to hang herself up. She would go over the branch, and then back over, and there were four loops, and they were all the same. And then she put her head in the middle, she put it down like a hat. And she did not go out. She did not have people in. And they said on the next branch that she was dangerous. And she was. And it was the wet, and there was a frog had come up in the dark, he had not got his glasses. And he had felt about, and there was a nice smooth bit. And he had sat on it. And he had said, budge up, love. And she had opened the one eye. And nobody had ever called her that. And he had said that it was a shocking night. And he had told her about his feet. And she could have done it, she had only got to lean. And he had fallen asleep, and his mouth was open. And it was warm just there, it was where he was. It was about as big as a plum. And she had not moved, not until it was light, she had got a cramp. And he had said, well, I must get on. And he had gone. And there was the branch. And she had done it again that night, and there were three loops, and there was a gap. Fly in over the branch, through the loops, one and two and three, round the core, and budge up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9406a77679509d39345fd740f7776096, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 0c1e043c2172cb7b8d97a8cd8734cdb2, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 78397a273e678e50f96854b5d1624d77, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1050aa92ceab2ce98abab04171c7d916, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 11800
+    FrenzyExit: 11200
+    RestlessEnterVolume: 30642200
+    RestlessExitVolume: 30639000
+    FrenzyEnterVolume: 30692600
+    FrenzyExitVolume: 30683000

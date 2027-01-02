@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is a Very Small Bit of Wood and It Is a Very Big Door Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is a Very Small Bit of Wood and It Is a Very Big Door
+  Description: There was a door and it was twelve foot high and it was oak, and it liked to be shut. It did it by itself. It had got a bang on it like a gun. And it was the door to the hospital, it was the one at the side. And there was a bit of wood off a crate. And it had been cut on the slant, and somebody had kicked it under. And the door had pushed. And the bit of wood had said, no. It had said it quite quietly. And it was a wind, it was in January, and the door had got all of the wind behind it, it had leaned on that bit of wood with everything that it had got. And it had gone in a bit. And it was only a bit. And it had said, there is somebody coming. And the door had said that there was not. It was gone two. It had said, they have all gone home, you daft stick. And it had slid, it was an inch. It had got its feet against a tile. And there was a man coming up the hill in the snow, he was running. He had got his slippers on. They had rung him up. And he had come round the side, they had locked the front. And there was a bit of a light, it was about as wide as your hand. And he had gone through it. He was in time. And she is called Joy. And that door is on a hook. Fly in at the gap, over the wedge, along the light, round the core, and leave it open.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4c328702ea57f4b91f75f44a3a8846af, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a4d1f4a5f80591ab10d14086cd18a79d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 13200
+    FrenzyExit: 12600
+    RestlessEnterVolume: 30966200
+    RestlessExitVolume: 30963000
+    FrenzyEnterVolume: 31016600
+    FrenzyExitVolume: 31007000

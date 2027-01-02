@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: If That Goes Then Everything Goes Cell Config
+  m_EditorClassIdentifier:
+  CellName: If That Goes Then Everything Goes
+  Description: There was a stick with a fork at the end of it and it held up the line. And that was not much of a thing to say at a party. And it was in the yard. And there was a street with forty yards, and on a Monday they were all out, they were like ships. And there was a Mrs Dunne at the end and she did not put any out. And it was not said. They had seen it. There was one shirt used to be, it was a big one, it was a blue check. And it had been the war. And the prop could see right over. And it was a Monday and it was blowing, it was a real drying day. And there was a gust, and it had let go. It had never let go in its life. And it had all gone up, it was a whole week, it was sheets and it was the long johns of Mister Kelly, and it went over the wall and over the next one. And it had come down on her. She was sat there on the step. She had come out from under a sheet with a sock on her head. And there were nine of them come over the wall after it. And they had all stopped. And she had started to laugh, and she could not stop, and somebody had put the kettle on. And there is a shirt on the end now of a Monday. They take it in turns to wear it. Fly in along the line, under the sheets, up the prop, round the core, and hold on to your hat.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e14a0931a4ded76b4926811d92e7d636, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b3dadcd7964e81e692e5e885ec892b0b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e4ce93ba957d1676e6f3c9ec7aa4d2f0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 13100
+    FrenzyExit: 12500
+    RestlessEnterVolume: 22108200
+    RestlessExitVolume: 22105000
+    FrenzyEnterVolume: 22156600
+    FrenzyExitVolume: 22147000

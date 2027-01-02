@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Shouts His Own Name in the Night in Case He Forgets It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Shouts His Own Name in the Night in Case He Forgets It
+  Description: There was a gecko and he lived behind a picture of a lady. And every night at ten he would come out on the wall and he would shout it. He would say, tok kay. He would do it seven times, and he had run down by the end like a clock. And it was his name. And there was a person in the bed. She had come on her own, it was for the work, and there was not one single person in that whole town that knew what she was called. They called her miss. And she had got a pillow over her head. And there was the one night and he had done it, and it was five, and then it was six, and then he had stopped. And she had lain there. And she had waited for it. And she had taken the pillow off. And he was up there on the wall, he had got his mouth open, and nothing had come. He had gone and forgotten it. And he had looked at her. And she had sat up, she had said it. She had said it quite loud, tok kay. And he had been ever so relieved. And he had put his head on one side, he was waiting. And she had looked at the door. And she had said, it is Ngozi. And he does the seven now, and there is a bit of a gap, and then he does one more. It is not quite right but he is getting it. Fly in up the wall, under the toes, round the core, and say who you are.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bd9f7596742fc5e7fd12de153f270d8a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bda5d13ba6002ac52b3cd81ec184c6ae, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 14838200
+    RestlessExitVolume: 14835000
+    FrenzyEnterVolume: 14894600
+    FrenzyExitVolume: 14885000

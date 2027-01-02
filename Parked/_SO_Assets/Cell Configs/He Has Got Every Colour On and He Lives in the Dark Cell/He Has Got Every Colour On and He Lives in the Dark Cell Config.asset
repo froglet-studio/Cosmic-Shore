@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Got Every Colour On and He Lives in the Dark Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Got Every Colour On and He Lives in the Dark
+  Description: There was a bird and he had got a blue one on and a green one, and he had got a red bit that went right down the front. And he lived where it was black. And he hopped. He went about under the leaves, turning them over. And he had thought that he was brown. Nobody had ever said. And there was a man had come eleven thousand miles to have a look at him, he had sold his car. And he had sat in a wet bush for nine days. And he had seen a foot. And there was a storm on the tenth, and there was a tree went, it was one of the great big ones. And it had left a hole in the roof. And it was the first time in two hundred years, and there was a bit of sun had come right down like a pole. And there was the bird, he was crossing over. And he had stopped in the middle, he had looked down at himself. And he had said, whose are these. And he had turned round to see the back. And there was a noise in the bush. And there was a man in there and he was crying, he had got his hat in his mouth. And he had not got his camera out. He never did. And he had walked home, it took him until March. And he says that it was sort of a brown one. Fly in over the leaves, up to the light, down the front of him, round the core, and hop.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 50dfbb6874e3c54a428b514a3b979a10, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2558f0b748271a87c243693186b2702d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 13400
+    FrenzyExit: 12800
+    RestlessEnterVolume: 33396200
+    RestlessExitVolume: 33393000
+    FrenzyEnterVolume: 33448600
+    FrenzyExitVolume: 33439000

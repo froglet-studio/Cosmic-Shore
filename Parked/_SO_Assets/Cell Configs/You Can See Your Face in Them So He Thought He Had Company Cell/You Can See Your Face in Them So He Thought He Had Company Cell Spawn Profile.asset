@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: You Can See Your Face in Them So He Thought He Had Company Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 9c18c7d49f9d89ede3bbfa8a6c649d68, type: 2}
+  - {fileID: 11400000, guid: 6778d3070912466fcf51e3d32b6758d1, type: 2}
+  - {fileID: 11400000, guid: ee95115892526ea0e9a56ad73c367f32, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 78e90ca6341069457863ced825db1f5e, type: 2}
+  - {fileID: 11400000, guid: f95c21a531ab94ed87cd64d81dd3e90f, type: 2}
+  - {fileID: 11400000, guid: 8337aacb9d69ac6da1a0657c039a9521, type: 2}
+  - {fileID: 11400000, guid: c763324b799c7ec6b919ae6f55ea353f, type: 2}
+  - {fileID: 11400000, guid: bcbe3f2eb481bc88279cbdaeea3a0031, type: 2}
+  - {fileID: 11400000, guid: 909a79cdfaf7b5c2e417c46abf7858bc, type: 2}
