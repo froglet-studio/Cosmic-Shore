@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Been a King in the Spring and Now He Did the Meat Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Been a King in the Spring and Now He Did the Meat
+  Description: He was ten, and his dad did ovens. And there was a priest, and he had a look at him, and he said, do you know who you look like. And he taught him to do bowing, and he taught him which fork. And he took him to Ireland, and he said, this is the lost one, he got out of the tower. And they said, is he. And they had not got a crown. So they borrowed one off a statue, and it was a bit big. And they picked him up so that everybody could see, and a very tall man had him on his shoulders. And he had some coins made, and his face was on them. And then they all went to England and there was a battle. And they had got two thousand Germans, and the rest of them had not got any shoes. And it was three hours. And they lost. And the real king came to have a look at him. And he was only little. And he said, well, it was not his idea. And he said, can he cook. So they put him in the kitchen. And there was a big fire, and there was a long pole, and it had got nine geese on it, and he had to turn the handle. And he did it all day, and his front was hot and his back was cold. And one time some lords came for their dinner. And they had been the ones who carried him. And he brought them their gravy.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: deeb31c205de14f443b39515387ede69, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: beab29dd2806326eb0a6208a0e1c01f4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 57422aefa0a5359f044ce96b450dd36e, type: 3}
+  Sky: {fileID: 2100000, guid: 680803ae8e7b0c5e63d36d53f55fdfbe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6438ca306fdfbeafc6ad31ad393c0bbb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e2b7826e18c8a1e475f3787d3e107c45, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 9700
+    FrenzyExit: 9100
+    RestlessEnterVolume: 59040200
+    RestlessExitVolume: 59037000
+    FrenzyEnterVolume: 59086600
+    FrenzyExitVolume: 59077000

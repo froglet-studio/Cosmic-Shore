@@ -17,7 +17,7 @@ SEED = 2011
 NAME = "It Comes In on the Second Verse"
 DESCRIPTION = "A dog in a big white ruff, in the best box at the opera, with its paws up on the edge and the core for its programme. She comes every year. And she'll not leave it at home, it frets. So it's got a ticket. And it's been as good as gold, it's sat through all of the first half, and there was a horse in that. And then the big one's come on, the lady, and she's took a breath. And it's took a breath. And it's come in with her. And it's a bit flat. And the conductor's turned round to see who it was, and he's given it another eight bars."
 SUBJECT = "A small dog in a ruff in a box at the opera, howling along with the soprano."
-PARTS = {"nucleus": "Iris", "membrane": "Geese", "cytoplasm": ("Spark", "even"), "sky": "Pleats"}
+PARTS = {"nucleus": "Fromthetop", "membrane": "Geese", "cytoplasm": ("Spark", "even"), "sky": "Heknowstheway"}
 ORIGIN = {
     "maker": "a living dog with a season ticket",
     "today": "a lady with opera glasses",

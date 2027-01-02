@@ -172,7 +172,7 @@ SHOTS = {
     "cloud": eye(at(-1020, -80, 420), at(-200, -80, 560), 104),
     "back": eye(at(560, 260, -930), at(0, 40, 0), 108),
 }
-PARTS = {"nucleus": "Rockets", "membrane": "Spillikins", "cytoplasm": ("Herebe", "streams"), "sky": "Nearlycalm"}
+PARTS = {"nucleus": "Rockets", "membrane": "Thisoneisoverdue", "cytoplasm": ("Herebe", "streams"), "sky": "Nearlycalm"}
 FLORA = [
     {"species": "PricklyPear", "element": "Charge", "count": 3, "cap": 4, "sites": W.LEDGE, "scale": 0.35},
     {"species": "Banksia", "element": "Space", "count": 3, "cap": 4, "sites": W.CLIMB, "scale": 0.35},

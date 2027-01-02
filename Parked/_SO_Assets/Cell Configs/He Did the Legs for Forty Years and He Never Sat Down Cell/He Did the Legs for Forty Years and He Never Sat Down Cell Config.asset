@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did the Legs for Forty Years and He Never Sat Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did the Legs for Forty Years and He Never Sat Down
+  Description: He did a gross a day, that is a hundred and forty four. He did them in the wood where the trees were, there was no sense in carrying a tree. And he had a tent, and he had a kettle. And there was a cart came on the Friday and took them off. And he did not think about it. They went round a corner. And he had a log that he sat on. And there was one Friday that the man had got a bad arm, and he said, could you come in with them, and he had gone in. There was a shed with a lot of people in it. And there was a boy, and he had one of the legs. He knew it. It was a Tuesday one, it had been raining. And the boy put it in a hole. And he put in another three. And there was a woman who had got the back of it, all sticks, like a fan. And they put it down on the floor in front of him. And it stood there. It had got its arms out. And he said, so that is what they are for. And they said, go on. And he took his hat off. And he turned round, and he let himself down. He had his eyes shut. And it had got him. It had got him all the way up the back. And nobody said anything, there was a saw stopped. And he sat there. He was a long time. And he said, I would have done them nicer. Fly in over the arm, between the sticks, round the core, and sit down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cc479db556b6aa40b3a77741ea162d34, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 18c702b75c3af86e27145fde39333942, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f317b5083beb2125ba9e715abee67af2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 8100
+    FrenzyExit: 7500
+    RestlessEnterVolume: 48999200
+    RestlessExitVolume: 48996000
+    FrenzyEnterVolume: 49046600
+    FrenzyExitVolume: 49037000

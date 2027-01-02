@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Supposed to Look Like That Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Supposed to Look Like That
+  Description: It had got its hair in its eyes. It was all top, there was nothing at the bottom, and the sheep were going in and out of it like a shop. So he has come with a billhook. It was his father's. And people stop the car, and they say, what are you doing to that poor hedge. He is very polite about it. He leaves a bit on, look, like a strap, that is as thick as your thumb. It only needs that much. And you lean him over, and he lies down on the next one, uphill, always uphill, and he thinks he is dead for about a month. And in the spring he comes up all the way along. Every one of them. You could not get a mouse through it. Somebody did this hedge before him and somebody did it before that, and you can see where, there is a fat bit, lying down, with moss on it, and that is from about eighteen ninety. He has his dinner on that. He says good morning to it. Fly up along the plait, all the way round the light, to where the wild bit is, and do not say that it looks sore. He has heard that one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 741745bb10178a341bc156ebd7098e02, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: edf30fb23e6397796fa9b19c94924cc2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cbbd9d0fb1d3083350ac990c807ef5a2, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fbf0a4b54025936281f8827815819c4d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 18933ab6f70f2f8d61bfae56c4d476ef, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 11005200
+    RestlessExitVolume: 11002000
+    FrenzyEnterVolume: 11052600
+    FrenzyExitVolume: 11043000

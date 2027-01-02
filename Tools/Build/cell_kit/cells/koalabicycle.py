@@ -17,7 +17,7 @@ SEED = 1586
 NAME = "It Flagged Down a Bicycle"
 DESCRIPTION = "They don't drink. That's what it means, the name, somebody told me, it means no drink. They get it all out of the leaves. But it was forty-four degrees that week, and there wasn't any in the leaves. And there's some people coming down the hill on bicycles, and there's one sat in the middle of the road. So they stopped. They thought it'd go away, that's what they do, they go up a tree. It came towards them. It walked up to the first bicycle and it put its hand on the wheel and it climbed up the front of it, and it looked her in the face. She'd got a bottle. She tipped it up, and it took hold of it. It took hold of her hand as well. It had the lot. It had his too. They're all just stood there in the sun with their helmets on and nobody's saying a word. You could hear it swallowing. And then it got down and it went off into the trees, and nobody's going to believe them."
 SUBJECT = "Thirsty koala stopping cyclists in a heatwave near Adelaide and drinking from a water bottle, bicycle wheel."
-PARTS = {"nucleus": "Nohurrying", "membrane": "Motorworks", "cytoplasm": ("Zipalong", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Movealongplease", "membrane": "Motorworks", "cytoplasm": ("Zipalong", "even"), "sky": "Hearth"}
 ORIGIN = {
     "maker": "a living koala, and a bicycle",
     "today": "somebody who hadn't had a drink since Tuesday",

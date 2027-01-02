@@ -17,7 +17,7 @@ SEED = 1968
 NAME = "It Is a Pig and It Does Not Like Mud"
 DESCRIPTION = "There's a farm in Yorkshire and they've had some piglets, there's six. And it's rained. And they've let them out and there's five gone straight in, up to here. And there's one stood on the step. And it's put one foot out and it's looked at it, and it's took it back. And it was shaking. And they've said, it's a pig. And they've had a think. And somebody's got some key rings with little wellingtons on. And they've took them off the key rings and they've put them on it. All four. And it's had a look at each one. And it's stepped off the step. And it's gone splosh. And it's looked at everybody. And it's gone splosh again. And it was the last one in for its tea. And they're all sat there filthy, and it's got clean feet."
 SUBJECT = "A piglet afraid of mud that was given four small wellington boots, on a farm in Yorkshire."
-PARTS = {"nucleus": "Agate", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Pencil"}
+PARTS = {"nucleus": "Agate", "membrane": "Threemoretogo", "cytoplasm": ("Drop", "even"), "sky": "Notoverinthestalls"}
 ORIGIN = {
     "maker": "a living pig in boots",
     "today": "somebody with some key rings",

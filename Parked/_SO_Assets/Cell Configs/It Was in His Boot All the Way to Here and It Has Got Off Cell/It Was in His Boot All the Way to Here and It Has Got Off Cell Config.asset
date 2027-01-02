@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was in His Boot All the Way to Here and It Has Got Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was in His Boot All the Way to Here and It Has Got Off
+  Description: It was four hundred miles. And there was only the one tune. And he had picked it at the side of the road on the first morning, a handful, and he had said sorry to it. And he had put it in. And it had thought that it would be the end of it. And it was dark in there and it was very warm. And there was a thump. And there was another one. And it held him up. And there was a hill, and there was a river with ice at the edges, and there was a day when he was carrying somebody else. And it could tell. It was a good heavy day. And at night he took his boots off and he put them near the fire, and he talked. He talked to the left one. And he told it about a dog, and a gate, and somebody at the gate. And there was one morning that he did not have to get up. They had got to where they were going. And he sat down on a stone. And he shook it out. And there was one bit in there, down in the toe, and it was still green. And he pressed it in, by the side of the road, with his thumb. And he said, you walk from here. And it has. It goes about a yard a year. It has nearly got to the gate. Fly in at the top past the laces, round the core, and out by the hole in the toe, in step.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7ede4b0e4bf86aae0cb95a1e2ec1cc9b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1f398cfd85bc9d9ef96c2f3c66af2d98, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 8100
+    FrenzyExit: 7500
+    RestlessEnterVolume: 20715200
+    RestlessExitVolume: 20712000
+    FrenzyEnterVolume: 20762600
+    FrenzyExitVolume: 20753000

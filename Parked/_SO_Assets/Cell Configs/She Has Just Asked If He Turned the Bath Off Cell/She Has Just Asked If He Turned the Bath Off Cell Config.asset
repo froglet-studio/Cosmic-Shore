@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Just Asked If He Turned the Bath Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Just Asked If He Turned the Bath Off
+  Description: The core is a bubble. It is one of the small ones. It took them three days to get up here. They had soup in a hut, and they lost a glove, and he carried the flag. And they got to the top, and she had a look round, and she said, you can see our house. It is that one. It is the one with the water coming out of it. And then neither of them said anything for quite a long time. It has got the whole of the street. The postman has gone past the church on a door. The sofa went by on the first night, with the cat on it, and it has got as far as the bridge. All the ducks have come, they have told other ducks. He says that he did turn it off. He is nearly sure. He says that it was her that wanted the bubbles. It is ever such a nice day, and it is three days down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: 99ae0b7cfab12a71019c8d0e61041acf, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 22f7c683fbc05bf859f0acf6d81225bf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ed37134035559f08ac8b2ef21d76456c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 22800
+    FrenzyExit: 22200
+    RestlessEnterVolume: 321133200
+    RestlessExitVolume: 321130000
+    FrenzyEnterVolume: 321195600
+    FrenzyExitVolume: 321186000

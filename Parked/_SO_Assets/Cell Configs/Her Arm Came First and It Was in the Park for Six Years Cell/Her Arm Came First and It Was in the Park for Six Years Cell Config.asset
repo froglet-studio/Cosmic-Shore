@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Her Arm Came First and It Was in the Park for Six Years Cell Config
+  m_EditorClassIdentifier:
+  CellName: Her Arm Came First and It Was in the Park for Six Years
+  Description: It is an arm and it has got a torch and it is in the park. And it is a very big lady and she was going to be a present. And they had done her arm, and they had not got the money for the rest. So they sent the arm, and they stood it up on its own next to the trees, and it was as high as a house. And if you had fifty cents you could go up a ladder inside and stand on the bit round the fire. And people had their lunch under her thumb. And her head was in Paris, that was in a park as well, and you could look out of her crown. And it was six years. And people thought that they had only got an arm and that was all they were ever getting. And then they had to send it back again so that it could be joined on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81d39003dc676e12ce9b2b46e323b1fc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6784d1ce421367ada81a97ed2406860f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1e36d9030bfb30bf03d332d655e678d4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 47477200
+    RestlessExitVolume: 47474000
+    FrenzyEnterVolume: 47523600
+    FrenzyExitVolume: 47514000

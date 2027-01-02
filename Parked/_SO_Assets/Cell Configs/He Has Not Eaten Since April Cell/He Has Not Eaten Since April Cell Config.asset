@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Not Eaten Since April Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Not Eaten Since April
+  Description: She laid them and she went. There were nine, they're dark green, they're like avocados, and he's sat on them for eight weeks. He didn't eat. He didn't have a drink. He got up ten times a day and turned them all over, and he sat down again, and he lost a third of himself. And now they're out, and they've got stripes on like humbugs, and they whistle. And he's got to take them everywhere. He's six foot tall, he's got a face like somebody who's opened the wrong door, and he walks along very slowly with nine humbugs running in and out of his legs, and he booms at things. He'll have them for a year and a half. There's one here that isn't his. It's bigger than the others and it's a slightly different colour, and it turned up on Tuesday. He's counted. He's not going to say anything.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f24cffd7d0571848938ea2ced8865e17, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ba223db1e7f7793ffdd86a08400890cb, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 97f305b57e6d1d984b376d71d7e439d8, type: 3}
+  Sky: {fileID: 2100000, guid: a6767bedcbf420fb5e21f893dc7f10d3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 922abe2e325bcae99dbb6d894766f11f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3ba915a70afe9a79a1a8cf9234e68fc0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 22400
+    FrenzyExit: 21800
+    RestlessEnterVolume: 28261200
+    RestlessExitVolume: 28258000
+    FrenzyEnterVolume: 28312600
+    FrenzyExitVolume: 28303000

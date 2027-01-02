@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Got as Far as the Middle Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Got as Far as the Middle
+  Description: It's Ecuador, and it's a new road, it's a big one. And there's a sloth on the one side and there's a tree on the other. So it's set off. Well, you can imagine. It's going one arm, and then the other arm. And there's lorries. And it's got to the middle, there's a metal rail down the middle with posts, and it's got hold of a post, because it's a bit like a tree. And it's thought, I'll have five minutes. And the police have come. They've stopped everything. They've stood there with their hands on their belts looking at it, and it's looked round. It's got that face on, like you've come to its birthday. And they've unpeeled it. One hand, and then the other hand, and then it's put the first one back. And they've carried it over and shown it the tree. And they waved.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d18b8cc1bbef2519ca4d3ce68de0ff69, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 75f5a90d52b35a347b060dc561a16481, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 584aa0a20eda311ebaa10ccaa3298908, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10800
+    RestlessExit: 10600
+    FrenzyEnter: 22000
+    FrenzyExit: 21400
+    RestlessEnterVolume: 49686200
+    RestlessExitVolume: 49683000
+    FrenzyEnterVolume: 49737600
+    FrenzyExitVolume: 49728000

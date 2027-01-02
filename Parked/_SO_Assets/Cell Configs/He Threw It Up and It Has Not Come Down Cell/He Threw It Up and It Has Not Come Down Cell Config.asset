@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Threw It Up and It Has Not Come Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Threw It Up and It Has Not Come Down
+  Description: The core is the cheese. It is one ball of mozzarella, and it was only ever a small pizza, with olives, for table four. He gave it a bit of a spin and he threw it up, and it liked it. It has been getting bigger. It has had the awning, and it has had the top off the post office, and it is always very polite about it, you can hear it say excuse me. The square is in the shade from ten until three. People have started putting things on it. They lean out of the top windows with a handful of basil. The whole town has got a fork ready. Table four have been here since April, they have had a lot of bread. He is still standing underneath it with his arms out, he goes a step to the left, and he goes a step to the right. He says that it will be one minute.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: deeb31c205de14f443b39515387ede69, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb997aebc03826e7d9ebaa6afc9763fe, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 870f877f362b72c0f972f855f86333f6, type: 3}
+  Sky: {fileID: 2100000, guid: 22b8efd3b60878560ab27e0231724133, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 499bb4b41f0f6ac4a7a36019b594c35a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 32daa4ebd5d7fff989d2596d93a5bdeb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 24000
+    FrenzyExit: 23400
+    RestlessEnterVolume: 382697200
+    RestlessExitVolume: 382694000
+    FrenzyEnterVolume: 382750600
+    FrenzyExitVolume: 382741000

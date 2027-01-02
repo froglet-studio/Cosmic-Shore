@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Put That One on Its Own Hook Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Put That One on Its Own Hook
+  Description: The core is the lock. It came with the cave, and so did the keys, and nobody left a note. He was nine when he started. He does ten before breakfast. And everybody who comes in has a look round, and they say the same thing. They say, you know what, it will be the last one that you try. They think that it is very funny. And one night he was lying there, and he thought, well, if it is the last one, then all I have got to do is find out which is the last one, and do that one first. So he worked it out. It took him the whole of a winter. It is a small one, it is a bit bent, you would not look at it twice. He has put it on its own hook, with a light over it. And he can not try it. He has thought about it from every side. If he tries it now then it is not the last one, and it will not be it. So he is doing all of the others, as fast as he can. He has got twenty-two thousand to go, and he goes past it every day, and he does not look at it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 06a3704c41c27f9ca887f555c38757ad, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 18e24b5d22bf5ba616b79965e4909a5d, type: 3}
+  Sky: {fileID: 2100000, guid: c407b7c53d5cb977d5a740b2d5e3e33b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e2ce353ee56472e4e9e1481966e59366, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 998cd3fc3cc997eb840ebb3bee230502, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14700
+    RestlessExit: 14500
+    FrenzyEnter: 25600
+    FrenzyExit: 25000
+    RestlessEnterVolume: 108086200
+    RestlessExitVolume: 108083000
+    FrenzyEnterVolume: 108140600
+    FrenzyExitVolume: 108131000

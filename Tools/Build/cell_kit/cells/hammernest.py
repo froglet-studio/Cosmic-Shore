@@ -17,7 +17,7 @@ SEED = 1417
 NAME = "It Only Needs One More Stick"
 DESCRIPTION = "That's a nest. It's taller than you are and a man could stand on the roof, and one has. It's got eight thousand sticks in it, and mud on the inside walls, and one front door, underneath, so that nobody can get in who can't fly up a drain. The two of them made it in six weeks. They're the size of a duck. They've put things on it, there's a bone, and a bicycle inner tube, and somebody's sock. When it's finished an owl will come and look at it and move in, and they'll go and build another one. There'll be a snake downstairs, and bees. They build four a year whether they need them or not. He's brought a stick. She's looking at the stick. She's going to move it."
 SUBJECT = "A pair of hammerkops (hamerkop) building their enormous stick nest."
-PARTS = {"nucleus": "Bottomrow", "membrane": "Treetown", "cytoplasm": ("Bee", "even"), "sky": "Oasis"}
+PARTS = {"nucleus": "Isthistheone", "membrane": "Treetown", "cytoplasm": ("Bee", "even"), "sky": "Oasis"}
 ORIGIN = {
     "maker": "living hammerkops, and a tree that can take the weight",
     "today": "a house that's too big for whoever built it",

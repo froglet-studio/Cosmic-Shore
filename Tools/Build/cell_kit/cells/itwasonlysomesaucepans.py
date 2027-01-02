@@ -235,7 +235,7 @@ SHOTS = {
     "cart": eye([-420, 920, -1150], [0, 560, 0], 72),
     "road": eye([380, -420, -1600], [0, -200, 0], 78),
 }
-PARTS = {"nucleus": "Drums", "membrane": "Lightning", "cytoplasm": ("Skillet", "even"), "sky": "Longbridge"}
+PARTS = {"nucleus": "Holdthedoor", "membrane": "Lightning", "cytoplasm": ("Skillet", "even"), "sky": "Longbridge"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

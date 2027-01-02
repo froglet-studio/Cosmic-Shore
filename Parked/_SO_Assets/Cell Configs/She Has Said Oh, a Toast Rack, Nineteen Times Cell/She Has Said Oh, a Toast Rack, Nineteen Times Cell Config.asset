@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Said Oh, a Toast Rack, Nineteen Times Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Said Oh, a Toast Rack, Nineteen Times
+  Description: The core is the one from Aunt Jean. It has got room for nine. They did make a list. They wrote down toast rack, and then the pen ran out, and they thought, well, that will do to be going on with. So everybody had got the same list. That makes nineteen. They have opened them all, and she has said, oh, a toast rack, each time, as if it was a surprise, and it is not easy. He said, how did you know, and that was a mistake, because they told him. There is a silver one. There is one that plays a tune. There is one from all of the people at his work, and it is so big that there was somebody in it waiting for a bus. There is only the one left. It is from Grandad. It is a very funny shape. He made it himself, in the shed, and he has not taken his eyes off them. It is a slice of toast.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 309b428a34f51c34a28ce71786daab3a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dc3397bb74bc3892000109a30b94d36d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 4815d52b5406295791d4c9b4d352477f, type: 3}
+  Sky: {fileID: 2100000, guid: 9592d3e28c5bbdb9765ace7b49f2a5c7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cf3ae24ec83c0fc5de8fcdafcdb02c4f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7b917181f31d4026ea81c9d64650f50f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11100
+    RestlessExit: 10900
+    FrenzyEnter: 21800
+    FrenzyExit: 21200
+    RestlessEnterVolume: 321276200
+    RestlessExitVolume: 321273000
+    FrenzyEnterVolume: 321339600
+    FrenzyExitVolume: 321330000

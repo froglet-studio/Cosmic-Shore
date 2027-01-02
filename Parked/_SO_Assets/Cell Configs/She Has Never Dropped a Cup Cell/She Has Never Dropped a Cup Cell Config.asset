@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Has Never Dropped a Cup Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Has Never Dropped a Cup
+  Description: The core is the teapot, and it is Doreen's. There is a railway down here, it takes you to work, and in the middle it goes right up and over and round, twice. Nobody knows why. It was cheaper. And it is four hundred yards from the gate to the bottom of the loop, and there are twenty-six people on the train, and they have all got to have had their tea. She starts when it starts. She knows how everybody takes it. You get it, and you drink it, and you give her the cup, and she has never dropped one, and she does the last one with her back to the engine and it is already going up. That is Mr Hobbs. He sits at the back. And he says, every morning, is there a biscuit. And there is no time for a biscuit. She has gone, she is up at the front. And it goes up, and it goes right over, and they are all hanging there with their hats held on, and it is quite quiet. And she takes the lid off the tin. And one comes out. And it goes down, and down, right down through the middle. And Mr Hobbs is at the bottom. He does not even look up. He puts his hand out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: cb42c39c9d0b9bed24a69cd5b1ffa64b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e156e3691224213c729889e78392ce22, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 98ed6da6ee446f34deca3989686d0408, type: 3}
+  Sky: {fileID: 2100000, guid: 485ab6c0b0cb15c47ce1837b4eb5b7bc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 89ead245bda1edbda5e604008853af69, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 48f580557e5cd80a44ad9f97d966fd8a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10000
+    RestlessExit: 9800
+    FrenzyEnter: 20900
+    FrenzyExit: 20300
+    RestlessEnterVolume: 346115200
+    RestlessExitVolume: 346112000
+    FrenzyEnterVolume: 346175600
+    FrenzyExitVolume: 346166000

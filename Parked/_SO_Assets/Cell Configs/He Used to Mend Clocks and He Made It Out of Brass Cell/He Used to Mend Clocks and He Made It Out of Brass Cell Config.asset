@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Used to Mend Clocks and He Made It Out of Brass Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Used to Mend Clocks and He Made It Out of Brass
+  Description: He was a clock mender's boy, and he wanted a book about clocks. And the man in the shop wrapped up the wrong one, and it was all about conjuring. And he did not take it back. And he grew up, and he had a theatre, and it was a very little one, and he had an evening suit on, and nobody had done that. And he borrowed a lady's handkerchief. And he made it into a ball, and it got smaller, and then it went into an egg, and the egg went into a lemon, and the lemon went into an orange, and then it was not there. And they brought on a little tree in a box, and it was only leaves. And he put something under it that burned. And there were flowers. And they came out while you looked. And he waved, and they went. And there were oranges. And he picked them, and he threw them to people, and they were real, and they ate them. And there was one left at the top. And it opened. And there were two butterflies, and they flew up, and they had got hold of the corners of something. And it was the handkerchief. And it was all wheels inside, and it was all brass, and nobody has got it quite right since. And a boy in America liked him so much that he took his name and he put an i on it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f0e46e0eaa73bbfe00c47b24a75246, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 58187383adc28a0089b20e2cbd304838, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 75fdb9fc593b2d6f68055dad21000649, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8b7868ad29367e1438884f542b9d7c3d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 30709200
+    RestlessExitVolume: 30706000
+    FrenzyEnterVolume: 30755600
+    FrenzyExitVolume: 30746000

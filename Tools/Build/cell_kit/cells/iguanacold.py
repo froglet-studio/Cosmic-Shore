@@ -17,7 +17,7 @@ SEED = 1917
 NAME = "Do Not Bring It in the House, It Will Thaw"
 DESCRIPTION = "It's Florida and it's four degrees, and they've put it on the news. They've done the weather and they've done the traffic, and then there's a map with a lizard on it. They said, look out for iguanas. Because they get cold and they stop. And they're up in the trees when they stop. So there's a woman and she's got her coat on, and she's gone out for the paper, and it's gone, bonk. It's as long as a settee. It's on its back with its legs up. And she's thought, oh, poor thing. And she's gone to get it a blanket. And the man on the news has said, do not bring them in. And she's just shut the car door. And there's an eye opened."
 SUBJECT = "green iguana stunned by the cold and fallen out of a tree in Florida"
-PARTS = {"nucleus": "Iris", "membrane": "Veins", "cytoplasm": ("Snowflake", "even"), "sky": "Frost"}
+PARTS = {"nucleus": "Visitinghours", "membrane": "Fiveminutesmore", "cytoplasm": ("Snowflake", "even"), "sky": "Frost"}
 ORIGIN = {
     "maker": "a living iguana who has only stopped for a bit",
     "today": "a woman with her coat on and a blanket",

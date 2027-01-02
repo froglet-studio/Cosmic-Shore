@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: I Would Not Use That One, Said Nobody Cell Config
+  m_EditorClassIdentifier:
+  CellName: I Would Not Use That One, Said Nobody
+  Description: There's a golf course up in the mountains in Carolina and it's all hills, you can't get a buggy round. So they've got llamas. You hire one. It carries two bags and it knows the course. And it's better than a person, because it doesn't say anything. And there's a man on the third and he's got his hand on the driver. And the llama's looked at the driver. It's looked at the wind. And it's hummed. They do that, they go mmm. And he's thought about it, and he's put it back. And he's got the seven out, and it's gone on the green. And on the next one he didn't ask. He thought he knew best. That's in the lake. And the llama's stood by the lake with its bags on and it's not said a word. You'd get that from a person.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1014ec76adf85aae5d3d928a95b7caab, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90ebb8a17b90206c4c488446c6d6d8ff, type: 3}
+  Sky: {fileID: 2100000, guid: 660dc9cff436346a581b69794ebdcd90, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: bdb0ad52e301ff6d35aac2cf2c6be2ec, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dd1d75af8e228faf1cce50252cd31a14, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 20400
+    FrenzyExit: 19800
+    RestlessEnterVolume: 57439200
+    RestlessExitVolume: 57436000
+    FrenzyEnterVolume: 57488600
+    FrenzyExitVolume: 57479000

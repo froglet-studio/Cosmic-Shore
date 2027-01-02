@@ -1,0 +1,10 @@
+{
+  "id": "2026-12-30-room-open-starts-and-arenas-starts-rewri-391fe7",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-30T20:32:08+00:00",
+  "area": "Cell kit (Tools/Build/cell_kit)",
+  "summary": "room.open_starts and arenas.starts rewritten to measure in batches, same results (compared exactly, old against new, on 60 random cells): 3 and 5 times faster. waiting.has(key) replaces reading every marker for every cell. arenas.Room.grid is now Room.near.",
+  "branch": "claude/youthful-cerf-dqo36r",
+  "commit": "49eb23597"
+}

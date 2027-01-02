@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was the Wars of the Roses and It Was Lunch Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was the Wars of the Roses and It Was Lunch
+  Description: It is a wall and there are twelve Yorkshire puddings on the top, and it is twenty feet up. And there is a black pudding in the air. And there were two armies, and one was Lancashire and one was Yorkshire, and they shot at each other until they had not got anything left to shoot. And so the Lancashire ones threw their black puddings. And the Yorkshire ones threw their Yorkshire puddings back. And that is what they say, anyway. And now they do it every September in the road outside the pub. And you stand on a golden grid. And you get three. And you have to throw it under your arm, and it has got a pair of tights on so that it does not burst. And whoever knocks down the most is the champion of the world. And people come from Australia. And there is a cannon with the puddings in it and it comes on a cart with pipers. And there are some dogs, and they come every year, and they stand on the other side of the wall.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 889a02cde610022a2d4e5fabf5b4850c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b65eeb06c2e699d61de44fe8992a0c74, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a0ef41dee729db500f09f4e2f71f50c6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 8400
+    FrenzyExit: 7800
+    RestlessEnterVolume: 38264200
+    RestlessExitVolume: 38261000
+    FrenzyEnterVolume: 38311600
+    FrenzyExitVolume: 38302000

@@ -239,7 +239,7 @@ SHOTS = {
     "wolf": eye([-420, -560, -1230], [-60, -600, -200], 84),
     "back": eye([420, 420, 1160], [0, 0, 0], 96),
 }
-PARTS = {"nucleus": "Sheaves", "membrane": "Wheat", "cytoplasm": ("Acorn", "even"), "sky": "Twilight"}
+PARTS = {"nucleus": "Nineofthem", "membrane": "Wheat", "cytoplasm": ("Acorn", "even"), "sky": "Twilight"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

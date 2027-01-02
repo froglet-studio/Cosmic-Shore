@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Got First Class and Nobody Ever Asked for a Window Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Got First Class and Nobody Ever Asked for a Window
+  Description: It is a railway station and it is a very quiet one, and everybody on the train is asleep. And London had run out of room. And so there was a huge field, it was in the country, miles away, and there was a train that went to it, every day, at half past eleven. And it had got first class and second class and third class, and you had to stay in the right one, even then. And if you were going there and coming back, you had a return, and if you were in the box you had a single. And the people in the station had a bar, and there was a sign, and it said, spirits served here. And some men who liked golf put on black coats and went on it because it was cheaper. And it went on for ever such a long time. And the front door is still there, and it has got a very nice arch.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4d1f4a8fa66a283983d6066b8206054c, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bcc6baf691167551222687f7e7d81030, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 79481200
+    RestlessExitVolume: 79478000
+    FrenzyEnterVolume: 79528600
+    FrenzyExitVolume: 79519000

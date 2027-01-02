@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Said the Name of It and the Dog Went and Got It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Said the Name of It and the Dog Went and Got It
+  Description: The botanist said, vetch. And the dog went. And he was gone for some time. And he came back with a stick. And the botanist said no, no, vetch, common vetch. And the dog thought, well there was nothing special about that one, that is fair. And he went a good deal further. And he came back with a shoe. And there was a lady behind him with the one shoe. And the botanist said, it is a plant, it has got a tendril. And the dog brought a gate. And the lady said, is that not it, on your sleeve. And it was. It had been going up him since a quarter past two. It had got two turns round his pencil. And it had got hold of the lady, by the bag. And the botanist could not get to her and she could not get away. And he told her what it was in Latin. And she told him that her name was Vera. And the dog looked at the two of them, all tied up with flowers on. And he thought, I did not get that. And he thought it over. And he went and lay down next to the gate, and he let them think it was them. Fly up one of the ladders and round the curl at the top of it, and down the next.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 12f7a4592b792f8076b40f45a840156b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 542d3f7357a384012e1bc9f704a484e4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4f240fe1e79a6d66df14683b501996b4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cd074969da7acc097d1f45f31bb59b16, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 7600
+    FrenzyExit: 7000
+    RestlessEnterVolume: 23286200
+    RestlessExitVolume: 23283000
+    FrenzyEnterVolume: 23332600
+    FrenzyExitVolume: 23323000

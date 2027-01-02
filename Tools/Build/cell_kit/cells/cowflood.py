@@ -17,7 +17,7 @@ SEED = 1978
 NAME = "There Was Nothing on the Telly Anyway"
 DESCRIPTION = "There's a river and it's come up in the night. It's come over the field and it's come over the wall and it's in the kitchen. And there's a cow and she can swim, nobody had ever asked her. And she's swum about and she's found something to stand on. And it's the roof. So she's stood there. And there's people come past in a boat, and they've got the cat and they've got the telly, and they've looked up. And she's looked at them. And she's stood there all day, she's eaten some moss. And they've come back with a bigger boat, and a rope, and they've said, come on, love. And she's not moving. She can see the whole of the farm from up there. And she's had her calf in the night, up by the chimney. There's two of them now."
 SUBJECT = "A cow stranded on a farmhouse roof by a river flood, rescued by boat."
-PARTS = {"nucleus": "Parasols", "membrane": "Roots", "cytoplasm": ("Drop", "even"), "sky": "Smoke"}
+PARTS = {"nucleus": "Parasols", "membrane": "Roots", "cytoplasm": ("Drop", "even"), "sky": "Donotletgo"}
 ORIGIN = {
     "maker": "a living cow on a roof",
     "today": "some people in a boat",

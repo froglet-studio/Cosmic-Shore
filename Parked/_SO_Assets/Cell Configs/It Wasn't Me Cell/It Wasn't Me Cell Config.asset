@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Wasn't Me Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Wasn't Me
+  Description: There's two of them, they're nearly a year old, they're getting to be quite a size. They've got all the teeth. And they've come along under the trees looking like tigers, they've got their shoulders going. And there's a thing up there, it's all arm. It comes down behind them very quietly, and it leans out, and it pulls its ear. And it's gone. And the tiger goes round, and there's its brother. So it hits its brother. Then it comes down the other side. It gets a tail that time. They jump at it, they do go up, they go up as high as a door, and it just lifts its feet. It hangs there by one hand with its feet lifted up. And it lets them get nearly there. It could've gone off, it's got the whole wood. It was at it for twenty minutes. And they went and lay down in the end, the two of them, with their backs to it, as if they'd been going to anyway. And it came down and it sat on the grass and looked at them. It wanted them to do it again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aefd91e24d4ca2e2bf6ccc4c64c890bd, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8d9aa709f68c46827ec1cdd5943f2c3a, type: 3}
+  Sky: {fileID: 2100000, guid: 932fce9d57a88351f5a11ddafb576edf, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: df47d6c1df8fb9e0a704b6f1cda07f53, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c0a390438c03b7f19a903bd2e6ec170b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 17700
+    FrenzyExit: 17100
+    RestlessEnterVolume: 30778200
+    RestlessExitVolume: 30775000
+    FrenzyEnterVolume: 30826600
+    FrenzyExitVolume: 30817000

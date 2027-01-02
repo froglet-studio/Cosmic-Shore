@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Whose Is the Blue One With the Sausage In Cell Config
+  m_EditorClassIdentifier:
+  CellName: Whose Is the Blue One With the Sausage In
+  Description: There's a beagle works at the airport. He's got a green coat on. And he goes up and down where the bags come out, and if you've got a sausage in, he sits down. That's all he does. He doesn't bark. He just sits down next to it and looks at you. And there's a woman come back from seeing her sister, and she's got a big blue case. And it's come round and he's sat down. And she's said, there's nothing in there. And he's looked at her. And the man's said, have you got any food. And she's said no. And he's put his chin on it. And it's going round, so he's going round with it. He's gone all the way round, past everybody, with his chin on it. And they've opened it up and there's a whole roast pig's head. It's true that, in Atlanta. She said she'd forgot. And he's got a biscuit. He'd rather have had the head.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3fc328110dd838f11ae0840f7efb78ff, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 95035776b2376b5ceba397ff86d4fbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5fd6f84eaf9a18fbecabda32886e8db3, type: 3}
+  Sky: {fileID: 2100000, guid: ed00e47ac7b098047ae8998f18a8862e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 57ae1c43bf4b75bb147322f90b8b5e31, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9cd03550f251cf11ffc11c688034fa5d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8300
+    RestlessExit: 8100
+    FrenzyEnter: 17600
+    FrenzyExit: 17000
+    RestlessEnterVolume: 69569200
+    RestlessExitVolume: 69566000
+    FrenzyEnterVolume: 69616600
+    FrenzyExitVolume: 69607000

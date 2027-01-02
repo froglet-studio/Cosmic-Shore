@@ -17,7 +17,7 @@ SEED = 1583
 NAME = "It Will Be the Man With the Sandwiches"
 DESCRIPTION = "Nobody knows how they got here. There's nobody on the island, it's an hour in a boat, and there's pigs on the beach. Somebody says it was sailors, they put them down there for later and they forgot to come back. Somebody says there was a ship. Well, they're not asking. It's very nice. They lie on the sand and they've got a bit of shade, and they've got their own water. And then you hear it. You hear an engine. And they're up. They go down the beach like they're late for a train, and straight in, and they swim out to it. They're very good. You wouldn't think it. They've got their noses in the air and their ears going up and down, and their legs are doing about ninety, and there's a tiny one at the back going like a sewing machine. There's a lady on the boat in a hat. She's come all the way from Denver to swim with the pigs. She's holding an apple. She's not holding it now."
 SUBJECT = "The swimming pigs of the Exumas in the Bahamas, Big Major Cay, swimming out to a tourist boat for food."
-PARTS = {"nucleus": "Hangingten", "membrane": "Waterpark", "cytoplasm": ("Stiffbreeze", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Hangingten", "membrane": "Onetoomanyinthelegs", "cytoplasm": ("Stiffbreeze", "even"), "sky": "Onlyuptoyourknees"}
 ORIGIN = {
     "maker": "living pigs, and nobody knows",
     "today": "somebody who heard an engine",

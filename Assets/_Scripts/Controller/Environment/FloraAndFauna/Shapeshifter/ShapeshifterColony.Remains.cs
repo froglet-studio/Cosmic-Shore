@@ -12,9 +12,10 @@ namespace CosmicShore.Gameplay
     // skeleton is (section 26.2). A body that has to change shape first (a member shot to pieces, the ecology breaking it
     // apart) lays the dead it carries down there and then, and closes ranks with the living.
     //
-    // On the stream this needs no word of its own: a jousted member is one the host's topology stops naming, in the
-    // jousted style, with the layout unchanged, so a guest's copy carries it too, and lays it down when the layout
-    // changes or names nobody.
+    // On the stream the host's topology names a carried member at its station with KaijuTopologyState.CarriedBit (protocol
+    // 61). A guest that holds it alive jousts it; one that joined after the joust bears it as already carried
+    // (ShapeshifterMember.ArriveCarried); both lay it down when the topology stops naming it, when the layout changes,
+    // or when nobody living is left.
     public partial class ShapeshifterColony
     {
         /// <summary>The stations whose crystal was taken: their members' prisms still ride the body.</summary>
@@ -27,7 +28,23 @@ namespace CosmicShore.Gameplay
         public bool Carries(ShapeshifterMember member) => _dead.Exists(s => s.Member == member);
 
         /// <summary>A carried member lost its last prism: nothing of it is left to carry.</summary>
-        public void ForgetCarried(ShapeshifterMember member) => _dead.RemoveAll(s => s.Member == member);
+        public void ForgetCarried(ShapeshifterMember member)
+        {
+            // told at once: the last topology is what a late joiner gets, and it would bear the whole member again
+            if (_dead.RemoveAll(s => s.Member == member) > 0) PublishTopology();
+        }
+
+        /// <summary>A puppet: lay down the members it carries and the host's body no longer does.</summary>
+        void LayDownTheUnnamed(in KaijuTopologyState state)
+        {
+            for (int i = _dead.Count - 1; i >= 0; i--)
+            {
+                if (state.FateOf(_dead[i].Id) == ColonyMemberFate.Carried) continue;
+                var member = _dead[i].Member;
+                _dead.RemoveAt(i);
+                if (member) member.LayDown();
+            }
+        }
 
         /// <summary>The carried dead ride their stations with the living, at the size they died at.</summary>
         void PoseCarried(ShapeshifterLibrary.Colony colony)

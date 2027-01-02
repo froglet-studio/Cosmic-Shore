@@ -168,6 +168,33 @@ namespace CosmicShore.UI
             return keep;
         }
 
+        // The size (CustomCameraController.MeasureHullSize) up to which a shot's distances from a vessel are used as
+        // authored. Measured 2027-01-02: most hulls are 3 to 13, Rhino 20, Swordfish 23, Serpent 25, Orca 42.
+        const float AuthoredHullSize = 12f;
+
+        readonly Dictionary<Transform, float> _hullScales = new();
+
+        /// <summary>How much farther than authored a shot stands from this hull, so a close-up is never inside a big one.</summary>
+        float HullScale(Transform vessel)
+        {
+            if (!vessel) return 1f;
+            if (!_hullScales.TryGetValue(vessel, out float scale))
+                _hullScales[vessel] = scale = Mathf.Max(1f, CustomCameraController.MeasureHullSize(vessel) / AuthoredHullSize);
+            return scale;
+        }
+
+        Transform VesselAt(IntroAnchor anchor, int index) => anchor switch
+        {
+            IntroAnchor.Player => Player,
+            IntroAnchor.Rival => At(_rivals, index),
+            IntroAnchor.Teammate => At(_teammates, index),
+            IntroAnchor.Pilots => index >= 0 && _pilots.Count > 0 ? _pilots[Wrap(index, _pilots.Count)].Transform : null,
+            _ => null,
+        };
+
+        static Transform At(List<Transform> list, int index) =>
+            list.Count == 0 ? null : list[Wrap(Mathf.Max(0, index), list.Count)];
+
         /// <summary>World position of an anchor, without its offset.</summary>
         public Vector3 AnchorPosition(IntroAnchor anchor, int index) =>
             TryAnchor(anchor, index, out var p, out _) ? p : Center;
@@ -175,7 +202,9 @@ namespace CosmicShore.UI
         public Vector3 Resolve(in IntroPoint point)
         {
             if (!TryAnchor(point.Anchor, point.Index, out var pos, out var rot)) { pos = Center; rot = Quaternion.identity; }
-            return pos + OffsetToWorld(point.Offset, point.Space, rot);
+            var offset = point.Offset;
+            if (point.Space == IntroOffsetSpace.LocalUnits) offset *= HullScale(VesselAt(point.Anchor, point.Index));
+            return pos + OffsetToWorld(offset, point.Space, rot);
         }
 
         public Vector3 OffsetToWorld(Vector3 offset, IntroOffsetSpace space, Quaternion anchorRotation) => space switch

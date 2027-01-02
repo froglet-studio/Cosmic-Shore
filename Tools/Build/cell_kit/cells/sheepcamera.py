@@ -17,7 +17,7 @@ SEED = 1671
 NAME = "They Said They Would Send a Car"
 DESCRIPTION = "There's some islands, they've got seventy thousand sheep and fifty thousand people. And there's a lady, she's gone on the computer to look at her house, and it's not there. It's just green. The car hadn't been. They'd done everywhere else, they'd done the moon. So she's got a sheep. She's gone and asked the farmer which one's sensible, and he's had to have a think. And she's got one of those cameras that looks all ways at once and she's put it on his back with a strap. And off he goes. So you can go on there now and it's a bit of a hill. And it's a gate. And then it's quite a long time looking at some grass. You go round, and there's the sea, and there's a sheep. And if you look straight down you can see his ears. And they rang up after that, the people with the car, and they said, all right, all right. And they came. And he'd already done the best bits."
 SUBJECT = "Sheep View, a sheep with a panoramic camera on its back mapping the Faroe Islands"
-PARTS = {"nucleus": "Shattered", "membrane": "Geese", "cytoplasm": ("Pappus", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Onemorerow", "membrane": "Geese", "cytoplasm": ("Pappus", "even"), "sky": "Hundredandfour"}
 ORIGIN = {
     "maker": "a living sheep, and a lady who can't find her house",
     "today": "a farmer who knows which one's sensible",

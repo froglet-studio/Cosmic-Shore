@@ -185,7 +185,7 @@ SHOTS = {
     "knob": eye([900, -120, -900], [400, -480, -560], 96),
     "dog": eye([420, -160, 940], [-300, -330, 500], 96),
 }
-PARTS = {"nucleus": "Linked", "membrane": "Stilldrawingit", "cytoplasm": ("Pencil", "even"), "sky": "Window"}
+PARTS = {"nucleus": "Onlyaminute", "membrane": "Stilldrawingit", "cytoplasm": ("Pencil", "even"), "sky": "Window"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 3, "cap": 4, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

@@ -17,7 +17,7 @@ SEED = 1928
 NAME = "Breathe In, and Do Not Move, It Has Got Comfortable"
 DESCRIPTION = "There's a barn and there's yoga in it, and there's goats. They put it on the poster. And there's a man and he's come with his wife. And the lady's said, and lie on your front. And he's laid on his front. And he's felt a foot. And there's another foot, and he's thought, that's nice of her. And there's four. And it's stood there. It's looking out of the window. And the lady's said, and lift your chest. And he's said, I can't. And it's eaten the string off his trousers. And he's been under it for half an hour, and his back's been bad since nineteen ninety eight. And it's gone, click. And he's stood up straight. And he's booked the goat for Thursday."
 SUBJECT = "goat yoga, a goat standing on a man's back during a yoga class in a barn"
-PARTS = {"nucleus": "Bud", "membrane": "Cilia", "cytoplasm": ("Spore", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Ithadoneowner", "membrane": "Straightfromthesheep", "cytoplasm": ("Spore", "even"), "sky": "Betteruphere"}
 ORIGIN = {
     "maker": "a living goat who likes to be a bit higher up",
     "today": "a man with a bad back",

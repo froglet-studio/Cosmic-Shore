@@ -65,7 +65,8 @@ namespace CosmicShore.ScriptableObjects
                  "controller instead of by its cell (hoops, goals, a track). Instantiated at the " +
                  "cell centre after the world has bloomed in, and destroyed on exit. It MUST NOT " +
                  "carry a NetworkObject - Menu_Main hosts the party, so anything networked here " +
-                 "lands on everyone.")]
+                 "lands on everyone. With an IModePreviewStage on its root (Hotseat) it also draws the " +
+                 "card's moving model before the tap.")]
         public GameObject StructurePrefab;
 
         [Tooltip("OPTIONAL scene-built environment, index 0 = intensity 1: the SpawnableBase " +

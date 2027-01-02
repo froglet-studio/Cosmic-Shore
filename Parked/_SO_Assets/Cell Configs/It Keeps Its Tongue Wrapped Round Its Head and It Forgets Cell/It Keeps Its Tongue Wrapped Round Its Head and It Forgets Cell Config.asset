@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Keeps Its Tongue Wrapped Round Its Head and It Forgets Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Keeps Its Tongue Wrapped Round Its Head and It Forgets
+  Description: It was only for reaching. It had been a short one, once, and there had been a grub at the back. And it had stretched. And there was another one a bit further back. And that was a million years. And it had to go somewhere when it was in, so it went round. And it did not think about it. It had got enough on, it hit a tree with its face twelve thousand times a day, and it had never once had a headache. And there was one day that a child asked it. It said, where do you keep it, and it stopped. And it had never thought. And it felt for it, and it went back and down and round and up. And it was all the way over the top. And it came down on the other side, and there was the end of it, up its own nose. And it said, good heavens. And it could not get it out of its mind, it was right round it. It could not do a tree. It would get its head back and then it would think about its tongue. And it sat there three days with its beak shut. And there was a grub in there, it was in the end of a long small hole. And it said, are you all right, and there was nobody else had asked. And it forgot. And it put out its tongue to say so. And it was a very long way in, and that was the best grub that it ever had. Fly in along the beak, round by the tongue, over the top, round the core, and do not think about yours.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ad840fd73797268c6289259e4227007c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 03455a38e46622a718d844fad6aba903, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2abba8aa59363bd197acaa06daa558b3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b99b54944a6beac77ad652e6dda0ef21, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2800
+    RestlessExit: 2600
+    FrenzyEnter: 7800
+    FrenzyExit: 7200
+    RestlessEnterVolume: 22054200
+    RestlessExitVolume: 22051000
+    FrenzyEnterVolume: 22101600
+    FrenzyExitVolume: 22092000

@@ -514,7 +514,7 @@ SHOTS = {
     "curl": look(about(math.tau * BAD / N - 0.62, 1.3) * 760, about(math.tau * BAD / N, 1.22) * 700, 104, about(math.tau * BAD / N, 1.2)),
     "shirts": look(about(math.tau * 18 / N + 0.1, 0.72) * (R + 116), about(math.tau * 18 / N, 1.7) * (R + 80), 106, about(math.tau * 18 / N, 1.2)),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Score", "cytoplasm": ("Birdsong", "even"), "sky": "Pencil"}
+PARTS = {"nucleus": "Peel", "membrane": "Score", "cytoplasm": ("Birdsong", "even"), "sky": "Fifteenlove"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

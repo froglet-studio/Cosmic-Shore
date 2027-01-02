@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Not Booked but They Found It Something Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Not Booked but They Found It Something
+  Description: There's a restaurant in California, it's a nice one, it's right on the sea, and they've come in to open up. They've put the lights on. And there's somebody in the corner booth. It's a sea lion, it's about eight months, it's no bigger than a cushion. And it's walked in the back, in the night, up through the kitchen, and it's gone past forty tables. And it's got itself up on the seat by the window, with the view. You can wait three weeks for that one. And it's looking out. They've not liked to ask it. The chef's come through, and he's said, well, it's a bit early, but he'll see what there is. And a man's come from the zoo with a towel. And they looked it over, and it wanted feeding. And it's had a fortnight, and it's gone back. It left a bit of sand.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9ab4ebc51deb94518bc4efdf95af9cf7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 1b32d7ed161d3b9dcd410f020245cab5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 83bd90563c015fb7bade671600bcc5e2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 43f867b4c5b83b73d4766f7a1427e5df, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6800
+    RestlessExit: 6600
+    FrenzyEnter: 15500
+    FrenzyExit: 14900
+    RestlessEnterVolume: 86088200
+    RestlessExitVolume: 86085000
+    FrenzyEnterVolume: 86138600
+    FrenzyExitVolume: 86129000

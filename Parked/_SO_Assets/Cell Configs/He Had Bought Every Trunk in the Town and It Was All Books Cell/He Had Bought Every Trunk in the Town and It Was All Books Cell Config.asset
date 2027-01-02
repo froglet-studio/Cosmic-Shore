@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Bought Every Trunk in the Town and It Was All Books Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Bought Every Trunk in the Town and It Was All Books
+  Description: There is a town at the edge of the desert, and it is made of mud, and it had more books than anybody. And they were very old, and they were about the stars, and about what to do if you have a cough, and there was one about how to be polite. And people kept them at home, under the bed. And their grandads had kept them. And some men came with guns and black flags, and they did not like the books, only one. And there was a librarian. And he had not got anything to fight with. So he went to the market, and he bought a tin trunk. And then he bought another one, and then he bought all of them, and then they made some more out of oil drums. And every night there were some boys, and they had a torch, and they put the books in the trunks. And in the morning there was a donkey cart, and it had carrots on it. And there was an old lady, and she sat on one the whole way. And they went on the river in boats, with a sack of rice on the top, and a helicopter came down to look, and they opened one. And it was paper. And the helicopter went away. And it was nine hundred kilometres. And there were hundreds of people who knew, and there was not one who said. And when the men with the flags went they set fire to the library. And they thought that that was all of them. And it was the ones that he had left out on purpose. And the rest of them were in somebody's kitchen, down in the south, and it was damp, and he was worrying about that.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c79fc0b328a4f9f3b93f2b6a2f980612, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2a6ab4eacd7ef23643b7636683a80789, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d6711bd8f189790331ca63c430723dd6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 8600
+    FrenzyExit: 8000
+    RestlessEnterVolume: 23610200
+    RestlessExitVolume: 23607000
+    FrenzyEnterVolume: 23657600
+    FrenzyExitVolume: 23648000

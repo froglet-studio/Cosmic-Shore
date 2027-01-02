@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Bear Is Allowed an Hour Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Bear Is Allowed an Hour
+  Description: There's a place in Montana and they test the bins. You've made a bin and you think a bear can't get in it. So you send it to them. And they've got a bear. They put a load of fish in, and some peanut butter, and they do the lid up. And they let the bear out. And it's got sixty minutes. And it's had a look at it. It's sat on it. It's got it by the handles and it's bounced on it. And there's a feller with a clipboard behind a fence, and he's putting it all down. And the man who's made the bin's there. He's come all the way from Ohio. And he's saying it's a very good hinge. And the bear's rolled it over. And it's stopped. And it's thinking. And it's put one claw in. And it's gone click. Eleven minutes, that was. And they've sent him home with it, and they've wrote on the form, try and think more like a bear.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e4c4bfb40ed5b84215573a059fae85f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: eb2a891b3027d48a2e4986fb770e3b50, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 09e2ba09dc5ec6ae8cd18cd8f39d380f, type: 3}
+  Sky: {fileID: 2100000, guid: 5a5d2f10a29ac90c19409f52147bb2fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8f3d19063475ed6378eaf2496a154973, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e9fc057c53d9b44adcbf16a397634506, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11400
+    RestlessExit: 11200
+    FrenzyEnter: 22000
+    FrenzyExit: 21400
+    RestlessEnterVolume: 46593200
+    RestlessExitVolume: 46590000
+    FrenzyEnterVolume: 46641600
+    FrenzyExitVolume: 46632000

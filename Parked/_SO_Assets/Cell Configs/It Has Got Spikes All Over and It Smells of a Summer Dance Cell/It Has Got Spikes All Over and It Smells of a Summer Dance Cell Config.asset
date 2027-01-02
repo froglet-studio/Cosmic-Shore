@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Got Spikes All Over and It Smells of a Summer Dance Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Got Spikes All Over and It Smells of a Summer Dance
+  Description: Nobody goes near it. It is by the bins. It has got spikes on its spikes. And the postman had a jumper once. And it is a very shy thing. It had always wanted to be asked. And it stood by the wall with its arms folded, and if anybody came up it went red, and then it bit them. And one night in January there was snow, and there was not one thing out. And it thought that there was nobody there. And it did it. It put out all of these long yellow whips, up in the air, and the smell came out. It was like a dance in a tent. It was like being nineteen. And a woman was putting the bottles out. And she stopped. And she stood there in the dark in her slippers with a bottle in each hand. And after a bit she put the bottles down. And there was no music. And she held her arms out, a bit away from herself, so as not to get scratched. And they went round and round by the bins until ten. And she has not told him. Fly in between the ladders, and keep your elbows in, and ask it nicely.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6368926158370dbbfb82f0305cb2698d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cc6e7099c08dac22e2f0dfc91037c90b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7b6119368c57835222fcbd79fe2a01ed, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3300
+    RestlessExit: 3100
+    FrenzyEnter: 7800
+    FrenzyExit: 7200
+    RestlessEnterVolume: 34686200
+    RestlessExitVolume: 34683000
+    FrenzyEnterVolume: 34732600
+    FrenzyExitVolume: 34723000

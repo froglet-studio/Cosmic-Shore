@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Had to Be Careful Because the Whole Valley Could Hear Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Had to Be Careful Because the Whole Valley Could Hear
+  Description: It is a very small island and it is nearly all up and down. And if you want to tell somebody something, and they are just over there, it is a whole day to go and tell them, because you have to go down to the bottom and up the other side. So they whistle. And it is not a tune. It is words. You put your finger in, and you say it. And it goes two miles. And they can say anything, and they can say, have you got my goat. And they can say, it is the one with the ear. And the other man says, what ear. And there was a doctor wanted, and it went from one to the next to the next, and it got to the town before you could have put your shoes on. And you had to be careful what you said about people. And there was a boy who whistled to a girl, and her father answered. And the policemen came over on the boat, and they were looking for a man, and everybody was just standing on the hills, whistling, and it was a nice day, and when they got there he had gone out. And then there were telephones, and they nearly stopped. And somebody said, that would be a pity. And now it is a lesson. They have it after sums. And there are twenty five of them in a row with their fingers in their mouths, and the teacher says, no, that was a cabbage. And the blackbirds have learned a bit. And they do not know what they are saying.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ce4130a797a9a1debb69df3538cbc3ed, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 56ee98b22585a470aa4cdb7c324045cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0c21214b46a159d06bccfad00586239a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d98b6b5fe37d95a73c80d05e3448b82e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 15470200
+    RestlessExitVolume: 15467000
+    FrenzyEnterVolume: 15516600
+    FrenzyExitVolume: 15507000

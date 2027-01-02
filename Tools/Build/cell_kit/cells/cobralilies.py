@@ -122,7 +122,7 @@ SHOTS = {
     "mouth": {"pos": (D0 * 790 + O0 * 330).tolist(), "target": (D0 * 960).tolist(), "fov": 88},
     "inside": {"pos": (D0 * 780 - O0 * 40).tolist(), "target": (D0 * 1000 + O0 * 60).tolist(), "fov": 98},
 }
-PARTS = {"nucleus": "Whichofus", "membrane": "Dragonflies", "cytoplasm": ("Snakegrass", "streams"), "sky": "Knowsthistune"}
+PARTS = {"nucleus": "Youmissedabit", "membrane": "Doublewindsor", "cytoplasm": ("Snakegrass", "streams"), "sky": "Knowsthistune"}
 FLORA = [
     {"species": "Sundew", "element": "Charge", "count": 12, "cap": 18, "sites": W.BED, "scale": 0.8},
     {"species": "CottonGrass", "element": "Time", "count": 10, "cap": 15, "sites": W.BED, "scale": 0.8},

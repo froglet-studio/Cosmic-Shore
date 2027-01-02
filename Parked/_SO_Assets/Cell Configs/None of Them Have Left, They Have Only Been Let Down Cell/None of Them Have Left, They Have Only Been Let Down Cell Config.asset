@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: None of Them Have Left, They Have Only Been Let Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: None of Them Have Left, They Have Only Been Let Down
+  Description: She is on the top of the wardrobe. She has never asked for anything. She was given to somebody by somebody who was given her by somebody, and nobody has ever once paid. And she put out a long thin arm, over the edge. And everybody thought it was a flower. And it was not a flower. It had got hair. And it had got little feet. And it hung there, looking about. And then there was another one. And there are seven of them now, on strings, all the way down past the socks, and the big one has gone right round the light and come up the other side, and he says that he can see the garden. And she says, that is nice, dear. And she has got hold of him the whole time. And he says, I am completely independent. And he has got his feet out. He has had his feet out since March. And somebody comes in with a jam jar, and holds it up underneath, and he puts one toe in. And oh, it is cold. And he looks up. And she does not say anything. She lets out a bit more string. Fly down the longest string and round the light with it, in and out of the small ones, up through the stripes and over the top of the wardrobe, and ring your mother.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5558c098d9f07e3dcd12db047de8b4c7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: b95fe364803bc93c26c792b0a476b7f2, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f8f3c1beac0f039fce272bb015e06a62, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 47a44d15bddc9003e752c757d0f214b1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7100
+    RestlessExit: 6900
+    FrenzyEnter: 11400
+    FrenzyExit: 10800
+    RestlessEnterVolume: 11711200
+    RestlessExitVolume: 11708000
+    FrenzyEnterVolume: 11757600
+    FrenzyExitVolume: 11748000

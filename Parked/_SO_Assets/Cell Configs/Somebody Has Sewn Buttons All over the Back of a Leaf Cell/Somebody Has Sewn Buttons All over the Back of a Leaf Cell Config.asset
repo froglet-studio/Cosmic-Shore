@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Has Sewn Buttons All over the Back of a Leaf Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Has Sewn Buttons All over the Back of a Leaf
+  Description: It had come in for one. It was a perfectly ordinary leaf and it had lost a button. And he had said, Thursday. And he had put it on, it was a gold one, and he had bitten the thread. And he had held it up to the lamp. And it looked very lonely. You know how it is when there is one. So he put on another. And there was a tin, his mother had left it to him, there were buttons in it off every coat that anybody had ever had in that street. There was one off a policeman. And he had never known what to do with them. And he sat with his legs crossed on the table. And he did one, and he did one. And the clock went round. And with every one he said who it was, he said, that was Mr Bell, he had a dog. He said, that was the blue coat, she wore it to the station. And it got to be Thursday. And they came for it. And he had his mouth full of pins and he could not explain. And they held it up. It clicked. It hung down like something out of a church. And nobody said, how much is that? And a very old leaf at the back put out her hand, and she said, that is my father. And she knew it by the point. Fly in under the edge, from button to button, round the biggest, and out by the stalk.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128c77fa86034f8cd72bac160d76df1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3793a8c316d55de855fd6b6a1f690e72, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 839521c4c3da2aa2d0fb2ff218ad6a79, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2500
+    RestlessExit: 2300
+    FrenzyEnter: 6900
+    FrenzyExit: 6300
+    RestlessEnterVolume: 21836200
+    RestlessExitVolume: 21833000
+    FrenzyEnterVolume: 21882600
+    FrenzyExitVolume: 21873000

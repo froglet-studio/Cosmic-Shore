@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Could Hang That Up, You Know Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Could Hang That Up, You Know
+  Description: It is its room. That is what it says. It is my room. And there is bark on the floor. There is bark over the back of everything. It takes a bit off at the shoulder and it gets bored and it leaves it hanging there, all the way down, and it goes and starts on another bit. And its mother has stood at the bottom of it. And she is a smooth gum. She has got lovely skin. And she says, how can you live like this. And it says, I know where everything is. And there is a possum in it. And there are two lizards, and something that nobody has got a proper look at, and a whole lot of spiders, who say that it is ideal. And when the wind gets up it all goes at once, slap, slap, slap, and you would think that there was somebody up there. And there is a koala, and she is asleep, and a strip has come down over her face, and it goes in and out when she breathes. And its mother says, if there is a fire. And it says, there is not going to be a fire. And she goes and stands by the door. Fly in and out of the hanging bits, and round behind them, and up a clean leg, and round the light, and if you touch anything, put it back where it was, it knows.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e09965d22a997e10a7809407b015fdf4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 55c253e7bf03f70b66c44e3680abd3f8, type: 3}
+  Sky: {fileID: 2100000, guid: 35beb76f675f37b3568087ce4ef6a518, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 000f86009238a294f69f896c61187fbc, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a398176ad0667dd4bbb96969fdc28d41, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4600
+    RestlessExit: 4400
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 21623200
+    RestlessExitVolume: 21620000
+    FrenzyEnterVolume: 21671600
+    FrenzyExitVolume: 21662000

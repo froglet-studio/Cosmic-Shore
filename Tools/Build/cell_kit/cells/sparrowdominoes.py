@@ -17,7 +17,7 @@ SEED = 1786
 NAME = "It Has Only Knocked the One"
 DESCRIPTION = "There's a hall in Holland and they've been in it since the summer, putting dominoes up. There's four million. You're not allowed to sneeze. They've got gaps in, in case. And there's four days to go and it's going to be on the television. And there's a sparrow come in. It's come in at the top, it's had a look round, and it's seen all of that floor and it's thought, there'll be crumbs. And it's landed on one. Just the one. And it's gone over. And that one's gone, and that one's gone. And everybody's stood there with their hand out like this. It was twenty three thousand, and then it got to a gap. So it's in a museum now, that sparrow, it's got its own box, it's stood on a domino. And the next year they put a thousand up just for him, and they left them. Nobody touched them."
 SUBJECT = "the Dominomus, a sparrow that knocked over a domino world record attempt in Leeuwarden in 2005"
-PARTS = {"nucleus": "Tumblers", "membrane": "Veins", "cytoplasm": ("Feather", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "Tumblers", "membrane": "Veins", "cytoplasm": ("Feather", "even"), "sky": "Notrealatall"}
 ORIGIN = {
     "maker": "a living sparrow looking for somewhere to sit",
     "today": "a hundred people with their hands out",

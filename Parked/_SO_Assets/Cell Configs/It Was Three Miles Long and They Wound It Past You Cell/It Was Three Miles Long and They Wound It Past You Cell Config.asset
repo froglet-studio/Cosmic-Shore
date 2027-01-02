@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Three Miles Long and They Wound It Past You Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Three Miles Long and They Wound It Past You
+  Description: It is a painting and you do not walk along it, it comes along to you. John Banvard. He was in a little boat on the Mississippi for a year, and he did all of it, every bend, and he shot his dinner. And then he got a big shed, in Louisville, and he got some cloth, and he painted the river. The whole river. It was twelve feet high, and he said that it was three miles long. It was not three miles, it was about half a mile. But that is still a lot. And it was on two big rollers, and there was somebody at the back with a handle. And you sat there, in the dark, and it went past, like out of the side of a boat. And there was a lady on the piano, and he stood at the side with a stick, and he said that is a panther. And one way it went up the river, and then for the next lot of people it went down it, so that they did not have to wind it back. And there were sea captains who got up and shouted. And the Queen had it at Windsor. And he was the richest painter that there had ever been. And he built a castle, and he had a museum, but there was another man with a museum. And it all went. And they cut it up. They think that some of it is in the walls of some houses in South Dakota, to keep the wind out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4faebd08cd7df99b4e40a175f3c3d5b7, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0edaa8cac8d0ea947fccb21118fd0a8d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ce0dbfbdcc12b8853b9268520db05861, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 28914200
+    RestlessExitVolume: 28911000
+    FrenzyEnterVolume: 28960600
+    FrenzyExitVolume: 28951000

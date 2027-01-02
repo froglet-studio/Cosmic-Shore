@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was All the Wrong Way Round and a Man on a Train Saw Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was All the Wrong Way Round and a Man on a Train Saw
+  Description: There was a railway station, and it was the biggest one, and it had a ceiling. And they said, put the sky on it. And they got a man who knew about the stars, and he did them a drawing, and they got some painters. And it was blue, and there were two thousand five hundred stars, and they were gold, and some of them lit up. And there was a crab, and there was a bull, and there were two fishes. And everybody came in with their cases, and they looked up, and they walked into each other. And there was a man who came in on the train from New Rochelle, and he looked up. And he said, that is backwards. And he told the station master. And they got the drawing out, and he was right, and the whole of the sky was the wrong way round. And somebody had held it on the floor when he should have held it over his head. And they thought about it. And they said, ah, that is because it is not from here. That is what it looks like from the outside. And everybody said, oh. And it got dirty, and it was from people smoking, and you could not see any of it. And they washed it with soap, on a very high ladder. And they left one little square black, and it is by the crab, so that you can see how it was. And there is a clock. And it is right.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7a66941e1c49b2638c5ff714e81c5f3c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 72c09090b78c67776fb39fa6b0b89801, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f5822a9778e2fd3b4a7706bcc3b0cf9d, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a3f3ca63213600cb1378310ecbb81056, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0fc209064ccefebebfa93ab8fde4ed6e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 19485200
+    RestlessExitVolume: 19482000
+    FrenzyEnterVolume: 19531600
+    FrenzyExitVolume: 19522000

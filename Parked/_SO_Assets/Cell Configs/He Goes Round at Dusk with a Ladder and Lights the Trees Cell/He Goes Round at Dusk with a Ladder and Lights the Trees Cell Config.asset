@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Goes Round at Dusk with a Ladder and Lights the Trees Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Goes Round at Dusk with a Ladder and Lights the Trees
+  Description: They have gone over to the electric in the town, it all comes on by itself, bang, and nobody has got to do anything. But nobody told him about the wood. And he has got a ladder and he has got a long pole with a hook on. And he comes along at about the time that you can not see to read. And he puts the ladder up against a tree, and he goes up, and there is a little door. And he says, evening. And there is a sort of a pop. And then there is that light, you know the one, it is a bit green and it is a bit gold, and you can hear it, it is like somebody breathing. And you can see all of the leaves. And he comes down and he goes on to the next one. He has got four hundred and twelve. And when he has got to the end it is nearly morning, so he has to go back and put them all out. Somebody said to him, does it not get you down. And he said, no, up. Fly up the ladder, go in at the window of the lamp, and go once round the flame before he shuts the door.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 0569be10e4817377924c4c180b7f136e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5c0bd5c650d8c2881dbf6b61c945d0e5, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cc23a93848f93d7844a796aaeaf24134, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d5bbce1119a58b3f18bbb88c74fd7428, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 8800
+    FrenzyExit: 8200
+    RestlessEnterVolume: 17004200
+    RestlessExitVolume: 17001000
+    FrenzyEnterVolume: 17051600
+    FrenzyExitVolume: 17042000

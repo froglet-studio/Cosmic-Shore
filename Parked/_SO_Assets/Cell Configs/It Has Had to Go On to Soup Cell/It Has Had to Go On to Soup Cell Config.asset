@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Had to Go On to Soup Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Had to Go On to Soup
+  Description: There was a feller and he put his teeth by the bed. And he woke up and there was only the top ones. And he's looked under the bed, he's looked in the bed. He's asked her. And he heard something in the wall. And it's a scraping, it's going along behind the skirting board. And he thought, that's never my teeth. And he's got his crowbar and he's had the board off. And there's a mouse. It's got them all set up, it's got a bit of carpet down. And he's got them back, and he's had them in some hot water. And he's put them in. And they were on the telly, the both of them, him and the teeth. And he said they'd never felt better. And they put them back by the bed that night, and he's put a flower pot on them. And in the morning there's a bit of cheese been left. It was next to the pot. It was a swap.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 368654d208fd59ccde525632bfb5092c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: eaa2cc8d2fce9fa41984a64fcd4f4bc1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7aad5065b6dda4f73ef3816afb5074a5, type: 3}
+  Sky: {fileID: 2100000, guid: 7171ffbcfffab9d5ae8d3d28642cf943, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 04ace393823e74291b39ee7018e44473, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b92ab8b6295c7d19fa523cd4c8b51272, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6100
+    RestlessExit: 5900
+    FrenzyEnter: 15500
+    FrenzyExit: 14900
+    RestlessEnterVolume: 51355200
+    RestlessExitVolume: 51352000
+    FrenzyEnterVolume: 51403600
+    FrenzyExitVolume: 51394000

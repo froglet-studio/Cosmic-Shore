@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Only Turned Round to Say Good Morning Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Only Turned Round to Say Good Morning
+  Description: The core is the new window for the church. It has come all the way from Florence, and Dennis has got one side of it and Roy has got the other, and they have only got to get it over the road. Len has got a plank. It is fourteen foot, and it is on his shoulder, and somebody said, good morning, Len. Well, you turn round. He has got very nice manners. That was the fruit stall. Somebody at the back said, mind what you are doing with that, and he turned round to see who it was, and that was the band. It has had eleven hats, and it has had a ladder, and there was a man up it. The whole of the High Street has learned to get down when he opens his mouth. They all do it at once, like a wave. He can not think where everybody has got to. And now he has seen somebody that he knows. It is Roy.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 97e7afa4328c585160b83a05a6c46a8a, type: 3}
+  Sky: {fileID: 2100000, guid: cdf1e3f16521e0ae28c3506fcfc51e93, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2cb51ecce3ee315dbb5b4e4f01b9dbeb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9669bc7683871a3ef5f9a67256ea55d5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11300
+    RestlessExit: 11100
+    FrenzyEnter: 22400
+    FrenzyExit: 21800
+    RestlessEnterVolume: 310639200
+    RestlessExitVolume: 310636000
+    FrenzyEnterVolume: 310694600
+    FrenzyExitVolume: 310685000

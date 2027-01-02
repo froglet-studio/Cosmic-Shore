@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Knows Where It Is and They Still Pay the Rent Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Knows Where It Is and They Still Pay the Rent
+  Description: It is a horseshoe and it is as big as a gate, and there are six of them, and there are sixty-one nails. And there is a man in a wig and he is counting. And it is the rent. And it is for a blacksmith's, and it was in the Strand, and it was eight hundred years ago, and somebody lent him the ground so that he could mend the knights. And one of them broke his shoe right there. And so he has to pay six horseshoes every year, and they are for a great big war horse. And the blacksmith's has gone. And nobody knows where it was, even. And they still pay it. And they are always the same horseshoes, the king lends them back. And there is another one as well, and it is two knives, and one is blunt and one is sharp, and somebody has to chop a stick with them in front of the judge. And the blunt one must only bend it. And then he counts the nails, and he says, good number. And then they all have tea. And it is the oldest thing they do, except for the king.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 01f3fb687561648c380febeb233bcd58, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 27fba1d6e71734612d15dbef77cec711, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3100
+    RestlessExit: 2900
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 41288200
+    RestlessExitVolume: 41285000
+    FrenzyEnterVolume: 41334600
+    FrenzyExitVolume: 41325000

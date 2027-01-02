@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said That There Was Already an Owl in There Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said That There Was Already an Owl in There
+  Description: They had asked for a bench. He read it when he had finished, it was on the back of the sheet. But he had put his hand on that stump and there had been somebody at home. He said that it was not him, he only took off what was not owl. And it had been a very loud morning. And there was dust up to his knees. And he had done one wing and he had done the other. And he had done the face, and he did not care for how it was looking at him. And he sat down for his sandwich. And he turned it off. And it was so quiet. And there was somebody breathing. And he looked at the dog, and the dog was looking at the stump. And it had got its eyes shut when he had left it, he knew that it had, he had not done the eyes. And they were open. They were as round as plates. And it looked at him, and it did that thing with its head. And he had a bit of ham. And it came down, it was very stiff in the wing, there was bark came off it. And it took it out of his hand. And it went back up. And it sat just as it was. And they came at four, and they walked round it. And they said, it was meant to be a bench. And they said, it is very lifelike. And he said that it was asleep now, and to mind their hands. Fly in between the wings, along the cuts, round the core, and whisper.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f4895b92b77ab649be88a76c49578c39, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f91d0672f1eafc8f87242895e7ef1c23, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2200
+    RestlessExit: 2000
+    FrenzyEnter: 6200
+    FrenzyExit: 5600
+    RestlessEnterVolume: 31728200
+    RestlessExitVolume: 31725000
+    FrenzyEnterVolume: 31775600
+    FrenzyExitVolume: 31766000

@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: Nobody Goes Round There Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: b573ac1bce290e546f9bf497f6cfdb9b, type: 2}
+  - {fileID: 11400000, guid: 8cbe14b85593b94903ab7e69c7982caa, type: 2}
+  - {fileID: 11400000, guid: b87e4f739dce3df6f02f99fb60e6efb2, type: 2}
+  - {fileID: 11400000, guid: ceaaca56cd306abdf69a83394d4ac91c, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 5582e34155a65c66c9048ef016acac34, type: 2}
+  - {fileID: 11400000, guid: 35a5a2ff010ae24a1208b188db4b6a5f, type: 2}
+  - {fileID: 11400000, guid: ab255a72e02a698629434375f6625b5d, type: 2}
+  - {fileID: 11400000, guid: 76389d30928e8abed71c8d35389dde8e, type: 2}
+  - {fileID: 11400000, guid: 6542e880a6daed29a8a98d269116e2c4, type: 2}

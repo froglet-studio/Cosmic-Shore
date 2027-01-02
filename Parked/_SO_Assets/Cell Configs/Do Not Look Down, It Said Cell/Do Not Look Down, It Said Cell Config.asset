@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Look Down, It Said Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Look Down, It Said
+  Description: A cliff is afraid of heights and has shut its eyes. It is holding on to the grass at the top with both hands. The sea at the bottom has brought a trampoline. The gulls keep telling it that it is only four hundred feet and it has asked them not to say feet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4264abaff65291103a7c8fe480b36eab, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 132dc8241347ab5d548796889219b3a4, type: 3}
+  Sky: {fileID: 2100000, guid: 1ac03e7f0a1b4d1939ecde1292af612a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a7cee9a15bf8217cd5a1e3b7daf2f6f0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 91dbe4820e1180cb1f4a6c54ee45e7e6, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 58865200
+    RestlessExitVolume: 58862000
+    FrenzyEnterVolume: 58912600
+    FrenzyExitVolume: 58903000

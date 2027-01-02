@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Clapped and He Could Not Get the Hat Off Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Clapped and He Could Not Get the Hat Off
+  Description: He was going to give a talk about what is at the bottom of your mind. And he thought, then I should go dressed for it. So he hired a diving suit, a real one, with lead boots and a brass helmet, and the man in the shop said, how deep are you going, and he said, very. And they bolted it on him. And he came in with a billiard cue, and he had two very big white dogs on one lead. And he began. And you could see that his mouth was moving. And it was July. And after a bit he began to wave his arms, and everybody said, how marvellous. And he went a sort of plum colour, and he sat down, and they clapped, and he pointed at his head, and they clapped more, and the dogs went round him twice each way. And a friend of his at the front thought, hang on. And he ran and got a spanner, and it was the wrong size of spanner. And they hit it with the billiard cue. And in the end it came off with a pop, and there he was, and he was dripping. And he had a drink of water. And then he showed his slides, and he had put every one of them in upside down, and he said that they were quite all right like that.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5bfd184ea9e39b641be154238483e1d9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a38037fedb343c010bb7eaf7e9c498e3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f97ed3eb33d5fb9d29bf9ad34278f618, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 15800
+    FrenzyExit: 15200
+    RestlessEnterVolume: 28009200
+    RestlessExitVolume: 28006000
+    FrenzyEnterVolume: 28055600
+    FrenzyExitVolume: 28046000

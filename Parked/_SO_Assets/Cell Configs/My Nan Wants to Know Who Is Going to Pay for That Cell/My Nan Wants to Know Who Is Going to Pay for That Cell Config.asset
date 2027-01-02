@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: My Nan Wants to Know Who Is Going to Pay for That Cell Config
+  m_EditorClassIdentifier:
+  CellName: My Nan Wants to Know Who Is Going to Pay for That
+  Description: He was on the television and he had a spoon, and he only stroked it. With one finger. And he looked at it very hard, and it went all soft at the neck, like a flower that wants some water. And its head fell off. And everybody at home went and got a spoon! My gran did a whole drawer. She rang up. All of the lines were busy, and there were clocks starting that had been stopped for years, and somebody's fork was in the shape of a question. And my grandad says that he can do it. You do it before. You bend it and you bend it when nobody is looking, forwards and backwards, about twenty times, until it is nearly tired of being a spoon, and then you stop. And it looks just the same as the others. And then in front of everybody you only have to ask it nicely. Metal remembers. It is all the little bits inside sliding over one another, and every time they slide they get in a worse muddle, until there is a crack that you can not see. An aeroplane did that. So now somebody goes round and listens to all of the wings.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 84683f8c4e132ec887ed8a1cdf73c71d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d1632756d226e65c980872b8e3b9f4cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 16d7a1e55f152f2a5207abc1a453daa7, type: 3}
+  Sky: {fileID: 2100000, guid: 427b8d70c4fb4605e3935c25539e8a7c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1999299ce4da4924591fc99f7ca7e3b9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a7dfd67b84787e3c31e9d0860d4be85b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 25051200
+    RestlessExitVolume: 25048000
+    FrenzyEnterVolume: 25097600
+    FrenzyExitVolume: 25088000

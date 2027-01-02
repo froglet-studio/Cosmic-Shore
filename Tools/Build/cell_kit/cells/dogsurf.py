@@ -17,7 +17,7 @@ SEED = 1500
 NAME = "All Four Feet, and Then You Lean"
 DESCRIPTION = "She put him on it for a joke. It was flat calm, he was a rescue dog, he was frightened of the bin, and he stood there on the board on the sand looking at her. So she gave it a push. He didn't get off. He got all four feet in a square, and he looked where he was going, and when it tipped he leant, and he went all the way in, forty yards, and he stepped off at the end on to the beach as if it was a bus. Then he looked at the sea, and he looked at her. So they've been every day since. This one's got a roof on it. It's gone green and quiet and there's a round hole at the end with the sky in it, and he's crouched down a bit, and his ears are straight out behind. He's got a sponsor. It's biscuits."
 SUBJECT = "A dog riding a surfboard on a breaking wave."
-PARTS = {"nucleus": "Hangingten", "membrane": "Waterpark", "cytoplasm": ("Coastguard", "even"), "sky": "Wolves"}
+PARTS = {"nucleus": "Onceroundtheblock", "membrane": "Waterpark", "cytoplasm": ("Coastguard", "even"), "sky": "Wolves"}
 ORIGIN = {
     "maker": "living dogs, and a wave that'll have them",
     "today": "somebody who was frightened of the bin",

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Supposed to Be His Brother's Turn Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Supposed to Be His Brother's Turn
+  Description: There's a school, it's in the hills, it's a Saturday so there's nobody there. And there's three of them come out of the trees. And the mother's sat down by the fence, she's had enough, she's got her back against it. And they've had a look at the slide. One of them's gone up the steps, and he's sat at the top, and he's looked down it, and he's come back down the steps. And the other one's got on the swing. He got on it the wrong way round to start with. And he's got it now, he's got his bottom on it and he's got hold of the chains, and it goes. It only goes a bit. And he's got such a look on his face. And his brother's waiting. He's sat there, he's got his paws in his lap. He's given it a minute. And he's come round the back, and he gave him a push. I don't know if he meant to be nice. The caretaker had come to do the boiler. He sat in his van. He said he'd had the kids in that playground nine years and they'd never once taken turns.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e4c4bfb40ed5b84215573a059fae85f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 01b7aae46aa9b941bc07d5652bd097dd, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 9190096bf9667a5b2ee028a2a5a79fe2, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8949bd50fced519a01c35ff11b25b758, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 97e2b5109b11cf307d5f49f19b7ca753, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 19600
+    FrenzyExit: 19000
+    RestlessEnterVolume: 58143200
+    RestlessExitVolume: 58140000
+    FrenzyEnterVolume: 58191600
+    FrenzyExitVolume: 58182000

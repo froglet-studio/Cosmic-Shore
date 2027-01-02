@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Sedges Have Edges and It Would Like You to Mind Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: Sedges Have Edges and It Would Like You to Mind Them
+  Description: There is a rhyme, and he had it off his professor. And it goes, sedges have edges. And he said it to everybody. He said it to his wife, it was how they met. And he went out in the bog with his good shoes on. And he picked one, and he rolled it between his finger and thumb. And it went, bump, bump, bump. And he shut his eyes. And he said, oh yes. And there was a rush, and it was quite round, and it was watching him do it. And it had never been rolled in its life. And it said, what about me. And he had a feel of it. And he said, rushes are round. And it had known that, but it was nice to be told. And there was a grass, and he told it that it had got knees, and it went pink. And there was a whole line of them by then, all down the side of the ditch, and there was a cow. And he did the cow. He had to think. He said, cows are, and he stopped, and she waited. And it got dark, and he was up to here in it, and he was so happy, and he had lost both of the shoes. And she still says it to people. She says, cows are. Fly in at one of the sides, and up round the three corners, and mind your fingers.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d0ce4380399d92b189011e035e0a35e7, type: 3}
+  Sky: {fileID: 2100000, guid: 0cc1bf3f5eaf79dbd63eee3c50d7c6b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f9d989e17ec850ba5aa7ed553c37cf73, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c62132438128de04bee73c231e2c250c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2700
+    RestlessExit: 2500
+    FrenzyEnter: 7300
+    FrenzyExit: 6700
+    RestlessEnterVolume: 26872200
+    RestlessExitVolume: 26869000
+    FrenzyEnterVolume: 26919600
+    FrenzyExitVolume: 26910000

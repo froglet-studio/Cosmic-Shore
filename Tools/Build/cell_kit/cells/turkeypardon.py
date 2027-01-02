@@ -17,7 +17,7 @@ SEED = 1822
 NAME = "What Was It Supposed to Have Done"
 DESCRIPTION = "They do it every year in America. There's a turkey, and the president comes out, and he pardons it. And there's all the cameras there. And they put it up in a hotel the night before. It's a proper hotel, it's got a chandelier. They put wood shavings down for it, on the carpet. And it's stood in the window looking at the traffic. And in the morning it's gone to the White House in a van, and it's stood on a table, and he's put his hand out over it, and he's said, you're free. And it's looked at him. And it doesn't know what it was up for. It's thinking back. And everybody claps, and they've took it to a farm, and it's told the others. And they said, what did you say. And it said, I didn't say anything. I thought I'd best keep quiet."
 SUBJECT = "the White House turkey pardon at Thanksgiving, the president pardoning a turkey"
-PARTS = {"nucleus": "Kusudama", "membrane": "Veins", "cytoplasm": ("Star", "even"), "sky": "Vigil"}
+PARTS = {"nucleus": "Itisanutroast", "membrane": "Veins", "cytoplasm": ("Star", "even"), "sky": "Theyallwenthome"}
 ORIGIN = {
     "maker": "a living turkey who thought it best to keep quiet",
     "today": "a president with his hand out",

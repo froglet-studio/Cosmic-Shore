@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Stand Under Dennis Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Stand Under Dennis
+  Description: It starts at the trailer and it goes up over eleven people to the very top, and it cannot stop, because there is always another one coming. Dennis drops one in nine.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f9d77aa498f4dd3aea9d29c0f999f04c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 56ee98b22585a470aa4cdb7c324045cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 11cdbba4e66d2183af12380ec2a15304, type: 3}
+  Sky: {fileID: 2100000, guid: c6f533a8d3735853c4668dfc9f1e7b61, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4936973f80e7771e2d79cdfa1d1a49d0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a2323e1a7cd27084d50df1439af74d9f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 19100
+    FrenzyExit: 18500
+    RestlessEnterVolume: 81230200
+    RestlessExitVolume: 81227000
+    FrenzyEnterVolume: 81276600
+    FrenzyExitVolume: 81267000

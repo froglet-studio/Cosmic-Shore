@@ -657,6 +657,8 @@ namespace CosmicShore.UI
 
         private void OnDisable()
         {
+            _screenCover.Drop();
+            _coverScreen = -1;
             UnsubscribeFreestyleEvents();
             EnvironmentLoadVeil.Released -= PlayCurrentScreenEntrances;
             SceneTransitionManager.RevealStarted -= PlayCurrentScreenEntrances;

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: What Is Different, It Said, Colour Cell Config
+  m_EditorClassIdentifier:
+  CellName: What Is Different, It Said, Colour
+  Description: She got him in a pet shop, and she asked the man to pick, so nobody could say that she'd got a clever one. She'd hold up two things and say what's the same, and he said shape. What's different. Colour. If he got bored he gave her all of the wrong ones, one after another, and that takes some doing. He asked what colour he was himself, and they told him, and he only had to be told six times. At night she put him in his cage and he always said the same thing. You be good, see you tomorrow.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7a66941e1c49b2638c5ff714e81c5f3c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c9b85476df563153e82c245f53408948, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c0f53e61467ad4f5d7c23680c759d2f0, type: 3}
+  Sky: {fileID: 2100000, guid: 9b8dee844a075bff1914c8b2d0d61fea, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 13d913bc9d553e0ff7c397eb2797fb20, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 02a27a84e34ab9a8cb4e67261c2ebfa4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7500
+    RestlessExit: 7300
+    FrenzyEnter: 18900
+    FrenzyExit: 18300
+    RestlessEnterVolume: 37356200
+    RestlessExitVolume: 37353000
+    FrenzyEnterVolume: 37406600
+    FrenzyExitVolume: 37397000

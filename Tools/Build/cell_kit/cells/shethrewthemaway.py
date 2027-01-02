@@ -216,7 +216,7 @@ SHOTS = {
     "apollo": eye([1040, -160, -1140], [500, -360, 0], 72),
     "muses": eye([80, -340, -1500], [0, -580, 0], 74),
 }
-PARTS = {"nucleus": "Waterlilies", "membrane": "Marshdawn", "cytoplasm": ("Bugle", "even"), "sky": "Poplars"}
+PARTS = {"nucleus": "Lastoneleft", "membrane": "Marshdawn", "cytoplasm": ("Bugle", "even"), "sky": "Poplars"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

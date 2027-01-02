@@ -537,7 +537,7 @@ SHOTS = {
     "soup": look(at_(0.95, 250, 330)[0], at_(1.42, 0, 90)[0], 108, at_(1.0)[1]),
     "along": look(at_(-1.15, 90, 330)[0], at_(-0.2, 0, 300)[0], 108, at_(-0.8)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Telegraph", "cytoplasm": ("Dig", "streams"), "sky": "Shafts"}
+PARTS = {"nucleus": "Peel", "membrane": "Shehasletitgrow", "cytoplasm": ("Dig", "streams"), "sky": "Shafts"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

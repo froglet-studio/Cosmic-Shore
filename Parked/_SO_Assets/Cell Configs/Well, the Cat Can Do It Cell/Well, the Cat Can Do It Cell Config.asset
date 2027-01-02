@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Well, the Cat Can Do It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Well, the Cat Can Do It
+  Description: The cat goes in and out all day. It goes flap, and she's in, and it goes flap and she's out, and nobody has to get up. The dog's watched this for four years. And there was a sausage. So it put its nose through and that was all right, and its ears went flat, and both its feet, and it was in the kitchen, it could see the sausage, and then the kitchen stopped. It's got half of itself in the garden. It's raining on that half. It can hear its own tail out there hitting the door. It isn't going to bark, because then somebody'd come, and it isn't supposed to be in the kitchen. The cat's had to go round by the window. She's on the side now, next to the sausage, looking at it. They took the door off in the end. It wore it to the vet's.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 959a002d804103ab9414bd87f39a1b4e, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: b55afe8ec6c4f4576821404bfe313da1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cc80635a74db7e6fc99a075f5ca2e683, type: 3}
+  Sky: {fileID: 2100000, guid: d5021528f2e63c7cd625157e433b1f43, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 39d4490303a781d6a632e070708fc03f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 57fa8b3e3693b005d6ad5d670bafdf59, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 19500
+    FrenzyExit: 18900
+    RestlessEnterVolume: 24669200
+    RestlessExitVolume: 24666000
+    FrenzyEnterVolume: 24718600
+    FrenzyExitVolume: 24709000

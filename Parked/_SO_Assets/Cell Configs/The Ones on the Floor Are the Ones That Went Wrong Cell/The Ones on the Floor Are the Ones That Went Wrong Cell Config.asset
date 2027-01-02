@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Ones on the Floor Are the Ones That Went Wrong Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Ones on the Floor Are the Ones That Went Wrong
+  Description: He was not a lord, and he was not rich, and he did not do anything. But he had a coat. And it was just a blue one, and it fitted him, and nobody had ever thought of that. And everybody else had got powder on, and they had got lace, and they smelled. And he had a wash. He had one every day, and it was all over, and people came to watch. And the prince came, and he sat on a chair. And then it was the necktie. And it was a yard wide, and it had got starch in it, and he put it on, and it came up over his face. And then he put his chin down, and he did it very slowly, a bit at a time, and it went into creases. And you only got one go. And if it was wrong then he took it off, and he dropped it, and he had a clean one. And he did not get cross. And a man was coming down the stairs, and he had got a great big pile of them on his arm. And somebody said, what are all those. And he said, those are our failures, sir. And one time he was rude to the prince about being fat. And that was the end of that. And he had to go and live in France, and there was nobody to do the washing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6d52e89c9e651dacc0821f326cbbcfc5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5bad7a374339172558016591cd5256d6, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 21402a85e65f9b5991c4cbb305f79fda, type: 3}
+  Sky: {fileID: 2100000, guid: 16f17e6695e3e536b927054edea68f44, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c3684fdb3aaa6dc1e7b4c47e5fb71c8d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 955a34aa940efdb360453695d4d1da80, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 50011200
+    RestlessExitVolume: 50008000
+    FrenzyEnterVolume: 50057600
+    FrenzyExitVolume: 50048000

@@ -17,7 +17,7 @@ SEED = 1744
 NAME = "It Is Left at the Buoy and Then You Will See It"
 DESCRIPTION = "It's a beach in New Zealand, and there's two whales come in too close. There's a mother and there's a calf. And there's a sandbank, and they can't find the way round it. And there's a man there, he's up to his waist, he's pushed them off, and they've come back. He's pushed them off again. He's had four goes. They're all tired. And they've been calling to each other, you can hear it. And there's a dolphin comes there, she's called Moko, she likes a ball. And she's come right in. She's had a word. He doesn't know what she said. And they've turned round. They've gone off behind her, along the edge of the sand, and there's a little gap, and she's took them through it. And they've gone. And she's come back in about ten minutes, and she's wanted to know where the ball was."
 SUBJECT = "Moko the bottlenose dolphin leading two stranded pygmy sperm whales out to sea at Mahia Beach, New Zealand"
-PARTS = {"nucleus": "Splash", "membrane": "Cilia", "cytoplasm": ("Bubbles", "even"), "sky": "Upwelling"}
+PARTS = {"nucleus": "Nobodybreatheout", "membrane": "Neverputmuchin", "cytoplasm": ("Bubbles", "even"), "sky": "Upwelling"}
 ORIGIN = {
     "maker": "a living dolphin called Moko, and two living whales",
     "today": "a man up to his waist",

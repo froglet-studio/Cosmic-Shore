@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is a Black One with a Scarf in the Sleeve Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is a Black One with a Scarf in the Sleeve
+  Description: The core is somebody's hat. It was on the top when they started. There were sixty people at the party, and they all said just put it on the bed, and now there is weather at the top of it. The first lot went up at midnight. They were looking for a black one. They have found nineteen black ones. They sleep in the big tweed, and they go up in the morning by way of the duffel, and nobody goes near the anoraks, because it is very slippery and it all comes down at once. There is a man at the camp with a list. He says is there a scarf in the sleeve, and they put an arm in, and you can hear them go in up to the shoulder, and it is always gloves. There is somebody asleep at the bottom. He said that he would only shut his eyes for a minute. He has got hold of a sleeve, and he is holding its hand.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3c74e917fee5a4d884f7cbccd42fe895, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9a29d41ba7e06f6e6e777f4bb1f7a1a2, type: 3}
+  Sky: {fileID: 2100000, guid: 0fd657c1de04f4d9f5067c4e25d722b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: effbc360abc916fe11544d5ef51d551f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c17d8a4342e019a7d64bb009ffda1292, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 20000
+    FrenzyExit: 19400
+    RestlessEnterVolume: 86998200
+    RestlessExitVolume: 86995000
+    FrenzyEnterVolume: 87057600
+    FrenzyExitVolume: 87048000

@@ -17,7 +17,7 @@ SEED = 1809
 NAME = "There Is Always Somebody Doing an Extension"
 DESCRIPTION = "There's parrots living on a pylon in Brooklyn. They're off a crate that came open at the airport, that's what people say, they were going to a pet shop. And they've built it themselves. It's sticks. And it's not one nest, it's flats. They've each got their own front door, and a porch, and you go in and there's a hall, and there's a bedroom at the back. And they've just kept adding on. It weighs more than a car. And they do each other's repairs, and they pinch each other's sticks. And the electric's come round and took it down, and by the weekend it's up again. They like it because it's warm. And it goes down to minus ten there, and there's snow on it, and they're all sat out on their steps, bright green, shouting. It's never quiet. Somebody's always got a view about somebody's stick."
 SUBJECT = "monk parakeets sharing a huge stick nest on a pylon in Brooklyn"
-PARTS = {"nucleus": "Nest", "membrane": "Geese", "cytoplasm": ("Snowflake", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Notthroughthedoor", "membrane": "Geese", "cytoplasm": ("Snowflake", "even"), "sky": "Itisntmine"}
 ORIGIN = {
     "maker": "forty living parrots who came off a crate",
     "today": "a man from the electric",

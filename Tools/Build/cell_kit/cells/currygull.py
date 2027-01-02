@@ -17,7 +17,7 @@ SEED = 1891
 NAME = "It Has Had to Have Washing-Up Liquid"
 DESCRIPTION = "There's a factory does curry. And they've got a bin out the back, it's a big one, and there'd been a batch gone wrong. And there's a gull. And it's seen there was some chicken in it, and it's leaned over. And it's gone in. And it's come out and it's orange. It's bright orange, it's got one white bit under its chin. It couldn't fly. So they've took it to the animal hospital in a box. And there's a girl there on her second day, and she's opened the box, and it's looked at her, and it's this colour. And she's said, what sort is it. They'd to wash it three times, with washing-up liquid. It came up lovely. But it still smelt. It smelt really nice, they said, they'd all to go and have their dinner. And it's gone back to the beach, and the others have had a sniff of it. And they've followed it about."
 SUBJECT = "herring gull that fell in a vat of curry and came out bright orange, washed at an animal hospital"
-PARTS = {"nucleus": "Splash", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Justtheone", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Shallows"}
 ORIGIN = {
     "maker": "a living gull who only went in for the chicken",
     "today": "a girl on her second day",

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Each Very Sorry for the Other One Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Each Very Sorry for the Other One
+  Description: The core is the lion. There are the bars, and there is him, and there is everybody else, and the bars go all the way round. He comes down on a Sunday, if it is fine, and he brings the little ones. He lets them sit up on the wall. They like the ones with the hats best. Do not put your paw through, he says, they do not mean any harm, but they get excited. Look, that one is having his bun. They are very clean, for people. They have been known to use a spoon. It does make him a bit sad sometimes. They walk up and down, up and down, the whole of the afternoon, and they look at you, and it goes right through you. You do wonder if they know. He has seen one of them wave. And there is a man on the other side, in a brown hat, who has been coming every week since he was seven. He has got his little girl by the hand. He says that he does not like to look at the eyes for long. At four o'clock somebody rings a bell, and they all have to go in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e9e2499d7e6a82e0dcfa2e3bf7542902, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f7eeb9966b6894296f5c0e1e5f46a97e, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cfdaed19e5846ed5d6b6d9c815e59f62, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8b8d36d3bc94564416dc5f396acc5bc0, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 21200
+    FrenzyExit: 20600
+    RestlessEnterVolume: 350107200
+    RestlessExitVolume: 350104000
+    FrenzyEnterVolume: 350166600
+    FrenzyExitVolume: 350157000

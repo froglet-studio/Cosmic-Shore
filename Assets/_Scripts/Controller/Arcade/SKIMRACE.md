@@ -334,6 +334,209 @@ the connecting screen waits for them. Tests: `SkimRaceRuinsTests` (a ribbon buil
 whether the Skim Race AI loses time in them (its chords are kept clear, but it does not know the
 ruins are there).
 
+### 5c. The cell's own life round the track (2026-12-26, not run in Unity)
+
+Bidipta, 2026-12-26: "Dont change the track for now, keep the old track layouts, just add environmental stuffs, maybe
+get inspired from slingshot environment, and general lavalamp cells and floras and faunas. No need of making planets
+and stars as this is our hypersea cell, make sure we dont violate our lexicon rules." On the plan: "Keep the ruins
+too". The tracks, crystal anchors, rings and the I4 garden ruins (§5b) are unchanged. What changed is the cell each
+intensity flies in, the way Thresher Time's four cells were made.
+
+**Intensity 1 is half as crowded (Bidipta, 2026-12-29, not run in Unity):** "make the environmental obstacles and objects
+50percent lesser. It's too hard for beginner, we can keep the track less crowded with flora and fauna at distances so
+players face minimal contact with any obstacles. Intensity 1 in any time game is for introducing the player to the vessel
+rather than facing chalenges to win". I1 only; I2 to I4 lay exactly what they did. The track, its rings and crystals are
+unchanged.
+
+| I1 | Until 2026-12-29 | Now |
+|---|---|---|
+| Plants | 10 | 5 |
+| Grazers at the start (live cap) | 12 tadpoles (40), 4 brittlestars (16) | 6 (20), 2 (8): I1's own copies |
+| Lane no plant is sown in and creatures keep out of | 200 u | 250 u |
+| Set pieces (prisms) a lap, §5d | 48 (1,706) | 23 (756) |
+| Pieces on the track | 5 arches, 3 canopies, 4 rib tunnels | 4 wide arches |
+| Nearest set piece prism to the track's centre line | 14.2 u | 86.7 u |
+
+The four cells:
+
+- **Four cell configs** (`Assets/_SO_Assets/Cell Configs/Skim Race Cell Life/`, written by
+  `Tools/Build/author_skimrace_cell_life_assets.py`, `--check` is its drift gate), copied from the Skim Race Cell
+  Config, which is not edited (other generators read it as a donor). The scene's Cell is IntensityWise over them.
+- **Prepared ground.** Each config names `SpawnableSkimRaceLifeformSites` at its own
+  `EnvironmentIntensity`: it sows planting sites (and, since 2026-12-27, lays the set pieces of §5d) (`SkimRaceLifeformSites`, pure) round the ribbon of
+  the baked track (`SkimRaceWaypointTrack.prefab`). The cell's ordinary flora spawner plants into them, so every plant
+  is an ordinary food-web citizen (Regatta's pattern, `RegattaLifeformSites`). Nothing is placed as scenery.
+- **The ladder.** A clear lane round the whole ribbon that no site is sown in: 250, 90, 55, 35 u (250, 140, 85, 50
+  until 2026-12-27, when Yash asked for things nearer the track; the far beds moved in with it; I1 went to 200 and came
+  back to 250 on 2026-12-29). I1: far beds only.
+  I2: a wreath of beds round some crystal markers, in the marker's plane, so the lane through it stays open
+  (Slingshot's belts round a corner, grown). I3 and I4: hanging baskets above the lane's edge for the glow threads.
+  No site within 330 u of the centre (the nucleus the I4 track threads) or past 2,900 u (the cell's sensing reach).
+  Sites on the shipped tracks, modelled: 8, 22, 39, 48; plants in the spawn profiles: 5, 20, 28, 40.
+- **Plants**: Tendril, Anemone, Radiolarian, Fiddlehead, Clover and Glow Threads, the Time variants of the shared
+  species. Since 2026-12-28 (Yash: "the flora shapes and colours look bad, make them bigger and brighter") every plant
+  sets `PlantScale` (2.6, 2.2, 2.0, 1.8 at I1-I4: the whole plant, with no more prisms; setting it is also what gives
+  the four phyllotactic species their drawn stems and leaves) and the budgets are 120, 320, 400, 300, 247, 330 (were
+  120-250; Tendril, Fiddlehead and Clover now grow whole), about 11,400 prisms at I4 when all are grown (was 6,000).
+  Each cell's `PhaseThresholds` rise by scale cubed times the budget ratio (Frenzy 53,707 / 37,128 / 29,398 / 21,852,
+  was 2,000), so the cell turns at the same share of its garden grown (I1, with half the plants since 2026-12-29, stays calm longer). No field brightens a plain plant prism: plants
+  and set pieces of one colour share the colour set's material, so the brighter look comes from size and form. They do not seed
+  children here (`GrowthPerOffspring` 0): a child lands near its parent and is pulled into the species' band, which
+  can be the lane. The cell's seeder replants grazed plants at the sites.
+- **Creatures**: today's tadpoles and brittlestars on every rung (half as many at I1); one shark at I3; two sharks and a piranha
+  school at I4 (Thresher Time's donors, live caps 25). At I1 and I2 the creatures keep out of a tube the width of the
+  lane round the ribbon (`ICellFaunaCorridorSource`: steering and diet, never a wall). At I3 and I4 they may cross.
+- **The cell's look** (`Docs/CELL_PARTS.md`): kelp membrane, minnow motes in streams, the murk sky. No starfield,
+  river, hearth or spiral sky: a race cell is open sea, where stars are not seen.
+- **Tests**: `SkimRaceLifeformSitesTests` (the shipped ribbons: lane, nucleus, reach, ground for every plant, the
+  ladder, determinism, the prefab). Written, not run in the editor.
+
+**Not yet checked in the editor:** how it looks, frame cost at I4, whether the AI loses time in the plants (it does
+not know they are there), and whether the kelp wall crowds the I3 track, which runs past the membrane.
+
+### 5d. Set pieces: shapes of prisms on and round the track (2026-12-27, not run in Unity)
+
+Yash, 2026-12-27: the environments are "still too empty and the flora doesn't look that good. We need to use beautiful
+colors using our jade, gold and ruby crystals, and in intensity 2, 3, 4 things need to be more closer to the track",
+with "more objects made out of prisms, whether it be fauna, flora or random object shapes", so "we can use either the
+track or the objects to skim faster". The tracks, crystal anchors, rings, garden ruins and the cell's life (§5c) are
+kept. What is added is laid mass, by `SpawnableSkimRaceLifeformSites` from `SkimRaceSetPieces` (pure, three files):
+
+- **On the track** (at I1 only a few wide arches; from I2 one shape per free stretch between two rings, seldom the same
+  twice running; since 2026-12-29 which shapes a rung draws, and on which side they stand, is section 5e):
+  an **arch** (a ring of beams the track runs through, with a crown), a **canopy** (slats a skimmer's reach above one
+  face of the ribbon, with eaves and a ridge: skim the track and the roof at once), a **rib tunnel** (a skull ring,
+  ribs that narrow along the track, a spine and a tail), **vines** (three strands wound round the ribbon, I4), a
+  **slalom** (spires alternating either side, I4, all live), a **fence** (I2, I3) and **jaws** (I4).
+- **Beside the track**: **crystal clusters**, **jellyfish** (a bell with tentacles trailing toward the track), **fish
+  schools**, **coral fans** and **shells**, standing as near as the rung's lane allows. They are prism sculptures of
+  creatures, not creatures: nothing here is alive, hunts or feeds.
+- **Landmarks**: 3 to 10 sculptures a lap at two to three times the size, further out, so the open water is not empty.
+- **Colour**: every piece is Jade, Ruby or Gold with a second as its accent, chosen so the three colours hold the same
+  volume (33% each on every shipped track). A hull is not slowed by a plain prism of its own colour, so no team has
+  the kinder course. The colours come from the domains' prism materials, not from a new colour.
+- **The ladder** (prisms a lap on the shipped tracks; nearest prism to the track's centre line):
+
+  | | I1 | I2 | I3 | I4 |
+  |---|---|---|---|---|
+  | Set piece prisms | 756 | 1,586 | 3,048 | 3,086 (plus 516 ruin prisms) |
+  | Sculptures stand off the track by at least | 110 u | 50 u | 34 u | 12 u |
+  | Arch radius | 90 u | 60 u | 44 u | none laid |
+  | Nearest prism | 86.7 u | 10.7 u | 10.2 u | 8.2 u |
+  | Live (danger) prisms | 0 | 39 | 115 | 282 |
+  | Before 2026-12-29: prisms / live | 1,706 / 0 | 2,447 / 22 | 3,408 / 50 | 2,916 / 52 |
+
+  The skimmer reaches 7.5 u and a hull rides about 6 u over the plate, so the roof and the spires are skimmed from the
+  track; a sculpture is skimmed by leaving it. Live prisms slow every colour and pay ten times once Live Wire is on.
+- **Rules every prism keeps**: its piece's lane off the whole ribbon (the other pass of a dumbbell or knot too);
+  nothing within 42 u of the ribbon for four blocks either side of a ring, so every ring's water is open (since
+  2026-12-29 measured from the ring anchors; the crystal markers it used before miss them at I2 and I3);
+  off the planting sites, the garden ruins and (I4) the nucleus; every size inside the shared prism's 0.5..100 window.
+- **The cell's phases**: the set pieces are 270,000 to 450,000 units of volume, against a Frenzy threshold of 32,000.
+  The environment tells the cell what it laid (`ICellPhaseBaseline`, as Regatta's course genomes do), so the ladder
+  is raised by that much and the cell opens as calm as before. Without it the plants would stop growing at the start.
+- **Tests**: `SkimRaceSetPiecesTests` (the shipped ribbons: budget, lane, ring water, sizes, colour share, the ladder,
+  determinism, the prefab). Written, not run in the editor. The numbers above are from a headless run of the same
+  files against the baked ribbons.
+
+**Not yet checked in the editor:** how it looks and flies, the frame rate (I3 adds 3,048 prisms, I4 3,602 with its ruins; the low-end budget
+is in `Docs/Reports/SKIM_RACE_LOW_END_2026-12-27.md`), and the AI: `SkimRacePilot` treats every nearby prism as an
+obstacle, so it will fly round the arches and under the roofs more slowly than a person. It was not retrained.
+
+### 5e. I2 to I4 ask the pilot a question (2026-12-29, not run in Unity)
+
+Bidipta, 2026-12-29: "4 is the real challenge boss, so it's difficulty should sweat people with adrenaline. But 2 and 3
+can be more of strategical and smart plays. Environmental objects should be placed in such a way that it needs brain and
+thinking to take the best advantage to win the race." The tracks, rings, crystals, ruins and the vessel are unchanged,
+and so is I1.
+
+**One language on every rung: live prisms mark the line that pays.** Every Squirrel starts I2 to I4 with Live Wire: a live
+prism skimmed pays ten times a plain one (+1.5 boost), and one touched stops the hull and costs petals. Where the live
+prisms stand is therefore the question, and it changes from rung to rung (`SkimRaceSetPieceChoices.cs`):
+
+| | I2: read the track | I3: think two moves ahead | I4: the boss |
+|---|---|---|---|
+| Live roof | over the face the NEXT RING stands on; the other face is open | over the face the next ring is NOT on, so the pilot must cross back in time (9 blocks or more, about 108 u) | over both faces |
+| Fence of live and plain posts | along the inside of the bend | starts on the outside, changes to the inside halfway | none; a slalom with every spire live |
+| Stepping stones straight across a bend | 4 cuts, every 4th stone live | 8 cuts, every 3rd live | 9 cuts, every 2nd live |
+| Jaws (ribs with live teeth, left then right) | none | none | 16 a lap |
+| End of the lap | as the rest | as the rest | the last quarter is slaloms and jaws alone, one on every stretch |
+| Arches, tunnels | a few wide arches | a few arches and tunnels, for breath | one vine |
+
+- **The stones are a trade.** The straight line is shorter, but boost decays between stones. By a small model of
+  the skim rules (not a flight), a pilot who arrives fast and takes the live stones gains a little or breaks even; one who
+  arrives slow at I2 loses time, and so does one on any rung who flies wide of the live stones, unless already near full
+  boost. So it is a choice, not a free road.
+- **Hard, not unfair.** Through every piece on every rung one straight line inside the skim band touches nothing. Its
+  gap to the nearest prism, past the wing tip, is never less than 7 u at I2 and I3 and 2.3 u at I4 (under the double
+  roof).
+- **The ring anchors are copied to the prefab** (`SpawnableSkimRaceLifeformSites.ringAnchors`) by
+  `Tools/Build/author_skimrace_cell_life_assets.py`, because which face a ring stands on is read from its place on the lap
+  (`SkimRaceHoops.FaceAt`). Move an anchor in the scene and run it again; its `--check` fails until then.
+- **To tune**: everything is a field of the rung in `SkimRaceSetPieces.ForIntensity` (`Roof`, `LiveSlatEvery`,
+  `FenceSwaps`, `ToothReach`, `CutoffSaving`, `LiveStoneEvery`, `Finale`). Bump `LayoutVersion` after a change.
+
+**Not yet checked:** any flight, by a person or the AI. The AI pilot reads every prism as an obstacle and does not know a
+live one pays, so it neither takes the cuts nor plays for the roofs, and I4 may stop it more often than before.
+
+### 5f. Scenery paint and the pilot who sees the rings (2026-12-29, not run in Unity)
+
+Yash, 2026-12-29: in play the rings could not be told from the environment. Two changes, both photons only. No
+track, anchor, count, lane, species, budget or rule changed on any rung.
+
+**Why the scenery was domain-coloured.** By request (§5d, 2026-12-27: "beautiful colors using our jade, gold and
+ruby"): every set piece and garden ruin is laid OWNED by Jade, Ruby or Gold (33% of the volume each), and the cell's
+spawner gives each plant and creature a random domain. A prism is painted from its owner's material, so thousands of
+Jade, Ruby and Gold prisms stood round rings painted in the same three colours.
+
+**The scenery paint.** Ownership stays exactly as it was (a hull is still not slowed by a plain prism of its own
+colour, a grazer still spares its own, the cell's volume books are untouched). Only the paint changes:
+
+- A prism has a **look** beside its domain (`PrismLook`: `Domain` or `Scenery`, held by `PrismTeamManager`, read
+  wherever a prism picks a material). `Scenery` draws the owner's tier in the **scenery materials**, which
+  `ThemeManager` keeps for the four domains beside the domain materials.
+- Each scenery colour is `SceneryLookSO.Paint`: the worn colour set's **Blue** colour for that tier, with a slight
+  tint of the owner's (`domainTint` 0.22) and a little less brightness (`brightness` 0.8, so the Blue track, the
+  rings and the pilots' trails are the brightest things in the cell). Both inputs are the colour set's own fields, so
+  the paint follows every set and no colour is authored (`colour_trace.py --check` passes unchanged). A danger prism
+  keeps the set's danger rim whole: a hazard reads as one.
+- A **cell config names the look** (`CellConfigDataSO.SceneryLook`). `Cell.ResolveSceneryLook()` tells the theme to
+  wear it and answers `Scenery`; everything that lays scenery in the cell asks it: the environment build
+  (`PrismLayLook`, a scope round the spawn, so cached and baked lays need no change), every lifeform's prisms
+  (`HealthBlockTracker.Add`), and the garden ruins (`SkimRaceController.Ruins.cs`). A cell with no look is unchanged.
+- **A stolen scenery prism wears the thief's real colour**: it is a pilot's mass from then on.
+- Skim Race's four cells name `Assets/_SO_Assets/Cell Configs/Time Game Scenery Look.asset`, written by
+  `author_skimrace_cell_life_assets.py` (the two weights are `SCENERY_TINT` and `SCENERY_BRIGHTNESS` there).
+  **Any other mode's cell reuses it with one line in its cell config** (Scarab Rally is next, on its own branch).
+
+What is NOT repainted: the Blue track and its markers, the rings, crystals, vessels and their trails; a creature's
+spindles (they were never domain-coloured); a creature drawn by its own instanced renderer (none is in these cells);
+the debris of a broken scenery prism, which bursts in its owner's colour.
+
+**The pilot who sees the rings.** The mechanism already existed: every vessel's pilot carries one sight, shown while
+LB (keyboard V) is held, with the rest of the world dimmed (`Docs/Pilots/CALLSIGNS.md`). What it did for Skim Race
+before: the Squirrel flew whatever pilot the Hangar seat held (the first callsign, ENSIGN, when unset), and the one
+sight made for rings, NEEDLE, had no code behind it, so LB could never light a ring.
+
+- **NEEDLE is built** (`NeedleSight`): every drawn race ring (`RaceGateRing.Live`) and Scarab switch gets a halo the
+  size of its mouth, through mass, in its owner's domain colour (white for a neutral ring). Another domain's rings
+  are marked at 35% (`CallsignSet.needleRivalDim`), so yours are the bright ones.
+- **A mode seats its sight** (`CallsignSet.objectiveSights`, written by `author_callsign_assets.py`
+  `OBJECTIVE_SIGHTS`): in a listed mode the local pilot's seat holds the first pilot who carries that sight and can
+  fly the hull, whatever the Hangar seat holds (`VesselPilotLoadout.ResolveLocalChoice`). The Hangar seat is not
+  written, so every other mode still flies the player's own pilot. Rows today: Skim Race and Scarab Rally, both
+  NEEDLE (Scarab Rally stands the same `RaceGateRing`s). A new Time game is one row.
+- A deployed squad's seat keeps its slot's pilot (voyages); an AI has no sight. Nothing reads the sight to decide an
+  outcome, and nothing about the vessel changes.
+
+**Tests** (written, not run in the editor): `SceneryLookTests`, and `PilotSightTests`
+(`NeedleLightsRingsAndSwitches`, `ATimeGameSeatsThePilotWhoseSightShowsItsRings`).
+
+**Not yet checked in the editor:** how the blue scenery reads against the Blue track and the kelp wall on each rung
+and in each colour set (the tint and brightness are the two dials), whether Jade, Ruby and Gold pieces can still be
+told apart well enough to choose a line, the halo's size and brightness on a ring at range, and the cost of the
+24 extra materials (8 block tiers for each of Jade, Ruby and Gold scenery; Blue's are never used here).
+
 ### 6. Ready State & Countdown
 
 ```

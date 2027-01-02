@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: If Everybody Had One Then Nobody Would Hold Anything Else Cell Config
+  m_EditorClassIdentifier:
+  CellName: If Everybody Had One Then Nobody Would Hold Anything Else
+  Description: It is a man and he is up in the air, and he has got his legs apart, and he is playing the guitar, and he has not got a guitar. And there are ten thousand people. And it is in Finland, and it is the whole world. And you get one minute. And there are judges and they hold up numbers, and it is like for skating, and a six is the best. And you get marks for if your fingers are right, and you get marks for if you look like you mean it, and you get marks for something that is called airness, and nobody can say what it is, but you know it when you see it. And you can not have a real one, and you can not have an air drummer, but you may have somebody to carry it for you. And one man tuned his for ages. And one put his down very carefully at the side, on a stand. And they said that if everybody in the world was holding an air guitar then nobody could be holding a gun, and there would not be any wars, and it would be sunny. And at the end they all play together. And it is ever so loud.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 450268b8f422b015207a925dd2b4d3d9, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 017837c41e1bab2610ed07ef669a3144, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 64c2f76fa919c35237150aa15f62fd62, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0d54ad71dd955d3423fe204254bd208e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 54246200
+    RestlessExitVolume: 54243000
+    FrenzyEnterVolume: 54292600
+    FrenzyExitVolume: 54283000

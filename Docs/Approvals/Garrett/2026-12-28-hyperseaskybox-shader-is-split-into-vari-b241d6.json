@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-28-hyperseaskybox-shader-is-split-into-vari-b241d6",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-28T17:52:50+00:00",
+  "area": "the cell skies",
+  "summary": "HyperSeaSkybox.shader is split into variants: a sky compiles only the scenery its material's keywords name, and the open sky is not worked out where scenery hides it. No sky looks different. A new horizon drawing now also raises the last kind on its _SKY_STAND_ line, and the gate check_sky_shader.py says what is missing.",
+  "why": "With 314 drawings in one program Unity's shader compiler timed out on your PC (E-94e0ca354f) and every sky on bleeding-edge went magenta. Branches of yours that add skies will conflict in standShape: keep the new form. How to add one: Docs/CELL_PARTS.md, 'One sky, one variant'.",
+  "branch": "Ys-work",
+  "commit": "f28710b1f",
+  "paths": [
+    "Assets/_Graphics/Materials/Shaders/HyperSeaSkybox.shader",
+    "Assets/_Scripts/System/Platform/SkyPassage.cs",
+    "Tools/Build/cell_kit/parts/skies.py",
+    "Tools/Build/check_sky_shader.py"
+  ]
+}

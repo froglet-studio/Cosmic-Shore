@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Cat Has Come to Fetch Somebody Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Cat Has Come to Fetch Somebody
+  Description: There's a lady in Scotland come down in the morning to put the kettle on and there's something in the cat's bed. And she's thought, he's put some weight on. And it's rolled over, and it's got a stripe. It's a badger. It's come in through the cat flap, in the night, and it's had all of the cat's dinner, and it's had a drink of water, and it's got in, and it's pulled the blanket up. And the cat's sat on the stairs. The cat's not said anything. He's just looking at her. She's rung a man, and he's come, and he's never seen it before, and he's moved the back door a bit so there's a draught. It's opened one eye. It's looked at him, it's gone back under. It was another half an hour. The cat's got a lock on it now that knows who he is.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0d327f97e3bb08352b182348decc5fdd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 352f1cee2de9a59a6a0fd705736ec4dd, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c2656d314f41ccb1dc4b27b8201e4218, type: 3}
+  Sky: {fileID: 2100000, guid: e026cd37b55781045d5836b7bacf6295, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 89d985c3e1172fb152f2a95563a3510f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 783cb2880a6cb425b9da5f4210b646bc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 20000
+    FrenzyExit: 19400
+    RestlessEnterVolume: 59343200
+    RestlessExitVolume: 59340000
+    FrenzyEnterVolume: 59392600
+    FrenzyExitVolume: 59383000

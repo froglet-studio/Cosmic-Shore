@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Got Off to Stretch His Legs and Got Back On with a Bear Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Got Off to Stretch His Legs and Got Back On with a Bear
+  Description: It is a train, and it has stopped, and there is a soldier on the platform and he has got a baby bear on a string. And he was a vet, he was going to look after the horses. And there was a man on a bench with a bear cub, and he said, twenty dollars. And so he bought it. And he named it after his town. And his colonel was cross, and then he was not. And she slept under his bed, and she went to England on a boat. And then he had to go to France, and it was not safe for a bear. And so he put her in the zoo, just until he got back. And she was so nice that they let the children ride on her. And there was one little boy, and he went right in with her, and he gave her some condensed milk off a spoon. And he went home, and he had a teddy. And he changed its name.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 81d39003dc676e12ce9b2b46e323b1fc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 89a6fe61a39175753aea97dece0175d8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6a9f66888c35f355b403d8aa935a1e40, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 70677200
+    RestlessExitVolume: 70674000
+    FrenzyEnterVolume: 70723600
+    FrenzyExitVolume: 70714000

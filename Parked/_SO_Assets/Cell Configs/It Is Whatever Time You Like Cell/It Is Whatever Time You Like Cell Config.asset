@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Whatever Time You Like Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Whatever Time You Like
+  Description: It has rolled its trousers up. It has never been anywhere, it could always see where it was. It has put its hands behind its head and nobody at home knows when to have lunch. The bells are having a donkey ride. The pigeons came too. It has sent a card and it will arrive at half past. The tide keeps asking it, and it says that it is not at work. Back in the square there is a square hole with some sky in it, and a man with a gong who is guessing. Fly along the beach between its legs, up round the face, over the bells on their donkeys, and back to the hole where it was.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2e32336e0767fcdc44460aa494cf157d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 91c09f78b7b1c9b19820276b30d4df24, type: 3}
+  Sky: {fileID: 2100000, guid: 89c959c09fd041125e1900f5d73c0309, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4c2d03479595f605cd4d916633b12a67, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7e55b2c3353273ba7c48a2ab7ca24609, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 54085200
+    RestlessExitVolume: 54082000
+    FrenzyEnterVolume: 54132600
+    FrenzyExitVolume: 54123000

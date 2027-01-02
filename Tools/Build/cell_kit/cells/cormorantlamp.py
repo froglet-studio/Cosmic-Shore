@@ -17,7 +17,7 @@ SEED = 1675
 NAME = "It Has Done Seven and It Is Not Doing Eight"
 DESCRIPTION = "It's dark, and it's flat, it's like oil, and there's a raft. It's five bits of bamboo with the end turned up. There's a man stood on it in a hat, he's ninety, and there's a lamp on a stick, and there's the bird. The fish come up to see what the light is. And he bangs his foot and in it goes. And it comes up with one that big. And it's got a bit of grass tied round its neck, not tight, so it can have the little ones but the big ones stick. So he picks it up and he turns it over and he has the fish out. And he puts the bird back. And that's one. And it gets to seven. And it's sat there. And he bangs his foot, and it looks at him. He gives it a bit of a push. No. It's owed one. They've done tests, somebody's come from a university, it's every time, it's seven, they won't go in till they've had their eighth. He unties the grass. And it eats that one looking right at him."
 SUBJECT = "cormorant fishing by lantern from a bamboo raft on the Li river, cormorants counting to seven"
-PARTS = {"nucleus": "Druse", "membrane": "Roots", "cytoplasm": ("Minnow", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Oneatatime", "membrane": "Closeshave", "cytoplasm": ("Minnow", "even"), "sky": "Lanterns"}
 ORIGIN = {
     "maker": "a living cormorant, and a man of ninety",
     "today": "the man in the hat",

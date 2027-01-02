@@ -17,7 +17,7 @@ SEED = 1701
 NAME = "You Can Go In and Get It If You Like"
 DESCRIPTION = "There's a golf club, and it floods. And one year it's flooded properly, the river's come right up over the seventh, and then it's gone down again. And there's a man on the fourteenth, and he's hit it in the water, and he's gone to have a look. You can get them back, sometimes, with a stick. And there's a fin. And he's thought, no. And there's another one. There's six of them. They've come in with the river, they're bull sharks, they can do fresh water, and the river's gone home without them. So they've got sharks. And they've had a meeting. And somebody said, could we get rid of them. And somebody else said, why. And they've had a badge made. They do a Shark Lakes Challenge now, once a month. They were there for seventeen years. And nobody ever went in for a ball. There were men who'd argue over a tee. They'd look at the pond and they'd say, no, no. You have it, Brian."
 SUBJECT = "Bull sharks living in the lake of a golf course after a flood, six sharks circling in a ring round the hole, golfers and a flag"
-PARTS = {"nucleus": "Suds", "membrane": "Cilia", "cytoplasm": ("Bubbles", "even"), "sky": "Upwelling"}
+PARTS = {"nucleus": "Mindthetusks", "membrane": "Whosturnisit", "cytoplasm": ("Bubbles", "even"), "sky": "Onlyuptoyourknees"}
 ORIGIN = {
     "maker": "six living bull sharks, and a river that came up and went home without them",
     "today": "Brian",

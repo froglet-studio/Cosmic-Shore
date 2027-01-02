@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Lean on It Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Lean on It
+  Description: It was a Tuesday, at ten past three, and it stopped, and it has not come down since. Every drop is where it was. They have made paths through it, and there is a room in it with chairs. You can hang a hat on some of the big ones. A dog is half way through shaking itself. There is a hole the shape of a man with an umbrella and another the shape of a bus. Children collect the ones low down. One day it will remember. Fly through between the drops, along the paths, and up to the cloud.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2960728fa2ae232fcb74926efbc31c66, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f5cfa7de04fdd048f4902b28f8b9c7f4, type: 3}
+  Sky: {fileID: 2100000, guid: e836fc5cd16ecd1774405d4792fe8abb, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f2eb26ddce9bcfbb46ed94b79db19bb3, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 10b4ba37555638c5abedfda169a0198f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13400
+    RestlessExit: 13200
+    FrenzyEnter: 22900
+    FrenzyExit: 22300
+    RestlessEnterVolume: 56326200
+    RestlessExitVolume: 56323000
+    FrenzyEnterVolume: 56372600
+    FrenzyExitVolume: 56363000

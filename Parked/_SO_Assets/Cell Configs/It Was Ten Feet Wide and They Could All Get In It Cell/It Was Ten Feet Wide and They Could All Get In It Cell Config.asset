@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Ten Feet Wide and They Could All Get In It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Ten Feet Wide and They Could All Get In It
+  Description: It is a bed and there are twelve people in it. It is the Great Bed of Ware. It was made in about 1590, for a pub. It was on the road out of London, and everybody stopped there the first night, and there were a lot of pubs. So one of them had a very big bed made. It is nearly eleven feet long and it is nearly eleven feet wide. And it has got a roof on, and it has got lions on it, and it has got swans, and it has got two men with no clothes on and they were painted. And they said that you could sleep in it with your friends. And there were twenty six butchers and their wives who all got in it for a bet, that was in 1689. They went in one up and one down. And everybody who slept in it cut their name on it, or they put a blob of wax with their ring. And it is covered in them. And Shakespeare put it in one of his plays, as a joke, it was about a big lie. He said it was as big as the bed of Ware. And it went from one pub to another pub, for three hundred years. And you had to have a drink first out of a horn. And then it was in a garden, and it was threepence. And now it is in a museum in London and nobody is allowed in it at all. They have made it, though. It has got twelve pillows, or it looks like it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5ffe27f9f6231b9e413f69c887555f2d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d7b4f3c401b305ad997199a628bbfc35, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 864c0125edbc3a8981be587f84d92f07, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 9400
+    FrenzyExit: 8800
+    RestlessEnterVolume: 37163200
+    RestlessExitVolume: 37160000
+    FrenzyEnterVolume: 37210600
+    FrenzyExitVolume: 37201000

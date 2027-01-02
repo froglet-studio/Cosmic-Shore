@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Tree Was the Jail and It Let Them All Out at the Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Tree Was the Jail and It Let Them All Out at the Back
+  Description: They wanted somewhere to put people, on the way to where they were going to put them. And there was this tree. It was fourteen metres round, and it had got nothing in the middle. And they said, that will do. Nobody asked it. It was fifteen hundred years old and it had never told anyone what to do. And they put a door on it. And the sergeant said, in you go. And he had a key as long as his arm. And he sat down in front with his back to it, and he had his dinner. And it was cool in there, and it smelled of rain. And the tree thought about it. It is very slow, it is a very slow tree. And it breathed in. And there was a crack at the back, it was just about as wide as a person who is going home. And in the morning he unlocked it. And he went in and looked. And he came out. He looked up in the branches. And there was only the tree, it had its arms up, as if somebody had said hands up. And it breathed out. Fly in at the back, once round the inside, and if you see him you have not seen it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1bc6b72a563992bb7b34f5c3ce287cb1, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: dfe1df75b9ef12fde44b09f4716791e7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 314e3b8adff7677c2526d9d165e61182, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 9000
+    FrenzyExit: 8400
+    RestlessEnterVolume: 27298200
+    RestlessExitVolume: 27295000
+    FrenzyEnterVolume: 27345600
+    FrenzyExitVolume: 27336000

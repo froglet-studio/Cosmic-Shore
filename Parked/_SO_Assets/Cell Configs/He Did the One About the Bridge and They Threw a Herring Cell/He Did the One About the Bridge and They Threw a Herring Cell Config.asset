@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did the One About the Bridge and They Threw a Herring Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did the One About the Bridge and They Threw a Herring
+  Description: He was a weaver, and he had a room at the back. And one day he was sat there and he heard somebody say, write, write. And there was not anybody. And so he did. And he did one about a whale, and he did one about a bridge that fell down, and he put in what day it was. And he always got it to rhyme at the end, and it did not matter how far away the end was. And he walked to see the Queen, and it was fifty miles, and it was raining, and he went over a mountain. And a man came to the gate, and he said, she is not in, and do not come again. And he walked home. And he did shows. And he did Macbeth once, and it was his turn to die and he would not do it, he kept getting up. And they had him in the circus. And he stood there with a sword and a skirt on, and he did the one about the battle, and he did the chopping. And people had brought things. And there were peas, and there were eggs, and there was a herring, and there was a loaf. And he had an umbrella for it. And he carried on to the end, and he did a bow. And nobody could tell if he knew. And they are all still in the shop. And you cannot say that about the ones who threw the fish.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5bfd184ea9e39b641be154238483e1d9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 24b2b94d63659e5eb78d12d49e97715a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f59fb3fcdf1b33156555ebccf8022fd0, type: 3}
+  Sky: {fileID: 2100000, guid: bea500c35026375648e14ff0b6adc3d8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 60ec22e7b7ae79dac6e8cb67b51bb929, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f33c71dab425c4cf4f4adab71ca7179f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7500
+    RestlessExit: 7300
+    FrenzyEnter: 12700
+    FrenzyExit: 12100
+    RestlessEnterVolume: 39147200
+    RestlessExitVolume: 39144000
+    FrenzyEnterVolume: 39194600
+    FrenzyExitVolume: 39185000

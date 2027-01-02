@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Only Here for the Summer Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Only Here for the Summer
+  Description: The core is the snowman. They made him in January and he was the best one they had ever done, and then it got to March. You could see him thinking about it. So they put him on the sledge, with a blanket over his head so that he would not worry, and they pulled him up here. It took five of them and it was nearly dark. It is always January in there. They come up on Saturdays in their shorts. They tell him who has won, and what is in flower, and what it is like, being hot. They have brought him a bucket and spade. He has got sunglasses on, and a postcard of the sea, and he has asked if it is true about sand. The other ones have started coming now. There is one from the next valley and one from the school, there is one who is only a head. They sit round in deckchairs, with their faces up to the lamp. They say that you can catch it quite badly in here if you are not careful.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: deab9b4720f9c1b83e6c5bec630c6fd7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 538794c67392390926d3ba8dd7f58ad1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: e5a5514a181d1fc22a7c3d9800a7df80, type: 3}
+  Sky: {fileID: 2100000, guid: 96ef486acbba90c16eed9a869463208a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3c0195226a58e47a4b1e563e5ae4d791, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 58262737dc1dad5db9fe508228cd4159, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 24100
+    FrenzyExit: 23500
+    RestlessEnterVolume: 101143200
+    RestlessExitVolume: 101140000
+    FrenzyEnterVolume: 101195600
+    FrenzyExitVolume: 101186000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: We Apologise for the Delay, It Is Doing Its Best Cell Config
+  m_EditorClassIdentifier:
+  CellName: We Apologise for the Delay, It Is Doing Its Best
+  Description: There's an express, it's gone through six stations with its nose in the air, and it's stopped. It's in a field. And they're all looking up from their papers. And there's a tortoise on the line. It's got over the one rail, it's took it twenty minutes, it had to have a think about it, and there's another one now, just the same. And the driver's got down. He's got his hat in his hand. And you can't push it, it pulls its legs in, and then you've not got a tortoise, you've got a stone. So he's gone round the front where it can see him, and he's walking backwards with a bit of lettuce. And there's a man put his head out at coach C, and he says, how long. And the driver's had a look at it. And he's said, well, he says, how long have you got. And it's looked up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c2b7ef346c0baa6854f98be18617a1f2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 95383369c0a85939ef4c72afba7b3112, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c8c808b2f65777a79d2e183ec7b56366, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 712748901e8bdf0c5298a9e43f581c9a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6800
+    RestlessExit: 6600
+    FrenzyEnter: 17500
+    FrenzyExit: 16900
+    RestlessEnterVolume: 49327200
+    RestlessExitVolume: 49324000
+    FrenzyEnterVolume: 49375600
+    FrenzyExitVolume: 49366000

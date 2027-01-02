@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Only the One Biscuit Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Only the One Biscuit
+  Description: There's a farm in Devon and they do pig racing at three o'clock. They've got a little track with sawdust on, and jumps, and there's five of them, in coats, with a number. And you've picked one. You've got a ticket. I had number two, he's called Hamlet. They're all called something like that. And there's a feller with a microphone, he's giving it everything, and the trap's gone up. And they've gone. You've never seen anything like it, they're like bullets. They go over the jumps with their ears out. Well, two of them do. And there's one that's gone the other way, and there's one that's just stood there and looked at a lady's bag. It's not for a cup. It's for a custard cream. And they get there, and there's only one custard cream. So it all starts again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 846b3612961ecac6a4aed1d3767ea2a8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a991b3163d4b974c8bc8750aabc50b66, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 492d47a36874dd05d7eb5fe9e9f172e2, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1203f5d1c863c5ea71d1f0fa381b103f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 97900691dbd4ace9ab1a23da42dd4e6b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 18000
+    FrenzyExit: 17400
+    RestlessEnterVolume: 33316200
+    RestlessExitVolume: 33313000
+    FrenzyEnterVolume: 33365600
+    FrenzyExitVolume: 33356000

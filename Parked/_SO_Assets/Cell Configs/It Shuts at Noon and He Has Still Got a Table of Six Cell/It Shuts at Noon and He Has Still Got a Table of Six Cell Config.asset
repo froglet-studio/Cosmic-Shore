@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Shuts at Noon and He Has Still Got a Table of Six Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Shuts at Noon and He Has Still Got a Table of Six
+  Description: It was the war, and there was not any coffee. And they dug up a weed at the side of the road, and they burned the root of it and they poured hot water on. And everybody shut their eyes. And they said, oh, that is it, that is the very thing. And it was not. And there was a waiter, and he brought it on a tray with a cloth over his arm. And the place was in a flower. It was a very nice one, it was blue. And there was a sign, it said that they shut at twelve. And it meant it. And there was a table of six, and it was four minutes to, and they had only just had the soup. And he said, would you like the bill with the fish. And they were telling a long story. And the ceiling had started to come in. And one of them said, is it me. And he had got all the chairs up, and he was holding a petal back with his foot. And he said that it was so nice to see them. And they went out sideways, with their spoons. And it went, plip. And they were all standing in a ditch. And one of them looked in her cup, and there was some left, and she drank it. She said, do you know, I miss it. Fly in between two petals, once round the middle, and be out of there by twelve.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 1767c245f64e765a927dd8bd0f467cf0, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 860c4e8745fc685a68d2258db9ddfa1c, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 647e4e80abff761897735f9033b3fa14, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ac310ee68e9d9828fd133543a89b1749, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 8300
+    FrenzyExit: 7700
+    RestlessEnterVolume: 12255200
+    RestlessExitVolume: 12252000
+    FrenzyEnterVolume: 12302600
+    FrenzyExitVolume: 12293000

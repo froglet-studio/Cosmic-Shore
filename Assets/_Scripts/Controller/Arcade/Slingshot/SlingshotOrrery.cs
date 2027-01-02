@@ -52,10 +52,11 @@ namespace CosmicShore.Gameplay
     /// </summary>
     public static class SlingshotOrrery
     {
-        // ── The Stoat's press: PressAhead is StoatSlingConfig.asset's swingAhead (SlingshotOrreryTests reads it back). PressSide
-        //    is the retired catch pair's side (catchSide 45, deleted 2026-11-21); the swing lays its hole swingSide (35) aside. ──
-        public const float PressAhead = 150f;
-        public const float PressSide = 45f;
+        // ── The Stoat's press: where the placed hole lands at full tilt (Docs/Stoat/CONTROLS_PLAN.md, decisions 9-12).
+        //    PressAhead is StoatSlingConfig.asset's aimAhead and PressSide its aimSideMax; SlingshotOrreryTests reads both back.
+        //    They were 150 / 45 (the retired catch pair's press) until 2026-12-27, which put the I1 beacon 65 u early. ──
+        public const float PressAhead = 85f;
+        public const float PressSide = 35f;
 
         // ── Clearances ──────────────────────────────────────────────────────
         public const float MoonRimGap = 8f;              // u between a moon's surface and its ring's rim
@@ -143,8 +144,8 @@ namespace CosmicShore.Gameplay
             float ring = course[g].Radius;
             Vector3 centre = p + inward * (ring + radius + MoonRimGap);
             float belt = HasBelts(intensity) ? (ring + radius + MoonRimGap) + ring + BeltClearance : 0f;
-            // A press lays the attractor PressAhead along the nose and PressSide to that side: flying the leg in, pressing here
-            // puts it on the moon.
+            // A press with the reticle at full tilt lays the hole PressAhead along the nose and PressSide to that side:
+            // flying the leg in, pressing here puts it on the moon.
             Vector3 press = centre - a * PressAhead - inward * PressSide;
             moon = new OrreryMoon(g, centre, radius, normal, a, b, belt, press);
             return true;

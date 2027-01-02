@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was the Last One On and He Came Up Through the Floor Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was the Last One On and He Came Up Through the Floor
+  Description: It was a dance, and it was about the night. And it went on all night, so that was fair. And it began when it was dark, and it was three hours, and then it was another three hours. And there was a lady who was the moon, and she had gone out, because she was in love, and nobody could see. And there were some men being robbers, and there were some being witches, and there was a house on fire, and two people came out of it with a cat. And there were some people with no legs, and then they had got legs. And there was a dream. And the king was in it, and he had been in it already, he had been a flower, and he had been a fortune teller, and he had been cold. And he was fourteen. And his mother was watching, and all the cross dukes were watching, the ones who had chased him out of his bed when he was little. And it was the end of the night. And there was somebody who was the dawn, and she had a watering can with dew in. And they all looked. And he came up. And he was gold. He had gold on his shoes, and he had suns on his knees, and he had a big one on the front, and he had feathers on his head, and they were on fire, or they looked like it. And he put his foot out. And he did not smile. And everybody in the room had to put their hand up over their eyes. And he thought, I will keep this. And he did. He kept it for seventy two years.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5bfd184ea9e39b641be154238483e1d9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ed036eaf7134c11b253659454e571706, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 61c1c201af15838011e7195a3f9005d2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e0a80b9fe0d211590eb0ba861e2a68f5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6300
+    RestlessExit: 6100
+    FrenzyEnter: 11500
+    FrenzyExit: 10900
+    RestlessEnterVolume: 26676200
+    RestlessExitVolume: 26673000
+    FrenzyEnterVolume: 26722600
+    FrenzyExitVolume: 26713000

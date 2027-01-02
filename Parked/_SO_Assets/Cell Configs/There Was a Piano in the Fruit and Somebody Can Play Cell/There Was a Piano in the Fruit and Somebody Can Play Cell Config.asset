@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Was a Piano in the Fruit and Somebody Can Play Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Was a Piano in the Fruit and Somebody Can Play
+  Description: They had brought it in with the shopping. And it was brown, and it had been sat on, and it was scratchy, and he had said, what is that? And she had said that she did not know, the man had given it to her for nothing. And he had got the knife. And it opened, and nobody said a word. It was orange, it was pink, it was like opening a door and there is a fire going. And in the middle of it there was a thing. It was black. You could see your face in it. And there was the old lady from upstairs, she had come down about the noise. And she never spoke. She had come to that country with one bag, and there had been a thing that she had not been able to bring, it had got eighty eight keys. And she wiped her hands. She sat down on the kitchen stool, and she turned the handle to make it higher, there was not a handle. And she put her fingers on the edge of it. And you will say that it did not make a sound. And they were all standing there with their spoons. And the tap was dripping, and she did it in time with the tap. And he turned the pages. He did not know when, he watched her nose. Fly in at the slice, round the core, along the edge of the sunset, and out before the last note.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 92106967e1801729aa47940b0a166971, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 042b2c6d9a1d739acd397cbbafa76398, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3700
+    RestlessExit: 3500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 37631200
+    RestlessExitVolume: 37628000
+    FrenzyEnterVolume: 37678600
+    FrenzyExitVolume: 37669000

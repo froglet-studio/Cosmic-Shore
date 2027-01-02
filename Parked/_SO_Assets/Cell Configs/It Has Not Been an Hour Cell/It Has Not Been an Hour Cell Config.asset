@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Not Been an Hour Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Not Been an Hour
+  Description: The sun and the rain have to share the sky and they have got a sand timer. It has not been an hour, says the rain. The sand is stuck. The sun has got its fingers through the gate. There is a man on the grass with his chairs under his arm, and he has been out and in again eleven times.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: df5fe07c27efed9049b881a04e5a2b1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 02d2025a0940dfbc6a673d59aa280564, type: 3}
+  Sky: {fileID: 2100000, guid: 1ac03e7f0a1b4d1939ecde1292af612a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 30300c24a81e09a8fd33dd219e4f138f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 59d3648247b46d79f4f0f711de04ee47, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 20100
+    FrenzyExit: 19500
+    RestlessEnterVolume: 37321200
+    RestlessExitVolume: 37318000
+    FrenzyEnterVolume: 37391600
+    FrenzyExitVolume: 37382000

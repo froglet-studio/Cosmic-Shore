@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Could Have a House for Two Sticks of Eels Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Could Have a House for Two Sticks of Eels
+  Description: It is a cathedral and it is on an island in the fog, and it is made of eels, well, it is made of stone, but they paid for it with eels. And there was not any money, and it was all water, and there were eels in it, as many as there are blades of grass. And so if you owed somebody something you gave them eels. And twenty-five of them on a stick is called a stick. And the monks wanted some stone, and it was somebody else's stone, and he said, that will be eight thousand eels a year, please. And so they did. And if you had got a house by the river you paid your eels at Easter. And they were smoked, so that they did not go bad, and they were like leather, and you could wear one for a garter so that your legs did not ache. And a king had a whole fork full and it killed him, or that was a different fish. And the place is called after them. And every year there is a parade and there is a big one made of cloth and it has got children's legs. And there is a man who still catches them, and he is the last one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c2ec52d87b8cb902e399b7700c557b5d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ad06f4062e4bfed4c0db3310c2b2606d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bfc8f75f83389202d3d000155f1e939c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5300
+    RestlessExit: 5100
+    FrenzyEnter: 10500
+    FrenzyExit: 9900
+    RestlessEnterVolume: 58027200
+    RestlessExitVolume: 58024000
+    FrenzyEnterVolume: 58073600
+    FrenzyExitVolume: 58064000

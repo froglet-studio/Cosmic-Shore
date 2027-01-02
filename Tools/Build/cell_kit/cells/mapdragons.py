@@ -556,7 +556,7 @@ SHOTS = {
     "boy": look(at_(0.5, 270, 190)[0], at_(TT, ZZ, 100)[0], 104, at_(0.8, 380)[1]),
     "nothing": look(at_(2.0, -60, 210)[0], at_(2.6, 30, 70)[0], 106, at_(2.3)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Contours", "cytoplasm": ("Tideline", "clumps"), "sky": "Barometer"}
+PARTS = {"nucleus": "Peel", "membrane": "Contours", "cytoplasm": ("Tideline", "clumps"), "sky": "Hornsforeverything"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

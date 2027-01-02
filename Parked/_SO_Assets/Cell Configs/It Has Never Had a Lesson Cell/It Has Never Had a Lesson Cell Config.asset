@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Never Had a Lesson Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Never Had a Lesson
+  Description: There's a lad in Wales and he lives up a hill, and he's got a skateboard. And he's left it at the top, he's gone in for his tea. And there's a sheep. And it's had a sniff of it. And it's put its front feet on, to see. And it's gone. And its back feet have had to come and all. So it's got four feet on, and it's going down the hill. And it's not said anything. It's just looking ahead. And there's a bend at the chapel, and it's leaned. It's gone round. And there's two old ladies at the bus stop and it's gone past. And one of them said, was that a sheep. And it's gone by the school, and it's gone by the pub. And it's come to a stop, outside the butcher's. And it's got off. And it's gone in a field. And he's come out and there's no skateboard. And there's a sheep stood at the bottom of the hill, looking at the top of it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a88659a73d1bff4b0e51c47b649e6811, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4f1478757101072139d1dcf6a2772c36, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 124cafb70c3c89919a0d391252dece52, type: 3}
+  Sky: {fileID: 2100000, guid: a965bd137382d5bd070079d035b6b6c4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b3d79af2162b62b017ccb88cab693bf4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8a8f37e50cce742121f983c14d00599c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 19900
+    FrenzyExit: 19300
+    RestlessEnterVolume: 62979200
+    RestlessExitVolume: 62976000
+    FrenzyEnterVolume: 63027600
+    FrenzyExitVolume: 63018000

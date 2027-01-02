@@ -17,7 +17,7 @@ SEED = 1772
 NAME = "She Went and Lay Down in Front of a Car"
 DESCRIPTION = "There's a lady on her own in a caravan in Pennsylvania and she's come over bad, she's gone down on the floor. And the dog's barked. But there's a pig as well. She's a big girl, she's called Lulu, she was only meant to be staying a week. And she's looked at the lady. And she's gone out through the dog's door, and it's not for pigs, she's cut herself on it. And she's gone down the path and she's undone the gate. She's never undone the gate. And she's got to the road, and she's looked, and there's a car coming, and she's lain down in front of it. And it's gone round. So she's got up, and gone back and had a look at the lady, and come out and done it again. She did that for three quarters of an hour. And then there's a young man stopped. And she's got up, and she's walked, and she's looked round to see if he's coming. They gave her a jam doughnut."
 SUBJECT = "LuLu the pot-bellied pig who lay in the road to stop a car and save her owner"
-PARTS = {"nucleus": "Pumice", "membrane": "Veins", "cytoplasm": ("Petal", "even"), "sky": "Twilight"}
+PARTS = {"nucleus": "Onlyaminute", "membrane": "Veins", "cytoplasm": ("Petal", "even"), "sky": "Aboutthirtythousand"}
 ORIGIN = {
     "maker": "a living pig who undid a gate",
     "today": "a young man who stopped",

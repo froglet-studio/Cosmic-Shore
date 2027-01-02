@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Are You Going to Be Long in There Cell Config
+  m_EditorClassIdentifier:
+  CellName: Are You Going to Be Long in There
+  Description: The core is the knob on the bathroom door, and it is red. He went in at seven. He had a newspaper with him, which is never a good sign. There are nine of them out here now, all down the landing in their dressing gowns, and they are standing on one leg, and then they are standing on the other one. They have knocked. They have said please. They have told him what the time is, and he said a quarter past what. Somebody has pushed a note under the door, and it has come back out with the crossword on it and seven down not done. It is otter. They have told him it is otter. Now there is the noise of a tap. It is the hot one. He is running another bath.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c33e2d0f4493b8661bfa5b0f21923b7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: d5021528f2e63c7cd625157e433b1f43, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2621c1e17cb91f304e62a9155d077b83, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1d2370ec703a0de93b636c723d3e8cec, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8500
+    RestlessExit: 8300
+    FrenzyEnter: 22300
+    FrenzyExit: 21700
+    RestlessEnterVolume: 57875200
+    RestlessExitVolume: 57872000
+    FrenzyEnterVolume: 57935600
+    FrenzyExitVolume: 57926000

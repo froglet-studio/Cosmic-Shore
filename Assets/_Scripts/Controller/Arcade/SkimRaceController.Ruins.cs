@@ -64,6 +64,9 @@ namespace CosmicShore.Gameplay
             if (_ruinParts.Count == 0) return;
 
             _ruinRoot = new GameObject("SkimRaceRuins").transform;
+            // Scenery, as the set pieces round the same ribbon: the cell's own paint for it, when it names one.
+            var cell = Cell.FindCellContaining(laidTrack.position);
+            var look = cell ? cell.ResolveSceneryLook() : PrismLook.Domain;
             var trail = new Trail();
             int ruin = -1, ruinLeg = -1;   // the ruins take the colours in turn, in lap order
             for (int i = 0; i < _ruinParts.Count; i++)
@@ -81,7 +84,7 @@ namespace CosmicShore.Gameplay
                 }
                 var rotation = Quaternion.LookRotation(part.Forward, part.Up);
                 _ruinPrisms.Add(PrismTrailBuilder.LayOne(ruinPrefab,
-                    new PrismLay(new SpawnPoint(part.Position, rotation, part.Scale), RuinDomain(ruin), PrismKind.Plain),
+                    new PrismLay(new SpawnPoint(part.Position, rotation, part.Scale), RuinDomain(ruin), PrismKind.Plain, look),
                     _ruinRoot, trail, RuinOwnerId, admitAuthoredScale: true));
             }
         }

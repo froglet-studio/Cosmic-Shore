@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did It in the Bath with His Boots On Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did It in the Bath with His Boots On
+  Description: He had to run every day, and she had to have the washing done, and it was snowing. So he put all the washing in the bath, and he put the water in and he put the soap in, and he got in as well, and he ran. And he ran on the shirts. And he ran for two hours. And the water went up the wall, and the foam came over the side and went down the stairs, and the man underneath looked up at his ceiling. And he had a face when he ran as if somebody had just stabbed him, and people said to him, you should smile, and he said, I have not got the talent to run and smile at the same time. And he went to the games, and he won the short one, and he won the long one. And then he thought that he would try the very long one, and he had never done it before. And he ran next to the man who was the best at it, and he said to him, excuse me, is this fast enough. And the man wanted to be rid of him, and he said, no, it is too slow. And he said, oh, thank you, and he went off, and nobody saw him again until the end. And he was signing his name for people when the next one came in. And the shirts were very clean.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4f29d7a73c1b73266038fb4ec6c42743, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 170a7d11b8a120877771c2fa104f60c8, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 417305555159917cceb18cb9547e00d5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7f33083b8059c4030bf1b979728b659f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 9900
+    FrenzyExit: 9300
+    RestlessEnterVolume: 43951200
+    RestlessExitVolume: 43948000
+    FrenzyEnterVolume: 43997600
+    FrenzyExitVolume: 43988000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: That Is What the Anchor Is For Cell Config
+  m_EditorClassIdentifier:
+  CellName: That Is What the Anchor Is For
+  Description: The core is the anchor. It is the last one that he had done, and it is very large, and there is a reason for that. They move about when he is asleep. He had not been told that they would. He had a ship done in 1971, on the front, where he could see her, and in the morning she was round the back. He had her put right. She went again on the Tuesday. You can not blame her, she has got all her sails up, and somebody had gone and done her some sea. So he had an anchor. She has not moved since then, but she does pull. The others still go where they like. The snake has been in with the swallows. There is a rose that he has never seen before. Mr Lee comes in at six every day, with the ladders, and he counts them, and he puts them all back. He is one mermaid short this morning. The sailor has got a brother who sleeps in the next bed, and he has never had a tattoo in his life. He is still asleep. There is a bit of a tail sticking out of his pyjamas.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 644126f3e525f503003deee35ad4f32b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 93ef1c1ec42c9d55cf81d8c8dad6ca4a, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7f7c792fa9309de3a92dfc25a20bc916, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c879b5ae67fed13263749c0646d1fc6e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10900
+    RestlessExit: 10700
+    FrenzyEnter: 21800
+    FrenzyExit: 21200
+    RestlessEnterVolume: 302995200
+    RestlessExitVolume: 302992000
+    FrenzyEnterVolume: 303050600
+    FrenzyExitVolume: 303041000

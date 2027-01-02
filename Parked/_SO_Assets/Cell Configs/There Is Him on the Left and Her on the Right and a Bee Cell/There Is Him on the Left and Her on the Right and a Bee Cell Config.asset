@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Him on the Left and Her on the Right and a Bee Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Him on the Left and Her on the Right and a Bee
+  Description: It is nine feet. It does not sound a lot. And he had been put in on the Tuesday, and he had looked up, and there she was. And neither of them could walk. And that was that. And he went red, and then he went white all over, it was in front of everybody. And she looked the other way, and you could see that she was looking. And there was a bee who did both sides. And he said, excuse me, are you going over there. And the bee said that he might be. And he said, would you give her this. And it was not much, it was a bit of yellow. And the bee went across with it on his trousers. And he wiped his feet, and he coughed, and he said, it is from him. And she did not say anything. She asked if he would have a drink. And that was in the April. And it was a long summer, and nobody said a word. And then it was November, and there was a frost, and it was all gone from everywhere. And he looked up. And she was red, all over. There were hundreds of them. She had kept every one. Fly from his side to hers, and back again, and take something with you.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9406a77679509d39345fd740f7776096, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a958f3ce1cdce8cd2aaa376de7aafd59, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 62cdb335a997114ad96466aa98221e72, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e938cb0f87cefbc95a7c5adcac894759, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 8100
+    FrenzyExit: 7500
+    RestlessEnterVolume: 21312200
+    RestlessExitVolume: 21309000
+    FrenzyEnterVolume: 21358600
+    FrenzyExitVolume: 21349000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Only for People Who Are Happy and They Let Him in Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Only for People Who Are Happy and They Let Him in
+  Description: There was a rule about it. You had to be happy to have it on your head. And there was a woman giving them out at the gate, out of a basket, and she looked at you first. And there was the bride, and that was easy. And there were some children, and they were eating it. And there was an uncle. He had come on the bus, on his own. He had got a suit on that was made for two of him. And he stood in front of her with his hat in his hand. And he said, I do not think I had better. He said, I would not like to spoil it. And she looked at him. She had a very good look. And she reached up and she put it on him. It was a bit over one ear. And he said, but I am not. And she said, no. She said, it is a bit early. And he went in, and he stood by the wall. And it smelled of the hill behind his mothers house. And there was the band. And somebody had got a ribbon, and they were all going round on it, and the end came by. And there was nobody on it. And it came by again. And you could see that he was not going to. And it came by again. And the woman at the gate was counting her basket, and there was one too few. And she did not write it down. Fly in under the crown, round by the ribbon, past the core, and out at the bow.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d2bc13c7cddc76862332408aa76e1f95, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3433f7e96a4630ad4ed2badba70ffdb9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7162f39f2643fe92c4f66ac47b97417b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2800
+    RestlessExit: 2600
+    FrenzyEnter: 7600
+    FrenzyExit: 7000
+    RestlessEnterVolume: 25430200
+    RestlessExitVolume: 25427000
+    FrenzyEnterVolume: 25477600
+    FrenzyExitVolume: 25468000

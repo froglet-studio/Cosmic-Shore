@@ -512,7 +512,7 @@ SHOTS = {
     "church": look(at_(0.42, 40, 330)[0], at_(0.9, 230, 260)[0], 104, at_(0.7)[1]),
     "tea": look(at_(1.62, 80, 330)[0], at_(1.05, -30, 190)[0], 104, at_(1.3)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Spillikins", "cytoplasm": ("Kitchen", "streams"), "sky": "Drifters"}
+PARTS = {"nucleus": "Peel", "membrane": "Spillikins", "cytoplasm": ("Kitchen", "streams"), "sky": "Undertheotherarm"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

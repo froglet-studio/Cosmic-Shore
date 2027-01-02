@@ -382,6 +382,18 @@ namespace CosmicShore.Gameplay
             Shader.SetGlobalFloat(s_suppress, 0f);
         }
 
+        /// <summary>True while a 2D camera is registered: the sky must then be drawn live, because each camera wants its
+        /// own (<c>SkyCubeBake</c>).</summary>
+        public static bool Any
+        {
+            get
+            {
+                foreach (var entry in s_fade)
+                    if (entry.Key && entry.Key.isActiveAndEnabled) return true;
+                return false;
+            }
+        }
+
         /// <summary>The fade <paramref name="cam"/> renders with (0 for any camera that is not a registered 2D camera).</summary>
         public static float FadeFor(Camera cam) => cam && s_fade.TryGetValue(cam, out float f) ? f : 0f;
 

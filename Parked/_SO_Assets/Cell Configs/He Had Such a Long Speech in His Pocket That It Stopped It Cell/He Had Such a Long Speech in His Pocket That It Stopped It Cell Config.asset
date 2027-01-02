@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Such a Long Speech in His Pocket That It Stopped It Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Such a Long Speech in His Pocket That It Stopped It
+  Description: It is a man and he is doing a speech, and there is a hole in it. And he was going to be president again, he hoped. And he was getting in the car, and somebody shot him, right in the front. And he had got his speech in his pocket, and it was fifty pages, and it was folded over, and he had got his glasses in there too, in a tin. And it went through all of that, and it stopped. And he coughed in his hand, to see if there was any blood, and there was not. So he said, I am going to do my speech. And he held it up, and you could see through it. And he said, it takes more than that to kill a bull moose. And he did an hour and a half. And then he went to the hospital, and they left it in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5973f1ef16247ef420f77bb23fd1c713, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 16dde2c6e24c24960dd1031702c49369, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e61d3f7e719d6c945d7c69982047c3f9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3200
+    RestlessExit: 3000
+    FrenzyEnter: 8400
+    FrenzyExit: 7800
+    RestlessEnterVolume: 37962200
+    RestlessExitVolume: 37959000
+    FrenzyEnterVolume: 38008600
+    FrenzyExitVolume: 37999000

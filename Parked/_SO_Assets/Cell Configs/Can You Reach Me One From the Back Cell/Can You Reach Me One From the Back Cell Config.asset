@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Can You Reach Me One From the Back Cell Config
+  m_EditorClassIdentifier:
+  CellName: Can You Reach Me One From the Back
+  Description: It's a very hot day and there's a bear cub come in to the supermarket. The doors open on their own, it's not to know. And it's gone past the bread, and it's got to the fridges, and there's a door been left. Well, it's put its face in. And it was lovely. So it's put the rest of it in. And it's gone up a shelf, and it's moved the semi skimmed along, and it's gone to sleep. There's a lady come for a pint of milk. She's got her hand in and she's felt about and she's thought, that's a funny yoghurt. And she's looked. And she's shut the door, ever so gently, and gone and found somebody with a badge. They've let it have its sleep out. They've put a sign on. It says this fridge is not working, but it is.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6f0df731c4bdfc5abca3480d58392c2c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 01b7aae46aa9b941bc07d5652bd097dd, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 9190096bf9667a5b2ee028a2a5a79fe2, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 194659b0e6ab386cb1ad973fbcc2131d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 05c9d2fdf750579965680e943581ad93, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 16800
+    FrenzyExit: 16200
+    RestlessEnterVolume: 63285200
+    RestlessExitVolume: 63282000
+    FrenzyEnterVolume: 63333600
+    FrenzyExitVolume: 63324000

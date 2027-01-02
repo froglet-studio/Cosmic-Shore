@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Sat Up on a High Chair and He Read to All of Them Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Sat Up on a High Chair and He Read to All of Them
+  Description: It is a big room and it is full of people rolling cigars, and there is a man up on a chair, and he is reading out loud. And it was so boring, doing it all day, and your hands knew how, and so your ears had nothing to do. And they all put some money in, and they got a man with a good voice. And in the morning it was the paper, and in the afternoon it was a book. And they voted for which one. And if it was a good bit they all banged on the table with their knives, and if it was a bad bit they threw them on the floor. And there was one about a count who was in prison, and they had it so many times that they called a cigar after him. And they still do it, in Cuba.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: fc7efb050b88b921aa7cc4ac88055abc, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 79b9eb7130c532d803f4e06595f227bf, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 764afde0e446b502d5d36988abf2da8b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 64437eab1d4f58f6eda06dc6f752627e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 9200
+    FrenzyExit: 8600
+    RestlessEnterVolume: 54231200
+    RestlessExitVolume: 54228000
+    FrenzyEnterVolume: 54277600
+    FrenzyExitVolume: 54268000

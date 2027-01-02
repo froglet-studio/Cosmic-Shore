@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Got Paid for It but He Did Not Like the Legs Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Got Paid for It but He Did Not Like the Legs
+  Description: It is a cart and it is at a fair, and there is a man on the top in a big hat and he is shouting. And he has got a bottle. And there is a boy and he is holding up a toad, and it is a very big one. And everybody thought that if you ate a toad you would die straight away. And the boy eats it. And he falls down, and he goes all stiff, and he kicks. And all the ladies scream. And the man in the hat says, stand back! And he gives him one spoonful from the bottle. And the boy sits up, and he says, I feel ever so well. And so everybody buys a bottle. And it is only water with some treacle in. And the next day they go to the next town and he has to eat another one. And he did not always really eat it, sometimes it went up his sleeve, but sometimes there was somebody looking. And if you do anything that your master says, even a horrid thing, they call you a toady. And that is why. And the toad did not think much of it either.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5bfd184ea9e39b641be154238483e1d9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e5c9db924690895c33cae863fa02a29a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d96061e492ad50216c542b405dd19ce8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7dc300e301a4f65566c39d92a83dc61c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 37512200
+    RestlessExitVolume: 37509000
+    FrenzyEnterVolume: 37559600
+    FrenzyExitVolume: 37550000

@@ -17,7 +17,7 @@ SEED = 1689
 NAME = "He Would Like It Known That He Can Do It Backwards"
 DESCRIPTION = "It's the two o'clock show. There's a macaw does roller skates, and there's one does the flags of all nations. And then they put the lights down, and there's a drum. And it's him. He's got a bicycle, it's ever so small, somebody's made it, it's got a bell. And there's a wire, and it goes from there to there. And he's got on, and he's looked at everybody. He makes sure they're all looking. And he sets off. He's got his feet going round and he's got his wings out and his hat's up, his own one, the yellow one, on his head. And there's a lady with her hand over her eyes. And he's got to the middle, and he's stopped. He's not wobbling. He's just stopped. He's ringing his bell. And the man's saying, come on, Frankie. He's not coming on. They've not clapped yet. He'll stop there till they do. He stopped there for forty minutes once, for a coach party from Hull."
 SUBJECT = "A sulphur-crested cockatoo riding a miniature bicycle along a high wire in a performing parrot show."
-PARTS = {"nucleus": "Windcups", "membrane": "Cilia", "cytoplasm": ("Star", "even"), "sky": "Beacon"}
+PARTS = {"nucleus": "Parksanywhere", "membrane": "Cilia", "cytoplasm": ("Star", "even"), "sky": "Notrealatall"}
 ORIGIN = {
     "maker": "a living cockatoo, and somebody who can make a small bicycle",
     "today": "a coach party who haven't clapped yet",

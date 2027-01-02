@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Did Everything They Asked and Then He Had an Apple Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Did Everything They Asked and Then He Had an Apple
+  Description: It's January, 1961, and there's a rocket going up from Florida, and they want to know if you can do anything when you're up there. So they've sent a chimpanzee. He's called Ham. He's three. And he's got a seat made to fit him, and there's a blue light, and when it's on he's to push a lever. And he's a bit quick. Well, it's gone up too fast and it's gone too high and it's come down in the wrong bit of the sea. And they've looked at the numbers, and he never missed. He was a bit slower at one point, by about a blink. So that's how they knew. A man went in the May. And they've opened the lid on the ship and there's a hand come out, and they've shaken it. And they gave him an apple. And they've asked him to get back in it for the photograph, and he would not.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c2b7ef346c0baa6854f98be18617a1f2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4a78f07180c43994ba283175751392a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 01ff82fcef983bc50a2dfd896f55f2e9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e4e785693e6b135be458da2744f2cfc3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 17800
+    FrenzyExit: 17200
+    RestlessEnterVolume: 38519200
+    RestlessExitVolume: 38516000
+    FrenzyEnterVolume: 38567600
+    FrenzyExitVolume: 38558000

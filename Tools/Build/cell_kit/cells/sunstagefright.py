@@ -510,7 +510,7 @@ SHOTS = {
     "house": look(P(250, 0, 420), at_(0.92, 0, 60)[0], 112, UP),
     "bucket": look(P(60, -300, 200), P(-60, -110, 160), 108, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Pinwheels", "cytoplasm": ("Parade", "clumps"), "sky": "Edge"}
+PARTS = {"nucleus": "Peel", "membrane": "Dryingweather", "cytoplasm": ("Parade", "clumps"), "sky": "Edge"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

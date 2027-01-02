@@ -17,7 +17,7 @@ SEED = 1864
 NAME = "Nobody Has Liked to Say Anything"
 DESCRIPTION = "There's a train goes from Liverpool, and there's a pony on it. A man's brought it. He's gone up to the man at the ticket place and he's said, one and a pony. And he's said no. And he's gone round the side and he's got on anyway. And it's a Saturday, it's packed, and the doors have shut, and there's a pony. It's stood in the bit by the doors. It's got its fringe in its eyes. And everybody's looked at it. And then everybody's looked at their feet. And there's a woman with a pushchair and she's said, excuse me, love, and it's budged up. It's better behaved than most. And it's gone past two stations. And it's looked out of the window and there's a field. And there's a horse in it. And they've both watched each other go by. And they've put him off at Wrexham. And he tried to take it in the lift at the hospital, after. He said it wanted cheering up."
 SUBJECT = "Shetland pony taken on a passenger train from Liverpool, standing in the carriage among people with newspapers"
-PARTS = {"nucleus": "Swings", "membrane": "Foam", "cytoplasm": ("Leaf", "even"), "sky": "Window"}
+PARTS = {"nucleus": "Pagefour", "membrane": "Sitattheback", "cytoplasm": ("Leaf", "even"), "sky": "Tophalfopen"}
 ORIGIN = {
     "maker": "a living pony with its fringe in its eyes",
     "today": "a man at the ticket place who said no",

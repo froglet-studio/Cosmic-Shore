@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Turns Round and Puts the Baby in the Wall Itself Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Turns Round and Puts the Baby in the Wall Itself
+  Description: Other people throw them. You should see it. They put them on the wind, and they put them on a dog, and they say, off you go. And there is one that explodes. And she has never liked that. She lives on a wall. And there is nothing under it but the road. And she thought, no. She has got a small face, it is lilac, with two yellow bumps on the lip, and all summer it looks out at the sun, like you would. And then it is over. And it drops its face. And it turns round. It turns right round and it goes in against the stones, in the dark, feeling along. And it finds a crack. And it is not that one, that one is damp. And it is not that one, there is a snail. And there is one, it is just the size, it is dry, there is a bit of old mortar for a pillow. And she puts it in. She pushes it right to the back with her chin. And she stays there. And there is somebody going by on a bicycle, and they say, look at that old wall, there is something growing out of every hole. And she does not turn round. She is counting them. Fly down the strings from face to face, close along the stones, in and out of the holes, and right round the light, and look in every crack, and say good night.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d98e3dafd2b5ef9a2c8a7e7265980c1f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fa68fc7ba5c2033db05eeca90ecac017, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 78ca8e535a2fa8ef21443d2be61c7ade, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ec44ecd2121edff5914c722de0161e5f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 7600
+    FrenzyExit: 7000
+    RestlessEnterVolume: 19548200
+    RestlessExitVolume: 19545000
+    FrenzyEnterVolume: 19595600
+    FrenzyExitVolume: 19586000

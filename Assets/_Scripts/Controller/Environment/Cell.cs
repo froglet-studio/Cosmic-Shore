@@ -97,9 +97,8 @@ namespace CosmicShore.Gameplay
             get
             {
                 var held = cellConfigData;
-                if (!held || CellConfigs == null || cellTypeChoiceOptions != CellTypeChoiceOptions.IntensityWise) return 0;
-                int first = CellConfigs.IndexOf(held);
-                return first >= 0 && CellConfigs.LastIndexOf(held) == first ? first + 1 : 0;
+                if (!held || cellTypeChoiceOptions != CellTypeChoiceOptions.IntensityWise) return 0;
+                return ListsOnce(held, out int first) ? first + 1 : 0;
             }
         }
 
@@ -293,7 +292,8 @@ namespace CosmicShore.Gameplay
                 var latched = cellConfigData;
                 if (latched) return latched;
 
-                if (CellConfigs == null || CellConfigs.Count == 0) return null;
+                int count = ConfigCount;
+                if (count == 0) return null;
 
                 // A guest of a host-decided cell (the networked lava lamp) will be the HOST's config: the
                 // pinned one if it has arrived, and no answer while it has not (Cell.ConfigReplication.cs).
@@ -310,30 +310,30 @@ namespace CosmicShore.Gameplay
                 {
                     // An unrolled Random cell has no knowable answer - see above.
                     case CellTypeChoiceOptions.Random:
-                        return CellConfigs.Count == 1 ? CellConfigs[0] : null;
+                        return count == 1 ? ConfigAt(0) : null;
 
                     case CellTypeChoiceOptions.IntensityWise:
                     {
                         if (gameData == null) return null;
                         int intensity = Mathf.Max(1, gameData.SelectedIntensity.Value);
-                        return CellConfigs[Mathf.Clamp(intensity - 1, 0, CellConfigs.Count - 1)];
+                        return ConfigAt(Mathf.Clamp(intensity - 1, 0, count - 1));
                     }
 
                     case CellTypeChoiceOptions.CourseVariantWise:
                         return gameData == null
-                            ? CellConfigs[0]
-                            : CellConfigs[CourseVariantIndexFor(gameData.CourseVariant, CellConfigs.Count)];
+                            ? ConfigAt(0)
+                            : ConfigAt(CourseVariantIndexFor(gameData.CourseVariant, count));
 
                     case CellTypeChoiceOptions.EnvironmentFree:
                     {
                         // ResolveBootIndex, not BootIndex: the warning belongs to the one site
                         // that is asked once (AssignConfig), and this property can be polled.
                         int i = ResolveBootIndex();
-                        return CellConfigs[i < 0 ? 0 : i];
+                        return ConfigAt(i < 0 ? 0 : i);
                     }
 
                     default:
-                        return CellConfigs[0];
+                        return ConfigAt(0);
                 }
             }
         }
@@ -370,7 +370,7 @@ namespace CosmicShore.Gameplay
                 // change to modes this branch was not asked to touch: the summary above states
                 // the 0 as the contract, and callers are written against it.
                 var cfg = cellConfigData;
-                if (cfg == null && CellConfigs != null && CellConfigs.Count == 1) cfg = CellConfigs[0];
+                if (cfg == null && ConfigCount == 1) cfg = ConfigAt(0);
                 if (cfg == null || cfg.NucleusPrefab == null) return 0f;
 
                 return MeasurePrefabRadius(cfg.NucleusPrefab) * nucleusScaleMultiplier;
@@ -701,7 +701,7 @@ namespace CosmicShore.Gameplay
         /// <summary>True when <paramref name="position"/> is inside the nucleus control zone (always false without one).</summary>
         public bool IsInsideNucleus(Vector3 position) =>
             _nucleusControlRadiusSqr > 0f &&
-            (position - transform.position).sqrMagnitude <= _nucleusControlRadiusSqr;
+            (position - NucleusCentre).sqrMagnitude <= _nucleusControlRadiusSqr;
 
         /// <summary>
         /// The domain holding the nucleus claim right now. False when the cell has no
@@ -2259,7 +2259,7 @@ namespace CosmicShore.Gameplay
             // environment volume under thresholds authored for an empty cell.
             if (runtime && runtime.Config) return;
 
-            if (CellConfigs == null || CellConfigs.Count == 0)
+            if (ConfigCount == 0)
             {
                 CSDebug.LogError($"{nameof(Cell)}: No CellConfigs found to assign.");
                 return;
@@ -2305,14 +2305,38 @@ namespace CosmicShore.Gameplay
             int hostIndex = TakeHostConfigIndex();
             var index = hostIndex >= 0 ? hostIndex : cellTypeChoiceOptions switch
             {
-                CellTypeChoiceOptions.Random => Random.Range(0, CellConfigs.Count),
+                CellTypeChoiceOptions.Random => RandomListedIndex(),
                 CellTypeChoiceOptions.IntensityWise => IntensityIndex(),
                 CellTypeChoiceOptions.CourseVariantWise => CourseVariantIndex(),
                 CellTypeChoiceOptions.EnvironmentFree => BootIndex(),
                 _ => 0
             };
 
-            LatchConfig(CellConfigs[index]);
+            var chosen = ConfigAt(index);
+            if (!chosen && ListsByCatalog)
+            {
+                // A catalog key with no asset behind it (OnDemandAssets has said which): regenerate the handles.
+                CSDebug.LogError($"[Cell {ID}] World {index} of {ConfigCount} could not be loaded from the cell's " +
+                                 "catalog - no world is assigned. Run python3 Tools/Build/on_demand.py.");
+                return;
+            }
+
+            LatchConfig(chosen);
+        }
+
+        /// <summary>
+        /// The paint this cell's scenery wears: <see cref="PrismLook.Scenery"/> when its config names a
+        /// <see cref="CellConfigDataSO.SceneryLook"/> (and the theme is told to wear it; asking again costs one
+        /// compare), else the domains' own. Asked by everything that lays scenery here: the environment build, the
+        /// lifeforms' prisms (<c>HealthBlockTracker</c>) and a mode laying its own (Skim Race's ruins).
+        /// </summary>
+        public PrismLook ResolveSceneryLook()
+        {
+            var look = cellConfigData ? cellConfigData.SceneryLook : null;
+            if (!look) return PrismLook.Domain;
+            var theme = ThemeManager.Data;
+            if (theme) theme.WearSceneryLook(look);
+            return PrismLook.Scenery;
         }
 
         void LatchConfig(CellConfigDataSO assigned)
@@ -2372,11 +2396,11 @@ namespace CosmicShore.Gameplay
         int CourseVariantIndex()
         {
             int variant = gameData ? gameData.CourseVariant : -1;
-            if (variant >= CellConfigs.Count)
-                CSDebug.LogWarning($"[Cell {ID}] Course variant {variant} drawn but only {CellConfigs.Count} " +
+            if (variant >= ConfigCount)
+                CSDebug.LogWarning($"[Cell {ID}] Course variant {variant} drawn but only {ConfigCount} " +
                     "CellConfigs are authored - clamping to the last. The mode's course pool and this cell's " +
                     "CellConfigs must list the same configs in the same order.");
-            return CourseVariantIndexFor(variant, CellConfigs.Count);
+            return CourseVariantIndexFor(variant, ConfigCount);
         }
 
         /// <summary>
@@ -2389,11 +2413,12 @@ namespace CosmicShore.Gameplay
         int IntensityIndex()
         {
             int intensity = Mathf.Max(1, gameData.SelectedIntensity.Value);
-            if (intensity > CellConfigs.Count)
+            int count = ConfigCount;
+            if (intensity > count)
                 CSDebug.LogWarning($"[Cell {ID}] Intensity {intensity} selected but only " +
-                    $"{CellConfigs.Count} CellConfigs are authored - clamping to the last. " +
+                    $"{count} CellConfigs are authored - clamping to the last. " +
                     "Author one config per SO_ArcadeGame.MaxIntensity.");
-            return Mathf.Clamp(intensity - 1, 0, CellConfigs.Count - 1);
+            return Mathf.Clamp(intensity - 1, 0, count - 1);
         }
 
         /// <summary>
@@ -2433,20 +2458,15 @@ namespace CosmicShore.Gameplay
         /// </summary>
         int ResolveBootIndex()
         {
+            // By listing, so a cataloged cell finds its boot world without loading any other (Cell.ConfigList.cs).
             if (bootBareCanvas)
-                for (int i = 0; i < CellConfigs.Count; i++)
-                    if (IsBareCanvas(CellConfigs[i]))
-                        return i;
+            {
+                int bare = FirstListed(CellCatalogSO.Traits.BareCanvas);
+                if (bare >= 0) return bare;
+            }
 
-            for (int i = 0; i < CellConfigs.Count; i++)
-                if (CellConfigs[i] && CellConfigs[i].BootDefault)
-                    return i;
-
-            for (int i = 0; i < CellConfigs.Count; i++)
-                if (CellConfigs[i] && CellConfigs[i].EnvironmentPrefab == null)
-                    return i;
-
-            return -1;
+            int declared = FirstListed(CellCatalogSO.Traits.BootDefault);
+            return declared >= 0 ? declared : FirstListed(CellCatalogSO.Traits.Environment, has: false);
         }
 
         void SetupDensityGrids()
@@ -2526,7 +2546,7 @@ namespace CosmicShore.Gameplay
                 WarpFieldRuntime.Activate(this, cellConfigData.WarpField, transform);
 
             if (cellConfigData.NucleusPrefab == null || nucleus != null) return;
-            nucleus = Instantiate(cellConfigData.NucleusPrefab, transform.position, Quaternion.identity);
+            nucleus = Instantiate(cellConfigData.NucleusPrefab, NucleusCentre, Quaternion.identity);
             nucleus.transform.localScale *= nucleusScaleMultiplier;
             if (IsSatellite && SatelliteSizeScale > 1f) nucleus.transform.localScale *= SatelliteSizeScale;
             ApplyNucleusWorldRadius(); // honor any radius a mode requested before the nucleus existed
@@ -2582,9 +2602,14 @@ namespace CosmicShore.Gameplay
             // activation, HUD fades) clears the frame before the build takes the gate. Only for a
             // gate-less, booting scene (Menu_Main): when a loading screen already holds the gate, the
             // scene is quiescent and covered, and the beat was 0.75 s of waiting on every game entry
-            // (Docs/MENU_REDESIGN_B.md section 99.2).
-            if (!PrismTrailBuilder.IsLoadGateHolding && !BuildsBeforeTheHost)
-                yield return new WaitForSecondsRealtime(0.75f);
+            // (Docs/MENU_REDESIGN_B.md section 99.2). A return from a game skips it for the same reason.
+            if (WaitsForBootToSettle(PrismTrailBuilder.IsLoadGateHolding, BuildsBeforeTheHost, SceneLoader.IsCoveredMenuReturn))
+            {
+                // Background: a cell swap stops this coroutine mid-wait, and a span left open must not claim the rest of the load.
+                int beat = LoadInsights.BeginBackground(LoadInsightCategory.ScriptedDelay, "Cell settle beat before the boot world builds", isWait: true);
+                yield return new WaitForSecondsRealtime(BootSettleSeconds);
+                LoadInsights.End(beat);
+            }
             BuildEnvironmentNow();
         }
 
@@ -2607,6 +2632,7 @@ namespace CosmicShore.Gameplay
                 // A satellite may build THINNED (same shape, every Nth prism) - see
                 // SatellitePrismStride. A scene cell's stride is pinned to 1 by the guard.
                 using (PrismLayDecimation.At(IsSatellite ? SatellitePrismStride : 1))
+                using (PrismLayLook.At(ResolveSceneryLook()))
                     environment = cellConfigData.EnvironmentPrefab.Spawn(Mathf.Max(1, cellConfigData.EnvironmentIntensity));
                 if (environment == null) return;
                 environment.transform.SetParent(transform, false);
@@ -2796,10 +2822,13 @@ namespace CosmicShore.Gameplay
         // =====================================================================
 
         /// <summary>
-        /// The configs this cell can be. Read-only: the Cell owns the environment, so the
-        /// Cell Selector toy READS this rotation instead of authoring a duplicate list
-        /// (CLAUDE.md - "the Cell owns the environment, minigames/toys don't build parallel
-        /// systems").
+        /// The configs this cell lists BY REFERENCE (an arcade cell's intensities or course variants). Read-only:
+        /// the Cell owns the environment (CLAUDE.md - "the Cell owns the environment, minigames/toys don't build
+        /// parallel systems").
+        ///
+        /// <para>A freestyle cell lists its worlds in a catalog and none here: a reader that must work for both
+        /// (the Cell Selector, the corridor of cells) walks <see cref="ConfigCount"/> / <see cref="ListingAt"/> and
+        /// takes the one it wants with <see cref="ConfigAt"/> (Cell.ConfigList.cs).</para>
         /// </summary>
         public IReadOnlyList<CellConfigDataSO> AvailableConfigs => CellConfigs;
 
@@ -2823,11 +2852,8 @@ namespace CosmicShore.Gameplay
         {
             get
             {
-                if (CellConfigs == null) return null;
-                for (int i = 0; i < CellConfigs.Count; i++)
-                    if (CellConfigs[i] && CellConfigs[i].EnvironmentPrefab == null)
-                        return CellConfigs[i];
-                return null;
+                int index = FirstListed(CellCatalogSO.Traits.Environment, has: false);
+                return index >= 0 ? ConfigAt(index) : null;
             }
         }
 
@@ -2852,11 +2878,8 @@ namespace CosmicShore.Gameplay
         {
             get
             {
-                if (CellConfigs == null) return null;
-                for (int i = 0; i < CellConfigs.Count; i++)
-                    if (IsBareCanvas(CellConfigs[i]))
-                        return CellConfigs[i];
-                return EnvironmentFreeConfig;
+                int index = FirstListed(CellCatalogSO.Traits.BareCanvas);
+                return index >= 0 ? ConfigAt(index) : EnvironmentFreeConfig;
             }
         }
 

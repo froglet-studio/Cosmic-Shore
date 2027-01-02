@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Threw It Over Her Shoulder and It Has Not Come Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Threw It Over Her Shoulder and It Has Not Come Down
+  Description: She turned her back and she shut her eyes. And they all lined up. There were five of them, and there was an aunt who was only passing. And she threw it. She was a very strong girl, she was a bowler. And up it went. And they all put their hands up. And they looked. And there was a blue sky, and there was a dot in it. And then there was not a dot. And they waited. And the band stopped. And the car was running. And she said, has anybody got it. And they said, not yet. And they had the cake out there, with their hands up, somebody went along with it on a fork. And the bride and the groom had two girls and a boy. And there was a Tuesday, it was nineteen years. And the aunt was the only one who was still there, she had a chair. And she heard a sort of whistling. And it came down in her lap. And it was as fresh as fresh, it had a bit of a frost on it. And there was a man just going by with a ladder. And he said, is that yours. Fly up under the ribbons, in among the stars, and put your hands out.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ca34bc72f72a56974d4c1e50d6c0dba4, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1eb8d008a17d34ad06dc25d9ad884105, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3500
+    RestlessExit: 3300
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 29196200
+    RestlessExitVolume: 29193000
+    FrenzyEnterVolume: 29243600
+    FrenzyExitVolume: 29234000

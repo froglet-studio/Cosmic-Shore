@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Found a Shoe and It Was Older Than the King Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Found a Shoe and It Was Older Than the King
+  Description: It is a river and it has gone out, and there is a boy in the mud up to his knees. And when it goes out you can get in it and look. And they had not got any shoes. And they looked for coal, and rope, and copper nails, those were the best, and bones, and they put it in a hat. And then you had to run, because it comes back in ever so quick. And there was one, and he found a little lead man, and he sold it for sixpence. And there were two of them who could not read, and they found out that people would buy old things, and so they made some, they made thousands, and they put the writing on wrong. And people still do it. And they find pins, and a Roman, and somebody's teeth. And it all gets washed clean twice a day.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c2ec52d87b8cb902e399b7700c557b5d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 3118f8282d8ccaea87a3c648bec92b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c439a77adb9fdfbbd2596f5e0a4686b4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ebefa8b3819340a9023c284268cf2a6d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 77c31267ba8c522a6bc5067a67ebcad7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 56004200
+    RestlessExitVolume: 56001000
+    FrenzyEnterVolume: 56050600
+    FrenzyExitVolume: 56041000

@@ -17,7 +17,7 @@ SEED = 2020
 NAME = "It Can Read the Bottom Line and Who Printed It"
 DESCRIPTION = "An owl having its eyes tested, face on, with the core for its beak, and the glasses are as big as it is. It's been bumping into things. Well, it's bumped into one thing, it was a conservatory. So it's come in. And he's put the big frames on it, and he's said, better with, or without. And it's read him the chart. It's read him the bottom line, and it's read him the name of the printer. And then it's read him what's on the chart in the shop over the road. And he's said, I don't think it's your eyes. And it's turned right round to look at the door."
 SUBJECT = "An owl at the optician's wearing trial frames and reading the eye test chart."
-PARTS = {"nucleus": "Cone", "membrane": "Foam", "cytoplasm": ("Feather", "even"), "sky": "Vigil"}
+PARTS = {"nucleus": "Visitinghours", "membrane": "Onemorechapter", "cytoplasm": ("Feather", "even"), "sky": "Saysitagain"}
 ORIGIN = {
     "maker": "a living owl who hit a conservatory",
     "today": "an optician with a torch",

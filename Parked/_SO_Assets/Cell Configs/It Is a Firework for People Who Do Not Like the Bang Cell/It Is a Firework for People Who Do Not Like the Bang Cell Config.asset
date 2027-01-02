@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is a Firework for People Who Do Not Like the Bang Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is a Firework for People Who Do Not Like the Bang
+  Description: There was a small person who did not like the bang. It was every year. And everybody was out on the grass with their mouths open, and there was a pair of feet under the kitchen table, and a dog. And nobody was cross. But somebody thought about it. And they put something in a pot. And it was all summer, it was just some straps. And there was one long stalk came up, right up, as high as your chest, with a sort of a parcel on the top. And they said, come and see. And the small one came, with fingers in ears. And the dog came. And it went off. It took from the Monday to the Thursday. It all came out of the one place, every way there is, on long thin sticks, and at the end of every stick there was a blue one, and then another blue one, and there was not any noise at all. You could hear a bee. And the fingers came out. And the small one said, do it again. And they said, it is still doing it. And it is still doing it now. And there are some that have not gone off yet, look, round the back. Fly in along a stick to where it all starts, and out along another, and right round the outside from blue to blue, and say ooh, quietly.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: ec8a5830df89542309b5b9cba0b1d80c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 836e838bf7878e8e7e29b55b7541a765, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5f44c88fe5eabf7abc93859cc4d218af, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 56c29169b11fa7d3941949ed266c41ef, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4900
+    RestlessExit: 4700
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 17388200
+    RestlessExitVolume: 17385000
+    FrenzyEnterVolume: 17436600
+    FrenzyExitVolume: 17427000

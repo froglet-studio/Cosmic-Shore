@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has to Have a Frost on It and Then It Is a Nice Person Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has to Have a Frost on It and Then It Is a Nice Person
+  Description: He was a horrible parsnip. Everybody said so. He was bitter. He had words with the carrots, and there was a letter from the beans. And they were all pulled up in October, all of the rest, and they went off in a basket and they were singing. And nobody pulled him. They looked at him, and they said, not yet. And it got dark at four. And the rain was sideways. And he was by himself in a whole field, and he had got nobody to be horrible to. And one night it went very quiet, and all the stars came out. And it hurt. It went right down him to the end. And in the morning he was all white. And there was a robin on the fork. And he heard somebody say, good morning, are you warm enough. And he looked round to see who it was. And it was him. And he has written to the carrots. Fly down beside him, ring by ring, to the thin end, it is a long way and he would like the company.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 704e6139b1514c771d569b50d2c98238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 94243851705a29e361f85f5263f3e4b6, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f9e8dc73c98456e173e0d077ccb3187b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: fc09610e64eb9dfab31bbc2ef1ea30d4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2900
+    RestlessExit: 2700
+    FrenzyEnter: 7900
+    FrenzyExit: 7300
+    RestlessEnterVolume: 42948200
+    RestlessExitVolume: 42945000
+    FrenzyEnterVolume: 42995600
+    FrenzyExitVolume: 42986000

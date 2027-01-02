@@ -71,9 +71,9 @@ COLOR_SET = "Assets/_SO_Assets/Color Palettes/PhoticColorSetSO.asset"
 END_CONDITIONS = "Assets/Resources/EndConditionOverrides.asset"
 INTENSITY = 2
 # Cards that deliberately ship a HAND capture instead of a render (author_card_backgrounds.py still
-# imports and wires them). Empty today; adding a stem here is the only sanctioned opt-out, so a
+# imports and wires them). Adding a stem here is the only sanctioned opt-out, so a
 # hand capture is never silently overwritten by the next render.
-HAND_CAPTURED = set()
+HAND_CAPTURED = {"Hotseat"}   # shot from its own live preview (HotseatPreview.cs), with the real ships
 WIDTH, HEIGHT, SUPERSAMPLE = 768, 510, 3
 
 JADE, RUBY, BLUE, GOLD = 1, 2, 3, 4

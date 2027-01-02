@@ -220,7 +220,7 @@ SHOTS = {
     "inside": eye([-520, -100, -1280], [60, -40, 0], 78),
     "draper": eye([-160, -420, -1600], [340, -340, 0], 66),
 }
-PARTS = {"nucleus": "Phagehunt", "membrane": "Germs", "cytoplasm": ("Phage", "even"), "sky": "Trench"}
+PARTS = {"nucleus": "Phagehunt", "membrane": "Thiswonthurt", "cytoplasm": ("Phage", "even"), "sky": "Trench"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

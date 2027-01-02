@@ -530,7 +530,7 @@ SHOTS = {
     "giant": look(UP * (R + 250) + F * 210 - S * 150, UP * (R + 130) + F * 540, 106, UP),
     "crab": look(place(250, -190, 130)[0], place(120, -128, 40)[0], 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Rigging", "cytoplasm": ("Tideline", "clumps"), "sky": "Barometer"}
+PARTS = {"nucleus": "Peel", "membrane": "Rigging", "cytoplasm": ("Tideline", "clumps"), "sky": "Didntfeelathing"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

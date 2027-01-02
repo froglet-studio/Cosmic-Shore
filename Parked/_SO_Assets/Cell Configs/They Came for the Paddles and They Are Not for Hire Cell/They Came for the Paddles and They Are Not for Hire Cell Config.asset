@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Came for the Paddles and They Are Not for Hire Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Came for the Paddles and They Are Not for Hire
+  Description: There was a sign up. It was for the boats. It said boats, with an arrow. And there were three of them, and they had got a boat, it was a good boat, it was green. And they had not got anything to make it go. And they went along by the water. And there was a whole stand of them. They were tall, they were as tall as a man, and flat, and they had each got a stripe down. And one of them said, there we are. And he took hold of it. And it was joined on. And a voice said, do you mind. And it was the canna. And they said that they were very sorry. And it said that people do this. It said that there was a man who came every summer, and he left a deposit. And they sat down in the boat. And they were not going anywhere. And there was a bit of a wind came. And the canna leaned over, and it was quite kind about it. And it put one of them in the water. It said, just to the island. Fly in between the paddles, they are all upright, and round the back there is one with a ticket on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0842c4fc5e553b7af4140d8f5806e238, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 47551c9463cf5465018740cb01f08b7c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6182bcf8fe74bebe29fddfd03ebac3e4, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3bef3e15962f97121f0394bb7e7b9327, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e8934214352c0e0ae717652971517c85, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 2600
+    RestlessExit: 2400
+    FrenzyEnter: 6400
+    FrenzyExit: 5800
+    RestlessEnterVolume: 32505200
+    RestlessExitVolume: 32502000
+    FrenzyEnterVolume: 32552600
+    FrenzyExitVolume: 32543000

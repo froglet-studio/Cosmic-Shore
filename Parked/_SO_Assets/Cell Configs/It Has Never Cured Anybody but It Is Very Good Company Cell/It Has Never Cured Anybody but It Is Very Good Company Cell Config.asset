@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Never Cured Anybody but It Is Very Good Company Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Never Cured Anybody but It Is Very Good Company
+  Description: Somebody looked at it. It was a monk, and he had a cold. And it was down there in the ditch and it had these spots on, and it was the right shape, it was the very shape, there was a left one and a right one. And he thought, well, that is as plain as the nose on your face, that has been put there for chests. And it said, no. It said, I am only spotty. But he had picked it. And he took it in to an old man who had been coughing since the harvest. And they boiled it. And it tasted of hay. And he drank it, and he was very polite about it, and he coughed. And nothing happened. And it sat there with him, in the bowl. And they had a talk. He told it about a dog he had. It was a very long night, there was a candle, you could hear the whole house. And about four in the morning he said, do you know, I can not feel it so much when there is somebody here. And they put it in the book. They put, good for the chest. And it has been given out ever since. It has been in more bedrooms than a clock. It never got one of them better, not on its own. But it knows how it goes. It goes in, and you wait, and it goes out. And you wait. Fly in with the breath, down the big pipe and along the little ones, among the spots, round the light, and out again, slowly, there is no hurry.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6f4604039d10c795ac555d36fb08b70a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c3c0848fdbb9b2ca5296ac8608a63dd3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c59d4d6d764eeb93617b8461a381558, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fdaaa12bad75b97436f792e82c22018e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f33c9c5f41ed4b6d819262142f4c2b4a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3400
+    RestlessExit: 3200
+    FrenzyEnter: 7400
+    FrenzyExit: 6800
+    RestlessEnterVolume: 10484200
+    RestlessExitVolume: 10481000
+    FrenzyEnterVolume: 10530600
+    FrenzyExitVolume: 10521000

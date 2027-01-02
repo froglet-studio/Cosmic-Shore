@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Went to Count the Rings and It Was One Long One Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Went to Count the Rings and It Was One Long One
+  Description: You can tell how old a tree is. You cut it across and you count the rings. He had a pencil, he had a form, it said Age, and there was a box. And they cut it across. And he bent down and he put his finger on the outside, and he said, one. And he followed it round to get to the next one. And he went round, and he was still on it. And he went round. And it went in and in, and he was still going, and his finger was sticky. And he got to the middle, there was a light on in there. And he had counted one. And he looked at the form. And he licked his finger, to turn the page, and he stopped. He licked it again. He said, this is raspberry. And the other man said, what is. And they had a look round. There was nobody about. And in the box, where it says Age, he put, one, and next to it, very small, he put, and very nice. Fly in at the loose end, go round and round between the jam and the sponge, and come out where the light is.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 692e84e68e8e12514754a6c6c07d4a04, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0920c6648b16cd4451ea4c3f938fc19e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1a7ac167997164e3b795c755a00a200e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4000
+    RestlessExit: 3800
+    FrenzyEnter: 8900
+    FrenzyExit: 8300
+    RestlessEnterVolume: 49206200
+    RestlessExitVolume: 49203000
+    FrenzyEnterVolume: 49253600
+    FrenzyExitVolume: 49244000

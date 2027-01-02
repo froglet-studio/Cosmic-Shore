@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Was Looking for Somewhere Quiet Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Was Looking for Somewhere Quiet
+  Description: It was in a field, and it was the right size, and it had straw in it. The core is the hen. She sat down at six o'clock this morning, and shut her eyes, and at half past six the field went away. She has not moved. She does not hold with it. There are two men in here with her, in leather hats, and one of them is called Sir Humphrey, and they are going to be the first people ever to have breakfast above the clouds. They have brought a table, and a pot of coffee, and a frying pan. They have brought everything except the eggs. They have both just thought of it at the same time. They are looking at her very politely. She has got one eye open. She has seen that look before. There is one under her, as it happens. It is still warm. She would like to know what they are going to do about getting her home. The swift has never been overtaken by a hen.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9caf79712300e244ac972002cfe0c7b8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ef14449657cf659822d7d1dd8db02b00, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1801d8e829a26cef3ef9f017a3ec3c29, type: 3}
+  Sky: {fileID: 2100000, guid: b3901d437b0d7fa21301de496e75c61d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 666245c7d365b43c380574fc35855372, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 85d7aa9ba9f4868c7e6a78c1cbc677e7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 20300
+    FrenzyExit: 19700
+    RestlessEnterVolume: 78212200
+    RestlessExitVolume: 78209000
+    FrenzyEnterVolume: 78266600
+    FrenzyExitVolume: 78257000

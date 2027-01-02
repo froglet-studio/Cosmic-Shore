@@ -17,7 +17,7 @@ SEED = 1848
 NAME = "It Was About a Puddle"
 DESCRIPTION = "It was in Connecticut, in 1754, and they were all in bed. And there's a noise started. And it was like nothing on earth, it was like hundreds of people shouting. And they thought, it's the French. And one of them could hear his name. There was two lawyers in the town and it was shouting for the both of them. So they've all got up. They've got their guns and a drum and they've gone up the hill in their nightshirts, and they've had a fire at it in the dark. And it's not stopped. It's gone on all night. And there's been praying. And in the morning they've gone down to look and it was the pond. It had been that dry there was hardly any left. And the frogs had been having it out over it. And they walked home. And nobody said anything at breakfast. And they've put them on the bridge now, there's four great big ones. They're very proud of it."
 SUBJECT = "Battle of the Frogs, Windham Connecticut 1754, bullfrogs fighting over a drying pond"
-PARTS = {"nucleus": "Splash", "membrane": "Roots", "cytoplasm": ("Drop", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Onlylooking", "membrane": "Nearlyhadit", "cytoplasm": ("Drop", "even"), "sky": "Moonrise"}
 ORIGIN = {
     "maker": "four living bullfrogs having it out",
     "today": "men in nightshirts, with a drum",

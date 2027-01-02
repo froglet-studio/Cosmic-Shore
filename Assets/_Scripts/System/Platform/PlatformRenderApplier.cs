@@ -119,6 +119,8 @@ namespace CosmicShore.Core
             var replacement = GraphicsCuts.SkyboxReplacementFor(authored);
             var own = s_cellSkyOwner ? s_cellSky : null;
             var wanted = replacement ? replacement : PassageFrom(own ? own : authored);
+            // A built-in GPU shows the same sky from a cubemap drawn once; a corridor's blend changes every frame.
+            wanted = SkyCubeBake.Resolve(wanted, settled: wanted != s_passageDrawn);
             if (wanted != current) RenderSettings.skybox = wanted;
 
             s_authoredSky = authored;

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Got a Cone On Again Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Got a Cone On Again
+  Description: The core is Alderman Briggs. He gave us the drains. He has got a cone on. He had one on yesterday. Every morning Mr Lamb from the parks gets the ladder out, and he goes up, and he takes it off, and he puts it on the pile. The pile is higher than the town hall. So the council put the Alderman on something taller, and he had a cone on. They put a fence round him, and the fence had a cone on. They had a man sit up all night with a flask, and in the morning the man had got a cone on, and so had the flask. Nobody has ever found out who it is. It is a very big thing to be so quiet with. And on Thursday he had not got one. People went past, and then they came back. There was a meeting. It was not right, they said. Mr Lamb got the ladder out, and he went up, and he looked round first.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f22bff79ca127773ddf8418db0d5bfda, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: ee02d0557d455a017469d4dd7ab267ce, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 04b5fd96bc01c9b2b2885514ac0deb00, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f78726133aa48d02a5a0ef55a1aa7432, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14700
+    RestlessExit: 14500
+    FrenzyEnter: 26400
+    FrenzyExit: 25800
+    RestlessEnterVolume: 319829200
+    RestlessExitVolume: 319826000
+    FrenzyEnterVolume: 319883600
+    FrenzyExitVolume: 319874000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Does Not Say That Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Does Not Say That
+  Description: The core is the red dot. It says you are here, and you are, and it is a great relief to everybody. They have been walking about down there for weeks. There is a lady who was looking for the gift shop in 1988. So they have all got on to it. There are a hundred and sixty of them, and it is a squeeze, but at least you know. And you can see the way out from it, it is only as far as your thumb. But you would have to get off the dot. And this morning a boy did. He only put the one foot over, and then he put the other one, and they all gasped. And nobody could say where he was. He was right next to them. He said, I am over here. And they looked at it for a long time, and they looked at the back of it, and they said, it does not say that.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e1c1e444757fd1bc6142a24d80da92b0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d0ce4380399d92b189011e035e0a35e7, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e400ab9ec5104dea6b52221f08482078, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8db2140ee98ec1d8de6b7d8b7f94496b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 18200
+    FrenzyExit: 17600
+    RestlessEnterVolume: 104869200
+    RestlessExitVolume: 104866000
+    FrenzyEnterVolume: 104930600
+    FrenzyExitVolume: 104921000

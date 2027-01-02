@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Written Down the Weather Every Year Since Year Six Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Written Down the Weather Every Year Since Year Six
+  Description: She did it with a pin. You put the pin in and you say the number. And she had a lamp, and it was very late, and the building had gone quiet. And there was a good one, 1959, fat as butter. And there was one with a scar in it, that was a fire. And there was a bad one and a bad one and a bad one. And she was sorry for it. And she got to 1816. And there was hardly anything there, it was like a hair. And she looked it up. And it said that there had been no summer. It had snowed in June. There was a mountain on the other side of the world that had gone off, and it had got dark. And the tree had not known. It had stood there in its leaves waiting for it to get warm. And she had her chin on her hand. And it had been a year for her as well, if you want to know. She had not told anybody. And she looked at the hair. And she moved the pin. And there was the next one. And it was not very big. But it was twice as big. And the one after it was wider than her thumb. And she put the lamp out. And she went home by the park, and she stood next to one for a bit with her hand flat on it. Fly in at the bark end, along the years, three times round, and in to the very first one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 04f8e675a5b1a5d11e7e972ee0ce19b9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4a78f07180c43994ba283175751392a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 44edd1aa00b859d2834936f9f7446a64, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a7006a9ec1152bc63b585e46bf28c0e7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 7200
+    FrenzyExit: 6600
+    RestlessEnterVolume: 9235200
+    RestlessExitVolume: 9232000
+    FrenzyEnterVolume: 9283600
+    FrenzyExitVolume: 9274000

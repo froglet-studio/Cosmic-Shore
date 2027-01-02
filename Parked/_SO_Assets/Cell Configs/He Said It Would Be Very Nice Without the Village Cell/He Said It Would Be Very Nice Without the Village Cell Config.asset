@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said It Would Be Very Nice Without the Village Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said It Would Be Very Nice Without the Village
+  Description: He was a lord, and he had a big house, and he looked out of the window, and there was a village. And it had a street, and it had geese, and there was washing. And he had a man who did gardens, and the man looked at any garden at all and he said, it has possibilities. And he said, this would be a lake. And the lord said, but there is a village. And the man did not say anything. So they made another village, a mile and a half off, over a hill where you could not see it, and all of the houses in it were the same, and there were two rows of them, and they were very neat. And one day everybody picked up the chairs, and they picked up the grandmother and the hens and the clock, and they walked over the hill. And they took the roofs off, and they let the water in. And it was a lovely lake. And there was one old lady who would not go, and she had a cottage by herself on the grass for years and years, and he had to have it in the view. And if it has not rained for a long time then the water goes down, and there is a street, and there is a doorstep, and somebody has left a bucket.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 345e3b8ee3fb3f101d621060c19f2edd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 889a02cde610022a2d4e5fabf5b4850c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c3bedfc7d6da21bfacdf6abfaae29057, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 80043db632a47263f034ad5c2e9425ec, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4300
+    RestlessExit: 4100
+    FrenzyEnter: 9500
+    FrenzyExit: 8900
+    RestlessEnterVolume: 33734200
+    RestlessExitVolume: 33731000
+    FrenzyEnterVolume: 33781600
+    FrenzyExitVolume: 33772000

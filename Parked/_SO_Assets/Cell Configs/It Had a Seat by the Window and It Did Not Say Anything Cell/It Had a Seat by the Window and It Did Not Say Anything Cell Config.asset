@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had a Seat by the Window and It Did Not Say Anything Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had a Seat by the Window and It Did Not Say Anything
+  Description: There was a man who grew cabbages, and he grew them as big as a chair. And he had a garden, and it was on the side of a hill, and nobody could dig it, it was too steep, and he tied a rope round himself and he dug it like that. And he had a cabbage and it was a hundred and twenty pounds. And the king wanted to see it. And it went on a train, and it had a seat. And it had a ticket, and a guard punched it. And there was a lady across from it who had her sandwiches. And it did not say anything, and she said to her husband, that is a very quiet gentleman. And it got to the palace, and there were two footmen. And the king went all the way round it. And he said, what do you do with it. And the man said, sir, you have it on Sunday, and then on Monday you have it. And the queen laughed. And they asked him to stop for his tea, and it was very little sandwiches, and he put four in his mouth. And he went home, and it was dark, and there was everybody at the station with lamps. And the cabbage stayed at the palace. And there was a cook, and she stood and looked at it, and she had only got the one pan.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3464311c9863a6c5ef1a5ea6a63fea07, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 06dba70b568b51e4ad3d0f510f7090d5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7c9e05a7cf77ab50e939a3838837c22a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 213e3b2b581b0f5c01e5b93932d2b91a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 11400
+    FrenzyExit: 10800
+    RestlessEnterVolume: 25347200
+    RestlessExitVolume: 25344000
+    FrenzyEnterVolume: 25394600
+    FrenzyExitVolume: 25385000

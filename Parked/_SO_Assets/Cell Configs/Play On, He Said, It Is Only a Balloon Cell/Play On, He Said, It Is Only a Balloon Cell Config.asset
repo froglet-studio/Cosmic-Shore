@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Play On, He Said, It Is Only a Balloon Cell Config
+  m_EditorClassIdentifier:
+  CellName: Play On, He Said, It Is Only a Balloon
+  Description: The core is the balloon. It came down very softly. It was forty love, and he had just thrown the ball up, and it went dark. There were three people in the basket who had been trying for the common. They have said sorry. And everybody looked at the umpire, up on his chair, and he had only got his head out at the top. He looked in the little book. There is nothing about balloons in the book. There is something about birds. So he said, play on. You can see where they are by the lumps. That is one of them going back for a high one, on his hands and knees, and he has got a torch in his teeth. It is quite good, for that sort of thing. It has gone to nine games all. The ball boys have made a camp. A lady in the second row has said that it is better than last year, because last year you could see it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ef14449657cf659822d7d1dd8db02b00, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6172e298c9bdf11e3397f839dd3171be, type: 3}
+  Sky: {fileID: 2100000, guid: 1ac03e7f0a1b4d1939ecde1292af612a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d416a07a914f2cd82ed117aeb804d6d1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5e6a9830e664821ca531886809680889, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10100
+    RestlessExit: 9900
+    FrenzyEnter: 23200
+    FrenzyExit: 22600
+    RestlessEnterVolume: 302218200
+    RestlessExitVolume: 302215000
+    FrenzyEnterVolume: 302272600
+    FrenzyExitVolume: 302263000

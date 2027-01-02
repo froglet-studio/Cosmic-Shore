@@ -17,7 +17,7 @@ SEED = 1994
 NAME = "It Has Potted Itself"
 DESCRIPTION = "Looking down on a snooker table with a python in it, in one pocket and out of the next, and the core's the white. It lives in the flat upstairs. It's come down the pipe. And it was the semi final. And a man's potted the blue and it's not dropped, and he's bent down to have a look, and the pocket's looked back at him. And it's come up, and gone along the cushion, and gone down the next one. And it's done all six. And nobody's gone near it. And the referee's got white gloves on. And he's said, well, it hasn't touched a ball. So it's still in. It's better than what the other fella's doing."
 SUBJECT = "A pet python loose in a snooker table, going down one pocket and out of another."
-PARTS = {"nucleus": "Suds", "membrane": "Roots", "cytoplasm": ("Spark", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Thatsafoul", "membrane": "Halfofhimishome", "cytoplasm": ("Spark", "even"), "sky": "Nobodyelsesturn"}
 ORIGIN = {
     "maker": "a living python who lives upstairs",
     "today": "a referee with white gloves",

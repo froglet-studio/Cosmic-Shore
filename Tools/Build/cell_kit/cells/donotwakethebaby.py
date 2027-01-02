@@ -222,7 +222,7 @@ SHOTS = {
     "feet": eye([760, 300, -1000], [300, 160, 0], 84),
     "road": eye([-760, -560, -780], [0, -520, 0], 92),
 }
-PARTS = {"nucleus": "Pram", "membrane": "Knotwork", "cytoplasm": ("Sprig", "even"), "sky": "Fjord"}
+PARTS = {"nucleus": "Pram", "membrane": "Knotwork", "cytoplasm": ("Sprig", "even"), "sky": "Itwasntverysteep"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

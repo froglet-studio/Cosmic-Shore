@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is One in Every One of Them and They Can Hear You Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is One in Every One of Them and They Can Hear You
+  Description: It says on the sheet, one thousand four hundred units. And he had got to count the tubes. It did not say anything about what was in them. And he was on six hundred and twelve, and it said, is it still there. And he stopped. And he said, is what still there. And it said, the sky. And he looked at it. And he said yes, it was about the same. And there was a sort of a murmur went back along the row. And he had lost his place. And they had been told that it was only for five years. And they had never seen one another. They did it by knocking. And there was one by the fence who told stories, and they were all about a deer. And the man said, look, I have got to count. And they said that they were sorry. And he got to about forty, and one of them said, what is that noise that goes on all the time. And he looked at the motorway. And he thought about it. And he said, that is the sea. And they were very pleased. And he goes by there now of a Sunday, he brings his mother. And they are up over the tops of them, they are waving about, and they have seen it by now. And nobody has said a word to him. Fly low along the rows and knock on one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6498411d2c2d53d57ff2a6859df8498b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6796882610564a3824a46f8e13f7c091, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f05dc1086feb677ea924b40ece4b648d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9525f624b970a8df4c6be6d2d5b502ad, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3900
+    RestlessExit: 3700
+    FrenzyEnter: 9100
+    FrenzyExit: 8500
+    RestlessEnterVolume: 30201200
+    RestlessExitVolume: 30198000
+    FrenzyEnterVolume: 30248600
+    FrenzyExitVolume: 30239000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Came Sixteen Thousand Miles and It Was Twelve Minutes Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Came Sixteen Thousand Miles and It Was Twelve Minutes
+  Description: Everybody wanted the first tea. It was not any nicer. It was only that it was first. And there were some ships in China, and the men ran up and down with the boxes, and they banged them in with a mallet so that they would not rattle. And they all went on the same day. And there were two of them that were the fastest that there have ever been, and they had thirty sails each, and they had put up some more ones in between, and one of them had put up the captain's shirt. And they went past Java. And they went round Africa. And they could not see each other for weeks, and each of them said, I expect that they have sunk. And it was ninety nine days. And they came round the corner by Cornwall, and the sun came up, and there was the other one. And it was just there. And they went all the way up the Channel side by side, and people stood on the cliffs, and it was in the newspaper what they had got on. And one of them was in front by as long as it takes to boil an egg twice. And then they had to wait for the tide, and there was a tug, and it was a better tug. And they both got in on the same tide. And the men who owned them had a talk, and they were frightened that nobody would pay, so they said, let us say that it was a draw. And they shared the money. And somebody put the kettle on.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 37226590ca74cc3ab2a8125b847505d4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: fb5af5195b7e1d3dd2941ec8d8f797f5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2446d6e6777f90a4eb93206cefb82778, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7516ae5b3f1106c80e39c281c7e3afcd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2a5df5171b106f3443a87862276d34a3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3000
+    RestlessExit: 2800
+    FrenzyEnter: 8200
+    FrenzyExit: 7600
+    RestlessEnterVolume: 32649200
+    RestlessExitVolume: 32646000
+    FrenzyEnterVolume: 32695600
+    FrenzyExitVolume: 32686000

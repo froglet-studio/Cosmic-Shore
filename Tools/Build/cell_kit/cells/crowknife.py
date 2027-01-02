@@ -17,7 +17,7 @@ SEED = 1844
 NAME = "It Has Interfered with the Scene"
 DESCRIPTION = "There was a crow in Vancouver, everybody knew him, he'd ride on the train. And there'd been some trouble in a car park and there was a car on fire, and there was police everywhere, and they'd put the tape round. And there's a knife on the floor. And they've put a little number next to it. And the crow's come down. And he's had a look at the number. And he's picked up the knife. And there's a policeman seen him, and he's said, oi. And he's off. And there's a big lad with a gun and boots on running round a car park after a crow. And it's dropped it, about twenty foot off. And it's gone and sat on a lamp post. And they had to write it down. He had to put, a crow. And they've asked him, how did you know it was the same crow. He said, it winked."
 SUBJECT = "Canuck the crow, a crow that stole a knife from a crime scene behind police tape in Vancouver"
-PARTS = {"nucleus": "Knot", "membrane": "Geese", "cytoplasm": ("Feather", "even"), "sky": "Beacon"}
+PARTS = {"nucleus": "Justtheone", "membrane": "Straightfromthesheep", "cytoplasm": ("Feather", "even"), "sky": "Saysitagain"}
 ORIGIN = {
     "maker": "a living crow that everybody knew",
     "today": "a big lad with boots on, running",

@@ -541,7 +541,7 @@ SHOTS = {
     "spring": look(P(120, -80, 395), P(-70, -210, 330), 112, UP),
     "winter": look(P(150, 40, 400), P(-70, 220, 330), 112, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Pinwheels", "cytoplasm": ("Orchard", "layers"), "sky": "Twilight"}
+PARTS = {"nucleus": "Peel", "membrane": "Dryingweather", "cytoplasm": ("Orchard", "layers"), "sky": "Twilight"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

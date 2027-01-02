@@ -278,7 +278,16 @@ namespace CosmicShore.Gameplay
         float _censusPublishedAt = float.NegativeInfinity;
         bool _censusEverPublished, _hasHostCensus;
         public readonly int[] Members = { 10, 10, 10, 10 };
-        public int Form, HostSheds, Publishes;
+        public int Form, HostSheds, Publishes, Laid, Shed;
+#if !ECOSYNC_BASE
+        const float LossConfirmSeconds = 4f;
+        readonly PendingVirtualLosses _pendingLosses = new();
+        int PendingLive => _pendingLosses.Live;
+        int PendingOf(int e) => _pendingLosses.Of(e);
+#else
+        int PendingLive => 0;
+        int PendingOf(int e) => 0;
+#endif
         public int Live => Members[0] + Members[1] + Members[2] + Members[3];
         public bool HasHostCensus => _hasHostCensus;
 
@@ -302,14 +311,17 @@ namespace CosmicShore.Gameplay
         }
         void FollowCensus()
         {
+#if !ECOSYNC_BASE
+            _pendingLosses.Expire(Time.unscaledTime, LossConfirmSeconds);
+#endif
             if (VirtualCensusRules.Excess(Live, _hostCensus.Live) > 0)
             {
-                for (int e = 0; e < 4; e++) if (Members[e] > _hostCensus[e]) { Members[e]--; return; }   // one a tick
-                for (int e = 0; e < 4; e++) if (Members[e] > 0) { Members[e]--; return; }
+                for (int e = 0; e < 4; e++) if (Members[e] > _hostCensus[e]) { Members[e]--; Shed++; return; }   // one a tick
+                for (int e = 0; e < 4; e++) if (Members[e] > 0) { Members[e]--; Shed++; return; }
             }
-            if (Live < _hostCensus.Live)
+            if (Live < _hostCensus.Live - PendingLive)
                 for (int e = 0; e < 4; e++)
-                    if (VirtualCensusRules.Funding(_hostCensus[e], Members[e], 1f, 0f) > 0f) { Members[e]++; return; }
+                    if (VirtualCensusRules.Funding(_hostCensus[e] - PendingOf(e), Members[e], 1f, 0f) > 0f) { Members[e]++; Laid++; return; }
             Form = _hostCensus.Form;
         }
 #if !ECOSYNC_BASE
@@ -321,7 +333,13 @@ namespace CosmicShore.Gameplay
 #endif
         protected override void OnReplicatedExtraState(FaunaExtraChannel channel, ReadOnlySpan<byte> payload)
         {
-            if (channel == FaunaExtraChannel.VirtualBody && VirtualBodyCensus.TryRead(payload, out var census)) { _hostCensus = census; _hasHostCensus = true; return; }
+            if (channel == FaunaExtraChannel.VirtualBody && VirtualBodyCensus.TryRead(payload, out var census))
+            {
+#if !ECOSYNC_BASE
+                if (_hasHostCensus) _pendingLosses.Confirm(_hostCensus, census);
+#endif
+                _hostCensus = census; _hasHostCensus = true; return;
+            }
             base.OnReplicatedExtraState(channel, payload);
         }
         /// <summary>A member dies HERE (a guest's weapon kills its own proxy at once and tells the host).</summary>
@@ -330,7 +348,10 @@ namespace CosmicShore.Gameplay
             if (Members[element] <= 0) return;
             Members[element]--;
             if (IsSimAuthority || !Stream) return;
-            Stream.ClientReportVirtualLoss(this, (byte)element, at, string.Empty);
+            bool sent = Stream.ClientReportVirtualLoss(this, (byte)element, at, string.Empty);
+#if !ECOSYNC_BASE
+            if (sent) _pendingLosses.Report(element, Time.unscaledTime);
+#endif
         }
         void IReplicatedVirtualBody.ApplyReplicatedVirtualLoss(byte part, Vector3 world, string killer)
         {
@@ -621,6 +642,9 @@ namespace CosmicShore.Gameplay
         public void SetReplicatedStartingController(Domains? d) => ReplicatedStarting = d;
         public void ApplyAuthoritativePhaseAndDomain(CellPhase phase, Domains d) { Phase = phase; DominantDomain = d; }
         public List<CellConfigDataSO> CellConfigs = new();
+        // Cell.ConfigList.cs: the config id on the wire is the index in the cell's list (here, a plain list).
+        public int ConfigIndexOf(CellConfigDataSO config) => config && CellConfigs != null ? CellConfigs.IndexOf(config) : -1;
+        public CellConfigDataSO ConfigAt(int index) => CellConfigs != null && index >= 0 && index < CellConfigs.Count ? CellConfigs[index] : null;
         public bool IsSatellite { get; set; }
         public int SuctionFrames = 6, LayFrames = 4;
         public int BootIndex = -1;                           // CellTypeChoiceOptions.EnvironmentFree's BootIndex(); -1 = Random

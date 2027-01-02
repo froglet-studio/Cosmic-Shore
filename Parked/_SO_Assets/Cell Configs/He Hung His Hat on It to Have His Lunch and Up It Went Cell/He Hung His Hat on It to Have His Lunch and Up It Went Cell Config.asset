@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Hung His Hat on It to Have His Lunch and Up It Went Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Hung His Hat on It to Have His Lunch and Up It Went
+  Description: It was a good stump, it was just the right height. And he put his hat on it and he sat down with his back to it and he got out his rice. And there was a sort of creak. And he looked round, and the hat was looking over his head. And he stood up and he reached for it, and he had to go on his toes. And he thought, that is funny. And he had another mouthful. And he got on a rock. And it went by him, it did not hurry. And he could see the lining. And he said, excuse me. And it said, I am ever so sorry, I can not stop. And it could not. It had been under there for eleven years getting ready, and now it had started. And he ran along to get a ladder, and he came back with the ladder, and it was a very nice ladder. And that is four storeys now. And there was a stork had a look in it. And his wife came with his other hat. And they sat down there, and they ate the rest of the rice. And it was getting dark, and right up at the top there was a bit of sun still on the hat. And he said, it never looked as good as that on me. Fly in at the front and up the inside to the point, and mind that you come down before it does not.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 11ce64f9ce07112f887b1ee880f1013f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 542d3f7357a384012e1bc9f704a484e4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: b284b900abd2cbffdbf670170833b11e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: aead9fd1d6ae4d9c8ab6e9e5bc2ff739, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2fa46eeb41274f038fb6273ec5c2d17d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3600
+    RestlessExit: 3400
+    FrenzyEnter: 7500
+    FrenzyExit: 6900
+    RestlessEnterVolume: 38910200
+    RestlessExitVolume: 38907000
+    FrenzyEnterVolume: 38956600
+    FrenzyExitVolume: 38947000

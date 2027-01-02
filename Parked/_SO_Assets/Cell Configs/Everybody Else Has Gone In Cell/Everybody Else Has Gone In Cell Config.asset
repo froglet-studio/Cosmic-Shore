@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Else Has Gone In Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Else Has Gone In
+  Description: The ships have gone in, and the big birds, and the forecast is not something that you would read out to children. This one weighs as much as a letter with one stamp on it. It puts its wings up and lets its feet down and patters along the front of a wave as if the floor were hot, picking up bits. It only goes near land to lay an egg, and then only when it's dark.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 13576aa3603b3465161c540189ede60c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2bb7496a59f338e76e3f7723267e627a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 4d89d65bc57d49b5375a158b66ac75ab, type: 3}
+  Sky: {fileID: 2100000, guid: f97be16be7d998e0f7a6922433678ed4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 246e8229a2090a3d2327f1afd4dfdf45, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9cec647a0743b515ce5911b76e8425c8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 16900
+    FrenzyExit: 16300
+    RestlessEnterVolume: 47309200
+    RestlessExitVolume: 47306000
+    FrenzyEnterVolume: 47363600
+    FrenzyExitVolume: 47354000

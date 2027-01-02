@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Says It Is Finished When It Is Finished Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Says It Is Finished When It Is Finished
+  Description: There's a pig in South Africa, and she was going to be sausages, and a lady's got her out of it and taken her home. And she's put all sorts in the shed with her for something to do. There's a ball, there's a bucket. And there's a paintbrush got left in there, and she's eaten the ball. And she's kept the brush. So they've put a bit of paper up. And she's gone at it, up and down, a bit of a flick at the end. Then she's stood back from it. She's got her head on one side. And she's gone back and put one more bit on. And they sell them. There's people have got one in the hall. She signs it with her nose, they put a bit of beetroot on it. And somebody's asked her what it means. Well, she's a pig. She's looked at him, and she's got some on his shoes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 79b87bd2b93ab96e039d875a03b927b4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 4d2506310fc2f5efdd3c46874bcfd51f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: 492d47a36874dd05d7eb5fe9e9f172e2, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e0d04020ab42cd0de58bdfaff520b412, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7afd5fbd7af70c8e08d85a3cfc971a7e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8000
+    RestlessExit: 7800
+    FrenzyEnter: 19800
+    FrenzyExit: 19200
+    RestlessEnterVolume: 62062200
+    RestlessExitVolume: 62059000
+    FrenzyEnterVolume: 62111600
+    FrenzyExitVolume: 62102000

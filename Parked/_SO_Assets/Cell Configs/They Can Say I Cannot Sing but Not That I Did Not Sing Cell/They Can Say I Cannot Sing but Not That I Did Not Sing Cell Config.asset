@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Can Say I Cannot Sing but Not That I Did Not Sing Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Can Say I Cannot Sing but Not That I Did Not Sing
+  Description: It is a very big hall and there is a lady in it with wings on. Florence Foster Jenkins, in New York. She was very rich, and she loved it more than anything, and she could not do it. She could not do it at all. She was flat, and then she was somewhere else. And she thought that she was marvellous. She had a little concert every year, and you had to write to her for a ticket, and she looked at you to see if you were a music lover. And her pianist was called Cosme McMoon, and he kept his face quite still, and he sort of went after her, wherever she was. And she did her own frocks. There was one that was an angel, with wings, and she stood in front of some ferns. And there was one with a basket of roses, and she threw them, and then she threw the basket. And everybody shouted for more, so she got the roses back and she did it again. And she was in a taxi and it had a crash, and after that she could get up to a higher F than before, so she sent the driver a box of cigars. And when she was seventy six she hired Carnegie Hall. And it was full in two hours, and there were two thousand people outside who could not get in. And they had to put their hankies in their mouths. And they clapped so that she would not hear them laughing. And she thought it had gone very well.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e9dcf87923ca68f7c7dbbaf2b4ec22e6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 56ee98b22585a470aa4cdb7c324045cc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 034256dbf552c49a72f9286ae8665dae, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3721fa1a53f80ada9c2b6a60046f33a8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dd4cf6e28500a59874e228e1ccc4955f, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 9600
+    FrenzyExit: 9000
+    RestlessEnterVolume: 20856200
+    RestlessExitVolume: 20853000
+    FrenzyEnterVolume: 20902600
+    FrenzyExitVolume: 20893000

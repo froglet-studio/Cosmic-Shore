@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is So Blue That He Has Had to Get Off His Bicycle Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is So Blue That He Has Had to Get Off His Bicycle
+  Description: It was a Tuesday, and he was late. And he came round the corner by the wall. And he had to get off. There was not anything the matter with the bicycle. And he stood there with his mouth open, and there was a bee went in and had a look and came out. It was the blue. It was all of it. It was like the time that he had opened the wrong door at the swimming baths, only it was a good thing. And there was a lady with shopping, and she had put it down. And there was a policeman, and he was directing the traffic, and there was not any, it had all got out. And somebody said, how long has it been going on. And they said, since Sunday. And there was a small girl, and she had got a paint box, and she had looked at the blue in it, and she had shut the lid. And at four o clock he remembered that he was late. It was for his own wedding. And he went for her and he brought her. She was cross. She had got all of the dress on. And she came round the corner. And it has been June for a week now, and it has gone brown. And they are still there, and holding hands. Fly up under the hood, right into the hum, and leave your bicycle at the wall.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a33e6ab900bdb75cab9ce90d9ac6cf21, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6f5b0fdc9f49f89471105cc316c95bc0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 439acb5f0a785fce588cdecbdb8f7ce4, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 47b36fd18727181d8a6f8b683f878384, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6a7f566e58ee3dae63e3d4a203f92f07, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 3800
+    RestlessExit: 3600
+    FrenzyEnter: 8100
+    FrenzyExit: 7500
+    RestlessEnterVolume: 29413200
+    RestlessExitVolume: 29410000
+    FrenzyEnterVolume: 29460600
+    FrenzyExitVolume: 29451000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Said It Can Go in Two Halves Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Said It Can Go in Two Halves
+  Description: There's a lady and she's going to Los Angeles, and she's got a peacock. He's called Dexter. He's for her nerves. And she's bought him a ticket and everything. And they've come in with the trolley, and he's stood on the top of the cases like he owns it. And the lady on the desk has looked, and she's said, is he under the seat or in the lockers. And he's put his tail up. It's six foot across. He's taken out a stand of perfume. And they've had a manager, and they've had another manager. They've said it's his weight, and it's his size, and it's the noise. And she's said, what noise. And he's done the noise. So they've gone by car. It took them six days. He had his head out of the window, and he's been in every photograph.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 96d96e17fd6ff6244c3c5c23833f92b0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: 0b3f6e9110e659cda8671b94d797edc4, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c423b4661652f693484b404f936395e1, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 98a4c93db742cdf528dee78b05640b3e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7600
+    RestlessExit: 7400
+    FrenzyEnter: 18800
+    FrenzyExit: 18200
+    RestlessEnterVolume: 40450200
+    RestlessExitVolume: 40447000
+    FrenzyEnterVolume: 40501600
+    FrenzyExitVolume: 40492000

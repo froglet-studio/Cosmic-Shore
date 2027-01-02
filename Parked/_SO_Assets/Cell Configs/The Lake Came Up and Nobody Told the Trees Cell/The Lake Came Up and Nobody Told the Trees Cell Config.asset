@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Lake Came Up and Nobody Told the Trees Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Lake Came Up and Nobody Told the Trees
+  Description: From the road it is some old poles sticking up out of a lake. It looks like somebody has lost a lot of ships. People stop, and they take one photograph, and it is not a very good one, and they go. You have to get in. It is not warm. You put your face under, and it is all still there. The whole wood. It is standing on its own floor with its arms out, every one, with every needle on, and it is green, and there are fish in it where the birds go. There was a shake, that was all, it was in the night, and half a hill sat down across the bottom of the valley, and the river stopped, and it started coming up. It took a year. The trees thought that it was mist. And it is so cold that nothing has gone off. A hundred years, and you could still hang something on it. You swim down between them and you keep wanting to say sorry. Fly in along the top past the poles, down through the skin of the water, once round the light with the trout, and up again where the hole is. Breathe out slowly. Nobody down there has noticed yet.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 94aa6523a1255c606440cb6c260f9d0d, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 9d8566fb66d5b6567a873000a73d90b1, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 9bbb6598674618bf78a9345d1ad4c6b6, type: 3}
+  Sky: {fileID: 2100000, guid: 819e86ef37fc83150ff7a85c6cbb97d9, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: fc118e89827bc863b22a973c190f2cc9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 11b3c43cc60cbdf77934224965d6684d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8600
+    RestlessExit: 8400
+    FrenzyEnter: 13300
+    FrenzyExit: 12700
+    RestlessEnterVolume: 34114200
+    RestlessExitVolume: 34111000
+    FrenzyEnterVolume: 34162600
+    FrenzyExitVolume: 34153000
