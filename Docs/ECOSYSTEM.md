@@ -20216,6 +20216,17 @@ And seven more, from a bear with a newspaper to a fox with a loaf:
 
 They ask for a park with bins in it, a road under a hill, a playground at the bottom of a hill, a beauty parlour, a house with one bathroom, a school hall on a Thursday, and a square with a baker's on the corner.
 
+And six more, from a kangaroo in a boxing ring to a moose on skis:
+
+- **Nobody Has Told It There Is Going to Be Another One**: a kangaroo in the corner of a boxing ring with its gloves on, and the core's the bell.
+- **He Has Asked It Not to Laugh Till He Has Done the Top**: a walrus in the barber's chair with foam on its chin, and the core's the bowl.
+- **Do You Have This One in a Thirty Four**: a snake hung up among the belts in a shop, and the core's the light in there.
+- **They Have Not Said Anything and It Is Doing Quite Well**: a bear on the river bank with a rod, and three men along from it, and the core's the float.
+- **It Has Got You Down as a Common One**: an owl over the core with a pair of binoculars, looking at you.
+- **It Was Told to Bend Its Knees and It Has Got Eight**: a moose going down a ski slope with the core between its legs, past a class of little ones.
+
+They ask for a hall with a light on, a barber's by a harbour, a gentlemen's outfitters, a river bank at five in the morning, a wood with a hedge round it, and a hill with a café at the top.
+
 **Kept warm, carried and lived in** (2026-12-24):
 - **Fast Asleep**: a fox sleeps curled round the core with its nose under its tail, in a nest of long grass, and its cubs sleep round about.
 - **The Swan**: a swan carries the core between its raised wings, each three rows of feathers, with a line of cygnets behind.
