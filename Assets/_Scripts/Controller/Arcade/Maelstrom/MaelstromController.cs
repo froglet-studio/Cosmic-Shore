@@ -555,7 +555,7 @@ namespace CosmicShore.Gameplay
             // sets how many games of the host's game set are dealt (MaelstromDataSO.GameSetSizes:
             // 6, 8, 9, all; Shombith 2026-11-28). The launch panel deals the set; a launch that
             // never went through it is dealt here, so the mode can always draw.
-            var drawable = _tournament.GamesForIntensity(ceiling);
+            var drawable = _tournament.GamesForThisField(ceiling);
             if (drawable.Count == 0) return false;
 
             // A shuffle is a BAG, not a roll: every mode in the drawable pool is dealt once before

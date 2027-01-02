@@ -42,6 +42,9 @@ opens. Steps 1-3 run in `Prepare`, so the reveal frame only starts the camera (D
 
 A mode in no family (Tandava, anything new) plays the old orbit unchanged.
 
+A shot's distance from a vessel grows with a hull bigger than 12 (`IntroCameraScene.HullScale`), and the hand-off swings
+round the ship when the straight way back would go through it (an Orca's close-up clipped, 2027-01-02).
+
 ## The six families
 
 | Family | Modes | Intros |

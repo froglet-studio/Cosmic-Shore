@@ -200,6 +200,18 @@ namespace CosmicShore.Gameplay
             _structure = Object.Instantiate(definition.StructurePrefab, Origin, Quaternion.identity);
             _structure.name = $"ModePreviewStructure ({definition.Mode})";
             _structure.transform.SetParent(_root.transform, true);
+            if (_structure.TryGetComponent(out IModePreviewStage stage)) stage.Fly(Cell);
+        }
+
+        /// <summary>The mode's own preview standing in the flight arena (<see cref="IModePreviewStage"/>), or null.</summary>
+        public IModePreviewStage Stage => _structure && _structure.TryGetComponent(out IModePreviewStage stage) ? stage : null;
+
+        void StrikeStructure()
+        {
+            if (!_structure) return;
+            Stage?.Strike();
+            Object.Destroy(_structure);
+            _structure = null;
         }
 
         // The mode's REAL track/structure, built for the flight phase, and its spawnable instance.
@@ -484,11 +496,7 @@ namespace CosmicShore.Gameplay
             GameObject retiring = null;
             if (Cell) retiring = Cell.StrikeSatelliteWorld();
 
-            if (_structure)
-            {
-                Object.Destroy(_structure);
-                _structure = null;
-            }
+            StrikeStructure();
 
             if (_trackSource)
             {
@@ -530,6 +538,7 @@ namespace CosmicShore.Gameplay
         public void FinishStrike()
         {
             StrikeModel();
+            StrikeStructure();
 
             // Normally handed to the retiring root by BeginStrike; on the abort path (an arena
             // that never finished standing) they are still under _root and die with it - these
@@ -672,7 +681,16 @@ namespace CosmicShore.Gameplay
             // still a real place with a real shape - membrane and core - and showing that is a
             // truer answer than "preview not available", which is what those three cards said
             // when the model path only understood authored environments.
-            bool shell = AddCellShell(config);
+            // A mode that previews itself in motion draws its own nucleus and structure, inside the cell's membrane.
+            bool staged = definition && definition.StructurePrefab &&
+                          definition.StructurePrefab.TryGetComponent(out IModePreviewStage _);
+            bool shell = AddCellShell(config, withNucleus: !staged);
+            if (staged)
+            {
+                _modelStage = Object.Instantiate(definition.StructurePrefab, _modelRoot.transform).GetComponent<IModePreviewStage>();
+                _modelStage.ShowModel(_modelRadius);
+                return true;
+            }
 
             // A mode whose environment is stood by its SCENE rather than by its cell (Joust,
             // Scurry and Skim Race each carry a SegmentSpawner) shows that structure here. It is
@@ -875,7 +893,7 @@ namespace CosmicShore.Gameplay
         /// membrane" rule protects is in play (Docs/ECOSYSTEM.md - that rule is about a live
         /// <c>Cell</c> whose tracked instance a scene copy would shadow).</para>
         /// </summary>
-        bool AddCellShell(CellConfigDataSO config)
+        bool AddCellShell(CellConfigDataSO config, bool withNucleus = true)
         {
             bool any = false;
 
@@ -889,7 +907,7 @@ namespace CosmicShore.Gameplay
                 any = true;
             }
 
-            if (config.NucleusPrefab)
+            if (withNucleus && config.NucleusPrefab)
             {
                 var nucleus = Object.Instantiate(config.NucleusPrefab, _modelRoot.transform);
                 nucleus.name = "NucleusModel";
@@ -921,6 +939,8 @@ namespace CosmicShore.Gameplay
         /// <summary>Core at roughly the fraction of a cell a real nucleus occupies.</summary>
         const float NucleusShellScale = 0.3f;
 
+        IModePreviewStage _modelStage;   // the card's moving model, when the mode brings its own
+
         /// <summary>Take the scale model down. Safe when none is up.</summary>
         public void StrikeModel()
         {
@@ -928,6 +948,8 @@ namespace CosmicShore.Gameplay
                 if (mesh) Object.Destroy(mesh);
             _generatedMeshes.Clear();
 
+            _modelStage?.Strike();
+            _modelStage = null;
             if (!_modelRoot) return;
 
             Object.Destroy(_modelRoot);

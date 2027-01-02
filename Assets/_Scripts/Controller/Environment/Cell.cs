@@ -701,7 +701,7 @@ namespace CosmicShore.Gameplay
         /// <summary>True when <paramref name="position"/> is inside the nucleus control zone (always false without one).</summary>
         public bool IsInsideNucleus(Vector3 position) =>
             _nucleusControlRadiusSqr > 0f &&
-            (position - transform.position).sqrMagnitude <= _nucleusControlRadiusSqr;
+            (position - NucleusCentre).sqrMagnitude <= _nucleusControlRadiusSqr;
 
         /// <summary>
         /// The domain holding the nucleus claim right now. False when the cell has no
@@ -2546,7 +2546,7 @@ namespace CosmicShore.Gameplay
                 WarpFieldRuntime.Activate(this, cellConfigData.WarpField, transform);
 
             if (cellConfigData.NucleusPrefab == null || nucleus != null) return;
-            nucleus = Instantiate(cellConfigData.NucleusPrefab, transform.position, Quaternion.identity);
+            nucleus = Instantiate(cellConfigData.NucleusPrefab, NucleusCentre, Quaternion.identity);
             nucleus.transform.localScale *= nucleusScaleMultiplier;
             if (IsSatellite && SatelliteSizeScale > 1f) nucleus.transform.localScale *= SatelliteSizeScale;
             ApplyNucleusWorldRadius(); // honor any radius a mode requested before the nucleus existed
