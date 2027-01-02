@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Were Three People on That Bridge Before Dinner Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Were Three People on That Bridge Before Dinner
+  Description: A big blue and white plate with a border round it and a willow tree and a bridge and two birds, and a cat with her front paws on the edge, licking. It was a bit of haddock. And she's very thorough. She's done the haddock and she's done the butter, and she's kept going. And the river's gone. She didn't care for the fence. There were three people on the bridge with a lamp and they've had to run for it, they're up at the house now with the door shut. And the two birds have been watching this. They've been flying about on that plate for two hundred years, they've never once had to do it properly. And her tongue's coming round. And one of them's said, right. There's two pigeons on the shed roof now, they're blue. They won't have anything off a plate.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: efd361872cf7683a810e36a82e09f6f6, type: 3}
+  Sky: {fileID: 2100000, guid: 246189b5dc19eaaf27c2c61166e097b5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b32ab73f90328df5bd53709f11035a6d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dce1de393b7a94748302fa61e14aa0e2, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 15300
+    FrenzyExit: 14700
+    RestlessEnterVolume: 16033200
+    RestlessExitVolume: 16030000
+    FrenzyEnterVolume: 16081600
+    FrenzyExitVolume: 16072000
