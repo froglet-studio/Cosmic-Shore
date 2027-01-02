@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They All Thought It Was Part of It and They Clapped Cell Config
+  m_EditorClassIdentifier:
+  CellName: They All Thought It Was Part of It and They Clapped
+  Description: A chandelier with all its candles on, looking straight up from the middle of the floor, and the core for the glass ball, and a squirrel on it by one hand. There's sixty people having a waltz. It'd come down for the nuts, there's a bowl on the piano, and it's gone up the curtain, and along, and jumped. And it's started to go round. It's been up there since about 1860 and nobody's ever given it a push. There was a tinkling. And then they've all looked up. And it's a very quiet sort of a crowd, they're not sure if it's rude. And it's let go, and it's gone over once, and it's caught the other side. And there's a lady with a stick, she's ninety, she's gone bravo. And they've had to do another one. The man on the piano followed it. It got the nuts, on a plate, with a napkin. There's a dance on the Saturday after, and they've left the window open a bit, and there's three of them. They've got a pyramid.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 9592d3e28c5bbdb9765ace7b49f2a5c7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b376eae0f77f8ef5f7a5d38ffc46d61d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 26b763633a10fef6d7c2ebc69321e3d9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 16200
+    FrenzyExit: 15600
+    RestlessEnterVolume: 32734200
+    RestlessExitVolume: 32731000
+    FrenzyEnterVolume: 32784600
+    FrenzyExitVolume: 32775000

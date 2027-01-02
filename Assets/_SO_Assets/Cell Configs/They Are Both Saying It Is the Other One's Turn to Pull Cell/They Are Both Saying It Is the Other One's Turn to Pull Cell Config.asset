@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Both Saying It Is the Other One's Turn to Pull Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Both Saying It Is the Other One's Turn to Pull
+  Description: A parcel with ribbon across it both ways, and a bow on the top, two loops and two ends, and the ends have got faces. The core's where it does up. They'd not seen each other since the spring. It was a sort of a hug, and then it's gone wrong. And they've each gone back through to have a look. And there's a man in the shop and he's got a parcel to do, and he's thought, that's lucky. He's not got his glasses, he's got them on the other parcel. And it went off to a lady for her birthday. And she's took one end and her husband's took the other end, and they've pulled. And it came undone! They'd been in it for nine days. They've gone round the room. They were so pleased. They've kissed everybody. She's never opened the box, she didn't see how it could be any better. They do it for the shop at Christmas. They get fourpence and they're home by six. It was a teapot.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: b6d82873616cf3d9052231c5722c9073, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 182ea1d0cb8f3fa63057f620b4eeea9b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ba5da0d1624a15c4ef29c7da9f6c4452, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7700
+    RestlessExit: 7500
+    FrenzyEnter: 18300
+    FrenzyExit: 17700
+    RestlessEnterVolume: 45932200
+    RestlessExitVolume: 45929000
+    FrenzyEnterVolume: 45981600
+    FrenzyExitVolume: 45972000

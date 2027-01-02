@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Can Get Out, It Just Likes to Have the Choice Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Can Get Out, It Just Likes to Have the Choice
+  Description: A bottle stood up in the sand at the bottom of the sea, and an octopus in it, and the core's its head. It takes up the lot. It's got an arm round everything and there's one gone right up the neck with the cork in it. There was a message in it. It's read it. It was from a man on an island and he'd put, help, and he'd put where. And it can't do anything, it's an octopus. It's got a bottle. So it's written back. It's put, I'm sorry to hear that, and it's put what sort of a week it's had. And it's found him another bottle, and it's shoved it off. And a fortnight after there's been one come down. He's put, it's not so bad really, there's a goat. They've been at it for six years. There's been two ships gone past. He'd got half way down a page.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 195b42d1112ecd37cf22d56a221f0299, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a6c44e5fa8a3ac3b4601b299658bdf44, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3ca9db925f77354015573c0fb50c6b21, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 15500
+    FrenzyExit: 14900
+    RestlessEnterVolume: 87910200
+    RestlessExitVolume: 87907000
+    FrenzyEnterVolume: 87958600
+    FrenzyExitVolume: 87949000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Missed Two and It Would Like to Know What Happened Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Missed Two and It Would Like to Know What Happened
+  Description: A great big furry moth with its face up against the window and its feelers out, and the core's the lamp in the front room. Everybody says it's the light. It isn't. It's got the moon, it's bigger than that and it's free. It's the serial. There's an old lady reads it out loud, a chapter a night, to nobody, she's always done it, there used to be a him. And the moth was going past, in the spring, and there was a duke in it. And it was raining, and he'd got on the wrong horse. So it's come back. It's come back every night. And it was away on Tuesday and it was away on Wednesday, it had something on. And it's got here and the duke's in prison. It's been banging on the glass. She's put her glasses on, and she's looked at it, and she's gone back two chapters. She does the voices now.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: fa145af121f03a229f952f23940b1f9d, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 184025d5f0d2ac54ed171797569296a2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 40008813caf80663cea4f0bddb818052, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 16100
+    FrenzyExit: 15500
+    RestlessEnterVolume: 35094200
+    RestlessExitVolume: 35091000
+    FrenzyEnterVolume: 35142600
+    FrenzyExitVolume: 35133000

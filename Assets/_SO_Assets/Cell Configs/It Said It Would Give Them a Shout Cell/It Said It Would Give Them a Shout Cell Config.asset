@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Said It Would Give Them a Shout Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Said It Would Give Them a Shout
+  Description: A great big ship's wheel, all handles, with the core for the hub, and a parrot on the top of it with one foot on each side, steering. There's nobody else up. The captain had been awake for two days, and there was a parrot on his shoulder and it said, go on, I've got it. In his voice. So he's gone. And the first mate's come up, and it's told him, in the captain's voice, to have the afternoon off. And it's told the cook. It's always wanted to go left. And they've gone left. And it's got its eyes shut a bit in the wind, and it's singing. They all woke up on the Friday and it was ever so hot and there was a lot of trees, and there was about four hundred parrots. They'd got a table laid. And the captain's looked at it. It said, land ahoy, in his voice, and it's gone and stood behind its mum. It did say it would give them a shout.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 9aa20ef0896140fdb319ed7c8cec5179, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1e83d61b8614eadd155a194f89a4536a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b3adf0dea5eaf757b25feae312627c2e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5900
+    RestlessExit: 5700
+    FrenzyEnter: 16200
+    FrenzyExit: 15600
+    RestlessEnterVolume: 33440200
+    RestlessExitVolume: 33437000
+    FrenzyEnterVolume: 33490600
+    FrenzyExitVolume: 33481000
