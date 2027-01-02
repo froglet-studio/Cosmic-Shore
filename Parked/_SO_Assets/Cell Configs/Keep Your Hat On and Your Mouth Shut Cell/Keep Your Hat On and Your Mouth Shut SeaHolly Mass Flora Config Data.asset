@@ -18,20 +18,20 @@ MonoBehaviour:
   OverrideDefaultPlantPeriod: 0
   NewPlantPeriod: 2147483647
   PopulationSize: 2
-  MaxLivePopulation: 7
+  MaxLivePopulation: 6
   GrowthPerOffspring: 197
   OffspringPerBirth: 1
   ReproductionCooldownSeconds: 5
   MaturityFraction: 0.5
   OffspringSpread: 244
-  PreferredSites: 16
+  PreferredSites: 1
   Element: 2
   Variant:
     Enabled: 1
     LeafSize: {x: 0, y: 0, z: 0}
     GrowPeriod: 6.5
     LatticeScale: -1
-    PlantScale: 0.26
+    PlantScale: 0.4
     ShieldPeriod: 1
     WitherRingInterval: -1
     MaxTotalSpawnedObjects: 559

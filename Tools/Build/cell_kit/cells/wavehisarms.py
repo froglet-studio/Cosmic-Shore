@@ -342,10 +342,11 @@ SHOTS = {
 }
 PARTS = {"nucleus": "Mills", "membrane": "Clocktower", "cytoplasm": ("Overthehills", "layers"), "sky": "Lighthouses"}
 FLORA = [
-    {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
-    {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},
-    {"species": "SeaHolly", "element": "Mass", "count": 4, "cap": 7, "sites": W.LEDGE, "scale": 0.26},
+    {"species": "Cooksonia", "element": "Mass", "count": 4, "cap": 6, "sites": W.LEDGE, "scale": 0.48},
+    {"species": "ScaleTree", "element": "Charge", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
+    {"species": "Rosette", "element": "Time", "count": 4, "cap": 6, "sites": W.CLIMB, "scale": 0.5},
+    {"species": "MonkeyPuzzle", "element": "Space", "count": 4, "cap": 6, "sites": W.BED, "scale": 0.4},
 ]
 FAUNA = [{"species": s, "element": e, "count": c} for s, e, c in (
-    ("Silkmoth", "Charge", 4), ("Swallow", "Space", 4), ("Hare", "Time", 3), ("Beetle", "Mass", 3))]
+    ("Tyrannosaurus", "Space", 2), ("Aurelia", "Charge", 4), ("Euprymna", "Mass", 4), ("Styracosaurus", "Time", 2), ("Llama", "Time", 2))]
 HIVES = []
