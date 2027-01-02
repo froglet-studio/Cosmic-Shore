@@ -17,7 +17,7 @@ SEED = 1414
 NAME = "Something Died on Tuesday"
 DESCRIPTION = "It isn't in a hurry. It puts its tongue out, and the tongue's got two ends, and one end says it's a bit more to the left. So it goes a bit more to the left. That's how it does everything. The deer was bitten on Tuesday and thought it had got away, and so it had, it got four miles away and lay down. There are only a few islands with these on, and when somebody first told the museum about them the museum was very polite. It's as long as a car. It walks like something that's got its knees on sideways, with its tail writing a wavy line behind it. It can eat most of itself in one sitting. After that it won't need to talk to anybody until about March."
 SUBJECT = "A Komodo dragon (monitor lizard) tasting the air with its forked tongue."
-PARTS = {"nucleus": "Savings", "membrane": "Canyon", "cytoplasm": ("Antsforsupper", "even"), "sky": "Volcanoes"}
+PARTS = {"nucleus": "Anyminutenow", "membrane": "Canyon", "cytoplasm": ("Antsforsupper", "even"), "sky": "Volcanoes"}
 ORIGIN = {
     "maker": "living dragons, the sort with no fire, and something that died on Tuesday",
     "today": "a nose that's a tongue, and has a left and a right",

@@ -392,9 +392,25 @@ namespace CosmicShore.Gameplay
         /// <inheritdoc/>
         public async UniTask RefreshAsync()
         {
-            if (_activeLobby == null) return;
-            await LobbyReadPacer.RefreshAsync(_activeLobby);
+            var lobby = _activeLobby;
+            if (lobby == null) return;
+            await LobbyReadPacer.RefreshAsync(lobby);
+
+            // B66: the service removed us while we could not hear it (a long freeze kills the websocket, so
+            // no RemovedFromSession push), and the lobby is public, so the read still succeeds as a
+            // non-member. Say what the service would have said: the caller's Gone recovery rejoins at once.
+            if (LocalPlayerMissing(lobby.Players?.Count ?? 0, lobby.CurrentPlayer != null))
+                throw new SessionException("The presence lobby read no longer lists this player.",
+                    SessionError.NotInLobby, null);
         }
+
+        /// <summary>
+        /// Whether a presence lobby just read from the server no longer holds this player (B66): the roster
+        /// has players and no entry of ours. An empty roster is a read that told us nothing. Pure, so it is
+        /// tested without a lobby.
+        /// </summary>
+        internal static bool LocalPlayerMissing(int rosterCount, bool localPlayerInRoster) =>
+            rosterCount > 0 && !localPlayerInRoster;
 
         /// <inheritdoc/>
         /// <remarks>

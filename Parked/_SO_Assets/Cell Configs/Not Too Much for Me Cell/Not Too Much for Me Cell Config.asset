@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Not Too Much for Me Cell Config
+  m_EditorClassIdentifier:
+  CellName: Not Too Much for Me
+  Description: It gets poured out at about six, from a jug, by somebody with a cloth over one arm. The valleys go first. Not too much for me, says the hill, and puts its hand over the top. If they spill it there is an owl on the lawn all day.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2960728fa2ae232fcb74926efbc31c66, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d7a55f14a3ac4ca31d21de53a54e24ed, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 6866863c2652f9fd42e634ab68d5c931, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a38a85814c40bdc565669712c9edcd8e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 20000
+    FrenzyExit: 19400
+    RestlessEnterVolume: 68398200
+    RestlessExitVolume: 68395000
+    FrenzyEnterVolume: 68444600
+    FrenzyExitVolume: 68435000

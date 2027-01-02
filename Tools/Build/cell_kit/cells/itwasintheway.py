@@ -221,7 +221,7 @@ SHOTS = {
     "old man": eye([-160, -640, -1600], [0, -600, 0], 60),
     "giants": eye([1200, -520, -1080], [160, -300, 0], 72),
 }
-PARTS = {"nucleus": "Rootball", "membrane": "Cranes", "cytoplasm": ("Bucket", "even"), "sky": "Moonrise"}
+PARTS = {"nucleus": "Orderinthecourt", "membrane": "Cranes", "cytoplasm": ("Bucket", "even"), "sky": "Moonrise"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-30-two-new-ship-gates-and-one-new-failing-g-664845",
+  "to": "Shombith",
+  "by": "Yash",
+  "date": "2026-12-30T21:15:20+00:00",
+  "area": "the ship gates, the bleeding-edge guard and the generated-assets audit",
+  "summary": "Two new ship gates and one new failing guard step run cell_kit/parked.py (--self-test and --check: every waiting cell is outside Assets/, about five seconds, no packages). check_generated_assets.py now treats Parked/ as outside the project: a file moved there is checked for references left under Assets/ (one pass, 27 s), a file moved out of it is audited as added; its git output is read with -z, which also fixes the deleted-reference check that lost every path with a space. Its gate limit is 30 minutes (it took 4m41s alone on the branch with the move). The guard's autofix prompt lists the new check.",
+  "why": "The waiting cells were half of what Unity imports after every pull. The new guard step is red on a branch that lands waiting cells under Assets/, and the fix is one command (cell.py park).",
+  "branch": "claude/intelligent-dijkstra-97cixu",
+  "lane": "launch",
+  "commit": "1c92e33a2",
+  "paths": [
+    ".github/workflows/bleeding-edge-guard.yml",
+    "Tools/Build/check_generated_assets.py",
+    "Tools/Build/ship_gates.py"
+  ]
+}

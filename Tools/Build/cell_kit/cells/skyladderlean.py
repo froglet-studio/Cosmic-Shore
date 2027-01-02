@@ -477,7 +477,7 @@ SHOTS = {
     "tea": look(at_(-0.95, 60, 250)[0], at_(-0.5, 0, 130)[0], 106, at_(-0.7)[1]),
     "street": look(at_(-0.20, 250, 130)[0], at_(0.2, -110, 210)[0], 110, at_(0)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Spillikins", "cytoplasm": ("Pinewood", "layers"), "sky": "Gauze"}
+PARTS = {"nucleus": "Peel", "membrane": "Secondcoat", "cytoplasm": ("Pinewood", "layers"), "sky": "Gauze"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

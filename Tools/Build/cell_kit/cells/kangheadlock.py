@@ -17,7 +17,7 @@ SEED = 1715
 NAME = "Let Go of My Dog"
 DESCRIPTION = "They're out in the bush, and he's got his dog, it's called Max. And there's a kangaroo. And it's got Max. It's got him round the neck, under its arm, like you would with your brother. And Max isn't doing anything. He's looking straight ahead. So the man's jumped out of the truck and he's run over, and the kangaroo's let go, and it's stood up. And it's as tall as he is. And it's put its hands up. And he's put his hands up. And they've looked at each other. And you could see him think, well, what do you do, and he's hit it. He only gave it a little one. And it's not gone anywhere. It's just stood there and it's had a think about that. It's got this look on its face, like nobody's ever. And he's backed off. And it's backed off. He worked at the zoo. He'd got some explaining to do."
 SUBJECT = "A red kangaroo holding a pet dog in a headlock and a man in a hat squaring up to punch it"
-PARTS = {"nucleus": "Rootball", "membrane": "Roots", "cytoplasm": ("Splinter", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Meetinthemiddle", "membrane": "Roots", "cytoplasm": ("Splinter", "even"), "sky": "Hewastoldawallaby"}
 ORIGIN = {
     "maker": "a living red kangaroo, and a dog called Max",
     "today": "a man who works at a zoo",

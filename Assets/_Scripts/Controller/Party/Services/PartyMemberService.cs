@@ -222,9 +222,11 @@ namespace CosmicShore.Gameplay
                     continue;
                 }
 
+                string why = PartyDropReasons.ForRosterRemoval(spectatorIds.Contains(member.PlayerId), stated);
+                NetSessionRecorder.Mark("partyGone", $"{member.DisplayName}: {why}");
                 _connectionData.PartyMembers.RemoveAt(i);
                 _eventBus.RaisePartyMemberLeft(member);
-                CSDebug.LogVerbose(CSLogChannel.Party, $"[PartyMemberService] Member left: {member.DisplayName} ({member.PlayerId})");
+                CSDebug.LogVerbose(CSLogChannel.Party, $"[PartyMemberService] Member left: {member.DisplayName} ({member.PlayerId}) - {why}");
             }
 
             return joinedPlayerIds;

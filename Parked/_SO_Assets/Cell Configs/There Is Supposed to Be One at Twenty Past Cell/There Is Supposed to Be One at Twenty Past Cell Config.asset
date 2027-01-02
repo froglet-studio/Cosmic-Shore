@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is Supposed to Be One at Twenty Past Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is Supposed to Be One at Twenty Past
+  Description: There's a town right up at the top of Norway, and it's dark, it's been dark since November. And there's a man come out for the bus. And there's a reindeer at the stop. It's stood at the front of the queue, it's got its nose by the timetable. So he's stood behind it. Well, you don't push in. And it's snowing a bit. And he's looked at his watch, and it's looked down the road. And the bus has come, and it's lit up, and the doors have gone. And the driver's looked at the reindeer. And the reindeer's looked in, and there's a lady with a pushchair and it's all steamed up and there's only the one seat. And it's thought about it. And it's stood back. The man got on, he said thank you. It'll have the next one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2dec1a6ec3a595398e1c465643df781b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: 0482fc16c8ca675aa4f665ce30cbbc8d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 987fc097fd637ec6abbe9f3ae0c02c8b, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3a9de13ba061b9f7369e6d7b63c46a33, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10000
+    RestlessExit: 9800
+    FrenzyEnter: 20700
+    FrenzyExit: 20100
+    RestlessEnterVolume: 52191200
+    RestlessExitVolume: 52188000
+    FrenzyEnterVolume: 52240600
+    FrenzyExitVolume: 52231000

@@ -57,6 +57,24 @@ public class SkinBindposeTests
             Assert.InRange(skinned[a] / rest[a], 0.7f, 1.3f);
     }
 
+    // Unity gives a model one submesh per material in the order its polygons FIRST USE them, and a renderer's
+    // materials are keyed by that order. The Manta's file lists its accent first but starts with its body, so
+    // submeshes sorted by the file's list drew its body as glass.
+    [Fact]
+    public void MantaHull_SubmeshesFollowFirstUse_NotTheFilesMaterialList()
+    {
+        if (ContentYamlTests.ProjectRoot == null) return;
+        var meta = System.IO.Directory.GetFiles(System.IO.Path.Combine(ContentYamlTests.ProjectRoot, "Assets"), "Manta_shapekey_rigged.fbx.meta", System.IO.SearchOption.AllDirectories)[0];
+        var guid = System.Text.RegularExpressions.Regex.Match(System.IO.File.ReadAllText(meta), @"guid: (\w+)").Groups[1].Value;
+        var model = ContentYamlTests.Db.LoadModel(guid);
+        ModelNode hull = null;
+        foreach (var n in model.Nodes)
+            if (n.Mesh != null && n.Materials.Count == 4) hull = n;
+        Assert.NotNull(hull);
+        Assert.Equal(new[] { "BASE", "windsheild", "accent", "N" }, hull.Materials);
+        Assert.True(hull.Mesh.Mesh.GetTriangles(0).Length > hull.Mesh.Mesh.GetTriangles(1).Length, "the body is the first submesh");
+    }
+
     static Matrix4x4[] SkinFor(ImportedModel model, ModelNode hull, bool bindGlobals)
     {
         var bp = hull.Mesh.Mesh.bindposes;

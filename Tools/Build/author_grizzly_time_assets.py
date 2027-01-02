@@ -154,6 +154,11 @@ RING_RADIUS_BY_INTENSITY = (96, 84, 74, 66)
 TOAST_HINT = 300            # GameToastSituation.GrizzlyTimeHint (300-309 reserved for Grizzly Time)
 TOAST_BANK_SHOT = 301       # GameToastSituation.GrizzlyTimeBankShot
 TOAST_RAM_KEY = 302         # GameToastSituation.GrizzlyTimeRamKey (the fun pass, 2026-11-20)
+# The keg crystals (2026-12-31): the heart of every Nth keg holds one of the cell's crystals (GrizzlyTimeKegs.CrystalEvery,
+# the controller's kegCrystalEvery initializer; the field is not in the scene, so the initializer is what ships). The
+# card and the hint say "every second keg", so the number is checked below. The scene's own crystal manager places them.
+KEG_CRYSTAL_EVERY = 2
+NETWORK_CRYSTAL_MANAGER = "90215a90a50249e8a32f1bd48fb31fb1"   # NetworkCrystalManager.cs.meta
 # The controller's keg fields, in declaration order (GrizzlyTimeController.Kegs.cs); the C# defaults are the same numbers
 # (checked below). A sound slot holds what the placeholder ledger lists for it and is empty otherwise (lib.event_yaml);
 # a NEW slot goes in before the last one, which is the block's end marker (with_keg_fields).
@@ -201,12 +206,13 @@ g.emit_asset(RULE, G_RULE, header(EXISTING["GateRaceScoringRuleSO"], "GrizzlyTim
 g.emit_asset(CARD, G_CARD, header(EXISTING["SO_ArcadeGame"], "ArcadeGameGrizzlyTime") + f"""  Mode: {MODE_ID}
   IsMultiplayer: 1
   DisplayName: Grizzly Time
-  Description: Grizzlies only, against the clock. Your speed is your bombs - squeeze LT or
-    RT to fire, pull again to freeze it, let go to blow it, and the blast throws you away
-    from the bomb. A powder keg stands beside every ring - open it with a bomb or Rush
-    through it and the gate is yours. Freeze a bomb in the keg, fly just past it toward the
-    next ring and let go, and the blast throws you down the next leg. Two laps. Fastest
-    domain home wins.
+  Description: Grizzlies only, against the clock. Your speed is your bombs - tap LT or
+    RT to plant a bomb at your nose, fly over it and tap again to pop it, and the blast
+    throws you away from the bomb. Hold the trigger to throw the bomb instead. A powder keg
+    stands beside every ring - open it with a bomb or Rush through it and the gate is yours.
+    Every second keg holds a crystal that fills your bombs and your energy.
+    Plant a bomb in the keg, fly just past it toward the next ring and pop it, and the blast
+    throws you down the next leg. Two laps. Fastest domain home wins.
   IconActive: {{fileID: 21300000, guid: {EXISTING['IconActive']}, type: 3}}
   IconInactive: {{fileID: 21300000, guid: {EXISTING['IconInactive']}, type: 3}}
   CardBackground: {{fileID: 21300000, guid: {lib.card_background('GrizzlyTime')}, type: 3}}
@@ -362,9 +368,10 @@ g.emit_asset(TOASTS, G_TOASTS, header(lib.SCRIPT_GUIDS["GameToastConfigSO"], "Ga
              lib.toast(131, "{0} is on the home stretch - gate {1}/{2}", tint_domain=1, domain_names=0) +
              lib.toast(132, "{0} is on the final lap", tint_domain=1, domain_names=0) +
              lib.toast(30, "Comeback system is on", domain_names=0, alpha=0.9) +
-             lib.toast(TOAST_HINT, "Open a keg and its gate is yours: bomb it, or Rush through it. Freeze a bomb in "
-                                   "the keg, fly just past it toward the next ring and let go: the blast throws you "
-                                   "down the leg.", domain_names=0) +
+             lib.toast(TOAST_HINT, "Open a keg and its gate is yours: bomb it, or Rush through it. Plant a bomb in "
+                                   "the keg, fly just past it toward the next ring and pop it: the blast throws you "
+                                   "down the leg. Every second keg holds a crystal: bombs and energy, full.",
+                       domain_names=0) +
              lib.toast(TOAST_BANK_SHOT, "Bank shot ({0})", tint_domain=1, domain_names=0) +
              lib.toast(TOAST_RAM_KEY, "Rammed open ({0})", tint_domain=1, domain_names=0))
 g.register_toast_config(G_TOASTS)
@@ -468,6 +475,15 @@ if cs_array(_kegs, "CoreKindByIntensity") != list(CORE_KIND_BY_INTENSITY):
     errors.append(f"GrizzlyTimeKegs.CoreKindByIntensity is not {list(CORE_KIND_BY_INTENSITY)}")
 if cs_array(_kegs, "ChalkByIntensity") != list(CHALK_BY_INTENSITY):
     errors.append(f"GrizzlyTimeKegs.ChalkByIntensity is not {list(CHALK_BY_INTENSITY)}")
+m = re.search(r"const int CrystalEvery = (\d+);", _kegs)
+if not m or int(m.group(1)) != KEG_CRYSTAL_EVERY:
+    errors.append(f"GrizzlyTimeKegs.CrystalEvery is not {KEG_CRYSTAL_EVERY}: the card and the hint say 'every second keg'")
+if "int kegCrystalEvery = GrizzlyTimeKegs.CrystalEvery;" not in read_or_empty(SCRIPT_PATHS["GrizzlyTimeController.Kegs"]):
+    errors.append("GrizzlyTimeController.kegCrystalEvery no longer starts at GrizzlyTimeKegs.CrystalEvery")
+if "  kegCrystalEvery: " in scene and f"  kegCrystalEvery: {KEG_CRYSTAL_EVERY}\n" not in scene:
+    errors.append(f"MinigameGrizzlyTime.unity: kegCrystalEvery is not {KEG_CRYSTAL_EVERY} (the card and the hint say so)")
+if NETWORK_CRYSTAL_MANAGER not in scene:
+    errors.append("MinigameGrizzlyTime.unity has no NetworkCrystalManager: the kegs would hold no crystals")
 m = re.search(r"RingRadius = new\[\] \{([^}]*)\}", _course)
 if not m or nums(v.strip().rstrip("f") for v in m.group(1).split(",")) != [float(r) for r in RING_RADIUS_BY_INTENSITY]:
     errors.append(f"GrizzlyTimeCourse RingRadius is not {list(RING_RADIUS_BY_INTENSITY)}")

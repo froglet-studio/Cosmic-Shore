@@ -17,7 +17,7 @@ SEED = 1796
 NAME = "It Has Asked for Quiet From the Violins"
 DESCRIPTION = "There's a cat gets on the piano when the lady's teaching. She'll have somebody there for their scales, and they've gone home, and it's got up on the stool. It'll press one. It puts its ear down, and it has a listen. And it'll press the one next to it. And it's not walking on it, it's sat there like a person. And somebody's seen the film of it, he's a conductor, and he's written all the rest. For an orchestra. So there's sixty people in black with their bows up, and there's a big screen come down, and there's a cat on it. And it does one note. And they've all got to wait. It's four minutes long. There was a feller on the cello said he's worked with worse. It got a standing ovation, and it was at home, asleep in the piano."
 SUBJECT = "a cat playing the piano in a concerto with an orchestra"
-PARTS = {"nucleus": "MusicBox", "membrane": "Roots", "cytoplasm": ("Ring", "even"), "sky": "Vigil"}
+PARTS = {"nucleus": "Lastoneleft", "membrane": "Itwaslikethat", "cytoplasm": ("Ring", "even"), "sky": "Mindthebannister"}
 ORIGIN = {
     "maker": "a living cat who has a listen first",
     "today": "a lady who teaches the piano",

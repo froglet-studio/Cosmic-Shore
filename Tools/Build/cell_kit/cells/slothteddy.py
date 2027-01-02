@@ -17,7 +17,7 @@ SEED = 1929
 NAME = "It Weighs the Same as a Loaf, Not Counting the Bear"
 DESCRIPTION = "There's a hospital in Costa Rica and it's for sloths. And there's a baby one's come in, it fell off its mother. And they've got to weigh it. And it won't be put down, it has to be holding on to something. It's held on to the nurse, and it's held on to the scales, and it's held on to the tap. So somebody's fetched a teddy. And it's gone, very, very slowly, and it's put one arm round. And they've all waited. And it's put the other one. And it's shut its eyes. So they've weighed them both and they've took off the bear. And the nurse has gone home, and she's got a teddy with one ear on her list that says, staff."
 SUBJECT = "orphan baby sloth hugging a teddy bear while it is weighed"
-PARTS = {"nucleus": "Kusudama", "membrane": "Roots", "cytoplasm": ("Clover", "even"), "sky": "Nursery"}
+PARTS = {"nucleus": "Kusudama", "membrane": "Onemorechapter", "cytoplasm": ("Clover", "even"), "sky": "Everyothersunday"}
 ORIGIN = {
     "maker": "a living baby sloth who is holding on",
     "today": "a nurse with a list",

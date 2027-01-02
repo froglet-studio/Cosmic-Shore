@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Is a Sign About the Sign Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Is a Sign About the Sign
+  Description: The core is the sign. There was a low bit in the roof, so a man put up a sign at the low bit. People looked up to read it, and they fell down the step. So then there was a sign for the step. Somebody walked into that one, and it has got a sign of its own now, with a lamp on. There are four hundred and twelve of them. There is one that says do not read this while you are walking. There is an arrow that goes to an arrow. Nobody has ever been lost in here, but it is only because nobody can get in. On Thursday a man came from the council with a hammer, and he has taken off the low bit. There is nothing the matter with the cave at all now. They have put a sign up to say so, and he has hit his head on it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 18d400f29e58880bceb0613f435f3be8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c63830ae9715dffa5f1dd7db5bfd490c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1bc6b72a563992bb7b34f5c3ce287cb1, type: 3}
+  Sky: {fileID: 2100000, guid: 148badefa4356b9e8f652743b76d752f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c1ff0a638cc9b5ec687f8312230e433f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ed8e0acb2db57dc2684b580edae4ec22, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 20500
+    FrenzyExit: 19900
+    RestlessEnterVolume: 299109200
+    RestlessExitVolume: 299106000
+    FrenzyEnterVolume: 299165600
+    FrenzyExitVolume: 299156000

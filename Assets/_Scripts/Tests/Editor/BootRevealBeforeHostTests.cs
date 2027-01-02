@@ -24,6 +24,16 @@ namespace CosmicShore.Tests
             Assert.IsFalse(Cell.BuildsBeforeHost(bootWorld: false, networkListening: false));
 
         [Test]
+        public void AMenuStillBooting_KeepsItsSettleBeat() =>
+            Assert.IsTrue(Cell.WaitsForBootToSettle(loadGateHolding: false, buildsBeforeHost: false, coveredMenuReturn: false));
+
+        [TestCase(true, false, false, TestName = "AGameEntry_HasNoSettleBeat")]
+        [TestCase(false, true, false, TestName = "ABuildBeforeTheHost_HasNoSettleBeat")]
+        [TestCase(false, false, true, TestName = "AReturnBehindTheSplash_HasNoSettleBeat")]
+        public void ASettledScene_BuildsAtOnce(bool gate, bool beforeHost, bool coveredReturn) =>
+            Assert.IsFalse(Cell.WaitsForBootToSettle(gate, beforeHost, coveredReturn));
+
+        [Test]
         public void TheBootMenu_IsRevealedBeforeTheHost() =>
             Assert.IsTrue(SceneLoader.RevealsBootMenuBeforeHost(true, menuReturn: false, networkListening: false,
                 localPlayerReady: false, worldCovering: true));

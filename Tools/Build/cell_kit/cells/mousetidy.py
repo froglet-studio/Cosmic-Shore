@@ -17,7 +17,7 @@ SEED = 1733
 NAME = "He Thought It Was His Wife"
 DESCRIPTION = "There's a man, he's retired, he's got a shed. And he makes things. And he leaves it, he goes in for his tea. And he's come down in the morning and it's all been put away. All the screws, and the little nuts, and the pegs, they're all in the box. And he's said to his wife, that's good of you. And she's said, I've not been near it. So he's tipped it all out again, and he's gone to bed, and it's all in the box again. And he's thought, I'm going funny. So he's put a camera up. And it's a mouse. It's come out at ten o'clock and it's looked at the state of it. And it's done the lot. It's carrying a bolt that's bigger than it is. It's had a go at a screwdriver. And he's stopped tidying up. He's got somebody in."
 SUBJECT = "A wood mouse tidying a workbench in a retired man's shed in Wales at night, nuts bolts and screws into a tray"
-PARTS = {"nucleus": "Gears", "membrane": "Veins", "cytoplasm": ("Splinter", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Thismaysting", "membrane": "Veins", "cytoplasm": ("Splinter", "even"), "sky": "Pinpricks"}
 ORIGIN = {
     "maker": "a living mouse who can't leave it like that",
     "today": "a man who's retired",

@@ -17,7 +17,7 @@ SEED = 1666
 NAME = "That Is Everything, That Is All of It"
 DESCRIPTION = "It's half past two in the morning and somebody's moving house. It's in a plastic bowl, it had been filled right up, it was meant to be till Thursday. And he's got it all. He's sat there and he's put it in his face. It goes back past his ears. It goes all down to his hips, does that, it's two bags, he's got more in there than he weighs. He looks like the Prime Minister. And he's got the one left. It's the big one, it's the whole nut, and he's got it in both hands and he's turning it round. He's trying it that way. He's thinking about it. And then he's got to get through the tube. Well, he's got wider than the tube. He's in it to about there. He puts his hands behind and he pushes, and it all comes out the front like a fruit machine. And he takes it to the back of the cupboard and he puts it with the rest. They found it when they moved the sofa. There was eleven pounds. There was an earring."
 SUBJECT = "hamster with full cheek pouches hoarding seeds"
-PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Grain", "even"), "sky": "Vigil"}
+PARTS = {"nucleus": "Onlyahat", "membrane": "Veins", "cytoplasm": ("Grain", "even"), "sky": "Vigil"}
 ORIGIN = {
     "maker": "a living hamster, and a bowl somebody filled too full",
     "today": "whoever moves the sofa",

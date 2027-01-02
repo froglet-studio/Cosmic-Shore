@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Went Round Everything and Then It Had the Salmon Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Went Round Everything and Then It Had the Salmon
+  Description: An otter stretched right over the core on the fishmonger's slab, with a salmon. It's come up the drain. It's a nice shop, he's got parsley in it. And he'd only gone in the back for some ice. And it's got up on the slab, and it's been round everything. It's had its nose in the crabs. It's thought about the kippers. And it's had the salmon, and it's ninety pounds, that salmon, it's for a wedding. And he's come out with the ice. And it's stopped with it in its mouth and looked at him, like, I'm being served.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3c7081c85a42953c7fdf1ff84f605fc6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e238115de393543f394bf57670682de4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 92f1f71a1ab32dfd8e0ddaa85d3b21ad, type: 3}
+  Sky: {fileID: 2100000, guid: c0566b19559c1631e74c1668957c28f2, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 969b9378b46b03ed229a06ecec7f6a3e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 487bcdd2d062f715951fcfb53ad331f5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 13900
+    FrenzyExit: 13300
+    RestlessEnterVolume: 48953200
+    RestlessExitVolume: 48950000
+    FrenzyEnterVolume: 49001600
+    FrenzyExitVolume: 48992000

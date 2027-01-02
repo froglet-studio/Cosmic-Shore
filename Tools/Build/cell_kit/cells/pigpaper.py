@@ -17,7 +17,7 @@ SEED = 1995
 NAME = "It Has Had a Look at the Racing"
 DESCRIPTION = "A pig coming up the path over the core with somebody's paper in its mouth. He's got a bad leg, so it goes to the gate for him. It started with a slipper. Nobody taught it. And it goes down at seven, and it says hello to the lad, and it gets it in its mouth, and it comes back up the path. And it stops halfway. It always stops halfway, by the dustbin. And it puts it down and has a look at the back page. And then it brings him it. And there's always a corner gone. He's never once had the crossword. And he can't say anything, because it gives him this look, and he's still got the slippers to think about."
 SUBJECT = "A pet pig that fetches the newspaper from the gate for its owner."
-PARTS = {"nucleus": "Pumice", "membrane": "Cilia", "cytoplasm": ("Leaf", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Pagefour", "membrane": "Agoodlikeness", "cytoplasm": ("Leaf", "even"), "sky": "Saysitagain"}
 ORIGIN = {
     "maker": "a living pig who goes to the gate",
     "today": "an old man with one slipper",

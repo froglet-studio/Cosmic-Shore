@@ -17,7 +17,7 @@ SEED = 1970
 NAME = "It Was Stood Up When He Started"
 DESCRIPTION = "There's a zoo and there's a tapir, it weighs the same as a piano. And there's a man goes in of a morning with a broom, to do the floor. And he's gone past it and he's just caught it one, there, on its side. And it's gone, ooh. And its back legs have gone. And then the front ones. And it's gone right over, like somebody's let it down. And it's got all four feet in the air and its nose has gone round to one side. And he's thought he's broke it. So he's stopped. And it's opened one eye. And it's whistled. They whistle. So he's done it a bit more. And he's not done that floor since. There's three others, and they've heard, and they're lay down already in a row. And he's had to get a second broom."
 SUBJECT = "A Malayan tapir that falls over on its side in bliss when a zoo keeper scrubs it with a broom."
-PARTS = {"nucleus": "Bud", "membrane": "Roots", "cytoplasm": ("Bubbles", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Onlylooking", "membrane": "Roots", "cytoplasm": ("Bubbles", "even"), "sky": "Everyothersunday"}
 ORIGIN = {
     "maker": "a living tapir who likes that",
     "today": "a man with a broom",

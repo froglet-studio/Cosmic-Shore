@@ -59,10 +59,16 @@ BAKE_FORMAT = "Assets/_Scripts/Controller/Environment/Spawning/PrismLayoutBakeFo
 # SpawnableSwitchbackFeatures (and SwitchbackCourse, which rcb.SOURCES carries for SpawnableBreakwater)
 # name the closed-form Blast Run layout; without its helpers the harness stopped compiling
 # (CS0246, 2026-10-28) and this audit stopped running.
+# SpawnableSkimRaceLifeformSites names Skim Race's set pieces, ruins and lifeform sites (CS0246 / CS0103 until
+# 2026-12-29). Its set pieces are one partial class over several files, so they are found by name: a list missed
+# SkimRaceSetPieceChoices.cs the day it was added.
 SB = "Assets/_Scripts/Controller/Arcade/Switchback"
+AR = "Assets/_Scripts/Controller/Arcade"
 HELPERS = ["Assets/_Scripts/Utility/Foundation/MathfNoAlloc.cs",
            f"{SB}/SwitchbackFeatures.cs", f"{SB}/SwitchbackBlastRun.cs",
-           "Assets/_Scripts/Controller/Arcade/Breakwater/BreakwaterStationBuilder.cs"]
+           "Assets/_Scripts/Controller/Arcade/Breakwater/BreakwaterStationBuilder.cs",
+           *(p.relative_to(ROOT).as_posix() for p in sorted((ROOT / AR).glob("SkimRaceSetPiece*.cs"))),
+           f"{AR}/SkimRaceHoops.cs", f"{AR}/SkimRaceRuins.cs", f"{AR}/SkimRaceLifeformSites.cs"]
 GYROID_TABLES = ["Assets/_Scripts/Controller/Assemblers/CornerSiteType.cs",
                  "Assets/_Scripts/Controller/Assemblers/GyroidBondMateData.cs",
                  "Assets/_Scripts/Controller/Assemblers/GyroidBondMateDataContainer.cs"]

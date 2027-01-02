@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Let Him Have It Every Time Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Let Him Have It Every Time
+  Description: He had lost all of his money, and it was on rice. And he went off for a bit and nobody knew where. And then he came back and he went to the newspaper, and he said, can you put this in, and it said that he was the emperor. Of all of it. And they thought it was funny and they put it in. And he had a blue coat with big gold shoulders, and it was a bit too small, and a hat with a feather in and a sword. And he went round every day and he looked at the pavements, to see if they were alright. And he made some laws. He said that everybody had to stop fighting, and he said that they should build a bridge. And nobody built it. And he printed his own money, and it had his face on, and he went in a cafe and he gave them fifty cents of it, and they said, thank you, your majesty. And they took it. And there was a new policeman, and he locked him up for being mad. And everybody in the town was so cross that they let him out, and after that all of the policemen saluted. And when his coat wore out the council bought him another one. And one night he fell down in the street in the rain. And they went to his room, and there was a walking stick and some hats, and one pound and a bit. And thirty thousand people came. And then they built the bridge, and it was just where he had said.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2e3901ed32d3e4159c784d2c39d1fcd5, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 5549c27d3ce4f3ca7d8fc8c65049663d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 62b3039a643b1c8a2046a1f8063775c8, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: aeb9cfe4e985d3652f46023508da096e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5e42da4727de85b1846ac7e16d90d9c9, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4100
+    RestlessExit: 3900
+    FrenzyEnter: 9300
+    FrenzyExit: 8700
+    RestlessEnterVolume: 69139200
+    RestlessExitVolume: 69136000
+    FrenzyEnterVolume: 69185600
+    FrenzyExitVolume: 69176000

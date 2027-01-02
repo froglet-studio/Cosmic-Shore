@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Had Found Somewhere to Hang On Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Had Found Somewhere to Hang On
+  Description: It's got a bad wing. You can see from how it's holding it. So it wants something nice and big to get hold of, that isn't going anywhere. And there's a tank. It's a hundred and fifty foot, it's lovely and rough, it's cold on one side and it's out of the wind. And it gets hold of it and it shuts its eyes. Well, there's eleven million people watching. There's a man in a white shirt with a headset, and he says, there's a bat on it. And they say, it'll go when it gets warm. So they do the numbers. And it doesn't go. Everybody's looking at the bottom, there's all the fire, there's the noise, you can feel it in your teeth nine miles off, and there's one camera on the side of it, and there it is. It's still got hold. It goes up past the tower, it's got its feet in and its ears flat, it never let go. There were seven people on that who'd trained for years, and there was one that hadn't.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 999b9a964b10f100861380af85b9ce1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cf5ee72445ad4091ffdc02172b7363c7, type: 3}
+  Sky: {fileID: 2100000, guid: a60dcc524495c8810e2ca5a7b37eae7d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4e10658d1e47a1c52ab398241b9bc662, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: bd345016921088f6cf3981125881b50c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 16400
+    FrenzyExit: 15800
+    RestlessEnterVolume: 24781200
+    RestlessExitVolume: 24778000
+    FrenzyEnterVolume: 24829600
+    FrenzyExitVolume: 24820000

@@ -17,7 +17,7 @@ SEED = 1903
 NAME = "They Will Get Off When It Is Uphill"
 DESCRIPTION = "There's a bear in India and it's all hair, it's like somebody's thrown a rug over a bear. And it's got two little ones and they're on its back. They get up there and they hold on to the hair, it's what it's for. And she's walking along, and there's a termites' nest, it's as hard as a brick. And she's stopped. And she's put her lips out, and she's got no front teeth, she's got a gap, and she's blown. And then she's sucked. You can hear it from the road. And the little ones have looked over to see what there is. And there's a man on a bicycle and he's got off. He's not going past that. He's having his sandwich."
 SUBJECT = "sloth bear carrying her two cubs on her back and sucking up termites"
-PARTS = {"nucleus": "Pumice", "membrane": "Roots", "cytoplasm": ("Ash", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Visitinghours", "membrane": "Halfofhimishome", "cytoplasm": ("Ash", "even"), "sky": "Nobodyelsesturn"}
 ORIGIN = {
     "maker": "a living bear with a gap in her teeth",
     "today": "a man who has got off his bicycle",

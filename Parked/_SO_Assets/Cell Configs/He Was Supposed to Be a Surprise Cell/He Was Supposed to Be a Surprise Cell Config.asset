@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Was Supposed to Be a Surprise Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Was Supposed to Be a Surprise
+  Description: It's 1943, there's a war on, he's got a lot to do. And he's sent a telegram to Australia, he'd like a platypus. He'd like six. And they've gone, does he know about the worms. They eat twice what they weigh in worms. So they've got him one. They've called him Winston. They've built him a house, it's got a burrow in it with hay, it's got a little swimming bath, and there's a man goes with him. He's got fifty thousand worms. He's got a teaspoon for the egg custard. And they've put him on a ship, behind a door, and nobody's to say. And he's got all the way across, he's got through Panama, he's four days off Liverpool. And there's a submarine. So they've had to drop some things over the side to see to it. And he's got that nose, he can feel a shrimp's leg move with it. It was very loud, for him. They wrote him a letter, the Prime Minister did. He said he'd been so looking forward to it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: de729030512ba72be357f7592bd118bc, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 12796c3f4971fb237c39ff930aaeadbc, type: 3}
+  Sky: {fileID: 2100000, guid: 0fd657c1de04f4d9f5067c4e25d722b1, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0fb32b654e466ec2ef48705facaeab1e, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6fb6fb69aacfc60e6d797e940044c943, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6800
+    RestlessExit: 6600
+    FrenzyEnter: 15400
+    FrenzyExit: 14800
+    RestlessEnterVolume: 76967200
+    RestlessExitVolume: 76964000
+    FrenzyEnterVolume: 77015600
+    FrenzyExitVolume: 77006000

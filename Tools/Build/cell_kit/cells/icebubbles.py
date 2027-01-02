@@ -143,7 +143,7 @@ SHOTS = {
     "bed": by(20, 210, -200, 560, 660, 92),
     "crack": by(4, 260, 260, 940, 960, 92),
 }
-PARTS = {"nucleus": "Bathtime", "membrane": "Fishofthedayagain", "cytoplasm": ("Underice", "layers"), "sky": "Fjord"}
+PARTS = {"nucleus": "Bathtime", "membrane": "Fishofthedayagain", "cytoplasm": ("Underice", "layers"), "sky": "Notthefishone"}
 FLORA = [
     {"species": "Cattail", "element": "Mass", "count": 5, "cap": 8, "sites": W.BED, "scale": 0.6},
     {"species": "SeaPen", "element": "Space", "count": 4, "cap": 7, "sites": W.WATER, "scale": 0.6},

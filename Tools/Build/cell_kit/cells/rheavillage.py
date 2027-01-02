@@ -17,7 +17,7 @@ SEED = 1953
 NAME = "It Has Been Seen at the Post Office"
 DESCRIPTION = "There's a village and it's very quiet. And a lady's rung up and she's said there's an ostrich in the lane. And they've said, are you sure. And it's not an ostrich, it's a rhea, it's off a farm, and it's as tall as a man, and it can do forty miles an hour. So the postman's seen it. And the vicar's seen it. And there was a man on his bicycle, and it's come up behind him, and he's pedalled like he's never pedalled. And it was only seeing where he was going. And everybody's been told, don't go up to it. It's been five weeks. And there's a lady at the end, and she's not told anybody. And it's asleep in her greenhouse. She's put a hot water bottle in. And she's bought two lots of sprouts."
 SUBJECT = "An escaped greater rhea, a large flightless South American bird, loose in an English village."
-PARTS = {"nucleus": "Shattered", "membrane": "Geese", "cytoplasm": ("Feather", "even"), "sky": "Twilight"}
+PARTS = {"nucleus": "Thatsafoul", "membrane": "Geese", "cytoplasm": ("Feather", "even"), "sky": "Betteruphere"}
 ORIGIN = {
     "maker": "a living rhea out for a walk",
     "today": "a vicar and a man on a bicycle",

@@ -677,7 +677,7 @@ SHOTS = {
     "duck": look(P(480, -160, 130), P(230, -30, 150), 106, UP),
     "over": look(P(-330, -200, 560), P(60, 20, 130), 108, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Steam", "cytoplasm": ("Cinders", "streams"), "sky": "Coal"}
+PARTS = {"nucleus": "Peel", "membrane": "Shelaiditherself", "cytoplasm": ("Cinders", "streams"), "sky": "Coal"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

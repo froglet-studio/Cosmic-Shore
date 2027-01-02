@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Not Meant to Be Anything Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Not Meant to Be Anything
+  Description: It is quite windy. And that is all it is, he did not do anything, he was only standing there. And there was a pencil on him. And he looked down and there it was. And it is one line, and it goes out, and it comes in, and it goes out again a bit further on, and it never once goes where it has been. And a lady came, and she put her head on one side. And she said, there is such a lot of sadness in it. And he had a look. And there is a birch who does them as well, and hers are all scribbles, she is very nervous. And there is an oak, and he has been at it since March, and he has done a dot. And they gave it a white wall. And it is in between a boat and a lady with no arms. And somebody said, what is it, and somebody else said, sh. And he would like to do another one. But it is not up to him. Fly along the line, out and in and out again, right round the light, and do not take your pencil off, and it is not meant to be anything.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dcc162477d0cccff31a217207296260a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 77f1ac529691b6801164a63576e74b8a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 76eb52845d95dcc6489ec435ae7c27f9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 87d6684466bb6b2d8515b1ade19a9f2d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4200
+    RestlessExit: 4000
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 8462200
+    RestlessExitVolume: 8459000
+    FrenzyEnterVolume: 8510600
+    FrenzyExitVolume: 8501000

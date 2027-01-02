@@ -17,7 +17,7 @@ SEED = 1813
 NAME = "It Has Got His Exact Voice"
 DESCRIPTION = "There was a fisherman in Maine and he'd got a baby seal in the bath. It'd been on its own. And he fed it fish, and it had that much fish they called it Hoover. And it went about in the car with him. And it got too big, so it's gone to the aquarium in Boston. And a few years on, somebody's walking past, and there's a voice says, hey. Hey, you. Get over here. And he's looked round. And there's nobody there. There's a seal. And it's said it again. And it said hello there, and it said how are you, and it'd laugh, it had this great big dirty laugh. And they'd got the professors in. And somebody rang up the fisherman, he was getting on by then, and they've held the phone up to it. And he's gone quiet. He said, that's me. That's what I used to say to him."
 SUBJECT = "Hoover, the harbour seal at the Boston aquarium who talked like a man"
-PARTS = {"nucleus": "Bronchi", "membrane": "Veins", "cytoplasm": ("Drop", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Secondverse", "membrane": "Veins", "cytoplasm": ("Drop", "even"), "sky": "Shallows"}
 ORIGIN = {
     "maker": "a living seal who went about in the car",
     "today": "a fisherman with a very deep voice",

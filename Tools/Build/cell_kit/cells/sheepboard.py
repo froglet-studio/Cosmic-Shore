@@ -17,7 +17,7 @@ SEED = 1875
 NAME = "It Has Never Had a Lesson"
 DESCRIPTION = "There's a lad in Wales and he lives up a hill, and he's got a skateboard. And he's left it at the top, he's gone in for his tea. And there's a sheep. And it's had a sniff of it. And it's put its front feet on, to see. And it's gone. And its back feet have had to come and all. So it's got four feet on, and it's going down the hill. And it's not said anything. It's just looking ahead. And there's a bend at the chapel, and it's leaned. It's gone round. And there's two old ladies at the bus stop and it's gone past. And one of them said, was that a sheep. And it's gone by the school, and it's gone by the pub. And it's come to a stop, outside the butcher's. And it's got off. And it's gone in a field. And he's come out and there's no skateboard. And there's a sheep stood at the bottom of the hill, looking at the top of it."
 SUBJECT = "sheep riding a skateboard down a hill in Wales past a bus stop"
-PARTS = {"nucleus": "Suds", "membrane": "Roots", "cytoplasm": ("Clover", "even"), "sky": "Longears"}
+PARTS = {"nucleus": "Inthirtyminutes", "membrane": "Straightfromthesheep", "cytoplasm": ("Clover", "even"), "sky": "Betteruphere"}
 ORIGIN = {
     "maker": "a living sheep who leaned",
     "today": "a lad who has gone in for his tea",

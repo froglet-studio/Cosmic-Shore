@@ -17,7 +17,7 @@ SEED = 1897
 NAME = "It Is Only the One Note but It Is in Tune"
 DESCRIPTION = "There's a band practises in a hut, and it's by a ditch. And there's a man plays the tuba, he's called Trevor, he leaves it there in the week, stood up in the corner. And it's got a bit of water in the bottom, they do. And he's picked it up, on the Tuesday, and he's gone, oomp. And it's gone, oomp. But he'd stopped. And they've all looked at him. And he's said, that wasn't me. So the conductor's said, from the top. And he's gone oomp, and it's gone oomp. And it was on the beat. It was better than he was. And he's looked down it and there's two eyes. And it's come up to the top and it's sat on the edge. And they've done the whole of the march, with it sat there. And there's a competition in June. And they've been having a talk about whether they need Trevor."
 SUBJECT = "frog sitting in the bell of a tuba at brass band practice"
-PARTS = {"nucleus": "MusicBox", "membrane": "Cilia", "cytoplasm": ("Bubbles", "even"), "sky": "Well"}
+PARTS = {"nucleus": "MusicBox", "membrane": "Nearlyhadit", "cytoplasm": ("Bubbles", "even"), "sky": "Well"}
 ORIGIN = {
     "maker": "a living frog who came in for the damp",
     "today": "a man called Trevor",

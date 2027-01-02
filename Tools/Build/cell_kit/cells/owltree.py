@@ -17,7 +17,7 @@ SEED = 1590
 NAME = "It Came With the Tree"
 DESCRIPTION = "It was asleep. That's all it did. It'd found a nice tree, it was seventy-five foot, it was a Norway spruce, and it got in next to the trunk where it's dark and shut its eyes. And it woke up on a lorry. They'd wrapped it up, branches and all, it was three days, it'd gone a hundred and seventy miles with nothing to eat. And there's a man up a ladder in the middle of New York undoing the string and there's a face. It's about as big as a cup of tea. He thought it was a baby. It's not a baby, that's how big they come. So he put it in a box with his jumper, and his wife knew a lady. It had mice. It had a lot of mice. And after a week they took it out at dusk where there's some proper trees and they opened the box, and off it went, and it didn't look round. They've got the tree up now with fifty thousand lights on it. It's a good tree. There's a hole by the trunk about as big as a cup of tea."
 SUBJECT = "Rockefeller the saw-whet owl found in the Rockefeller Center Christmas tree in November 2020, spruce, baubles, star."
-PARTS = {"nucleus": "Bud", "membrane": "Postroom", "cytoplasm": ("Star", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Bud", "membrane": "Postroom", "cytoplasm": ("Star", "even"), "sky": "Twittwoisfour"}
 ORIGIN = {
     "maker": "a living owl, and a tree on a lorry",
     "today": "somebody who was asleep",

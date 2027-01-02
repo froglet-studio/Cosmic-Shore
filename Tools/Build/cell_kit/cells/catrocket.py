@@ -17,7 +17,7 @@ SEED = 1718
 NAME = "She Was the Only One Who Didn't Put Weight On"
 DESCRIPTION = "It's France, and it's 1963, and they've got a rocket. And they want somebody to go in it. And they've got fourteen cats. And they've had them all going round and round, and they've had them in the box with the noise on, and most of them have just eaten. They've got too fat for the seat. And there's a little black and white one. She was off the street in Paris. And she's sat there and she's looked at them. So it's her. And they've put her in the front and they've done her straps up, and it's gone off, and she's gone up a hundred miles. She's gone where there isn't any up. She'd five minutes of it. She was the first one. And there's a parachute, and it's come down, and they've run across the sand and they've got the door open. And she's looked at them. It was the same look."
 SUBJECT = "Felicette, the first cat in space, strapped in the nose cone of a sounding rocket"
-PARTS = {"nucleus": "Armillary", "membrane": "Veins", "cytoplasm": ("Spark", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Armillary", "membrane": "Firstclasspost", "cytoplasm": ("Spark", "streams"), "sky": "Inorderoftail"}
 ORIGIN = {
     "maker": "a living cat, a small black and white one",
     "today": "fourteen people in white coats",

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are All Watching the Wrong End Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are All Watching the Wrong End
+  Description: It's the interval, and the conductor's gone for a sandwich, and he's left the dog. It's a good dog. It sits under the box, usually, all through the Brahms. And they've all come back and sat down, and he's not there. And the dog's got up on the box. It's having a look for him. And it's seen a lady it knows, she's third cello, she gives it a biscuit. And its tail's gone. It's gone one two three four. And there's a man on the drums, he's not got his glasses on. He's come in. So they've all had to come in. And the dog's thought, oh, this is nice. And the more they play, the more it goes, and the more it goes. They did that whole slow movement in fifty eight seconds. And he's come back, the conductor, he's got a bit of cress on him. And they've all stood up. They weren't standing up for him. It said in the paper, a reading of great warmth.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c3c0848fdbb9b2ca5296ac8608a63dd3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7c7fb3132282b91467000f9a56459c2b, type: 3}
+  Sky: {fileID: 2100000, guid: 7e6c22a7a54be1be8518bd85aecfa631, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7946c7bc62480fadc1a538b20058c8bb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e1cddc53cebb81b92b6f2cdb033d31ba, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7900
+    RestlessExit: 7700
+    FrenzyEnter: 18500
+    FrenzyExit: 17900
+    RestlessEnterVolume: 43536200
+    RestlessExitVolume: 43533000
+    FrenzyEnterVolume: 43584600
+    FrenzyExitVolume: 43575000

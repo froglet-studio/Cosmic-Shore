@@ -17,7 +17,7 @@ SEED = 1951
 NAME = "Somebody Thought a Whale Would Look Nice Just There"
 DESCRIPTION = "There's a station and it's the last one, and the line's up on stilts, over the water. And there's a train come in at midnight, and it's not stopped. It's gone through the buffers. And it's gone off the end. And under the end there's a whale's tail, it's as big as a house, it's come up out of the water. It's not a real one. It's plastic, there's two of them, some man made them for a park twenty years ago and nobody knew where to put them. And the front of the train's come down on it. And it's stopped there. And the driver's opened his eyes. And he's got out and he's walked back along to the platform. And he's looked at it. And they've rung the man who did it, and he's said, I did think it'd be stronger than they said."
 SUBJECT = "A metro train that overran the buffers at the last station and was caught by a sculpture of a whale's tail, in the Netherlands."
-PARTS = {"nucleus": "Zoetrope", "membrane": "Fronds", "cytoplasm": ("Spark", "even"), "sky": "Window"}
+PARTS = {"nucleus": "Allofyou", "membrane": "Sitattheback", "cytoplasm": ("Spark", "even"), "sky": "Window"}
 ORIGIN = {
     "maker": "a whale's tail that somebody made for a park",
     "today": "a driver with his eyes shut",

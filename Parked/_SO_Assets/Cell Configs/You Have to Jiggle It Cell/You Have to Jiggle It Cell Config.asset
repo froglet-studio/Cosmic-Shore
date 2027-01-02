@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have to Jiggle It Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have to Jiggle It
+  Description: They have met half way up the valley with a clipboard. Winter wants to go through it all again. This tap freezes. That wood is always late. It has left a bit of snow behind a wall in case. Spring has come in a yellow jumper with nothing written down. Eleven thousand bulbs are waiting behind it on tiptoe. The river has already gone. Winter gets as far as the pass and comes back for its umbrella. Fly up the white side, between the two of them, down among the ones on tiptoe, and round to the bit behind the wall.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: b878c6ee8fe2cd89793d8e3cddce5620, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f0e37c7715258211bd6fa8f64fbf0d9a, type: 3}
+  Sky: {fileID: 2100000, guid: 1b203ca11abafa4cd063f22413a70fe5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8a563e85a4f7cf8ea76aa8a3bf6900c2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 6c376161aed68492b76652a251365ec1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13000
+    RestlessExit: 12800
+    FrenzyEnter: 22500
+    FrenzyExit: 21900
+    RestlessEnterVolume: 58333200
+    RestlessExitVolume: 58330000
+    FrenzyEnterVolume: 58380600
+    FrenzyExitVolume: 58371000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Will Not Say but There Is Grass on the Paper Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Will Not Say but There Is Grass on the Paper
+  Description: A sheep in a polling booth, in a school hall, on a Thursday, with the pencil in its mouth. It'd had a card come. It's got its name on, and it's waited in the line, and the lady with the ruler's found it on the list. There's a dog on the door. He's not to say anything. And it's gone in, and there's the shelf, and there's the bit of string, and it's all gone quiet. It's read them. There's eleven of them this time. And there's one with a picture of a tree. And it's taken ever such a long time, and there's a line right out to the bike shed. And it's come out, and it's put it in the box, it's folded it four times. They've counted them all up and it went on till ten past four. There was one in it. Nobody knows who that was. It's got a new gate, though, that field.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 6368926158370dbbfb82f0305cb2698d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: 942e2b3f19cf8730425fe1a773162465, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5cf4eeaa2e8a2123b3fec6ec8ba9714f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9f6bbe0a44ccb2bf3d790b7f68e7af01, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 18200
+    FrenzyExit: 17600
+    RestlessEnterVolume: 86610200
+    RestlessExitVolume: 86607000
+    FrenzyEnterVolume: 86658600
+    FrenzyExitVolume: 86649000

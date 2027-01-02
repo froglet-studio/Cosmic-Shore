@@ -399,6 +399,48 @@ namespace CosmicShore.Tests
             Frame();
         }
 
+        /// <summary>Run <paramref name="press"/> while this machine is a client of somebody else's party.</summary>
+        public void AsPartyGuest(Action press)
+        {
+            // Through reflection: only the runner's engine lets a test change which side of the network it is on.
+            var isServer = typeof(NetworkManager).GetProperty("IsServer");
+            isServer.SetValue(_network, false);
+            try { press(); }
+            finally { isServer.SetValue(_network, true); }
+        }
+
+        /// <summary>
+        /// This machine hosts its own network, but its party list still holds another pilot and says it is their guest
+        /// (a party that was left, a join that failed).
+        /// </summary>
+        public void HoldAStalePartyList()
+        {
+            var data = ScriptableObject.CreateInstance<HostConnectionDataSO>();
+            data.PartyMembers = ScriptableObject.CreateInstance<ScriptableListPartyPlayerData>();
+            data.PartyMembers.Add(new PartyPlayerData("host", "Host", 1));
+            data.PartyMembers.Add(new PartyPlayerData("local", "Local", 2));
+            data.IsPartyHost = false;
+            Field(Modal, "hostConnectionData").SetValue(Modal, data);
+        }
+
+        /// <summary>No party list at all: a pilot on their own (undoes <see cref="HoldAStalePartyList"/>).</summary>
+        public void DropPartyList() => Field(Modal, "hostConnectionData").SetValue(Modal, null);
+
+        /// <summary>The host's open reaching this machine as a guest (<c>HandleConfigOpenedOnClient</c>).</summary>
+        public void HostOpensOnThisGuest(SO_ArcadeGame card, int intensity, int challengeDomain = 0)
+        {
+            Sync.CommitConfiguration((int)card.Mode, intensity, Mathf.Max(1, card.MinPlayersAllowed), card.MaxSeats, 1, 2,
+                                     (int)AIDifficultyRules.Default, challengeDomain);
+            Call(Modal, "HandleConfigOpenedOnClient", (int)card.Mode, intensity, Mathf.Max(1, card.MinPlayersAllowed),
+                 card.MaxSeats, 2);
+            Frame();
+        }
+
+        public float SeatCardTeamAlpha(Domains domain) =>
+            Panel.SeatCard.DomainButton(domain).GetComponentInParent<CanvasGroup>().alpha;
+
+        public string SeatCardRole => ((TMPro.TMP_Text)Get(Panel.SeatCard, "roleText")).text;
+
         /// <summary>The Vessels row's arrows on an arena card: Pick, Random, Draft, Squad.</summary>
         public VesselSelectionMode StepVesselSelection(int direction)
         {

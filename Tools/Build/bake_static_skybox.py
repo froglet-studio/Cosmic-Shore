@@ -87,6 +87,7 @@ def transpile(shader_text: str) -> str:
     body = re.sub(r'#include\s+"UnityCG\.cginc"', "", body)
     body = re.sub(r"struct\s+(appdata|v2f)\s*\{.*?\};", "", body, flags=re.S)
     body = re.sub(r"(?<=[\w\)\]])\.(xyz|yxz|rgb)\b", r".\1()", body)
+    body = re.sub(r"\binout (\w+) (\w+)", r"\1& \2", body)
     body = re.sub(r"\b(" + "|".join(INTRINSICS) + r")\s*\(", r"h_\1(", body)
     leftover = re.findall(r"\.(xy|zw|rg|ba|xz|yz|xw)\b", body)
     if leftover:
@@ -201,7 +202,10 @@ int main(int argc, char** argv)
 
 def render(width: int, height: int, ss: int) -> bytes:
     shader_text, mat_text = read(SHADER), read(MATERIAL)
-    cpp = (f'#include "{SHIM}"\nfloat4 _Time;\n' + transpile(shader_text)
+    # A sky compiles only what its material's keywords name, here as in Unity.
+    words = re.search(r"(?m)^  m_ValidKeywords:\n((?:  - .*\n)*)", mat_text)
+    defines = "".join(f"#define {w} 1\n" for w in re.findall(r"- (\w+)", words.group(1) if words else ""))
+    cpp = (f'#include "{SHIM}"\nfloat4 _Time;\n' + defines + transpile(shader_text)
            + "\nvoid init_material()\n{\n" + material_inits(shader_text, mat_text) + "\n}\n"
            + MAIN)
     with tempfile.TemporaryDirectory() as tmp:

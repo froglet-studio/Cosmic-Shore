@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Will Just Finish His Sandwich Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Will Just Finish His Sandwich
+  Description: The core is the engine house. It is a bridge that goes round, and there is one man who does it. He let a boat through at five to one. It was only a small boat. And then it was one o'clock. So he put the card in the window, and he went down the steps with his sandwich. There are three hundred cars on that side and three hundred on the other side. Somebody has shouted down to him, and he held up a finger, he had got his mouth full. And there is a lady in the middle. She had only just got on to it when it went, in a little green car, and she has been round with it, and now there is a drop at the front and there is a drop at the back. She is quite calm. She has got the paper. She has wound down her window and she has asked him if there is any pickle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5c650e50e6b35d23314d8bebe0da1921, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c63830ae9715dffa5f1dd7db5bfd490c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 76252d0fe409d5818c4197eb8f158c1a, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: c72d94979500504bbc44c6d3ed86eaa9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 52687ee124bc4c3a25ad4c9f1397b603, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12700
+    RestlessExit: 12500
+    FrenzyEnter: 25800
+    FrenzyExit: 25200
+    RestlessEnterVolume: 316494200
+    RestlessExitVolume: 316491000
+    FrenzyEnterVolume: 316546600
+    FrenzyExitVolume: 316537000

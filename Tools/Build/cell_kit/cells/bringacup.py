@@ -503,7 +503,7 @@ SHOTS = {
     "rope": look(spotr(0.42, 170, 120)[0], P(160, 110, 0), 104, spotr(0.2, 0)[1]),
     "far": look(F * 760 + UP * 860 + S * 620, UP * 330, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Shallibemother", "cytoplasm": ("Seafront", "even"), "sky": "Likeitnoted"}
+PARTS = {"nucleus": "Peel", "membrane": "Hehasgotoff", "cytoplasm": ("Seafront", "even"), "sky": "Likeitnoted"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

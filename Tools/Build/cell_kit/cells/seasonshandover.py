@@ -487,7 +487,7 @@ SHOTS = {
     "keys": look(at_(0.02, -260, 330)[0], at_(-0.02, 10, 200)[0], 104, at_(0.0)[1]),
     "low": look(at_(0.95, 44, 96)[0], at_(0.35, -20, 60)[0], 106, at_(0.6)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Blossom", "cytoplasm": ("Meadow", "streams"), "sky": "Starfield"}
+PARTS = {"nucleus": "Peel", "membrane": "Onlyforaminute", "cytoplasm": ("Meadow", "streams"), "sky": "Starfield"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

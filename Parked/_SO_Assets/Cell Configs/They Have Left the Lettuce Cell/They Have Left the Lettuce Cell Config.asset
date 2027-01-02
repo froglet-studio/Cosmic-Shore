@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Left the Lettuce Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Left the Lettuce
+  Description: It says on the sign. It says keep your boot shut. And it's a nice day, they've done a big shop, they've got it all in the back, and they've pulled over because there's baboons. They're only sat on a wall. They're doing each other's hair. And he's said, I'll just get the camera, it's in the boot. Well. The big one's walked over. He didn't even run. He's walked over and he's got in. And the other two have come round the sides. And they know what they're doing, they've got a system, they've got one passing and one stacking. They've had the bread, they've had the bananas, they've had a dozen eggs and they did not break one. And there's a baby one sat on the roof with a yoghurt. And he's stood there with the camera. He's got some lovely pictures. And they've gone. And there's just a lettuce, in the middle of the boot, on its own. They'd smelled it and they'd put it back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 20da6f3fc7f35c8e9be865794ec995da, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c0da82477dea05365228232229953bdf, type: 3}
+  Sky: {fileID: 2100000, guid: 05eed8448df39f921f0998b55b0a4f9e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 970e8e8b05fd72b3fddc23dd92c8194f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3257ae821c86ca2cd7b40c6652f42555, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7400
+    RestlessExit: 7200
+    FrenzyEnter: 16800
+    FrenzyExit: 16200
+    RestlessEnterVolume: 33702200
+    RestlessExitVolume: 33699000
+    FrenzyEnterVolume: 33753600
+    FrenzyExitVolume: 33744000

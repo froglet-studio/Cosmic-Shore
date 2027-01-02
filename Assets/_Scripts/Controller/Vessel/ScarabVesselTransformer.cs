@@ -29,6 +29,10 @@ namespace CosmicShore.Gameplay
     /// moment of the second tap, per the per-use snapshot law). Below Time 5 the second tap is
     /// just more throttle.
     ///
+    /// THE TUMBLE (2026-12-31, SCARAB.md §3.12) — with a <see cref="ScarabTumbleConfigSO"/> whose style is a tumble, the
+    /// two triggers are rolls instead of an engine and a slide: <see cref="ScarabTumble"/> owns the velocity step
+    /// (<see cref="StepOwnVelocity"/>) and everything said above is the "Unity today" style, which stays selectable.
+    ///
     /// AI: AIPilot has no trigger synthesis, so under autopilot the throttle reads as fully held —
     /// the single-stick "full throttle is implicit" semantic. Without this an AI Scarab would idle
     /// at MinimumSpeed forever.
@@ -42,9 +46,9 @@ namespace CosmicShore.Gameplay
                  "the NOSE. The trigger's analog depth scales this linearly — half pull " +
                  "accelerates at half rate, so depth controls how HARD you push, and the ceiling " +
                  "controls where you end up. Independent of coastDragPerSecond: the two never " +
-                 "apply on the same frame (drag is release-only), so the brake being stronger " +
-                 "than the engine is a feel choice, not a tug of war.")]
-        [SerializeField, Min(0f)] float accelerationPerSecond = 90f;
+                 "apply on the same frame (drag is release-only), so how the two compare is a " +
+                 "feel choice, not a tug of war. 90 until 2026-12-29.")]
+        [SerializeField, Min(0f)] float accelerationPerSecond = 120f;
 
         [Tooltip("TIME: multiplier on accelerationPerSecond, x1 at rest -> x2 at Time 10 (floor x0.5). A Time-heavy " +
                  "Scarab punches up to its ceiling in half the time - the throttle's tempo, beside the ceiling Time " +
@@ -61,12 +65,12 @@ namespace CosmicShore.Gameplay
 
         [Tooltip("The throttle ceiling at element level 0. The EFFECTIVE ceiling is this × " +
                  "ThrottleScalerMultiplier.EvaluateLive — author that ElementalFloat on the " +
-                 "prefab as the TIME element, 1 → 1.5 (SCARAB.md §7: Time = top speed of the " +
+                 "prefab as the TIME element, 0.95 → 1 since the Regatta retune of 2026-11-18, was 1 → 1.5 (SCARAB.md §7: Time = top speed of the " +
                  "throttle ramp; the map's generic Time multiplier stays pinned to 1), so the " +
-                 "shipped band is 216 → 324. NOTE this initializer IS the authored value: the " +
+                 "shipped band is 205 → 216. NOTE this initializer IS the authored value: the " +
                  "Scarab prefab's transformer block was last written by Unity before these " +
                  "fields existed, so it carries no override for any of them (SCARAB.md §13). " +
-                 "At accelerationPerSecond 90 the ramp to 216 is 2.4s, and coastDragPerSecond " +
+                 "At accelerationPerSecond 120 the ramp to 216 is 1.8s, and coastDragPerSecond " +
                  "120 brings it back down in 1.8s.")]
         [SerializeField, Min(0f)] float baseTopSpeed = 216f;
 
@@ -82,6 +86,11 @@ namespace CosmicShore.Gameplay
         [Tooltip("Seconds after a Snap Dash before the next one fires (2026-10-29: 5). A tap " +
                  "inside it is just more throttle.")]
         [SerializeField, Min(0f)] float snapDashCooldownSeconds = 5f;
+
+        [Header("Tumble (SCARAB.md §3.12)")]
+        [Tooltip("RT rolls forward, LT rolls backward: every number of it, and the switch back to the throttle flight. " +
+                 "Empty = the throttle flight.")]
+        [SerializeField] ScarabTumbleConfigSO tumbleConfig;
 
         float _lastSnapDashTime = float.NegativeInfinity;
 
@@ -103,6 +112,157 @@ namespace CosmicShore.Gameplay
 
         /// <summary>This frame's trigger depth, 0..1 (what the Throttle card's wake shows).</summary>
         public float Throttle01 => _throttle01;
+
+        // ------------------- The Tumble -------------------
+        readonly ScarabTumble _tumble = new();
+        readonly ScarabTumblePilot _tumblePilot = new();
+        AIPilot _aiPilot;
+        bool _aiTriggersWritten;
+        bool _aiDriftHeld;
+
+        public ScarabTumbleConfigSO TumbleConfig => tumbleConfig;
+
+        /// <summary>The rolls of the machine that flies this hull. Everywhere else the transformer is switched off and
+        /// <see cref="ScarabTumbleVisual"/> replays its own from the replicated triggers.</summary>
+        public ScarabTumble Tumble => _tumble;
+
+        /// <summary>The triggers are rolls right now.</summary>
+        public bool Tumbles => tumbleConfig && tumbleConfig.Style != ScarabFlightStyle.UnityToday;
+
+        /// <summary>The released-throttle drag, which the plain tumble keeps.</summary>
+        public float CoastDragPerSecond => coastDragPerSecond;
+
+        /// <summary>The Tumble flies backward past a standstill, so the jets may turn round (VesselJet).</summary>
+        public override bool CanReverse => Tumbles;
+
+        /// <summary>A committed juke counts as a landing (ScarabJukeController).</summary>
+        public void NoteCommittedJuke() => _tumble.NoteCommittedJuke();
+
+        /// <summary>A danger prism bit this hull: the chain is gone (VesselElementalDebuffByDangerPrismEffectSO).</summary>
+        public override void OnDangerContact() => _tumble.BreakChain();
+
+        public override void ResetTransformer()
+        {
+            base.ResetTransformer();
+            _tumble.Reset();
+            LetGoOfAutopilotTriggers();
+        }
+
+        void OnDisable() => LetGoOfAutopilotTriggers();
+
+        /// <summary>The two trigger depths a tumble reads from a pilot's replicated input, on any machine. A phone has no
+        /// analog triggers: its set-and-hold slider is RT and its Drift button is LT, which only the flying machine
+        /// knows (<paramref name="touchDrift01"/>).</summary>
+        public static void PilotTriggers(IInputStatus input, bool isAI, float touchDrift01, out float rt, out float lt)
+        {
+            rt = lt = 0f;
+            if (input == null) return;
+            if (!isAI && ThrottleIsSetAndHold(input))
+            {
+                rt = Mathf.Clamp01(input.Throttle);
+                lt = Mathf.Clamp01(touchDrift01);
+                return;
+            }
+            rt = Mathf.Clamp01(input.RightTriggerAnalog);
+            lt = Mathf.Clamp01(input.LeftTriggerAnalog);
+        }
+
+        protected override void RotateShip()
+        {
+            // A half roll owns the hull's heading until it lands (StepOwnVelocity turns it).
+            if (Tumbles && _tumble.Flipping) return;
+            base.RotateShip();
+        }
+
+        /// <summary>During a back roll the nose keeps up with the stick: that is where a pilot aims the launch.</summary>
+        protected override float NoseFollowFraction(Quaternion target, float dt)
+        {
+            float follow = base.NoseFollowFraction(target, dt);
+            if (!Tumbles || _tumble.Style != ScarabFlightStyle.TumbleFull || _tumble.RollDirection >= 0
+                || follow >= 1f || dt <= 0f) return follow;
+            float rate = -Mathf.Log(1f - follow) / dt;
+            float back = Mathf.Lerp(rate, _tumble.K.BackNose, _back01);
+            return Mathf.Max(follow, 1f - Mathf.Exp(-back * dt));
+        }
+
+        float _back01;   // this frame's LT depth, sampled in StepOwnVelocity
+
+        protected override bool StepOwnVelocity(ref Vector3 velocity, float dt)
+        {
+            if (!Tumbles)
+            {
+                _tumble.SetStyle(ScarabFlightStyle.UnityToday);
+                if (_aiTriggersWritten) LetGoOfAutopilotTriggers();
+                return false;
+            }
+
+            _tumble.SetStyle(tumbleConfig.Style);
+            _tumble.K = tumbleConfig.Tuning(coastDragPerSecond);
+
+            float rt, lt;
+            if (VesselStatus.AutoPilotEnabled) DecideAutopilotTriggers(dt, out rt, out lt);
+            else
+            {
+                if (_aiTriggersWritten) LetGoOfAutopilotTriggers();
+                PilotTriggers(InputStatus, isAI: false, DriftBlend01(), out rt, out lt);
+            }
+            _throttle01 = rt;
+            _back01 = lt;
+
+            // The shipped drift's looser grip rides inside the full tumble's back roll; the plain rolls keep the course.
+            float yaw = _tumble.Step(ref velocity, transform.forward, transform.up, rt, lt,
+                Mathf.Max(0f, accelerationScale.EvaluateLive(VesselStatus)),
+                ThrottleCeiling(), tumbleConfig.Style == ScarabFlightStyle.TumbleFull ? NoseConvergence(dt) : 1f, dt);
+            if (yaw != 0f)
+            {
+                var turn = Quaternion.AngleAxis(yaw, Vector3.up);
+                transform.rotation *= turn;
+                accumulatedRotation *= turn;
+            }
+
+            // TIME 5 under the full tumble: a full wind lets go as the Snap Dash too, along the nose.
+            if (_tumble.FullWindLaunch && VesselStatus.ElementalAbilityHandler?.IsUpgradeActive(Element.Time) == true)
+                FireSnapDash(transform.forward);
+            return true;
+        }
+
+        /// <summary>The autopilot's triggers. Written to the input channel too, exactly as a pad writes them, so every
+        /// other machine sees an AI Scarab roll. LT presses the same drift control a person's trigger does.</summary>
+        void DecideAutopilotTriggers(float dt, out float rt, out float lt)
+        {
+            if (!_aiTriggersWritten)
+            {
+                _aiTriggersWritten = true;
+                _tumblePilot.Reset((uint)(VesselStatus.PlayerName ?? string.Empty).GetHashCode());
+            }
+            if (!_aiPilot) TryGetComponent(out _aiPilot);
+            Vector3 to = _aiPilot ? _aiPilot.ObjectivePosition - transform.position : transform.forward;
+            float angle = to.sqrMagnitude > 1f ? Vector3.Angle(transform.forward, to) : 0f;
+            _tumblePilot.Decide(_tumble, angle, speed, ScarabTumblePilot.LandingSpread(AINoseFollowPerSecond), dt,
+                                out rt, out lt);
+            HoldAutopilotDrift(_tumblePilot.Braking);
+            if (InputStatus == null) return;
+            InputStatus.RightTriggerAnalog = rt;
+            InputStatus.LeftTriggerAnalog = lt;
+        }
+
+        void HoldAutopilotDrift(bool held)
+        {
+            if (held == _aiDriftHeld || Vessel == null) return;
+            _aiDriftHeld = held;
+            if (held) Vessel.PerformShipControllerActions(InputEvents.LeftStickAction);
+            else Vessel.StopShipControllerActions(InputEvents.LeftStickAction);
+        }
+
+        void LetGoOfAutopilotTriggers()
+        {
+            HoldAutopilotDrift(false);
+            if (!_aiTriggersWritten) return;
+            _aiTriggersWritten = false;
+            if (InputStatus == null) return;
+            InputStatus.RightTriggerAnalog = 0f;
+            InputStatus.LeftTriggerAnalog = 0f;
+        }
 
         public override void Initialize(IVessel vessel)
         {
@@ -173,7 +333,7 @@ namespace CosmicShore.Gameplay
 
         /// <summary>The Time-scaled throttle ceiling. ThrottleScalerMultiplier is the base
         /// class's existing ElementalFloat (dormant fleet-wide until now) — authored on the
-        /// Scarab prefab as element Time, 1 → 1.5.</summary>
+        /// Scarab prefab as element Time, 0.95 → 1 (205 → 216 u/s; 1 → 1.5 until 2026-11-18).</summary>
         float ThrottleCeiling()
             => baseTopSpeed * ThrottleScalerMultiplier.EvaluateLive(VesselStatus);
 
@@ -181,7 +341,7 @@ namespace CosmicShore.Gameplay
         /// against "how fast can this vessel go right now" must read (ScarabAnimation's leg
         /// tuck: normalized against the authored base, a Time-10 Scarab rides pinned 'tucked'
         /// from two-thirds throttle up and the fleet's best throttle read carries nothing).</summary>
-        public float CurrentTopSpeed => ThrottleCeiling();
+        public float CurrentTopSpeed => Tumbles ? ThrottleCeiling() * _tumble.TopSpeedScale : ThrottleCeiling();
 
         /// <summary>Double-tap detector for the TIME-5 dash. A rising edge is the analog value
         /// crossing the same deadzone the input strategy uses for its own trigger edges; two
@@ -209,7 +369,7 @@ namespace CosmicShore.Gameplay
             if (VesselStatus == null) return;
             if (!VesselStatus.ElementalAbilityHandler.IsUpgradeActive(Element.Time)) return;
 
-            FireSnapDash();
+            FireSnapDash(CourseOrNose());
         }
 
         /// <summary>
@@ -223,9 +383,10 @@ namespace CosmicShore.Gameplay
         public bool TryAutopilotSnapDash()
         {
             if (VesselStatus == null || !VesselStatus.AutoPilotEnabled) return false;
+            if (Tumbles) return false;   // the tumble's dash is a full wind's launch, for an AI as for a person
             if (VesselStatus.ElementalAbilityHandler?.IsUpgradeActive(Element.Time) != true) return false;
 
-            return FireSnapDash();
+            return FireSnapDash(CourseOrNose());
         }
 
         /// <summary>
@@ -241,21 +402,21 @@ namespace CosmicShore.Gameplay
         {
             if (VesselStatus == null || VesselStatus.AutoPilotEnabled) return false;
             if (!ThrottleIsSetAndHold(InputStatus)) return false;
+            if (Tumbles) { _tumble.Tap(); return true; }   // a flick is a tap: it links a landing and lets go of a wind
             if (VesselStatus.ElementalAbilityHandler?.IsUpgradeActive(Element.Time) != true) return false;
 
-            return FireSnapDash();
+            return FireSnapDash(CourseOrNose());
         }
 
+        Vector3 CourseOrNose() => VesselStatus.Course.sqrMagnitude > 1e-4f ? VesselStatus.Course : transform.forward;
+
         /// <summary>Fires the dash unless it is recharging; returns whether it fired.</summary>
-        bool FireSnapDash()
+        bool FireSnapDash(Vector3 along)
         {
             if (!SnapDashReady) return false;
             _lastSnapDashTime = Time.time;
 
-            Vector3 course = VesselStatus.Course.sqrMagnitude > 1e-4f
-                ? VesselStatus.Course
-                : transform.forward;
-            ModifyVelocity(course.normalized * dashSpeed, dashDurationSeconds, false, dashSpeed);
+            ModifyVelocity(along.normalized * dashSpeed, dashDurationSeconds, false, dashSpeed);
             return true;
         }
 
@@ -283,9 +444,9 @@ namespace CosmicShore.Gameplay
         /// have would be meaningless.
         ///
         /// COAST IS RELEASE-ONLY. Holding the throttle must never be fought by the brake: the drag
-        /// is deliberately STRONGER than the engine (it has to be, to stop you faster than it
-        /// starts you), so applying it unconditionally made net acceleration NEGATIVE at full
-        /// throttle and the vessel decelerated to a standstill while the trigger was buried —
+        /// is as strong as the engine at Time 0 (and was stronger until 2026-12-29), so applying it
+        /// unconditionally made net acceleration NEGATIVE at full throttle and the vessel
+        /// decelerated to a standstill while the trigger was buried —
         /// movement was only possible by tapping. Gating on the same deadzone the input strategy
         /// uses makes that whole class of bug impossible by construction rather than a balance to
         /// maintain between two numbers.

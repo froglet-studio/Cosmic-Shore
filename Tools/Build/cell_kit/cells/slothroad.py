@@ -17,7 +17,7 @@ SEED = 1723
 NAME = "It Got as Far as the Middle"
 DESCRIPTION = "It's Ecuador, and it's a new road, it's a big one. And there's a sloth on the one side and there's a tree on the other. So it's set off. Well, you can imagine. It's going one arm, and then the other arm. And there's lorries. And it's got to the middle, there's a metal rail down the middle with posts, and it's got hold of a post, because it's a bit like a tree. And it's thought, I'll have five minutes. And the police have come. They've stopped everything. They've stood there with their hands on their belts looking at it, and it's looked round. It's got that face on, like you've come to its birthday. And they've unpeeled it. One hand, and then the other hand, and then it's put the first one back. And they've carried it over and shown it the tree. And they waved."
 SUBJECT = "A three-toed sloth clinging to a crash barrier post in the middle of a highway, rescued by traffic police"
-PARTS = {"nucleus": "Husk", "membrane": "Fronds", "cytoplasm": ("Leaf", "even"), "sky": "Horizon"}
+PARTS = {"nucleus": "Goodboy", "membrane": "Fronds", "cytoplasm": ("Leaf", "even"), "sky": "Horizon"}
 ORIGIN = {
     "maker": "a living sloth who has started, so it will finish",
     "today": "two policemen with their hands on their belts",

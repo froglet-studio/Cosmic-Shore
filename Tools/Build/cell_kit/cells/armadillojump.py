@@ -17,7 +17,7 @@ SEED = 1919
 NAME = "Somebody Said Good Morning to It"
 DESCRIPTION = "There's an armadillo in Texas and it's having its breakfast. It can't see and it can't hear, it's just got its nose in the leaves. It's got armour on, it's like a little tank. And there's a man come round the corner with his dog. And he's said, morning. And it's gone straight up in the air. Four foot. It's not run, it's not bitten anybody, it's just gone up. All four legs. And it's stopped up there for a bit. And the dog's sat down. And it's come down again exactly where it was. And it works on everything, it works on foxes. It's just it doesn't work on lorries. It goes up at just the right time to meet them."
 SUBJECT = "nine-banded armadillo jumping straight up in the air when startled"
-PARTS = {"nucleus": "Splash", "membrane": "Roots", "cytoplasm": ("Acorn", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Thatsafoul", "membrane": "Shewentupherself", "cytoplasm": ("Acorn", "even"), "sky": "Dawn"}
 ORIGIN = {
     "maker": "a living armadillo who was having its breakfast",
     "today": "a man out with his dog",

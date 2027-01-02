@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Do Get an Hour to Do It In Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Do Get an Hour to Do It In
+  Description: The core is the last one. It is the night when they all go back, and there is only Mr Ollard. There are nine hundred of them. People say, however do you manage it. Well, he starts at two, and he goes up the ladder, and he does the big ones, and he does the ones with a bird in, and he runs. He does not stop for a biscuit. There is one that has to have a door shut on it first. He gets to this one, and he does that, and he is quite out of breath, and he sits down on the step and he has a look to see how long it took him. It is two o'clock. It has not taken him any time at all. He has never told anybody that. He just has his flask. It is the one in the spring that he does not like. He has got just as many to do, and that is the night when there is not an hour to do them in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c79fc0b328a4f9f3b93f2b6a2f980612, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 72c09090b78c67776fb39fa6b0b89801, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a04d22c66a50447a59cde211ec78f73a, type: 3}
+  Sky: {fileID: 2100000, guid: 6b415a39143a6efb7562bc36d3cb6a4a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 527e69ef50a46adf66d82b9c6d376409, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a346c29c5d9431b753051e83c0c6c41b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12900
+    RestlessExit: 12700
+    FrenzyEnter: 24200
+    FrenzyExit: 23600
+    RestlessEnterVolume: 322667200
+    RestlessExitVolume: 322664000
+    FrenzyEnterVolume: 322730600
+    FrenzyExitVolume: 322721000

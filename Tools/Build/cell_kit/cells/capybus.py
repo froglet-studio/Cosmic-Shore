@@ -17,7 +17,7 @@ SEED = 2003
 NAME = "It Has Got the Right Money and Everything"
 DESCRIPTION = "A capybara sat on a bus, on its own seat, with the core on its knee. It got on at the lake. The doors opened, and it got on, and it went and sat down, and nobody said anything. You don't, do you, on a bus. And there's a lady next to it with a cake in a box. And she's shuffled up. And it's not looked at the cake. It's looked straight ahead, like you do. It's had the bell pressed for it. And it's got off, and it's not looked back. And she's had to tell somebody, and it was only him."
 SUBJECT = "A capybara riding a town bus on a seat among the passengers."
-PARTS = {"nucleus": "Suds", "membrane": "Foam", "cytoplasm": ("Ring", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Roomforonemore", "membrane": "Sitattheback", "cytoplasm": ("Ring", "even"), "sky": "Notinservice"}
 ORIGIN = {
     "maker": "a living capybara who has got on a bus",
     "today": "a lady with a cake",

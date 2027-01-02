@@ -217,7 +217,7 @@ SHOTS = {
     "stork": eye([700, 520, -1240], [260, 300, 0], 84),
     "side": eye([-1120, 260, -900], [0, 0, 0], 86),
 }
-PARTS = {"nucleus": "Ducks", "membrane": "Washing", "cytoplasm": ("Envelope", "even"), "sky": "Rooftops"}
+PARTS = {"nucleus": "Ducks", "membrane": "Onelegtogo", "cytoplasm": ("Envelope", "even"), "sky": "Rooftops"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

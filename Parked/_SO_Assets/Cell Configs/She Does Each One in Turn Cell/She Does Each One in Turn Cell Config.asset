@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Does Each One in Turn Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Does Each One in Turn
+  Description: She's come over to have a look at you. They all have, there's fourteen of them, they've stopped just there in a half circle, and they're blowing. Nobody wants to be in front. She's in front. She's got eyelashes. She's got a number in both ears. And then out comes this tongue, it's as long as your arm, it's grey, it's like a sock with somebody's hand in it, and it goes up one side of her nose, right in, and round, and then up the other. She isn't thinking about it. She's still looking at you. It's because of the smell of you, she wants to get it clear. It's always wet, that nose, and no two are the same, it's got a print on it like a finger. If you put your hand out they'll all jump. Then they'll all come back.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: eaadd844ba0e833354c0da66c42a70b3, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7bf1ac040c6730d0403694745aebda1d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c56e0a33e989886c6684de876dcfe1cb, type: 3}
+  Sky: {fileID: 2100000, guid: 23d8fb2588af594d25fc50df74a1bffc, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 77c1062fef57fef7bbd335971e7e988a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7dedaf62d03f594da8aa0bd01d65c3ef, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7800
+    RestlessExit: 7600
+    FrenzyEnter: 18500
+    FrenzyExit: 17900
+    RestlessEnterVolume: 22814200
+    RestlessExitVolume: 22811000
+    FrenzyEnterVolume: 22862600
+    FrenzyExitVolume: 22853000

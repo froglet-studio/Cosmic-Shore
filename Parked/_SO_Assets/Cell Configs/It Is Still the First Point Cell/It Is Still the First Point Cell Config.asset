@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Still the First Point Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Still the First Point
+  Description: The core is the ball. It has not been down yet. It is love all. They came on at two o'clock, and it was ever so hot, and Mr Finch threw it up and hit it, and Miss Lyle hit it back. That was in 1934. They are both very steady. Neither of them has ever gone for the winner, they do not think that it would be nice. The people in the stand look that way, and they look this way, and they can not stop doing it now, they do it at home. The ball boys are all grandfathers. There is a moss on the umpire. It rained in 1951, and somebody ran on with an umbrella, and they ran along with him, from the one end to the other. Mr Finch proposed in the spring of 1960. He had to do it a word at a time. She said yes on a backhand. They have not been able to go and buy the ring.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 2f8a02ca2a42fd8149a9bea802738d30, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2e349090f984395f7b0ee1e83666fad2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 5d00c768aa632892132d8fe8e73332c3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13700
+    RestlessExit: 13500
+    FrenzyEnter: 25800
+    FrenzyExit: 25200
+    RestlessEnterVolume: 305442200
+    RestlessExitVolume: 305439000
+    FrenzyEnterVolume: 305495600
+    FrenzyExitVolume: 305486000

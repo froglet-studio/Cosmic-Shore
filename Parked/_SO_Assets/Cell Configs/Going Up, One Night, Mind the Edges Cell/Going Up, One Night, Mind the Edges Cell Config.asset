@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Going Up, One Night, Mind the Edges Cell Config
+  m_EditorClassIdentifier:
+  CellName: Going Up, One Night, Mind the Edges
+  Description: The night is kept in the basement. At six it comes up in the goods lift. It is folded, and there is a man on each corner. Going up, one night, mind the edges. It has caught on the third floor, on somebody's window box. That is why it is still light in the kitchen and dark in the hall.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a33e6ab900bdb75cab9ce90d9ac6cf21, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 71d9c9103c16634a2850151c43a0e26b, type: 3}
+  Sky: {fileID: 2100000, guid: 2d6f607e0052ae43256dc01543f3defe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0408780e99ef4dec7e7b0ce97f0311a8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 776006bb9ccf0b5d7f7ca37fbc7d1df3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11400
+    RestlessExit: 11200
+    FrenzyEnter: 20900
+    FrenzyExit: 20300
+    RestlessEnterVolume: 79487200
+    RestlessExitVolume: 79484000
+    FrenzyEnterVolume: 79534600
+    FrenzyExitVolume: 79525000

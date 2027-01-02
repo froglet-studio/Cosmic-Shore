@@ -306,6 +306,48 @@
     how: 'a long low crumble into the reverb',
     fn: function (t, out, P) { air(t, P.len, out, 0.3, 500 * P.pitch, 70 * P.pitch, 0.6, 0.05, 'lowpass'); sub(50 * P.pitch, 30 * P.pitch, t, P.len, out, 0.2, 0.1); } });
 
+  // The Scarab: the Tumble (scarab.html). A roll is a beat, so its sounds are short; a chain climbs a fifth as it grows.
+  def('scRoll', { label: 'Roll forward (RT)', group: 'Scarab: tumble', len: 0.42, wet: 0.25, rate: 0.06,
+    what: 'RT: one somersault forward, the push.',
+    how: 'a round low whoosh that rises and falls with the turn, over a short sub',
+    fn: function (t, out, P) { air(t, P.len, out, 0.22, 260 * P.pitch, 900 * P.pitch, 0.8, P.len * 0.45); sub(62 * P.pitch, 48 * P.pitch, t, P.len * 0.7, out, 0.22, 0.02); } });
+  def('scBack', { label: 'Roll backward (LT)', group: 'Scarab: tumble', len: 0.45, wet: 0.35, rate: 0.06,
+    what: 'LT: one somersault backward, the brake winding the coil.',
+    how: 'the forward whoosh turned over: air falling, a sub winding up under it',
+    fn: function (t, out, P) { air(t, P.len, out, 0.2, 1100 * P.pitch, 240 * P.pitch, 0.8, 0.03); sub(40 * P.pitch, 74 * P.pitch, t, P.len, out, 0.2, P.len * 0.5); } });
+  def('scOpen', { label: 'Landing window opens', group: 'Scarab: tumble', len: 0.07, wet: 0.1, rate: 0.08,
+    what: 'The wing cases crack open: tap now.',
+    how: 'a tiny dry tick of high air',
+    fn: function (t, out, P) { air(t, P.len, out, 0.12, 3200 * P.pitch, 2400 * P.pitch, 3, 0.004); } });
+  def('scLink', { label: 'Clean landing', group: 'Scarab: tumble', len: 0.55, wet: 0.45,
+    what: 'A tap in the window: the chain grows. Each link sounds higher.',
+    how: 'a soft bell on a small sub knock',
+    fn: function (t, out, P) { bell(392 * P.pitch, t, P.len, out, 0.16, 0.5); sub(110 * P.pitch, 70 * P.pitch, t, 0.14, out, 0.25); } });
+  def('scLost', { label: 'Chain lost', group: 'Scarab: tumble', len: 0.4, wet: 0.35, rate: 0.2,
+    what: 'The chain breaks.',
+    how: 'a dull falling sub with a little dust',
+    fn: function (t, out, P) { sub(120 * P.pitch, 46 * P.pitch, t, P.len, out, 0.28); air(t, P.len * 0.6, out, 0.08, 500, 180, 0.7, 0.01, 'lowpass'); } });
+  def('scLaunch', { label: 'Wind released (launch)', group: 'Scarab: tumble', len: 0.8, wet: 0.5,
+    what: 'RT after a back roll: the coil lets go along the new nose.',
+    how: 'a deep sub impact under a wide rising rush of air',
+    fn: function (t, out, P) { sub(95 * P.pitch, 34 * P.pitch, t, P.len, out, 0.6); air(t, P.len, out, 0.4, 500 * P.pitch, 3000 * P.pitch, 0.6, 0.05); } });
+  def('scJuke', { label: 'Juke and Shove', group: 'Scarab: kit', len: 0.35, wet: 0.35,
+    what: 'The right stick to the rim: a dash, and the plate it throws.',
+    how: 'a flat slap of air and a sub knock',
+    fn: function (t, out, P) { air(t, P.len, out, 0.35, 1800 * P.pitch, 400 * P.pitch, 0.7, 0.008); sub(80 * P.pitch, 50 * P.pitch, t, P.len * 0.6, out, 0.35); } });
+  def('scBreak', { label: 'Prism breaks', group: 'Scarab: kit', len: 0.28, wet: 0.35, rate: 0.05,
+    what: 'The hull breaks a prism.',
+    how: 'a short glassy crumble',
+    fn: function (t, out, P) { air(t, P.len, out, 0.2, 2600 * P.pitch, 700 * P.pitch, 1.4, 0.003); bell(1150 * P.pitch, t, P.len, out, 0.05, 0.8); } });
+  def('scRing', { label: 'Through a ring', group: 'Scarab: kit', len: 0.9, wet: 0.6,
+    what: 'A Rally ring is threaded.',
+    how: 'two soft bells a fifth apart',
+    fn: function (t, out, P) { bell(523 * P.pitch, t, P.len, out, 0.12, 0.5); bell(784 * P.pitch, t + 0.07, P.len, out, 0.1, 0.5); } });
+  def('scKick', { label: 'Ball struck', group: 'Scarab: kit', len: 0.5, wet: 0.4,
+    what: 'The hull strikes a ball.',
+    how: 'a heavy round thump with a ring to it',
+    fn: function (t, out, P) { sub(150 * P.pitch, 52 * P.pitch, t, P.len, out, 0.6); bell(262 * P.pitch, t, P.len, out, 0.06, 0.6); } });
+
   // ---- playing ---------------------------------------------------------------------------------------------------
   function cfg(name) {
     var r = R[name], s = settings[name] || (settings[name] = {});
@@ -314,7 +356,7 @@
   }
   function live() { return soundOn && ensure() && ctx.state === 'running'; }
 
-  /** Play a one-shot. opts: { pan, gain (a distance factor 0..1) }. Returns false when off, muted or unknown. */
+  /** Play a one-shot. opts: { pan, gain (a distance factor 0..1), pitch (times the sound's own) }. Returns false when off, muted or unknown. */
   function play(name, opts) {
     var r = R[name]; if (!r || !r.fn) return false;
     var c = cfg(name); if (!c.on || !live()) return false;
@@ -323,7 +365,7 @@
     lastPlayed[name] = now;
     var g = (opts && opts.gain != null) ? Math.max(0, Math.min(1, opts.gain)) : 1;
     if (g < 0.02) return false;
-    r.fn(now + 0.005, bus(opts, c.vol * g, c.tone, c.wet).input, { pitch: c.pitch, len: Math.max(0.05, c.base * c.len) });
+    r.fn(now + 0.005, bus(opts, c.vol * g, c.tone, c.wet).input, { pitch: c.pitch * ((opts && opts.pitch) || 1), len: Math.max(0.05, c.base * c.len) });
     return true;
   }
   /** Start (or update) a looped sound under an id; x (0..1) drives its strength. stop(id) ends it. */
@@ -393,14 +435,14 @@
 
   /**
    * Mount the sound panel. opts:
-   *   names: the sounds this studio uses, in order (default: all)
+   *   names: the sounds this studio uses, in order (default: all but the Scarab's own, which only its page names)
    *   state: { master, sounds: { name: {on, vol, pitch, len, tone, verdict} } } to restore
    *   onChange(state): save it
    *   onVerdict(name, verdict, params): record 'confirmed' or 'redo' in the studio's decision log
    */
   function mountPanel(host, opts) {
     opts = opts || {};
-    var names = (opts.names || Object.keys(R)).filter(function (n) { return R[n]; });
+    var names = (opts.names || Object.keys(R).filter(function (n) { return R[n] && !/^Scarab/.test(R[n].group); })).filter(function (n) { return R[n]; });
     var st = opts.state || {};
     if (st.master != null) masterVol = st.master;
     if (st.sounds) Object.keys(st.sounds).forEach(function (n) { settings[n] = Object.assign({}, st.sounds[n]); });

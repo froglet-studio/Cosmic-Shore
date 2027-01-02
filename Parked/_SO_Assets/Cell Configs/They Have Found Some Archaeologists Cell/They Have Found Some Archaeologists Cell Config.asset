@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Found Some Archaeologists Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Found Some Archaeologists
+  Description: The core is the pot. They have all been brushing it. They started at the top, and they got down to a layer with a tent in it, and there was a man in the tent, and he was from 1890, and he said would they please mind the string. He had found some too. His have got wigs on. Under the wigs it is all Romans, with very small brushes, and they are the best at it, they have put a number on everything. And they have all got down to the same pot. Nobody has liked to ask whose it is. There is one man at the very bottom, by himself, in a bit of a bear, and he has got a brush as well. He has been shouting up for some time. It is his. It had his dinner in it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3357ce6b94904c49ded6ca0d9b62c32c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: dd937528b686c54b41b0e8882c8d015a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 05d18eed4141915c2841c6a658d4f787, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: f863c4ed584435fb1cc63636c06d8279, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2f1665370f0b9f7fd4a322777303f590, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10200
+    RestlessExit: 10000
+    FrenzyEnter: 21200
+    FrenzyExit: 20600
+    RestlessEnterVolume: 292312200
+    RestlessExitVolume: 292309000
+    FrenzyEnterVolume: 292366600
+    FrenzyExitVolume: 292357000

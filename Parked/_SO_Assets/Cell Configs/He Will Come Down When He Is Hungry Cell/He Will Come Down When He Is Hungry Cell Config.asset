@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Will Come Down When He Is Hungry Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Will Come Down When He Is Hungry
+  Description: He went up it like a rocket. There was a dog, and then there was not a cat. And you all stand at the bottom and you call him, and he looks at you, and then he looks at something else. Somebody rattles the biscuits. Somebody gets a chair. And next doors big boy goes up it, and now there are two of them up there. And it gets dark. And he starts to sing. So in the end somebody rings up, and they are ever so sorry, and they say, there is no fire, it is Kevin. And they come. They have got the whole thing, with the ladder and the hats, and they put it up, and it goes up, and up, and the smallest one climbs to the end of it, and he says, come on then, Kevin. Puss puss. And he puts his hand out. Fly up the ladder, all the way round, once round the light, and up to where the cat is, and look at the view. And he got up, and he had a stretch, and he went down the back of it by himself, and had his tea.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e4c4bfb40ed5b84215573a059fae85f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 8821a80554994ea18a21e94baf0766ea, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 319a5b87c5a3faf809b1e7a3629a0823, type: 3}
+  Sky: {fileID: 2100000, guid: d5021528f2e63c7cd625157e433b1f43, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 34dc4f4ecf3d6c3e17f53a91a70131ce, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7254c41756af7215de7af8f1ea7ac1de, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5400
+    RestlessExit: 5200
+    FrenzyEnter: 10200
+    FrenzyExit: 9600
+    RestlessEnterVolume: 20762200
+    RestlessExitVolume: 20759000
+    FrenzyEnterVolume: 20809600
+    FrenzyExitVolume: 20800000

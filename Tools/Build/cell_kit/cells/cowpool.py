@@ -17,7 +17,7 @@ SEED = 1787
 NAME = "She Went In at the Shallow End"
 DESCRIPTION = "There's some people got a pool in the garden, it's got a cover on. And there's a field at the back, with cows in it. And there's one come through the hedge in the night. She'll have thought it was grass. It's green, it's flat. And she's walked on it. And in the morning he's come out with his towel and there's a cow in. She's up to her neck. She's going up and down. He's not said anything, he's gone back in and put his trousers on. So there's a fire engine, and there's a vet, and there's a man from the pool shop. And they've made her some steps out of bales, and she wouldn't have it. She's looked at them. She's gone round again. It was warm, it'd had the heating on. They'd to let the water out in the end, and she stood there, and it went down, and she was ever so clean."
 SUBJECT = "a cow that fell in a garden swimming pool, in a rubber ring"
-PARTS = {"nucleus": "Splash", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Itisgreener", "membrane": "Onetoomanyinthelegs", "cytoplasm": ("Drop", "even"), "sky": "Didyouhearthat"}
 ORIGIN = {
     "maker": "a living cow who thought it was grass",
     "today": "a man with a towel",

@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-27-refreshed-the-generated-performance-repo-486116",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-27T16:52:01+00:00",
+  "area": "the Performance lane (phone bench on claude/project-thread-9ee1rx)",
+  "summary": "Refreshed the generated performance report and status file from the 27 Dec sweep on Ys-work; no code, no baseline and none of the phone bench files changed.",
+  "why": "The daily sweep output was stale on Ys-work; the approvals check flags the lane because the phone bench branch is active in it.",
+  "branch": "claude/ys-perf-1227-df0a28",
+  "lane": "performance",
+  "commit": "13e052365",
+  "paths": [
+    "Docs/Reports/PERFORMANCE.md",
+    "Docs/perf/status.json"
+  ]
+}

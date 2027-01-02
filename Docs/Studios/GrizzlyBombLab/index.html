@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grizzly bomb lab</title>
+<meta name="claude:search" content="A playable design lab for the Grizzly vessel's trigger bombs in Cosmic Shore. Fly a ring and powder keg race in a 3D chase view on keyboard, mouse or gamepad and compare three ways the bombs could work: today's fire, freeze and blow; Rush the blast; and plant and pop. Dark space scene with a settings panel, times table and control list. A flight prototype, bomb jump lab, rocket jump racer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* One dark world: the HyperSea at night. Stage in the middle, settings dock on the right, records under it. */
+  --bg: #060912; --panel: #0d1322; --panel-2: #131b2e; --line: #23304a;
+  --fg: #e9eefb; --dim: #91a1bf; --accent: #ffa700; --jade: #13fff2; --danger: #ff3b4b; --good: #6dffb0;
+  --font-display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 15px/1.45 var(--font-body); }
+#app { height: 100%; display: grid; grid-template-rows: auto 1fr; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 8px 16px; border-bottom: 1px solid var(--line); background: var(--panel); }
+header h1 { font: 700 1.05rem/1.2 var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; margin: 0; }
+header p { margin: 0; color: var(--dim); font-size: 0.85rem; }
+.chip { font: 600 0.72rem/1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 7px; border: 1px solid var(--line); border-radius: 4px; color: var(--accent); }
+main { min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 372px; }
+#stage { position: relative; min-height: 0; overflow: hidden; background: #03050b; }
+#stage canvas { display: block; width: 100%; height: 100%; outline: none; }
+#dock { min-height: 0; overflow-y: auto; border-left: 1px solid var(--line); background: var(--panel); padding: 10px 12px 24px; display: flex; flex-direction: column; gap: 10px; }
+details.card { border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); }
+details.card > summary { cursor: pointer; padding: 9px 12px; font: 700 0.9rem/1.2 var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; list-style: none; display: flex; justify-content: space-between; }
+details.card > summary::after { content: "+"; color: var(--dim); }
+details.card[open] > summary::after { content: "\2212"; }
+details.card > summary:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.body { padding: 2px 12px 12px; display: flex; flex-direction: column; gap: 9px; }
+.row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px; align-items: center; }
+.row label { color: var(--dim); font-size: 0.85rem; }
+select { width: 100%; font: 0.9rem var(--font-body); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 5px 7px; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-size: 0.9rem; }
+.check input { margin-top: 3px; accent-color: var(--accent); }
+.note { color: var(--dim); font-size: 0.85rem; margin: 0; }
+.steps { margin: 0; padding-left: 20px; font-size: 0.9rem; }
+.tag { font: 600 0.68rem/1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 5px; border-radius: 4px; border: 1px solid var(--line); color: var(--dim); white-space: nowrap; }
+.tag.lab { color: var(--accent); border-color: #5a4310; }
+.tag.ship { color: var(--jade); border-color: #0f4a4a; }
+button { font: 700 0.85rem var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 7px 11px; cursor: pointer; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #1a1100; }
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 4px 6px 4px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--dim); font-weight: 400; }
+td.num, th.num { text-align: right; padding-right: 0; }
+kbd { font: 600 0.78rem var(--font-display); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 1px 5px; background: var(--bg); white-space: nowrap; }
+.hud { position: absolute; pointer-events: none; font-family: var(--font-display); text-shadow: 0 1px 3px #000; }
+#hudTop { left: 14px; top: 10px; }
+#clock { font-size: 1.7rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+#gateLine, #optLine { font-size: 0.85rem; color: var(--dim); letter-spacing: 0.04em; text-transform: uppercase; }
+#hudSpeed { left: 14px; bottom: 60px; font-size: 0.85rem; color: var(--dim); text-transform: uppercase; letter-spacing: 0.04em; }
+#hudSpeed b { display: block; font-size: 1.5rem; color: var(--fg); font-variant-numeric: tabular-nums; }
+#hudBars { left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 14px; align-items: flex-end; }
+.pip { width: 86px; padding: 5px 6px; border: 1px solid var(--line); border-radius: 6px; background: #060912cc; text-align: center; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
+.pip b { display: block; font-size: 0.85rem; color: var(--fg); }
+.pip.armed { border-color: var(--accent); } .pip.flying { border-color: var(--danger); } .pip.flying b { color: var(--danger); }
+.pip.frozen, .pip.planted { border-color: var(--fg); background: #e9eefb22; } .pip.held { box-shadow: 0 0 0 2px var(--accent) inset; }
+.meter { width: 150px; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
+.meter .bar { position: relative; height: 10px; border: 1px solid var(--line); border-radius: 5px; background: #060912cc; overflow: hidden; margin-top: 3px; }
+.meter .fill { position: absolute; inset: 0 auto 0 0; background: var(--accent); width: 0; }
+.meter.energy .fill { background: var(--jade); }
+.meter .tick { position: absolute; top: 0; bottom: 0; width: 1px; background: #060912; }
+#toast { left: 50%; top: 22%; transform: translateX(-50%); font-size: 1.15rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0; transition: opacity 0.2s; white-space: nowrap; }
+#toast.on { opacity: 1; } #toast.back, #toast.dry { color: var(--danger); } #toast.clean, #toast.bank, #toast.aim { color: var(--good); } #toast.keg, #toast.gate { color: var(--accent); }
+#marker, #kegMarker { left: 0; top: 0; font-size: 0.74rem; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; will-change: transform; }
+#marker { color: var(--accent); } #kegMarker { color: var(--danger); }
+#marker .arrow { display: inline-block; width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-bottom: 12px solid var(--accent); vertical-align: middle; margin-right: 6px; }
+.overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #03050bb8; padding: 16px; }
+.overlay[hidden] { display: none; }
+.overlay .box { max-width: 520px; width: 100%; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.overlay h2 { margin: 0; font: 700 1.15rem/1.25 var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; text-wrap: balance; }
+.overlay p { margin: 0; }
+.transport { position: absolute; right: 14px; top: 10px; display: flex; gap: 6px; }
+.transport button { padding: 5px 9px; font-size: 0.78rem; background: #060912cc; }
+@media (max-width: 900px) {
+  #app { height: auto; } main { grid-template-columns: minmax(0, 1fr); }
+  #stage { height: 62vh; min-height: 360px; } #dock { border-left: 0; border-top: 1px solid var(--line); overflow: visible; }
+}
+@media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>Grizzly bomb lab</h1>
+    <span class="chip">Design lab</span>
+    <p>Three ways the trigger bombs could work, in one ring and keg race. Nothing here is in the game yet.</p>
+  </header>
+  <main>
+    <section id="stage" aria-label="Flight view">
+      <canvas id="view" tabindex="0" aria-label="Chase view of the Grizzly. Click here, then fly."></canvas>
+      <div class="hud" id="hudTop"><div id="clock">0:00.00</div><div id="gateLine">Ring 0 / 8</div><div id="optLine"></div></div>
+      <div class="hud" id="hudSpeed"><b id="speed">50</b>u/s</div>
+      <div class="hud" id="hudBars">
+        <div class="pip" id="pipLT">LT bomb<b>Ready</b></div>
+        <div class="meter"><span>Powder</span><div class="bar"><div class="fill" id="ammoFill"></div><div class="tick" style="left:35%"></div><div class="tick" style="left:70%"></div></div></div>
+        <div class="meter energy"><span id="energyLabel">Energy</span><div class="bar"><div class="fill" id="energyFill"></div><div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div></div></div>
+        <div class="pip" id="pipRT">RT bomb<b>Ready</b></div>
+      </div>
+      <div class="hud" id="toast"></div>
+      <div class="hud" id="marker"><span class="arrow" id="markerArrow"></span><span id="markerText"></span></div>
+      <div class="hud" id="kegMarker"></div>
+      <div class="transport">
+        <button id="btnPlay" type="button">Start</button>
+        <button id="btnStop" type="button">Restart</button>
+      </div>
+      <div class="overlay" id="card">
+        <div class="box">
+          <h2 id="cardTitle">Fly one lap on each option</h2>
+          <p id="cardText">Pick an option on the right, click the view, then press Enter. The Grizzly cruises at 50 u/s. Everything faster is a throw from your own blast.</p>
+          <div id="cardStats"></div>
+          <div><button class="primary" id="btnGo" type="button">Start (Enter)</button></div>
+        </div>
+      </div>
+    </section>
+    <aside id="dock" aria-label="Settings and records">
+      <details class="card" open id="secMechanic">
+        <summary>Bombs and throw</summary>
+        <div class="body">
+          <div class="row"><label for="option">Option</label>
+            <select id="option">
+              <option value="today">A. Today (what ships)</option>
+              <option value="rush">B. Rush the blast</option>
+              <option value="plant">C. Plant and pop (recommended)</option>
+            </select></div>
+          <p class="note" id="optionText"></p>
+          <ol class="steps" id="optionSteps"></ol>
+          <label class="check"><input type="checkbox" id="rushAims"><span>A blast taken while Rushing throws you along your nose <span class="tag lab">lab</span></span></label>
+          <label class="check"><input type="checkbox" id="cleanPop"><span>A clean pop (bomb inside 15 u behind you) gives 0.2 powder back <span class="tag lab">lab</span></span></label>
+          <label class="check"><input type="checkbox" id="showReach"><span>Show each frozen bomb's reach and where it would throw you <span class="tag lab">lab</span></span></label>
+        </div>
+      </details>
+      <details class="card" open id="secRace">
+        <summary>The race</summary>
+        <div class="body">
+          <div class="row"><label for="intensity">Intensity</label>
+            <select id="intensity">
+              <option value="1">I1 Kegs: one bomb is key and engine</option>
+              <option value="2">I2 Bank shot: chalk marks the exit</option>
+              <option value="3">I3 Two keys: shielded kegs</option>
+              <option value="4">I4 Break your own: tight and fast</option>
+            </select></div>
+          <div class="row"><label for="laps">Laps</label>
+            <select id="laps"><option value="1">1 (quick try)</option><option value="2">2 (as in the game)</option></select></div>
+          <div class="row"><label for="who">Your hull</label>
+            <select id="who"><option value="you">You fly</option><option value="human">Lab pilot, human hands</option><option value="machine">Lab pilot, machine hands</option></select></div>
+          <div class="row"><label for="rival">Rival</label>
+            <select id="rival"><option value="today">Lab pilot on today's bombs</option><option value="same">Lab pilot on this option</option><option value="none">None</option></select></div>
+          <label class="check"><input type="checkbox" id="kegsGive"><span>An opened keg fills your powder and gives one Rush of energy <span class="tag lab">lab</span></span></label>
+          <label class="check"><input type="checkbox" id="invert"><span>Invert pitch (W or stick up pushes the nose down)</span></label>
+          <p class="note">A gate clears through the ring's mouth, or inside the credit radius of its open keg. Open a keg with a blast, or Rush through its core. The course copies the game's corner profile, mouths and keg rule; it is not the game's own course.</p>
+        </div>
+      </details>
+      <details class="card" open id="secTimes">
+        <summary>Times</summary>
+        <div class="body">
+          <table aria-label="Best times by option">
+            <thead><tr><th>Option</th><th class="num">You</th><th class="num">Powder held</th><th class="num">Lab pilot</th></tr></thead>
+            <tbody id="timesBody"></tbody>
+          </table>
+          <p class="note">Powder held is the average of your powder meter over the run. High means you could not spend it: the bombs were waiting on your hands. The lab pilot flies the mouth line with human hands (0.12 s between presses).</p>
+          <div><button id="btnScore" type="button">Score the lab pilot</button></div>
+        </div>
+      </details>
+      <details class="card" id="secControls">
+        <summary>Controls</summary>
+        <div class="body">
+          <table aria-label="Controls">
+            <thead><tr><th>Do</th><th>Keys and mouse</th><th>Gamepad</th></tr></thead>
+            <tbody>
+              <tr><td>Steer</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrows</td><td>Either stick</td></tr>
+              <tr><td>Right bomb</td><td>Left mouse, <kbd>R-Shift</kbd>, <kbd>E</kbd></td><td><kbd>RT</kbd></td></tr>
+              <tr><td>Left bomb</td><td>Right mouse, <kbd>L-Shift</kbd>, <kbd>Q</kbd></td><td><kbd>LT</kbd></td></tr>
+              <tr><td>Rush</td><td><kbd>T</kbd> or <kbd>Space</kbd></td><td><kbd>B</kbd></td></tr>
+              <tr><td>Start, restart</td><td><kbd>Enter</kbd></td><td><kbd>Start</kbd> or <kbd>A</kbd></td></tr>
+              <tr><td>Pause</td><td><kbd>P</kbd></td><td></td></tr>
+            </tbody>
+          </table>
+          <p class="note">Q, E and Space are lab extras. The game binds the bombs to the mouse buttons and the two Shift keys, and Rush to T. Five quick taps of a Shift key open Windows Sticky Keys, so use the mouse or Q and E here.</p>
+        </div>
+      </details>
+      <details class="card" id="secAffects">
+        <summary>What each option changes</summary>
+        <div class="body">
+          <p class="note"><b>A. Today.</b> Nothing changes.</p>
+          <p class="note"><b>B. Rush the blast.</b> A vessel rule: Rush plus a blast throws you along the nose. It applies wherever the Grizzly flies: Grizzly Time, Grizzly Charge, Standoff, Brood Rush and Regatta. The vessel's design owner asked for it on 2026-11-26. That work sits unmerged on the branch grizzly-v4 and conflicts with the newer canon pass in four files.</p>
+          <p class="note"><b>C. Plant and pop.</b> A vessel control change (what a tap does) and, with the clean pop, a change to the powder economy. Both apply in the same five games. The Grizzly's autopilot presses, the AI and the HUD follow, and Regatta's pace has to be measured again.</p>
+          <p class="note"><b>Kegs give powder.</b> A Grizzly Time change only. It needs a yes against the rule that a mode never changes the vessel: the keg hands over powder like a pickup.</p>
+        </div>
+      </details>
+      <details class="card" id="secNumbers">
+        <summary>Numbers</summary>
+        <div class="body">
+          <table aria-label="Numbers and where they come from"><tbody id="numbersBody"></tbody></table>
+          <p class="note">Not modelled: bomb size by trigger pressure (every bomb is a full squeeze), Dig In, the claw and the sniper, element levels, rivals' blasts, prism collisions, the I4 ruins.</p>
+        </div>
+      </details>
+    </aside>
+  </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="sim.js"></script>
+<script>
+(function () {
+'use strict';
+const S = window.GrizzlySim, SHIP = S.SHIP, LAB = S.LAB, V = S.v;
+const $ = id => document.getElementById(id);
+const DT = 1 / 120, STORE = 'grizzly-bomb-lab-v1';
+
+// ---- settings, remembered in this browser -------------------------------------------------------
+const settings = { option: 'plant', rushAims: true, cleanPop: true, showReach: true, intensity: 1, laps: 1, who: 'you', rival: 'today', kegsGive: false, invert: false };
+let records = {};
+function load() {
+  try { const d = JSON.parse(localStorage.getItem(STORE) || '{}'); Object.assign(settings, d.settings || {}); records = d.records || {}; } catch (e) { /* storage may be off: defaults stand */ }
+  const hot = window.claude && window.claude.hot && window.claude.hot.data;
+  if (hot && hot.settings) Object.assign(settings, hot.settings);
+}
+function save() { try { localStorage.setItem(STORE, JSON.stringify({ settings, records })); } catch (e) { /* not kept */ } }
+if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({ settings }));
+
+const OPTION_TEXT = {
+  today: { text: 'What ships now. A blast you are inside throws you away from the bomb, so leave it behind you to be thrown forward.',
+    steps: ['Pull and let go: the bomb fires.', 'Pull again at once and hold: it freezes.', 'Fly past it.', 'Let go: it blows and throws you.'], count: 'Two pulls and two releases for one throw.' },
+  rush: { text: 'Today\'s bombs with one more rule: take the blast while you Rush and you are thrown along your nose, wherever the bomb is. Rush becomes the way to aim a throw.',
+    steps: ['Fire and freeze a bomb as today.', 'Point your nose where you want to go.', 'Press Rush, then let go of the trigger.'], count: 'Rush costs 0.25 energy and energy comes back at 0.05 a second, so one aimed throw every 5 seconds.' },
+  plant: { text: 'A tap plants a frozen bomb just ahead of your nose. Fly over it and tap again to pop it. Pop it close behind you for a clean pop and you get powder back, so clean pops chain. Hold the trigger instead and the bomb is thrown down range as today. Rush still aims the throw.',
+    steps: ['Tap: the bomb is planted.', 'Fly over it. Steering now bends the throw.', 'Tap: it pops and throws you.'], count: 'Two taps for one throw. Pop it too early, while it is still ahead of you, and it throws you back.' },
+};
+
+// ---- the scene ----------------------------------------------------------------------------------
+const canvas = $('view');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setClearColor(0x03050b);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(68, 1, 1, 12000);
+const T3 = a => new THREE.Vector3(a[0], a[1], a[2]);
+const COL = { jade: 0x13fff2, ruby: 0xff00f9, gold: 0xffa700, blue: 0x6680ff, danger: 0xff121b, white: 0xe9eefb, dim: 0x2a3a5c };
+
+function points(count, spread, size, color, shell) {
+  const pos = new Float32Array(count * 3);
+  let seed = 20261230;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };   // drawing only, never the sim
+  for (let i = 0; i < count; i++) {
+    if (shell) { const u = rnd() * 2 - 1, a = rnd() * Math.PI * 2, r = Math.sqrt(1 - u * u); pos.set([r * Math.cos(a) * shell, u * shell, r * Math.sin(a) * shell], i * 3); }
+    else pos.set([(rnd() - 0.5) * spread[0], (rnd() - 0.5) * spread[1], (rnd() - 0.5) * spread[2]], i * 3);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  return new THREE.Points(g, new THREE.PointsMaterial({ color, size, sizeAttenuation: !shell, transparent: true, opacity: shell ? 0.9 : 0.55 }));
+}
+scene.add(points(1400, null, 2.2, 0xbfd0ff, 9000));
+scene.add(points(5200, [4200, 1500, 4200], 3.2, 0x4f6aa8, 0));
+
+function hullMesh(color) {
+  const g = new THREE.Group();
+  const nose = new THREE.Mesh(new THREE.ConeGeometry(3.2, 11, 6), new THREE.MeshBasicMaterial({ color }));
+  nose.rotation.x = Math.PI / 2; g.add(nose);
+  const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.55 });
+  for (const sx of [-1, 1]) { const b = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.6, 7), mat); b.position.set(sx * 4, 0, -2.5); g.add(b); }
+  const edge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.ConeGeometry(3.3, 11.2, 6)), new THREE.LineBasicMaterial({ color: COL.white }));
+  edge.rotation.x = Math.PI / 2; g.add(edge);
+  return g;
+}
+const hull = hullMesh(COL.jade), rivalHull = hullMesh(COL.ruby);
+scene.add(hull, rivalHull);
+const trailGeo = new THREE.BufferGeometry(); const TRAIL = 90; const trailPos = new Float32Array(TRAIL * 3);
+trailGeo.setAttribute('position', new THREE.BufferAttribute(trailPos, 3));
+const trail = new THREE.Line(trailGeo, new THREE.LineBasicMaterial({ color: COL.jade, transparent: true, opacity: 0.6 }));
+trail.frustumCulled = false; scene.add(trail);
+const throwArrow = new THREE.ArrowHelper(new THREE.Vector3(0, 0, 1), new THREE.Vector3(), 30, COL.gold, 8, 4); scene.add(throwArrow);
+
+let courseGroup = null, gateMeshes = [], kegMeshes = [];
+function buildCourseMeshes(course) {
+  if (courseGroup) scene.remove(courseGroup);
+  courseGroup = new THREE.Group(); gateMeshes = []; kegMeshes = [];
+  const zAxis = new THREE.Vector3(0, 0, 1);
+  course.gates.forEach((g, k) => {
+    const m = new THREE.Mesh(new THREE.TorusGeometry(g.radius, 2.6, 8, 56), new THREE.MeshBasicMaterial({ color: COL.dim }));
+    m.position.copy(T3(g.pos)); m.quaternion.setFromUnitVectors(zAxis, T3(g.axis)); courseGroup.add(m); gateMeshes.push(m);
+    const keg = course.kegs[k], kg = new THREE.Group(); kg.position.copy(T3(keg.centre));
+    kg.quaternion.setFromUnitVectors(zAxis, T3(keg.exitDir));
+    const core = new THREE.Group();
+    for (let c = -1; c <= 1; c++) { const cube = new THREE.Mesh(new THREE.BoxGeometry(7, 7, 7), new THREE.MeshBasicMaterial({ color: COL.danger })); cube.position.y = c * 8; core.add(cube); }
+    const hoop = new THREE.Mesh(new THREE.TorusGeometry(16, 1.6, 6, 12), new THREE.MeshBasicMaterial({ color: COL.danger }));
+    const shield = new THREE.Mesh(new THREE.IcosahedronGeometry(21, 1), new THREE.MeshBasicMaterial({ color: COL.blue, wireframe: true, transparent: true, opacity: 0.7 }));
+    kg.add(core, hoop, shield); courseGroup.add(kg); kegMeshes.push({ core, hoop, shield });
+    if (course.intensity >= 2) {                                   // the chalk rail: dots down the exit lane
+      for (let d = 0; d < 6; d++) { const dot = new THREE.Mesh(new THREE.SphereGeometry(2.2, 6, 6), new THREE.MeshBasicMaterial({ color: COL.white })); dot.position.copy(T3(V.add(keg.centre, V.mul(keg.exitDir, 120 + d * 28)))); courseGroup.add(dot); }
+    }
+  });
+  scene.add(courseGroup);
+}
+
+const bombGeo = new THREE.IcosahedronGeometry(2.4, 0), reachGeo = new THREE.SphereGeometry(1, 20, 12), blastGeo = new THREE.SphereGeometry(1, 24, 16);
+const pool = { bombs: [], reach: [], clean: [], blasts: [] };
+function take(list, make, i) { while (list.length <= i) { const m = make(); scene.add(m); list.push(m); } list[i].visible = true; return list[i]; }
+function hideFrom(list, i) { for (; i < list.length; i++) list[i].visible = false; }
+
+// ---- the race ------------------------------------------------------------------------------------
+let world = null, rival = null, pilot = null, rivalPilot = null, running = false, paused = false, acc = 0, toastUntil = 0, lastTime = 0;
+const input = { yaw: 0, pitch: 0, lt: false, rt: false, rush: false };
+const keys = Object.create(null), mouse = { l: false, r: false };
+let padStart = false;
+
+function config(option) {
+  const own = option === settings.option;
+  return { option, intensity: settings.intensity, laps: settings.laps, kegsGivePowder: settings.kegsGive,
+    rushAims: own ? settings.rushAims : undefined, cleanPop: own ? settings.cleanPop : undefined };
+}
+function reset() {
+  world = S.makeWorld(config(settings.option));
+  pilot = settings.who === 'you' ? null : S.makePilot({ fingers: settings.who === 'human' ? 0.12 : 0 });
+  const rivalOption = settings.rival === 'none' ? null : settings.rival === 'same' ? settings.option : 'today';
+  rival = rivalOption ? S.makeWorld(config(rivalOption)) : null;
+  rivalPilot = rival ? S.makePilot({ fingers: 0.12 }) : null;
+  buildCourseMeshes(world.course);
+  running = false; paused = false; acc = 0;
+  for (let i = 0; i < TRAIL; i++) trailPos.set(world.hull.pos, i * 3);
+  camera.position.copy(T3(V.sub(world.hull.pos, V.mul(S.hullForward(world), 40)))); camera.position.y += 12;
+  $('btnPlay').textContent = 'Start';
+  $('optLine').textContent = S.OPTIONS[settings.option].name + ' \u00b7 I' + settings.intensity;
+  showCard('Fly one lap on each option', 'Click the view, then press Enter. The Grizzly cruises at 50 u/s. Everything faster is a throw from your own blast. ' + OPTION_TEXT[settings.option].count, '', 'Start (Enter)');
+}
+function start() { if (world.finished || world.t > 0) reset(); running = true; paused = false; $('card').hidden = true; $('btnPlay').textContent = 'Pause'; canvas.focus(); lastTime = performance.now(); }
+function togglePause() { if (!running) { start(); return; } paused = !paused; $('btnPlay').textContent = paused ? 'Resume' : 'Pause'; }
+function showCard(title, text, statsHtml, button) { $('cardTitle').textContent = title; $('cardText').textContent = text; $('cardStats').innerHTML = statsHtml; $('btnGo').textContent = button; $('card').hidden = false; }
+const clock = t => { const m = Math.floor(t / 60), s = t - m * 60; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(2); };
+const recordKey = option => option + '|' + settings.intensity + '|' + settings.laps + '|' + (settings.kegsGive ? 'k' : '-');
+
+function finish() {
+  running = false; $('btnPlay').textContent = 'Start';
+  const st = world.stats, mean = st.ammoHeld / Math.max(world.t, 1e-6);
+  if (settings.who === 'you') {
+    const key = recordKey(settings.option), old = records[key];
+    if (!old || world.t < old.best) records[key] = { best: world.t, powder: mean, throws: st.throws };
+    save(); drawTimes();
+  }
+  const rivalLine = rival ? (rival.finished ? 'The rival finished in ' + clock(rival.t) + '.' : 'The rival was on ring ' + (rival.gate + 1) + ' of ' + rival.total + '.') : '';
+  const rows = [['Throws', st.throws], ['Clean pops', st.clean], ['Thrown back', st.back], ['Rush throws', st.aimed], ['Kegs opened', st.kegs], ['Bank shots', st.bank],
+    ['Trigger pulls', st.presses], ['Powder held (average)', mean.toFixed(2)]];
+  showCard('Finished in ' + clock(world.t), rivalLine, '<table><tbody>' + rows.map(r => '<tr><td>' + r[0] + '</td><td class="num">' + r[1] + '</td></tr>').join('') + '</tbody></table>', 'Again (Enter)');
+}
+
+function readInput() {
+  let yaw = (keys.KeyA || keys.ArrowLeft ? 1 : 0) - (keys.KeyD || keys.ArrowRight ? 1 : 0);
+  let pitch = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0);
+  let lt = !!(keys.ShiftLeft || keys.KeyQ || mouse.r), rt = !!(keys.ShiftRight || keys.KeyE || mouse.l), rush = !!(keys.KeyT || keys.Space);
+  const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+  let startNow = false;
+  for (const p of pads) {
+    if (!p || !p.connected) continue;
+    const dz = v => Math.abs(v) < 0.15 ? 0 : v, ax = p.axes, b = i => p.buttons[i] ? p.buttons[i].value : 0;
+    yaw -= V.clamp(dz(ax[0] || 0) + dz(ax[2] || 0), -1, 1);
+    pitch -= V.clamp(dz(ax[1] || 0) + dz(ax[3] || 0), -1, 1);
+    lt = lt || b(6) > 0.3; rt = rt || b(7) > 0.3; rush = rush || b(1) > 0.5;
+    startNow = startNow || b(9) > 0.5 || (!running && b(0) > 0.5);
+    break;
+  }
+  if (startNow && !padStart) start();
+  padStart = startNow;
+  input.yaw = V.clamp(yaw, -1, 1); input.pitch = V.clamp(pitch, -1, 1) * (settings.invert ? -1 : 1);
+  input.lt = lt; input.rt = rt; input.rush = rush;
+}
+
+function simulate(now) {
+  const elapsed = Math.min(0.1, (now - lastTime) / 1000); lastTime = now;
+  if (!running || paused) return;
+  acc += elapsed;
+  while (acc >= DT) {
+    acc -= DT;
+    const inp = pilot ? pilot(world) : input;
+    if (pilot) { input.lt = inp.lt; input.rt = inp.rt; input.rush = inp.rush; }
+    S.step(world, inp, DT);
+    if (rival && !rival.finished) { S.step(rival, rivalPilot(rival), DT); rival.events.length = 0; }
+    if (world.finished) { finish(); break; }
+  }
+}
+
+// ---- drawing -------------------------------------------------------------------------------------
+const tmp = new THREE.Vector3(), camGoal = new THREE.Vector3(), lookGoal = new THREE.Vector3();
+function draw(now) {
+  const w = world, f = S.hullForward(w), n = SHIP.gatesPerLap;
+  hull.position.copy(T3(w.hull.pos)); hull.lookAt(T3(V.add(w.hull.pos, f)));
+  rivalHull.visible = !!rival;
+  if (rival) { rivalHull.position.copy(T3(rival.hull.pos)); rivalHull.lookAt(T3(V.add(rival.hull.pos, S.hullForward(rival)))); }
+  if (running && !paused) { trailPos.copyWithin(3, 0, (TRAIL - 1) * 3); trailPos.set(w.hull.pos, 0); trailGeo.attributes.position.needsUpdate = true; }
+
+  const up = V.norm(V.sub([0, 1, 0], V.mul(f, f[1])), [0, 1, 0]);
+  camGoal.copy(T3(V.add(V.sub(w.hull.pos, V.mul(f, 38)), V.mul(up, 11))));
+  camera.position.lerp(camGoal, 0.35); camera.up.set(0, 1, 0);
+  lookGoal.copy(T3(V.add(w.hull.pos, V.mul(f, 45)))); camera.lookAt(lookGoal);
+  const fov = 68 + 16 * V.clamp((w.hull.speed - SHIP.cruise) / 300, 0, 1);
+  if (Math.abs(camera.fov - fov) > 0.05) { camera.fov += (fov - camera.fov) * 0.15; camera.updateProjectionMatrix(); }
+
+  const next = w.gate % n;
+  gateMeshes.forEach((m, k) => m.material.color.setHex(w.finished ? COL.dim : k === next ? COL.gold : k === (next + 1) % n ? COL.jade : COL.dim));
+  w.course.kegs.forEach((keg, k) => { const m = kegMeshes[k]; m.core.visible = !keg.open; m.shield.visible = !keg.open && keg.shield; m.hoop.material.color.setHex(keg.open ? COL.jade : COL.danger); });
+
+  let bi = 0, ri = 0, ci = 0, preview = null;
+  const drawBombs = (ww, own) => ww.bombs.forEach(b => {
+    const m = take(pool.bombs, () => new THREE.Mesh(bombGeo, new THREE.MeshBasicMaterial({ color: COL.danger })), bi++);
+    m.position.copy(T3(b.pos)); m.material.color.setHex(b.frozen ? COL.white : COL.danger);
+    m.scale.setScalar(b.frozen ? 1.2 + 0.25 * Math.sin(now / 70) : 1);
+    if (!own || !b.frozen || !settings.showReach) return;
+    const r = take(pool.reach, () => new THREE.Mesh(reachGeo, new THREE.MeshBasicMaterial({ color: COL.danger, wireframe: true, transparent: true, opacity: 0.16 })), ri++);
+    r.position.copy(m.position); r.scale.setScalar(SHIP.blastRadius);
+    if (w.cfg.cleanPop) { const c = take(pool.clean, () => new THREE.Mesh(reachGeo, new THREE.MeshBasicMaterial({ color: COL.gold, wireframe: true, transparent: true, opacity: 0.3 })), ci++); c.position.copy(m.position); c.scale.setScalar(LAB.cleanRadius); }
+    const away = V.sub(w.hull.pos, b.pos), d = V.len(away);
+    if (d <= SHIP.blastRadius && (!preview || d < preview.d)) preview = { d, dir: d > 0.5 ? V.norm(away) : f };
+  });
+  drawBombs(w, true); if (rival) drawBombs(rival, false);
+  hideFrom(pool.bombs, bi); hideFrom(pool.reach, ri); hideFrom(pool.clean, ci);
+  throwArrow.visible = !!preview;
+  if (preview) {
+    const rushing = w.cfg.rushAims && w.rush.t > 0, dir = rushing ? f : preview.dir;
+    throwArrow.position.copy(hull.position); throwArrow.setDirection(T3(dir)); throwArrow.setLength(34, 9, 5);
+    throwArrow.setColor(V.dot(dir, f) > 0.5 ? 0x6dffb0 : V.dot(dir, f) < -0.2 ? COL.danger : COL.gold);
+  }
+  let xi = 0;
+  const drawBlasts = ww => ww.blasts.forEach(b => {
+    const m = take(pool.blasts, () => new THREE.Mesh(blastGeo, new THREE.MeshBasicMaterial({ color: 0xff6a2a, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })), xi++);
+    m.position.copy(T3(b.pos)); m.scale.setScalar(SHIP.blastRadius * Math.min(1, b.age / 0.18)); m.material.opacity = 0.55 * (1 - b.age / SHIP.blastSeconds);
+  });
+  drawBlasts(w); if (rival) drawBlasts(rival);
+  hideFrom(pool.blasts, xi);
+
+  renderer.render(scene, camera);
+  drawHud(now, next);
+}
+
+const PIP = { idle: 'Ready', armed: 'Armed', flying: 'Flying', frozen: 'Frozen', planted: 'Planted' };
+function place(el, world3, label, arrowEl) {
+  const rect = canvas.getBoundingClientRect(); tmp.copy(T3(world3)).project(camera);
+  const behind = tmp.z > 1; let x = tmp.x, y = tmp.y;
+  if (behind) { x = -x; y = -y; }
+  const off = behind || Math.abs(x) > 0.92 || Math.abs(y) > 0.86;
+  if (off) { const s = Math.max(Math.abs(x) / 0.92, Math.abs(y) / 0.86, 1e-3); x /= s; y /= s; }
+  const px = (x * 0.5 + 0.5) * rect.width, py = (-y * 0.5 + 0.5) * rect.height;
+  el.style.transform = 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px) translate(-50%,-150%)';
+  if (arrowEl) { arrowEl.style.display = off ? 'inline-block' : 'none'; arrowEl.style.transform = 'rotate(' + (Math.atan2(x, y) * 180 / Math.PI).toFixed(0) + 'deg)'; }
+  if (label != null) (arrowEl ? $('markerText') : el).textContent = label;
+  return off;
+}
+function drawHud(now, next) {
+  const w = world;
+  $('clock').textContent = clock(w.t);
+  $('gateLine').textContent = 'Ring ' + Math.min(w.gate + 1, w.total) + ' / ' + w.total + (rival ? ' \u00b7 rival on ' + Math.min(rival.gate + 1, rival.total) : '');
+  $('speed').textContent = Math.round(w.hull.speed);
+  $('ammoFill').style.width = (w.ammo * 100).toFixed(1) + '%';
+  $('energyFill').style.width = (w.energy * 100).toFixed(1) + '%';
+  $('energyLabel').textContent = 'Energy \u00b7 ' + w.rush.charges + ' Rush' + (w.rush.t > 0 ? ' \u00b7 rushing' : '');
+  for (const side of ['lt', 'rt']) {
+    const el = $(side === 'lt' ? 'pipLT' : 'pipRT'), s = w.slots[side];
+    el.className = 'pip ' + s.state + (input[side] ? ' held' : ''); el.lastElementChild.textContent = PIP[s.state];
+  }
+  const g = w.course.gates[next], keg = w.course.kegs[next];
+  $('marker').style.display = $('kegMarker').style.display = w.finished ? 'none' : '';
+  if (!w.finished) {
+    place($('marker'), g.pos, 'Ring ' + (w.gate + 1) + ' \u00b7 ' + Math.round(V.len(V.sub(g.pos, w.hull.pos))) + ' u', $('markerArrow'));
+    const off = place($('kegMarker'), keg.centre, (keg.open ? 'Keg open' : keg.shield ? 'Keg \u00b7 shielded' : 'Keg') + ' \u00b7 ' + Math.round(V.len(V.sub(keg.centre, w.hull.pos))) + ' u', null);
+    if (off) $('kegMarker').style.display = 'none';
+  }
+  if (w.events.length) {
+    const rank = { finish: 9, back: 8, bank: 7, clean: 6, aim: 6, keg: 5, dry: 4, gate: 3 };
+    const e = w.events.reduce((a, b) => (rank[b.kind] || 0) >= (rank[a.kind] || 0) ? b : a);
+    const t = $('toast'); t.textContent = e.text; t.className = 'hud on ' + e.kind; toastUntil = now + 1300; w.events.length = 0;
+  } else if (now > toastUntil) $('toast').classList.remove('on');
+}
+
+function resize() {
+  const r = $('stage').getBoundingClientRect(); if (!r.width || !r.height) return;
+  renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
+}
+function frame(now) { readInput(); simulate(now); draw(now); requestAnimationFrame(frame); }
+
+// ---- the dock ------------------------------------------------------------------------------------
+function drawOption() {
+  const o = OPTION_TEXT[settings.option];
+  $('optionText').textContent = o.text;
+  $('optionSteps').innerHTML = o.steps.map(s => '<li>' + s + '</li>').join('') + '<li style="list-style:none;margin-left:-20px;color:var(--dim)">' + o.count + '</li>';
+}
+let pilotTimes = {};
+function drawTimes() {
+  $('timesBody').innerHTML = ['today', 'rush', 'plant'].map(k => {
+    const r = records[recordKey(k)], p = pilotTimes[recordKey(k)];
+    return '<tr><td>' + S.OPTIONS[k].name + '</td><td class="num">' + (r ? clock(r.best) : '\u2013') + '</td><td class="num">' + (r ? r.powder.toFixed(2) : '\u2013') + '</td><td class="num">' + (p ? clock(p) : '\u2013') + '</td></tr>';
+  }).join('');
+}
+function drawNumbers() {
+  const ship = [['Cruise speed', SHIP.cruise + ' u/s', 'Grizzly.prefab'], ['Turn rate', SHIP.turnDeg + ' deg/s', 'Grizzly.prefab'], ['Bomb speed', SHIP.bombSpeed + ' u/s over the hull\u2019s', 'bomb config'],
+    ['Blast reach', SHIP.blastRadius + ' u', 'bomb config'], ['Throw', '300 u/s for 1 s, about 300 u', 'bomb config'], ['Bomb cost, powder back', SHIP.ammoCost + ', ' + SHIP.ammoGain + ' a second', 'Grizzly.prefab'],
+    ['Rush', '+' + SHIP.rushSpeed + ' u/s for 1 s, 0.25 energy, 2 s wait', 'Rush action'], ['Energy back', SHIP.energyGain + ' a second, from empty', 'Grizzly.prefab'],
+    ['Ring mouths I1 to I4', SHIP.mouth.join(' / ') + ' u', 'GrizzlyTimeCourse'], ['Keg credit I1 to I4', SHIP.credit.join(' / ') + ' u', 'GrizzlyTimeKegs']];
+  const lab = [['Planted bomb sits', LAB.plantAhead + ' u ahead of the nose'], ['A tap is', 'a pull let go inside ' + LAB.tapSeconds + ' s'], ['Clean pop', 'bomb inside ' + LAB.cleanRadius + ' u behind you; ' + LAB.cleanRefund + ' powder back'],
+    ['Rush still aims for', LAB.rushGrace + ' s after it ends'], ['Keg gives', 'full powder and ' + LAB.kegEnergy + ' energy']];
+  $('numbersBody').innerHTML = ship.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td><span class="tag ship">' + r[2] + '</span></td></tr>').join('') +
+    lab.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td><span class="tag lab">lab only</span></td></tr>').join('');
+}
+function syncControls() {
+  for (const id of ['option', 'intensity', 'laps', 'who', 'rival']) $(id).value = String(settings[id]);
+  for (const id of ['rushAims', 'cleanPop', 'showReach', 'kegsGive', 'invert']) $(id).checked = !!settings[id];
+}
+function bind() {
+  $('option').addEventListener('change', e => { settings.option = e.target.value; const o = S.OPTIONS[settings.option]; settings.rushAims = o.rushAims; settings.cleanPop = o.cleanPop; syncControls(); drawOption(); save(); reset(); });
+  for (const id of ['intensity', 'laps']) $(id).addEventListener('change', e => { settings[id] = Number(e.target.value); save(); drawTimes(); reset(); });
+  for (const id of ['who', 'rival']) $(id).addEventListener('change', e => { settings[id] = e.target.value; save(); reset(); });
+  for (const id of ['rushAims', 'cleanPop', 'kegsGive']) $(id).addEventListener('change', e => { settings[id] = e.target.checked; save(); drawTimes(); reset(); });
+  for (const id of ['showReach', 'invert']) $(id).addEventListener('change', e => { settings[id] = e.target.checked; save(); });
+  $('btnGo').addEventListener('click', start); $('btnPlay').addEventListener('click', togglePause); $('btnStop').addEventListener('click', reset);
+  $('btnScore').addEventListener('click', () => {
+    for (const k of ['today', 'rush', 'plant']) { const r = S.runHeadless(config(k), { fingers: 0.12 }, 600); if (r.finished) pilotTimes[recordKey(k)] = r.time; }
+    drawTimes();
+  });
+  const typing = e => /^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(e.target.tagName);
+  window.addEventListener('keydown', e => {
+    if (e.code === 'Enter' && !typing(e)) { e.preventDefault(); start(); return; }
+    if (typing(e)) return;
+    if (e.code === 'KeyP') { togglePause(); return; }
+    keys[e.code] = true;
+    if (/^(Arrow|Space)/.test(e.code)) e.preventDefault();
+  });
+  window.addEventListener('keyup', e => { keys[e.code] = false; });
+  window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; mouse.l = mouse.r = false; });
+  canvas.addEventListener('pointerdown', e => { canvas.focus(); if (e.button === 0) mouse.l = true; if (e.button === 2) mouse.r = true; try { canvas.setPointerCapture(e.pointerId); } catch (x) { /* fine without */ } e.preventDefault(); });
+  canvas.addEventListener('pointerup', e => { if (e.button === 0) mouse.l = false; if (e.button === 2) mouse.r = false; });
+  canvas.addEventListener('pointercancel', () => { mouse.l = mouse.r = false; });
+  canvas.addEventListener('contextmenu', e => e.preventDefault());
+  window.addEventListener('resize', resize);
+  if (window.ResizeObserver) new ResizeObserver(resize).observe($('stage'));
+}
+
+load(); syncControls(); drawOption(); drawNumbers(); bind(); reset(); resize();
+$('btnScore').click();
+window.__grizzlyLab = { settings, world: () => world, start, reset };
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

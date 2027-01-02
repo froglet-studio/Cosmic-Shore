@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Had Got the Longest Hair and He Had Got a Watch Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Had Got the Longest Hair and He Had Got a Watch
+  Description: It was the day before Christmas and she had got one dollar and eighty-seven cents. And she had counted it three times. And they had only got two nice things. He had got a gold watch, that was his grandad's, and it did not have a chain, so he looked at it when nobody was looking. And she had got hair that went down past her knees. So she went out and she sold it. She sold her hair, and the lady cut it all off, and she got twenty dollars. And she bought him a chain. And he came home and he just looked at her. He did not look cross, he just looked. And he had got her some combs. They were the ones from the window, with the jewels round the edge. And she said, it grows really fast. And she gave him the chain. And he sat down on the sofa and he put his hands behind his head and he said, I sold the watch. To get the combs. And then they had their tea. And my teacher said that they were the clever ones, and I had to think about that.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 309b428a34f51c34a28ce71786daab3a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 352f1cee2de9a59a6a0fd705736ec4dd, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 56d1ed275c5d689d0c8fffbb178a2511, type: 3}
+  Sky: {fileID: 2100000, guid: cdf1e3f16521e0ae28c3506fcfc51e93, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b36526af89c07798f50b9bac0d5fbde5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 4088237b1b24021bad24fe96908d5f6a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5100
+    RestlessExit: 4900
+    FrenzyEnter: 10300
+    FrenzyExit: 9700
+    RestlessEnterVolume: 71923200
+    RestlessExitVolume: 71920000
+    FrenzyEnterVolume: 71969600
+    FrenzyExitVolume: 71960000

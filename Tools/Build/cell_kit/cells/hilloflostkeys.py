@@ -479,7 +479,7 @@ SHOTS = {
     "castle": look(at_(0.86, -20, 120)[0], at_(1.2, 90, 100)[0], 106, at_(1.0)[1]),
     "keyhole": look(at_(1.86, 0, 230)[0], at_(2.45, 0, 190)[0], 104, at_(2.15)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Tracery", "cytoplasm": ("Pockets", "layers"), "sky": "Vigil"}
+PARTS = {"nucleus": "Peel", "membrane": "Itwasbyatree", "cytoplasm": ("Pockets", "layers"), "sky": "Hewentthatway"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

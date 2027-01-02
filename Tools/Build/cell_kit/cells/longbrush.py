@@ -350,7 +350,7 @@ SHOTS = {
     "screw": look(L * -790 + S * 170 + UP * 600, L * -560 + UP * 700, 104, UP),
     "far": look(-L * 900 - S * 170 + UP * 720, UP * 720, 104, UP),
 }
-PARTS = {"nucleus": "Toolbox", "membrane": "Kites", "cytoplasm": ("Moorings", "even"), "sky": "Verylikeher"}
+PARTS = {"nucleus": "Toolbox", "membrane": "Alittleoffthetop", "cytoplasm": ("Moorings", "even"), "sky": "Verylikeher"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

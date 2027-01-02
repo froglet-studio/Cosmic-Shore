@@ -1674,7 +1674,10 @@ wander's.
   prisms now KEEP their authored cullable `BoxCollider` trigger (the octahedron / stellation is a
   look-only change — no convex MeshCollider, no convex cook), so they cost the same as any other
   prism and LOD reclaims them normally; the palette caps (`MaxShielded = 3`, `MaxSuperShielded = 1`
-  per scene, low scheme weights) now bound spawn variety, not a collider-cost floor. Danger prisms
+  per scene, low scheme weights) now bound spawn variety, not a collider-cost floor.
+  `MaxShieldedSize` (11 u, 2026-12-29) bounds their SIZE: the shell is drawn at 3x the prism and the
+  scale moods multiply, so the belt's largest 1% were 22 u and up (44 u at worst, a 131 u shell). An
+  armoured prism longer than the cap is shrunk whole; plain and danger prisms are untouched. Danger prisms
   likewise keep the cheap cullable BoxCollider. The belt roams freely — mass
   laid inside a cell registers with that cell's volume/grids as usual; mass laid in open space
   is ordinary registered prism mass with no cell binding (same as any open-space track). The

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Got Stuck Half Way Through Being a Kettle Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Got Stuck Half Way Through Being a Kettle
+  Description: There was a priest and he liked his tea, and he bought a kettle from a shop, a big iron one. And he put it on the fire and it shouted. It grew a head, and it grew four legs and a big fat tail, and it ran round and round the room, and everybody was trying to hit it with a broom. And then it was a kettle again. So he sold it to a man who mends pots. And in the night it woke him up. It was a tanuki, that is a bit like a badger and a bit like a dog, and he could turn into things, and he could not get all the way back. And he said, do not put me on a fire and do not shut me in a box, and I will do you a show. And he walked on a rope, being a kettle, with a fan and an umbrella. And everybody in the whole of the town came. And the man got rich, and he gave half of it to the temple, and he gave the kettle some rice cakes.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7e4c4bfb40ed5b84215573a059fae85f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c2656d314f41ccb1dc4b27b8201e4218, type: 3}
+  Sky: {fileID: 2100000, guid: 92be167d921e651d49801c47576785f7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5041beaa8176b545a7591b94eed465f0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b447bcecacd05ad85155e51a5e0f5500, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 10800
+    FrenzyExit: 10200
+    RestlessEnterVolume: 28359200
+    RestlessExitVolume: 28356000
+    FrenzyEnterVolume: 28406600
+    FrenzyExitVolume: 28397000

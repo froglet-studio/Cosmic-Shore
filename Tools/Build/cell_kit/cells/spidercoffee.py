@@ -17,7 +17,7 @@ SEED = 1693
 NAME = "She Only Had the One Cup"
 DESCRIPTION = "It's for science. They've got some spiders, and they want to know what things do to you. So they've given one of them this and one of them that, and they let them get on with a web, and they take a photograph. And there's one had something, and hers was lovely, it was better than normal, it was just a bit much in one corner. And there's one that did half of it, very nicely, and then went and sat down. And there's her. She's had coffee. She's had one cup. And she's gone off to start and she's done that bit, and then she's thought of something else and she's done that bit, and she's gone back to join them up and there isn't a middle. There's a great big hole. There's a bit that's only two strings and one of them's not attached. She's been up since four. And she's going, no, it's fine, it's fine, I've got a system. Her foot won't keep still. She's already asked if there's any more."
 SUBJECT = "Spiders on drugs experiment, an orb-weaver garden spider given caffeine builds a broken disordered web, Peter Witt and NASA."
-PARTS = {"nucleus": "Knot", "membrane": "Veins", "cytoplasm": ("Spark", "even"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Itisanutroast", "membrane": "Withastraw", "cytoplasm": ("Spark", "even"), "sky": "Itwasthisbig"}
 ORIGIN = {
     "maker": "a living garden spider, and one cup of coffee",
     "today": "somebody with a camera and a clipboard",

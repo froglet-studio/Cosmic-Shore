@@ -17,7 +17,7 @@ SEED = 1895
 NAME = "It Has Done Forty-One to Sixty in One Go"
 DESCRIPTION = "There's a butcher's and you've to take a ticket. And he shouts the number. He's got a parrot, it was his mother's, he's put it on the ticket machine where it can see out. And it's a Saturday, it's right out of the door. And he's shouted, forty-one. And there's a lady put her hand up. And there's a voice gone, forty-two. And there's a man come forward. And it's gone, forty-three. And they're all coming forward. And it's gone, forty-four, sixty, sixty-one, anybody else. And they've all thought they've missed it. There's a lady crying. And he's turned round with his chops, and there's nobody there. There's only one little lad, and he's not got a ticket, he's only come to look at the parrot. And it's looked at him. And it's gone, was it mince."
 SUBJECT = "parrot in a butcher shop shouting the ticket numbers at the queue, sausages"
-PARTS = {"nucleus": "Gears", "membrane": "Foam", "cytoplasm": ("Bone", "even"), "sky": "Lanterns"}
+PARTS = {"nucleus": "Justtheone", "membrane": "Fiveminutesmore", "cytoplasm": ("Bone", "even"), "sky": "Saysitagain"}
 ORIGIN = {
     "maker": "a living parrot that was his mother's",
     "today": "a butcher who has his back to it",

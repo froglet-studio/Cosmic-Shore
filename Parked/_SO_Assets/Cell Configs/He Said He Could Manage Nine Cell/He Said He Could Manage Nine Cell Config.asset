@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Said He Could Manage Nine Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Said He Could Manage Nine
+  Description: He's put a card in the window. It's eight pounds an hour, and he's thought, well, if you had nine of them. So he's got nine. He's got them all on leads, he's got the leads in the one hand and he's got the bags in the other. And it's going very well. He's got as far as the gate. And there's a squirrel. So that's three of them off that way. And there's one sat down. There's always one sits down. And there's a little one gone round the back of him and through his legs and round again, and that's Trevor, he does it on purpose. And the big one's seen somebody he knows. And they've all gone tight, all at once, all the way round, like a tent. And he's in the middle of it. He's got a lead round his neck and there's one round the bin. There's a lady on the bench, she's put her sandwich down. And the squirrel's come back. It's sat on the bin. It just wanted to see.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6f0df731c4bdfc5abca3480d58392c2c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: a608afa9455a3023fe502e2e56431fcb, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c2656d314f41ccb1dc4b27b8201e4218, type: 3}
+  Sky: {fileID: 2100000, guid: 7e6c22a7a54be1be8518bd85aecfa631, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9cf369430d98fb6c807b1432139bf1a7, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e40ffd094482802c13de5f6d8ce889e8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 19500
+    FrenzyExit: 18900
+    RestlessEnterVolume: 35447200
+    RestlessExitVolume: 35444000
+    FrenzyEnterVolume: 35496600
+    FrenzyExitVolume: 35487000

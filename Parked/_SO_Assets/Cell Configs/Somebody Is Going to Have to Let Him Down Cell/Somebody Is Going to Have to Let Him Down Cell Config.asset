@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Somebody Is Going to Have to Let Him Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: Somebody Is Going to Have to Let Him Down
+  Description: There's a lady rings up, and she says, I've got a hedgehog and he's too big. And they say, how do you mean. And she says, well, he's in the garden and he's the size of a beach ball. He's got a leg at each corner and none of them's touching. It's a thing they get. They get a hole somewhere on the inside and every time he breathes some of it goes under the skin and it can't get out again, so there he is. He's twice as big as he was at breakfast. You can roll him, but you shouldn't. So they've got him on the table, and he keeps going off it. And there's a vet and she's got a needle. And there's that moment, isn't there. And she puts it in, and it goes pssssss. It goes on for ages. And he gets smaller and smaller and his feet come down, one, and then two, and then he's stood on the table. And he looks at everybody. He'd had a lovely view.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 51c3f2c6a3706a9af7367a0ef2852a11, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 55c253e7bf03f70b66c44e3680abd3f8, type: 3}
+  Sky: {fileID: 2100000, guid: 05eed8448df39f921f0998b55b0a4f9e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 59ff0d805d2cb216c8f1c1a69ce4a670, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2d9af870ed892e1b46c6323af8ac191e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7000
+    RestlessExit: 6800
+    FrenzyEnter: 17200
+    FrenzyExit: 16600
+    RestlessEnterVolume: 31806200
+    RestlessExitVolume: 31803000
+    FrenzyEnterVolume: 31855600
+    FrenzyExitVolume: 31846000

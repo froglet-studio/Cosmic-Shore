@@ -17,7 +17,7 @@ SEED = 1910
 NAME = "It Will Go When It Is Finished"
 DESCRIPTION = "There's a hill in Scotland and it's blowing. You can't see your hand. And there's a woman and she's got a camera and she's been lying down since six in the morning. And there's a bit of snow and it's got two black bits on it. They're ears. It's dug itself a hole to sit in, and it's got its back to the wind. And it's coming right over the top, it's like a wave, it's been building all night. And it's sat there. Its eyes are nearly shut. It's got snow on its eyelashes. And she can't feel her feet. And it's had one look at her. And you can see it thinking, why don't you just sit down, love, it stops."
 SUBJECT = "mountain hare sitting out a snow storm in its form"
-PARTS = {"nucleus": "Druse", "membrane": "Cilia", "cytoplasm": ("Snowflake", "even"), "sky": "Aurora"}
+PARTS = {"nucleus": "Bendyourknees", "membrane": "Cilia", "cytoplasm": ("Snowflake", "even"), "sky": "Aurora"}
 ORIGIN = {
     "maker": "a living hare who has its back to the wind",
     "today": "a woman who cannot feel her feet",

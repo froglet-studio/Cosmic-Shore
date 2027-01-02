@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is the Other One's Lunch Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is the Other One's Lunch
+  Description: The core is Father Christmas. This is the one from eleven until three. There is a cave, and there is cotton wool on it, and there are four thousand lights, and you go round and round behind a rope for an hour and ten minutes until you get to him. There is another one who does three until six. He comes in at the back, past the bins. He is Keith. And today the first one ran over a bit, because of some twins, and Keith was early, and he had got a sandwich. And there is a gap in the curtain. Thomas is five. He has seen him on the chair, going ho, ho, ho. And he has seen him behind the curtain, sat on a box, with his beard pulled down, eating an egg one. He looked at the one, and he looked at the other one. He went very quiet. He said to his mum on the bus, there are two of them. And he said, that is how he does it, then. That is how he gets round.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 0cb9ea9cd86a90a40b16fe34be35e073, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: d78b68567262c4a611ad650dffd74770, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 69bb1c928c26732c89b5e0f38dc8b56f, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 9636bd2b6ac41c861bb1bb043270f907, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: cfa098e0176da59ef57972e613456bee, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10500
+    RestlessExit: 10300
+    FrenzyEnter: 21600
+    FrenzyExit: 21000
+    RestlessEnterVolume: 123633200
+    RestlessExitVolume: 123630000
+    FrenzyEnterVolume: 123689600
+    FrenzyExitVolume: 123680000

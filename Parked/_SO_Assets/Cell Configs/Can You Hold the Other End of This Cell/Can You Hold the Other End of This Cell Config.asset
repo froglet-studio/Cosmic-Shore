@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Can You Hold the Other End of This Cell Config
+  m_EditorClassIdentifier:
+  CellName: Can You Hold the Other End of This
+  Description: It is only one leaf. That is what you have got to get hold of. That there is one, and it starts at the back, and it goes up over the top, and you follow it along, and you follow it along, and you have a rest, and it is still going. And there is a man who has come about the record. He has got a tape. He gives the end to a boy, and he says, stand there, and he walks off, and he can hear the boy for the first bit. And he goes over the top. And there is a wind up there, and a different sort of bird. And he runs out of tape. And he puts his foot on it, and he goes back for the other tape. And by the time that he has got the two of them tied together it has grown. And he writes down a number, and it is not a very good number, he has put a question mark. And the palm says nothing about it. It has only got the one trunk, and it is not much, it is quite a dumpy little thing. And people say, is that all it is. And then they look up. Fly in at the back where they all begin, and pick one, and go the whole way along it, up over the light, and wave to the boy.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 6f4604039d10c795ac555d36fb08b70a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2c338df7557f9480fe51fdc3ce579e89, type: 3}
+  Sky: {fileID: 2100000, guid: 14acaeae310f367aec5d0c95e90474fe, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a9692b0ff68c2c3e05dfeff3818fbccd, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0e6da30e571b98ad3285a299f10987fd, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7300
+    RestlessExit: 7100
+    FrenzyEnter: 13300
+    FrenzyExit: 12700
+    RestlessEnterVolume: 10086200
+    RestlessExitVolume: 10083000
+    FrenzyEnterVolume: 10134600
+    FrenzyExitVolume: 10125000

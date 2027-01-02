@@ -504,7 +504,7 @@ SHOTS = {
     "bed": look(P(2.75, 640, 330), P(0, 0, 150), 104, UP),
     "ships": look(at_(1.62, 130, 210)[0], P(0, 100, 150), 106, at_(1.2)[1]),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Bats", "cytoplasm": ("Midnight", "even"), "sky": "Vigil"}
+PARTS = {"nucleus": "Peel", "membrane": "Heneedstogo", "cytoplasm": ("Midnight", "even"), "sky": "Undertheotherarm"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

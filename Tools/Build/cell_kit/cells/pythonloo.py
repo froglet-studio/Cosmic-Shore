@@ -17,7 +17,7 @@ SEED = 1716
 NAME = "Have a Look First"
 DESCRIPTION = "It's Australia, and she's got up in the night, and she's not put the light on. Well, you don't. You know where it is. And she's gone in, and she's thought, no, I'll put the light on. She couldn't tell you why. And it's a python. It's a carpet one, it's about as long as the bath. It's come up round the bend. It's got its head over the edge and it's having a look at the mat. And it's been hot, you see, and it's cool in there, and there's a drink. It's nice. And she's put the lid down. She's put the lid down and she's put the scales on it, and the big shampoo. And she's rung the man. And he's come, and he's put his hand down, he didn't even roll his sleeve up. He's said, she's a beauty. He's said, you'll often get two."
 SUBJECT = "A carpet python coming up out of a toilet bowl, coiled round the inside, seen from above"
-PARTS = {"nucleus": "Splash", "membrane": "Foam", "cytoplasm": ("Drop", "even"), "sky": "Well"}
+PARTS = {"nucleus": "Androundthechest", "membrane": "Doublewindsor", "cytoplasm": ("Drop", "even"), "sky": "Slowlyatfirst"}
 ORIGIN = {
     "maker": "a living carpet python, somewhere cool",
     "today": "a lady who put the light on",

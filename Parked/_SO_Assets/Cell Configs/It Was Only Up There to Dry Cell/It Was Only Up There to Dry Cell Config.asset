@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was Only Up There to Dry Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was Only Up There to Dry
+  Description: The core is the tablecloth. It is the good one, and somebody got gravy on it, so the cook gave it a wash. And there was a nice breeze up by the flag pole. It is a white one, more or less. There are three armies outside. They have been there since the spring, and they saw it go up, and they all cheered. They have won. They came in with their arms in the air, and they left their boots by the gate, because the floor had just been done. And the people in the castle saw nine hundred men come in with no boots on and their arms in the air. So they have won too. Everybody is being very kind about it. The king has told the three generals that there is no shame in it, and they had been just about to say that to him. They are all stopping to tea. And the cook has looked at the sky, and she has gone up to get the tablecloth in, because she needs it for the table. It is quite a big table. They have all stopped talking, and they are watching her take it down.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3798d7f528e57a64b6064ca41bcb1a6b, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ef14449657cf659822d7d1dd8db02b00, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 023145a1ac09abe652d32322ed7934fa, type: 3}
+  Sky: {fileID: 2100000, guid: c407b7c53d5cb977d5a740b2d5e3e33b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: cf9335141c8c2172f34e9356eac630bb, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9784599df4399b96418a283bbf2a4c6a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11700
+    RestlessExit: 11500
+    FrenzyEnter: 24700
+    FrenzyExit: 24100
+    RestlessEnterVolume: 319627200
+    RestlessExitVolume: 319624000
+    FrenzyEnterVolume: 319681600
+    FrenzyExitVolume: 319672000

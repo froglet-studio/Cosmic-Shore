@@ -1720,7 +1720,7 @@ details.other > summary { cursor: pointer; font-size: 12.5px; color: var(--muted
   function link(href, text) { return h("a", { href: href, target: "_blank", rel: "noopener", text: text || href }); }
   var HELP = [["status", "everything at a glance"], ["runs", "what each computer is doing"], ["jobs", "every search"], ["job <id>", "one search: best, today's, why it waits"],
     ["open <view|job>", "show home, runs, searches, machines, recordings, ai, or a search"], ["recordings [person]", "races sent from the editor"], ["ai", "the ai branch"],
-    ["git log [bleeding-edge|ai|Ys-bleeding-edge]", "recent commits"], ["git branches", "branches this console reads"], ["prs", "open pull requests"],
+    ["git log [bleeding-edge|ai|Ys-work]", "recent commits"], ["git branches", "branches this console reads"], ["prs", "open pull requests"],
     ["approve <job> [note] / decline <job>", "decide a search's best (core four)"], ["run <search> [--tries N] [--fix a=v] [--range a=lo:hi] [--arg k=v] [--note …] [--team]", "a manual run, your way"], ["requests", "every manual run"], ["install", "the one-line install"], ["tour", "the guided tour"],
     ["ask <question>", "ask Claude about this data"], ["task <prompt>", "start a Claude Code cloud session on the repo"], ["sync", "task: bring the ai branch up to date"],
     ["refresh", "task: rebuild this page's data and republish it"], ["sessions", "your recent Claude Code sessions"], ["env [n]", "pick where tasks run"], ["clear", "clear the screen"]];
@@ -1757,7 +1757,7 @@ details.other > summary { cursor: pointer; font-size: 12.5px; color: var(--muted
     ai: function () { var a = DATA.ai || {}; out(["origin/ai @ ", { t: (a.sha || "").slice(0, 9), c: "hl" }, " · " + (a.behind_base || 0) + " behind bleeding-edge"]); out(a.needs_sync ? [{ t: (a.waiting_ai_files || 0) + " AI files waiting · run `sync`", c: "warn" }] : [{ t: "up to date", c: "ok" }]); },
     git: function (args) { var g = DATA.git || {};
       if (args[0] === "branches") { Object.keys(g.branches || {}).forEach(function (b) { var c = g.branches[b][0]; out([{ t: pad(b, 22), c: "hl" }, c ? c.sha + "  " + ago(c.time) + "  " + c.subject : ""]); }); (g.results || []).forEach(function (r) { out([{ t: pad(r.ref, 40), c: "ruby" }, { t: ago(r.time), c: "dim" }]); }); return; }
-      if (args[0] === "log") { var b = args[1] || "bleeding-edge", rows = (g.branches || {})[b]; if (!rows) return out("no snapshot of " + b + " · bleeding-edge, ai or Ys-bleeding-edge", "err");
+      if (args[0] === "log") { var b = args[1] || "bleeding-edge", rows = (g.branches || {})[b]; if (!rows) return out("no snapshot of " + b + " · bleeding-edge, ai or Ys-work", "err");
         rows.forEach(function (c) { out([{ t: c.sha + " ", c: "warn" }, pad(c.subject, 70), { t: " " + c.author + ", " + ago(c.time), c: "dim" }]); }); return out([{ t: "snapshot from " + ago(DATA.generated) + " · live git work: task \"…\"", c: "dim" }]); }
       out("git log [branch] · git branches · anything else: task \"git …\"", "err"); },
     prs: function () { var p = DATA.pull_requests || []; if (!p.length) return out("no pull requests in this snapshot · `refresh` adds them", "warn");

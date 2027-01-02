@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Lying on Half Past Two and Nobody Has Had Their Tea Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Lying on Half Past Two and Nobody Has Had Their Tea
+  Description: A lizard on a sundial, flat out, all the way round the core, with its tail on nine o'clock. It's stone and it faces south. It's the best place in the garden, it's been warm since 1740. And the shadow comes round, and it's cold, and the lizard moves up one. It's always just in front of it. So it's never seen it be any time at all. And the lady comes out with her glasses on, for the time, and she looks. And she says, it's lizard. And they have their dinner at lizard, and they've a sit down until just past. And a man came to mend the clock in the hall. And he's asked her what to set it to. And she's gone out to see, and she's come back in. And she's said, half past its foot.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 1fdb1723269e4cd566cf281fd3ef6dd4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90ebb8a17b90206c4c488446c6d6d8ff, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 689a97ed2d02161992e6cfb5eb16250d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a5fe62ce46440961a41fdd17d0ad077e, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7200
+    RestlessExit: 7000
+    FrenzyEnter: 15200
+    FrenzyExit: 14600
+    RestlessEnterVolume: 82712200
+    RestlessExitVolume: 82709000
+    FrenzyEnterVolume: 82761600
+    FrenzyExitVolume: 82752000

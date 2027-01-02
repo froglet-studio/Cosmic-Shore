@@ -17,7 +17,7 @@ SEED = 1818
 NAME = "Forty-Seven Has Been in the Pub"
 DESCRIPTION = "There's a professor and he wanted to know what bees do all day. And they all look the same. So he's got some little discs, they've got numbers on, one to ninety-nine, and he's glued one on each bee with a cocktail stick. And he's sat by the hive with a flask and he's wrote it all down. And you think of bees as busy. It turned out most of them were stood about. There's a few doing all the work, and there's one lot just walk round looking at other bees. And forty-seven went out at nine in the morning and never came back till six, and he'd not brought anything. And twelve did fifty trips. And you could see her looking at him. And the thing is, he can't un-know it. He goes past them in the garden and he says, morning, twelve. And she's got enough on, she doesn't stop."
 SUBJECT = "honeybees with number tags glued on their backs by a scientist"
-PARTS = {"nucleus": "SeedHead", "membrane": "Veins", "cytoplasm": ("Pappus", "even"), "sky": "Coal"}
+PARTS = {"nucleus": "Andtheyreoff", "membrane": "Veins", "cytoplasm": ("Pappus", "even"), "sky": "Dontreaditout"}
 ORIGIN = {
     "maker": "living bees who thought nobody was counting",
     "today": "a professor with a flask and some glue",

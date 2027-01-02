@@ -52,10 +52,16 @@ namespace CosmicShore.UI
             // has no InputEvents button (FullSpeedStraightAction is the passive sentinel), so it is
             // reachable only through an explicit chip (VesselHUDView.SetAbilityControlGlyph).
             PadBothTriggers = 13, PadSticksOutward = 14,
+            // The RIGHT STICK pushed to its rim (2026-12-27): the Scarab's dash and the shove that rides it
+            // are polled off the stick (ScarabJukeController), so no InputEvents button names them and the
+            // Charge card drew no control on any device. Explicit chip only, like the gesture above.
+            PadRightStick = 15,
             // Keyboard / mouse (PC text set)
             KeyLeftShift = 20, KeyRightShift = 21, KeySpace = 22, KeyTab = 23,
             KeyQ = 24, KeyE = 25, KeyF = 26, KeyR = 27,
             KeyBothShifts = 28, KeySticksOutward = 29,
+            // The right stick's four keys on both desktop schemes (P ; L ').
+            KeyRightStick = 30,
             MouseLeft = 40, MouseRight = 41,
         }
 

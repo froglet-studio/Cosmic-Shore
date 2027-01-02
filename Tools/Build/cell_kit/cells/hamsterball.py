@@ -17,7 +17,7 @@ SEED = 1883
 NAME = "Nobody Has Shut the Kitchen Door"
 DESCRIPTION = "You can get a ball for a hamster. It's clear, it's got little slots in for the air, and you put the hamster in and you put the lid on. And it runs. And it doesn't know. It thinks it's running along the carpet, and it is, but it's in a ball. And you hear it. You're watching the telly and there's a rumble. And it comes round the door, and it hits the skirting board, bonk. And it has a think. And it goes the other way, bonk. And it's got the cat behind it. The cat's walking. It's not chasing it, it doesn't want anybody to think that. And there's a door been left open to the kitchen, and there's a step. It's only a little step. And everybody's stood up. And it's come to the edge. And it's looked. And it's turned round and it's come all the way back, and it's hit the settee."
 SUBJECT = "hamster loose in a clear plastic exercise ball on the front room carpet with a cat following"
-PARTS = {"nucleus": "Swings", "membrane": "Veins", "cytoplasm": ("Grain", "even"), "sky": "Hearth"}
+PARTS = {"nucleus": "Onlylooking", "membrane": "Dontclapyet", "cytoplasm": ("Grain", "even"), "sky": "Nobodyelsesturn"}
 ORIGIN = {
     "maker": "a living hamster who has only just been let out",
     "today": "somebody who has put the lid on properly",

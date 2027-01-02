@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Fire Was Still Warm Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Fire Was Still Warm
+  Description: They wanted to walk across the whole of it, from the bottom to the top, because nobody had. And they had twenty-seven camels and a dinner gong and a bath. And everybody in the town came out to wave. And they kept leaving things behind to make it lighter. And in the end it was four of them, and they left the rest by a creek, and they said, wait for us for three months. And they got nearly all the way to the sea, and it was mangroves, so they could not see it, they could only taste it. And then they had to walk back. And they ate the camels. And one of them died, and it took a whole day to dig the hole, because they were so weak. And that was the day that mattered. Because they got back to the creek at night, and they shouted. And it was all quiet. And there was a tree, and somebody had cut it with a knife, and it said, dig. So they dug. And there was a box, and there was a letter, and it had that day on it. They had waited for four months and they had gone that morning. And then they put the letter back, and they covered it up so that nobody would steal it, and they forgot to put a new mark on. So when the others came back to look, they thought that nobody had been. And only one of them got home. Some people by the creek had been giving him fish.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 04723cc83d6957abd25178ebffac1623, type: 3}
+  Sky: {fileID: 2100000, guid: 77f1ac529691b6801164a63576e74b8a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5234de95b29a96e271f244194799562f, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e82ab32be67150131e1f9144bb2a8e8a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 10400
+    FrenzyExit: 9800
+    RestlessEnterVolume: 25063200
+    RestlessExitVolume: 25060000
+    FrenzyEnterVolume: 25109600
+    FrenzyExitVolume: 25100000

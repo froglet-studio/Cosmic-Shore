@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The First Step Is a Hundred Metres Cell Config
+  m_EditorClassIdentifier:
+  CellName: The First Step Is a Hundred Metres
+  Description: They nest at the top of a cliff because of the foxes, and geese eat grass, and all the grass is at the bottom. So on the second morning the mother flies down and calls, and they come. They cannot fly. They are about as heavy as an egg and mostly fluff, and they spread their feet and stick out their two silly wings, and they bounce. Come over the edge past the one who has not made up its mind, fall with the others round the core, go under the big feet, and pull out just above the grass.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e202412468c3c9d4546f6536dbbb5af9, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: eb612fba185a4ef2779e8bb7d974d3f0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 22e6eee3a67f36d5331195fc41bb7cc6, type: 3}
+  Sky: {fileID: 2100000, guid: 36d2772bd9cf36e341a6f022cc97cbec, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e001308d0a82f617d87b657cf562ed66, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ba199520c2189acd5dc210fc77390907, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6200
+    RestlessExit: 6000
+    FrenzyEnter: 14000
+    FrenzyExit: 13400
+    RestlessEnterVolume: 46784200
+    RestlessExitVolume: 46781000
+    FrenzyEnterVolume: 46832600
+    FrenzyExitVolume: 46823000

@@ -234,8 +234,11 @@ namespace CosmicShore.Gameplay
             ClientApplyPoses();
         }
 
+        static readonly Unity.Profiling.ProfilerMarker s_lateUpdateMarker = new("FaunaPopulationSync.LateUpdate");
+
         void LateUpdate()
         {
+            using var stallScope = s_lateUpdateMarker.Auto();
             if (IsSpawned && IsServer) FlushEvents();
         }
 

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have Got to Do His Thinking First and Then His Legs Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have Got to Do His Thinking First and Then His Legs
+  Description: She found him in a cupboard in a rock, and he was all made of copper, and he was as round as a ball. And he had got a card round his neck, and it said that he did everything but live. And he had three keyholes. And there was one for his thinking, and it was under his arm. And there was one for his talking, and there was one in the middle of his back for walking about. So she got the key, and she wound him up. And he said good mor-ning lit-tle girl. He talked like that, it was all in bits. And he said thank you, and he took his hat off, and it was copper as well. And he was very polite. And he was not alive, he told everybody that, he was quite pleased about it. And they went off together, with a yellow hen. And some people with wheels on their hands came after them, and he hit them with a dinner pail. And then he stopped. He had got his arm up. And his talking was all right, and he said, my ac-tion has run down. And then another time it was his thinking that went first, and he just kept on talking, and it was all rubbish, and nobody liked to say. And she wound him up every morning after that, before she did her own hair.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 054e97cbf5d677d31bd395f93b3ae639, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2e0c74fc7db7edad546cf19f3eee4f4b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 1bc6b72a563992bb7b34f5c3ce287cb1, type: 3}
+  Sky: {fileID: 2100000, guid: 833b09933f60568971dd73218f7d4db8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 615e185d15a42676e4e05b66f1ef31d5, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 34dc6e70783a920d76d71d64ec286c55, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4800
+    RestlessExit: 4600
+    FrenzyEnter: 10000
+    FrenzyExit: 9400
+    RestlessEnterVolume: 38274200
+    RestlessExitVolume: 38271000
+    FrenzyEnterVolume: 38321600
+    FrenzyExitVolume: 38312000

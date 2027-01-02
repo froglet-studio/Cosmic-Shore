@@ -145,5 +145,9 @@ namespace CosmicShore.ScriptableObjects
                  "them on the launch panel. Regatta pins the Squirrel here until the racing AI " +
                  "can drive every hull; leave empty for the card's ordinary mixed draw.")]
         public SO_Vessel OpponentAIVessel;
+
+        [Tooltip("The hulls an AI seat nobody picked for draws from: the ones the autopilot can really compete with in this " +
+                 "mode. A player may still pick any hull on the card, for themselves or an AI. Empty: the whole card.")]
+        public List<SO_Vessel> AIVessels;
     }
 }

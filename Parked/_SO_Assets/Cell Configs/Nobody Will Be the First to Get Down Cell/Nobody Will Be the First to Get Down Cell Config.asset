@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Will Be the First to Get Down Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Will Be the First to Get Down
+  Description: The core is the village hall. That is on them as well. There was a flood. It was before anybody's grandmother, and it came up to here, so they all made some, and it was very sensible. And then it went away. And you would think that they would have got down. But Mr Pratt had just done his in blue. And next door had seen that, and theirs came out a bit longer. And so on. So now you can shake hands with somebody out of a window on the fourth floor, and it takes two of them to post a letter. The cat has got four. The hens have got two each. They do not fall off, because they have never thought about it. And everybody knows what is down there. It is deep, and it is dark, and there is a thing with teeth. Only Mrs Pratt dropped a spoon on Sunday. And they all stopped, and they listened for the splash. And it went clink. Nobody has said anything. And there is a boy of six who lives at the end, and he has not been seen since breakfast, and somebody can hear a ball.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 679cd0c02455a89d1edc883c2a17fcf1, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 551c3f22cd80735bf77b634db1bc896a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: 246189b5dc19eaaf27c2c61166e097b5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 1fc1cf4afeda161aab71e4c11d0190c6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 88ed0c60ea41c063ec17c0288956c154, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9300
+    RestlessExit: 9100
+    FrenzyEnter: 20300
+    FrenzyExit: 19700
+    RestlessEnterVolume: 265316200
+    RestlessExitVolume: 265313000
+    FrenzyEnterVolume: 265370600
+    FrenzyExitVolume: 265361000

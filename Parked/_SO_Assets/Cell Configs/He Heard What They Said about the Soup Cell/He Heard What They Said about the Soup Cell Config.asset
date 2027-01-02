@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Heard What They Said about the Soup Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Heard What They Said about the Soup
+  Description: The core is the hole where it goes in. He is eighty one, and he was missing things. So they made him a bigger one. It goes out of his window, and over the wall, and all along the top of the baker's, and it opens out in the square like a flower. They were very proud of it. And on Thursday he sent back a note about the soup. Well, nobody had said anything about the soup, not out loud, only the once, behind a door, at the other end of the town. So they were all as good as gold for a week. It was awful. You could hear people being nice. Then a boy got up on his father's shoulders, and he put his head in, and he said, please may we have a day off. And they all ran. And in the morning there was a flag up, and it was a day off. Now there is a queue. They are only small things. There is a lady near the front who does not want anything. She has just come to say good night.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: a745bf4077191c228160dc96cbcd99ea, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 23dfdb199863e40564c00fe0fc8f25e3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: c49a6314372335e30c2ec304e93cdc03, type: 3}
+  Sky: {fileID: 2100000, guid: 7f7774f6b370d4bc1cd4dbd3d8462bf3, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 69745b72c6878916c240431fdf80c3ba, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e2130cdc108b791927a13d412978d191, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 20500
+    FrenzyExit: 19900
+    RestlessEnterVolume: 381173200
+    RestlessExitVolume: 381170000
+    FrenzyEnterVolume: 381228600
+    FrenzyExitVolume: 381219000

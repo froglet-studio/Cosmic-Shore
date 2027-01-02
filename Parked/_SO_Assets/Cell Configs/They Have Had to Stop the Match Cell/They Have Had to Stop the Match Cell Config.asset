@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Have Had to Stop the Match Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Have Had to Stop the Match
+  Description: It's the second half. It's quite a good match. And something's come over the stand, and the goalie's gone, what's that, and it's hung itself up on the crossbar. It's a bat. It's as big as a cat. It's got a little fox's face and it's upside down, and it's looking at him. And he's looking at the referee. There's nothing in the book. If it was a dog you'd run after it. So they've all come over, both lots, they've all got their hands on their hips. And one of them says, get a stick, and one of them says, you get a stick. And the bat's opened one wing and had a bit of a wash. There's eleven thousand people there and you could hear it washing. And after nine minutes it's let go, and it's dropped, like they do, and gone right down the middle of the pitch and out over the car park. And everybody clapped. It was the best run of the night. It didn't finish nil nil either, but nobody remembers.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 999b9a964b10f100861380af85b9ce1c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3a6379e9e6b07a13d4639d21eac513, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: 55ba648034cfb8bf596e59dfb7280597, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: ad3e55f43eddaa6b9531f9b3af6f3fa9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 1c2d2ac2a416c1fd312f7820e3a7938a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8200
+    RestlessExit: 8000
+    FrenzyEnter: 19400
+    FrenzyExit: 18800
+    RestlessEnterVolume: 44552200
+    RestlessExitVolume: 44549000
+    FrenzyEnterVolume: 44602600
+    FrenzyExitVolume: 44593000

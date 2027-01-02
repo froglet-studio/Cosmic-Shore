@@ -17,7 +17,7 @@ SEED = 1814
 NAME = "He Did Not Look Lost"
 DESCRIPTION = "There's a film of some penguins and they're all going to the sea. That's what you do, you go and get your fish. And there's one that's stopped. And he's looked at the sea, and he's looked at where they've come from. And he's turned round, and he's gone off by himself towards the mountains. There's nothing there. It's seventy kilometres of nothing, and then it's mountains. And the feller with the camera's said, can't somebody go and get him, and they've said no, you mustn't. If you fetched him back he'd only set off again. And he's got his arms out a bit. He's going along at a fair lick. And everybody's got a view about it, why he's done it. My sister said he was depressed. I said, he might just want to see a mountain. Nobody's asked him. He's still going, on the film. He gets very small."
 SUBJECT = "a lone penguin walking away from the sea towards the mountains of Antarctica"
-PARTS = {"nucleus": "Radiolarian", "membrane": "Veins", "cytoplasm": ("Snowflake", "even"), "sky": "Afterglow"}
+PARTS = {"nucleus": "Itsaysdrycleanonly", "membrane": "Abitoverdressed", "cytoplasm": ("Snowflake", "even"), "sky": "Afterglow"}
 ORIGIN = {
     "maker": "a living penguin who might just want to see a mountain",
     "today": "a feller with a camera who had to leave him be",

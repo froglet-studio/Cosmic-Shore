@@ -226,7 +226,7 @@ SHOTS = {
     "plank": eye([-820, 80, -1600], [-200, -60, -100], 70),
     "face": eye([280, 520, -1450], [0, 320, 0], 70),
 }
-PARTS = {"nucleus": "Husk", "membrane": "Flames", "cytoplasm": ("Ash", "streams"), "sky": "Cavemouth"}
+PARTS = {"nucleus": "Nearlydone", "membrane": "Flames", "cytoplasm": ("Ash", "streams"), "sky": "Cavemouth"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

@@ -486,7 +486,7 @@ SHOTS = {
     "hole": look(G(60, 520, -150), G(230, 330, 20), 104, UP),
     "far": look(F * 940 + S * 420 + UP * 760, UP * 600, 104, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Pinwheels", "cytoplasm": ("Spark", "streams"), "sky": "Pinpricks"}
+PARTS = {"nucleus": "Peel", "membrane": "Pinwheels", "cytoplasm": ("Spark", "streams"), "sky": "Firstprizeagain"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Had a Look at the Racing Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Had a Look at the Racing
+  Description: A pig coming up the path over the core with somebody's paper in its mouth. He's got a bad leg, so it goes to the gate for him. It started with a slipper. Nobody taught it. And it goes down at seven, and it says hello to the lad, and it gets it in its mouth, and it comes back up the path. And it stops halfway. It always stops halfway, by the dustbin. And it puts it down and has a look at the back page. And then it brings him it. And there's always a corner gone. He's never once had the crossword. And he can't say anything, because it gives him this look, and he's still got the slippers to think about.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 3c713b48eb62c0a0e453b1d90f297fd7, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 0190b5b0d4ab9dbf64b0dcfb3874158d, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: 5f48cfe629c4c3618acc99116b813f00, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 863c787d2c94ff9792ef7848b7014993, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 3c5c94f6576baba81efd67ef524b7b10, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 18500
+    FrenzyExit: 17900
+    RestlessEnterVolume: 69317200
+    RestlessExitVolume: 69314000
+    FrenzyEnterVolume: 69365600
+    FrenzyExitVolume: 69356000

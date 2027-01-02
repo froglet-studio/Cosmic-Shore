@@ -17,7 +17,7 @@ SEED = 1878
 NAME = "They Had to Do It on a Guitar"
 DESCRIPTION = "It's Christmas Eve and it's a little church in Austria and the organ won't go. He's put his foot down and there's just been a puff. So he's gone round the back with a candle. And there's a hole in the bellows. And there's three mice sat in it. And they've had the leather. They've had it for the winter. And the priest's come in, and he's said, what are we going to do, they'll be here at midnight. And he's said, well I've got a guitar. And the priest's had a poem in a drawer. So they've done it with that. It was very quiet. They'd only the two of them singing, and it had got snow outside. And there's everybody stood there with their hats off. And the mice have come to the front of the hole to have a listen. It's gone all round the world, that. That's what they say. And there's them that say there weren't any mice. Well, somebody had the leather."
 SUBJECT = "mice that ate the organ bellows so that Silent Night was first played on a guitar on Christmas Eve"
-PARTS = {"nucleus": "MusicBox", "membrane": "Veins", "cytoplasm": ("Snowflake", "even"), "sky": "Hush"}
+PARTS = {"nucleus": "MusicBox", "membrane": "Veins", "cytoplasm": ("Snowflake", "even"), "sky": "Nobodyelsesturn"}
 ORIGIN = {
     "maker": "three living mice who have had the leather",
     "today": "a man who had a guitar",

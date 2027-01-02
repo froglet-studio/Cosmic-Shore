@@ -239,7 +239,7 @@ SHOTS = {
     "knight": eye([420, 900, -1200], [0, 520, 0], 66),
     "water": eye([-260, -300, -1500], [0, 120, 0], 84),
 }
-PARTS = {"nucleus": "Shields", "membrane": "Swords", "cytoplasm": ("Drop", "even"), "sky": "Castles"}
+PARTS = {"nucleus": "Holdthedoor", "membrane": "Swords", "cytoplasm": ("Drop", "even"), "sky": "Castles"}
 FLORA = [
     {"species": "StarMoss", "element": "Space", "count": 2, "cap": 3, "sites": W.BED, "scale": 0.7},
     {"species": "Horsetail", "element": "Mass", "count": 2, "cap": 3, "sites": W.CLIMB, "scale": 0.35},

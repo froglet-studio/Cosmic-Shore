@@ -222,6 +222,10 @@ namespace CosmicShore.Utility
                  "Mass/Time tadpoles author 0.8 x 0.8 x 7 long tail prisms; Space keeps the " +
                  "spindle default). Zero = keep the prefab's authored prism scale.")]
         public Vector3 BodyPrismScale = Vector3.zero;
+        [Tooltip("MASS only: the longest side one of this body's SHIELDED prisms may have, in world units. The drawn " +
+                 "shield is 3x its prism, so 14 here is a shield about 42 units long. A longer prism is shrunk whole " +
+                 "where it sits; the body, its heart and its teeth (danger prisms) keep their size. 0 = no limit.")]
+        [Min(0f)] public float MaxShieldedPrismSize = 0f;
         [Tooltip("SPACE's spindle: erode the body's thickest sections toward its spine by the lattice's Space exponent " +
                  "(1/2.11), thin sections left whole, so the thickest comes back to 1/1.647 of its girth " +
                  "(FaunaElementalForm.ErodedGirth). Pair it with a BaseBodyScale of FaunaElementalForm.SpaceLengthOverMass " +

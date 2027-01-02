@@ -517,7 +517,7 @@ SHOTS = {
     "street": look(P(330, 90, 110), P(-60, 0, 210), 112, UP),
     "outside": look(P(330, -330, 880), P(120, 0, 460), 108, UP),
 }
-PARTS = {"nucleus": "Peel", "membrane": "Bunting", "cytoplasm": ("Seafront", "layers"), "sky": "Edge"}
+PARTS = {"nucleus": "Peel", "membrane": "Youmissedthecorner", "cytoplasm": ("Seafront", "layers"), "sky": "Edge"}
 FLORA = [
     {"species": "Ivy", "element": "Time", "count": 4, "cap": 7, "sites": W.BED, "scale": 0.26},
     {"species": "Rose", "element": "Charge", "count": 4, "cap": 7, "sites": W.CLIMB, "scale": 0.26},

@@ -444,7 +444,7 @@ cluster (≥ 18), or into any cluster when its stock is full (a crystal would be
 procedural, own colliders, own HUD with petal bars, `DefaultVesselTelemetry`) and replaces everything Stoat-specific: a
 fresh `GlobalObjectIdHash` for its own guid, the **Sparrow's one-thumb transformer block** on the same fileID (scripted
 to `BrittleStarVesselTransformer`; cruise 35 + 10), the spawner swapped to `BrittleStarPrismController`, the hull builder
-and animation swapped on the same fileIDs, the Stoat's two VesselJets removed (the hull draws its own flames), every
+and animation swapped on the same fileIDs, the Stoat's two VesselJets removed (the cockpit engine has a `JetPlume` of its own since 2026-12-31), every
 Stoat executor removed and `BrittleStarExecutor` + a turrets object added, its own camera (0, 0, −38), containers,
 skimmer container (`affectSelf` off) and HUD. The clone is a spent one-shot: it stands down once the prefab exists and
 `--check` validates the shipped invariants. Tuning assets (config, camera, AI policy) are **seeded** — written once,

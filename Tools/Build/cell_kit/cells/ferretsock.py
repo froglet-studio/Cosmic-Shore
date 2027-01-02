@@ -17,7 +17,7 @@ SEED = 1494
 NAME = "So That Is Where They All Go"
 DESCRIPTION = "There were eleven of them, and they were all odd. She'd had a look down the back of the machine, she'd had the front off. She'd had a man in. She thought that it was her. And then one night she was sat there with the light off and a sock came in. It came along by the skirting board, quite quickly, with a ferret in it. It went over her foot. It went behind the piano. They don't eat them, they haven't got a use for them, they've got to have them, that's all, it's what the name means, it's Latin, it's little thief. They do keys as well. They do anything rubber. It'd got a nest in there with ten socks, and a glove, and a door key, and her good glasses, and it had tucked it all in round the edge. It was very neat. She didn't like to take it."
 SUBJECT = "A ferret stealing a sock."
-PARTS = {"nucleus": "Washingline", "membrane": "Knitting", "cytoplasm": ("Laundry", "even"), "sky": "Mostofithere"}
+PARTS = {"nucleus": "Washingline", "membrane": "Shutitquickly", "cytoplasm": ("Laundry", "even"), "sky": "Mostofithere"}
 ORIGIN = {
     "maker": "living ferrets, and somebody who's always got odd ones",
     "today": "a very small thief with a very long back",

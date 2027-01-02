@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Make Him Laugh Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Make Him Laugh
+  Description: The first one got hold of the tree. He is the oldest. He wound his tail round twice and he shut his eyes. And the next one went down him, and got hold of his feet, and the next one went down her. And when there were enough they started to swing. And the one on the end was the bravest one, and he was also the lightest, and he was also the one who had been asked to do it. And they swung, and he put his arms out, and he missed. And they swung again. The tree on the other side leaned over a bit. You would not have seen it. And he got it. So now it is a bridge. And they all go across, the old ones, and the ones with babies, and there is one who will not look and has to be talked over. They have gone across twenty six backs. And somebody in the middle has got an itch. He is not going to say. And when they are all across, then the first one lets go. That is the clever bit. They all swing over. Only he has got to open his eyes first. Fly along under them, over the river and right round behind the light, and go gently, and whatever you do, do not make them laugh.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: f4bcc4a02576146f5de0c86cd48caa89, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: e80f2c45e4222de82159bdbb4139c427, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 8d9aa709f68c46827ec1cdd5943f2c3a, type: 3}
+  Sky: {fileID: 2100000, guid: 3bf653ea8e57b41f02c9030e67db8f9c, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 66d3990f42f674262936ed022fd57119, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2a1db09c1adde8fde697c8bdc2bc2d54, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4500
+    RestlessExit: 4300
+    FrenzyEnter: 8700
+    FrenzyExit: 8100
+    RestlessEnterVolume: 8287200
+    RestlessExitVolume: 8284000
+    FrenzyEnterVolume: 8334600
+    FrenzyExitVolume: 8325000

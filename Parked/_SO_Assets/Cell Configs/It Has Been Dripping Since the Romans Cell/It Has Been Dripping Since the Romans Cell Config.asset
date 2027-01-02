@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Has Been Dripping Since the Romans Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Has Been Dripping Since the Romans
+  Description: The core is the barrel. It is where it all ends up. There is a drip. It is only a small one, it comes out of a crack by the lamp, and somebody put a bowl under it. And that was all right until it was full. So they put a bowl under the bowl. And you can see how that went. There are two hundred of them now, it goes twice round the cave, and there is a boot, and a hat, and the best teapot, and you can hear it go by you on the stairs, and they have all grown up with it. You can not sleep without it. There is one who empties, and one who mops, and an uncle who does nothing but the lids. The barrel is right up to the top. It has got a bulge on it. And a man has come about the roof. He went up the ladder, and he had a look, and he put his thumb on it. And it stopped. And it is ever so quiet. They are all standing there, and they do not know what to do with their hands. And Granny says that she is only going up to see if he has done it properly. She has got a knitting needle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4551353c04eda57e2b61a6c8f56985fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 35185a1c2725eefc10647e53f7efcac3, type: 3}
+  Sky: {fileID: 2100000, guid: 33e5dfff4094fd51ff6a6a22ac36fd6b, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 49eacb0c2c02b15f08c87c16898191c0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: aad4885dc662689655057226ce66fe24, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14700
+    RestlessExit: 14500
+    FrenzyEnter: 26300
+    FrenzyExit: 25700
+    RestlessEnterVolume: 302591200
+    RestlessExitVolume: 302588000
+    FrenzyEnterVolume: 302651600
+    FrenzyExitVolume: 302642000

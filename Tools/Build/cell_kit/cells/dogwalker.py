@@ -17,7 +17,7 @@ SEED = 1683
 NAME = "He Said He Could Manage Nine"
 DESCRIPTION = "He's put a card in the window. It's eight pounds an hour, and he's thought, well, if you had nine of them. So he's got nine. He's got them all on leads, he's got the leads in the one hand and he's got the bags in the other. And it's going very well. He's got as far as the gate. And there's a squirrel. So that's three of them off that way. And there's one sat down. There's always one sits down. And there's a little one gone round the back of him and through his legs and round again, and that's Trevor, he does it on purpose. And the big one's seen somebody he knows. And they've all gone tight, all at once, all the way round, like a tent. And he's in the middle of it. He's got a lead round his neck and there's one round the bin. There's a lady on the bench, she's put her sandwich down. And the squirrel's come back. It's sat on the bin. It just wanted to see."
 SUBJECT = "A professional dog walker with nine dogs on leads, all pulling different ways and tangled round him in a park, seen from above."
-PARTS = {"nucleus": "Windings", "membrane": "Fronds", "cytoplasm": ("Paw", "even"), "sky": "Dawn"}
+PARTS = {"nucleus": "Onceroundtheblock", "membrane": "Justtheonebiscuit", "cytoplasm": ("Paw", "even"), "sky": "Heisverygoodreally"}
 ORIGIN = {
     "maker": "nine living dogs, and a card in a window",
     "today": "a lady with a sandwich",

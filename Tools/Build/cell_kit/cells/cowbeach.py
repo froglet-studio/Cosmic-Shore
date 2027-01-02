@@ -17,7 +17,7 @@ SEED = 1766
 NAME = "They Were There Before the Towels"
 DESCRIPTION = "There's a beach in Corsica, and it's white, and it's in all the brochures. And you've come a long way. You've had a boat, and a bus, and you've carried the cool box over a hill. And you've come round the last rock. And it's full of cows. There's about fifteen. They're lying down, they're all facing the sea, they've got their eyes shut. Nobody's with them. They come down of a morning because there's a breeze and it keeps the flies off. And they've got the best bit. So you've gone round the edge of them, very quietly, and you've put your towel down at the end. And there's one's opened an eye. She's had a look at your sandwiches. And then she's let out a big breath, and shut it again. And it is lovely. And about four o'clock they all get up and go home."
 SUBJECT = "cows sunbathing on a beach in Corsica among the tourists"
-PARTS = {"nucleus": "Suds", "membrane": "Cilia", "cytoplasm": ("Scallop", "even"), "sky": "Shallows"}
+PARTS = {"nucleus": "Notthroughthedoor", "membrane": "Abitoverdressed", "cytoplasm": ("Scallop", "even"), "sky": "Sheissittingstill"}
 ORIGIN = {
     "maker": "five living cows with nowhere to be",
     "today": "somebody who has come over the hill with a cool box",

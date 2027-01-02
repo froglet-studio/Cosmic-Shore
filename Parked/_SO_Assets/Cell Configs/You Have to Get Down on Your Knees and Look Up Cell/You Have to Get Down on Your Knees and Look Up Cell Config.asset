@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Have to Get Down on Your Knees and Look Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Have to Get Down on Your Knees and Look Up
+  Description: From the outside it is a hat. It is a big red hat that somebody left on the moss. And they come, and they get off the coach, and they take a picture of the hat, and it is very nice, and they get back on. And there is a boy, and he has dropped his biscuit, and it has rolled. And he gets down on his hands and knees and he goes in after it. And then it is quiet for a bit. And his mother says, come out of there. And he does not say anything. And she gets down on her knees, in her good trousers. And oh. It is a cathedral. It goes round, and round, and up, and every bit of it has been thought about, there is a man who has done nothing else, and so did his father. And the light is coming in through nine thousand red hands. And you can not see it from outside, at all, and there is not a sign. And there are eleven people off that coach under there now, on their backs, and the driver has turned the engine off. And somebody has found the biscuit. Fly in on your knees at the gap, and look up, and go round with the trunk, right round the light, and out through the hands.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c1ed60f20777855da0d0e859628457a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: da2e2527426c41714d6f98bf21f70095, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 3f169df23600251c982f7544f039d0ec, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 8a6ce335c57ba68c52a9c2aa6d2638ce, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 8800
+    RestlessExit: 8600
+    FrenzyEnter: 12800
+    FrenzyExit: 12200
+    RestlessEnterVolume: 10263200
+    RestlessExitVolume: 10260000
+    FrenzyEnterVolume: 10309600
+    FrenzyExitVolume: 10300000
