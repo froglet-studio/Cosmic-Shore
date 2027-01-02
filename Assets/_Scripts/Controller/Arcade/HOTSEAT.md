@@ -107,7 +107,7 @@ nucleus's top speed (200 when these were flown; 160 since 2027-01-02) and fall o
   walls while three ships take turns at the white Cacti, and the nucleus wears the closest one's colour. Tapped, the player
   flies the real moving nucleus and scores a point a second inside.
 - **Banner**: shot from that preview, with a rim glow added (`HAND_CAPTURED` in `render_card_backgrounds.py`).
-- **Opening**: five shots with one rule each, in `Docs/IntroCameras/intro_scripts.json`.
+- **Opening**: three shots, under seven seconds, in `Docs/IntroCameras/intro_scripts.json`.
 - CageGraph bends a nucleus by its distance from `_mutonPosition`, the world's origin by default, so anything that moves or
   previews a nucleus has to tell it the centre (`NucleusControlTint.TellCentre`; `Cell.MoveNucleus` does).
 
