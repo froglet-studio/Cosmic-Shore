@@ -227,6 +227,12 @@ review of pull request 2973 found it, and the paragraph under the table says why
 | 11 | Any card of a mode the player has not unlocked (rule; not seen on a card in the lists' ordinary route) | intensity 0 | No button lit, a launch at intensity 0. | `LaunchPreferenceRules.ResolveIntensity` with nothing remembered clamped the card's minimum into [minimum, ceiling]; with a ceiling of 0 `Mathf.Clamp` answers the ceiling. | The rule never answers below the card's minimum. Routes: the arcade grid marks such a card locked (`ArcadeExploreView.IsLocked`; whether its press is refused was not traced further), but two routes open a card without asking the progression service: `VoyageView` (its cards are arena cards, which hold the arena intensity anyway) and the return-to-card after a match (`MenuReturnCard` in `ScreenSwitcher`), which a guest reaches after a host's match in a mode the guest has not unlocked. So it was fixed rather than only pinned. |
 | 12 | Astro League, opened on a lineup an older build saved (found by the review of pull request 2973 on 2026-12-19, the Codex bot; no setup of the matrix: see below) | `ai[1].domain` Gold, on a card that seats Jade and Ruby | A host who had put an AI on Gold on Astro League on a `bleeding-edge` build from 2026-12-12 or later (the panel there offers that tile, and since that day a placement made by hand is saved as one) opened the card again on this branch: the lineup showed the AI on Gold beside a panel with no Gold tile, and the match seated it on Gold, a team the mode never scores. | `RestoreRememberedRoster` put a by-hand placement back wherever it stood. `ResolveAiPlacements` was given the free seats and not the card's teams; the reconcile never moves a by-hand seat; the spawn honours a placed domain past the domain count. | `LaunchPreferenceRules.ResolveAiPlacements` takes the card's teams (`TeamsOnCard`), as `ResolvePilotDomain` does for the pilot. A seat saved on a team the card does not seat is kept and comes back as a default seat, which the panel deals among the card's teams: the roster keeps its size. Tests: `AstroLeague_ARememberedAiOnATeamTheCardCannotSeat_ComesBackOnATeamItSeats` and the pure rule `AiPlacements_OnATeamTheCardDoesNotSeat_ComeBackAsDefaultSeats`. Every launch is now also held to the card's own teams (`TeamMismatch`, section 4). |
 
+| 13 | Slingshot, + AI on Jade, then the pilot takes Gold (Bidipta, 2026-12-30; no setup of the matrix) | `ai[0].domain` Ruby -> Jade, on the panel and in the match | Chose three teams for three pilots; got two on Jade and one on Gold. | Jade and Ruby held no human and tied; the seat rule did not look at AI placed by hand, so the card's own AI left Ruby for Jade. | AI placed by hand settle a tie (`ArcadeSeatTerms.ResolveDefaultSeats`). Tests: `Slingshot_AnAiPutOnJade_ThenThePilotTakesGold_ThreePilotsStandOnThreeTeams`, `DefaultSeatsFollowHumansTests`. |
+| 14 | Slingshot, a host whose party list still says it is a guest (found by reading, 2026-12-30; not seen in a play test) | the AI seats, the seat count and the held domains of the match before | A match on the last match's AI seats. | The launch data was written only when the party list named this machine the host; the server loads the match either way. | A Netcode server always writes the launch (`IsLaunchAuthority`). Test: `Slingshot_AHostWithAStalePartyList_StillLaunchesWhatThePanelShows`. |
+
+**Why the matrix had not found row 13.** The panel redrew the hop, so SHOWN, LAUNCHED and SEATED agreed: the seats were
+the wrong ones to show.
+
 **Why the matrix had not found row 12.** Two reasons, both closed. Every setup starts from a card nobody has launched
 or from a launch the current panel made, and the current panel cannot put an AI on a team the card does not seat: no
 setup opened a card on a record only an older build could have written. And the chain compares the stages with each
@@ -270,6 +276,26 @@ seat and domain counts, a pilot's hull, an AI's hull, and every field of the com
    `colour_grade`, `author.py --check`; `doc_summaries` passes now), and the headless check re-ran each on the merge
    base and found all four failing there too, none introduced by this branch. `check_agent_first.py` names six
    oversize files and one string-named lookup, none of them a file this branch changes. Both reference compiles pass.
+
+**"The panel said intensity 4, it played intensity 1" (Bidipta, 2026-12-30, Slingshot; Bidipta and Yash, 2026-12-31,
+Scarab Rally, "we just clicked Start"). One way it happens was found and is closed; whether it is what they hit is not
+proven.** Until row 14's fix (in `Ys-work` since 2026-12-31 00:53 UTC) a host whose party list named it somebody's
+guest skipped the whole launch write at Start. If the shared intensity had been put back to 1 while the card was open,
+the match launched on that 1: `SHOWN -> LAUNCHED intensity: 4 -> 1`, reproduced on the rig with the fix taken out.
+Both conditions are needed. With the fix in, Start always writes what the panel shows.
+
+- Test: `ScarabRally_ReopenedOnFour_AndStartedUntouched_LaunchesFour`, four cases (the menu's seed while the card is
+  open or not, the party list stale or not). All pass on `Ys-work`; the case with both fails without the fix.
+- Real play on Amoebius, `Ys-work` a45b11ee63, a card remembered at 4 and started untouched, from a fresh start and
+  again after returning to the menu from that match: shown, launched and seated all 4, both times.
+- Not known: what put the 1 back while their card was open, and whether their party list was stale. No uploaded match
+  shows it. Yash's Scarab Rally of 2026-12-31 00:09:51 IST is recorded at 4 and was built at 4 (13 rings a lap, mouth
+  radius 22). An earlier trace, Yash's Slingshot of 2026-12-30 05:29:06 (`158e20e540`), has intensity 1 and no record
+  of what the panel showed.
+- If it is seen again on a build with the fix: the pause menu's setup line names the match's intensity, and the load
+  report's marks "Panel at Start: ..." and "Launched: ..." (`ArcadeGameConfigureModal.LaunchRecord.cs`) say which side
+  was wrong. A load report with no "Panel at Start" mark was launched by another route (the end screen's breath
+  button, a replay, a voyage).
 
 ## 7. Not covered, and why
 

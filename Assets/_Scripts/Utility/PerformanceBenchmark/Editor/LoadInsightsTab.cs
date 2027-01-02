@@ -537,7 +537,7 @@ namespace CosmicShore.Utility.PerformanceBenchmark.Editor
                 GUI.contentColor = st.durationMs >= 1000f
                     ? new Color(0.97f, 0.45f, 0.45f) : new Color(0.98f, 0.80f, 0.52f);
                 EditorGUILayout.LabelField(
-                    $"at {st.atMs / 1000f,6:F1}s   {st.durationMs,6:F0} ms frame   during \"{st.during}\"",
+                    new GUIContent($"at {st.atMs / 1000f,6:F1}s   {st.durationMs,6:F0} ms frame   during \"{st.during}\"", st.work),
                     EditorStyles.miniLabel);
                 GUI.contentColor = prevC;
             }

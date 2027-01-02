@@ -321,8 +321,8 @@ namespace CosmicShore.UI
             // objects, so this has to run after the cards that will be shown have been switched
             // on. Unconditional because the authored content height was already short of the
             // authored rows before any row was added - this is a repair as much as a fit.
-            FitScrollContent();
-            ReportUnreachableCards(sortedGames.Count);
+            float lowest = FitScrollContent();
+            ReportUnreachableCards(sortedGames.Count, lowest);
         }
 
         /// <summary>Locked when the quest progression hasn't unlocked the mode, or the running quest graph has funneled the
@@ -508,12 +508,14 @@ namespace CosmicShore.UI
         /// already-authored rows' height from their preferred sizes instead of the anchors the
         /// scene uses, changing the existing arcade layout.</para>
         /// </summary>
-        void FitScrollContent()
+        /// <returns>How far below the scroll content's origin its lowest child reaches, as measured by the last fit;
+        /// infinity when there is no scroll to measure.</returns>
+        float FitScrollContent()
         {
             var scroll = GameSelectionGrid != null
                 ? GameSelectionGrid.GetComponentInParent<ScrollRect>()
                 : null;
-            if (scroll == null || scroll.content == null) return;
+            if (scroll == null || scroll.content == null) return float.PositiveInfinity;
 
             // A scroll extent is not a layout frame. Pin first, THEN measure - otherwise the
             // measurement is of a layout that the measurement itself is about to move.
@@ -527,9 +529,9 @@ namespace CosmicShore.UI
             }
 
             LayoutRebuilder.ForceRebuildLayoutImmediate(scroll.content);
-            Fit(scroll.content);
+            return Fit(scroll.content);
 
-            static void Fit(RectTransform rt)
+            static float Fit(RectTransform rt)
             {
                 var bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(rt);
 
@@ -537,9 +539,9 @@ namespace CosmicShore.UI
                 // child reaches BELOW the origin - not the bounds' total height, which is short
                 // by whatever sits above the pivot.
                 float needed = Mathf.Max(bounds.size.y, -bounds.min.y);
-                if (needed <= rt.rect.height + 0.5f) return;
-
-                rt.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, needed);
+                if (needed > rt.rect.height + 0.5f)
+                    rt.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, needed);
+                return needed;
             }
         }
 
@@ -580,8 +582,12 @@ namespace CosmicShore.UI
         /// "that mode is not shipped yet". A card that is switched on but sits outside the
         /// scrollable range cannot be pressed - the viewport's Mask rejects the raycast - so it
         /// is a defect however it got there, and it says so.</para>
+        ///
+        /// <para>The fit has just measured the whole content, every card included, so when that fits, each card does and
+        /// none is measured again: a second walk over every rect of the grid, on each of the menu's grids, in the frame
+        /// the menu loads in.</para>
         /// </summary>
-        void ReportUnreachableCards(int rosterCount)
+        void ReportUnreachableCards(int rosterCount, float lowest)
         {
             if (GameCards == null) return;
 
@@ -600,7 +606,7 @@ namespace CosmicShore.UI
             var content = scroll.content;
             float reach = content.rect.height;
 
-            for (int i = 0; i < GameCards.Count; i++)
+            for (int i = 0; lowest > reach + 0.5f && i < GameCards.Count; i++)
             {
                 var card = GameCards[i];
                 if (card == null || !card.gameObject.activeInHierarchy) continue;

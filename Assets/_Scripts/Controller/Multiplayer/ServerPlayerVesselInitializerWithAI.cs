@@ -637,7 +637,7 @@ namespace CosmicShore.Gameplay
         /// </summary>
         VesselClassType PickAIVesselType(ICollection<VesselClassType> hullsInUse = null)
         {
-            var allowed = gameData?.AllowedVesselClasses;
+            var allowed = gameData?.AIDrawClasses is { Count: > 0 } draw ? draw : gameData?.AllowedVesselClasses;
             if (allowed != null && allowed.Count > 0)
             {
                 // Draw from the flyable subset rather than rejecting a draw and falling through:

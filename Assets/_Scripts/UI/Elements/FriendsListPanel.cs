@@ -1010,33 +1010,49 @@ namespace CosmicShore.UI
             // Rev 172 A: on an inviter's row the join slot is Accept.
             if (oneVerbPerRow && _pendingPartyInvites.TryGetValue(playerId, out var invite))
             {
-                if (ConfirmJoin(playerId, invite.HostDisplayName)) OnAcceptPartyInviteClicked(playerId);
+                bool accept = ConfirmJoin(playerId, invite.HostDisplayName);
+                MarkJoinPress(invite.HostDisplayName, accept ? "accepts their invite" : "asked to confirm leaving the party");
+                if (accept) OnAcceptPartyInviteClicked(playerId);
+                else RefreshOnlineRow(playerId);
                 return;
             }
             if (!TryGetOnlinePlayer(playerId, out var player) || !player.HasJoinableSession)
             {
+                MarkJoinPress(player.DisplayName, "no joinable party on the row");
                 ShowToast(partyNotJoinableLine, ToastKind.Refusal);
                 PopulateOnlineSection();
                 return;
             }
 
-            if (!ConfirmJoin(playerId, player.DisplayName)) return;
+            if (!ConfirmJoin(playerId, player.DisplayName))
+            {
+                // The row greyed its button on the press: give it back, or the second press has nothing to land on.
+                MarkJoinPress(player.DisplayName, "asked to confirm leaving the party");
+                RefreshOnlineRow(playerId);
+                return;
+            }
 
             var controller = PartyInviteController.Instance;
             if (controller == null)
             {
+                MarkJoinPress(player.DisplayName, "no party controller");
                 ShowToast(partyControllerMissingLine, ToastKind.Error);
                 PopulateOnlineSection();
                 return;
             }
 
+            MarkJoinPress(player.DisplayName, "sent to the party layer");
             try
             {
                 await controller.JoinPartyAsync(player);
+                // A join that was refused before anything was torn down leaves this panel alive, with the row's
+                // button still greyed from the press: give it back. A join that went through took the panel with it.
+                if (this) RefreshOnlineRow(playerId);
             }
             catch (System.Exception e)
             {
                 CSDebug.LogWarning($"[FriendsListPanel] Join party failed: {e.Message}");
+                if (!this) return;
                 ShowToast(joinFailedLine, ToastKind.Error);
                 PopulateOnlineSection();
             }
@@ -1049,6 +1065,7 @@ namespace CosmicShore.UI
         {
             if (!TryGetOnlinePlayer(playerId, out var player) || !player.HasJoinableSession)
             {
+                MarkJoinPress(player.DisplayName, "no match to watch on the row");
                 ShowToast(matchNotSpectatableLine, ToastKind.Refusal);
                 PopulateOnlineSection();
                 return;
@@ -1057,22 +1074,33 @@ namespace CosmicShore.UI
             var controller = PartyInviteController.Instance;
             if (controller == null)
             {
+                MarkJoinPress(player.DisplayName, "no party controller");
                 ShowToast(partyControllerMissingLine, ToastKind.Error);
                 PopulateOnlineSection();
                 return;
             }
 
+            MarkJoinPress(player.DisplayName, "spectate sent to the party layer");
             try
             {
                 await controller.SpectateAsync(player);
+                if (this) RefreshOnlineRow(playerId);
             }
             catch (System.Exception e)
             {
                 CSDebug.LogWarning($"[FriendsListPanel] Spectate failed: {e.Message}");
+                if (!this) return;
                 ShowToast(spectateFailedLine, ToastKind.Error);
                 PopulateOnlineSection();
             }
         }
+
+        /// <summary>
+        /// What became of a JOIN / SPECTATE press, in the test's record (<c>joinPress</c>). Every way out of the press
+        /// writes one, so a press that goes nowhere can be read back from the log (B67).
+        /// </summary>
+        static void MarkJoinPress(string displayName, string outcome) =>
+            NetSessionRecorder.Mark("joinPress", $"{(string.IsNullOrEmpty(displayName) ? "a pilot off the list" : displayName)}: {outcome}");
 
         async void OnAcceptFriendRequestClicked(string playerId)
         {

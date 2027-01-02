@@ -43,6 +43,18 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 BIN = os.environ.get("REGATTA_JUDGE_BIN", "/tmp/regatta-judge-bin")
+PLAYER_HEAP_ENV = {"DOTNET_GCHeapHardLimitPercent": "5A", "DOTNET_GCConserveMemory": "7", "DOTNET_gcConcurrent": "0"}
+PLAYER_GB = 11  # what one headless player holds today; the default worker count leaves room for each
+
+
+def _memory_workers():
+    """How many players fit in this machine's free memory (None when it cannot be read)."""
+    try:
+        with open("/proc/meminfo") as f:
+            kb = next(int(line.split()[1]) for line in f if line.startswith("MemAvailable:"))
+        return max(1, kb // (PLAYER_GB * 1024 * 1024))
+    except (OSError, StopIteration, ValueError):
+        return None
 DLL = os.path.join(BIN, "CosmicShore.dll")
 
 # The editor's Regatta Hull Benchmark, 2026-11-03: each AI alone, Legendary, I1, three laps, on the circuit that was
@@ -135,6 +147,11 @@ def _run_one(spec, timeout_s, workdir, tag):
                COSMIC_SHORE_COMMIT=_commit(),
                # Each process its own profile (per workdir too, for concurrent judge() calls), so runs never share a save slot.
                COSMIC_SHORE_PROFILE=f"judge-{os.getpid()}-{os.path.basename(workdir)}-{tag}")
+    # The player's managed heap passes .NET's default limit while the menu loads (OutOfMemoryException, then a menu
+    # that never comes: measured 2026-12-27, about 10 GB a player). Raise the limit (hex percent) and trade speed for
+    # memory; a caller's own values win.
+    for key, value in PLAYER_HEAP_ENV.items():
+        env.setdefault(key, value)
     cmd = ["dotnet", DLL, "--headless", "--quiet", "--race-judge", spec_path, "--race-out", out_path]
     with open(os.path.join(workdir, f"{tag}.log"), "w") as log:
         try:
@@ -201,7 +218,8 @@ def judge(genome, seats, seeds, limit_s=400, backend="engine", field=False, work
     timeout_s = 120 + len(seeds) * (limit_s / 4 + 60)
     # REGATTA_JUDGE_WORKERS caps the game processes one judge runs at once: two search shards on one box each at
     # cpu_count ran eight on four cores and the kernel OOM-killed races into false DNFs (2026-11-18). Max 4 a box.
-    workers = workers or int(os.environ.get("REGATTA_JUDGE_WORKERS", 0)) or max(1, min(len(jobs), os.cpu_count() or 1))
+    workers = (workers or int(os.environ.get("REGATTA_JUDGE_WORKERS", 0))
+               or max(1, min(len(jobs), os.cpu_count() or 1, _memory_workers() or len(jobs))))
     with concurrent.futures.ThreadPoolExecutor(workers) as ex:
         results = list(ex.map(lambda j: _run_one(j[1], timeout_s, workdir, j[0]), jobs))
     # A seat must fly the hull it asked for: the game re-draws a seat whose hull is off the card or already flown

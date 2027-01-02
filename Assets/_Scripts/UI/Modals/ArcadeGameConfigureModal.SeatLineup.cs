@@ -46,7 +46,7 @@ namespace CosmicShore.UI
             _lineupHulls.Clear();
             ulong localId = NetworkManager.Singleton ? NetworkManager.Singleton.LocalClientId : 0UL;
             var dataService = PlayerDataService.Instance;
-            bool editable = !_weeklyChallengeLocked && !_localPlayerReady;
+            bool editable = !DomainSetByChallenge && !_localPlayerReady;
             // Rev 25 (section 79): every pilot stands on the hull they fly, and where the card's hulls are picked a
             // press on a seat points the shared vessel strip at it - the seat rows' hull taps, drawn on the lineup.
             // Rev 164 (section 259): a press on a seat picks it for the card under the lineup - your own seat always,
@@ -174,13 +174,16 @@ namespace CosmicShore.UI
             config.AIPlacedByHand[ordinal] = true;   // the host chose this seat's team: it no longer follows the humans
             // As Add AI does: a placement declares the domain in the match.
             config.DomainCount = Mathf.Max(config.DomainCount, DomainPrefixCount(config.AIDomains));
+            KeepSeatsWhereTheHostSeesThem();
             HandlePlayerCountSelected(BaseSeats + config.AIDomains.Count);
             BroadcastRosterToClients();
         }
 
         /// <summary>
         /// Add AI from the lineup: the AI joins the team with the fewest pilots (Shombith, 2026-10-26). A tie goes
-        /// to a team other than your own, then to the first in Jade, Ruby, Gold order.
+        /// to a team other than your own, then to the first in Jade, Ruby, Gold order. The panel chose that team, not
+        /// the host, so the seat is a default seat: a pilot who then changes colour does not land on it (Yash,
+        /// 2026-12-30, Slingshot: he flew Gold beside the AI that Add AI had put on Gold).
         /// </summary>
         void AddAiToLeastFilledTeam()
         {
@@ -203,7 +206,26 @@ namespace CosmicShore.UI
                 bool tieAwayFromMine = tally[i] == tally[best] && TeamOrder[best] == mine && TeamOrder[i] != mine;
                 if (fewer || tieAwayFromMine) best = i;
             }
-            AddAiToDomain(TeamOrder[best]);
+            AddAiToDomain(TeamOrder[best], teamChosen: false);
+        }
+
+        /// <summary>The domain each human in the lobby stands on, one entry a human.</summary>
+        List<Domains> EachHumansDomain()
+        {
+            var domains = new List<Domains>();
+            foreach (var ip in gameData.Players)
+                if (ip is Player p && p && !p.NetIsAI.Value) domains.Add(p.NetDomain.Value);
+            return domains;
+        }
+
+        /// <summary>The host changed the roster: no other AI seat hops teams because of it
+        /// (<see cref="ArcadeSeatTerms.KeepSeatsWhereTheHostSeesThem"/>).</summary>
+        void KeepSeatsWhereTheHostSeesThem()
+        {
+            if (gameData == null) return;
+            config.SyncAIVesselSlots();
+            ArcadeSeatTerms.KeepSeatsWhereTheHostSeesThem(config.AIDomains, config.AIPlacedByHand, EachHumansDomain(),
+                                                          config.DomainCount);
         }
     }
 }

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Was the One Holding the Rest of It Up Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Was the One Holding the Rest of It Up
+  Description: The core is the book. It is about bees. He only wanted to look something up. He took it out, and there was a sort of a creak, and he put his arm in where it had been. That was at ten to four on Monday. It all goes up from there, you see, the shelf, and the gallery, and the other gallery, and the roof, and there is a mayor's portrait on that. Everybody has been very nice. A lady comes round on the hour to turn over for him. He has had a sandwich posted. They did try putting it back, but he has got to a good bit. There is a man from the council with a plank, and he has looked at it from both sides and gone away for a thinner plank. The cracks have gone all the way round to Poetry. He is due it back on the fourteenth. After that it is four pence a day.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7f060f7efa236f788320db24088263ae, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 852467a389349f818dd44fc9bebf9ac5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f60b9e30c4fbc538be86168f22d6dd2d, type: 3}
+  Sky: {fileID: 2100000, guid: 660dc9cff436346a581b69794ebdcd90, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 416dc49e93b7642ccc55ec0cef66421d, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: b5041cb220c023e8a77dd16b7d280163, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11800
+    RestlessExit: 11600
+    FrenzyEnter: 25100
+    FrenzyExit: 24500
+    RestlessEnterVolume: 400590200
+    RestlessExitVolume: 400587000
+    FrenzyEnterVolume: 400643600
+    FrenzyExitVolume: 400634000

@@ -10,7 +10,8 @@ namespace CosmicShore.Gameplay
     /// <list type="bullet">
     /// <item>held: the claimant's domain colour (<see cref="Cell.TryGetNucleusClaim"/>), from the worn colour set;</item>
     /// <item>Frenzy: the colour set's danger colour (Fire), pulsing so it reads in every colour set;</item>
-    /// <item>unclaimed, or no rule set: the nucleus's authored colours.</item>
+    /// <item>unclaimed, or no rule set: the nucleus's authored colours (white where the nucleus is the
+    /// goal, <see cref="Cell.ShowControlAsGoal"/>).</item>
     /// </list>
     /// Every colour is a hue from the worn <see cref="SO_ColorSet"/> at the authored cage's own brightness and alpha, so the
     /// nucleus glows as it was authored to and only its hue says who holds it. It recolours DRAWS through property blocks
@@ -23,6 +24,7 @@ namespace CosmicShore.Gameplay
     {
         static readonly int EdgeColorId = Shader.PropertyToID("_Edge_Color");
         static readonly int StraightColorId = Shader.PropertyToID("_Straight_Color");
+        static readonly int CentreId = Shader.PropertyToID("_mutonPosition");
         const float SampleSeconds = 0.25f;
 
         Cell _cell;
@@ -66,7 +68,8 @@ namespace CosmicShore.Gameplay
         /// <summary>The steady glow for a nucleus <paramref name="holder"/> holds: brighter for the domain a mode
         /// highlights (the escort's squad), so a taken core does not vanish into trails of its own colour.</summary>
         float HeldGainFor(Domains holder) =>
-            _cell && _cell.ShowsControl && holder == _cell.ControlHighlightDomain ? _cell.ControlHighlightGain : 1f;
+            !_cell || !_cell.ShowsControl ? 1f
+            : _cell.ControlHeldGlow * (holder == _cell.ControlHighlightDomain ? _cell.ControlHighlightGain : 1f);
 
         /// <summary>1 with no flare; up to 1 + gain at its start, easing out.</summary>
         float FlareGain()
@@ -160,6 +163,11 @@ namespace CosmicShore.Gameplay
                     target = colors.GetDomainSignalColor(claimant);
                     heldGain = HeldGainFor(claimant);
                 }
+                else if (_cell.ShowsControl && _cell.ControlFreeGlow > 0f)
+                {
+                    target = Color.white;   // free to take, the same in every colour set (Cell.ShowControlAsGoal)
+                    heldGain = _cell.ControlFreeGlow;
+                }
             }
 
             if (wasActive && target == _targetKey && wasFrenzy == _frenzy) return;
@@ -209,6 +217,36 @@ namespace CosmicShore.Gameplay
                 r.SetPropertyBlock(_block);
             }
             _overriding = true;
+        }
+
+        /// <summary>
+        /// Tells the cage's shader where its nucleus is. CageGraph moves every vertex by its distance from this point, which
+        /// is the world's origin unless somebody says so: a nucleus far from it is drawn smaller than it is, and one as far as
+        /// a card's preview (120,000 units) is drawn inside out round the camera.
+        /// </summary>
+        public static void TellCentre(Renderer nucleus, MaterialPropertyBlock block, Vector3 centre)
+        {
+            nucleus.GetPropertyBlock(block);
+            block.SetVector(CentreId, centre);
+            nucleus.SetPropertyBlock(block);
+        }
+
+        /// <summary>The same look on a nucleus with no cell (a card's model): <paramref name="hue"/> at the material's own
+        /// brightness, times <paramref name="gain"/>.</summary>
+        public static void Wear(Renderer nucleus, MaterialPropertyBlock block, Color hue, float gain)
+        {
+            var material = nucleus.sharedMaterial;
+            if (!material || !material.HasProperty(EdgeColorId) || !material.HasProperty(StraightColorId)) return;
+            Color edge = material.GetColor(EdgeColorId), straight = material.GetColor(StraightColorId);
+            hue.a = 1f;
+            var e = Paint(edge, hue) * gain;
+            var s = Paint(straight, hue) * gain;
+            e.a = edge.a;
+            s.a = straight.a;
+            nucleus.GetPropertyBlock(block);
+            block.SetColor(EdgeColorId, e);
+            block.SetColor(StraightColorId, s);
+            nucleus.SetPropertyBlock(block);
         }
 
         /// <summary>The authored colour's brightness in <paramref name="hue"/>'s hue, blended from the authored colour by hue.a.</summary>

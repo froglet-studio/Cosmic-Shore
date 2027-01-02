@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Is Waiting for the Nod Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Is Waiting for the Nod
+  Description: The core is the gong. It is the biggest one there is, and it gets hit once, to begin. They have picked the strongest man in seven villages to do it. He has oiled his arms. He has got the stick right up over his head, and everybody has put their fingers in their ears, and shut one eye. All that he has got to do is to wait for the nod. It is old Mr. Fenn who gives the nod. He has got the good chair, on account of his legs, and it is warm just there. And he has gone to sleep. He has been asleep since ten past two. It is very hard to tell from the front. He is leaning a bit. The arms have begun to shake. They can not wake him up, because nobody can call out, and nobody can hear. And every now and then his head goes slowly forward, and forward, and the whole hall goes stiff. And then he jerks it back up again. That is up. They had a long talk about it once, and up does not count.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4b1495fc78ca2f10df17df9f2dd918d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ad76defaa3cfe5c80c289302b59d5d2e, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 5355217555ec3dbc83af8166e45504ca, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 5ca61172b0156fd9741206dfc0bc39a2, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d87b5c9e199b593280f70d1f64b216cb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9500
+    RestlessExit: 9300
+    FrenzyEnter: 20800
+    FrenzyExit: 20200
+    RestlessEnterVolume: 402293200
+    RestlessExitVolume: 402290000
+    FrenzyEnterVolume: 402356600
+    FrenzyExitVolume: 402347000

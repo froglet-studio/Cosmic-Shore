@@ -32,9 +32,10 @@ LADDERS = {
     "aiScanRange":       ([500, 650, 800, 1000], "up"),
     "aiStandoff":        ([320, 260, 210, 170], "down"),
     "aiLeadSeconds":     ([0, 0.2, 0.4, 0.6], "up"),
+    "aiRefuelBelowMissiles": ([1, 1, 1, 1], "up"),
 }
 SHARED = {"sampleSeconds": 0.5, "leadAnnounceAfterSeconds": 10, "leadAnnounceMinGapSeconds": 8}
-SHARED_AI = {"aiRefuelBelowMissiles": 1, "aiHumanFocus": 1.5, "aiShelfLoopRadius": 160}
+SHARED_AI = {"aiHumanFocus": 1.5, "aiShelfLoopRadius": 160}
 SHELF_LOOP_POINTS = 6
 
 
@@ -50,9 +51,11 @@ def emit_shared_metas(g):
     return list(script_guids().values()) + [lib.guid(f"folder/{SHARED_FOLDER}")]
 
 
-def settings_yaml(name):
+def settings_yaml(name, ladders=None):
+    """`ladders` = one mode's own rungs for the ladders named ({name: [Easy, Medium, Hard, Legendary]}); every other
+    ladder keeps the shared values above, which are also the C# initializers. Pass the same dict to validate_shared."""
     def ladder(n):
-        return f"  {n}:\n" + "".join(f"  - {lib.num(float(v))}\n" for v in LADDERS[n][0])
+        return f"  {n}:\n" + "".join(f"  - {lib.num(float(v))}\n" for v in (ladders or {}).get(n, LADDERS[n][0]))
     return (lib.header_for(lib.guid("script/OrcaArcadeSettingsSO"), name)
             + "".join(f"  {k}: {lib.num(float(v))}\n" for k, v in SHARED.items())
             + "".join(ladder(n) for n in LADDERS)
@@ -94,9 +97,18 @@ def swap_ai_templates(scene, donor_class):
                          f"  - vesselClass: {ORCA_ID}\n    PlayerName: AI", "AI templates", expected=4)
 
 
-def validate_shared(g, errors):
-    """The shared settings' C# initializers, and the Orca kit facts every mode here leans on."""
+def validate_shared(g, errors, ladders=None):
+    """The shared settings' C# initializers, a mode's own ladders, and the Orca kit facts every mode here leans on."""
     settings_cs = g.read(SHARED_SCRIPTS["OrcaArcadeSettingsSO"])
+    for name, values in (ladders or {}).items():
+        if name not in LADDERS:
+            errors.append(f"{name}: not a ladder of OrcaArcadeSettingsSO")
+            continue
+        pairs, harder = list(zip(values, values[1:])), LADDERS[name][1]
+        if len(values) != 4:
+            errors.append(f"{name}: this mode's ladder needs four rungs")
+        if harder == "up" and any(b < a for a, b in pairs) or harder == "down" and any(b > a for a, b in pairs):
+            errors.append(f"{name}: this mode's ladder is not monotone toward harder ({values})")
     for name, (values, harder) in LADDERS.items():
         pairs = list(zip(values, values[1:]))
         if len(values) != 4:

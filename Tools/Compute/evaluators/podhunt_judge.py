@@ -31,7 +31,7 @@ TEAMS = ("Jade", "Ruby")
 
 
 def judge(per_team=2, matches=4, intensities=(1, 2, 3, 4), limit_s=600, seed=1, overrides=None, start="rest",
-          workers=None):
+          workers=None, difficulty=None):
     rj.build()
     t0 = time.time()
     workdir = tempfile.mkdtemp(prefix="podhunt-judge-")
@@ -41,6 +41,8 @@ def judge(per_team=2, matches=4, intensities=(1, 2, 3, 4), limit_s=600, seed=1, 
         for i in range(matches):
             spec = {"mode": "PodHunt", "seats": seats, "seeds": [seed * 1000 + intensity * 100 + i],
                     "limit_s": limit_s, "intensity": intensity, "start": start}
+            if difficulty:
+                spec["difficulty"] = difficulty  # the AI level of every seat (RaceJudge default: Legendary)
             if overrides:
                 spec["overrides"] = overrides
             jobs.append((f"i{intensity}m{i:02d}", intensity, spec))
@@ -52,6 +54,8 @@ def judge(per_team=2, matches=4, intensities=(1, 2, 3, 4), limit_s=600, seed=1, 
         for race in res.get("races", []):
             race["match"], race["intensity"] = tag, intensity
             out.append(race)
+    for race in out:
+        race["level"] = difficulty or "Legendary"
     return {"races": out, "wall_s": round(time.time() - t0, 1), "engine_commit": rj._commit(), "backend": "amoebius",
             "limit_s": limit_s, "start": start, "per_team": per_team, "workdir": workdir}
 
@@ -91,6 +95,7 @@ def main():
     ap.add_argument("--limit", type=float, default=600)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--start", default="rest")
+    ap.add_argument("--difficulty", help="AI level of every seat: Easy, Medium, Hard or Legendary (default)")
     ap.add_argument("--overrides", help="a JSON file of in-memory asset overrides (as broadside_judge.py)")
     ap.add_argument("--out")
     ap.add_argument("--report", help="comma-separated earlier --out files, pooled")
@@ -99,7 +104,8 @@ def main():
         print(table([json.load(open(p)) for p in a.report.split(",")]))
         return
     overrides = json.load(open(a.overrides)) if a.overrides else None
-    res = judge(a.per_team, a.matches, [int(x) for x in a.intensities.split(",")], a.limit, a.seed, overrides, a.start)
+    res = judge(a.per_team, a.matches, [int(x) for x in a.intensities.split(",")], a.limit, a.seed, overrides, a.start,
+                difficulty=a.difficulty)
     if a.out:
         json.dump(res, open(a.out, "w"), indent=1)
     print(f"{len(res['races'])} matches, {res['wall_s']} s wall, engine {res['engine_commit']}")

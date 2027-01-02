@@ -97,14 +97,24 @@ namespace CosmicShore.Gameplay
                                    "fly the platform's own steering.");
                 return;
             }
-            var arena = arenaCell ? arenaCell.GetComponentInChildren<SpawnableCorona>(true) : null;
+            // The cell lays the shells by calling Spawn on its config's environment PREFAB (Cell.SpawnEnvironment), so
+            // no SpawnableCorona is ever instantiated into the scene: the geometry is the prefab asset's own fields,
+            // and the shells stand in the cell's frame. A scene instance is still preferred when one exists.
+            var cell = arenaCell ? arenaCell : FindAnyObjectByType<Cell>();
+            var arena = cell ? cell.GetComponentInChildren<SpawnableCorona>(true) : null;
             if (!arena) arena = FindAnyObjectByType<SpawnableCorona>();
+            Transform frame = arena ? arena.transform : null;
+            if (!arena && cell && cell.Config && cell.Config.EnvironmentPrefab is SpawnableCorona authored)
+            {
+                arena = authored;
+                frame = cell.transform;
+            }
             if (!arena)
             {
-                CSDebug.LogWarning("[CoronaController] no SpawnableCorona in the scene; the AI stingers are not armed.");
+                CSDebug.LogWarning("[CoronaController] the cell's environment is not a SpawnableCorona; the AI stingers are not armed.");
                 return;
             }
-            _stinger.Arm(gameData, settings, arena);
+            _stinger.Arm(gameData, settings, arena, frame);
         }
 
         void Update()

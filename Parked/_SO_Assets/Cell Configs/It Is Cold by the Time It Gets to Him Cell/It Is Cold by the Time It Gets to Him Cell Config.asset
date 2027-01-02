@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Cold by the Time It Gets to Him Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Cold by the Time It Gets to Him
+  Description: The core is the soup. The king sits at one end, and the queen sits at the other end. That is how it is done. And every time that they have had anybody to stay, they have had another bit put in the table. It went out of the dining room, and it went along by the stairs. He has not seen her since the trifle in March. He sends her a note, with the gravy. What nobody has told them is that it has gone all the way round, and they are sat back to back. He can hear somebody having soup. He thought that it was the pipes. And last night he leaned back a bit, and she leaned back a bit, and they bumped. And he said, I do beg your pardon. And she said, not at all. He did not look round, it is rude. But he has written to her about it. He says that there is somebody in this house with a very nice voice, and he would like to ask them to dinner.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: deeb31c205de14f443b39515387ede69, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 092d951af7cbd439a968a92eb269f2a5, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 6075dd2773d50ef8ee9a9a9e9e10748e, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: eadccdd46362955a4f73842e2fefcf40, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e26bb2d7d1a334ce43f860237bc679ce, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12400
+    RestlessExit: 12200
+    FrenzyEnter: 24600
+    FrenzyExit: 24000
+    RestlessEnterVolume: 370698200
+    RestlessExitVolume: 370695000
+    FrenzyEnterVolume: 370759600
+    FrenzyExitVolume: 370750000

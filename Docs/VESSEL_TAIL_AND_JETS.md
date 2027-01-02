@@ -230,6 +230,7 @@ animates. Where it does not, the jet is placed at the measured rear of the hull 
 | **Scarab** | −50 | −52.5 | 2.5 | 2 | `(±1.50, 0.10, −4.40)` — the carapace rear |
 | **Manta** | −30 | −31.5 | 1.5 | — | see §5 |
 | **Serpent** | −250 | −262.5 | 12.5 | — | see §5 |
+| **Brittle Star** | −38 | ±1.2, −3, hidden from its own pilot (`hideTailFromOwnPilot`: its camera is dead behind it) | 1 | none | one `JetPlume` (one clean beam in the style of the long tails with streaks flying down it, `CosmicShore/JetPlume`) on the cockpit engine (0, 0, −0.95), tilted down 40° on its own pilot's screen only; tuned by the sliders on `JetPlumeMaterial` |
 | **Falcon / Shrike / Termite** | −30 † | −31.5 | 1.5 | — | see §5 |
 
 ‡ **Rhino row is OPEN (2026-10-16).** `RhinoCameraSettingsSO.followOffset.z` is **−70**, not the −120

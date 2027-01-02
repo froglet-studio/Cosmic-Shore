@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: The Giraffe Has Seen Where They Are Cell Config
+  m_EditorClassIdentifier:
+  CellName: The Giraffe Has Seen Where They Are
+  Description: The core is the hat. There is a man under it. There are nine of them in the family, and they have got to the front, and he said that he thought that she had got them. She thought that he had them. So he has done his pockets. He has done them again. They have had everything out of the bags, and it is all along the wall, and it has been quite interesting. They have found the good scissors. There are four hundred people behind them, and all of those have started to feel in their own pockets. The tickets are in the band of his hat. He put them there so that he would not lose them. Everybody can see them but him. The man on the gate can see them, but he has had a long week, and he wants to know how it comes out. The giraffe has seen them. She has been trying to tell somebody since ten past eleven.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 116f5e8fdf357df343d444eda65f47bd, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26b758daf9fdeb37a08af735f9dc91af, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 90a63a222deab3bdab0298c78598f563, type: 3}
+  Sky: {fileID: 2100000, guid: c9ad7ee39a29ebb78d3eabbe3608bd6f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 59c76629d2d61a0881318e142ab0d9c6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 695502b2a215ff369ba59f8409c291e8, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 13400
+    RestlessExit: 13200
+    FrenzyEnter: 25200
+    FrenzyExit: 24600
+    RestlessEnterVolume: 377564200
+    RestlessExitVolume: 377561000
+    FrenzyEnterVolume: 377617600
+    FrenzyExitVolume: 377608000

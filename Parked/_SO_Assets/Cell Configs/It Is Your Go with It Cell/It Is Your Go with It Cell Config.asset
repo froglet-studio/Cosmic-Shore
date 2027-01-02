@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Your Go with It Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Your Go with It
+  Description: The core is the sun. He has got up early so as not to miss it. One of them said something about the other one's hat. So it had to be done, and it had to be done properly, at dawn, by the big tree. They have both brought a friend, and somebody to hold the coats. They stood back to back, and they walked ten steps, and they turned round. And they have only got the one sword. Each of them thought that the other one was bringing it. Well, they are gentlemen. So he has a go with it, and then he wipes the handle, and he takes it over to him, and he goes back and stands where he was. It takes about four minutes. There has been a good deal of saying thank you. The friends have got the flask out. It has been eleven goes each, and nobody can quite remember which hat. He did say, as he gave it him, that it is a very nice one, now that you can see it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9b8df3cc2e80842fc214eac52075c10c, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 25d3c8e7c2c596bbd983f68fa00a75fd, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 97e7afa4328c585160b83a05a6c46a8a, type: 3}
+  Sky: {fileID: 2100000, guid: f80f1e52e1730b9c5cdb10186843db53, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4cb5f13ff7d1b3f769c76d416a1a9aad, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ef2271f88c7d3d1bf14503118e60b9bb, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11500
+    RestlessExit: 11300
+    FrenzyEnter: 22400
+    FrenzyExit: 21800
+    RestlessEnterVolume: 338143200
+    RestlessExitVolume: 338140000
+    FrenzyEnterVolume: 338198600
+    FrenzyExitVolume: 338189000

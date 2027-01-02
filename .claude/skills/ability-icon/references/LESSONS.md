@@ -617,3 +617,50 @@ least one options round; together they are the pre-send review in SKILL.md §3 s
     snout socket the bill grows out of, with no clearance cut into it. A part that moves with live state gets its own
     straight-line centre (the Space prism sits on the bill's line, not the card's), and a rate is drawn as a tapered
     swoosh, never an arc with a needle, which reads as a speedometer.
+
+## 2026-12-27 - the Stoat's Charge card: the ability changed and the card did not
+
+94. **When an ability is replaced, its card is redrawn in the same change; a view that hides the old parts is not a
+    redraw.** The Stoat's Charge became the Neck Bite on 2026-12-10. The view stopped painting the hole pair and lit
+    the ripple's arcs "as the lock ring", so for 17 days the card showed a Stoat, three arcs spreading from nothing and
+    a fish: no pilot could read a bite in it. Yash, 2026-12-27: "fix the Charge card icon". The redraw kept every file,
+    guid and view field (parts only), so nothing in the prefab or the C# moved. Run `element_ability_table.py <Hull>`
+    against the spec's docstring whenever a kit changes: on the Stoat the Mass, Space and Time cards and the omni
+    sprite had gone stale the same way.
+95. **A reticle round the prey is four arcs with a gap on each axis, never a closed ring.** A closed ring round a body
+    reads as a skimmer (the Dolphin's Time card). The gaps also give the hull a way in: the Stoat crosses the upper
+    left arc, cut clear of it by 3 px, and the lunge runs left to right, shallow (20 degrees), so it stays clear of
+    the plate's fill line (lesson 55).
+96. **Redrawing a card for a new ability usually needs its paint rules too; check them before calling it art only.**
+    The Charge redraw fitted the view's rules as they stood. The Mass, Space and Time cards did not: the view lit a
+    "kick" for 1.2 s after a throw and hid a window that no longer exists, so new drawings in the old slots would have
+    flashed a black hole on and off. `StoatHUDView.RefreshParts` was rewritten with the drawings (2026-12-28), the
+    serialized field names left as they were so the prefab did not move. Read `RefreshParts` and the controller's
+    pushes first, and write down per slot what it is painted as and when.
+97. **One prism in two colours says "stolen".** The diamond is already two halves (lesson: prisms are two close
+    triangles), so the half nearest the thief takes the domain colour and the far half stays danger: one object, no
+    arrow. Used for the Stoat's Accretion.
+98. **A sprite another hull binds is not yours to redraw.** `Stoat_Fulmen.png` lives in the Stoat's folder but the
+    Meerkat's omni card binds its guid. The Stoat's new omni picture is a new sprite (`Stoat_Lookout.png`) and a
+    `fields=` rebind; sweep the guid across `Assets/` before changing any picture.
+
+## 2026-12-31 - the Grizzly's Space 5 card: the upgrade changed and its picture did not
+
+Yash, 2026-12-30, choosing what Space level 5 does on the bombs: "Wide pop". Then: "Redraw the icon". Not reviewed by
+Garrett; one candidate shipped out of three drawn.
+
+99. **A level-5 card is its own sprite, so a re-scoped upgrade leaves the old idea on screen.** The map's label and
+    text moved to Wide Pop on 2026-12-30 and the card went on showing Safe Detonation's shield. When an
+    `UpgradeLabel` changes, the binding's `upgradedSprite` is part of the same change: grep the spec for the old name.
+100. **A reach that grows is drawn as fronts, not as a bigger blast.** The blast keeps the base card's own burst and
+    size, two arcs widen out of it, and the hull sits beyond the outer one (lesson 59). One arc and a hull read as the
+    Time 5 card's steered bar; two say "further".
+101. **Two fronts and a real hull on the card's diagonal are as big as they get.** The blast, two 8 px fronts with
+    6 px gaps and a 52 px hull use the whole 116 px box corner to corner (coverage 0.15). A front that crosses the
+    hull is cut into specks at 40 px: keep every part clear of the next instead of cutting one round another.
+102. **Renaming a sprite moves it in the colour grade record.** `Docs/VesselModels/colour_grade.json` keys every
+    texture by path with a hash of its bytes, so a rename or a redraw makes `colour_grade.py --check` call the record
+    stale. Move the entry (the first 16 hex of the file's SHA-1) in the same commit.
+103. **On Windows the kit rewrites every PNG of the hull with different bytes and the same pixels.** `--check` compares
+    pixels and stays green, but `git status` shows eight files nobody drew. Restore them (`git checkout --`) and
+    commit only the icon that changed.

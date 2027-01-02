@@ -1115,7 +1115,7 @@ namespace CosmicShore.Gameplay
                 {
                     // the core dropped the member without a death through us (a research-mode core); the
                     // proxy dies the platform's way so the crystal is never lost
-                    m.Starve();
+                    ShedProxy(i, m);
                     continue;
                 }
                 if (_gpu && !_starving[i] && now - _wantedAt[i] > config.ProxyLingerSeconds)
@@ -1211,7 +1211,7 @@ namespace CosmicShore.Gameplay
                 // the frame the proxy's body becomes a registered prism, the member's virtual entry steps aside, so the
                 // index never holds the member twice (not even until the next tick)
                 if (_realBody != null && !_realBody[i] && m.Body && !m.Body.destroyed && m.Body.IsCreationComplete) SuspendEntry(i);
-                if (_starving[i] && m.Ready) { _starving[i] = false; m.Starve(); }
+                if (_starving[i] && m.Ready) ShedProxy(i, m);
             }
             for (int q = 0; q < _mouth.Length; q++)
             {

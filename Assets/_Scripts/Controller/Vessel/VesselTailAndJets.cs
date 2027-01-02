@@ -40,6 +40,13 @@ namespace CosmicShore.Gameplay
                  "— which is what lets a tail or jet added later be tinted with no rewiring.")]
         [SerializeField] List<TrailRenderer> _trails;
 
+        [Tooltip("Hide this vessel's long TAIL from the person flying it; every other player still sees it. For a hull " +
+                 "whose camera sits straight behind it with no height, where the tail streams into the lens and no " +
+                 "mount keeps it out (the camera trails further back as the hull speeds up).")]
+        [SerializeField] bool hideTailFromOwnPilot;
+
+        bool _ownPilotHold;
+
         /// <summary>
         /// The authored alpha curve per trail, captured the first time each trail is seen. Keyed
         /// per-trail rather than by index because the discovered set can grow; an index-parallel
@@ -91,6 +98,30 @@ namespace CosmicShore.Gameplay
                 // that wears a tail (the Sparrow's skyburst missile does too), and two
                 // transcriptions of one gradient drift the first time either is retuned.
                 TailGradient.Apply(trail, _highlightColor, _coreColor, alphaKeys);
+            }
+
+            foreach (var plume in GetComponentsInChildren<JetPlume>(true)) plume.SetColors(_highlightColor, _coreColor);
+
+            ApplyOwnPilotHold();
+        }
+
+        /// <summary>True when the person at this machine is flying this vessel (not an AI, not a remote player).</summary>
+        public static bool IsOwnPilot(IVesselStatus status) =>
+            status != null && status.Player != null && !status.IsInitializedAsAI && status.IsLocalUser;
+
+        /// <summary>Runs with the colours, so it follows every spawn, swap and domain change.</summary>
+        void ApplyOwnPilotHold()
+        {
+            if (!hideTailFromOwnPilot) return;
+
+            bool ownPilot = TryGetComponent(out IVesselStatus status) && IsOwnPilot(status);
+            if (ownPilot == _ownPilotHold) return;
+
+            if (ownPilot) _ownPilotHold = HideTails();
+            else
+            {
+                ShowTails();
+                _ownPilotHold = false;
             }
         }
 

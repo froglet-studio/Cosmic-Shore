@@ -19,7 +19,7 @@ namespace CosmicShore.UI
         bool SeatCountFollowedTheParty()
         {
             if (IsClientMode || config == null || _selectedGame == null) return false;
-            int humans = CurrentPartyHumanCount;
+            int humans = CurrentPartyHumanCount + ChallengeRivalSeats(_selectedGame);
             if (config.PlayerCount <= 0 || config.PlayerCount >= humans) return false;
 
             HandlePlayerCountSelected(humans);
@@ -42,7 +42,11 @@ namespace CosmicShore.UI
             if (!_weeklyChallengeLocked || _weeklyChallengeDomain == Domains.Jade) return;
 
             var player = ResolveLocalOwnedPlayer();
-            if (player != null) player.RequestSetDomain_ServerRpc(_weeklyChallengeDomain);
+            if (player != null)
+            {
+                player.RequestSetDomain_ServerRpc(_weeklyChallengeDomain);
+                NoteOwnDomainPick(OwnDomainPick.Challenge, _weeklyChallengeDomain);
+            }
             else
                 CSDebug.LogError($"[ArcadeConfigModal] Weekly challenge domain '{_weeklyChallengeDomain}' DROPPED " +
                                  "- no owned local Player resolved. The run would be flown on " +

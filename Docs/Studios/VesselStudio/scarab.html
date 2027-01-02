@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scarab Studio</title>
+<!-- Scarab Studio, round 1 (Yash, 2026-12-31): the Scarab as Unity ships it, then the TUMBLE beside it, a design: RT rolls the
+     hull forward and LT rolls it backward ("make Scarab of Vessel studio same as in Unity currently, then add this new RT / LT
+     feature of pitch rolling forward / backward ... I will test first in artifact"). One dropdown (keys 1 2 3) swaps the two.
+     Its simulation is scarab-sim.js: SHIP = what ships, KNOBS = the Tumble, whose SHIPPED numbers Unity
+     clones (ScarabTumbleConfig.asset, Ys-work, for play test). -->
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b0d16; --panel: #121524; --panel-2: #181c30; --line: #262b47;
+    --fg: #e9ecff; --muted: #8e95bf;
+    --jade: #13fff2; --ruby: #ff00f9; --gold: #ffa700; --blue: #6680ff;   /* the game's palette; studio-domains.js sets them from it */
+    --charge: #ffd23f; --mass: #ff6a4d; --space: #6aa8ff; --time: #c48bff;
+    --easy: #4be38f; --medium: #ffb454; --hard: #ff5c6c;
+  }
+  [hidden] { display: none !important; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--fg); -webkit-text-size-adjust: 100%; }
+  img, canvas { max-width: 100%; }
+  a { color: var(--accent); }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .wrap { max-width: 1440px; margin: 0 auto; padding-inline: 16px; padding-block: 12px 32px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  header.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+  .back { font: 600 13px/1.2 var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+  h1 { margin: 0; text-transform: uppercase; }
+  .round { font: 600 12px/1 var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 8px; }
+  .sub { color: var(--muted); max-width: 78ch; margin: 0; }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 12px; align-items: start; }
+  .layout > section { min-width: 0; }
+  @media (max-width: 1020px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+
+  #viewport { position: relative; border-radius: 10px; overflow: hidden; background: #05060c; border: 1px solid var(--line); aspect-ratio: 16 / 10; max-width: 100%; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #c { display: block; width: 100%; max-width: 100%; height: 100%; outline: none; }
+  .hud { position: absolute; inset: 0; pointer-events: none; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .hud .tl { position: absolute; left: 12px; top: 10px; display: grid; gap: 2px; text-shadow: 0 1px 2px #000; }
+  .hud .big { font: 700 32px/1 var(--display); }
+  .hud .lbl { font-size: 11px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+  .board { position: absolute; right: 10px; top: 10px; display: grid; gap: 3px; min-width: 220px; background: #0b0d16b3; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; font-size: 12px; }
+  .board .hd { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+  .board .pl { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 6px; align-items: center; }
+  .board .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .board .st { color: var(--muted); font-size: 11px; }
+  .bars { position: absolute; left: 12px; bottom: 12px; display: grid; gap: 5px; width: min(270px, 46%); }
+  .pips { display: flex; gap: 4px; }
+  .pips i { flex: 1; height: 8px; border-radius: 3px; background: #ffffff1a; position: relative; overflow: hidden; }
+  .pips i.on { background: var(--easy); }
+  .meter { height: 7px; border-radius: 4px; background: #ffffff1a; overflow: hidden; }
+  .meter > i { display: block; height: 100%; width: 0; }
+  .meter.wind > i { background: var(--time); }
+  .meter.plate > i { background: var(--charge); }
+  .meter.sw > i { background: var(--mass); }
+  .hud .row { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+  .hud .row b { color: var(--fg); font-weight: 500; }
+  .feed { position: absolute; right: 10px; bottom: 10px; display: grid; gap: 4px; justify-items: end; max-width: 46%; }
+  .feed div { font-size: 12px; background: #0b0d16cc; border: 1px solid var(--line); padding: 2px 8px; border-radius: 4px; }
+  .camtag { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); font: 600 11px/1 var(--mono); color: var(--muted); background: #0b0d16b3; border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; white-space: nowrap; }
+  .overlay { position: absolute; inset: 0; z-index: 7; display: grid; place-items: center; background: #05060cb3; padding: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; max-width: 520px; display: grid; gap: 10px; }
+  .card h2 { margin: 0; text-transform: uppercase; }
+  .card p { margin: 0; color: var(--muted); }
+  .keys { font-family: var(--mono); font-size: 12px; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn { border: 1px solid var(--line); background: var(--panel-2); border-radius: 6px; padding: 7px 14px; font-weight: 600; }
+  .btn.primary { background: var(--accent); color: #1a1200; border-color: var(--accent); }
+  .btn.small { padding: 4px 10px; font-size: 12px; }
+  .btn[disabled] { opacity: .5; cursor: default; }
+  .stagebtns { position: absolute; left: 12px; bottom: 150px; display: flex; gap: 6px; z-index: 3; }
+  .stagebtns .btn { padding: 4px 10px; font-size: 12px; background: #121524d9; }
+  body:not(.dev-phone) .phone-only { display: none !important; }
+  .transport { display: flex; gap: 2px; }
+  .transport .btn:disabled { opacity: 0.35; cursor: default; }
+  .transport .btn.on { background: var(--accent); color: #1a1200; opacity: 1; }
+  .transport .btn[aria-pressed="true"] { background: #7fd7ff; color: #04131c; }
+
+  aside { display: grid; gap: 10px; min-width: 0; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 10px; min-width: 0; }
+  .panel h3 { margin: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .note { font-size: 12px; color: var(--muted); margin: 0; }
+  .check { display: flex; gap: 8px; align-items: center; font-size: 13px; }
+  .types { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 8px; align-items: center; font-size: 12px; color: var(--muted); }
+  .types select { width: 100%; min-width: 0; }
+  .el { display: grid; grid-template-columns: 70px minmax(0, 1fr) 26px; align-items: center; gap: 8px; }
+  .el label { font: 600 13px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
+  .el input { width: 100%; accent-color: var(--accent); }
+  .el output { font-family: var(--mono); text-align: right; }
+  .el .what { grid-column: 1 / -1; font-size: 12px; color: var(--muted); margin-top: -4px; display: flex; justify-content: space-between; gap: 8px; }
+  .el .what b { color: var(--fg); font-weight: 500; font-family: var(--mono); }
+  .l5 { font: 600 10px/1 var(--mono); padding: 2px 5px; border-radius: 3px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+  .l5.on { color: #0b0d16; background: var(--accent); border-color: var(--accent); }
+  .abilities { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .ab { border: 1px solid var(--line); border-radius: 8px; padding: 7px 4px; display: grid; gap: 4px; justify-items: center; text-align: center; background: var(--panel-2); position: relative; overflow: hidden; }
+  .ab .ic { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--accent); display: grid; place-items: center; font: 700 13px/1 var(--display); color: var(--accent); }
+  .ab .nm { font-size: 11px; line-height: 1.15; }
+  .ab .st { font: 500 10px/1.1 var(--mono); color: var(--muted); }
+  .ab .cd { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--accent); width: 0; }
+  .read { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .read span { color: var(--muted); }
+  .tbl { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .tbl td, .tbl th { padding: 3px 4px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+  .tbl th:first-child, .tbl td:first-child { text-align: left; }
+  .tbl th { color: var(--muted); font-weight: 500; }
+  .tblwrap { overflow-x: auto; }
+  .rule { display: grid; grid-template-columns: minmax(0, 1fr) 64px; gap: 4px 10px; align-items: center; font-size: 12px; }
+  .rule label { color: var(--muted); }
+  .rule input[type="range"] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); }
+  .rule output { font-family: var(--mono); text-align: right; color: var(--fg); }
+  details summary { cursor: pointer; color: var(--muted); }
+  details ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 12px; display: grid; gap: 3px; }
+
+  .touch { position: absolute; inset: 0; display: none; }
+  body.play .touch { display: block; }
+  body.play .vside-dock, body.play .vside-split, body.play .vside-win { display: none !important; }
+  body.play #viewport { position: fixed; inset: 0; z-index: 50; border-radius: 0; aspect-ratio: auto; border: 0; }
+  body.play .wrap > :not(.layout), body.play aside, body.play .stagebtns, body.play #overlay, body.play .feed, body.play .afternote { display: none !important; }
+  .tz { position: absolute; bottom: 0; top: 30%; width: 50%; }
+  .tz.L { left: 0; } .tz.R { right: calc(212px + env(safe-area-inset-right, 0px)); width: auto; left: 50%; }
+  .ts { position: absolute; width: 112px; height: 112px; margin: -56px 0 0 -56px; border-radius: 50%; border: 2px solid #ffffff55; background: #ffffff0d; pointer-events: none; }
+  .ts.idle { opacity: .45; }
+  .ts > i { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; background: #ffffff40; }
+  .tt { position: absolute; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); width: 92px; height: 50%; border-radius: 14px; border: 1px solid #ffffff44; background: #ffffff0f; display: grid; place-items: center; font: 700 14px/1.1 var(--display); letter-spacing: .06em; text-align: center; }
+  .tt.L { right: calc(110px + env(safe-area-inset-right, 0px)); border-color: var(--space); } .tt.R { right: calc(10px + env(safe-area-inset-right, 0px)); border-color: var(--charge); }
+  .tt.on { background: #ffffff3d; }
+  .tb { position: absolute; width: 58px; height: 58px; border-radius: 50%; border: 2px solid var(--mass); background: #ffffff12; display: grid; place-items: center; font: 700 11px/1.05 var(--display); letter-spacing: .04em; text-align: center; }
+  .tb.on { background: #ffffff38; }
+  .tb.A { right: calc(28px + env(safe-area-inset-right, 0px)); bottom: calc(50% + 24px); }
+  .tbar { position: absolute; top: calc(8px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); display: flex; gap: 6px; }
+  .tbar .btn { padding: 6px 10px; font-size: 13px; background: #121524d9; }
+  .portrait { position: absolute; inset: 0; display: none; place-items: center; background: #05060cf2; text-align: center; padding: 24px; font: 700 22px/1.2 var(--display); text-transform: uppercase; }
+  @media (orientation: portrait) { body.play .portrait { display: grid; } }
+  body.play .hud .tl { left: 86px; top: calc(56px + env(safe-area-inset-top, 0px)); }
+  body.play .board { right: 150px; top: calc(56px + env(safe-area-inset-top, 0px)); min-width: 0; }
+  body.play .bars { left: calc(86px + env(safe-area-inset-left, 0px)); top: calc(128px + env(safe-area-inset-top, 0px)); bottom: auto; width: 170px; }
+  body.play #vs-sync { display: none !important; }   /* the Sync button would cover the RT pad */
+  body.play .camtag { bottom: auto; top: calc(56px + env(safe-area-inset-top, 0px)); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  #viewport > .sa-toggle { left: 200px; right: auto; top: auto; bottom: 150px; transform: none; }
+  body.play #viewport > .sa-toggle { left: calc(10px + env(safe-area-inset-left, 0px)); top: calc(10px + env(safe-area-inset-top, 0px)); bottom: auto; }
+  /* the beat dial under the hull: the marker is the roll, the arc is the landing window */
+  #dial { position: absolute; left: 50%; bottom: 8%; width: 132px; height: 132px; transform: translateX(-50%); }
+  body.play #dial { bottom: 14%; }
+  .field { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 8px; align-items: center; font-size: 12px; color: var(--muted); }
+  .field select, .field input[type="text"] { width: 100%; min-width: 0; }
+  .field input[type="text"], textarea { background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
+  textarea { width: 100%; min-height: 48px; font: inherit; color: inherit; }
+  .log { display: grid; gap: 4px; font-size: 12px; color: var(--muted); } .log b { color: var(--fg); }
+  .how { display: grid; gap: 4px; margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; } .how b { color: var(--fg); }
+</style>
+<script src="studio-theme.js"></script>   <!-- the one Vessel Studio look (D29): after this page's own <style> so it wins -->
+
+<div class="wrap">
+  <header class="top">
+    <a class="back" href="index.html">&larr; Vessel Studio</a>
+    <h1>Scarab Studio</h1>
+    <span class="round">Round 1 · the Tumble (in Unity on Ys-work, for play test)</span>
+    <p class="sub">The Scarab as Unity ships it today, and a new way to fly it: RT rolls the hull forward, LT rolls it backward. Hold a trigger and it just works. Tap in time with the landing and the rolls chain into more top speed. Roll back into a turn to aim, and the speed you shed is kept as wind that launches you out of it. Press 1, 2 or 3 to swap between Unity today, the plain rolls and the full Tumble while you fly.</p>
+  </header>
+
+  <div class="layout">
+    <section>
+      <div id="viewport">
+        <canvas id="c" tabindex="0" aria-label="Scarab flight stage"></canvas>
+        <div class="hud">
+          <div class="tl">
+            <span class="lbl" id="hWho">You · u/s</span><span class="big" id="hSpeed">0</span>
+            <span class="lbl" id="hGate">Ring 1</span>
+          </div>
+          <div class="board" id="board"></div>
+          <div class="bars">
+            <div id="bChain"><div class="row"><span>Chain</span><b id="hChain">0</b></div><div class="pips" id="mChain"></div></div>
+            <div id="bWind"><div class="row"><span>Wind (back roll)</span><b id="hWind">0</b></div><div class="meter wind"><i id="mWind"></i></div></div>
+            <div><div class="row"><span>Shove (dash to the rim)</span><b id="hPlate">ready</b></div><div class="meter plate"><i id="mPlate"></i></div></div>
+            <div><div class="row"><span>Switch</span><b id="hSwitch">ready</b></div><div class="meter sw"><i id="mSwitch"></i></div></div>
+          </div>
+          <canvas id="dial" width="264" height="264" aria-hidden="true"></canvas>
+          <div class="feed" id="feed"></div>
+          <div class="camtag" id="camTag">Chase camera</div>
+        </div>
+        <div class="stagebtns"><button class="btn phone-only" id="playBtn" type="button">Back to flying</button><span class="transport" id="transport" role="toolbar" aria-label="Play controls"><button class="btn" id="tpPlay" type="button" aria-pressed="false" title="Play / pause (Enter starts, P pauses and resumes)">▶ Play</button><button class="btn" id="tpStop" type="button" title="Stop (R): ends the run and goes back to the start">■ Stop</button></span></div>
+        <div class="overlay" id="overlay">
+          <div class="card">
+            <h2 id="ovTitle">Scarab Rally</h2>
+            <p id="ovText"></p>
+            <div class="keys">
+              <span>Gamepad</span><span>left stick steers · <b>RT</b> roll forward · <b>LT</b> roll backward · right stick dashes · A switch</span>
+              <span>Keys</span><span>W A S D steer · <b>Space</b> roll forward · <b>Left Shift</b> or <b>Q</b> roll backward · arrows dash · E switch</span>
+              <span></span><span>1 Unity today · 2 plain rolls · 3 full Tumble · C camera · P pause · R stop</span>
+            </div>
+            <div class="btns"><button class="btn primary" id="startBtn" type="button">Start</button><button class="btn" id="resetBtn" type="button">Reset</button></div>
+          </div>
+        </div>
+        <div class="touch" id="touch">
+          <div class="tz L" id="tzL"><div class="ts idle" id="tsL"><i></i></div></div>
+          <div class="tz R" id="tzR"><div class="ts idle" id="tsR"><i></i></div></div>
+          <div class="tt L" id="ttL">LT<br>BACK</div>
+          <div class="tt R" id="ttR">RT<br>ROLL</div>
+          <div class="tb A" id="tbA">SWITCH</div>
+          <div class="tbar"><button class="btn" id="tStart" type="button">▶ Play</button><button class="btn" id="tMode" type="button">Mode</button><button class="btn" id="tCam" type="button">Cam</button><button class="btn" id="tBack" type="button">■ Stop</button><button class="btn" id="tExit" type="button" aria-label="Leave phone play">✕</button></div>
+          <div class="portrait">Turn the phone sideways</div>
+        </div>
+      </div>
+      <p class="note afternote" style="margin-top:8px">Show AI thinking draws each AI's line to the point it is steering for. Green: flying for its ring. Violet: lining up a ball. Amber: it has not noticed the next ring yet. Red: it misjudged where the ring is. The last two are the Easy and Medium mistakes.</p>
+    </section>
+
+    <aside>
+      <div class="panel" id="grp-scene">
+        <h3>Scene</h3>
+        <label class="field" title="Scarab Rally is the game's own course: the Track Forge laps, with their road, juke walls, scenery and (at I4) ruins. The Ball yard is lab-only free practice: balls to strike, rings to put them through, crystals to forge, prisms to break."><span>Scene</span><select id="sceneSel" class="arp-seg"><option value="rally">Scarab Rally (a race)</option><option value="yard">Ball yard (free practice)</option></select></label>
+        <div id="scenePanel"></div>
+        <p class="note" id="courseInfo"></p>
+      </div>
+      <div class="panel" id="grp-intensity"><h3>Intensity</h3><div id="intensityPanel"></div></div>
+      <div class="panel" id="grp-players">
+        <h3>Players</h3><div id="playersPanel"></div>
+        <label class="field" title="How the other players fly. Set them to Unity today and yourself to the Tumble to race the two against each other."><span>Rivals fly</span><select id="rivalMode" class="arp-seg"><option value="same">the same as me</option><option value="unity">Unity today</option><option value="plain">Tumble, plain</option><option value="tumble">Tumble, full</option></select></label>
+      </div>
+      <div class="panel" id="grp-ai">
+        <h3>AI race</h3>
+        <div id="racePanel"></div>
+        <label class="check"><input type="checkbox" id="idleHold"> AI holds my idle hull (3 s without input)</label>
+      </div>
+
+      <div class="panel" id="grp-mode">
+        <h3>How it flies</h3>
+        <label class="field" title="Keys 1, 2 and 3 (or the gamepad's View button) swap it while you fly."><span>Triggers</span><select id="modeSel" class="arp-seg"><option value="unity">Unity today</option><option value="plain">Tumble, plain</option><option value="tumble">Tumble, full</option></select></label>
+        <p class="note" id="modeInfo"></p>
+        <ul class="how" id="modeHow"></ul>
+      </div>
+      <div class="panel" id="grp-tumble">
+        <h3>Tumble settings <span class="l5">Unity: ScarabTumbleConfig</span></h3>
+        <label class="check" title="Both triggers pressed together turn the hull round and keep part of its speed."><input type="checkbox" id="flipOn"> LT + RT together: half roll (turn round)</label>
+        <div id="knobs" style="display:grid;gap:10px"></div>
+        <div class="btns"><button class="btn small" id="knobReset" type="button">Back to the proposal</button></div>
+      </div>
+      <div class="panel" id="grp-style">
+        <h3>Play style</h3>
+        <div class="types"><span>Style</span><select id="typeSel" class="arp-seg" aria-label="Play style for player 1"></select></div>
+        <p class="note" id="typeInfo"></p>
+      </div>
+      <div class="panel" id="grp-elements">
+        <h3>Element levels <span style="font-size:11px;letter-spacing:0">0-10 · upgrade at 5</span></h3>
+        <div id="elements" style="display:grid;gap:12px"></div>
+      </div>
+
+      <div class="panel" id="grp-controls">
+        <h3>Controls</h3>
+        <div class="keys">
+          <span>Gamepad</span><span>left stick steers · RT roll forward · LT roll backward · both: turn round · right stick: dash (to the rim: the Shove) · A switch · View swaps how it flies</span>
+          <span>Keys</span><span>W A S D steer (W nose up, as in the game) · Space or Right Shift RT · Left Shift or Q LT · arrows dash · E switch</span>
+          <span>Phone</span><span>left thumb steers · RT and LT pads bottom right · swipe between them and the middle to dash</span>
+          <span>Free cam</span><span>orbits the watched hull: drag to turn · wheel to zoom · J L / I K turn · U O zoom</span>
+          <span>Transport</span><span>Enter play · P pause / resume · R stop · C next camera · M sound</span>
+        </div>
+        <p class="note">In the game Space is the Switch and Right Shift is RT. Here Space rolls, because a beat wants your thumb.</p>
+      </div>
+      <div class="panel" id="grp-feel">
+        <h3>Feel</h3>
+        <label class="check"><input type="checkbox" id="invertY"> Invert pitch (stick up = nose down)</label>
+        <label class="check"><input type="checkbox" id="rumble"> Rumble on clean landings, launches and hits</label>
+        <div class="rule"><label for="padNose" title="GamepadFlightConfig noseFollowPerSecond: 1.5 a second ships. The hull trails your stick by about 0.7 s, which is a lot at 280 u/s.">Nose follow on a pad</label><output id="padNoseO"></output><input type="range" id="padNose" min="1.5" max="12" step="0.5"></div>
+        <p class="note">Unity ships 1.5 /s on a gamepad. Keys fly at 12 /s and touch at 9 /s, as in the game.</p>
+      </div>
+
+      <div class="panel" id="grp-abilities"><h3>Ability row</h3><div class="abilities" id="abilities"></div></div>
+      <div class="panel" id="grp-live"><h3>Live numbers <span id="readWho" style="font-size:11px;letter-spacing:0;text-transform:none"></span></h3><div class="read" id="read"></div></div>
+      <div class="panel" id="grp-sound"><h3>Sound</h3><div id="soundPanel"></div></div>
+
+      <div class="panel" id="grp-score">
+        <h3>Scorecard <button class="btn small" id="scoreBtn" type="button">Run</button></h3>
+        <div class="tblwrap"><table class="tbl"><thead><tr><th>Course</th><th title="The shipped Scarab at each AI level">Unity today<br>Hard · Med · Easy</th><th title="RT and LT roll the hull, no chain, no wind">Plain rolls<br>Hard</th><th title="The full Tumble, RT only held, never tapped: what a new player gets">Tumble, only holding<br>Hard</th><th title="The full Tumble with back rolls off">Tumble, no back roll<br>Hard</th><th title="The full Tumble at each AI level">Tumble, full<br>Hard · Med · Easy</th><th title="Clean landings per race at each level">Clean landings<br>Hard · Med · Easy</th></tr></thead><tbody id="score"></tbody></table></div>
+        <p class="note" id="scoreNote">Finish times in seconds, one AI alone on the course, the median of three seeds. Holding should match Unity today (nobody gets slower), and tapping well should beat both.</p>
+      </div>
+      <div class="panel" id="grp-runs">
+        <h3>Runs</h3>
+        <div class="tblwrap"><table class="tbl"><thead><tr><th>Course</th><th>Pilot</th><th>Flight</th><th>Time</th><th>Place</th><th>Top speed</th><th>Clean landings</th><th>Best chain</th><th>Launches</th><th>Prisms hit</th></tr></thead><tbody id="runs"></tbody></table></div>
+      </div>
+      <div class="panel" id="grp-decisions">
+        <h3>Decisions</h3>
+        <label class="field"><span>Topic</span><select id="logTopic" class="arp-seg"><option>RT and LT</option><option>Chain and landing window</option><option>Back roll and launch</option><option>Half roll</option><option>Ball kick</option><option>Turn and nose follow</option><option>Look and camera</option><option>AI</option><option>Other</option></select></label>
+        <label class="field"><span>Choice</span><input type="text" id="logChoice" placeholder="what you decided"></label>
+        <textarea id="logNote" placeholder="why (optional)" aria-label="Why"></textarea>
+        <div class="btns"><button class="btn small" id="logRecord" type="button">Record with these settings</button><button class="btn small" id="logCopy" type="button">Copy log</button></div>
+        <p class="note" id="logStatus">Connecting…</p>
+        <div class="log" id="logList"></div>
+      </div>
+      <div class="panel" id="grp-sources">
+        <details>
+          <summary>Where the numbers come from, and what is not modelled</summary>
+          <ul>
+            <li>Flight (Unity today): <code>ScarabVesselTransformer.cs</code> and <code>Scarab.prefab</code>. RT is an analog throttle: 120 u/s² along the nose, up to 216 u/s (205 at Time 0), and 120 u/s² of drag when you let go. Turn 120°/s plus 0.1 per u/s. Time doubles the acceleration at 10 and gives Snap Dash at 5 (double-tap RT: 500 u/s for 0.4 s, every 5 s).</li>
+            <li><b>The Tumble is in Unity too</b> (Ys-work, 2026-12-31, for play test): <code>ScarabTumble.cs</code> is this page's step line for line, and <code>ScarabTumbleConfig.asset</code> holds these numbers. "Unity today" here means the flight before it, which that asset's Style switch still flies.</li>
+            <li><b>LT was not empty before the Tumble.</b> It is the analog drift: turn ×1.4 to ×1.8 while the grip falls from 1 to 0.25. The full Tumble keeps that drift inside the back roll. The plain rolls drop it.</li>
+            <li>The Juke (right stick): 80 u/s for 0.5 s across your course, no cooldown. To the rim it also throws the Shove, a plate 45 u in radius every 4.25 s that breaks prisms, kicks balls and takes five element levels off a rival for 4 s.</li>
+            <li>Switch (A): a 24 u ring 150 u ahead; flown through, it raises a dais of prisms. The dais here is a simple disc, not the game's rosette. One charge, back in 60 s or when threaded.</li>
+            <li>Balls: <code>AstroLeagueSettings.asset</code> (300 u/s at most, drag 0.35, a hit adds 2.5×). Nucleus Seeding studs a ball on the nucleus every 14 s, three at most. An omni crystal is forged into a ball.</li>
+            <li>Courses: the game's own Track Forge laps (<code>ScarabRallyTrackForge</code>, confirmed on Ys-work 2026-12-31) with the road, the juke walls, the scenery and the ruins the mode lays, compiled and exported by <code>Tools/Build/scarab_rally_lab_export</code>. Broken prisms stay broken for the race here. The AI jukes at a wall by the game's own rule (<code>ScarabRallyRoad.DodgeShove</code>).</li>
+            <li>The hull is the game's Scarab.fbx. The legs, wing cases, horn and antennae follow <code>ScarabAnimation</code>, simplified.</li>
+            <li>Prisms: the hull breaks one and keeps its speed. A danger prism takes one level off each element for 4 s.</li>
+            <li>Lab-only: the Ball yard, the chain and wind meters, and how well each AI level times a landing (off by 0.03, 0.08 or 0.13 s). The other AI mistakes are the Skim Race AI's (<code>SkimRaceDifficulty.asset</code>).</li>
+            <li>Not modelled: hitting trail prisms, shielded prisms bouncing you, fauna, crystals' petals, the nucleus as a solid body in the Rally, and the network. Read times as relative.</li>
+          </ul>
+        </details>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="studio-look.js"></script>
+<script src="studio-domains.js"></script>
+<script src="studio-ide.js"></script>
+<script src="ai_race_panel.js"></script>
+<script src="studio-audio.js"></script>
+<script src="models/scarab-model.js"></script>
+<script src="scarab-rally-course.js"></script>
+<script src="scarab-sim.js"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const X = ScarabSim, SHIP = X.SHIP, KNOBS = X.KNOBS, ELEMS = X.ELEMENTS;
+  const lerp = (a, b, t) => a + (b - a) * t, clamp = (x, a, b) => Math.max(a, Math.min(b, x)), TAU = Math.PI * 2, DEG = Math.PI / 180;
+  const V = THREE.Vector3, Q = THREE.Quaternion;
+  const DOM = VesselStudioDomains.list, domOf = (k) => VesselStudioDomains.get(k);
+  const elx = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+
+  // ================= what each way of flying is, in words =================
+  const MODE_TEXT = {
+    unity: { info: 'The Scarab as it ships.', how: [['RT', 'throttle: hold it to speed up, let go and it brakes.'], ['LT', 'drift: turns harder and slides.'], ['RT twice', 'Snap Dash, once Time is 5 or more.']] },
+    plain: { info: 'Just the idea: the triggers roll the hull, nothing to time.', how: [['RT', 'rolls forward and pushes you on. Hold it and it keeps rolling.'], ['LT', 'rolls backward and brakes. Hold it and you fly backward.']] },
+    tumble: { info: 'The rolls, with something to master.', how: [['RT', 'rolls forward. Holding it flies as fast as Unity today.'], ['Tap RT as the hull lands', 'the wing cases crack open and the dial turns green. A clean landing adds a link: 6% more top speed, five at most, and the window gets tighter.'], ['LT', 'rolls backward: brakes, turns harder, and the nose follows your stick at once. The speed you shed is kept as wind.'], ['RT after LT', 'launches the wind out along your new nose.'], ['LT + RT', 'half roll: turn round and keep most of your speed.'], ['Dash while rolling', 'counts as a landing, so the next tap is clean.'], ['Hit a ball while rolling', 'forward: a harder, straighter shot. Backward: over your head.']] },
+  };
+  const E_INFO = {
+    charge: { name: 'Charge', color: '--charge', ability: 'Shove', l5: 'Backdraft', val: (m) => Math.round(m.plateR) + ' u plate' },
+    mass: { name: 'Mass', color: '--mass', ability: 'Switch', l5: 'Sun Cores', val: (m) => 'dais ×' + m.dais.toFixed(1) },
+    space: { name: 'Space', color: '--space', ability: 'Nucleus Seeding', l5: 'Core Breaker', val: (m) => 'balls ×' + m.ball.toFixed(1) },
+    time: { name: 'Time', color: '--time', ability: 'Throttle', l5: 'Snap Dash', val: (m) => Math.round(m.top) + ' u/s · push ×' + m.accel.toFixed(1) },
+  };
+  const TYPES = [
+    { name: 'Fresh', lv: { charge: 0, mass: 0, space: 0, time: 0 }, info: 'Every element at 0: how a match starts.' },
+    { name: 'Dasher', lv: { charge: 2, mass: 0, space: 0, time: 8 }, info: 'Time: twice the push, the full 216 u/s, a Shove twice as often, and the Snap Dash.' },
+    { name: 'Breaker', lv: { charge: 8, mass: 0, space: 0, time: 3 }, info: 'Charge: a wider Shove that also strikes behind you (Backdraft).' },
+    { name: 'Gatekeeper', lv: { charge: 0, mass: 8, space: 2, time: 2 }, info: 'Mass: a big dais from every switch.' },
+    { name: 'Bowler', lv: { charge: 2, mass: 0, space: 8, time: 2 }, info: 'Space: big balls. Fly it in the Ball yard.' },
+  ];
+  const COURSE = {
+    1: { label: 'I1', note: '3 laps of 8 rings, wide mouths (64 u), an open road' }, 2: { label: 'I2', note: '3 laps of 10 rings (46 u), 4 juke walls' },
+    3: { label: 'I3', note: '2 laps of 14 rings (32 u), 8 juke walls, tight bends' }, 4: { label: 'I4', note: '2 laps of 13 rings (22 u), 12 juke walls, ruins' },
+  };
+
+  // ================= settings =================
+  const S = { scene: 'rally', course: 1, mode: 'tumble', rivalMode: 'same', players: [{ ai: false, domain: 'jade', level: 'Hard', style: 'Fresh' }], view: 0, cam: 'Chase', speed: 1, thinking: true, autoRestart: false,
+    idleHold: true, type: 'Fresh', lv: Object.assign({}, TYPES[0].lv), knobs: X.knobDefaults(), invertY: false, rumble: true, padNose: SHIP.noseFollowPad, sound: {} };
+  const LS = 'cs.studio.scarab.v1';
+  try { const s = JSON.parse(localStorage.getItem(LS) || 'null'); if (s) Object.assign(S, s, { lv: Object.assign({}, S.lv, s.lv), knobs: Object.assign({}, S.knobs, s.knobs) }); } catch (e) { /* storage blocked */ }
+  function save() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) { /* storage blocked */ } }
+
+  // ================= rendering =================
+  const canvas = $('c');
+  const renderer = VesselStudioTheme.renderer(THREE, { canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(62, 16 / 10, 0.5, 14000);
+  const ENV = VesselStudioLook.install(scene, { field: 1800, prismScale: 3 });
+  const mark = VesselStudioLook.marker($('viewport'));
+  const m4 = new THREE.Matrix4(), tmpC = new THREE.Color(), sc = new V(), WHITE = new THREE.Color(0xffffff), ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
+  const KIND_C = [new THREE.Color(0x7d88cf), new THREE.Color(0xff3b30), new THREE.Color(0xbfe6ff), new THREE.Color(0xffffff)];   // plain, the game's danger red, shielded, super-shielded
+  function boxes(max, mat) { const m = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), mat, max); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled = false; m.setColorAt(0, WHITE); m.count = 0; scene.add(m); return m; }
+  const MAXP = 6000, MAXT = 2400, MAXS = 240;
+  const prismMesh = boxes(MAXP, new THREE.MeshStandardMaterial({ roughness: 0.5, metalness: 0.08, emissive: 0x10183a, flatShading: true }));
+  const shellMesh = boxes(1200, new THREE.MeshBasicMaterial({ wireframe: true, transparent: true, opacity: 0.4 }));
+  const trailMesh = boxes(MAXT, new THREE.MeshStandardMaterial({ roughness: 0.4, metalness: 0.1, emissive: 0x101010, flatShading: true }));
+  const shardMesh = boxes(MAXS, new THREE.MeshStandardMaterial({ roughness: 0.4, metalness: 0.1, emissive: 0x181818, flatShading: true }));
+  let drawnP = 0, shellOf = new Map();
+  function syncPrisms(W, fresh) {   // the course is written once; a break only blanks its own slot
+    if (fresh) { drawnP = 0; shellOf = new Map(); shellMesh.count = 0; }
+    for (; drawnP < W.prisms.length && drawnP < MAXP; drawnP++) {
+      const p = W.prisms[drawnP]; sc.set(p.h[0] * 2, p.h[1] * 2, p.h[2] * 2); m4.compose(p.pos, p.quat, sc); prismMesh.setMatrixAt(drawnP, m4);
+      if (p.kind === 1 || !p.domain) tmpC.copy(KIND_C[p.kind]); else tmpC.set(domOf(p.domain).color).lerp(KIND_C[0], p.painted ? 0.6 : 0.2); prismMesh.setColorAt(drawnP, tmpC);
+      if (p.kind >= 2 && shellMesh.count < 1200) { sc.multiplyScalar(1.14); m4.compose(p.pos, p.quat, sc); shellMesh.setMatrixAt(shellMesh.count, m4); shellMesh.setColorAt(shellMesh.count, KIND_C[2]); shellOf.set(p.i, shellMesh.count++); }
+    }
+    for (const p of W.killed) { if (p.i < drawnP) prismMesh.setMatrixAt(p.i, ZERO); if (shellOf.has(p.i)) shellMesh.setMatrixAt(shellOf.get(p.i), ZERO); if (!fresh) shatter(p); }
+    W.killed.length = 0; W.dirty = false; prismMesh.count = drawnP;
+    for (const m of [prismMesh, shellMesh]) { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }
+  }
+  const shards = []; let shardN = 0;
+  function shatter(p) { for (let k = 0; k < 6; k++) { const a = shardN * 2.4 + k, d = new V(Math.sin(a * 1.7), Math.cos(a * 2.3), Math.sin(a * 3.1 + 1)).normalize(); shards.push({ p: p.pos.clone().addScaledVector(d, 2), v: d.multiplyScalar(26 + 9 * (k % 3)), s: Math.min(3.4, Math.cbrt(p.h[0] * p.h[1] * p.h[2]) * 0.7 + 0.5), t: 0, a, c: p.domain ? new THREE.Color(domOf(p.domain).color) : KIND_C[p.kind] }); } shardN++; while (shards.length > MAXS) shards.shift(); }
+  const tmpQ = new Q(), eul = new THREE.Euler();
+  function drawShards(dt) {
+    let n = 0; for (let i = shards.length - 1; i >= 0; i--) { const s = shards[i]; s.t += dt; if (s.t > 0.8) { shards.splice(i, 1); continue; } s.p.addScaledVector(s.v, dt); const k = s.s * (1 - s.t / 0.8); eul.set(s.a + s.t * 6, s.a * 2 + s.t * 5, 0); m4.compose(s.p, tmpQ.setFromEuler(eul), sc.set(k, k * 0.6, k * 1.4)); shardMesh.setMatrixAt(n, m4); shardMesh.setColorAt(n++, s.c); }
+    shardMesh.count = n; shardMesh.instanceMatrix.needsUpdate = true; if (shardMesh.instanceColor) shardMesh.instanceColor.needsUpdate = true;
+  }
+
+  // ---- the hull: the game's Scarab.fbx on its own bones ----
+  const HULL = window.VesselLabModels && window.VesselLabModels.Scarab;
+  const matOf = (o) => new THREE.MeshStandardMaterial(Object.assign({ skinning: !!HULL }, o));
+  const BODY = { Body: matOf({ color: 0x1a1e2e, emissive: 0x05060c, roughness: 0.5, metalness: 0.4 }), Window: matOf({ color: 0x2a4fd8, emissive: 0x0b1c66, roughness: 0.15, metalness: 0.2 }), Engine: matOf({ color: 0x6b1c0a, emissive: 0x8a2a0e, roughness: 0.5 }) };   // the fleet scheme (vessel_colors.py)
+  let hullGeo = null;
+  function hullGeometry(m) {
+    const b64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0)).buffer;
+    const p16 = new Int16Array(b64(m.pos)), n8 = new Int8Array(b64(m.nrm)), ix = new Uint16Array(b64(m.idx)), bone = new Uint8Array(b64(m.bone)), n = bone.length;
+    const pos = new Float32Array(p16.length), nrm = new Float32Array(n8.length), si = new Uint16Array(n * 4), sw = new Float32Array(n * 4);
+    for (let i = 0; i < p16.length; i++) pos[i] = p16[i] * m.scale;
+    for (let i = 0; i < n8.length; i += 3) { const x = n8[i], y = n8[i + 1], z = n8[i + 2], l = Math.hypot(x, y, z) || 1; nrm[i] = x / l; nrm[i + 1] = y / l; nrm[i + 2] = z / l; }
+    for (let i = 0; i < n; i++) { si[i * 4] = bone[i]; sw[i * 4] = 1; }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
+    g.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4)); g.setIndex(new THREE.BufferAttribute(ix, 1));
+    m.slots.forEach(([, start, count], k) => g.addGroup(start, count, k)); return g;
+  }
+  const wheelGeo = new THREE.TorusGeometry(6.1, 0.2, 8, 48), jetGeo = new THREE.ConeGeometry(0.7, 5, 8);
+  function makeHull(color) {
+    const root = new THREE.Group(), lean = new THREE.Group(), spin = new THREE.Group(); root.add(lean); lean.add(spin);
+    const c = new THREE.Color(color), dom = matOf({ color: c, emissive: c.clone().multiplyScalar(0.22), roughness: 0.35, metalness: 0.25 }), bones = {};
+    if (HULL) {
+      hullGeo = hullGeo || hullGeometry(HULL);
+      const mesh = new THREE.SkinnedMesh(hullGeo, HULL.slots.map(([n]) => n === 'Domain' ? dom : BODY[n] || BODY.Body)), list = HULL.bones.map(([n, x, y, z]) => { const b = new THREE.Bone(); b.position.set(x, y, z); b.name = n; bones[n] = b; mesh.add(b); return b; });
+      mesh.updateMatrixWorld(true); mesh.bind(new THREE.Skeleton(list)); mesh.frustumCulled = false; spin.add(mesh);
+    } else { const b = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), dom); b.scale.set(3.4, 1.8, 5); spin.add(b); }   // the model file did not load
+    // the force of the roll, drawn: a hoop round the hull in the plane it turns in
+    const wm = new THREE.MeshStandardMaterial({ color: c, emissive: c.clone().multiplyScalar(0.7), transparent: true, opacity: 0, roughness: 0.4, depthWrite: false }), wheels = [-3.4, 3.4].map((x) => { const w = new THREE.Mesh(wheelGeo, wm); w.rotation.y = Math.PI / 2; w.position.x = x; lean.add(w); return w; });
+    const jm = new THREE.MeshStandardMaterial({ color: 0xffb070, emissive: 0xff7a2a, transparent: true, opacity: 0.8, depthWrite: false }), jets = [-1.5, 1.5].map((x) => { const j = new THREE.Mesh(jetGeo, jm); j.rotation.x = Math.PI / 2; j.position.set(x, 0, 6.5); spin.add(j); return j; });
+    root.userData = { lean, spin, bones, wm, wheels, jets, dom, pose: { flare: 14, tuck: 42, hx: 0, hy: 0 }, kick: 0 }; return root;
+  }
+  // ScarabAnimation's pose, simplified: wing cases flare with speed and on the outside of a turn, legs hang when slow and tuck at speed
+  function pose(P, h, dt, alpha) {
+    const u = h.userData, B = u.bones, p = u.pose, sp = clamp(P.speed / SHIP.topSpeed, 0, 1), R = P.roll, k = (r) => 1 - Math.exp(-r * dt);
+    const tumbling = P.mode !== 'unity', open = P.mode === 'tumble' && inWindow(P);
+    let spinA = lerp(P.prevSpin, P.spin, alpha); u.spin.rotation.x = spinA;
+    const j = P.juke; let leanZ = 0; if (j) { const q = clamp(j.t / SHIP.juke.seconds, 0, 1), s = q * q * (3 - 2 * q), sd = Math.abs(j.x) > 0.2 ? Math.sign(j.x) : 1; leanZ = j.commit ? -sd * (TAU * s + 15 * DEG * Math.sin(Math.PI * q)) : -j.x * 60 * DEG * Math.sin(Math.PI * q); }
+    u.lean.rotation.z = leanZ;
+    p.hx += (P.stick.x - p.hx) * k(18); p.hy += (P.stick.y - p.hy) * k(18);
+    p.flare += ((open ? 58 : R ? 6 : 7 + 14 * sp) - p.flare) * k(open ? 40 : 16);
+    p.tuck += ((R ? -46 : lerp(42, -30, sp)) - p.tuck) * k(14);
+    if (B.hull) {
+      const turn = 40 * p.hx, fl = (s) => (p.flare + Math.max(0, turn * s)) * DEG;
+      B['wing.R'].rotation.set(0, 0, 0); B['wing.L'].rotation.set(0, 0, 0);
+      B['wing.R'].rotation.set(0, -(p.flare * 0.5) * DEG, fl(-1) * 0.9); B['wing.L'].rotation.set(0, (p.flare * 0.5) * DEG, -fl(1) * 0.9);
+      B.horn.rotation.set(p.hy * 34 * DEG, -p.hx * 34 * DEG, 0);
+      for (const s of ['L', 'R']) { const q = s === 'L' ? 1 : -1; for (let i = 1; i <= 3; i++) B['leg.' + i + '.' + s].rotation.z = q * p.tuck * DEG * (0.8 + 0.1 * i); B['antenna.' + s].rotation.x = (-sp * 26 + p.hy * 14) * DEG; }
+    }
+    const pulse = R ? Math.sin(Math.PI * clamp(R.p, 0, 1)) * R.depth : P.flip ? 1 : 0;
+    u.wm.opacity = 0.45 * pulse; const ws = 1 + 0.16 * pulse; for (const w of u.wheels) { w.visible = pulse > 0.02; w.scale.setScalar(ws); }
+    const jet = tumbling ? (P.launch ? 2.2 : 0) : P.thrustSeen || 0; for (const q of u.jets) { q.visible = jet > 0.05; q.scale.set(1, 0.3 + jet, 1); q.position.z = 5 + 2.5 * (0.3 + jet); }
+  }
+  function inWindow(P) { const w = X.windowOf(W, P), K = W.knobs; if (P.roll) return P.roll.dir > 0 && (1 - P.roll.p) * K.rollTime <= w.early; return W.t - P.landT <= w.late || W.t < P.cleanUntil; }
+
+  // ---- the world's own things ----
+  const view = { misc: [], rings: [], hulls: [], lines: [], balls: new Map(), switches: new Map(), crystals: [], plates: [] };
+  const MAT = {
+    next: new THREE.MeshStandardMaterial({ color: 0xffd23f, emissive: 0xb07a10, roughness: 0.4 }), later: new THREE.MeshStandardMaterial({ color: 0x5c6aa8, emissive: 0x1a2148, roughness: 0.6, transparent: true, opacity: 0.8 }),
+    core: new THREE.MeshStandardMaterial({ color: 0x141a40, emissive: 0x04060f, roughness: 0.8, flatShading: true }), hull: new THREE.MeshBasicMaterial({ color: 0x3c4a96, wireframe: true, transparent: true, opacity: 0.14 }),
+  };
+  const ballGeo = new THREE.IcosahedronGeometry(1, 1), ringGeos = {}, torus = (r, tube) => ringGeos[r + '/' + tube] || (ringGeos[r + '/' + tube] = new THREE.TorusGeometry(r, tube, 8, 56));
+  const trails = []; let trailHead = 0;
+  function add(o, list) { scene.add(o); (list || view.misc).push(o); return o; }
+  function mountWorld() {
+    for (const l of [view.misc, view.rings, view.hulls, view.lines, view.crystals, view.plates]) { for (const o of l) scene.remove(o); l.length = 0; }
+    for (const mp of [view.balls, view.switches]) { for (const [, o] of mp) scene.remove(o); mp.clear(); }
+    trails.length = 0; trailHead = 0; shards.length = 0;
+    if (W.scene === 'rally') {
+      const lo = new V(1e9, 1e9, 1e9), hi = lo.clone().negate(); for (const g of W.gates) { lo.min(g.c); hi.max(g.c); }
+      ENV.placeField(lo.add(hi).multiplyScalar(0.5), 1900, 1300);
+      W.gates.slice(0, W.perLap).forEach((g, i) => { const m = new THREE.Mesh(torus(g.r, 1.5 + g.r * 0.02), MAT.later); m.position.copy(g.c); m.lookAt(g.c.clone().add(g.n)); m.userData.gate = i; add(m, view.rings); });
+      const core = new THREE.Mesh(new THREE.IcosahedronGeometry(ScarabRallyCourses.nucleus, 3), MAT.core); add(core);
+    } else {
+      ENV.placeField(new V(), 900, 700);
+      add(new THREE.Mesh(new THREE.IcosahedronGeometry(W.radius, 3), MAT.hull)); add(new THREE.Mesh(new THREE.IcosahedronGeometry(W.nucleus, 2), MAT.core));
+      for (const g of W.goals) { const m = new THREE.Mesh(torus(g.r, 2.6), MAT.next); m.position.copy(g.c); m.lookAt(g.c.clone().add(g.n)); add(m, view.rings); }
+      for (const c of W.crystals) add(VesselStudioLook.crystal(0xffffff, 6), view.crystals);
+    }
+    for (const P of W.pilots) {
+      add(makeHull(domOf(P.domain).color), view.hulls);
+      const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new V(), new V()]), new THREE.LineBasicMaterial({ transparent: true, opacity: 0.85 })); ln.frustumCulled = false; add(ln, view.lines); P.trailAt = P.dist;
+    }
+    syncPrisms(W, true); lastGate = -2;
+  }
+  const THINK = { ring: 0x4be38f, work: 0xb36bff, late: 0xffb454, wrong: 0xff5c6c };
+  let lastGate = -2;
+  const viewIdx = () => W ? Math.min(S.view, W.pilots.length - 1) : 0, viewed = () => W.pilots[viewIdx()];
+  const plateMat = (c) => new THREE.MeshStandardMaterial({ color: c, emissive: new THREE.Color(c).multiplyScalar(0.6), transparent: true, opacity: 0.4, side: THREE.DoubleSide, depthWrite: false, flatShading: true });
+  function drawWorld(dt, tNow, alpha) {
+    if (W.dirty || W.killed.length) syncPrisms(W);
+    drawShards(dt);
+    const VP = viewed();
+    if (W.scene === 'rally' && VP.gate !== lastGate) { lastGate = VP.gate; const at = VP.gate % W.perLap, left = W.gates.length - VP.gate; for (const m of view.rings) { const ahead = (m.userData.gate - at + W.perLap) % W.perLap; m.visible = ahead < left; m.material = ahead === 0 ? MAT.next : MAT.later; } }
+    W.pilots.forEach((P, i) => {
+      const h = view.hulls[i]; h.position.lerpVectors(P.prev, P.pos, alpha); h.quaternion.copy(P.prevQ).slerp(P.quat, alpha); pose(P, h, dt, alpha);
+      const ln = view.lines[i], show = S.thinking && !!P.ai && P.finishT == null; ln.visible = show;
+      if (show) { const a = ln.geometry.attributes.position; a.setXYZ(0, h.position.x, h.position.y, h.position.z); a.setXYZ(1, P.ai.aim.x, P.ai.aim.y, P.ai.aim.z); a.needsUpdate = true; ln.material.color.setHex(THINK[P.ai.think] || THINK.ring); }
+      while (P.dist - P.trailAt >= SHIP.trail.every) { P.trailAt += SHIP.trail.every; trails[trailHead] = { pos: P.pos.clone().addScaledVector(P.course, -SHIP.trail.back), quat: X.lookQuat(P.course), t: W.t, i, c: new THREE.Color(domOf(P.domain).color).multiplyScalar(0.8) }; trailHead = (trailHead + 1) % MAXT; }
+    });
+    let n = 0; const [tx, ty, tz] = SHIP.trail.size;
+    for (const s of trails) { if (S.cam === 'Chase' && s.i === VP.i && W.t - s.t < 1.2) continue; m4.compose(s.pos, s.quat, sc.set(tx, ty, tz)); trailMesh.setMatrixAt(n, m4); trailMesh.setColorAt(n++, s.c); }   // the newest prisms of the hull you chase would fill the camera
+    trailMesh.count = n; trailMesh.instanceMatrix.needsUpdate = true; if (trailMesh.instanceColor) trailMesh.instanceColor.needsUpdate = true;
+    for (const b of W.balls) {
+      let o = view.balls.get(b); if (b.dead) continue;
+      if (!o) { o = new THREE.Mesh(ballGeo, new THREE.MeshStandardMaterial({ color: 0xdfe6ff, emissive: 0x20264a, roughness: 0.3, metalness: 0.2, flatShading: true })); scene.add(o); view.balls.set(b, o); }
+      o.position.copy(b.pos); o.scale.setScalar(b.r); o.rotation.x += b.spin.x * dt; o.rotation.y += b.spin.y * dt; const want = b.owner || ''; if (o.userData.own !== want) { o.userData.own = want; const c = new THREE.Color(want ? domOf(want).color : 0xdfe6ff); o.material.color.copy(c); o.material.emissive.copy(c).multiplyScalar(0.25); }
+    }
+    for (const [b, o] of view.balls) if (b.dead || !W.balls.includes(b)) { scene.remove(o); view.balls.delete(b); }
+    for (const s of W.switches) if (!s.dead && !view.switches.has(s)) { const c = domOf(W.pilots[s.owner].domain).color, o = new THREE.Mesh(torus(s.r, 1.4), new THREE.MeshStandardMaterial({ color: c, emissive: new THREE.Color(c).multiplyScalar(0.5) })); o.position.copy(s.c); o.lookAt(s.c.clone().add(s.n)); scene.add(o); view.switches.set(s, o); }
+    for (const [s, o] of view.switches) if (s.dead) { scene.remove(o); view.switches.delete(s); }
+    W.crystals.forEach((c, i) => { const o = view.crystals[i]; o.visible = c.alive; o.position.copy(c.pos); VesselStudioLook.spinCrystal(o, tNow + i); });
+    for (const p of W.plates) if (!p.seen) { p.seen = true; const o = new THREE.Mesh(new THREE.CylinderGeometry(p.r, p.r, 4, 24, 1), plateMat(domOf(p.domain).color)); o.userData = p; add(o, view.plates); }
+    for (let i = view.plates.length - 1; i >= 0; i--) { const o = view.plates[i], p = o.userData, a = W.t - p.t; if (a > 0.45) { scene.remove(o); view.plates.splice(i, 1); continue; } o.position.copy(p.c).addScaledVector(p.n, Math.min(p.len, a * 257)); o.quaternion.setFromUnitVectors(new V(0, 1, 0), p.n); o.material.opacity = 0.4 * (1 - a / 0.45); }
+  }
+
+  // ---- cameras (D16). Chase is the game's: hard behind the ROOT at 50 u, so a somersault never moves it ----
+  const free = { yaw: 2.6, pitch: 0.35, dist: 110 }, camQ = new Q(), follow = new V(); let fov = 62;
+  function placeCamera(dt, snap) {
+    const P = viewed(), h = view.hulls[viewIdx()], at = h.position; let tag;
+    const name = domOf(P.domain).name + (P.spec.ai ? ' (AI ' + P.spec.ai + ')' : '');
+    if (S.cam === 'Free') {
+      const k = (c) => keys.has(c) ? 1 : 0;
+      free.yaw += (k('KeyJ') - k('KeyL')) * 1.4 * dt; free.pitch = clamp(free.pitch + (k('KeyI') - k('KeyK')) * 1.1 * dt, -1.3, 1.3); free.dist = clamp(free.dist * (1 + (k('KeyO') - k('KeyU')) * 1.2 * dt), 18, 5000);
+      if (playMode && camTouch) { free.yaw -= touch.R.x * dt * 1.6; free.pitch = clamp(free.pitch + touch.R.y * dt * 1.2, -1.3, 1.3); free.dist = clamp(free.dist * (1 - touch.L.y * dt * 1.5), 18, 5000); }
+      cam.position.set(Math.sin(free.yaw) * Math.cos(free.pitch), Math.sin(free.pitch), Math.cos(free.yaw) * Math.cos(free.pitch)).multiplyScalar(free.dist).add(at); cam.up.set(0, 1, 0); cam.lookAt(at); tag = 'Free: orbiting ' + name;
+    } else if (S.cam === 'Follow') {
+      const want = P.course.clone().multiplyScalar(-105); want.y += 34; follow.lerp(want, snap ? 1 : 1 - Math.exp(-4 * dt)); cam.position.copy(at).add(follow); cam.up.set(0, 1, 0); cam.lookAt(at.clone().addScaledVector(P.course, 40)); tag = 'Following ' + name;
+    } else {
+      const soft = P.flip || W.t - (P.flipT || -9) < 0.4; if (P.flip) P.flipT = W.t;   // only the half roll is eased, so the turnaround can be read
+      camQ.slerp(h.quaternion, snap ? 1 : 1 - Math.exp(-(soft ? 9 : 90) * dt)); cam.quaternion.copy(camQ); cam.position.copy(at).add(new V(0, 0, 50).applyQuaternion(camQ)); tag = 'Chase: ' + name;
+    }
+    const want = 62 + 14 * clamp((P.speed - SHIP.topSpeed) / 75, 0, 1) + (P.launch ? 6 : 0) + (P.mods.some((m) => m.dash) ? 8 : 0); fov += (want - fov) * (snap ? 1 : 1 - Math.exp(-5 * dt)); if (Math.abs(cam.fov - fov) > 0.02) { cam.fov = fov; cam.updateProjectionMatrix(); }
+    $('camTag').textContent = tag + ' · ' + X.MODES[P.mode] + (S.speed > 1 ? ' · ' + S.speed + '×' : '') + (idleHeld ? ' · AI holding your hull, touch any control to fly' : '');
+  }
+
+  // ================= input: gamepad, keys, phone, all into one object =================
+  const keys = new Set(); let armed = false, lastInputT = 0, padWas = {};
+  const isForm = (t) => t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
+  const GAME_KEYS = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'KeyI', 'KeyJ', 'KeyK', 'KeyL', 'KeyU', 'KeyO', 'KeyR', 'KeyP', 'KeyC', 'Digit1', 'Digit2', 'Digit3', 'Space', 'Enter', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ShiftLeft', 'ShiftRight']);
+  window.addEventListener('keydown', (e) => {
+    if (isForm(e.target) || !armed || e.ctrlKey || e.metaKey) return;
+    if (GAME_KEYS.has(e.code)) e.preventDefault(); if (e.repeat) return; keys.add(e.code); lastInputT = performance.now();
+    if (e.code === 'Enter') startRace(); else if (e.code === 'KeyR') newRace(); else if (e.code === 'KeyP') togglePause(); else if (e.code === 'KeyC') cycleCamera();
+    else if (e.code === 'Digit1') setFlight('unity'); else if (e.code === 'Digit2') setFlight('plain'); else if (e.code === 'Digit3') setFlight('tumble');
+  });
+  window.addEventListener('keyup', (e) => keys.delete(e.code)); window.addEventListener('blur', () => keys.clear());
+  document.addEventListener('pointerdown', (e) => { armed = $('viewport').contains(e.target); if (window.VesselStudioAudio) VesselStudioAudio.unlock(); }); canvas.addEventListener('focus', () => { armed = true; });
+  let drag = null;
+  canvas.addEventListener('pointerdown', (e) => { if (S.cam === 'Free' && !playMode) drag = { x: e.clientX, y: e.clientY }; });
+  canvas.addEventListener('wheel', (e) => { if (S.cam !== 'Free') return; e.preventDefault(); free.dist = clamp(free.dist * (1 + Math.sign(e.deltaY) * 0.1), 18, 5000); }, { passive: false });
+  window.addEventListener('pointermove', (e) => { if (!drag) return; free.yaw -= (e.clientX - drag.x) * 0.008; free.pitch = clamp(free.pitch + (e.clientY - drag.y) * 0.006, -1.3, 1.3); drag = { x: e.clientX, y: e.clientY }; });
+  window.addEventListener('pointerup', () => { drag = null; });
+  function readPad() { let pads = []; try { pads = navigator.getGamepads ? Array.from(navigator.getGamepads()) : []; } catch (e) { return null; } for (const g of pads) if (g && g.connected && g.axes.length >= 4) return g; return null; }
+  function stick(x, y) { const m = Math.hypot(x, y); if (m < 0.12) return { x: 0, y: 0 }; const s = Math.min(1, (m - 0.12) / 0.86) / m; return { x: x * s, y: y * s }; }
+  let playMode = false, camTouch = false;
+  const touch = { used: false, L: { x: 0, y: 0 }, R: { x: 0, y: 0 }, lt: 0, rt: 0, a: 0 }, STICK_R = 56;
+  function bindStick(zoneId, stickId, side) {
+    const zone = $(zoneId), el = $(stickId), knob = el.firstElementChild; let id = null, ox = 0, oy = 0;
+    const home = () => { el.classList.add('idle'); el.style.left = side === 'L' ? '26%' : '50%'; el.style.top = '68%'; knob.style.transform = ''; touch[side].x = touch[side].y = 0; }; home();
+    zone.addEventListener('pointerdown', (e) => { if (id !== null) return; id = e.pointerId; try { zone.setPointerCapture(id); } catch (err) { /* lost */ } touch.used = true; lastInputT = performance.now(); const r = zone.getBoundingClientRect(); ox = e.clientX - r.left; oy = e.clientY - r.top; el.classList.remove('idle'); el.style.left = ox + 'px'; el.style.top = oy + 'px'; e.preventDefault(); });
+    zone.addEventListener('pointermove', (e) => { if (e.pointerId !== id) return; const r = zone.getBoundingClientRect(); let dx = e.clientX - r.left - ox, dy = e.clientY - r.top - oy; const m = Math.hypot(dx, dy); if (m > STICK_R) { dx *= STICK_R / m; dy *= STICK_R / m; } knob.style.transform = 'translate(' + dx + 'px,' + dy + 'px)'; touch[side].x = dx / STICK_R; touch[side].y = -dy / STICK_R; lastInputT = performance.now(); e.preventDefault(); });
+    const end = (e) => { if (e.pointerId !== id) return; id = null; home(); }; zone.addEventListener('pointerup', end); zone.addEventListener('pointercancel', end);
+  }
+  function bindHold(elId, k) {
+    const el = $(elId); let id = null;
+    el.addEventListener('pointerdown', (e) => { if (id !== null) return; id = e.pointerId; try { el.setPointerCapture(id); } catch (err) { /* lost */ } touch.used = true; lastInputT = performance.now(); touch[k] = 1; el.classList.add('on'); e.preventDefault(); e.stopPropagation(); });
+    const end = (e) => { if (e.pointerId !== id) return; id = null; touch[k] = 0; el.classList.remove('on'); }; el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  }
+  bindStick('tzL', 'tsL', 'L'); bindStick('tzR', 'tsR', 'R'); bindHold('ttR', 'rt'); bindHold('ttL', 'lt'); bindHold('tbA', 'a');
+  function goFull() { const v = $('viewport'), req = v.requestFullscreen || v.webkitRequestFullscreen; if (req) { try { const pr = req.call(v, { navigationUI: 'hide' }); if (pr && pr.catch) pr.catch(() => {}); } catch (e) { /* not allowed */ } } try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); } catch (e) { /* unsupported */ } }
+  function setPlayMode(on) {
+    playMode = !!on; document.body.classList.toggle('play', playMode);
+    if (playMode) goFull();
+    else { const ex = document.exitFullscreen || document.webkitExitFullscreen; if (document.fullscreenElement || document.webkitFullscreenElement) { try { const pr = ex.call(document); if (pr && pr.catch) pr.catch(() => {}); } catch (e) { /* ignore */ } } touch.rt = touch.lt = touch.a = 0; touch.L.x = touch.L.y = touch.R.x = touch.R.y = 0; touch.used = false; }
+    lastW = lastH = 0; resize();
+  }
+  document.addEventListener('fullscreenchange', () => { lastW = lastH = 0; resize(); });
+  $('playBtn').addEventListener('click', () => setPlayMode(true)); $('tExit').addEventListener('click', () => setPlayMode(false));
+  const PLATFORM = VesselStudioIDE.platform();   // detected, never asked (D26)
+  $('touch').addEventListener('pointerdown', () => { if (playMode && !document.fullscreenElement && !document.webkitFullscreenElement) goFull(); }, { capture: true });
+  const playPause = () => { if (race === 'running') togglePause(); else startRace(); };
+  const NEXT_MODE = { unity: 'plain', plain: 'tumble', tumble: 'unity' };
+  $('tStart').addEventListener('click', playPause); $('tBack').addEventListener('click', () => newRace()); $('tCam').addEventListener('click', () => cycleCamera()); $('tMode').addEventListener('click', () => setFlight(NEXT_MODE[S.mode]));
+  $('tpPlay').addEventListener('click', playPause); $('tpStop').addEventListener('click', () => newRace()); $('startBtn').addEventListener('click', () => startRace()); $('resetBtn').addEventListener('click', () => newRace());
+  const NONE = { L: { x: 0, y: 0 }, R: { x: 0, y: 0 }, lt: 0, rt: 0, a: false };
+  const inv = (s) => S.invertY ? { x: s.x, y: -s.y } : s;
+  function humanInput() {
+    camTouch = S.cam === 'Free' && !!(W && W.pilots[0].spec.ai);
+    if (playMode && touch.used) return camTouch ? NONE : { L: inv(stick(touch.L.x, touch.L.y)), R: stick(touch.R.x, touch.R.y), lt: touch.lt, rt: touch.rt, a: !!touch.a, nose: SHIP.noseFollowTouch };
+    const g = readPad();
+    if (g) {
+      const b = (i) => g.buttons[i] ? g.buttons[i].value || (g.buttons[i].pressed ? 1 : 0) : 0, hit = (i) => { const now = b(i) > 0.5, was = padWas[i]; padWas[i] = now; return now && !was; };
+      if (hit(9)) { if (race === 'running') togglePause(); else startRace(); } if (hit(8)) setFlight(NEXT_MODE[S.mode]); if (hit(11)) cycleCamera();
+      const inp = { L: inv(stick(g.axes[0], -g.axes[1])), R: stick(g.axes[2], -g.axes[3]), lt: b(6), rt: b(7), a: b(0) > 0.5, nose: S.padNose };
+      if (inp.L.x || inp.L.y || inp.R.x || inp.R.y || inp.lt > 0.05 || inp.rt > 0.05 || inp.a) lastInputT = performance.now();
+      if (!keys.size) return inp;
+    }
+    const k = (c) => keys.has(c) ? 1 : 0; let x = k('KeyD') - k('KeyA'), y = k('KeyW') - k('KeyS'), rx = k('ArrowRight') - k('ArrowLeft'), ry = k('ArrowUp') - k('ArrowDown');
+    if (x && y) { x *= Math.SQRT1_2; y *= Math.SQRT1_2; } if (rx && ry) { rx *= Math.SQRT1_2; ry *= Math.SQRT1_2; } if (keys.size) lastInputT = performance.now();
+    return { L: inv({ x, y }), R: { x: rx, y: ry }, lt: Math.max(k('ShiftLeft'), k('KeyQ')), rt: Math.max(k('Space'), k('ShiftRight')), a: !!k('KeyE'), nose: SHIP.noseFollowKeys };
+  }
+  function rumble(strong, weak, ms) {
+    if (!S.rumble) return;
+    try { const g = readPad(); if (g && g.vibrationActuator && g.vibrationActuator.playEffect) { const pr = g.vibrationActuator.playEffect('dual-rumble', { duration: ms, strongMagnitude: strong, weakMagnitude: weak }); if (pr && pr.catch) pr.catch(() => {}); } else if (playMode && navigator.vibrate) navigator.vibrate(Math.round(ms * 0.4)); } catch (e) { /* no motors */ }
+  }
+
+  // ================= race flow =================
+  let W = null, race = 'ready', paused = false, seedN = 1, idleHeld = false, acc = 0;
+  const brainOf = () => ({ tap: true, brake: true });
+  const typeOf = (n) => TYPES.find((t) => t.name === n) || TYPES[0];
+  const modeFor = (i) => i === 0 || S.rivalMode === 'same' ? S.mode : S.rivalMode;
+  function specs() { return S.players.map((p, i) => ({ ai: p.ai ? p.level : null, domain: p.domain, style: i === 0 ? S.type : p.style, lv: Object.assign({}, i === 0 ? S.lv : typeOf(p.style).lv), mode: modeFor(i), brain: brainOf() })); }
+  function newRace() {
+    W = X.makeWorld({ scene: S.scene, intensity: S.course, seed: seedN++, knobs: S.knobs, specs: specs() }); acc = 0; idleHeld = false;
+    mountWorld(); race = 'ready'; paused = false; feed.length = 0; toast.t = -9; renderFeed(); drawWorld(0, 0, 1); placeCamera(0, true);
+    $('ovTitle').textContent = S.scene === 'rally' ? 'Scarab Rally, intensity ' + S.course : 'Ball yard'; $('startBtn').textContent = 'Start'; $('overlay').hidden = false;
+    $('ovText').textContent = (S.scene === 'rally' ? 'Fly ' + W.laps + ' laps through the rings in order. The gold one is next. ' : 'Free practice: knock balls through the gold rings, break the walls, pick up crystals. ') + (S.mode === 'tumble' ? 'Hold RT to fly. Then try tapping it each time the hull lands, when the dial turns green.' : S.mode === 'plain' ? 'RT rolls forward, LT rolls backward.' : 'This is the Scarab as it is in Unity: RT is the throttle, LT the drift.');
+    $('courseInfo').textContent = S.scene === 'rally' ? COURSE[S.course].label + ': ' + COURSE[S.course].note + '. ' + W.prisms.length + ' prisms.' : 'Lab-only: not a mode in the game.';
+    syncRail();
+  }
+  function startRace() { if (race === 'finished') newRace(); race = 'running'; paused = false; $('overlay').hidden = true; lastInputT = performance.now(); armed = true; canvas.focus({ preventScroll: true }); }
+  function togglePause() { if (race !== 'running') return; paused = !paused; say(paused ? 'Paused' : 'Resumed'); }
+  function setFlight(m) {   // swaps in flight, so the two can be felt back to back
+    S.mode = m; save(); if (W) W.pilots.forEach((P, i) => { const want = modeFor(i); if (P.mode !== want) X.setMode(P, want); }); say(X.MODES[m]); syncRail();
+  }
+  function finishRace() {
+    race = 'finished'; const order = W.pilots.slice().sort((a, b) => (a.finishT ?? 1e9) - (b.finishT ?? 1e9) || b.gate - a.gate);
+    for (const P of W.pilots) runs.unshift({ course: 'I' + S.course, pilot: P.i === 0 && !P.spec.ai ? 'You' : domOf(P.domain).name + ' (AI ' + P.spec.ai + ')', mode: X.MODES[P.mode], time: P.finishT, place: order.indexOf(P) + 1, top: P.top, cleans: P.cleans, best: P.best, launches: P.launches, hits: P.hits });
+    runs.length = Math.min(runs.length, 40); try { localStorage.setItem(LS + '.runs', JSON.stringify(runs)); } catch (e) { /* storage blocked */ } renderRuns();
+    const me = W.pilots[0]; $('ovTitle').textContent = me.finishT != null ? (W.pilots.length > 1 ? 'Place ' + (order.indexOf(me) + 1) + ' · ' : '') + me.finishT.toFixed(1) + ' s' : 'Race over';
+    $('ovText').textContent = me.finishT != null && me.mode === 'tumble' ? me.cleans + ' clean landings, best chain ' + me.best + ', ' + me.launches + ' launches, top speed ' + Math.round(me.top) + ' u/s.' : 'Top speed ' + Math.round(me.top) + ' u/s, ' + me.hits + ' prisms hit.';
+    $('startBtn').textContent = 'Race again';
+    if (S.autoRestart) setTimeout(() => { if (race === 'finished') { newRace(); startRace(); } }, 1500); else $('overlay').hidden = false;
+  }
+  function cycleCamera() { const n = W ? W.pilots.length : 1; if (S.cam === 'Chase') S.cam = 'Follow'; else if (S.cam === 'Follow') S.cam = 'Free'; else { S.cam = 'Chase'; if (n > 1) S.view = (S.view + 1) % n; } racePanel.set('camera', S.cam, true); racePanel.set('view', S.view, true); save(); }
+  const feed = []; let toast = { text: '', t: -9, good: true };
+  function say(m) { feed.unshift(m); feed.length = Math.min(feed.length, 4); renderFeed(); }
+  function renderFeed() { const el = $('feed'); el.textContent = ''; for (const m of feed) el.appendChild(elx('div', null, m)); }
+  const SOUND = { roll: ['scRoll'], back: ['scBack'], open: ['scOpen'], lost: ['scLost'], scuff: ['scLost', 0.5], launch: ['scLaunch'], dash: ['scLaunch'], flip: ['scLaunch', 0.7], juke: ['scJuke'], break: ['scBreak'], ring: ['scRing'], kick: ['scKick'], goal: ['scRing'], forge: ['scRing', 0.7], switch: ['scRing', 0.5], dais: ['scLaunch', 0.5] };
+  function events() {
+    const A = window.VesselStudioAudio, me = viewIdx();
+    for (const e of W.events) {
+      if (e.i !== me) { if (e.kind === 'finish') say(domOf(W.pilots[e.i].domain).name + ': ' + e.text); continue; }
+      if (e.text && !['link', 'fade', 'scuff'].includes(e.kind)) say(e.text);
+      if (e.kind === 'link') { toast = { text: '×' + e.chain, t: W.t, good: true }; if (A) A.play('scLink', { pitch: Math.pow(2, Math.min(e.chain, 7) / 12 * 1.4) }); rumble(0.15, 0.5, 60); }
+      else if (e.kind === 'scuff') toast = { text: 'early', t: W.t, good: false }; else if (e.kind === 'lost') toast = { text: 'lost', t: W.t, good: false };
+      if (e.kind === 'launch' || e.kind === 'dash' || e.kind === 'flip') rumble(0.8, 0.6, 180); if (e.kind === 'break' || e.kind === 'kick') rumble(0.5, 0.2, 70);
+      const s = SOUND[e.kind]; if (s && A && S.speed === 1) A.play(s[0], { gain: s[1] == null ? 1 : s[1] });
+    }
+    W.events.length = 0;
+  }
+
+  // ================= the docks' panels =================
+  const racePanel = StudioRacePanel.mount($('racePanel'), {
+    gameHost: $('intensityPanel'), sceneHost: $('scenePanel'), courses: [1, 2, 3, 4].map((v) => ({ v, label: COURSE[v].label, note: COURSE[v].note })), styles: TYPES.map((t) => t.name),
+    players: { host: $('playersPanel'), max: 4, domains: DOM.map((d) => ({ key: d.key, name: d.name, color: d.color })) },
+    value: { course: S.course, players: S.players, view: S.view, camera: S.cam, speed: S.speed, thinking: S.thinking, autoRestart: S.autoRestart }, supports: { rivals: true, thinking: true, autoRestart: true },
+    levelNote: 'Hard is the skilled pilot. Medium and Easy are Hard plus the Skim Race AI\'s two mistakes (SkimRaceDifficulty.asset): late to notice each new ring (0.25 / 0.5 s), and sure 4.5% / 9.9% of rings are somewhere else. Each level also times its landings worse (off by 0.03 / 0.08 / 0.13 s, lab-only). Nose follow by level is the game\'s own (8 / 5 / 3.5 a second).',
+    onChange: (k, v) => {
+      if (k === 'course') S.course = v; else if (k === 'players') { const p1 = S.players[0], np = v[0]; S.players = v; if (np && p1 && np.style !== p1.style) { S.type = np.style; Object.assign(S.lv, typeOf(np.style).lv); } }
+      else if (k === 'view') S.view = v; else if (k === 'camera') S.cam = v; else if (k === 'speed') S.speed = v; else if (k === 'thinking') S.thinking = v; else if (k === 'autoRestart') S.autoRestart = v;
+      save(); if (k === 'course' || k === 'players') newRace();
+    },
+  });
+  $('sceneSel').addEventListener('change', (e) => { S.scene = e.target.value; save(); newRace(); });
+  $('rivalMode').addEventListener('change', (e) => { S.rivalMode = e.target.value; save(); setFlight(S.mode); }); $('modeSel').addEventListener('change', (e) => setFlight(e.target.value));
+  $('idleHold').addEventListener('change', (e) => { S.idleHold = e.target.checked; save(); }); $('invertY').addEventListener('change', (e) => { S.invertY = e.target.checked; save(); }); $('rumble').addEventListener('change', (e) => { S.rumble = e.target.checked; save(); }); $('flipOn').addEventListener('change', (e) => { S.knobs.flip = e.target.checked; save(); });
+  $('padNose').addEventListener('input', (e) => { S.padNose = +e.target.value; $('padNoseO').textContent = S.padNose.toFixed(1) + ' /s'; save(); });
+  const knobRows = {}; let group = '';
+  for (const k of KNOBS) {
+    if (k.group !== group) { group = k.group; $('knobs').appendChild(elx('b', null, group)); }
+    const row = elx('div', 'rule'), lab = elx('label', null, k.label), out = elx('output'), inp = document.createElement('input'); inp.type = 'range'; inp.min = k.min; inp.max = k.max; inp.step = k.step; inp.id = 'k-' + k.key; lab.htmlFor = inp.id;
+    row.title = k.tip + ' Lab-only; the proposal is ' + k.v + (k.unit ? ' ' + k.unit : '') + '.';
+    inp.addEventListener('input', () => { S.knobs[k.key] = +inp.value; syncRail(); save(); }); row.append(lab, out, inp); $('knobs').appendChild(row); knobRows[k.key] = { k, inp, out };
+  }
+  $('knobReset').addEventListener('click', () => { Object.assign(S.knobs, X.knobDefaults()); syncRail(); save(); });
+  for (const t of TYPES.concat({ name: 'Custom' })) { const o = elx('option', null, t.name); o.value = t.name; o.disabled = t.name === 'Custom'; $('typeSel').appendChild(o); }
+  $('typeSel').addEventListener('change', () => { S.type = $('typeSel').value; Object.assign(S.lv, typeOf(S.type).lv); S.players = S.players.map((p, i) => i ? p : Object.assign({}, p, { style: S.type })); racePanel.set('players', S.players, true); applyLevels(); });
+  const elRows = {}, abCards = {};
+  for (const e of ELEMS) {
+    const I = E_INFO[e], row = elx('div', 'el'), lab = elx('label', null, I.name), inp = document.createElement('input'), out = elx('output'), what = elx('div', 'what'), wl = elx('span'), badge = elx('span', 'l5', I.l5); row.style.setProperty('--accent', 'var(' + I.color + ')'); lab.htmlFor = 'lv-' + e; lab.style.color = 'var(' + I.color + ')';
+    inp.type = 'range'; inp.min = 0; inp.max = 10; inp.step = 1; inp.id = 'lv-' + e; what.append(wl, badge); row.append(lab, inp, out, what); $('elements').appendChild(row); elRows[e] = { inp, out, wl, badge };
+    inp.addEventListener('input', () => { S.lv[e] = +inp.value; const m = TYPES.find((t) => ELEMS.every((x) => t.lv[x] === S.lv[x])); S.type = m ? m.name : 'Custom'; applyLevels(); });
+    const c = elx('div', 'ab'), st = elx('div', 'st'), cd = elx('i', 'cd'); c.style.setProperty('--accent', 'var(' + I.color + ')'); c.append(elx('div', 'ic', I.name[0]), elx('div', 'nm', I.ability), st, cd); $('abilities').appendChild(c); abCards[e] = { c, st, cd };
+  }
+  function applyLevels() { save(); syncRail(); const P = W && W.pilots[0]; if (P) { P.lv = Object.assign({}, S.lv); P.m = X.mults(P.lv); P.style = S.type; } }
+  for (let i = 0; i < 10; i++) $('mChain').appendChild(elx('i'));
+  function syncRail() {
+    $('sceneSel').value = S.scene;
+    $('modeSel').value = S.mode; $('rivalMode').value = S.rivalMode; $('idleHold').checked = S.idleHold; $('invertY').checked = S.invertY; $('rumble').checked = S.rumble; $('flipOn').checked = S.knobs.flip; $('padNose').value = S.padNose; $('padNoseO').textContent = S.padNose.toFixed(1) + ' /s';
+    const T = MODE_TEXT[S.mode]; $('modeInfo').textContent = T.info; const ul = $('modeHow'); ul.textContent = ''; for (const [a, b] of T.how) { const li = elx('li'); li.append(elx('b', null, a + ': '), document.createTextNode(b)); ul.appendChild(li); }
+    for (const id in knobRows) { const r = knobRows[id]; r.inp.value = S.knobs[id]; r.out.textContent = +(+S.knobs[id]).toFixed(2) + (r.k.unit ? ' ' + r.k.unit : ''); }
+    $('typeSel').value = S.type; $('typeInfo').textContent = S.type === 'Custom' ? 'Your own levels.' : typeOf(S.type).info; const m = X.mults(S.lv);
+    for (const e of ELEMS) { const r = elRows[e], I = E_INFO[e]; r.inp.value = S.lv[e]; r.out.textContent = S.lv[e]; r.badge.classList.toggle('on', S.lv[e] >= 5); r.wl.textContent = ''; r.wl.append(document.createTextNode(I.ability + ' '), elx('b', null, I.val(m))); }
+    $('ttL').innerHTML = S.mode === 'unity' ? 'LT<br>DRIFT' : 'LT<br>BACK'; $('ttR').innerHTML = S.mode === 'unity' ? 'RT<br>GO' : 'RT<br>ROLL';
+  }
+  let runs = []; try { runs = JSON.parse(localStorage.getItem(LS + '.runs') || '[]') || []; } catch (e) { runs = []; }
+  function renderRuns() {
+    const tb = $('runs'); tb.textContent = ''; if (!runs.length) { const tr = elx('tr'), td = elx('td', null, 'No runs yet. Finish a race to add one.'); td.colSpan = 10; tr.appendChild(td); tb.appendChild(tr); return; }
+    for (const r of runs.slice(0, 14)) { const tr = elx('tr'); for (const c of [r.course, r.pilot, r.mode, r.time != null ? r.time.toFixed(1) : 'did not finish', r.place, Math.round(r.top), r.cleans, r.best, r.launches, r.hits]) tr.append(elx('td', null, String(c))); tb.appendChild(tr); }
+  }
+
+  // ---- the scorecard: one column per question (D5); holding only and no back roll are its controls ----
+  const COLS = [['uH', 'unity', 'Hard', { brake: false }], ['uM', 'unity', 'Medium', { brake: false }], ['uE', 'unity', 'Easy', { brake: false }], ['pH', 'plain', 'Hard', {}], ['hold', 'tumble', 'Hard', { tap: false }], ['noBack', 'tumble', 'Hard', { brake: false }], ['tH', 'tumble', 'Hard', {}], ['tM', 'tumble', 'Medium', {}], ['tE', 'tumble', 'Easy', {}]];
+  const med = (a) => { const v = a.map((x) => x == null ? 1e9 : x).sort((x, y) => x - y), m = v[(v.length - 1) >> 1]; return m >= 1e9 ? null : m; }, avg = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+  function scoreCell(course, col, knobs) { const [, mode, level, brain] = col, rs = []; for (let k = 0; k < 3; k++) rs.push(X.raceHeadless({ intensity: course, seed: 11 + k, knobs: knobs || S.knobs, specs: [{ ai: level, domain: 'jade', style: 'Fresh', lv: TYPES[0].lv, mode, brain }] })[0]); return { t: med(rs.map((r) => r.t)), cleans: avg(rs.map((r) => r.cleans)), all: rs.map((r) => r.t) }; }
+  const fmt = (c) => !c ? '·' : c.t != null ? c.t.toFixed(1) : 'DNF';
+  function renderScore(R) {
+    const tb = $('score'); tb.textContent = '';
+    for (const c of [1, 2, 3, 4]) { const r = (R && R[c]) || {}, tr = elx('tr'), g = (...ks) => ks.map((k) => fmt(r[k])).join(' · '); tr.append(elx('td', null, 'I' + c), elx('td', null, g('uH', 'uM', 'uE')), elx('td', null, g('pH')), elx('td', null, g('hold')), elx('td', null, g('noBack')), elx('td', null, g('tH', 'tM', 'tE')), elx('td', null, ['tH', 'tM', 'tE'].map((k) => r[k] ? Math.round(r[k].cleans) : '·').join(' · '))); tb.appendChild(tr); }
+  }
+  let scoreRows = null; try { scoreRows = JSON.parse(localStorage.getItem(LS + '.score') || 'null'); } catch (e) { scoreRows = null; } renderScore(scoreRows);
+  function runScorecard(done) { const R = { 1: {}, 2: {}, 3: {}, 4: {} }, jobs = []; for (const c of [1, 2, 3, 4]) for (const col of COLS) jobs.push([c, col]); const next = () => { const j = jobs.shift(); if (!j) { done(R); return; } R[j[0]][j[1][0]] = scoreCell(j[0], j[1]); renderScore(R); setTimeout(next, 0); }; setTimeout(next, 20); }
+  $('scoreBtn').addEventListener('click', () => { $('scoreBtn').disabled = true; runScorecard((R) => { scoreRows = R; try { localStorage.setItem(LS + '.score', JSON.stringify(R)); } catch (e) { /* storage blocked */ } $('scoreBtn').disabled = false; }); });
+
+  // ---- the decision log (/labmaker 2.5): shared in the artifact's `decisions`, else kept in this browser ----
+  let db = null, meId = '', remote = [], localLog = []; const LOCAL_LOG = LS + '.log';
+  try { localLog = JSON.parse(localStorage.getItem(LOCAL_LOG) || '[]') || []; } catch (e) { localLog = []; }
+  const lsLog = () => { try { localStorage.setItem(LOCAL_LOG, JSON.stringify(localLog)); } catch (e) { /* storage blocked */ } };
+  function settingsDiff() { const d = {}, k0 = X.knobDefaults(); for (const k in k0) if (S.knobs[k] !== k0[k]) d[k] = S.knobs[k]; return { mode: S.mode, changed: d, padNose: S.padNose, levels: Object.assign({}, S.lv), scene: S.scene, intensity: S.course }; }
+  function renderLog() {
+    const box = $('logList'), all = remote.filter((d) => d.studio === 'scarab').concat(localLog.map((d) => Object.assign({ local: true }, d))); box.textContent = ''; if (!all.length) { box.appendChild(elx('div', 'note', 'No decisions yet.')); return; }
+    for (const d of all.slice(0, 40)) { const row = elx('div'); row.append(elx('b', null, d.topic + ': '), document.createTextNode(d.choice + (d.note ? ' (' + d.note + ')' : '') + (d.local ? ' · this browser' : '') + ' · ' + new Date(d.createdAt).toLocaleString())); box.appendChild(row); }
+  }
+  async function record(o) { const body = Object.assign({ studio: 'scarab', note: '', settings: settingsDiff(), createdAt: Date.now(), by: meId }, o); if (db) { try { await db.collection('decisions').add(body); return; } catch (e) { /* fall back to this browser */ } } localLog.unshift(Object.assign({ localId: Date.now() }, body)); lsLog(); renderLog(); }
+  $('logRecord').addEventListener('click', () => { const choice = $('logChoice').value.trim(); if (!choice) { $('logChoice').focus(); return; } record({ topic: $('logTopic').value, choice, note: $('logNote').value.trim() }); $('logChoice').value = ''; $('logNote').value = ''; });
+  $('logCopy').addEventListener('click', () => { const txt = JSON.stringify(remote.filter((d) => d.studio === 'scarab').concat(localLog), null, 1); try { navigator.clipboard.writeText(txt); $('logStatus').textContent = 'Copied.'; } catch (e) { /* clipboard blocked */ } });
+  (async function connect() {
+    const status = $('logStatus'), c = window.claude, alone = 'Kept in this browser (Copy log to send it).'; renderLog(); if (!c || typeof c.use !== 'function') { status.textContent = alone + ' Open the published artifact to share decisions.'; return; }
+    try { db = await c.use('db'); } catch (e) { db = null; } try { const u = await c.use('user'); if (u && u.id) meId = (await u.id()) || ''; } catch (e) { meId = ''; } if (!db) { status.textContent = alone; return; }
+    status.textContent = 'Shared log: saved with the studio, readable by Claude.';
+    for (const d of localLog.slice()) { const body = Object.assign({}, d); delete body.localId; try { await db.collection('decisions').add(body); localLog = localLog.filter((x) => x.localId !== d.localId); lsLog(); } catch (e) { break; } }
+    db.collection('decisions').orderBy('createdAt', 'desc').limit(300).onSnapshot((snap) => { remote = snap.docs.map((d) => Object.assign({ id: d.id }, d.data())); renderLog(); }, () => { status.textContent = alone; db = null; renderLog(); });
+  })();
+  if (window.VesselStudioAudio) {
+    VesselStudioAudio.mountToggle($('viewport'));
+    VesselStudioAudio.mountPanel($('soundPanel'), { names: VesselStudioAudio.recipes().filter((r) => /^Scarab/.test(r.group)).map((r) => r.name), state: S.sound, onChange: (st) => { S.sound = st; save(); }, onVerdict: (n, v, c) => record({ topic: 'Sound: ' + c.label, choice: (v === 'confirmed' ? 'Confirmed: ' : 'Redo: ') + c.label, note: 'studio-audio.js recipe ' + n }) });
+  }
+
+  // ---- the beat dial: twelve o'clock is the landing, the arc is the window, violet inside is the wind ----
+  const dg = $('dial').getContext('2d'), css = getComputedStyle(document.documentElement), GOOD = css.getPropertyValue('--easy').trim() || '#4be38f', BAD = css.getPropertyValue('--hard').trim() || '#ff5c6c', WIND = css.getPropertyValue('--time').trim() || '#c48bff';
+  function drawDial() {
+    const P = viewed(), g = dg, K = W.knobs, on = race === 'running' && P.mode !== 'unity' && P.finishT == null && S.cam !== 'Free'; $('dial').hidden = !on; if (!on) return;
+    g.clearRect(0, 0, 264, 264); g.save(); g.translate(132, 132); g.rotate(-Math.PI / 2); g.lineCap = 'round';
+    const arc = (r, a, b, w, c) => { g.beginPath(); g.arc(0, 0, r, a, b); g.lineWidth = w; g.strokeStyle = c; g.stroke(); };
+    arc(108, 0, TAU, 5, 'rgba(255,255,255,0.16)'); const full = P.mode === 'tumble', w = X.windowOf(W, P), open = full && inWindow(P);
+    if (full && !(P.roll && P.roll.dir < 0)) arc(108, -w.early / K.rollTime * TAU, w.late / K.rollTime * TAU, open ? 16 : 9, open ? GOOD : 'rgba(75,227,143,0.45)');
+    if (full && P.wind > 1) arc(90, 0, clamp(P.wind / K.windCap, 0, 1) * TAU, 7, WIND);
+    const after = (W.t - P.landT) / K.rollTime, ph = P.roll ? P.roll.dir * P.roll.p : after < 0.5 ? after : null;
+    if (ph != null) { const a = ph * TAU; g.beginPath(); g.arc(Math.cos(a) * 108, Math.sin(a) * 108, 10, 0, TAU); g.fillStyle = '#fff'; g.fill(); }
+    g.restore(); g.textAlign = 'center'; const age = W.t - toast.t; if (full && age < 0.7) { g.globalAlpha = 1 - age / 0.7; g.fillStyle = toast.good ? GOOD : BAD; g.font = '700 ' + (toast.good ? 54 : 34) + 'px "Chakra Petch", sans-serif'; g.fillText(toast.text, 132, 40); g.globalAlpha = 1; }
+  }
+
+  // ---- HUD ----
+  function hud() {
+    if (!W) return; const P = viewed(), K = W.knobs, full = P.mode === 'tumble', name = P.i === 0 && !P.spec.ai ? 'You' : domOf(P.domain).name + ' · AI ' + P.spec.ai;
+    $('hWho').textContent = name + ' · ' + X.MODES[P.mode] + ' · u/s'; $('hSpeed').textContent = (P.rev && P.speed > 2 ? '-' : '') + Math.round(P.speed);
+    $('hGate').textContent = P.finishT != null ? 'Finished · ' + P.finishT.toFixed(1) + ' s' : W.scene === 'rally' ? 'Lap ' + (Math.floor(Math.min(P.gate, W.gates.length - 1) / W.perLap) + 1) + ' / ' + W.laps + ' · ring ' + (Math.min(P.gate, W.gates.length - 1) % W.perLap + 1) + ' / ' + W.perLap : 'Balls through: ' + P.goals;
+    $('bChain').hidden = $('bWind').hidden = !full; const ceil = P.m.top * (1 + K.linkGain * P.chain); $('hChain').textContent = P.chain + ' / ' + K.links + ' · top ' + Math.round(ceil) + ' u/s'; [...$('mChain').children].forEach((d, i) => { d.hidden = i >= K.links; d.classList.toggle('on', i < P.chain); });
+    $('hWind').textContent = Math.round(P.wind) + ' u/s'; $('mWind').style.width = clamp(P.wind / K.windCap, 0, 1) * 100 + '%';
+    const pl = Math.max(0, P.plateAt - W.t); $('hPlate').textContent = pl > 0 ? pl.toFixed(1) + ' s' : 'ready'; $('mPlate').style.width = (1 - pl / P.m.plateCd) * 100 + '%'; $('hSwitch').textContent = P.liveSwitch ? 'placed' : P.charge >= 1 ? 'ready' : Math.ceil((1 - P.charge) * SHIP.sw.recharge) + ' s'; $('mSwitch').style.width = P.charge * 100 + '%';
+    const b = $('board'), hd = elx('div', 'hd'); b.textContent = ''; hd.append(elx('span', null, (W.scene === 'rally' ? COURSE[S.course].label : 'Yard') + ' · ' + W.t.toFixed(1) + ' s'), elx('span', null, W.scene === 'rally' ? 'rings / ' + W.gates.length : 'balls')); b.appendChild(hd);
+    W.pilots.slice().sort((a, c) => (a.finishT ?? 1e9) - (c.finishT ?? 1e9) || c.gate - a.gate || c.goals - a.goals).forEach((Y) => { const row = elx('div', 'pl'), dot = elx('span', 'dot'); dot.style.background = domOf(Y.domain).color; row.append(dot, elx('span', null, domOf(Y.domain).name + (Y.spec.ai ? ' · ' + Y.spec.ai : ' · you')), elx('span', 'st', Y.finishT != null ? Y.finishT.toFixed(1) + ' s' : String(W.scene === 'rally' ? Y.gate : Y.goals))); b.appendChild(row); });
+    const ab = { charge: [pl > 0 ? pl.toFixed(1) + ' s' : 'ready', 1 - pl / P.m.plateCd], mass: [P.liveSwitch ? 'placed' : P.charge >= 1 ? 'ready' : 'recharging', P.charge], space: ['passive', 1], time: [Math.round(P.m.top) + ' u/s', P.speed / P.m.top] }; for (const e of ELEMS) { abCards[e].st.textContent = ab[e][0]; abCards[e].cd.style.width = clamp(ab[e][1], 0, 1) * 100 + '%'; }
+    $('readWho').textContent = name; const live = [['speed', P.speed.toFixed(0) + ' u/s'], ['ceiling', Math.round(full ? ceil : P.m.top) + ' u/s'], ['turn', Math.round(SHIP.turn + SHIP.turnBySpeed * P.speed) + '°/s'], ['drift', Math.round(P.trig * 50) + '%'], ['rolls', String(P.rolls)], ['clean landings', String(P.cleans)], ['too early', String(P.scuffs)], ['best chain', String(P.best)], ['launches', String(P.launches)], ['half rolls', String(P.flips)], ['dashes', String(P.jukes)], ['prisms hit', String(P.hits)], ['danger hits', String(P.danger)], ['top speed', Math.round(P.top) + ' u/s']], box = $('read'); if (box.childElementCount !== live.length * 2) { box.textContent = ''; for (const [k] of live) box.append(elx('span', null, k), elx('b')); } live.forEach(([, v], i) => { box.children[i * 2 + 1].textContent = v; });
+    const running = race === 'running' && !paused; $('tpPlay').textContent = $('tStart').textContent = running ? '❚❚ Pause' : '▶ Play'; $('tpPlay').classList.toggle('on', running); $('tpPlay').setAttribute('aria-pressed', paused ? 'true' : 'false'); $('tpStop').disabled = race === 'ready';
+  }
+  function markGate() {
+    const P = viewed(); cam.updateMatrixWorld(); if (P.finishT != null || W.scene !== 'rally') { mark.hide(); return; }
+    const g = W.gates[P.gate], n = g.c.clone().project(cam); if (n.z < 1 && Math.abs(n.x) < 0.75 && Math.abs(n.y) < 0.75 && g.c.distanceTo(P.pos) < 700) { mark.hide(); return; }   // the gold ring itself is in plain sight
+    mark.set(cam, g.c, 'Ring ' + (P.gate + 1) + ' · ' + Math.round(g.c.distanceTo(P.pos)) + ' u', css.getPropertyValue('--charge').trim(), canvas.clientWidth, canvas.clientHeight);
+  }
+
+  // ================= loop =================
+  let lastW = 0, lastH = 0;
+  function resize() { const w = canvas.clientWidth || 960, h = canvas.clientHeight || Math.round(w * 10 / 16); if (w === lastW && h === lastH) return; lastW = w; lastH = h; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+  window.addEventListener('resize', resize);
+  function advance(steps, hin) {
+    for (let s = 0; s < steps && race === 'running'; s++) { X.stepWorld(W, W.pilots.map((P) => P.ai ? X.aiInput(W, P) : hin)); if (W.over) finishRace(); }
+  }
+  let last = performance.now(), hudT = 0;
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now; resize(); const hin = humanInput();
+    if (race === 'running' && !paused) {
+      const me = W.pilots[0]; me.thrustSeen = hin.rt;
+      const want = S.idleHold && !me.spec.ai && now - lastInputT > 3000; if (want !== idleHeld) { idleHeld = want; X.hold(me, want, seedN * 97); }   // D31
+      acc += dt; const n = Math.floor(acc / X.STEP); acc -= n * X.STEP; advance(n * S.speed, hin); events();
+    }
+    ENV.update(dt); drawWorld(paused ? 0 : dt, now / 1000, clamp(acc / X.STEP, 0, 1)); placeCamera(dt, false); markGate(); renderer.render(scene, cam); drawDial();
+    hudT += dt; if (hudT > 0.1) { hudT = 0; hud(); } requestAnimationFrame(frame);
+  }
+  const IDE = VesselStudioIDE.build({
+    key: 'scarab-studio-ide-v1', host: document.querySelector('.layout'), stage: $('viewport'),
+    right: [['scene', 'Scene Config', [$('grp-scene')]], ['game', 'Game Config', [$('grp-intensity'), $('grp-players')]], ['ai', 'AI Config', [$('grp-ai'), document.querySelector('.afternote')]], ['style', 'Play Style Config', [$('grp-mode'), $('grp-tumble'), $('grp-style'), $('grp-elements')]], ['input', 'Input', [$('grp-controls'), $('grp-feel')]], ['others', 'Vessel Config', [$('grp-abilities'), $('grp-live'), $('grp-sound')]]],
+    bottom: [['runs', 'Runs', [$('grp-runs')]], ['score', 'Scorecard', [$('grp-score')]], ['log', 'Decisions', [$('grp-decisions')]], ['about', 'About', [document.querySelector('header .sub'), $('grp-sources')]]],
+    railW: 380, dockH: 220, winSize: { score: [980, 320], runs: [860, 340] }, onLayout: () => { lastW = lastH = 0; },
+  });
+  VesselStudioIDE.sectionPicker(document.querySelector('.vside-pane[data-tab="others"]'), 'scarab-studio', 'vessel');
+  renderRuns(); newRace(); hud(); requestAnimationFrame((t) => { last = t; frame(t); });
+  if (PLATFORM.device === 'phone') setPlayMode(true);
+
+  // test hook for scripted checks (no effect on play)
+  window.__scarabStudio = {
+    get state() { const P = W.pilots[0]; return { race, paused, t: +W.t.toFixed(2), scene: W.scene, course: S.course, mode: P.mode, speed: +P.speed.toFixed(1), chain: P.chain, wind: +P.wind.toFixed(1), idleHeld, camera: S.cam, pilots: W.pilots.map((p) => ({ domain: p.domain, ai: p.spec.ai, mode: p.mode, gate: p.gate, finishT: p.finishT, cleans: p.cleans, launches: p.launches, hits: p.hits })) }; },
+    set: (k, v) => { S[k] = v; if (['players', 'camera', 'view', 'speed', 'course'].includes(k)) racePanel.set(k, v, true); if (k === 'mode') setFlight(v); else if (k === 'camera') S.cam = v; else if (!['view', 'speed', 'thinking'].includes(k)) newRace(); }, settings: S,
+    startRace, newRace, scoreCell, COLS, runScorecard, sim: X, ide: IDE, get world() { return W; }, free,
+    drawn: () => ({ prisms: prismMesh.count, trail: trailMesh.count, balls: view.balls.size, bones: HULL ? HULL.bones.length : 0 }),
+  };
+})();
+</script>
+</html>
+<script src="sync.js"></script>

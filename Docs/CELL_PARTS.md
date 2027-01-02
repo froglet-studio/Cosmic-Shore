@@ -2044,6 +2044,15 @@ A change to the shader is made in three places: the shader, `Port/src/CosmicShor
 --since <commit>` compiles the shipped HLSL, draws every sky with it and with the kit, and says where they part. A new thing in the
 sky also needs its line in `SkyPassage.Features`, or a voyage will make it jump.
 
+**One sky, one variant (2026-12-28).** The shader once compiled every drawing and every piece of scenery into one program; at 314
+drawings Unity's compiler timed out and every sky in the game was magenta. Now a sky compiles only what its material's keywords
+name (`_SKY_HEAVENS`, `_SKY_LAND`, `_SKY_SEA`, `_SKY_ROOMS`, and `_SKY_STAND_<part>` with `_SKY_SLOT_<n>` for the one drawing), about
+3.5 s each in Microsoft's compiler, 24 s for the busiest. The kit writes the keywords from the sky's numbers. A new drawing goes into the last part and
+raises the last kind on that part's `_SKY_STAND_` line; a part holds 16, then a new part needs its own line and its keyword in the
+`#pragma`. `python3 Tools/Build/check_sky_shader.py` (a ship gate) says what is missing, `--write` puts the keywords on the materials.
+In the editor, changing a sky's numbers by hand in the inspector does not change its keywords: run `--write` after.
+Scenery is worked out before the open sky, and the open sky only where it still shows.
+
 The sky is the strongest of the four: it fills everything the world leaves open. It is `CellConfigDataSO.Sky`, a material of the
 game's own sky shader with other numbers, shown by `PlatformRenderApplier.ShowCellSky`. A cell sets
 it itself only when it is the scene's own, never as a satellite (a preview, a world on a route). A tier that draws the baked

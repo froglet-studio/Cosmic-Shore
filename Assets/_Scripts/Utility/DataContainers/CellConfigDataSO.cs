@@ -28,6 +28,12 @@ namespace CosmicShore.Utility
                  "that draws the baked sky keeps the baked one (PlatformRenderApplier.ShowCellSky).")]
         public Material Sky;
         
+        [Tooltip("Optional paint for this cell's scenery: the environment's laid prisms (set pieces, ruins) and the " +
+                 "prisms of its plants and creatures are drawn in shades of the Blue domain's colour with a tint of " +
+                 "their owner's, so a mode's rings and switches are what read as domain-coloured. Ownership and every " +
+                 "rule are unchanged; only the paint. Empty = plain domain colours.")]
+        public CosmicShore.ScriptableObjects.SceneryLookSO SceneryLook;
+
         [Header("Mechanical Properties")]
         public List<CellModifier> CellModifiers = new();
 

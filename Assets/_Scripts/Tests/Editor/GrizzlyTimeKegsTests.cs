@@ -490,6 +490,86 @@ namespace CosmicShore.Tests
             Assert.Greater(RushAsset("cooldownSeconds"), 0f, "the Rush has a cooldown the AI waits out");
         }
 
+        // ── The keg crystals (2026-12-31) ─────────────────────────────────
+
+        /// <summary>The crystals sit in the heart of every second keg, at its middle core cube; four of a lap's eight
+        /// kegs hold one.</summary>
+        [Test]
+        public void A_crystal_sits_in_the_heart_of_every_second_keg()
+        {
+            Assert.AreEqual(2, GrizzlyTimeKegs.CrystalEvery, "the shipped step: every second keg");
+            var crystals = new List<Vector3>();
+            var parts = new List<GrizzlyTimeKegs.Part>();
+            foreach (var (i, seed, _, kegs) in Sweep())
+            {
+                GrizzlyTimeKegs.CrystalKegs(kegs, GrizzlyTimeKegs.CrystalEvery, crystals);
+                Assert.AreEqual(GrizzlyTimeCourse.GatesPerLap / GrizzlyTimeKegs.CrystalEvery, crystals.Count,
+                                $"I{i} seed {seed}: crystals in a lap");
+                for (int c = 0; c < crystals.Count; c++)
+                {
+                    var keg = kegs[(c + 1) * GrizzlyTimeKegs.CrystalEvery - 1];
+                    Assert.AreEqual(keg.Centre, crystals[c], $"I{i} seed {seed}: crystal {c} is at its keg's heart");
+                    GrizzlyTimeKegs.Build(keg, i, parts);
+                    var middle = parts[GrizzlyTimeKegs.CoreBlocks / 2];
+                    Assert.IsTrue(middle.Core, "the middle core cube is a core part");
+                    Assert.Less((middle.Position - crystals[c]).magnitude, GrizzlyTimeKegs.CoreCube * 0.5f,
+                                $"I{i} seed {seed}: crystal {c} is inside its keg's middle core cube");
+                }
+            }
+        }
+
+        /// <summary>The step is a count of kegs: 1 puts a crystal in every keg in ring order, and zero, a negative step, a
+        /// step past the lap or no kegs at all leave none (and empty a list that held an earlier answer).</summary>
+        [Test]
+        public void The_keg_crystal_step_counts_kegs_and_zero_turns_them_off()
+        {
+            var kegs = Kegs(Circuit(2, 7));
+            var crystals = new List<Vector3>();
+
+            GrizzlyTimeKegs.CrystalKegs(kegs, 1, crystals);
+            Assert.AreEqual(kegs.Count, crystals.Count, "a step of 1: every keg");
+            for (int k = 0; k < kegs.Count; k++) Assert.AreEqual(kegs[k].Centre, crystals[k], $"keg {k}, in ring order");
+
+            GrizzlyTimeKegs.CrystalKegs(kegs, 3, crystals);
+            Assert.AreEqual(2, crystals.Count, "a step of 3 over eight kegs: the third and the sixth");
+            Assert.AreEqual(kegs[2].Centre, crystals[0]);
+            Assert.AreEqual(kegs[5].Centre, crystals[1]);
+
+            foreach (int off in new[] { 0, -1, kegs.Count + 1 })
+            {
+                GrizzlyTimeKegs.CrystalKegs(kegs, 1, crystals);
+                GrizzlyTimeKegs.CrystalKegs(kegs, off, crystals);
+                Assert.AreEqual(0, crystals.Count, $"a step of {off}: no keg holds a crystal");
+            }
+            GrizzlyTimeKegs.CrystalKegs(kegs, 1, crystals);
+            GrizzlyTimeKegs.CrystalKegs(null, 2, crystals);
+            Assert.AreEqual(0, crystals.Count, "no kegs: no crystals");
+        }
+
+        /// <summary>A keg crystal is a reward for the keg line, not a free pick-up on the racing line: every one stands
+        /// farther from every ring-to-ring line of its lap than a Grizzly's skimmer reaches. Measured 2026-12-31 (400
+        /// seeds, every intensity): the least is 34 u. The crystal's own collider adds a little reach the tests do not
+        /// model, so on the tightest corners a pilot on the line can still brush one; that is for a flight to judge.</summary>
+        [Test]
+        public void A_keg_crystal_is_never_on_the_ring_to_ring_line()
+        {
+            const float clear = GrizzlyTimeKegs.CrystalReach;
+            var crystals = new List<Vector3>();
+            float least = float.MaxValue;
+            foreach (var (i, seed, lap, kegs) in Sweep())
+            {
+                GrizzlyTimeKegs.CrystalKegs(kegs, GrizzlyTimeKegs.CrystalEvery, crystals);
+                for (int c = 0; c < crystals.Count; c++)
+                    for (int r = 0; r < lap.Count; r++)
+                    {
+                        float d = SegmentDistance(crystals[c], lap[r].Position, lap[(r + 1) % lap.Count].Position);
+                        least = Mathf.Min(least, d);
+                        Assert.Greater(d, clear, $"I{i} seed {seed}: crystal {c} is {d:F0} u from the line of leg {r}");
+                    }
+            }
+            Assert.Greater(least, clear, $"the nearest any crystal comes to a ring-to-ring line is {least:F0} u");
+        }
+
         [Test]
         public void Toast_ids_are_the_reserved_300_to_302()
         {

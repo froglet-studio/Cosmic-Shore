@@ -410,10 +410,13 @@ namespace CosmicShore.Gameplay
 
         bool _placedThisFrame;
 
+        static readonly Unity.Profiling.ProfilerMarker s_lateUpdateMarker = new("GrownLimbDriver.LateUpdate");
+
         /// <summary>The trial's "sample after the move": the history is read once LightFauna has moved the body this frame,
         /// and the skins and riders are handed what it makes in the same frame.</summary>
         void LateUpdate()
         {
+            using var stallScope = s_lateUpdateMarker.Auto();
             if (_field == null || !FaunaTurnTrial.SampleAfterMove) return;
             float dt = Time.deltaTime;
             if (dt <= 0f || _rest == null) return;

@@ -106,6 +106,12 @@ namespace CosmicShore.UI
             _transformer = vesselStatus.VesselTransformer as ScarabVesselTransformer;
             view?.SetThrottleHullColor(ResolveDomainSignalColor());
 
+            // The Shove rides the right-stick dash, which no input event names (the juke polls the stick), so the
+            // map's Charge entry seeds a blank chip. Name the control itself: RS on a pad, P L ; ' on a keyboard.
+            view?.SetAbilityControlGlyph(Element.Charge,
+                InputDeviceIconSetSwitcher.HintBinding.PadRightStick,
+                InputDeviceIconSetSwitcher.HintBinding.KeyRightStick);
+
             if (_resources)
             {
                 view?.SetSwitchRingColor(ResolveDomainSignalColor());

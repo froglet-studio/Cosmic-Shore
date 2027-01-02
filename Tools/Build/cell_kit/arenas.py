@@ -8,18 +8,24 @@ any kit world (WorldLibrarySO.cs, Docs/WORLDS_IN_MODES.md).
 
 `cell.py write` runs this for the cells it wrote, and `cell.py --check` checks it, so a new cell needs nothing here.
 
+A world is named by KEY (ConfigKey: its cell config's guid), with the config's file name and its CellName beside it, not
+by reference: the menu's Cell loads this library as it starts, and 550 references loaded 550 worlds with it
+(Docs/ON_DEMAND_ASSETS.md). Tools/Build/on_demand.py writes the handle each key is loaded through; write() runs it.
+
 What it works out for each world is WHERE PILOTS START. A mode stands them on a ring round the core (CellSpawnFormation),
 and in a kit world that ring can pass through the scenery. For 1 to 9 pilots this turns the ring and moves it in or out,
 as little as it can, until every pilot has CLEAR units of room round them and all along the first RUN units ahead.
 """
 from __future__ import annotations
 
+import functools
 import math
 import os
 import re
 import sys
 
 import numpy as np
+from scipy.spatial import cKDTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 for p in (HERE, os.path.dirname(HERE)):
@@ -94,11 +100,8 @@ class Room:
         d = np.abs(np.einsum("nji,nj->ni", self.R, p - self.C)) - self.H
         return float(np.linalg.norm(np.maximum(0, d), axis=1).min())
 
-    def grid(self, clear):
-        """True where a point may be within `clear` of a prism."""
-        half = int(1300 // VOXEL)
-        n = 2 * half + 1
-        near = np.zeros((n, n, n), bool)
+    def near(self, voxels, clear):
+        """True for each voxel (whole numbers, VOXEL units a step) whose points may be within `clear` of a prism."""
         pts = []
         counts = np.maximum(1, np.ceil(2 * self.H / VOXEL).astype(int))
         for c in np.unique(counts, axis=0):
@@ -106,14 +109,10 @@ class Room:
             axes = [(np.arange(k) + 0.5) / k * 2 - 1 for k in c]
             local = np.stack(np.meshgrid(*axes, indexing="ij"), -1).reshape(-1, 3)
             pts.append((self.C[mine][:, None] + np.einsum("nij,nkj->nki", self.R[mine], local[None] * self.H[mine][:, None])).reshape(-1, 3))
-        at = np.unique(np.round(np.concatenate(pts) / VOXEL).astype(int) + half, axis=0)
+        at = np.unique(np.round(np.concatenate(pts) / VOXEL).astype(int), axis=0)
         r = int(math.ceil((clear + 1.5 * VOXEL) / VOXEL))
-        ball = np.stack(np.meshgrid(*[np.arange(-r, r + 1)] * 3, indexing="ij"), -1).reshape(-1, 3)
-        for o in ball[(ball ** 2).sum(1) <= r * r]:
-            i = at + o
-            i = i[((i >= 0) & (i < n)).all(1)]
-            near[i[:, 0], i[:, 1], i[:, 2]] = True
-        return near, half
+        away, _which = cKDTree(at).query(voxels, distance_upper_bound=r + 0.5)      # whole steps, so <= r is exact
+        return away <= r
 
 
 def track(directions, radius):
@@ -121,30 +120,42 @@ def track(directions, radius):
     return np.concatenate([directions * (radius - s) for s in np.arange(0, RUN + 1, 12.0)])
 
 
+@functools.lru_cache(1)
+def rings():
+    """For 1..PILOTS pilots, every ring in RADII x TURNS order: (radius, turn, its track's points). The same for every cell."""
+    pairs = [(r, t) for r in RADII for t in TURNS]
+    return [(np.array(pairs), np.array([track(turned(formation(n), t), r) for r, t in pairs])) for n in range(1, PILOTS + 1)]
+
+
+@functools.lru_cache(1)
+def ring_voxels():
+    """(the voxels any ring passes, and for 1..PILOTS pilots each ring's (radius, turn) and voxel numbers, nearest home first)."""
+    order = np.array([i for *_key, i in sorted((abs(r - HOME), min(t, 360 - t), r, t, i) for i, (r, t) in enumerate(rings()[0][0]))])
+    at = [np.round(points[order] / VOXEL).astype(int) for _pairs, points in rings()]
+    voxels, number = np.unique(np.concatenate([a.reshape(-1, 3) for a in at]), axis=0, return_inverse=True)
+    parts = np.split(number.reshape(-1), np.cumsum([a.shape[0] * a.shape[1] for a in at])[:-1])
+    return voxels, [(pairs[order], part.reshape(a.shape[:2])) for (pairs, _points), part, a in zip(rings(), parts, at)]
+
+
 def starts(layout):
     """[(radius, turn)] for 1..PILOTS pilots, or None where no ring has room."""
-    room = Room(layout)
-    near, half = room.grid(CLEAR)
+    voxels, fields = ring_voxels()
+    near = Room(layout).near(voxels, CLEAR)
     out = []
-    order = sorted(((abs(r - HOME), min(t, 360 - t), r, t) for r in RADII for t in TURNS))
-    for n in range(1, PILOTS + 1):
-        d = formation(n)
-        found = None
-        for _off, _t, r, t in order:
-            p = track(turned(d, t), r)
-            i = np.round(p / VOXEL).astype(int) + half
-            if not near[i[:, 0], i[:, 1], i[:, 2]].any():
-                found = (float(r), float(t))
-                break
-        out.append(found)
+    for pairs, passed in fields:
+        free = np.flatnonzero(~near[passed].any(1))
+        out.append((float(pairs[free[0]][0]), float(pairs[free[0]][1])) if len(free) else None)
     return out
 
 
-def layouts():
-    """[(module, layout)] of every kit cell as shipped."""
+def layouts(unless=None):
+    """[(module, layout)] of every kit cell as shipped, wherever it lives (cell.layout_path). `unless(module)`: a cell
+    the caller would only throw away, so its layout is not read (thousands of cells wait, a megabyte and more each)."""
     out = []
     for m in cell.cells():
-        path = os.path.join(cell.REPO, f"Assets/_SO_Assets/Cell Configs/{m.NAME} Cell/{m.KEY}.bytes")
+        if unless and unless(m):
+            continue
+        path = os.path.join(cell.REPO, cell.layout_path(m))
         if os.path.exists(path):
             with open(path, "rb") as fh:
                 out.append((m, W.decode(fh.read())))
@@ -195,13 +206,18 @@ def asset(rows, old):
     out = cell.arboretum.HEADER % (cell.L.guid_of(os.path.join(cell.REPO, LIBRARY_CS)), "WorldLibrary")
     out += "  worlds:\n"
     for m, layout, ring in rows:
-        out += (f"  - Config: {{fileID: 11400000, guid: {cell.guid(m.KEY, f'{m.NAME} Cell Config')}, type: 2}}\n"
-                f"    Prisms: {len(layout['pos'])}\n    Volume: {volume(layout)}\n    Starts:\n")
+        out += world_head(cell.guid(m.KEY, f"{m.NAME} Cell Config"), m.NAME)
+        out += f"    Prisms: {len(layout['pos'])}\n    Volume: {volume(layout)}\n    Starts:\n"
         out += "".join(f"    - {{x: {r:g}, y: {t:g}}}\n" for r, t in ring)
     out += "  modes:\n"
     for name, own in MODES:
         out += f"  - Game: {game_id(name)}\n    Scene: {name}\n    KeepsOwnLife: {int(own)}\n"
     return out + words(old)
+
+
+def world_head(key, name):
+    """The lines that name one world: its config's key, the config asset's file name, and the CellName cell.py gives it."""
+    return f"  - ConfigKey: {key}\n    ConfigName: {name} Cell Config\n    CellName: {name}\n"
 
 
 def read_library():
@@ -217,7 +233,7 @@ def shipped_starts(text, m):
     at = text.find(cell.guid(m.KEY, f"{m.NAME} Cell Config"))
     if at < 0:
         return None
-    block = re.split(r"\n  - Config|\n  modes:", text[at:], maxsplit=1)[0]
+    block = re.split(r"\n  - Config|\n  modes:", text[at:], maxsplit=1)[0]     # "- ConfigKey", and "- Config" as it was
     return [(float(a), float(b)) for a, b in re.findall(r"- \{x: ([-\d.]+), y: ([-\d.]+)\}", block)]
 
 
@@ -238,9 +254,11 @@ def check(keys=None):
         return [f"{LIBRARY} is missing"]
     bad = mode_problems()
     rows, later = [], []
-    for m, layout in layouts():
+    waits = set(cell.waiting.folders())                   # read once: there are thousands of markers
+    unasked = (lambda m: m.KEY in waits and m.KEY not in keys and not shipped_starts(text, m)) if keys else None
+    for m, layout in layouts(unasked):
         ring = shipped_starts(text, m)
-        if not ring and m.KEY in cell.waiting.folders():
+        if not ring and m.KEY in waits:
             if not keys or m.KEY in keys:
                 later.append((m, layout))
             continue
@@ -266,9 +284,7 @@ def write(keys=None):
     old = read_library()
     waits = set(cell.waiting.folders()) - set(keys) if keys is not None else ()
     rows, found = [], {}
-    for m, layout in layouts():
-        if m.KEY in waits:
-            continue
+    for m, layout in layouts(lambda m: m.KEY in waits):
         ring = shipped_starts(old, m) if old and keys is not None and m.KEY not in keys else None
         found[m.KEY] = ring if ring and len(ring) == PILOTS else None
         rows.append((m, layout))
@@ -277,6 +293,7 @@ def write(keys=None):
         with cell.workers(len(search)) as each:
             found.update(zip((k for k, _layout in search), each(starts, [layout for _k, layout in search])))
     rows, made, ok = [], rows, True
+    still = set(cell.waiting.folders())                   # read once: there are thousands of markers
     for m, layout in made:
         ring = found[m.KEY]
         if None in ring:                                        # keep its old starts, and still save everyone else's new ones
@@ -285,7 +302,7 @@ def write(keys=None):
             ring = shipped_starts(old, m) if old else None
             if not ring or len(ring) != PILOTS:
                 continue
-        if m.KEY not in cell.waiting.folders():
+        if m.KEY not in still:
             rows.append((m, layout, ring))
         print(f"  {m.NAME:<12} starts " + "  ".join(f"{n}: {r:g}u {t:g}deg" for n, (r, t) in enumerate(ring, 1)))
     path = os.path.join(cell.REPO, LIBRARY)
@@ -295,6 +312,8 @@ def write(keys=None):
     with open(path + ".meta", "w", encoding="utf-8", newline="\n") as fh:
         fh.write(cell.arboretum.META % cell.guid("arenas", "library"))
     print(f"  wrote {LIBRARY}: {len(rows)} worlds, {len(MODES)} modes")
+    import on_demand
+    on_demand.sync(cell.REPO, quiet=True)                       # one handle per world, so a match can load it
     return ok
 
 

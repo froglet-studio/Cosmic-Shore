@@ -1,0 +1,27 @@
+{
+  "id": "2026-12-28-airefuelbelowmissiles-in-orcaarcadesetti-aaf1a2",
+  "to": "Garrett",
+  "by": "Yash",
+  "date": "2026-12-28T17:56:01+00:00",
+  "area": "the Orca's three element games (shared AI helm settings)",
+  "summary": "aiRefuelBelowMissiles in OrcaArcadeSettingsSO is now a per-level ladder; Depth Charge and Ice Shelf keep 1 on every level, Pod Hunt is 1, 1, 1, 2",
+  "why": "A headless search found 2 nearly triples the Legendary Pod Hunt AI's blasts, but on every level it put Easy above the shipped Legendary; Yash chose a ladder",
+  "branch": "claude/ai-train-podhunt-1227",
+  "commit": "1f6f18b55",
+  "paths": [
+    "Assets/_SO_Assets/Games/DepthChargeSettings.asset",
+    "Assets/_SO_Assets/Games/IceShelfSettings.asset",
+    "Assets/_Scripts/Controller/Arcade/OrcaArcade/OrcaArcadeHelm.cs",
+    "Assets/_Scripts/Controller/Arcade/OrcaArcade/OrcaArcadeSettingsSO.cs",
+    "Tools/Build/orca_games_common.py"
+  ],
+  "loop": {
+    "vessels": [
+      "Orca"
+    ],
+    "elements": [
+      "Charge"
+    ],
+    "step": "3"
+  }
+}
