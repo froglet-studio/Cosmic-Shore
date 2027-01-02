@@ -9526,6 +9526,30 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 You Can Hear the Boats Going Over, Do You Want the End Piece, It Is Uphill Both Ways, The Fluffy Ones Are on Two, This Is Half, Yours Is the Next One Up, Mind Your Heads (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "You Can Hear the Boats Going Over, Do You Want the End Piece, It Is Uphill Both Ways, The Fluffy Ones Are on Two, This Is Half, Yours Is the Next One Up, Mind Your Heads". Never run in Unity. Toy Box, Cell Selector.
+
+1. **You Can Hear the Boats Going Over**: Down through the washing, out between the legs, and up over the bank
+2. **Do You Want the End Piece**: Down one gap and back up the next, minding the planks
+3. **It Is Uphill Both Ways**: Up the inside lane from the bottom and off the top
+4. **The Fluffy Ones Are on Two**: Once round each floor, and up by the moving stairs
+5. **This Is Half, Yours Is the Next One Up**: Up the stairs from the thin one to the full one
+6. **Mind Your Heads**: Along the fold, then up one page and down the other
+7. Frame rate in each with the plants grown.
+
+## 🔴 They Are Very Quiet Up There, It Is Gone Eight, Mind the Edge, It Is Only a Table, I Know It Is in Here Somewhere, It Has Got a Little One in It, Did We Not Just Pass Us (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "They Are Very Quiet Up There, It Is Gone Eight, Mind the Edge, It Is Only a Table, I Know It Is in Here Somewhere, It Has Got a Little One in It, Did We Not Just Pass Us". Never run in Unity. Toy Box, Cell Selector.
+
+1. **They Are Very Quiet Up There**: Up a basket rope, then flat along under their roofs
+2. **It Is Gone Eight**: Along behind the pleats, and out through the gap at the sun
+3. **Mind the Edge, It Is Only a Table**: Up round a leg, over the edge, and once round the church
+4. **I Know It Is in Here Somewhere**: Round inside the drawers a layer at a time, down to the bottom one
+5. **It Has Got a Little One in It**: In at the cut, and round between the outside hill and the next
+6. **Did We Not Just Pass Us**: Follow the white line until you meet yourself
+7. Frame rate in each with the plants grown.
+
 ## 🔴 He Was Waving at His Wife, Are You Still On, It Will All Come Out at Once, And That Is the Hotel From the Back, He Did Ask When He Moved In, It Is Doing the Limit (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "He Was Waving at His Wife, Are You Still On, It Will All Come Out at Once, And That Is the Hotel From the Back, He Did Ask When He Moved In, It Is Doing the Limit". Never run in Unity. Toy Box, Cell Selector.

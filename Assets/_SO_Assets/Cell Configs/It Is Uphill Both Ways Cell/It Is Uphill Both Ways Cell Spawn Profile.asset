@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: It Is Uphill Both Ways Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 519be915e8e4525af5714be2066f9c55, type: 2}
+  - {fileID: 11400000, guid: 4f945ac35c46be6b2d3f8578b25aa721, type: 2}
+  - {fileID: 11400000, guid: 3437c7fc35d8187a7e84bf2b5b58625c, type: 2}
+  - {fileID: 11400000, guid: 2a14837fcec498b193882236d0e4f67a, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: fcc844f7a13ad2ffb34d33663102d077, type: 2}
+  - {fileID: 11400000, guid: 7f767b8fd2c52d4842f1404b669d0f61, type: 2}
+  - {fileID: 11400000, guid: 97a27945f09d038814aadbf112b2cf44, type: 2}
+  - {fileID: 11400000, guid: d3505dc3669eaaa969c1c3c78f485775, type: 2}
+  - {fileID: 11400000, guid: 7512006ccb902b3cdb6814fb5a5ed2c5, type: 2}
