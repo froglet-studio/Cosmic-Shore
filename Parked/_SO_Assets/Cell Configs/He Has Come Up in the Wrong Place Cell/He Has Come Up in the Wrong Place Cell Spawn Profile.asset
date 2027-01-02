@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8aa5d835249798a256e18f2f7d912, type: 3}
+  m_Name: He Has Come Up in the Wrong Place Cell Spawn Profile
+  m_EditorClassIdentifier:
+  FloraExcludeLocalDomain: 0
+  FloraSpawnVolumeCeiling: 12000
+  FloraInitialDelaySeconds: 0
+  FloraSpawnIntervalSeconds: 0
+  FloraPopulationScale: 1
+  FloraPlantBudgetScale: 1
+  SupportedFloras:
+  - {fileID: 11400000, guid: 68a0fd5709b2b91d5df7f863f7e6a5b2, type: 2}
+  - {fileID: 11400000, guid: 5d251612cd1d5883f71089b87bc66b22, type: 2}
+  - {fileID: 11400000, guid: 8873dc03c67319104dec7307ef1e7524, type: 2}
+  - {fileID: 11400000, guid: b5704297860e652d4a9d98f33758c0fc, type: 2}
+  FaunaExcludeLocalDomain: 0
+  InitialFaunaSpawnWaitTime: 6
+  FaunaSpawnVolumeThreshold: 1
+  FaunaPopulationScale: 1
+  BaseFaunaSpawnTime: 15
+  SeedFullWaveEveryTick: 0
+  FaunaFoodFloor: 0
+  FaunaInitialDelaySeconds: 0
+  FaunaSpawnIntervalSeconds: 0
+  HerbivoreSpawnPointCount: 6
+  HerbivoreSpawnRadius: 700
+  PredatorSpawnPointCount: 0
+  PredatorSpawnRadius: 0
+  SupportedFaunas:
+  - {fileID: 11400000, guid: 134685e62385e7932eb6241a0fac5253, type: 2}
+  - {fileID: 11400000, guid: 81f11d910b0182d0ef33f7f1bf266863, type: 2}
+  - {fileID: 11400000, guid: ec55d52ae49429084409d6dd9edfe347, type: 2}
+  - {fileID: 11400000, guid: 04bd2b54ff01e06d0936e40226ce5ce5, type: 2}

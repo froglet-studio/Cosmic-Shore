@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Just Getting to the Good Bit Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Just Getting to the Good Bit
+  Description: The core is the loudspeaker. It is the tune that they have in the lift. Whoever picked it did not know what they were doing, because it is very good. There are thirty of them in there and nobody has got out since Tuesday. It gets to the ground floor and the doors open, and they all look at the doors, and somebody says, it is just getting to the good bit. And the doors shut. There are people waiting on every floor with their bags, and they press the button, and it comes, and it is full, and everybody in it is going like this with their heads. A man got out at six yesterday, to go to his own wedding. He took the stairs back up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 309b428a34f51c34a28ce71786daab3a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c84735e02ae83abd7129a4fce2b7e8a3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 017837c41e1bab2610ed07ef669a3144, type: 3}
+  Sky: {fileID: 2100000, guid: efb2b9bd7d49f1fed494e10b0b60e0d5, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0597829c0d51f481387edcd34822fb79, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: ce47e9ca7096d1a89cdab2655a7793ea, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9200
+    RestlessExit: 9000
+    FrenzyEnter: 20200
+    FrenzyExit: 19600
+    RestlessEnterVolume: 388729200
+    RestlessExitVolume: 388726000
+    FrenzyEnterVolume: 388783600
+    FrenzyExitVolume: 388774000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Which One Is It That Hurts Cell Config
+  m_EditorClassIdentifier:
+  CellName: Which One Is It That Hurts
+  Description: The core is the patient. She is an octopus. She came in on Tuesday, and she said that she had got a bad leg. The doctor is very young. He asked her which one it was, and she had a think, and she said, well, it was that one when I sat down. She has moved since. They all look the same, and she can not see round the back. So they have been very careful, and they have done all of them. There is a sling for each one. It took two nurses the whole of Wednesday. It has stopped hurting now, and she has not liked to say. She has had a card from the squid. And the doctor has just found out, he was only tidying up, that it was his foot she was thinking of.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 54816d58b52a7ab207e3005a1c449583, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: f64383545a83f2cb2ec2895c9f2eb93a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7f243a68a9c6132886245a43c313f7e6, type: 3}
+  Sky: {fileID: 2100000, guid: 1ac03e7f0a1b4d1939ecde1292af612a, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 98129af1ef503f31f5bab37ebb4e6c96, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0c0cfa94667a27510ec47b71f577e753, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12000
+    RestlessExit: 11800
+    FrenzyEnter: 25600
+    FrenzyExit: 25000
+    RestlessEnterVolume: 299014200
+    RestlessExitVolume: 299011000
+    FrenzyEnterVolume: 299066600
+    FrenzyExitVolume: 299057000

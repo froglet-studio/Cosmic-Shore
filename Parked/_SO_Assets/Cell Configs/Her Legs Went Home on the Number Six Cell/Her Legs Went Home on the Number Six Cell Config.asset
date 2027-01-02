@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Her Legs Went Home on the Number Six Cell Config
+  m_EditorClassIdentifier:
+  CellName: Her Legs Went Home on the Number Six
+  Description: The core is the box. He is a very good magician, as far as the middle. He got her in half on Friday, there was not a mark on her, and then he could not find the page. So she had a cup of tea, and she waited, and her legs were tired and they went home on the number six. They sat upstairs. Well, he thought that he had better practise. He did the vicar, and both the Miss Finches, and the man who came about the noise. So there is a head at every window now, and they have all got their coats on, and they are asking everybody what they can see. And the legs are having a lovely time. They have been up the hill. They have been in the sea. There is a queue of them at the bus stop, and nobody is talking. He has found the page. It says, you will need the other half.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4a17f5c204e17568157b25f3b27f2917, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 31dae30f02b18cf2da683a6a0d6216a4, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a6c96e560a676c565a5afb291c8bcdb8, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 41761119e4ad85234651c0bbfa9747c9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 810cf14498232b485d1807151b379d4d, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9400
+    RestlessExit: 9200
+    FrenzyEnter: 20700
+    FrenzyExit: 20100
+    RestlessEnterVolume: 344823200
+    RestlessExitVolume: 344820000
+    FrenzyEnterVolume: 344884600
+    FrenzyExitVolume: 344875000

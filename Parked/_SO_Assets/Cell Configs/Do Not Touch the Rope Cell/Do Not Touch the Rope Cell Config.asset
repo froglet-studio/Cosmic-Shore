@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Do Not Touch the Rope Cell Config
+  m_EditorClassIdentifier:
+  CellName: Do Not Touch the Rope
+  Description: The core is the rope. There used to be a chair. A king had sat on it, and they put a rope round it so that nobody else would. And then the chair went to be mended, and it went to somebody's house, and there was just the rope. But by then it was a very old rope. People were touching it. So they put a rope round it. That was a good one, it was red, and somebody leaned on it. There are nineteen now. There is a guard to every one of them, and they have got a chair each, and they are quite nice chairs. You buy a ticket, and you can stand at the door and look at the first one. A boy called Ian touched it in 1988, and they still talk about him.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 63bbe7c925255b8bf3150b72095966f8, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 57b732e669b02dad9a36251589057414, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cb04b35caba91de167a51a0e1379d04e, type: 3}
+  Sky: {fileID: 2100000, guid: 9592d3e28c5bbdb9765ace7b49f2a5c7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 8bc34bc0387a2b604b9a6f7e4c333d07, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: a6776f16f774f4105794fa478e44f402, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12600
+    RestlessExit: 12400
+    FrenzyEnter: 26400
+    FrenzyExit: 25800
+    RestlessEnterVolume: 318177200
+    RestlessExitVolume: 318174000
+    FrenzyEnterVolume: 318232600
+    FrenzyExitVolume: 318223000

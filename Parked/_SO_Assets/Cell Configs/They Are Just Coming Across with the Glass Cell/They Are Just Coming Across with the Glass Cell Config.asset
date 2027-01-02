@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Just Coming Across with the Glass Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Just Coming Across with the Glass
+  Description: The core is the glass. It is for the church, and there was a man who took nine years over it. It is all in one piece. There are two of them bringing it, and they are very careful, and it is only across the road. And there are nine roads come down to here and they are all a hill. There is a piano got away from somebody. There is a bull. There is a barrel, and there is a boy on a bicycle, look, no hands. There is a pram with nobody in it, she is behind it with a loaf. There is a man with a ladder on his shoulder and somebody has just called out to him from the back. They have all got here at the same time. Everybody has got their hands up over their eyes. They were nearly over. And the one at the front has stopped, he has seen a penny.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 14e3c6aa265a5fae6f3fa07170c62a94, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: de7c78804bbf26182d1320685fb8f8f1, type: 3}
+  Sky: {fileID: 2100000, guid: 5ed5649d4dab76f81d0753d957e31052, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 29a9f0a2c74adf06c159f843dfc0b5f6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d82f3282ee65dc244aa43e0d4dfb35f5, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9600
+    RestlessExit: 9400
+    FrenzyEnter: 23300
+    FrenzyExit: 22700
+    RestlessEnterVolume: 335168200
+    RestlessExitVolume: 335165000
+    FrenzyEnterVolume: 335224600
+    FrenzyExitVolume: 335215000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Heard That It Was a Rescue Party Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Heard That It Was a Rescue Party
+  Description: The core is the balloon. He fell down here on Tuesday, he was looking at a bird. He shouted for a rescue party. And they have come, all of them, they came as soon as they could, and they have brought a band. They have had the raffle. There is a lady doing faces. He can hear that it is going very well up there. They have not forgotten him, they have let down a paper hat, and some cake on a string, and a balloon so that he does not feel left out. They did bring a ladder. They have used it to hang the flags on. Somebody has just leaned over to ask him if he has got any requests. He said, a rope. They do not know that one. They are going to see if the band can pick it up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 309b428a34f51c34a28ce71786daab3a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: ef14449657cf659822d7d1dd8db02b00, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 082dd95226c8341ec146ba9e0addfc88, type: 3}
+  Sky: {fileID: 2100000, guid: da6e1538a8dca96e8dce4ba41ce3d0d7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 0d08c557c87ca19bc5166de3f0b54788, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: e845dfc28e38a9fb59248f6a4e2736ab, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 21500
+    FrenzyExit: 20900
+    RestlessEnterVolume: 411352200
+    RestlessExitVolume: 411349000
+    FrenzyEnterVolume: 411406600
+    FrenzyExitVolume: 411397000

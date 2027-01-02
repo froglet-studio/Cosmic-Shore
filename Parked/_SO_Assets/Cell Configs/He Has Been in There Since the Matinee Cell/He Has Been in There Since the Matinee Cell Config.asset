@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Been in There Since the Matinee Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Been in There Since the Matinee
+  Description: The core is the lock, from the inside. He gets out of things. They nail him in a box and they put the chain round, and they put the lock on, and the band does that bit, and out he comes. And it was the matinee, and he got the lock undone, it takes him a minute. And he sat there. And he thought, nobody knows that I am in here. There was not a phone. Nobody wanted anything signed. So he has done it up again. That was on Thursday. He has got a chair in there now, and the lamp, and the flask, and he has put a shelf up. He can hear the band. They have done that bit four hundred times. His wife has got a key and she sits with him on Sundays.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 06a3704c41c27f9ca887f555c38757ad, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2464eb95fe7dff93aab64db9335539ad, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 74e25ae882c4f4ff7753180b921c33a8, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 30f6010d429e84e860b09c38643f9176, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0e0157ff185e35a86d2acbcb93f21c83, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 11200
+    RestlessExit: 11000
+    FrenzyEnter: 24900
+    FrenzyExit: 24300
+    RestlessEnterVolume: 345852200
+    RestlessExitVolume: 345849000
+    FrenzyEnterVolume: 345906600
+    FrenzyExitVolume: 345897000

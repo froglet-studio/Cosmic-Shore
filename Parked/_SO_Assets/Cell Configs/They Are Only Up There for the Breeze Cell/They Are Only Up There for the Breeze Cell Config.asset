@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: They Are Only Up There for the Breeze Cell Config
+  m_EditorClassIdentifier:
+  CellName: They Are Only Up There for the Breeze
+  Description: The core is the lamp. It is the round one that you get underneath. It has been so hot that nobody has had their lunch, and then somebody noticed that the fan was on, and that it was only going round very slowly, and that it was flat. There are five blades, and there is a cafe on each one. The best is the third. They do a nice ice. You go round once in about an hour, and you see everything, and there is always a bit of a breeze. It is on one. It goes up to three. The man who does the switch has gone home, and he said to leave it exactly as it was. And his nephew has just come in out of the sun. He has got a chair, and he is having a look for the thing that you turn, and he has said phew.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 5407cc506c6041474f24716fe98463d2, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 64a5051f9b8e72587b56147b85ad8267, type: 3}
+  Sky: {fileID: 2100000, guid: 22b8efd3b60878560ab27e0231724133, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 575917dfa17d5db761b97ef363c43c68, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 59c0039baf551ee43070823ed4a567a7, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10000
+    RestlessExit: 9800
+    FrenzyEnter: 22200
+    FrenzyExit: 21600
+    RestlessEnterVolume: 302613200
+    RestlessExitVolume: 302610000
+    FrenzyEnterVolume: 302676600
+    FrenzyExitVolume: 302667000

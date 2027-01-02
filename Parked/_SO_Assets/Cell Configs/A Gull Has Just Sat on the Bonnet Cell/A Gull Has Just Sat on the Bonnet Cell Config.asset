@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: A Gull Has Just Sat on the Bonnet Cell Config
+  m_EditorClassIdentifier:
+  CellName: A Gull Has Just Sat on the Bonnet
+  Description: The core is the rock. It is a very round one, and the road goes over it, and they stopped at the top for the view. It is a lovely view. Then Uncle Gerald leaned back. He is a big man. So the front came up, and they all leaned forward, and the front went down. That was in June. They have got it about right now. If he has a sandwich then Auntie Pat has a sandwich. There is a man who comes up the ladder on Tuesdays with two of everything, and he puts them in at both ends at the same time. The little one has grown, and they have had to take off a door. It was going very well, and nobody had breathed out since Friday. And there are forty gulls round here, and it had only been a matter of time. It is quite a small one. It is thinking of asking a friend.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c5b9b4dcdf9c66d30c0b4170653d2c7f, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: be780b35ef3d1e98ba9d749dbdb96e0b, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 7eadc23ecc2638bb116a4334dbd0b09d, type: 3}
+  Sky: {fileID: 2100000, guid: 912e254406e8dd4d1fc5b15999e8fad7, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: df7663b6ac2a0c88cc93734b2b2b3dbf, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: c7d1135a21fdd86fe8a962744fcbe81b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 9900
+    RestlessExit: 9700
+    FrenzyEnter: 23100
+    FrenzyExit: 22500
+    RestlessEnterVolume: 300101200
+    RestlessExitVolume: 300098000
+    FrenzyEnterVolume: 300155600
+    FrenzyExitVolume: 300146000

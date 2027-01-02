@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Can Have It Back in July Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Can Have It Back in July
+  Description: The core is the big one, that went up there when Mr Pike was at the school. This is where they go. You kick it, and it goes up, and there is a noise, and everybody says a word. And the caretaker says that he can not go up there every five minutes, you can have it back in July. There are nine thousand. There are four shoes and a violin, and a hoop, and there is a kite that has got a nest in it. There is a boy called Peter. He went up for a tennis ball in 1974. He has got a tent, it is made of football shirts, and he does very well, because they do throw a lot of sandwiches. He has had a look over the edge. They are doing fractions, he said, and he went back in.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: e8ce4adae54c6e563735ac1e44811e77, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 954bad912a5553d9fb3bea4bfa072340, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: a8d7c8d3e79abe9af83cdd6548f6d05b, type: 3}
+  Sky: {fileID: 2100000, guid: 0a3a7cc6e30b3022569d5ad1f3e50f49, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 7369992714284a33f5e6f631bbe279a0, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 30d6734626370ab2ebd72cebca1cd8b4, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 12200
+    RestlessExit: 12000
+    FrenzyEnter: 23900
+    FrenzyExit: 23300
+    RestlessEnterVolume: 328989200
+    RestlessExitVolume: 328986000
+    FrenzyEnterVolume: 329044600
+    FrenzyExitVolume: 329035000

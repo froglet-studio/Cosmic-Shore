@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Did Say to Bring a Plate Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Did Say to Bring a Plate
+  Description: The core is the sausage roll. It was here when they came. It said it on the invitation, please bring a plate, and they have all brought a plate. Some of them are the good ones. There are about four hundred, and there was nowhere to put them down, so they are in piles, and the piles go up to the roof, and you must not lean on anything. Everybody has got a paper hat on and they are being very nice about it. They have said what a lovely plate. Mr Pask did not know, he has brought a sausage. He is standing by the door and he does not want to say. They have had a talk about it, and they are going to cut the sausage roll in a hundred and twelve. She has asked if anybody has brought a knife. They have all looked at the invitation again.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 7fb59440e1d4d84519ea6fa7518cb2b6, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aee3034b15c4c16854845091dbeeba07, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: d289ead73e5a35517115529a2805dc9e, type: 3}
+  Sky: {fileID: 2100000, guid: a83930a15cdfbd37c0b4a5606f125417, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 4d20e1de732f3de7f823ae7c63460a13, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d8484f7c70ca23ef8a6700b8f8337d5c, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 14700
+    RestlessExit: 14500
+    FrenzyEnter: 28400
+    FrenzyExit: 27800
+    RestlessEnterVolume: 326093200
+    RestlessExitVolume: 326090000
+    FrenzyEnterVolume: 326149600
+    FrenzyExitVolume: 326140000

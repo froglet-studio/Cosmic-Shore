@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: You Turn Left at the Cow Cell Config
+  m_EditorClassIdentifier:
+  CellName: You Turn Left at the Cow
+  Description: The core is the cow. The man at the garage told them the way. He said that you turn left at the cow, you can not miss it. It is a very good cow. But it has walked. It has been round by the church, and it went down to the ford for a drink. So they turn left at it, and they go on for a bit, and there is the cow. So they turn left. There are thirty one cars going round it, and a van that has been going round since the summer. They wave at each other now. There is a wedding in there somewhere, and they had a lovely photograph by the ford. The council came out and they put a sign up, and it says left. She thinks that they must all be very fond of her. She has started to go a bit slower, so that they can keep up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 679cd0c02455a89d1edc883c2a17fcf1, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: c63830ae9715dffa5f1dd7db5bfd490c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: cf8065b139aaef40a6df0fecffb84ecf, type: 3}
+  Sky: {fileID: 2100000, guid: 22b8efd3b60878560ab27e0231724133, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 99c4badc7813deeacc88d00a6bb395d6, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 783a9be49307d3699cd75af742768b2a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 10600
+    RestlessExit: 10400
+    FrenzyEnter: 23700
+    FrenzyExit: 23100
+    RestlessEnterVolume: 316478200
+    RestlessExitVolume: 316475000
+    FrenzyEnterVolume: 316532600
+    FrenzyExitVolume: 316523000
