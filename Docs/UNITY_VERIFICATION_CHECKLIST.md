@@ -9526,6 +9526,18 @@ Never run in Unity. Toy Box, Cell Selector.
 4. **Icefall**: do the ridges below the fall read as lines flowing away from it?
 5. In **Aqueducts**, **Mainboard**, **Full Sail** and **Balloon Fiesta** only small parts came back. Does anything stand in the way?
 
+## 🔴 If It Breaks You Have to Marry Him, Take Your Shoes Off for the Third One, It Has Been About to Since Tuesday, We Have Got a Blue and a Blue, Something Moved, Yours Has Got a Swing (2026-12-25)
+
+`Docs/ECOSYSTEM.md` section 72, "If It Breaks You Have to Marry Him, Take Your Shoes Off for the Third One, It Has Been About to Since Tuesday, We Have Got a Blue and a Blue, Something Moved, Yours Has Got a Swing". Never run in Unity. Toy Box, Cell Selector.
+
+1. **If It Breaks You Have to Marry Him**: Along the inside of the peel from the hill to the loose end
+2. **Take Your Shoes Off for the Third One**: Up the rungs from the bottom one and over the top
+3. **It Has Been About to Since Tuesday**: Down the shops under the curl from one end to the other
+4. **We Have Got a Blue and a Blue**: In and out between the rolls, and along the loose end of the third
+5. **Something Moved**: Round the front of the boxes a row at a time, then in past the lamps to the cow
+6. **Yours Has Got a Swing**: In through a gap, under the hedge, and out by somebody else's gate
+7. Frame rate in each with the plants grown.
+
 ## 🔴 It Is About Nine Miles if You Pull It, He Has Gone Up for the Milk, Has Anybody Seen the Big Pole, It Is Always Ten to Two Over There, It Goes With the Lake, The Ones on the South Side Are First (2026-12-25)
 
 `Docs/ECOSYSTEM.md` section 72, "It Is About Nine Miles if You Pull It, He Has Gone Up for the Milk, Has Anybody Seen the Big Pole, It Is Always Ten to Two Over There, It Goes With the Lake, The Ones on the South Side Are First". Never run in Unity. Toy Box, Cell Selector.

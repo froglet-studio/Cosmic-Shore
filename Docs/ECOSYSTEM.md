@@ -14195,6 +14195,15 @@ Arches.
 vanish. `land.first(w, part, ...)` puts such parts at the head of the world. Badlands has its caps, Geyser Field its terraces, Two Keeps its gates, Icefall its
 ledge and ridges, and Aqueducts, Mainboard, Full Sail and Balloon Fiesta the small parts they had lost.
 
+**If It Breaks You Have to Marry Him, Take Your Shoes Off for the Third One, It Has Been About to Since Tuesday, We Have Got a Blue and a Blue, Something Moved, Yours Has Got a Swing** (2026-12-25), six cells:
+
+- **If It Breaks You Have to Marry Him**: A country coming off its hill in one long peel, fields on one side and white on the other, with nobody allowed to talk to the man with the knife.
+- **Take Your Shoes Off for the Third One**: A ladder whose rungs are all rivers, each dropping down to the next, with people going up it with their trousers rolled up.
+- **It Has Been About to Since Tuesday**: A wave that has been about to break since Tuesday, with an arcade of shops under the curl.
+- **We Have Got a Blue and a Blue**: The sea put away for the winter in nine rolls stood on their ends, tied with string, and one of them undone a bit with a boat in it.
+- **Something Moved**: Six rows of theatre boxes all the way round the sky, everybody with a programme, and one cow in a small field in the middle.
+- **Yours Has Got a Swing**: One hedge right over the top of the world, with a garden down every gap in it and a gate on each: a swing, a pond, a man asleep.
+
 **It Is About Nine Miles if You Pull It, He Has Gone Up for the Milk, Has Anybody Seen the Big Pole, It Is Always Ten to Two Over There, It Goes With the Lake, The Ones on the South Side Are First** (2026-12-25), six cells:
 
 - **It Is About Nine Miles if You Pull It**: A country as wide as a road, wound nine times round a cotton reel, with one end loose and everybody walking along it to the needle.
