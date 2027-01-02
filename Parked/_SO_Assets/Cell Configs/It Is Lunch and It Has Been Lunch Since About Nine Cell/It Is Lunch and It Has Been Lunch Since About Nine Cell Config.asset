@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is Lunch and It Has Been Lunch Since About Nine Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is Lunch and It Has Been Lunch Since About Nine
+  Description: A big round kitchen clock with all the marks round it, and an octopus sat in the middle with two arms out for the hands and six more it doesn't know what to do with. The old hands had dropped off. They'd only got the one battery. And it's said it'd do it, it's got the arms. It's very good. It's never been late. But it's got eight of them and people will look at the wrong one. There was a man came down and it was twenty to eight, and it was bedtime, and it was a quarter past, all at once. He's had his breakfast and he's cleaned his teeth and he's gone to work and it was Sunday. They've had four dinners today. Nobody's said anything, they're enjoying it. And when the pips go on the wireless it goes pink. It's meant to go forward on Saturday. It's going to go sideways.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 942e2b3f19cf8730425fe1a773162465, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: adb2b28c56cea8e5f390becee16c3a59, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 32f84a631970f131af05ea012edfe256, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 15100
+    FrenzyExit: 14500
+    RestlessEnterVolume: 18722200
+    RestlessExitVolume: 18719000
+    FrenzyEnterVolume: 18771600
+    FrenzyExitVolume: 18762000

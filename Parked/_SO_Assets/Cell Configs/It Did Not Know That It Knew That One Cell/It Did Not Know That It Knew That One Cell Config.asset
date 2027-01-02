@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Did Not Know That It Knew That One Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Did Not Know That It Knew That One
+  Description: A loudspeaker as big as a wardrobe with the cloth off, seen from the front, all rings, and the core in the middle, and a finch on the rubber bit with its wings up. It was in a field with a stage on it, and it'd been switched off all day, and it's a nice warm hole. And there was a man come out, and he's gone one two. It's gone up about a foot. And it's come down, and he's gone one two again. And then the lady with the bass has started. And it's found that if you sort of bend your knees. And there's a boy at the front, he's told his dad, and his dad's looked. It was there for the lot. It did the slow one with its eyes shut. The lady came down after with a torch, and it was fast asleep, going up and down a bit. And they've got it in the van. It has its own little case. It only sings the low parts, and it's a finch, you have to put your ear right up.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: bea500c35026375648e14ff0b6adc3d8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b759d7cd6627a66481a69eab5da780f8, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: d2a6a15e839d1dbf87d5de0cdc5adc4b, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6600
+    RestlessExit: 6400
+    FrenzyEnter: 18500
+    FrenzyExit: 17900
+    RestlessEnterVolume: 27136200
+    RestlessExitVolume: 27133000
+    FrenzyEnterVolume: 27185600
+    FrenzyExitVolume: 27176000

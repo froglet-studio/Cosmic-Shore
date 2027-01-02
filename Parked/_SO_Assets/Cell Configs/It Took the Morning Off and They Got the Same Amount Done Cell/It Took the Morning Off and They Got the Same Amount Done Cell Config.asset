@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Took the Morning Off and They Got the Same Amount Done Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Took the Morning Off and They Got the Same Amount Done
+  Description: A circular saw as big as a cartwheel, with teeth all round it, and the core where it turns, and a woodpecker holding on to the edge of it, drumming. It lives in the tree that's next. It's come down to see what the noise was. And it's looked at that, and it's thought, that's very fast, but there's no feeling in it. So they've switched it off for their dinner, and it's had a go. It's done a plank. It's got a hole in it, all the way along, a lovely row. And the foreman's come back with his sandwich and he's held it up. It's a flute. And there's a man in Vienna's rung up. So the saw's gone on a wall, and they've had to take on eleven more, and there's a hooter, and they all knock off at four. They've got little hats. They've never touched that tree. It's got the office in it. They've put a lift in for the foreman.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 856ca03dbb68cdea7b41408f368ccb6a, type: 3}
+  Sky: {fileID: 2100000, guid: be93bf65fef1b76eac767be9d314eb24, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: a2d37b0ec8eb13f3d89363196f919d48, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 958fe0e29e481bbe398c75ab80915e49, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 16200
+    FrenzyExit: 15600
+    RestlessEnterVolume: 16172200
+    RestlessExitVolume: 16169000
+    FrenzyEnterVolume: 16221600
+    FrenzyExitVolume: 16212000

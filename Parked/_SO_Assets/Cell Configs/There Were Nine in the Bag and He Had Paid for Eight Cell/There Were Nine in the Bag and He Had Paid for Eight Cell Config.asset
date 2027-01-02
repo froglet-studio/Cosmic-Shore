@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: There Were Nine in the Bag and He Had Paid for Eight Cell Config
+  m_EditorClassIdentifier:
+  CellName: There Were Nine in the Bag and He Had Paid for Eight
+  Description: A liquorice wheel as big as a cartwheel, wound round and round, with the core for the sweet, and the last bit of it's got feet. It'd dropped off a tree and into the shop. It's seen them all in the jar, all curled up, and it's thought, oh, there's everybody. And it's curled up. And he's had a quarter, in a bag, and he's sat on the wall. He does them in order. He unwinds them. He's had eight. And he's got hold of the end of the last one, and it's got hold of him. And they've had a look at each other. He's six. He's told it, you're not one. And it's looked in the bag, and there was only sugar. He's took it back. He said it was the principle. And she's let him have another one for it, and it's in the window now on a bit of cabbage, and she tells the children it's not for sale. And one morning there was only a wrapper, and there's a moth on the till, and it's black, and it's got a pink bit in the middle.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: aeb8be0079fe4b4494604dd010fc5b7a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 3994f1996276e52faa6fb5bd6a4e911c, type: 3}
+  Sky: {fileID: 2100000, guid: c89e16ceb59d277d50e4e943205c615e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: b2062b31c090ef94e7bc7a8ce78c37ec, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 7142b4ab78f6f00ff03a6992a75d0084, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5700
+    RestlessExit: 5500
+    FrenzyEnter: 15800
+    FrenzyExit: 15200
+    RestlessEnterVolume: 37711200
+    RestlessExitVolume: 37708000
+    FrenzyEnterVolume: 37759600
+    FrenzyExitVolume: 37750000

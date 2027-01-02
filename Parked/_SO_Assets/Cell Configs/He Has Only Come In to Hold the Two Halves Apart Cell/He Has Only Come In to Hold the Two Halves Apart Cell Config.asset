@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Has Only Come In to Hold the Two Halves Apart Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Has Only Come In to Hold the Two Halves Apart
+  Description: A great big cheese in a round, seen from on top, with a wedge gone, and the core in the middle, and a rat stood where the wedge was, holding it. It's a wedding. It was all laid out by four, with grapes. And the lady's come in with the flowers, and there's a rat. And it's not run off. It's put a hand on one side, and it's put a hand on the other side, and it's gone very red. And she's looked at it. And she's thought, well, it does go. It does run, a brie, once it's cut, somebody's got to. So she's put a napkin on its arm. It was there till midnight. It was asked for by name. It had a word with everybody and it never let go, not even for the dancing. They found it on the Sunday, asleep, with crumbs on it, and it had a card for the next one. It does stilton. It's got a cousin that stands on the lids.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 2fd6f96185d71d8797c79d46705ddbf2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 634827cb7666852fe0f6626c14880de0, type: 3}
+  Sky: {fileID: 2100000, guid: c89e16ceb59d277d50e4e943205c615e, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 065b39388d07573c31dca2e64095853a, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: edb7185d00cb87d4cef147e8f7706107, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 16100
+    FrenzyExit: 15500
+    RestlessEnterVolume: 21487200
+    RestlessExitVolume: 21484000
+    FrenzyEnterVolume: 21536600
+    FrenzyExitVolume: 21527000

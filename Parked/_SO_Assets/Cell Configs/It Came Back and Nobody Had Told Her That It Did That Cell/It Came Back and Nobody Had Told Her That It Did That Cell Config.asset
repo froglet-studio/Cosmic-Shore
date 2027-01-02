@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Came Back and Nobody Had Told Her That It Did That Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Came Back and Nobody Had Told Her That It Did That
+  Description: A big round yo-yo with a star on it and the string going up off the top to a spider, and the core's where it says champion. She'd found the string. She does know string. She'd had a look at the knot, she thought it was poor. And there was something on the end so she's let it down. That's what you do, you let it down and you go and see. And it's come back up. It's come right up and it's knocked her hat off. And she's sat there. And she's let it down again. That was a fortnight ago. She's not been to work, she's got a web with a hole in it and there's flies going through it in cars. She can do walk the dog. She can do round the world and it did go round some of it. She's got eight goes at once if she wants them. There's a little lad downstairs who wants it back. He's too scared to ask, so he's buying her another one.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 230add72319cf41fd904b9a9c35c9dfa, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 15c60c8c544d4d3fcee2eb505bec554d, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 2de1c9d44da7cff9fc893c29dc3c7d16, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9ac01b3cdd35b466dc12be57a81543b3, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5600
+    RestlessExit: 5400
+    FrenzyEnter: 15600
+    FrenzyExit: 15000
+    RestlessEnterVolume: 13901200
+    RestlessExitVolume: 13898000
+    FrenzyEnterVolume: 13950600
+    FrenzyExitVolume: 13941000

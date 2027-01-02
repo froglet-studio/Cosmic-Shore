@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: She Asked for a Pony and She Has Not Said a Word Since Cell Config
+  m_EditorClassIdentifier:
+  CellName: She Asked for a Pony and She Has Not Said a Word Since
+  Description: A stocking hung on a nail, with stripes and a woolly top and a darn in it, and the core in the heel for the orange, and a kitten with its head and one arm out of the toe. There was a pony on the list. There was only a small house. So he's thought about it, all up on the roof. And he's put the orange in first, and the nuts, and he's put the kitten in, and it was asleep. It woke up about four. It's had the ribbon, and it's gone down past the orange, and it's had a bite, and it's gone on, and there was a bit that was thin. And she's come down at six in her socks, and there's this foot waving at her. And it's a white foot. And she's sat down on the floor. She's got hold of it. She's not let go. She's called it Pony. It's got a little rug for its back. It jumped over a shoe on Boxing Day, and they've got it a rosette.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: d0ed7d1fdb76bcd0c391b362ec1cc2fa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 7c3991fe85b393ae2452d1c7374417e0, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 2319df940c755853ff7cca09e332a125, type: 3}
+  Sky: {fileID: 2100000, guid: 6fdf0ba78b02b258fa95098ed2d14135, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 10bd33cd817149176b030ac773320c52, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 9c2c0459cad1342c1f5e423b2e2f599a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5500
+    RestlessExit: 5300
+    FrenzyEnter: 16100
+    FrenzyExit: 15500
+    RestlessEnterVolume: 19874200
+    RestlessExitVolume: 19871000
+    FrenzyEnterVolume: 19923600
+    FrenzyExitVolume: 19914000
