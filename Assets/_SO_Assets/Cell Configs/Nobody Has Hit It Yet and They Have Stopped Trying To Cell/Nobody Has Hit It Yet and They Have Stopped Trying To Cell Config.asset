@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Nobody Has Hit It Yet and They Have Stopped Trying To Cell Config
+  m_EditorClassIdentifier:
+  CellName: Nobody Has Hit It Yet and They Have Stopped Trying To
+  Description: A target in a field, all rings, and curled round the middle of it there's a fox with its nose on its tail, and the core's the gold. It'd come through the hedge. It's straw, is that, it's a bed stood up. It's just leant back a bit. It got itself comfy about twenty to ten, and they'd gone for a biscuit. And there's eleven of them lined up now with their bows, and nobody's saying anything. And the man with the flag's put the flag down. It's the county finals. And there's a lady called Maureen said, well, I'll not be able to hit it if I aim at it, will I, and they've all gone, no Maureen. So they've done the hedge. They're all in the hedge, there's one in the tea tent. They've given it to whoever was furthest off. It woke up at four. It had a stretch. It walked past the lot of them with a gold bit on its bottom. There's a cushion on it now, when it's not a match day.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4965974a5d3f0c2d9cc90c7efc230288, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 26e4d89ddf064c3b865375f1e20fe8c2, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: b6f77df5c33254376c4a9b5db8960bd6, type: 3}
+  Sky: {fileID: 2100000, guid: fd814e20a25dc5c0b4fe7aae5c5417b8, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 03f64313201425e5c32873a305ed3b78, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 12aea5efbb36a100911484cfb1932a0a, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 7500
+    RestlessExit: 7300
+    FrenzyEnter: 18200
+    FrenzyExit: 17600
+    RestlessEnterVolume: 47545200
+    RestlessExitVolume: 47542000
+    FrenzyEnterVolume: 47593600
+    FrenzyExitVolume: 47584000

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: Everybody Else Had to Take Theirs Out Cell Config
+  m_EditorClassIdentifier:
+  CellName: Everybody Else Had to Take Theirs Out
+  Description: A goat's face, with both horns and both ears out sideways, and it's got a bubble on it as big as its head, and that's where the core is. It lives at a school. It eats the hedge. And it's gone in at dinner time when there was nobody about, and it's gone along underneath all the desks. There's forty years of it under there. And they've come back in at one o'clock, and it's stood at the front, and it's chewing. And the teacher's said, whatever that is, you can share it with everybody. And it's gone very quiet, and it's gone cross-eyed, and it's blown. It got past its nose. It got past its ears. They could see all the windows in it. And there's a boy's gone and got the head, and she's come, and she's not said a word, she's ducked. There's still a bit on the clock. It got a certificate for it. It ate it.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 4820beee669b1f133c288085143f7cfa, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 99df757e2a41aa4b594685a2f31ae67f, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: aa7e8e321d49048fe00fcc590529a44f, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: d2d1c6cbeffb2ebb07c32ddfa20854ba, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 0f70f40e21e862426bb26f3582445a74, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 5200
+    RestlessExit: 5000
+    FrenzyEnter: 15700
+    FrenzyExit: 15100
+    RestlessEnterVolume: 25865200
+    RestlessExitVolume: 25862000
+    FrenzyEnterVolume: 25914600
+    FrenzyExitVolume: 25905000

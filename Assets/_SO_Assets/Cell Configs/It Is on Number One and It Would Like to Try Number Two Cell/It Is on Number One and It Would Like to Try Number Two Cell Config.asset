@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: It Is on Number One and It Would Like to Try Number Two Cell Config
+  m_EditorClassIdentifier:
+  CellName: It Is on Number One and It Would Like to Try Number Two
+  Description: A great round fan with a cage on the front of it, and the core where the blades meet, and a moth on the wires with its wings blown right out. It was ever so hot. He'd come in from the garden and he's sat down and he's put his foot on the button. And there was a noise like a very small sheet. And he's looked, and there's a moth on it, flat out, with its fur going. He's turned it off. And it's folded itself up, and it's walked round to the front, and it's sat down on the button. Well. It likes it on number one. It's got a face like a dog in a car. It does it till about half past ten. And there was a night when it was cooler and he'd not got it on, and there was this tapping. There were eleven. They'd made a line. He's got the fan on the window sill now, facing out, and he's got a jumper on, and it's January.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 231abf7d8d2945ae04092abb999fe38c, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: 55c253e7bf03f70b66c44e3680abd3f8, type: 3}
+  Sky: {fileID: 2100000, guid: cebc35a5ed6fbeb5f0de0d4c8f3874ed, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 758ed24ecd6e36b233939a3e4591c4c9, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: dd7e3e7692531ce68b32f54d4bc68db1, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 6000
+    RestlessExit: 5800
+    FrenzyEnter: 16200
+    FrenzyExit: 15600
+    RestlessEnterVolume: 27306200
+    RestlessExitVolume: 27303000
+    FrenzyEnterVolume: 27355600
+    FrenzyExitVolume: 27346000

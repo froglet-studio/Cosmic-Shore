@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Can Tell It Is Friday Because It Changes Hands Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Can Tell It Is Friday Because It Changes Hands
+  Description: A great round brass helmet with bolts on, seen from the front, and the core's the window, and an octopus on the top of it with its arms down all round the glass. He'd only been down five minutes. It's never had a hat before. It's been a hat, for other people, it's sat on a turtle. And it's put them all on, one at a time, and it's had a look in, upside down. There's a man in there. He's got a moustache. And they've pulled him up, and it's come up as well, and there's four of them on the boat, and nobody wants to be the one. And it's undone the bolts for him. It's quicker than they are. It does all eight at once. It's on the wages now, it gets a crab on a Friday. He was down there last week and there was a big one came by with teeth on, and all he saw was it went dark, and it stayed dark a good ten minutes, and it had got one arm in, down the pipe, and it was holding his hand.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: 9e1d972fa22446211dd61dbb9ccb707a, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 79ca812d76ef38a6be505b983e836ae3, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: e0853c6a2aab504664bf7d45011702be, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: e200e750b5bc39acae40c22c667d0cef, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: f7bd58d84921f9cb948106c348cfc3aa, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4400
+    RestlessExit: 4200
+    FrenzyEnter: 11200
+    FrenzyExit: 10600
+    RestlessEnterVolume: 35384200
+    RestlessExitVolume: 35381000
+    FrenzyEnterVolume: 35432600
+    FrenzyExitVolume: 35423000

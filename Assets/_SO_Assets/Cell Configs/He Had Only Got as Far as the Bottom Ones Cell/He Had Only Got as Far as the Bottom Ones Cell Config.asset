@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f934d50526431a9392a6ceca1dc33d, type: 3}
+  m_Name: He Had Only Got as Far as the Bottom Ones Cell Config
+  m_EditorClassIdentifier:
+  CellName: He Had Only Got as Far as the Bottom Ones
+  Description: A round window in the side of a ship, with brass all round it, and the whole of the other side of the glass is one eye, and that's the core. He'd got up to do his teeth. It was ten past six and there was nobody about. And he's looked up, with the brush in, and there it was. It's about as big as he is. It's got wrinkles. It's looked at the brush, and it's looked at his pyjamas, they've got ships on. And he's not known what to do, so he's carried on, only a bit neater. And it's watched him do every single one. It's never seen it done. It uses a sort of a curtain. And he's rinsed. And it's shut, ever so slow, and it's opened, and it's gone down. There was nobody he could tell. They'd all gone in for breakfast. He does them at ten past six every day now with his good dressing gown on. It's been twice. He showed it flossing.
+  Icon: {fileID: 21300000, guid: 6aa1c06e11b265744a5f9fa8858ac72a, type: 3}
+  Difficulty: 1
+  CellEndGameScore: 0
+  MembranePrefab: {fileID: 4210000000000001, guid: c40d8c7ea462dc7d236eaf39c65f55a4, type: 3}
+  NucleusPrefab: {fileID: 4210000000000001, guid: 128d6a0557d24385e6e787d3503c275a, type: 3}
+  CytoplasmPrefab: {fileID: 4210000000000003, guid: f46f40d1b87a90e30170c4569e544050, type: 3}
+  Sky: {fileID: 2100000, guid: 195b42d1112ecd37cf22d56a221f0299, type: 2}
+  CellModifiers:
+  - {fileID: 8058406376250941529, guid: daa37ae0e7af4b04383c1c4e6e76817d, type: 3}
+  SpawnProfile: {fileID: 11400000, guid: 91241c8951259eef5e26976442c4e191, type: 2}
+  EnvironmentPrefab: {fileID: 5270000000000103, guid: 2f71b802d169510fad124b7fd6469cdc, type: 3}
+  EnvironmentIntensity: 1
+  SenseRadiusOverride: 0
+  PhaseThresholds:
+    RestlessEnter: 4700
+    RestlessExit: 4500
+    FrenzyEnter: 12400
+    FrenzyExit: 11800
+    RestlessEnterVolume: 30061200
+    RestlessExitVolume: 30058000
+    FrenzyEnterVolume: 30109600
+    FrenzyExitVolume: 30100000
