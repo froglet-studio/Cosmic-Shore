@@ -3937,14 +3937,14 @@
    ],
    "element": "Mass",
    "goal": "Most points after 3 minutes wins",
-   "description": "One moving nucleus, three pilots, no teams. Whoever is inside and closest to its center scores a point every second.",
+   "description": "One moving nucleus, up to three pilots, no teams. Whoever is inside and closest to its center scores a point every second.",
    "beats": [
     {
      "dur": 2.2,
      "camera": "reveal",
      "focus": "Center",
      "callout": "Hotseat",
-     "subtitle": "One moving nucleus. Three pilots. No teams",
+     "subtitle": "One moving nucleus. Every pilot for themselves",
      "needsAnchor": "Nucleus"
     },
     {
